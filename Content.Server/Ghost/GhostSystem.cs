@@ -10,7 +10,6 @@ using Content.Server.Mind;
 using Content.Server.Preferences.Managers;
 using Content.Server.Roles.Jobs;
 using Content.Shared._Starlight.Trail; // Reserve
-using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
@@ -52,7 +51,6 @@ using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._EinsteinEngines.Silicon.Components;
-using Content.Shared._Reserve.Antag;
 using Content.Shared.Humanoid;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs.Components;
@@ -91,7 +89,6 @@ namespace Content.Server.Ghost
         [Dependency] private readonly TagSystem _tag = default!;
         [Dependency] private readonly NameModifierSystem _nameMod = default!;
         // [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change // Reserve edit: Fix warnings
-        [Dependency] private readonly IServerPreferencesManager _prefs = default!; // WWDP
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -324,13 +321,7 @@ namespace Content.Server.Ghost
                 return;
             }
 
-            // Reserve-Start
-            var players = GetPlayerWarps();
-            var places = GetLocationWarps();
-            var antagonists = GetAntagonistWarps();
-
-            var response = new GhostWarpsResponseEvent(players, places, antagonists); // Reserve-Edit
-            // Reserve-End
+            var response = new GhostWarpsResponseEvent(GetPlayerWarps(entity).Concat(GetLocationWarps()).ToList());
             RaiseNetworkEvent(response, args.SenderSession.Channel);
         }
 
@@ -399,130 +390,34 @@ namespace Content.Server.Ghost
                 _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
         }
 
-        // Reserve-Start
-        private List<GhostWarpPlace> GetLocationWarps()
+        private IEnumerable<GhostWarp> GetLocationWarps()
         {
-            var warps = new List<GhostWarpPlace>();
             var allQuery = AllEntityQuery<WarpPointComponent>();
 
             while (allQuery.MoveNext(out var uid, out var warp))
             {
-                var newWarp = new GhostWarpPlace(GetNetEntity(uid), warp.Location ?? Name(uid), warp.Location ?? Description(uid));
-                warps.Add(newWarp);
+                yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true);
             }
-
-            return warps;
         }
-        // Reserve-End
 
-        private List<GhostWarpPlayer> GetPlayerWarps() // Reserve-Edit | GetLocationWarps > GetPlayerWarps
+        private IEnumerable<GhostWarp> GetPlayerWarps(EntityUid except)
         {
-            // Reserve-Start
-            var warps = new List<GhostWarpPlayer>();
-            foreach (var mindContainer in EntityQuery<MindContainerComponent>())
+            foreach (var player in _player.Sessions)
             {
-                var entity = mindContainer.Owner;
-                var meta = Comp<MetaDataComponent>(entity);
-
-                if (HasComp<GlobalAntagonistComponent>(entity) || IsShitEntity(meta.EntityPrototype?.ID))
+                if (player.AttachedEntity is not { Valid: true } attached)
                     continue;
 
-                if (!HasComp<HumanoidAppearanceComponent>(entity) &&
-                    !HasComp<GhostComponent>(entity) &&
-                    !HasComp<BorgBrainComponent>(entity) &&
-                    !HasComp<SiliconLawProviderComponent>(entity) && // Drone detection
-                    !HasComp<BorgChassisComponent>(entity))
-                    continue;
+                if (attached == except) continue;
 
-                var defaultDepartmentID = "Unknown";
-                var playerDepartmentId = _prototypeManager.Index<DepartmentPrototype>(defaultDepartmentID).ID;
-                var playerJobName = Loc.GetString("generic-unknown-title");
+                TryComp<MindContainerComponent>(attached, out var mind);
 
-                if (_jobs.MindTryGetJob(mindContainer.Mind ?? mindContainer.LastMindStored,
-                        out var jobPrototype))
-                {
-                    playerJobName = Loc.GetString(jobPrototype.Name);
+                var jobName = _jobs.MindTryGetJobName(mind?.Mind);
+                var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} ({jobName})";
 
-                    if (_jobs.TryGetDepartment(jobPrototype.ID, out var departmentPrototype))
-                    {
-                        playerDepartmentId = departmentPrototype.ID;
-                    }
-                }
-
-                var hasAnyMind = (mindContainer.Mind ?? mindContainer.LastMindStored) != null;
-                var isDead = _mobState.IsDead(entity);
-                var isLeft = TryComp<SSDIndicatorComponent>(entity, out var indicator) && indicator.IsSSD && !isDead &&
-                             hasAnyMind;
-
-                var warp = new GhostWarpPlayer(
-                    GetNetEntity(entity),
-                    Comp<MetaDataComponent>(entity).EntityName,
-                    playerJobName,
-                    playerDepartmentId,
-                    HasComp<GhostComponent>(entity),
-                    isLeft,
-                    isDead,
-                    _mobState.IsAlive(entity)
-                );
-
-                warps.Add(warp);
+                if (_mobState.IsAlive(attached) || _mobState.IsCritical(attached))
+                    yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
             }
-
-            return warps;
-            // Reserve-End
         }
-
-        // Reserve-Start
-        private bool IsShitEntity(string? entityId)
-        {
-            if (entityId == null)
-                return false;
-
-            return entityId switch
-            {
-                "SalvageHumanCorpse" => true,
-                "MobRandomServiceCorpse" => true,
-                "MobRandomEngineerCorpse" => true,
-                "MobRandomCargoCorpse" => true,
-                "MobRandomMedicCorpse" => true,
-                "MobRandomScienceCorpse" => true,
-                "MobRandomSecurityCorpse" => true,
-                "MobRandomCommandCorpse" => true,
-                // TODO: Consider filtering mice and cockroaches if they create too much noise in ghost menu
-                // "MobMouse" => true,
-                // "MobMouse1" => true,
-                // "MobMouse2" => true,
-                // "MobMouseDead" => true,
-                // "MobCockroach" => true,
-                _ => false,
-            };
-        }
-
-        private List<GhostWarpGlobalAntagonist> GetAntagonistWarps()
-        {
-            var warps = new List<GhostWarpGlobalAntagonist>();
-
-            foreach (var antagonist in EntityQuery<GlobalAntagonistComponent>())
-            {
-                var entity = antagonist.Owner;
-
-                if (!_prototypeManager.TryIndex<AntagonistPrototype>(antagonist.AntagonistPrototype ?? "globalAntagonistUnknown", out var prototype))
-                    continue;
-
-                var warp = new GhostWarpGlobalAntagonist(
-                    GetNetEntity(entity),
-                    Comp<MetaDataComponent>(entity).EntityName,
-                    prototype.Name,
-                    prototype.Description,
-                    prototype.ID
-                );
-
-                warps.Add(warp);
-            }
-
-            return warps;
-        }
-        // Reserve-End
 
         #endregion
 
@@ -619,39 +514,16 @@ namespace Content.Server.Ghost
                 return null;
             }
 
-            // var ghost = SpawnAtPosition(GameTicker.ObserverPrototypeName, spawnPosition.Value);
-            // WWDP-Start
-            CustomGhostPrototype? customGhost = null;
-            if (mind.Comp.UserId is NetUserId userId && _prefs.GetPreferencesOrNull(userId) is { } prefs)
-                customGhost = _prototypeManager.Index(prefs.CustomGhost);
-
-            var ghost = SpawnAtPosition(customGhost?.GhostEntityPrototype ?? GameTicker.ObserverPrototypeName, spawnPosition.Value);
-            // WWDP-End
+            var ghost = SpawnAtPosition(GameTicker.ObserverPrototypeName, spawnPosition.Value);
             var ghostComponent = Comp<GhostComponent>(ghost);
 
             // Try setting the ghost entity name to either the character name or the player name.
             // If all else fails, it'll default to the default entity prototype name, "observer".
             // However, that should rarely happen.
-            /* // WWDP-Edit: Removed
             if (!string.IsNullOrWhiteSpace(mind.Comp.CharacterName))
                 _metaData.SetEntityName(ghost, FormattedMessage.EscapeText(mind.Comp.CharacterName)); // Goob Sanitize Text
             else if (mind.Comp.UserId is { } userId && _player.TryGetSessionById(userId, out var session))
                 _metaData.SetEntityName(ghost, FormattedMessage.EscapeText(session.Name)); // Goob Sanitize Text
-            */
-            // WWDP-Start
-            if (mind.Comp.UserId is NetUserId userUid && _player.TryGetSessionById(userUid, out var session))
-            {
-                if (!string.IsNullOrWhiteSpace(mind.Comp.CharacterName))
-                    _metaData.SetEntityName(ghost, FormattedMessage.EscapeText(mind.Comp.CharacterName)); // Goob Sanitize Text
-                else
-                    _metaData.SetEntityName(ghost, FormattedMessage.EscapeText(session.Name)); // Goob Sanitize Text
-            }
-            // WWDP-End
-            var netEntity = GetNetEntity(ghost); // Reserve
-
-            if (customGhost?.Trail != null && _player.TryGetSessionById(mind.Comp.UserId, out var recipient)) // Reserve - ghost trail
-                RaiseNetworkEvent(new GhostApplyTrailEvent(netEntity, customGhost.Trail), recipient);
-
             if (mind.Comp.TimeOfDeath.HasValue)
             {
                 SetTimeOfDeath((ghost, ghostComponent), mind.Comp.TimeOfDeath!.Value);

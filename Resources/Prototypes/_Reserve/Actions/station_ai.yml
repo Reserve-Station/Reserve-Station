@@ -6,10 +6,6 @@
   name: View Information
   description: View the information of your chassis and station.
   components:
-  - type: Action
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
-      state: manifest
   - type: InstantAction
     event: !type:StationAiInfoActionEvent
 
@@ -19,10 +15,6 @@
   parent: BaseAction # reserve edit
   description: View a Mass Scanner Interface.
   components:
-  - type: Action
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
-      state: mass_scanner
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.RadarConsoleUiKey.Key }
 
@@ -32,10 +24,6 @@
   parent: BaseAction # reserve edit
   description: View a Crew Monitoring Interface.
   components:
-  - type: Action
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
-      state: crew_monitor
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.CrewMonitoringUIKey.Key }
 
@@ -45,10 +33,6 @@
   parent: BaseAction # reserve edit
   description: View a Station Records Interface.
   components:
-  - type: Action
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
-      state: station_records
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.GeneralStationRecordConsoleKey.Key }
 
@@ -58,10 +42,6 @@
   parent: BaseAction # reserve edit
   description: View a Communications Interface.
   components:
-  - type: Action
-    icon:
-      sprite: Interface/Actions/actions_ai.rsi
-      state: comms_console
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.CommunicationsConsoleUiKey.Key }
 
@@ -71,9 +51,5 @@
   parent: BaseAction # reserve edit
   description: View a Atmospheric Alerts Interface.
   components:
-  - type: Action
-    icon:
-      sprite: Structures/Machines/computers.rsi
-      state: alert-2
   - type: InstantAction
     event: !type:ToggleIntrinsicUIEvent { key: enum.AtmosAlertsComputerUiKey.Key }

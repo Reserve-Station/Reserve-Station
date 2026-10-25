@@ -210,7 +210,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         if (!Resolve(ent, ref puddle, ref appearance))
             return;
 
-        // var spriteSet = DefaultPuddleSpriteSet; // Goob | reserve - revert puddle visuals (sprite sets unused)
+        var spriteSet = DefaultPuddleSpriteSet; // Goob
         var volume = FixedPoint2.Zero;
         var color = Color.White;
 
@@ -225,9 +225,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             // Kinda EH
             // Could potentially do alpha per-solution but future problem.
 
-            // Reserve start - revert puddle visuals
-            color = solution.GetColorWithout(_prototypeManager, _standoutReagents);
-            color = color.WithAlpha(0.7f);
+            color = solution.GetPuddleColorWithout(_prototypeManager, _standoutReagents); // Goob
 
             foreach (var standout in _standoutReagents)
             {
@@ -236,18 +234,18 @@ public abstract partial class SharedPuddleSystem : EntitySystem
                     continue;
 
                 var interpolateValue = quantity.Float() / solution.Volume.Float();
+                var standoutReagent = _prototypeManager.Index<ReagentPrototype>(standout); // Goob
                 color = Color.InterpolateBetween(color,
-                    _prototypeManager.Index<ReagentPrototype>(standout).SubstanceColor,
+                    standoutReagent.PuddleColor ?? standoutReagent.SubstanceColor, // Goob
                     interpolateValue);
             }
-            // Reserve end
 
-            // spriteSet = GetPuddleSpriteSet(solution); // Goob | reserve - revert puddle visuals (sprite sets unused)
+            spriteSet = GetPuddleSpriteSet(solution); // Goob
         }
 
         _appearance.SetData(ent, PuddleVisuals.CurrentVolume, volume.Float(), appearance);
         _appearance.SetData(ent, PuddleVisuals.SolutionColor, color, appearance);
-        // _appearance.SetData(ent, PuddleVisuals.SpriteSet, (string) spriteSet, appearance); // Goob | reserve -revert puddle visuals (sprite sets unused)
+        _appearance.SetData(ent, PuddleVisuals.SpriteSet, (string) spriteSet, appearance); // Goob
     }
 
     private void UpdateSlip(Entity<PuddleComponent> entity, Solution solution)

@@ -1,4 +1,7 @@
-/* Reserve edit - use the other barks
+// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
+// SPDX-FileCopyrightText: 2025 Zekins <zekins3366@gmail.com>
+// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Goobstation.Common.Barks;
 using System.Linq;
@@ -35,6 +38,9 @@ public sealed partial class HumanoidProfileEditor
             .OrderBy(o => Loc.GetString(o.ID))
             .ToList();
 
+        if (_barkPrototypes.Count == 0)
+            return;
+
         BarkVoiceButton.Clear();
 
         var selectedBarkId = -1;
@@ -48,10 +54,15 @@ public sealed partial class HumanoidProfileEditor
         }
 
         if (selectedBarkId == -1)
+        {
             selectedBarkId = 0;
-
-        BarkVoiceButton.SelectId(selectedBarkId);
-        SetBarkVoice(_barkPrototypes[selectedBarkId]);
+            BarkVoiceButton.SelectId(selectedBarkId);
+            SetBarkVoice(_barkPrototypes[selectedBarkId]);
+        }
+        else
+        {
+            BarkVoiceButton.SelectId(selectedBarkId);
+        }
     }
 
     private void PlayPreviewBark()
@@ -63,4 +74,3 @@ public sealed partial class HumanoidProfileEditor
         _entManager.EventBus.RaiseEvent(EventSource.Local, ref ev);
     }
 }
-*/

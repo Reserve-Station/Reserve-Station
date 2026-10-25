@@ -50,7 +50,7 @@
     requiredLegs: 2
   - type: Speech
     speechVerb: Parrot
-    # speechSounds: MaleAvali Reserve edit
+    speechSounds: MaleAvali
     allowedEmotes: ['Chirp', 'Trill', 'Warble', 'Wurble', 'Scree', 'Call', 'Squawk', 'Coo', 'Growl'] #goob
   - type: Vocal
     sounds:

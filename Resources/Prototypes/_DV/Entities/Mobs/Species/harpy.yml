@@ -127,7 +127,7 @@
       types:
         Piercing: 5
   - type: Speech
-    # speechSounds: Harpy Reserve edit
+    speechSounds: Harpy
     speechVerb: Harpy
     allowedEmotes: ['Chirp', 'Trill', 'Warble', 'Wurble', 'Bagawk', 'Flap', 'Scree', 'Call', 'Squawk', 'Quack'] # Goob - bird and human emotes only  # Reserve edit: Disable intentional belching
   - type: Vocal
