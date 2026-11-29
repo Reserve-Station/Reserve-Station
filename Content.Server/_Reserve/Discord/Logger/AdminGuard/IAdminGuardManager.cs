@@ -52,7 +52,7 @@ public readonly record struct AdminPermsData(string? Title, string? Rank, AdminF
 
 /// <summary>
 ///     Reserve Red - AdminGuard: отправляет в Discord действия, полезные админам.
-///     Разовые действия (права, наигранное время, монеты, привязки) уходят embed'ом в админские логи,
+///     Разовые действия (права, наигранное время, привязки) уходят embed'ом в админские логи, монеты - строкой в лог монет,
 ///     обычные события (кик, заморозка, вход/выход админов и т.п.) - обычным текстом в админ-чат.
 ///     Все методы не бросают исключений и не блокируют вызывающий код.
 /// </summary>
@@ -102,15 +102,35 @@ public interface IAdminGuardManager
     /// </summary>
     void DiscordAccountUnlinked(NetUserId? player, ulong discordId);
 
-    /// <summary>
-    ///     Админ изменил баланс игрока. Суммы уже отформатированы с названием валюты.
-    /// </summary>
-    void AdminCurrencyChanged(NetUserId target, AdminCurrencyAction action, string amount, string newBalance, DiscordLogActor admin);
+    #endregion
+
+    #region Coin log (one line per event, DiscordLogChannel.AdminCoins)
 
     /// <summary>
-    ///     Игрок перевёл монеты другому игроку.
+    ///     An admin changed a player's balance (balance:add/rem/set).
     /// </summary>
-    void CurrencyTransferred(NetUserId from, NetUserId to, string amount);
+    void AdminCurrencyChanged(NetUserId target, AdminCurrencyAction action, int before, int after, DiscordLogActor admin);
+
+    /// <summary>
+    ///     A player sent coins to another player. The balances are each player's after the transfer.
+    /// </summary>
+    void CurrencyTransferred(NetUserId from, NetUserId to, int amount, int fromAfter, int toAfter);
+
+    /// <summary>
+    ///     A player bought a token in the coin shop. <paramref name="token"/> is its localized name.
+    /// </summary>
+    void TokenBought(NetUserId player, string token, int price, int after);
+
+    /// <summary>
+    ///     Coins paid at round end: shift pay, or an objective reward (<paramref name="objective"/>). Only collected;
+    ///     <see cref="RoundPayoutsDone"/> sends them all as one list, one line per player.
+    /// </summary>
+    void RoundPayout(NetUserId player, int amount, int after, string? job, bool objective);
+
+    /// <summary>
+    ///     Sends the round-end list collected by <see cref="RoundPayout"/> and starts over. Nothing if nobody was paid.
+    /// </summary>
+    void RoundPayoutsDone(int roundId);
 
     #endregion
 

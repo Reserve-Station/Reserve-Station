@@ -2,10 +2,12 @@
 
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
+using Content.Server._Reserve.Discord.AdminGuard; // Reserve edit: Reserve Red - AdminGuard
 using Content.Server._Reserve.LenaApi; //Reserve
 using Content.Server._RMC14.LinkAccount;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
+using Content.Shared.GameTicking; // Reserve edit: Reserve Red - AdminGuard
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
@@ -32,6 +34,7 @@ namespace Content.Goobstation.Server.ServerCurrency
         // [Dependency] private LinkAccountManager _linkAccount = default!; // Reserve edit: Fix warnings
         [Dependency] private GameTicker _gameTicker = default!;
         [Dependency] private LenaApiManager _lenaApiManager = default!; //Reserve
+        [Dependency] private IAdminGuardManager _adminGuard = default!; // Reserve edit: Reserve Red - AdminGuard
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;
@@ -47,6 +50,8 @@ namespace Content.Goobstation.Server.ServerCurrency
             base.Initialize();
             _currencyMan.BalanceChange += OnBalanceChange;
             SubscribeLocalEvent<RoundEndTextAppendEvent>(OnRoundEndText);
+            SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage); // Reserve edit: Reserve Red - AdminGuard
+            SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup); // Reserve edit: Reserve Red - AdminGuard
             SubscribeNetworkEvent<PlayerBalanceRequestEvent>(OnBalanceRequest);
             Subs.CVar(_cfg, GoobCVars.GoobcoinsPerPlayer, value => _goobcoinsPerPlayer = value, true);
             Subs.CVar(_cfg, GoobCVars.GoobcoinNonAntagMultiplier, value => _goobcoinsNonAntagMultiplier = value, true);
@@ -63,6 +68,31 @@ namespace Content.Goobstation.Server.ServerCurrency
             base.Shutdown();
             _currencyMan.BalanceChange -= OnBalanceChange;
         }
+
+        // Reserve edit start: Reserve Red - AdminGuard
+        /// <summary>
+        ///     Raised right after <see cref="RoundEndTextAppendEvent"/>, so shift pay and objective rewards
+        ///     (ObjectivesSystem) are both done: the coin log gets them as one list.
+        /// </summary>
+        private void OnRoundEndMessage(RoundEndMessageEvent ev)
+        {
+            _adminGuard.RoundPayoutsDone(_gameTicker.RoundId);
+        }
+
+        /// <summary>
+        ///     Normally empty by now. If something broke the scoreboard after the payouts, they're still logged
+        ///     under the round they belong to, instead of being mixed into the next round's list.
+        /// </summary>
+        private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+        {
+            _adminGuard.RoundPayoutsDone(_gameTicker.RoundId);
+        }
+
+        private string? JobName(EntityUid mindId)
+        {
+            return _jobs.MindTryGetJobName(mindId, out var name) ? name : null;
+        }
+        // Reserve edit end: Reserve Red - AdminGuard
 
         private void OnRoundEndText(RoundEndTextAppendEvent ev)
         {
@@ -125,12 +155,14 @@ namespace Content.Goobstation.Server.ServerCurrency
                             {
                                 var balance = user.ReserveCoins;
                                 ShowPopup(originalSession, balance, balance + money);
+                                _adminGuard.RoundPayout(mind.OriginalOwnerUserId.Value, money, balance + money, JobName(mindContainer.Mind.Value), objective: false); // Reserve edit: Reserve Red - AdminGuard
                                 _ = user.ModifyBalance(_lenaApiManager.Wrapper, money, 0, comment: $"РљРѕРЅРµС† СЂР°СѓРЅРґР° #{roundId}");
                             }
                         }
                         else
                         {
-                            _currencyMan.AddCurrency(mind.OriginalOwnerUserId.Value, money);
+                            var after = _currencyMan.AddCurrency(mind.OriginalOwnerUserId.Value, money);
+                            _adminGuard.RoundPayout(mind.OriginalOwnerUserId.Value, money, after, JobName(mindContainer.Mind.Value), objective: false); // Reserve edit: Reserve Red - AdminGuard
                         }
                         // Reserve-LenaApi-End
                     }

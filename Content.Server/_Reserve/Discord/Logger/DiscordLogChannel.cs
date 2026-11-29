@@ -39,4 +39,10 @@ public enum DiscordLogChannel
     ///     Admin security: bot (security channel), otherwise the security webhook. No fallback, since it may contain IPs.
     /// </summary>
     AdminSecurity = 1 << 5,
+
+    /// <summary>
+    ///     Coin log: bot (coin channel, otherwise the admin logs channel, otherwise admin chat), otherwise the coin
+    ///     webhook, otherwise the admin logs webhook, otherwise the admin chat webhook.
+    /// </summary>
+    AdminCoins = 1 << 6,
 }

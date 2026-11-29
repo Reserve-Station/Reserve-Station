@@ -52,6 +52,8 @@ public sealed class AdminGuardTest
                 cfg.SetCVar(CCVars.AdminLogsDiscordChannelId, "not-a-channel-id");
                 cfg.SetCVar(CCVars.DiscordAdminSecurityWebhook, BrokenWebhook);
                 cfg.SetCVar(CCVars.AdminSecurityDiscordChannelId, "not-a-channel-id");
+                cfg.SetCVar(CCVars.DiscordAdminCoinWebhook, BrokenWebhook);
+                cfg.SetCVar(CCVars.AdminCoinDiscordChannelId, "not-a-channel-id");
             }
             else
             {
@@ -100,7 +102,15 @@ public sealed class AdminGuardTest
 
             guard.DiscordAccountLinked(player.UserId, 999999999999UL);
             guard.DiscordAccountUnlinked(null, 999999999999UL);
-            guard.CurrencyTransferred(player.UserId, new NetUserId(Guid.NewGuid()), "5 coins");
+            var other = new NetUserId(Guid.NewGuid());
+            guard.CurrencyTransferred(player.UserId, other, 5, 10, 5);
+            guard.AdminCurrencyChanged(other, AdminCurrencyAction.Set, 5, 50, actor);
+            guard.TokenBought(player.UserId, "Token", 500, 100);
+            guard.RoundPayout(player.UserId, 50, 150, "Captain", false);
+            guard.RoundPayout(player.UserId, 30, 180, null, true);
+            guard.RoundPayout(other, 30, 30, null, true);
+            guard.RoundPayoutsDone(1);
+            guard.RoundPayoutsDone(2); // Nothing left to send
 
             guard.PlayerKicked(actor, "reason", DiscordLogActor.Server);
             guard.PlayerFrozen(actor, AdminFreezeAction.Freeze, actor);

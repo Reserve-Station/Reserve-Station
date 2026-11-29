@@ -28,6 +28,7 @@ using Robust.Shared.Network;
 using Content.Shared.Roles;
 using Content.Server.Roles;
 using Content.Shared.Roles.Components; //Goobstation
+using Content.Server._Reserve.Discord.AdminGuard; // Reserve edit: Reserve Red - AdminGuard
 
 namespace Content.Server.Objectives;
 
@@ -45,6 +46,7 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
     [Dependency] private readonly SharedRoleSystem _roles = default!;
+    [Dependency] private readonly IAdminGuardManager _adminGuard = default!; // Reserve edit: Reserve Red - AdminGuard
 
     private IEnumerable<string>? _objectives;
 
@@ -295,7 +297,13 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
         }
 
         foreach (var (key, currency) in currencyStorage)
-            _currencyMan.AddCurrency(key, (int)Math.Round( currency * _goobcoinsServerMultiplier));
+        {
+            // Reserve edit start: Reserve Red - AdminGuard
+            var amount = (int) Math.Round(currency * _goobcoinsServerMultiplier);
+            var after = _currencyMan.AddCurrency(key, amount);
+            _adminGuard.RoundPayout(key, amount, after, null, objective: true);
+            // Reserve edit end: Reserve Red - AdminGuard
+        }
     }
 
     public EntityUid? GetRandomObjective(EntityUid mindId, MindComponent mind, ProtoId<WeightedRandomPrototype> objectiveGroupProto, float maxDifficulty)
