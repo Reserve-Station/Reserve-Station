@@ -1605,6 +1605,9 @@
     nameSegments:
     - NamesMonkey
     nameFormat: random-metadata-name-format-default
+  - type: Grammar # Reserve
+    attributes:
+      proper: true
   - type: Speech
     speechSounds: GoobMonkey # GoobStation
     speechVerb: Monkey
@@ -1654,6 +1657,9 @@
     nameSegments:
     - NamesMonkey
     nameFormat: random-metadata-name-format-default
+  - type: Grammar # Reserve
+    attributes:
+      proper: true
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-primate
   - type: Speech
@@ -1834,6 +1840,15 @@
   parent: MobBaseKobold
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
+  - type: NameIdentifier
+    group: null # Reserve
+  - type: RandomMetadata # Reserve
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar # Reserve
+    attributes:
+      proper: true
   - type: Clumsy
     gunShootFailDamage:
       types:
@@ -1851,6 +1866,15 @@
   parent: MobBaseKobold
   suffix: syndicate base
   components:
+  - type: NameIdentifier
+    group: null # Reserve
+  - type: RandomMetadata # Reserve
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar # Reserve
+    attributes:
+      proper: true
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -1885,6 +1909,8 @@
   id: MobGuidebookMonkey
   description: A hopefully helpful monkey whose only purpose in life is for you to click on. Does this count as having a monkey give you a tutorial?
   components:
+    - type: RandomMetadata # Reserve - keep the fixed name
+      nameSegments: null
     - type: GuidebookControlsTest
 
 - type: entity
@@ -3506,6 +3532,7 @@
   - type: Grammar
     attributes:
       gender: epicene
+      proper: true # Reserve
   - type: MobPrice
     price: 200
   - type: Tag
@@ -3515,6 +3542,8 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 4
+  - type: NameIdentifier
+    group: null # Reserve
   - type: RandomMetadata # Reserve
     nameSegments:
     - NamesCat
