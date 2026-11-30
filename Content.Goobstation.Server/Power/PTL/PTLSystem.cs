@@ -1,10 +1,4 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 IrisTheAmped <iristheamped@gmail.com>
-// SPDX-FileCopyrightText: 2025 SoundingExpert <204983230+SoundingExpert@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 john git <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 whateverusername0 <whateveremail>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Power.PTL;
 using Content.Server.Flash;
@@ -22,7 +16,6 @@ using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -31,24 +24,24 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Numerics;
 using System.Text;
+using Content.Shared.Power.Components;
 
 namespace Content.Goobstation.Server.Power.PTL;
 
 public sealed partial class PTLSystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly IGameTiming _time = default!;
-    [Dependency] private readonly IPrototypeManager _protMan = default!;
-    [Dependency] private readonly FlashSystem _flash = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly AudioSystem _aud = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] private GunSystem _gun = default!;
+    [Dependency] private IGameTiming _time = default!;
+    // [Dependency] private IPrototypeManager _protMan = default!; // Reserve edit: Fix warnings
+    [Dependency] private FlashSystem _flash = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private AudioSystem _aud = default!;
+    [Dependency] private EmagSystem _emag = default!;
 
-    [ValidatePrototypeId<StackPrototype>] private readonly string _stackCredits = "Credit";
-    [ValidatePrototypeId<TagPrototype>] private readonly string _tagScrewdriver = "Screwdriver";
-    [ValidatePrototypeId<TagPrototype>] private readonly string _tagMultitool = "Multitool";
+    private static readonly ProtoId<TagPrototype> _tagScrewdriver = "Screwdriver";
+    private static readonly ProtoId<TagPrototype> _tagMultitool = "Multitool";
 
     private readonly SoundPathSpecifier _soundKaching = new("/Audio/Effects/kaching.ogg");
     private readonly SoundPathSpecifier _soundSparks = new("/Audio/Effects/sparks4.ogg");
@@ -73,7 +66,14 @@ public sealed partial class PTLSystem : EntitySystem
 
         while (eqe.MoveNext(out var uid, out var ptl))
         {
-            if (!ptl.Active) continue;
+            if (_time.CurTime > ptl.RadDecayTimer)
+            {
+                ptl.RadDecayTimer = _time.CurTime + TimeSpan.FromSeconds(1);
+                DecayRad((uid, ptl));
+            }
+
+            if (!ptl.Active)
+                continue;
 
             if (_time.CurTime > ptl.NextShotAt)
             {
@@ -83,10 +83,17 @@ public sealed partial class PTLSystem : EntitySystem
         }
     }
 
+    private void DecayRad(Entity<PTLComponent> ent)
+    {
+        if (TryComp<RadiationSourceComponent>(ent, out var rad)
+            && rad.Intensity > 0)
+            rad.Intensity = MathF.Max(0, rad.Intensity - (rad.Intensity * 0.2f + 0.1f)); // Making sure the radition value doesn't go below
+    }
+
     private void Tick(Entity<PTLComponent> ent)
     {
         if (!TryComp<BatteryComponent>(ent, out var battery)
-        || battery.CurrentCharge < ent.Comp.MinShootPower)
+        || battery.LastCharge < ent.Comp.MinShootPower)
             return;
 
         Shoot((ent, ent.Comp, battery));
@@ -97,18 +104,19 @@ public sealed partial class PTLSystem : EntitySystem
     {
         var megajoule = 1e6;
 
-        var charge = ent.Comp2.CurrentCharge / megajoule;
-        // some random formula i found in bounty thread i popped it into desmos i think it looks good
-        var spesos = (int) (charge * 500 / (Math.Log(charge * 5) + 1));
+        // Measure battery before firing.
+        var chargeBefore = ent.Comp2.LastCharge;
+        if (chargeBefore <= 0)
+            return;
 
-        if (charge <= 0 || !double.IsFinite(spesos) || spesos < 0) return;
-
-        // scale damage from energy
-        if (TryComp<HitscanBatteryAmmoProviderComponent>(ent, out var hitscan))
+        // Configure consumption and damage based on planned energy use (capped).
+        if (TryComp<BatteryAmmoProviderComponent>(ent, out var hitscan))
         {
-            hitscan.FireCost = (float) (charge * megajoule);
-            var prot = _protMan.Index<HitscanPrototype>(hitscan.Prototype);
-            prot.Damage = ent.Comp1.BaseBeamDamage * charge * 2f;
+            var desiredFireCost = (float) Math.Min(chargeBefore, ent.Comp1.MaxEnergyPerShot);
+            if (desiredFireCost <= 0)
+                return;
+
+            hitscan.FireCost = desiredFireCost;
         }
 
         if (TryComp<GunComponent>(ent, out var gun))
@@ -124,25 +132,38 @@ public sealed partial class PTLSystem : EntitySystem
 
             var targetCoords = xform.Coordinates.Offset(directionInParentSpace);
 
-            _gun.AttemptShoot(ent, ent, gun, targetCoords);
+            _gun.AttemptShoot(ent, (ent, gun), targetCoords);
         }
 
-        // EVIL behavior......
-        if (charge >= ent.Comp1.PowerEvilThreshold)
-        {
-            var evil = (float) (charge / ent.Comp1.PowerEvilThreshold);
+        // Determine actual energy used.
+        var chargeAfter = ent.Comp2.LastCharge;
+        var energyUsed = Math.Max(0.0, chargeBefore - chargeAfter);
+        if (energyUsed <= 0)
+            return;
 
-            if (TryComp<RadiationSourceComponent>(ent, out var rad))
-                rad.Intensity = evil;
+        var usedMJ = energyUsed / megajoule;
+        // some random formula i found in bounty thread i popped it into desmos i think it looks good
+        var spesos = (int) (usedMJ * 500 / (Math.Log(usedMJ * 5) + 1));
 
-            _flash.FlashArea((ent, null), ent, evil, evil);
-        }
+        if (!double.IsFinite(spesos) || spesos < 0)
+            return;
+
+        // EVIL behavior based on energy actually used.
+        var evil = (float) (usedMJ * ent.Comp1.EvilMultiplier);
+
+        if (TryComp<RadiationSourceComponent>(ent, out var rad))
+            rad.Intensity = evil;
+
+        _flash.FlashArea(ent.Owner, ent, evil/2, TimeSpan.FromSeconds(evil / 2));
 
         ent.Comp1.SpesosHeld += spesos;
     }
 
     private void OnInteractHand(Entity<PTLComponent> ent, ref InteractHandEvent args)
     {
+        if (args.Handled)
+            return;
+
         ent.Comp.Active = !ent.Comp.Active;
         var enloc = ent.Comp.Active ? Loc.GetString("ptl-enabled") : Loc.GetString("ptl-disabled");
         var enabled = Loc.GetString("ptl-interact-enabled", ("enabled", enloc));
@@ -150,29 +171,39 @@ public sealed partial class PTLSystem : EntitySystem
         _aud.PlayPvs(_soundPower, args.User);
 
         Dirty(ent);
+        args.Handled = true;
     }
 
     private void OnAfterInteractUsing(Entity<PTLComponent> ent, ref AfterInteractUsingEvent args)
     {
+        if (args.Handled)
+            return;
+
         var held = args.Used;
 
         if (_tag.HasTag(held, _tagScrewdriver))
         {
-            var delay = ent.Comp.ShootDelay + 1;
+            var delay = ent.Comp.ShootDelay + ent.Comp.ShootDelayIncrement;
             if (delay > ent.Comp.ShootDelayThreshold.Max)
                 delay = ent.Comp.ShootDelayThreshold.Min;
             ent.Comp.ShootDelay = delay;
             _popup.PopupEntity(Loc.GetString("ptl-interact-screwdriver", ("delay", ent.Comp.ShootDelay)), ent);
             _aud.PlayPvs(_soundSparks, args.User);
+            args.Handled = true;
+            return;
         }
 
         if (_tag.HasTag(held, _tagMultitool))
         {
-            var stackPrototype = _protMan.Index<StackPrototype>(_stackCredits);
-            _stack.Spawn((int) ent.Comp.SpesosHeld, stackPrototype, Transform(args.User).Coordinates);
+            if (!Transform(ent).Anchored) // Check if Anchored.
+                return;
+            var spesos = Spawn("SpaceCash", Transform(args.User).Coordinates);
+            _stack.SetCount(spesos, (int) ent.Comp.SpesosHeld);
             ent.Comp.SpesosHeld = 0;
             _popup.PopupEntity(Loc.GetString("ptl-interact-spesos"), ent);
             _aud.PlayPvs(_soundKaching, args.User);
+            args.Handled = true;
+            return;
         }
 
         Dirty(ent);

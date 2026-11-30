@@ -1,10 +1,3 @@
-// SPDX-FileCopyrightText: 2025 August Eymann <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 BombasterDS <deniskaporoshok@gmail.com>
-// SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ilya246 <ilyukarno@gmail.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
@@ -21,16 +14,24 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Content.Server.Gravity;
+using Content.Goobstation.Common.CCVar;
+using Content.Shared.Chemistry.Reagent;
+using Robust.Shared.Configuration;
 
 namespace Content.Goobstation.Server.Footprints;
 
-public sealed class FootprintSystem : EntitySystem
+public sealed partial class FootprintSystem : EntitySystem
 {
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly SharedPuddleSystem _puddle = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SharedPuddleSystem _puddle = default!;
+    [Dependency] private GravitySystem _gravity = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IConfigurationManager _configuration = default!;
+
+    private EntityQuery<NoFootprintsComponent> _noFootprintsQuery = default!;
 
     public static readonly FixedPoint2 MaxFootprintVolumeOnTile = 50;
 
@@ -42,13 +43,17 @@ public sealed class FootprintSystem : EntitySystem
 
     public const string PuddleSolution = "puddle";
 
+    private float _minimumPuddleSize;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<FootprintComponent, FootprintCleanEvent>(OnFootprintClean);
-
         SubscribeLocalEvent<FootprintOwnerComponent, MoveEvent>(OnMove);
-
         SubscribeLocalEvent<PuddleComponent, MapInitEvent>(OnMapInit);
+
+        _noFootprintsQuery = GetEntityQuery<NoFootprintsComponent>();
+
+        Subs.CVar(_configuration, GoobCVars.MinimumPuddleSizeForFootprints, value => _minimumPuddleSize = value, true);
     }
 
     private void OnFootprintClean(Entity<FootprintComponent> entity, ref FootprintCleanEvent e)
@@ -58,10 +63,10 @@ public sealed class FootprintSystem : EntitySystem
 
     private void OnMove(Entity<FootprintOwnerComponent> entity, ref MoveEvent e)
     {
-        if (!e.OldPosition.IsValid(EntityManager))
+        if (_noFootprintsQuery.HasComp(entity))
             return;
 
-        if (!e.NewPosition.IsValid(EntityManager))
+        if (_gravity.IsWeightless(entity.Owner) || !e.OldPosition.IsValid(EntityManager) || !e.NewPosition.IsValid(EntityManager))
             return;
 
         var oldPosition = _transform.ToMapCoordinates(e.OldPosition).Position;
@@ -69,14 +74,18 @@ public sealed class FootprintSystem : EntitySystem
 
         entity.Comp.Distance += Vector2.Distance(newPosition, oldPosition);
 
-        var standing = TryComp<StandingStateComponent>(entity, out var standingState) && standingState.CurrentState == StandingState.Standing;
-
+        var standing = TryComp<StandingStateComponent>(entity, out var standingState) && standingState.Standing;
         var requiredDistance = standing ? entity.Comp.FootDistance : entity.Comp.BodyDistance;
 
         if (entity.Comp.Distance < requiredDistance)
             return;
 
         entity.Comp.Distance -= requiredDistance;
+
+        var attemptEv = new FootprintLeaveAttemptEvent(entity.Owner);
+        RaiseLocalEvent(ref attemptEv);
+        if (attemptEv.Cancelled)
+            return;
 
         var transform = Transform(entity);
 
@@ -123,7 +132,7 @@ public sealed class FootprintSystem : EntitySystem
 
         var puddleSolSol = puddleSolution.Value.Comp.Solution;
         // don't transfer reagents that don't stick to skin to our footsteps
-        var nonStickProtos = new List<string>(); // has to be string or it dies
+        var nonStickProtos = new List<ProtoId<ReagentPrototype>>();
         foreach (var (proto, amt) in puddleSolSol.GetReagentPrototypes(_prototype))
         {
             if (!proto.SticksToSkin)
@@ -132,6 +141,14 @@ public sealed class FootprintSystem : EntitySystem
         var addBack = puddleSolSol.SplitSolutionWithOnly(puddleSolSol.Volume, nonStickProtos.ToArray());
 
         _solution.TryTransferSolution(puddleSolution.Value, solution.Value.Comp.Solution, GetFootprintVolume(entity, solution.Value));
+
+        // only make footprints if a puddle contains enough of a reagent that can form footprints
+        if (puddleSolSol.Volume < _minimumPuddleSize)
+        {
+            // add back whatever we temporarily took out
+            puddleSolSol.AddSolution(addBack, _prototype);
+            return false;
+        }
 
         _solution.TryTransferSolution(solution.Value, puddleSolSol, FixedPoint2.Max(0, (standing ? entity.Comp.MaxFootVolume : entity.Comp.MaxBodyVolume) - solution.Value.Comp.Solution.Volume));
 
@@ -151,7 +168,14 @@ public sealed class FootprintSystem : EntitySystem
         var volume = standing ? GetFootprintVolume(entity, solution.Value) : GetBodyprintVolume(entity, solution.Value);
 
         if (volume < entity.Comp.MinFootprintVolume)
+        {
+            // Goobstation start
+            // after footprints stop, some of the solution remains forever which causes some unexpected behavior
+            // removing all solution once footprints stop helps resolve this issue, the amount of reagent lost is negligible
+            _solution.RemoveAllSolution(solution.Value);
+            // Goobstation end
             return;
+        }
 
         if (!TryGetAnchoredEntity<FootprintComponent>(grid, tile, out var footprint))
         {

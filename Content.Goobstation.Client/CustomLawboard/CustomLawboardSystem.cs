@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: 2025 Goob Station Contributors
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Goobstation.Shared.CustomLawboard;
+
+namespace Content.Goobstation.Client.CustomLawboard;
+
+public sealed partial class CustomLawboardSystem : SharedCustomLawboardSystem
+{
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+
+    protected override void DirtyUI(EntityUid uid, CustomLawboardComponent? customLawboard, UserInterfaceComponent? ui = null)
+    {
+        if (_ui.TryGetOpenUi<CustomLawboardBoundInterface>(uid, CustomLawboardUiKey.Key, out var bui))
+        {
+            bui.Update();
+        }
+    }
+}

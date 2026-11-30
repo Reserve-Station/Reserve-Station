@@ -6,29 +6,28 @@
 // SPDX-FileCopyrightText: 2021 Visne <39844191+Visne@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2021 mirrorcult <notzombiedude@gmail.com>
 // SPDX-FileCopyrightText: 2022 Flipp Syder <76629141+vulppine@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 Javier Guardia Fernández <DrSmugleaf@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2022 Moony <moonheart08@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2022 Veritius <veritiusgaming@gmail.com>
-// SPDX-FileCopyrightText: 2022 metalgearsloth <comedian_vs_clown@hotmail.com>
 // SPDX-FileCopyrightText: 2022 mirrorcult <lunarautomaton6@gmail.com>
 // SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
 // SPDX-FileCopyrightText: 2024 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 ElectroJr <leonsfriedrich@gmail.com>
-// SPDX-FileCopyrightText: 2024 Firewatch <54725557+musicmanvr@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2024 Kara <lunarautomaton6@gmail.com>
 // SPDX-FileCopyrightText: 2024 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2024 LordCarve <27449516+LordCarve@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Mr. 27 <45323883+Dutch-VanDerLinde@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Mr. 27 <koolthunder019@gmail.com>
 // SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers@gmail.com>
 // SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
 // SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2024 nikthechampiongr <32041239+nikthechampiongr@users.noreply.github.com>
 // SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Kirill <kirill@example.com>
+// SPDX-FileCopyrightText: 2025 RedFoxIV <38788538+RedFoxIV@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
+// SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 YotaXP <yotaxp@gmail.com>
+// SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -37,15 +36,18 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
+using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Preferences;
+using Content.Shared.Preferences.Loadouts;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+
 
 namespace Content.Server.Preferences.Managers
 {
@@ -62,7 +64,7 @@ namespace Content.Server.Preferences.Managers
         [Dependency] private readonly IDependencyCollection _dependencies = default!;
         [Dependency] private readonly ILogManager _log = default!;
         [Dependency] private readonly UserDbDataManager _userDb = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private readonly IPrototypeManager _protos = default!;
 
         // Cache player prefs on the server so we don't need as much async hell related to them.
         private readonly Dictionary<NetUserId, PlayerPrefData> _cachedPlayerPrefs =
@@ -89,7 +91,7 @@ namespace Content.Server.Preferences.Managers
 
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
-                Logger.WarningS("prefs", $"User {userId} tried to modify preferences before they loaded.");
+                _sawmill.Error($"User {userId} tried to modify preferences before they loaded.");
                 return;
             }
 
@@ -106,7 +108,7 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, index, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = curPrefs.WithSlot(index); // WWDP EDIT
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
@@ -146,7 +148,10 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = curPrefs.WithCharacters(profiles).WithSlot(slot); // WWDP EDIT
+            // Reserve edit: update enriched spawn prefs; done before DB save so there is no window
+            // where SpawnPrefs lags behind Prefs.
+            prefsData.SpawnPrefs = CreateSpawnPrefs(session, prefsData.Prefs);
 
             if (ShouldStorePrefs(session.Channel.AuthType))
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
@@ -161,7 +166,7 @@ namespace Content.Server.Preferences.Managers
             }
 
             var curPrefs = prefsData.Prefs!;
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, favorites);
+            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.CustomGhost, favorites); // Reserve edit - Upstream 2408
 
             var session = _playerManager.GetSessionById(userId);
             if (ShouldStorePrefs(session.Channel.AuthType))
@@ -175,7 +180,7 @@ namespace Content.Server.Preferences.Managers
 
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
-                Logger.WarningS("prefs", $"User {userId} tried to modify preferences before they loaded.");
+                _sawmill.Warning($"User {userId} tried to modify preferences before they loaded.");
                 return;
             }
 
@@ -191,8 +196,7 @@ namespace Content.Server.Preferences.Managers
             int? nextSlot = null;
             if (curPrefs.SelectedCharacterIndex == slot)
             {
-                // That ! on the end is because Rider doesn't like .NET 5.
-                var (ns, profile) = curPrefs.Characters.FirstOrDefault(p => p.Key != message.Slot)!;
+                var (ns, profile) = curPrefs.Characters.FirstOrDefault(p => p.Key != message.Slot);
                 if (profile == null)
                 {
                     // Only slot left, can't delete.
@@ -205,18 +209,20 @@ namespace Content.Server.Preferences.Managers
             var arr = new Dictionary<int, ICharacterProfile>(curPrefs.Characters);
             arr.Remove(slot);
 
-            prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            prefsData.Prefs = curPrefs.WithCharacters(arr).WithSlot(nextSlot ?? curPrefs.SelectedCharacterIndex); // WWDP EDIT
 
-            if (ShouldStorePrefs(message.MsgChannel.AuthType))
+            if (!ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                if (nextSlot != null)
-                {
-                    await _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value);
-                }
-                else
-                {
-                    await _db.SaveCharacterSlotAsync(userId, null, slot);
-                }
+                return;
+            }
+
+            if (nextSlot != null)
+            {
+                await _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value);
+            }
+            else
+            {
+                await _db.SaveCharacterSlotAsync(userId, null, slot);
             }
         }
 
@@ -233,7 +239,7 @@ namespace Content.Server.Preferences.Managers
             var validatedSet = new HashSet<ProtoId<ConstructionPrototype>>();
             foreach (var favorite in message.Favorites)
             {
-                if (_prototypeManager.HasIndex(favorite))
+                if (_protos.HasIndex(favorite))
                     validatedSet.Add(favorite);
             }
 
@@ -246,7 +252,7 @@ namespace Content.Server.Preferences.Managers
             }
 
             var curPrefs = prefsData.Prefs!;
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, validatedList);
+            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.CustomGhost, validatedList); // Reserve edit - Upstream 2408
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
@@ -265,7 +271,7 @@ namespace Content.Server.Preferences.Managers
                     PrefsLoaded = true,
                     Prefs = new PlayerPreferences(
                         new[] { new KeyValuePair<int, ICharacterProfile>(0, HumanoidCharacterProfile.Random()) },
-                        0, Color.Transparent, [])
+                        0, Color.Transparent, new ProtoId<CustomGhostPrototype>("default"), []) // WWDP EDIT
                 };
 
                 _cachedPlayerPrefs[session.UserId] = prefsData;
@@ -294,6 +300,8 @@ namespace Content.Server.Preferences.Managers
             var prefsData = _cachedPlayerPrefs[session.UserId];
             DebugTools.Assert(prefsData.Prefs != null);
             prefsData.Prefs = SanitizePreferences(session, prefsData.Prefs, _dependencies);
+            // Reserve edit: separate enriched prefs used only for spawning, so canonical prefs stay unmodified.
+            prefsData.SpawnPrefs = CreateSpawnPrefs(session, prefsData.Prefs);
 
             prefsData.PrefsLoaded = true;
 
@@ -306,6 +314,18 @@ namespace Content.Server.Preferences.Managers
             _netManager.ServerSendMessage(msg, session.Channel);
         }
 
+        public void SanitizeData(ICommonSession session)
+        {
+            // This is a separate step from the actual database load.
+            // Sanitizing preferences requires play time info due to loadouts.
+            // And play time info is loaded concurrently from the DB with preferences.
+            var data = _cachedPlayerPrefs[session.UserId];
+            DebugTools.Assert(data.Prefs != null);
+            data.Prefs = SanitizePreferences(session, data.Prefs, _dependencies);
+            data.SpawnPrefs = CreateSpawnPrefs(session, data.Prefs);
+            _sawmill.Debug("here");
+        }
+
         public void OnClientDisconnected(ICommonSession session)
         {
             _cachedPlayerPrefs.Remove(session.UserId);
@@ -315,7 +335,6 @@ namespace Content.Server.Preferences.Managers
         {
             return _cachedPlayerPrefs.ContainsKey(session.UserId);
         }
-
 
         /// <summary>
         /// Tries to get the preferences from the cache
@@ -338,6 +357,7 @@ namespace Content.Server.Preferences.Managers
 
         /// <summary>
         /// Retrieves preferences for the given username from storage.
+        /// Creates and saves default preferences if they are not found, then returns them.
         /// </summary>
         public PlayerPreferences GetPreferences(NetUserId userId)
         {
@@ -352,6 +372,7 @@ namespace Content.Server.Preferences.Managers
 
         /// <summary>
         /// Retrieves preferences for the given username from storage or returns null.
+        /// Creates and saves default preferences if they are not found, then returns them.
         /// </summary>
         public PlayerPreferences? GetPreferencesOrNull(NetUserId? userId)
         {
@@ -368,21 +389,73 @@ namespace Content.Server.Preferences.Managers
             var prefs = await _db.GetPlayerPreferencesAsync(userId, cancel);
             if (prefs is null)
             {
-                return await _db.InitPrefsAsync(userId, HumanoidCharacterProfile.Random(), cancel);
+                var speciesToBlacklist =
+                    new HashSet<string>(_cfg.GetCVar(CCVars.ICNewAccountSpeciesBlacklist).Split(","));
+                return await _db.InitPrefsAsync(userId, HumanoidCharacterProfile.Random(speciesToBlacklist), cancel);
             }
 
             return prefs;
         }
 
-        private PlayerPreferences SanitizePreferences(ICommonSession session, PlayerPreferences prefs, IDependencyCollection collection)
+        private PlayerPreferences SanitizePreferences(ICommonSession session, PlayerPreferences prefs,
+            IDependencyCollection collection)
         {
             // Clean up preferences in case of changes to the game,
             // such as removed jobs still being selected.
+            // WWDP EDIT START
+            return new PlayerPreferences(prefs.Characters.Select(p => new KeyValuePair<int, ICharacterProfile>(p.Key,
+                    p.Value.Validated(session, collection))), prefs.SelectedCharacterIndex, prefs.AdminOOCColor,
+                    _protos.TryIndex<CustomGhostPrototype>(prefs.CustomGhost, out var ghostProto) && ghostProto.CanUse(session) ? prefs.CustomGhost : new ProtoId<CustomGhostPrototype>("default"),
+                    prefs.ConstructionFavorites);
+            // WWDP EDIT END
+        }
 
-            return new PlayerPreferences(prefs.Characters.Select(p =>
+        // Reserve edit: returns an enriched copy of prefs where every RoleLoadoutPrototype is represented,
+        // even for roles the player has never explicitly saved.  This lets session-dependent loadout
+        // effects (e.g. CkeyRequirementLoadoutEffect) be evaluated with a real session rather than the
+        // null session that SpawnPlayerMob uses for profiles not yet in _loadouts.
+        // Only used for spawning; canonical prefs are never modified.
+        private PlayerPreferences CreateSpawnPrefs(ICommonSession session, PlayerPreferences prefs)
+        {
+            var enriched = prefs.Characters.Select(p =>
             {
-                return new KeyValuePair<int, ICharacterProfile>(p.Key, p.Value.Validated(session, collection));
-            }), prefs.SelectedCharacterIndex, prefs.AdminOOCColor, prefs.ConstructionFavorites);
+                if (p.Value is not HumanoidCharacterProfile hp)
+                    return p;
+                var copy = hp.Clone();
+                EnsureMissingRoleLoadouts(copy, session);
+                return new KeyValuePair<int, ICharacterProfile>(p.Key, copy);
+            });
+            return new PlayerPreferences(enriched, prefs.SelectedCharacterIndex, prefs.AdminOOCColor,
+                prefs.CustomGhost, prefs.ConstructionFavorites);
+        }
+
+        // Reserve edit: returns prefs enriched with all role loadouts for spawning.
+        public PlayerPreferences GetSpawnPreferences(NetUserId userId)
+        {
+            if (_cachedPlayerPrefs.TryGetValue(userId, out var data) && data.SpawnPrefs != null)
+                return data.SpawnPrefs;
+            return GetPreferences(userId);
+        }
+
+        // Reserve edit: ensures that all RoleLoadoutPrototypes are represented in the server-side
+        // profile cache, even for roles the player has never explicitly saved. This allows
+        // session-dependent effects (e.g. CkeyRequirementLoadoutEffect) to be evaluated with a
+        // real session rather than the null session used in SpawnPlayerMob's SetDefault path.
+        // Only roles that actually produce items (minLimit > 0 groups with valid loadouts) are added
+        // to avoid inflating the profile unnecessarily.
+        private void EnsureMissingRoleLoadouts(HumanoidCharacterProfile profile, ICommonSession session)
+        {
+            foreach (var roleProto in _protos.EnumeratePrototypes<RoleLoadoutPrototype>())
+            {
+                if (profile.Loadouts.ContainsKey(roleProto.ID))
+                    continue;
+
+                var roleLoadout = new RoleLoadout(roleProto.ID);
+                roleLoadout.EnsureValid(profile, session, _dependencies);
+
+                if (roleLoadout.SelectedLoadouts.Values.Any(v => v.Count > 0))
+                    profile.SetLoadout(roleLoadout);
+            }
         }
 
         public IEnumerable<KeyValuePair<NetUserId, ICharacterProfile>> GetSelectedProfilesForPlayers(
@@ -403,6 +476,8 @@ namespace Content.Server.Preferences.Managers
         {
             public bool PrefsLoaded;
             public PlayerPreferences? Prefs;
+            // Reserve edit: enriched copy of Prefs with all role loadouts populated, used only for spawning.
+            public PlayerPreferences? SpawnPrefs;
         }
 
         void IPostInjectInit.PostInject()

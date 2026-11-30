@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: loadoutEffectGroup
@@ -19,3 +16,21 @@
     proto: MasterBotanist
   equipment:
     head: ClothingHeadHatBeretSeniorBotanist
+
+- type: loadout
+  id: BotanistEnvirosuit
+  equipment:
+    jumpsuit: ClothingUniformEnvirosuitHydroponics
+  effects:
+  - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
+    species:
+    - Plasmaman
+
+- type: loadout
+  id: BotanistEnvirohelm
+  equipment:
+    head: ClothingHeadEnvirohelmHydroponics
+  effects:
+  - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
+    species:
+    - Plasmaman

@@ -1,5 +1,6 @@
 ### Gravity Generator
 
+
 ## UI
 
 gravity-generator-window-title = Генератор гравитации
@@ -28,3 +29,5 @@ gravity-generator-window-power-label = { $draw } / { $max } Вт
 
 gravity-generator-window-eta-none = Н/Д
 gravity-generator-window-eta-value = { TOSTRING($left, "m\\:ss") }
+
+gravity-generator-unanchoring-failed = Невозможно открепить активный генератор гравитации.

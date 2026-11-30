@@ -1,12 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2022 Veritius <veritiusgaming@gmail.com>
-// SPDX-FileCopyrightText: 2022 ike709 <ike709@github.com>
-// SPDX-FileCopyrightText: 2022 ike709 <ike709@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 faint <46868845+ficcialfaint@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 themias <89101928+themias@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Robust.Shared.GameStates;
@@ -23,7 +14,7 @@ namespace Content.Shared.Forensics.Components // Goob/Einstein Engins - Shared F
         public HashSet<string> Fibers = new();
 
         [DataField, AutoNetworkedField] // Einstein Engines - Network that shit
-        public HashSet<string> DNAs = new();
+        public HashSet<(string, TimeSpan)> DNAs = new(); // Goobstation
 
         [DataField, AutoNetworkedField] // Einstein Engines - Scent Tracking
         public string Scent = String.Empty;

@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Conchelle <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -12,47 +9,31 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Shared.MisandryBox.Smites;
 
-public sealed class ThunderstrikeSystem : EntitySystem
+public sealed partial class ThunderstrikeSystem : EntitySystem
 {
-    [Dependency] private readonly IFullScreenImageJumpscare _jumpscare = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPointLightSystem _light = default!;
-    [Dependency] private readonly SharedElectrocutionSystem _elect = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IFullScreenImageJumpscare _jumpscare = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private IRobustRandom _random = default!;  // Reserve edit: Better thunderstrike (#280)
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private SharedElectrocutionSystem _elect = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private const string Sound = "/Audio/_Goobstation/Effects/Smites/Thunderstrike/thunderstrike.ogg";
     private const string God = "/Textures/_Goobstation/MisandryBox/For he does not need no fucking rsi.png";
 
-    private readonly Dictionary<EntityUid, TimeSpan> _pending = new();
-    private float _accumulator;
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-
-        if (_pending.Count == 0)
-            return;
-
-        _accumulator += frameTime;
-        for (var i = _pending.Count - 1; i >= 0; i--)
-        {
-            var (entity, expiryTime) = _pending.ElementAt(i);
-
-            if (!(_accumulator >= expiryTime.TotalSeconds))
-                continue;
-
-            _pending.Remove(entity);
-            Del(entity);
-        }
     }
 
     // efcc go get u alaye...
-    public void Smite(EntityUid mumu, bool kill = true, TransformComponent? transform = null)
+    public void Smite(EntityUid mumu, bool kill = true, TransformComponent? transform = null, string ltg = God)
     {
         if (!Resolve(mumu, ref transform))
             return;
@@ -64,7 +45,7 @@ public sealed class ThunderstrikeSystem : EntitySystem
         if (!kill || !_player.TryGetSessionByEntity(mumu, out var sesh))
             return;
 
-        var text = new SpriteSpecifier.Texture(new ResPath(God));
+        var text = new SpriteSpecifier.Texture(new ResPath(ltg));
         _jumpscare.Jumpscare(text, sesh);
 
         QueueDel(mumu);
@@ -72,17 +53,13 @@ public sealed class ThunderstrikeSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("admin-smite-turned-ash-other", ("name", mumu)), mumu, PopupType.LargeCaution);
     }
 
-    public void CreateLighting(EntityCoordinates coordinates, int energy = 125, int radius = 15)
+    public void CreateLighting(EntityCoordinates coordinates)
     {
-        var ent = Spawn(null, coordinates);
-        var comp = _light.EnsureLight(ent);
-        _light.SetColor(ent, new Color(255, 255, 255), comp);
-        _light.SetEnergy(ent, energy, comp);
-        _light.SetRadius(ent, radius, comp);
+        var randomInt = _random.Next(1, 3); // two variants of lightning
+        var coords = new EntityCoordinates(coordinates.EntityId, coordinates.Position.X + 0.5f, coordinates.Position.Y + 1.5f);
+        var ent = Spawn($"EffectLightning{randomInt}", coords);
 
         var sound = new SoundPathSpecifier(Sound);
         _audio.PlayPvs(sound, coordinates, AudioParams.Default.WithVolume(150f));
-
-        _pending[ent] = TimeSpan.FromSeconds(_accumulator + 0.125);
     }
 }

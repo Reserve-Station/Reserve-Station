@@ -1,13 +1,4 @@
 <!--
-SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-SPDX-FileCopyrightText: 2024 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 John Willis <143434770+CerberusWolfie@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Kira Gbedan <161087999+Verbalase@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Piras314 <92357316+Piras314@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 basic pack <159909786+packmore@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
@@ -43,7 +34,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Please note that a ban on the low roleplay servers may result in a ban on the medium roleplay servers, and vice versa.
 
 
-  - [textlink="1. Rolplay" link="RuleR1"]
+  - [textlink="1. Roleplay" link="RuleR1"]
   - [textlink="2. Escalation" link="RuleR2"]
   - [textlink="3. Chain of Command" link="RuleR3"]
   - [textlink="4. Do not metagame, obey the Metashield" link="RuleR4"]
@@ -56,7 +47,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - [textlink="11. Roleplay and Repetition" link="RuleR11"]
   - [textlink="12. Blueshield Rules" link="RuleR12"]
   - [textlink="13. Nanotrasen Representative Rules" link="RuleR13"]
-  - [textlink="13. Death Amnesia(NLR)" link="RuleR14"]
+  - [textlink="14. Death Amnesia (NLR)" link="RuleR14"]
+  - [textlink="15. End of Round Griefing (MRP Only)" link="RuleR15"]
+  - [textlink="16. Atmospherics Technician" link="RuleR16"]
 
   ## SILICON RULES
   You are only silicon if the game clearly and explicitly tells you that you are a silicon. For players who are silicons, these Silicon Rules override all roleplay rules if there is any conflict. Silicon Rules do not override core rules.

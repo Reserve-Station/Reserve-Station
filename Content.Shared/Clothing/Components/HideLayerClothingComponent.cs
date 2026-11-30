@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Humanoid;
@@ -28,6 +25,12 @@ public sealed partial class HideLayerClothingComponent : Component
     /// </summary>
     [DataField]
     public Dictionary<HumanoidVisualLayers, SlotFlags> Layers = new();
+
+    /// <summary>
+    /// EE Plasmeme Change: The clothing layers to hide.
+    /// </summary>
+    [DataField]
+    public HashSet<string>? ClothingSlots = new();
 
     /// <summary>
     /// If true, the layer will only hide when the item is in a toggled state (e.g. masks)

@@ -1,4 +1,5 @@
-ent-CrateNPCGondola = ящик с гондолой
+ent-CrateNPCGondola = { ent-CrateLivestock } с гондолой
     .desc = Ящик с гондолой.
-ent-CrateNPCLootbug = ящик с лутбагами
-    .desc = Ящик с четыремя лутабгами.
+ent-CrateNPCLootbug = { ent-CrateLivestock } с жуками-сборщиками
+    .desc = Ящик с четырьмя жуками-сборщиками.
+    .suffix = { ent-MobLootbug.suffix }

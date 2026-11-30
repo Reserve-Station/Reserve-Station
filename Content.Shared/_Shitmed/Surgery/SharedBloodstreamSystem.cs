@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitmed.CCVar;
@@ -14,61 +10,68 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Popups;
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
-using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
-using System.Linq;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
+using Content.Shared.Body.Components;
 
-namespace Content.Shared._Shitmed.Medical.Surgery;
+// ReSharper disable once CheckNamespace
+namespace Content.Shared.Body.Systems;
 
 [UsedImplicitly]
-public abstract class SharedBloodstreamSystem : EntitySystem
+public abstract partial class SharedBloodstreamSystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly WoundSystem _wound = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!;
 
-    public override void Initialize()
+    private void InitializeWounds()
     {
-        base.Initialize();
-
         SubscribeLocalEvent<BleedInflicterComponent, WoundSeverityPointChangedEvent>(OnBleedInflicterSeverityUpdate);
         SubscribeLocalEvent<BleedRemoverComponent, WoundSeverityPointChangedEvent>(OnBleedRemoverSeverityUpdate);
         SubscribeLocalEvent<BleedInflicterComponent, WoundHealAttemptEvent>(OnWoundHealAttempt);
         SubscribeLocalEvent<BleedInflicterComponent, WoundAddedEvent>(OnWoundAdded);
     }
 
-    public override void Update(float frameTime)
+    private static readonly TimeSpan WoundBleedUpdateInterval = TimeSpan.FromSeconds(1);
+    private TimeSpan _nextWoundBleedUpdate;
+
+    private void UpdateWounds(float frameTime)
     {
-        base.Update(frameTime);
+        if (_timing.CurTime < _nextWoundBleedUpdate)
+            return;
+
+        _nextWoundBleedUpdate = _timing.CurTime + WoundBleedUpdateInterval;
 
         var bleedsQuery = EntityQueryEnumerator<BleedInflicterComponent>();
         while (bleedsQuery.MoveNext(out var ent, out var bleeds))
         {
             var canBleed = CanWoundBleed(ent, bleeds) && bleeds.BleedingAmount > 0;
             if (canBleed != bleeds.IsBleeding)
+            {
+                bleeds.IsBleeding = canBleed;
                 Dirty(ent, bleeds);
+            }
 
-            bleeds.IsBleeding = canBleed;
-
-            if (!bleeds.IsBleeding)
+            if (!bleeds.IsBleeding || bleeds.Scaling >= bleeds.ScalingLimit)
                 continue;
 
-            var totalTime = bleeds.ScalingFinishesAt - bleeds.ScalingStartsAt;
-            var currentTime = bleeds.ScalingFinishesAt - _gameTiming.CurTime;
-
-            if (totalTime <= currentTime || bleeds.ScalingLimit >= bleeds.Scaling)
+            var start = bleeds.ScalingStartsAt;
+            var end = bleeds.ScalingFinishesAt;
+            if (end <= start)
                 continue;
 
-            var newBleeds = FixedPoint2.Clamp(
-                (totalTime / currentTime) / (bleeds.ScalingLimit - bleeds.Scaling),
-                0,
-                bleeds.ScalingLimit);
+            var progress = (_timing.CurTime - start).TotalSeconds / (end - start).TotalSeconds;
+            if (progress <= 0)
+                continue;
 
-            bleeds.Scaling = newBleeds;
+            var target = FixedPoint2.New(1) + (bleeds.ScalingLimit - 1) * FixedPoint2.New(Math.Min(progress, 1.0));
+            var newScaling = FixedPoint2.Clamp(target, bleeds.Scaling, bleeds.ScalingLimit);
+            if (newScaling == bleeds.Scaling)
+                continue;
+
+            bleeds.Scaling = newScaling;
             Dirty(ent, bleeds);
         }
     }
@@ -281,13 +284,11 @@ public abstract class SharedBloodstreamSystem : EntitySystem
         component.BleedingAmountRaw = args.Component.WoundSeverityPoint * _cfg.GetCVar(SurgeryCVars.BleedingSeverityTrade);
 
         var formula = (float) (args.Component.WoundSeverityPoint / _cfg.GetCVar(SurgeryCVars.BleedsScalingTime) * component.ScalingSpeed);
-        component.ScalingFinishesAt = _gameTiming.CurTime + TimeSpan.FromSeconds(formula);
-        component.ScalingStartsAt = _gameTiming.CurTime;
+        component.ScalingFinishesAt = _timing.CurTime + TimeSpan.FromSeconds(formula);
+        component.ScalingStartsAt = _timing.CurTime;
         component.IsBleeding = true;
 
         Dirty(uid, component);
-
-        TryModifyBleedAmount(uid, component.BleedingAmountRaw.Float());
     }
 
     private void OnWoundHealAttempt(EntityUid uid, BleedInflicterComponent component, ref WoundHealAttemptEvent args)
@@ -307,24 +308,27 @@ public abstract class SharedBloodstreamSystem : EntitySystem
             || !TryComp<WoundableComponent>(args.Component.HoldingWoundable, out var woundable)
             || !woundable.CanBleed
             || args.NewSeverity < component.SeverityThreshold
-            || args.NewSeverity < args.OldSeverity)
+            || args.NewSeverity <= args.OldSeverity)
             return;
 
-        var oldBleedsAmount = args.OldSeverity * _cfg.GetCVar(SurgeryCVars.BleedingSeverityTrade);
         component.BleedingAmountRaw = args.NewSeverity * _cfg.GetCVar(SurgeryCVars.BleedingSeverityTrade);
 
-        var severityPenalty = component.BleedingAmountRaw - oldBleedsAmount / _cfg.GetCVar(SurgeryCVars.BleedsScalingTime);
-        component.SeverityPenalty += severityPenalty;
-
         var formula = (float) (args.NewSeverity / _cfg.GetCVar(SurgeryCVars.BleedsScalingTime) * component.ScalingSpeed);
-        component.ScalingFinishesAt = _gameTiming.CurTime + TimeSpan.FromSeconds(formula);
-        component.ScalingStartsAt = _gameTiming.CurTime;
+        component.ScalingFinishesAt = _timing.CurTime + TimeSpan.FromSeconds(formula);
+        component.ScalingStartsAt = _timing.CurTime;
 
         if (!component.IsBleeding)
         {
             component.ScalingLimit += 0.6;
             component.IsBleeding = true;
             // When bleeding is reopened, the severity is increased
+        }
+
+        // dummy fix as me and pretty much nobody else currently knows HOW EXACTLY was is supposed to work, womp womp
+        // seems to work fine though so why not
+        if (component.BleedingAmountRaw > 0) // Goobstation
+        {
+            component.Scaling = 1;
         }
 
         Dirty(uid, component);
@@ -350,8 +354,19 @@ public abstract class SharedBloodstreamSystem : EntitySystem
             return;
 
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/Effects/lightburn.ogg"), bodyPart.Body.Value);
-        _popupSystem.PopupEntity(Loc.GetString("bloodstream-component-wounds-cauterized"), bodyPart.Body.Value,
-            bodyPart.Body.Value, PopupType.Medium);
+        _popup.PopupPredicted(Loc.GetString("bloodstream-component-wounds-cauterized"),
+            bodyPart.Body.Value,
+            bodyPart.Body.Value,
+            PopupType.Medium);
     }
-    public abstract bool TryModifyBleedAmount(EntityUid uid, float bleedAmount);
+
+    // begin Goobstation: port EE height/width sliders
+    public void SetBloodMaxVolume(Entity<BloodstreamComponent?> ent, FixedPoint2 volume)
+    {
+        if (!Resolve(ent.Owner, ref ent.Comp))
+            return;
+
+        ent.Comp.BloodReferenceSolution.Volume = volume;
+    }
+    // end Goobstation: port EE height/width sliders
 }

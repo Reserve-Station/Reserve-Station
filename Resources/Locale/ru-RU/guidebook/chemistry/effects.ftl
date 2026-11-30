@@ -83,20 +83,17 @@ reagent-effect-guidebook-status-effect =
             { $chance ->
                 [1] Вызывает
                *[other] вызывают
-            } { LOC($key) } по крайней мере { NATURALFIXED($time, 3) } { MANY("second", $time) } { $refresh ->
-                [false] с
-               *[true] без
-            } накопление
+            } { LOC($key) } по крайней мере на { NATURALFIXED($time, 3) } { MANY("second", $time) } с накоплением
        *[set]
             { $chance ->
                 [1] Вызывает
                *[other] вызывают
-            } { LOC($key) } минимум на { NATURALFIXED($time, 3) }, эффект не накапливается
+            } { LOC($key) } по крайней мере на { NATURALFIXED($time, 3) } { MANY("second", $time) } без накопления
         [remove]
             { $chance ->
                 [1] Удаляет
                *[other] удаляют
-            } { NATURALFIXED($time, 3) } от { LOC($key) }
+            } { NATURALFIXED($time, 3) } { MANY("second", $time) } от { LOC($key) }
     }
 reagent-effect-guidebook-activate-artifact =
     { $chance ->
@@ -389,7 +386,73 @@ reagent-effect-guidebook-add-to-chemicals =
                 [1] добавить
                *[-1] удалить
             }
-    } { NATURALFIXED($amount, 2) }u of { $reagent } { $deltasign ->
-        [1] to
+    } { NATURALFIXED($amount, 2) }u от { $reagent } { $deltasign ->
+        [1] к
        *[-1] от
     } решение
+
+reagent-effect-guidebook-artifact-durability-restore = Восстанавливает { $restored } прочности в активных узлах инопланетного артефакта.
+
+reagent-effect-guidebook-artifact-unlock =
+    { $chance ->
+        [1] Помогает
+       *[other] помогают
+    } разблокировать инопланетный артефакт.
+
+reagent-effect-guidebook-emote =
+    { $chance ->
+        [1] Вызывает
+       *[other] вызвать
+    }  у цели [bold][color=white]{ $emote }[/color][/bold]
+
+reagent-effect-guidebook-even-health-change =
+    { $chance ->
+        [1]
+            { $healsordeals ->
+                [heals] Равномерно лечит
+                [deals] Равномерно наносит
+               *[both] Равномерно изменяет здоровье на
+            }
+       *[other]
+            { $healsordeals ->
+                [heals] раномерно лечат
+                [deals] равномерно наносят
+               *[both] равномерно изменяют здоровье на
+            }
+    } { $changes }
+
+entity-effect-guidebook-knockdown =
+    { $type ->
+        [update]{ $chance ->
+                    [1] Вызывает
+                    *[other] вызывают
+                } станкрит на минимум {NATURALFIXED($time, 3)} { $time ->
+                    [one] секунду
+                    [few] секунды
+                *[other] секунд
+                } без накопления
+        [add]   { $chance ->
+                    [1] Вызывает
+                    *[other] вызывают
+                } станкрит на минимум {NATURALFIXED($time, 3)} { $time ->
+                    [one] секунду
+                    [few] секунды
+                *[other] секунд
+                } с накоплением
+        *[set]  { $chance ->
+                    [1] Вызывает
+                    *[other] вызывают
+                } станкрит на минимум {NATURALFIXED($time, 3)} { $time ->
+                    [one] секунду
+                    [few] секунды
+                *[other] секунд
+                } без накопления
+        [remove]{ $chance ->
+                    [1] Убирает
+                    *[other] убирают
+                } {NATURALFIXED($time, 3)} { $time ->
+                    [one] секунду
+                    [few] секунды
+                *[other] секунд
+                } от станкрита
+    }

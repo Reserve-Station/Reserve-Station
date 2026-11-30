@@ -1,20 +1,24 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 RatherUncreative <RatherUncreativeName@proton.me>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: MailTeleporterMachineCircuitboard
+  id: ReverseEngineeringMachineCircuitboard
   parent: BaseMachineCircuitboard
-  name: mail teleporter machine board
+  name: reverse engineering machine machine board
+  description: A machine printed circuit board for a reverse engineering machine
   components:
     - type: Sprite
-      state: supply
+      state: engineering
     - type: MachineBoard
-      prototype: MailTeleporter
+      prototype: ReverseEngineeringMachine
       stackRequirements:
-        Capacitor: 1
-        MatterBin: 1
-        Steel: 4
-        Cable: 4
+        Cable: 1
+        PlasmaGlass: 5
+        Manipulator: 2
+      tagRequirements:
+        BorgArm:
+          amount: 3
+          defaultPrototype: LeftArmBorg
+    - type: ReverseEngineering
+      difficulty: 3
+      recipes:
+        - ReverseEngineeringMachineCircuitboard

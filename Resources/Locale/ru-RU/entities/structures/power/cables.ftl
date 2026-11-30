@@ -1,5 +1,5 @@
-ent-CableBase = { "" }
-    .desc = { "" }
+ent-CableBase = кабель
+    .desc = Базовый кабель.
 ent-CableHV = ВВ кабель
     .desc = Оранжевый высоковольтный кабель.
 ent-CableHVUncuttable = { ent-CableHV }
@@ -15,3 +15,6 @@ ent-CableApcExtension = НВ кабель
 ent-CableApcExtensionUncuttable = { ent-CableApcExtension }
     .suffix = Невозможно перерезать
     .desc = { ent-CableApcExtension.desc }
+
+ent-CableDet = детонационный шнур
+    .desc = Спагетти для людей, ненавидящих стены.

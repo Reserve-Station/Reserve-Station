@@ -103,10 +103,12 @@ tiles-dark-grass-floor = тёмная трава
 tiles-light-grass-floor = светлая трава
 tiles-dirt-floor = грязь
 tiles-asteroid-sand = астероидный песок
+tiles-asteroid-sand-borderless = астероидный песок без границы
 tiles-asteroid-sand-dug = копаный астероидный песок
 tiles-asteroid-plating = астероидное покрытие
 tiles-asteroid-tile = астероидная плитка
 tiles-asteroid-ironsand = железопесочный астероид
+tiles-asteroid-ironsand-borderless = железопесочный астероид без границы
 tiles-cave = пещера
 tiles-cave-drought = сухая пещера
 tiles-flesh-floor = мясистый пол
@@ -128,4 +130,35 @@ tiles-mowed-astro-grass = астро-газон
 tiles-jungle-astro-grass = астро-трава джунглей
 tiles-astro-ice = астро-лёд
 tiles-astro-snow = астро-снег
+tiles-astro-asteroid-sand = астероидный астро-песок
+tiles-astro-asteroid-sand-borderless = астероидный астро-песок без границы
 tiles-wood-large = большой деревянный пол
+tiles-dirt-planet-floor = грязь планеты
+tiles-techmaint-floor-dark = тёмный технический пол
+tiles-xeno-floor = ксено-пол
+tiles-xeno-steel = ксено-стальная плитка
+tiles-xeno-steel-corner = ксено-стальная угловая плитка
+tiles-xeno-maint = ксено-пол техобслуживания
+tiles-dark-squiggly = тёмная стальная волнистая плитка
+tiles-white-marble = белая мраморная плитка
+tiles-dark-marble = тёмная мраморная плитка
+tiles-plasma-marble = плазменная мраморная плитка
+tiles-uranium-marble = урановая мраморная плитка
+
+tiles-dark-astro-grass = тёмная астро-трава
+tiles-light-astro-grass = светлая астро-трава
+
+tiles-astro-ironsand = астро-железный песок
+tiles-astro-ironsand-borderless = астро-железный песок без границы
+
+tiles-desert-astro-sand = пустынный астро-песок
+
+tiles-xenoborg-floor = ксеноборг-плитка
+
+tiles-ironsand-plating = железный песок
+tiles-ironsand-tile = плитка из железного песка
+tiles-ironsand-concrete-tile = железопесчаная бетонная плитка
+tiles-ironsand-concrete-slab = железопесчаная бетонная плита
+tiles-ironsand-concrete-smooth = гладкий бетонный пол из железного песка
+tiles-ironsand-packed = утрамбованный железный песок
+tiles-ironsand-paved = асфальтированный железный песок

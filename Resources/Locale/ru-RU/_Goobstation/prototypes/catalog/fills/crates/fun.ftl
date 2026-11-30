@@ -1,9 +1,10 @@
-ent-CrateFunATV = ящик с квадроциклом
+ent-CrateFunATV = машинный ящик с квадроциклом
     .desc = Четырёх колёсный квадроцикл белого цвета.
-ent-CrateFunSyndicateSegway = Ящик с Сегвеем синдиката
+ent-CrateFunSyndicateSegway = машинный ящик с сегвеем Синдиката
     .desc = Ящик с двухколесным транспортным средством, который поможет вам скрыться от сотрудников службы безопасности. Или нет.
-ent-CrateFunBingleLoot = Бингл
+ent-CrateFunBingleLoot = { ent-CrateBingle }
     .desc = { ent-CrateBingle.desc }
-ent-CrateFunBingleAdmeme = Бингл
+    .suffix = Заполненный
+ent-CrateFunBingleAdmeme = { ent-CrateBingle }
+    .desc = { ent-CrateBingle.desc }
     .suffix = Голос Адмема вызвал бингл-ящик
-    .desc = { ent-CrateBingle.desc }

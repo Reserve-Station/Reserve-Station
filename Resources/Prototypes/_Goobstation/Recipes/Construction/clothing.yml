@@ -1,21 +1,8 @@
-# SPDX-FileCopyrightText: 2024 Archylle <81660513+Archylle@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 inquisitor-star <81660513+inquisitor-star@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 inquisitor-star <thecatankha@gmail.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Creatorbot01 <creatorbot20@gmail.com>
-# SPDX-FileCopyrightText: 2025 Fishbait <Fishbait@git.ml>
-# SPDX-FileCopyrightText: 2025 fishbait <gnesse@gmail.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: construction
   id: GoliathCloak
   graph: GoliathCloak
-  startNode: start
   targetNode: cloak
   category: construction-category-clothing
   objectType: Item
@@ -23,7 +10,6 @@
 - type: construction
   id: makeshiftvoicechanger
   graph: VoiceMaskCraftable
-  startNode: start
   targetNode: end
   category: construction-category-clothing
   objectType: Item
@@ -31,15 +17,20 @@
 - type: construction
   id: MedicalGlasses
   graph: GlassesMedHUD
-  startNode: start
   targetNode: glassesMed
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: DiagnosticGlasses
+  graph: GlassesDiagHUD
+  targetNode: glassesDiag
   category: construction-category-clothing
   objectType: Item
 
 - type: construction
   id: MedicalSecurityGlasses
   graph: GlassesMedSecHUD
-  startNode: start
   targetNode: glassesMedSec
   category: construction-category-clothing
   objectType: Item
@@ -47,7 +38,6 @@
 - type: construction
   id: GlassesMedDiag
   graph: GlassesMedDiagHUD
-  startNode: start
   targetNode: glassesMedDiag
   category: construction-category-clothing
   objectType: Item
@@ -55,7 +45,20 @@
 - type: construction
   id: HudMedDiagHUD
   graph: HudMedDiag
-  startNode: start
   targetNode: meddiagHud
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: BrassOuterClot
+  graph: BrassOutClot
+  targetNode: brassClot
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: BrassHelmet
+  graph: BrassHelm
+  targetNode: brassHelmet
   category: construction-category-clothing
   objectType: Item

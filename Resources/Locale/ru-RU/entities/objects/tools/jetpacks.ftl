@@ -1,5 +1,5 @@
-ent-JetpackEffect = { "" }
-    .desc = { "" }
+ent-JetpackEffect = { ent-EffectBase.desc }
+    .desc = { ent-EffectBase.desc }
 ent-BaseJetpack = джетпак
     .desc = Это реактивный ранец - джетпак. Вмещает 5 Л газа.
 ent-ActionToggleJetpack = Переключить джетпак
@@ -40,3 +40,6 @@ ent-JetpackVoid = пустотный джетпак
 ent-JetpackVoidFilled = пустотный джетпак
     .suffix = Полный
     .desc = { ent-JetpackVoid.desc }
+ent-JetpackXenoborg = джетпак ксеноборга
+    .suffix = Бесконечный
+    .desc = { ent-JetpackBlack.desc }

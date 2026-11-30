@@ -1,4 +1,4 @@
-ent-UniqueMarkerBlueshieldLocker = уникальный маркер шкафчика blueshield
+ent-UniqueMarkerBlueshieldLocker = уникальный маркер шкафчика офицера Синего Щита
     .desc = { ent-MarkerBase.desc }
-ent-UniqueMarkerNanorepLocker = уникальный маркер для шкафчика nanorep locker
+ent-UniqueMarkerNanorepLocker = уникальный маркер шкафчика представителя NanoTrasen
     .desc = { ent-MarkerBase.desc }

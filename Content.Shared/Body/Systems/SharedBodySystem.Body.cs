@@ -1,34 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Jezithyr <Jezithyr@gmail.com>
-// SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-// SPDX-FileCopyrightText: 2022 keronshb <54602815+keronshb@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 metalgearsloth <metalgearsloth@gmail.com>
-// SPDX-FileCopyrightText: 2023 Doru991 <75124791+Doru991@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Psychpsyo <60073468+Psychpsyo@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 Jezithyr <jezithyr@gmail.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 ShadowCommander <shadowjjt@gmail.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Kayzel <43700376+KayzelW@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-// SPDX-FileCopyrightText: 2025 Spatison <137375981+Spatison@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Trest <144359854+trest100@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-// SPDX-FileCopyrightText: 2025 kurokoTurbo <92106367+kurokoTurbo@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -83,6 +52,7 @@ public partial class SharedBodySystem
      * - Each "connection" is a body part (e.g. arm, hand, etc.) and each part can also contain organs.
      */
 
+    //[Dependency] private readonly InventorySystem _inventory = default!; goob todo marty kill later prob.
     [Dependency] private readonly GibbingSystem _gibbingSystem = default!;
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
 
@@ -208,7 +178,7 @@ public partial class SharedBodySystem
 
         // Setup the rest of the body entities.
         SetupOrgans((rootPartUid, rootPart), protoRoot.Organs);
-        MapInitParts(rootPartUid, rootPart, prototype); // Shitmed Change
+        MapInitParts(bodyEntity, rootPartUid, rootPart, prototype); // Shitmed Change
     }
 
     private void OnBodyCanDrag(Entity<BodyComponent> ent, ref CanDragEvent args)
@@ -219,7 +189,7 @@ public partial class SharedBodySystem
     /// <summary>
     /// Sets up all of the relevant body parts for a particular body entity and root part.
     /// </summary>
-    private void MapInitParts(EntityUid rootPartId, BodyPartComponent rootPart, BodyPrototype prototype) // Shitmed Change
+    private void MapInitParts(EntityUid body, EntityUid rootPartId, BodyPartComponent rootPart, BodyPrototype prototype) // Shitmed Change
     {
         // Start at the root part and traverse the body graph, setting up parts as we go.
         // Basic BFS pathfind.
@@ -258,6 +228,7 @@ public partial class SharedBodySystem
                 var childPartComponent = Comp<BodyPartComponent>(childPart);
                 TryCreatePartSlot(parentEntity, connection, childPartComponent.PartType, childPartComponent.Symmetry, out var partSlot, parentPartComponent);
                 // Shitmed Change Start
+                childPartComponent.Body = body;
                 childPartComponent.ParentSlot = partSlot;
                 Dirty(childPart, childPartComponent);
                 // Shitmed Change End
@@ -339,6 +310,30 @@ public partial class SharedBodySystem
             yield return child;
         }
     }
+
+    // Goobstation start
+    public IEnumerable<(EntityUid Id, BodyPartComponent Component)> GetVitalBodyChildren(
+        EntityUid? id,
+        BodyComponent? body = null,
+        BodyPartComponent? rootPart = null)
+    {
+        if (id is null
+            || !Resolve(id.Value, ref body, logMissing: false)
+            || body is null // Shitmed Change
+            || body.RootContainer == null // Shitmed Change
+            || body.RootContainer.ContainedEntity is null
+            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+        {
+            yield break;
+        }
+
+        foreach (var child in GetBodyPartChildren(body.RootContainer.ContainedEntity.Value, rootPart))
+        {
+            if ((int) (child.Component.PartType & BodyPartType.Vital) != 0)
+                yield return child;
+        }
+    }
+    // Goobstation end
 
     public IEnumerable<(EntityUid Id, OrganComponent Component)> GetBodyOrgans(
         EntityUid? bodyId,
@@ -470,23 +465,34 @@ public partial class SharedBodySystem
         return gibs;
     }
 
-    public virtual bool BurnPart(EntityUid partId,
-        BodyPartComponent? part = null)
+    /// <summary>
+    /// [Woundmed]
+    /// Behavior for burning a part away.
+    /// If is root will destroy whole body lol
+    /// </summary>
+    public virtual EntityUid? TryBurnPart(Entity<BodyPartComponent> part,
+        bool destroyWholeIfRoot = true)
     {
-        if (!Resolve(partId, ref part, logMissing: false))
-            return false;
+        if (part.Comp.Body is not { } bodyUid)
+            return null;
 
-        if (part.Body is { } bodyEnt)
+        // TODO reminder: remember if rootpart is deleted that breaks everything rn btw
+        // so basically todo fix destroyWholeIfRoot = false
+        if (IsPartRoot(bodyUid, part) && destroyWholeIfRoot)
         {
-            if (IsPartRoot(bodyEnt, partId, part: part))
-                return false;
-
-            DropSlotContents((partId, part));
-            QueueDel(partId);
-            return true;
+            foreach (var item in _inventory.GetHandOrInventoryEntities(bodyUid))
+            {
+                SharedTransform.DropNextTo(item, bodyUid); // kill yourself
+            }
+            QueueDel(bodyUid);
+            return bodyUid;
         }
-
-        return false;
+        else
+        {
+            DropSlotContents(part);
+            QueueDel(part);
+            return part;
+        }
     }
 
     private void OnProfileLoadFinished(EntityUid uid, BodyComponent component, ProfileLoadFinishedEvent args)
@@ -536,6 +542,18 @@ public partial class SharedBodySystem
 
     private void OnRejuvenate(EntityUid ent, BodyComponent body, ref RejuvenateEvent args)
     {
+        RestoreBody((ent, body)); // Goobstation
+    }
+
+    // Goob edit start
+    public void RestoreBody(Entity<BodyComponent?> entity)
+    {
+        if (!Resolve(entity, ref entity.Comp, false))
+            return;
+
+        var ent = entity.Owner;
+        var body = entity.Comp;
+
         if (body.Prototype == null)
             return;
 
@@ -692,6 +710,7 @@ public partial class SharedBodySystem
             _woundSystem.ForceHealWoundsOnWoundable(bodyPart.Id, out _);
         }
     }
+    // Goob edit end
 
     /// <summary>
     /// Gets all child body parts of this entity that have component T, including the root entity if it has component T.

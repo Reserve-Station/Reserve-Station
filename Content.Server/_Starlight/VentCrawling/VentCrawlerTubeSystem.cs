@@ -1,12 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2025 Rinary <72972221+Rinary1@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 ss14-Starlight <ss14-Starlight@outlook.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Construction.Completions;
@@ -25,15 +17,15 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Content.Server.Inventory;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Zombies; // Goob
 
 namespace Content.Server._Starlight.VentCrawling;
 public sealed class VentCrawlerTubeSystem : EntitySystem
 {
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    // [Dependency] private readonly SharedMapSystem _mapSystem = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly SharedVentCrawableSystem _ventCrawableSystem = default!;
     [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-    [Dependency] private readonly VentCrawlerTubeSystem _VentCrawlerTubeSystem = default!;
+    // [Dependency] private readonly VentCrawlerTubeSystem _VentCrawlerTubeSystem = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedMoverController _mover = default!;
@@ -61,7 +53,9 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
 
     private void AddClimbedVerb(EntityUid uid, VentCrawlerEntryComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!TryComp<VentCrawlerComponent>(args.User, out var ventCrawlerComponent) || HasComp<BeingVentCrawlerComponent>(args.User))
+        if (!TryComp<VentCrawlerComponent>(args.User, out var ventCrawlerComponent)
+            || HasComp<BeingVentCrawlerComponent>(args.User)
+            || HasComp<ZombieComponent>(args.User)) // Goob
             return;
 
         if (TryComp<TransformComponent>(uid, out var transformComponent) && !transformComponent.Anchored)
@@ -200,7 +194,8 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
         if (!Resolve(uid, ref entry))
             return false;
 
-        if (!TryComp<VentCrawlerComponent>(entity, out var ventCrawlerComponent))
+        if (!TryComp<VentCrawlerComponent>(entity, out var ventCrawlerComponent)
+            || HasComp<ZombieComponent>(entity)) // Goob
             return false;
 
         var holder = Spawn(entry.HolderPrototypeId, Transform(uid).Coordinates);
@@ -223,12 +218,7 @@ public sealed class VentCrawlerTubeSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("ventcrawling-block-enter-reson-equiptment"), uid);
             return true;
         }
-        if (_hands.TryGetHand(uid, "body_part_slot_right hand", out var rhand) && !rhand.IsEmpty)
-        {
-            _popup.PopupEntity(Loc.GetString("ventcrawling-block-enter-reson-hand"), uid);
-            return true;
-        }
-        if (_hands.TryGetHand(uid, "body_part_slot_left hand", out var lhand) && !lhand.IsEmpty)
+        if (_hands.EnumerateHeld(uid).Count() != 0)
         {
             _popup.PopupEntity(Loc.GetString("ventcrawling-block-enter-reson-hand"), uid);
             return true;

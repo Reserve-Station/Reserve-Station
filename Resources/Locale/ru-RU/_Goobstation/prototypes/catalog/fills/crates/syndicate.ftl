@@ -1,15 +1,20 @@
-ent-CrateCybersunDarkGygaxBundle = набор Cybersun Гигакс
-    .desc = Содержит набор лёгкого бронированого меха Cybersun Гигакс.
+ent-CrateCybersunDarkGygaxBundle = { ent-CrateSyndicate } с набором Гигакс Cybersun
+    .desc = Содержит набор лёгкого бронированого меха Cybersun - Гигакс.
     .suffix = Заполненный
-ent-CrateCybersunMaulerBundle = набор Cybersun Маулер
-    .desc = Содержит набор тяжелого бронированного меха Cybersun Маулер.
+ent-CrateCybersunMaulerBundle = { ent-CrateSyndicate } с набором Маулер Cybersun
+    .desc = Содержит набор тяжелого бронированного меха Cybersun - Маулер.
     .suffix = Заполненный
-ent-CrateSyndicateBulkMosin = Ящик с винтовкой Синдиката
+ent-CrateSyndicateBulkMosin = { ent-CrateSyndicate } с винтовками
     .desc = Просто используйте больше винтовок, товарищ.
     .suffix = Заполненный
-ent-CrateSyndicateDreadnought = комплект дредноутов cybersun
-    .desc = Усовершенствованный комплект дредноутов cybersun.
+ent-CrateSyndicateDreadnought = { ent-CrateSyndicate } с дредноутом Cybersun
+    .desc = Содержит усовершенствованный набор дредноута Cybersun.
+
 ent-CratePizzaParty = аварийная доставка пиццы
     .desc = В конечном счете, если все остальное не помогло, утешайтесь мыслью о том, что большее количество пиццы решает все проблемы. В набор входит 16 видов пиццы.
-ent-CrateSyndicateUndetermined = ящик с неопределенным пакетом синдиката
-    .desc = Содержит набор для синдиката. Какой именно, еще предстоит определить.
+
+ent-CrateSyndicateUndetermined = { ent-CrateSyndicate } с неопределенным набором
+    .desc = Содержит набор Cиндиката. Какой именно, ещё предстоит определить.
+ent-CrateSyndicateStarterKit = { ent-CrateSyndicate } с базовым набором
+    .desc = Содержит все, что нужно оперативнику чтобы сеять хаос.
+    .suffix = Заполненный

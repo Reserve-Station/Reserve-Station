@@ -1,16 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Hannah Giovanna Dawson <karakkaraz@gmail.com>
-// SPDX-FileCopyrightText: 2024 Myzumi <34660019+Myzumi@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 Whatstone <166147148+whatston3@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Whatstone <whatston3@gmail.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2024 sleepyyapril <123355664+sleepyyapril@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -21,6 +8,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
+using Content.Server.Administration.Logs;
 using Content.Server.Administration.Systems;
 using Content.Server.Administration.Managers;
 using Content.Server.GameTicking;
@@ -38,16 +26,15 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-using Content.Server.Administration.Managers;
 using Content.Shared.Chat;
 using Content.Server.Chat.Managers;
-using Content.Shared.Administration;
 using Content.Server.Players.PlayTimeTracking;
 using Content.Server.Database;
 using Content.Shared.Database;
-using Content.Server.ADT.Discord;
-using Content.Server.ADT.Discord.Bans;
-using Content.Server.ADT.Discord.Bans.PayloadGenerators;
+using Content.Server.MoMMI;
+using Content.Shared._Reserve.LenaApi; // Reserve api-ooc-handler
+using Content.Server._Reserve.Discord.AdminGuard; // Reserve edit: Reserve Red - AdminGuard
+using Content.Server._Reserve.Discord.Logger; // Reserve edit: Reserve Red - AdminGuard
 
 namespace Content.Server.Administration;
 
@@ -73,7 +60,6 @@ public sealed partial class ServerApi : IPostInjectInit
     [Dependency] private readonly IStatusHost _statusHost = default!;
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
-    [Dependency] private readonly IAdminManager _adminManager = default!; // Frontier: ISharedAdminManager<IAdminManager>
     [Dependency] private readonly IGameMapManager _gameMapManager = default!;
     [Dependency] private readonly IServerNetManager _netManager = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
@@ -84,13 +70,15 @@ public sealed partial class ServerApi : IPostInjectInit
     [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
     [Dependency] private readonly ILocalizationManager _loc = default!;
     [Dependency] private readonly IAdminManager _admin = default!;
+    [Dependency] private readonly IMoMMILink _mommiLink = default!; // Reserve api-ooc-handler
+    [Dependency] private readonly IAdminLogManager _adminLogger = default!; // Reserve api-ooc-handler
     [Dependency] private readonly INetConfigurationManager _netConfigManager = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
     [Dependency] private readonly IPlayerLocator _playerLocator = default!;
     [Dependency] private readonly PlayTimeTrackingManager _playTimeTracking = default!;
     [Dependency] private readonly IServerDbManager _dbManager = default!;
     [Dependency] private readonly IBanManager _bans = default!;
-    [Dependency] private readonly IDiscordBanInfoSender _discordBanInfoSender = default!;
+    [Dependency] private IAdminGuardManager _adminGuard = default!; // Reserve edit: Reserve Red - AdminGuard
 
     private string _token = string.Empty;
     private ISawmill _sawmill = default!;
@@ -114,10 +102,15 @@ public sealed partial class ServerApi : IPostInjectInit
         RegisterActorHandler(HttpMethod.Post, "/admin/actions/force_preset", ActionForcePreset);
         RegisterActorHandler(HttpMethod.Post, "/admin/actions/set_motd", ActionForceMotd);
         RegisterActorHandler(HttpMethod.Patch, "/admin/actions/panic_bunker", ActionPanicPunker);
-        RegisterHandler(HttpMethod.Post, "/admin/actions/send_bwoink", ActionSendBwoink); // Frontier - Discord Ahelp Reply
-        RegisterActorHandler(HttpMethod.Post, "/admin/actions/a_chat", ActionAdminChat);                // ADT Tweak
+        RegisterHandler(HttpMethod.Post,
+            "/admin/actions/send_bwoink",
+            ActionSendBwoink); // Frontier - Discord Ahelp Reply
+        RegisterActorHandler(HttpMethod.Post, "/admin/actions/a_chat", ActionAdminChat); // ADT Tweak
         RegisterActorHandler(HttpMethod.Post, "/admin/actions/play_time_addjob", ActionPlayAddTimeJob); // ADT Tweak
-        RegisterActorHandler(HttpMethod.Post, "/admin/actions/server_ban", ActionServerBan);            // ADT Tweak
+        RegisterActorHandler(HttpMethod.Post, "/admin/actions/server_ban", ActionServerBan); // ADT Tweak
+        RegisterActorHandler(HttpMethod.Post,
+            "/admin/actions/send_ooc",
+            ActionSendOOCMessage); // Reserve api-ooc-handler
     }
 
     public void Initialize()
@@ -368,6 +361,7 @@ public sealed partial class ServerApi : IPostInjectInit
             var reason = body.Reason ?? "No reason supplied";
             reason += " (kicked by admin)";
 
+            _adminGuard.PlayerKicked(DiscordLogActor.From(player), body.Reason, new DiscordLogActor(new NetUserId(actor.Guid), actor.Name)); // Reserve edit: Reserve Red - AdminGuard
             _netManager.DisconnectChannel(player.Channel, reason);
             await RespondOk(context);
 
@@ -431,9 +425,11 @@ public sealed partial class ServerApi : IPostInjectInit
             await RespondOk(context);
         });
     }
+
     #endregion
 
     #region Frontier
+
     // Creating a region here incase more actions are added in the future
 
     private async Task ActionSendBwoink(IStatusHandlerContext context)
@@ -443,27 +439,26 @@ public sealed partial class ServerApi : IPostInjectInit
             return;
 
         await RunOnMainThread(async () =>
-    {
-        // Player not online or wrong Guid
-        if (!_playerManager.TryGetSessionById(new NetUserId(body.Guid), out var player))
         {
-            await RespondError(
-                context,
-                ErrorCode.PlayerNotFound,
-                HttpStatusCode.UnprocessableContent,
-                "Player not found");
-            return;
-        }
+            // Player not online or wrong Guid
+            if (!_playerManager.TryGetSessionById(new NetUserId(body.Guid), out var player))
+            {
+                await RespondError(
+                    context,
+                    ErrorCode.PlayerNotFound,
+                    HttpStatusCode.UnprocessableContent,
+                    "Player not found");
+                return;
+            }
 
-        var serverBwoinkSystem = _entitySystemManager.GetEntitySystem<BwoinkSystem>();
-        var message = new SharedBwoinkSystem.BwoinkTextMessage(player.UserId, SharedBwoinkSystem.SystemUserId, body.Text);
-        serverBwoinkSystem.OnWebhookBwoinkTextMessage(message, body);
+            var serverBwoinkSystem = _entitySystemManager.GetEntitySystem<BwoinkSystem>();
+            var message =
+                new SharedBwoinkSystem.BwoinkTextMessage(player.UserId, SharedBwoinkSystem.SystemUserId, body.Text);
+            serverBwoinkSystem.OnWebhookBwoinkTextMessage(message, body);
 
-        // Respond with OK
-        await RespondOk(context);
-    });
-
-
+            // Respond with OK
+            await RespondOk(context);
+        });
     }
 
     #endregion
@@ -546,7 +541,7 @@ public sealed partial class ServerApi : IPostInjectInit
 
             foreach (var player in _playerManager.Sessions)
             {
-                var adminData = _adminManager.GetAdminData(player, true);
+                var adminData = _admin.GetAdminData(player, true);
 
                 players.Add(new InfoResponse.Player
                 {
@@ -554,7 +549,7 @@ public sealed partial class ServerApi : IPostInjectInit
                     Name = player.Name,
                     IsAdmin = adminData != null,
                     IsDeadminned = !adminData?.Active ?? false,
-                    PingUser = player.Ping,                 // ADT-Tweak: Передаём пинг пользователя
+                    PingUser = player.Ping, // ADT-Tweak: Передаём пинг пользователя
                     AdminTitle = adminData?.Title ?? string.Empty // ADT-Tweak: Добавляем передачу инфы о Title админа
                 });
             }
@@ -629,8 +624,8 @@ public sealed partial class ServerApi : IPostInjectInit
             _sawmill.Debug("No authorization token set for admin API");
         }
         else if (CryptographicOperations.FixedTimeEquals(
-                Encoding.UTF8.GetBytes(authValue),
-                Encoding.UTF8.GetBytes(_token)))
+                     Encoding.UTF8.GetBytes(authValue),
+                     Encoding.UTF8.GetBytes(_token)))
         {
             return true;
         }
@@ -796,6 +791,54 @@ public sealed partial class ServerApi : IPostInjectInit
 
     #endregion
 
+    #region api-ooc-tweak
+
+    private async Task ActionSendOOCMessage(IStatusHandlerContext context, Actor actor)
+    {
+        var body = await ReadJson<ActionSendOOCBody>(context);
+        if (body == null)
+            return;
+
+        var oocEnabled = _config.GetCVar(CCVars.OocEnabled);
+        var doocEnabled = _config.GetCVar(LenaApiCVars.DoocEnabled);
+        if (!oocEnabled && !doocEnabled)
+        {
+            await RespondBadRequest(context, "OOC chat currently disabled");
+            return;
+        }
+
+        await RunOnMainThread(async () =>
+        {
+            var wrappedMessage = Loc.GetString("reserve-chat-manager-send-ooc-with-sub-unknown",
+                ("patronColor", body.Color),
+                ("playerName", body.Name),
+                ("message", FormattedMessage.EscapeText(body.Message)));
+
+
+            _chatManager.ChatMessageToAll(ChatChannel.OOC,
+                body.Message,
+                wrappedMessage,
+                EntityUid.Invalid,
+                hideChat: false,
+                recordReplay: true);
+        });
+        _mommiLink.SendOOCMessage(body.Name, body.Message.Replace("@", "\\@").Replace("<", "\\<").Replace("/", "\\/"));
+        _adminLogger.Add(LogType.Chat, LogImpact.Low, $"OOC from {body.Name} (api): {body.Message}");
+
+        await RespondOk(context);
+        _sawmill.Info($"Send OOC message by {body.Name}");
+    }
+
+    private sealed class ActionSendOOCBody
+    {
+        public required string SubName { get; init; }
+        public required string Color { get; init; }
+        public required string Name { get; init; }
+        public required string Message { get; init; }
+    }
+
+    #endregion
+
     #region ADT-Tweak
 
     private async Task ActionAdminChat(IStatusHandlerContext context, Actor actor)
@@ -811,9 +854,9 @@ public sealed partial class ServerApi : IPostInjectInit
         await RunOnMainThread(async () =>
         {
             var clients = _admin.ActiveAdmins
-            .Where(admin => _adminManager.GetAdminData(admin)?.Flags.HasFlag(AdminFlags.Adminchat) == true)
-            .Select(p => p.Channel)
-            .ToList();
+                .Where(admin => _admin.GetAdminData(admin)?.Flags.HasFlag(AdminFlags.Adminchat) == true)
+                .Select(p => p.Channel)
+                .ToList();
 
             // Используем Loc.GetString для формирования сообщения
             var wrappedMessage = Loc.GetString("chat-manager-send-admin-chat-wrap-message",
@@ -826,8 +869,10 @@ public sealed partial class ServerApi : IPostInjectInit
             foreach (var client in clients)
             {
                 bool isSource = true;
-                string? audioPath = isSource ? _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundPath) : default;
-                float audioVolume = isSource ? _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundVolume) : default;
+                string? audioPath =
+                    isSource ? _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundPath) : default;
+                float audioVolume =
+                    isSource ? _netConfigManager.GetClientCVar(client, CCVars.AdminChatSoundVolume) : default;
 
                 _chatManager.ChatMessageToOne(
                     ChatChannel.AdminChat,
@@ -865,6 +910,7 @@ public sealed partial class ServerApi : IPostInjectInit
             {
                 return;
             }
+
             userId = dbGuid.UserId;
         }
 
@@ -874,6 +920,7 @@ public sealed partial class ServerApi : IPostInjectInit
         }
 
         await _playTimeTracking.AddTimeToTrackerById(userId, body.JobIdPrototype, TimeSpan.FromMinutes(minutes));
+        _adminGuard.PlaytimeChanged(userId, [(body.JobIdPrototype, TimeSpan.FromMinutes(minutes))], false, new DiscordLogActor(new NetUserId(actor.Guid), actor.Name)); // Reserve edit: Reserve Red - AdminGuard
 
         _sawmill.Info($"{actor.Name} using playtime_addrole {body.NickName} {body.JobIdPrototype} {body.Time}");
     }
@@ -892,7 +939,6 @@ public sealed partial class ServerApi : IPostInjectInit
                 return;
             }
 
-            var adminName = actor.Name;
             var adminUserId = new NetUserId(actor.Guid);
             var target = body.NickName;
             var reason = body.Reason;
@@ -914,12 +960,16 @@ public sealed partial class ServerApi : IPostInjectInit
                 return;
             }
 
-            var lastServerBan = await _dbManager.GetLastServerBanAsync();
-            var newServerBanId = lastServerBan is not null ? lastServerBan.Id + 1 : 1;
-
             try
             {
-                _bans.CreateServerBan(targetUid, target, adminUserId, null, targetHWid, minutes, severity, reason);
+                var banInfo = new CreateServerBanInfo(reason);
+                banInfo.WithBanningAdmin(adminUserId);
+                banInfo.AddUser(targetUid, target);
+                banInfo.AddHWId(targetHWid);
+                if (minutes > 0)
+                    banInfo.WithMinutes(minutes);
+                banInfo.WithSeverity(severity);
+                _bans.CreateServerBan(banInfo);
             }
             catch (Exception ex)
             {
@@ -927,17 +977,6 @@ public sealed partial class ServerApi : IPostInjectInit
                 return;
             }
 
-            var banInfo = new BanInfo
-            {
-                BanId = newServerBanId.ToString()!,
-                Target = target,
-                AdminName = adminName,
-                Minutes = minutes,
-                Reason = reason,
-                Expires = DateTimeOffset.Now + TimeSpan.FromMinutes(minutes)
-            };
-
-            await _discordBanInfoSender.SendBanInfoAsync<ServerBanPayloadGenerator>(banInfo);
             await RespondOk(context);
             _sawmill.Info($"{actor.Name} banned {body.NickName} for {body.Time} minutes. Reason: {body.Reason}");
         });

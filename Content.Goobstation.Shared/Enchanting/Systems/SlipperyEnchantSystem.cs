@@ -1,4 +1,4 @@
-using Content.Goobstation.Shared.Enchanting.Components;
+﻿using Content.Goobstation.Shared.Enchanting.Components;
 using Content.Shared.Slippery;
 
 namespace Content.Goobstation.Shared.Enchanting.Systems;
@@ -6,9 +6,9 @@ namespace Content.Goobstation.Shared.Enchanting.Systems;
 /// <summary>
 /// Controls <see cref="SlipperyComponent"/> values with the enchant level.
 /// </summary>
-public sealed class SlipperyEnchantSystem : EntitySystem
+public sealed partial class SlipperyEnchantSystem : EntitySystem
 {
-    [Dependency] private readonly EnchantingSystem _enchanting = default!;
+    // [Dependency] private EnchantingSystem _enchanting = default!; // Reserve edit: Fix warnings
 
     public override void Initialize()
     {
@@ -31,7 +31,9 @@ public sealed class SlipperyEnchantSystem : EntitySystem
     private void Modify(EntityUid item, float factor)
     {
         var comp = EnsureComp<SlipperyComponent>(item);
-        comp.SlipData.ParalyzeTime *= factor;
+        var sliptime = 1.5f; // hardcode sliptime here probably reaadd sliptime at some point or smth
+        sliptime *= factor; // shitcoding it this way because now stuntime needs a timespan and i dont trust it multiplying a float.
+        comp.SlipData.StunTime = TimeSpan.FromSeconds(sliptime);
         comp.SlipData.LaunchForwardsMultiplier *= factor;
         comp.SlipData.SuperSlippery = true; // needed to actually launch people
         Dirty(item, comp);

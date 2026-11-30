@@ -1,16 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Kayzel <43700376+KayzelW@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-// SPDX-FileCopyrightText: 2025 Spatison <137375981+Spatison@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Trest <144359854+trest100@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-// SPDX-FileCopyrightText: 2025 kurokoTurbo <92106367+kurokoTurbo@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Shitmed.Choice.UI;
@@ -165,17 +152,26 @@ public sealed class SurgeryBui : BoundUserInterface
 
             _window.Parts.AddChild(partButton);
 
-            foreach (var surgeryId in surgeries)
-            {
-                if (_system.GetSingleton(surgeryId) is not { } surgery ||
-                    !_entities.TryGetComponent(surgery, out SurgeryComponent? surgeryComp))
-                    continue;
+            if (oldPart != entity)
+                continue;
 
-                if (oldPart == entity && oldSurgery?.Proto == surgeryId)
+            var restored = false;
+            if (oldSurgery != null)
+            {
+                foreach (var surgeryId in surgeries)
+                {
+                    if (oldSurgery.Value.Proto != surgeryId
+                        || _system.GetSingleton(surgeryId) is not { } surgery
+                        || !_entities.TryGetComponent(surgery, out SurgeryComponent? surgeryComp))
+                        continue;
+
                     OnSurgeryPressed((surgery, surgeryComp), netEntity, surgeryId);
+                    restored = true;
+                    break;
+                }
             }
 
-            if (oldPart == entity && oldSurgery == null)
+            if (!restored)
                 OnPartPressed(netEntity, surgeries);
         }
 
@@ -193,7 +189,7 @@ public sealed class SurgeryBui : BoundUserInterface
         var stepName = new FormattedMessage();
         stepName.AddText(_entities.GetComponent<MetaDataComponent>(step).EntityName);
         var stepButton = new SurgeryStepButton { Step = step };
-        stepButton.Button.OnPressed += _ => SendMessage(new SurgeryStepChosenBuiMsg(netPart, surgeryId, stepId, _isBody));
+        stepButton.Button.OnPressed += _ => SendPredictedMessage(new SurgeryStepChosenBuiMsg(netPart, surgeryId, stepId, _isBody));
 
         _window.Steps.AddChild(stepButton);
     }
@@ -286,11 +282,11 @@ public sealed class SurgeryBui : BoundUserInterface
             || !_window.IsOpen
             || _part == null
             || !_entities.HasComponent<SurgeryComponent>(_surgery?.Ent)
-            || !_entities.TryGetComponent(_player.LocalEntity ?? EntityUid.Invalid, out SurgeryTargetComponent? surgeryComp)
+            || !_entities.TryGetComponent(_player.LocalEntity, out SurgeryTargetComponent? surgeryComp)
             || !surgeryComp.CanOperate)
             return;
 
-        var next = _system.GetNextStep(Owner, _part.Value, _surgery.Value.Ent);
+        var next = _system.GetNextStep(Owner, _part.Value, _surgery.Value.Ent, _player.LocalEntity.Value);
         var i = 0;
         foreach (var child in _window.Steps.Children)
         {
@@ -300,6 +296,10 @@ public sealed class SurgeryBui : BoundUserInterface
             var status = StepStatus.Incomplete;
             if (next == null)
                 status = StepStatus.Complete;
+            else if (next.Value.Step < 0 && i > -next.Value.Step - 1)
+                status = StepStatus.Complete;
+            else if (next.Value.Step < 0 && i <= -next.Value.Step - 1)
+                status = StepStatus.Next;
             else if (next.Value.Surgery.Owner != _surgery.Value.Ent)
                 status = StepStatus.Incomplete;
             else if (next.Value.Step == i)
@@ -317,9 +317,8 @@ public sealed class SurgeryBui : BoundUserInterface
             else
             {
                 stepButton.Button.Modulate = Color.White;
-                if (_player.LocalEntity is { } player
-                    && status == StepStatus.Next
-                    && !_system.CanPerformStep(player, Owner, _part.Value, stepButton.Step, false, out var popup, out var reason, out _))
+                if (status == StepStatus.Next
+                    && !_system.CanPerformStepWithHeld(_player.LocalEntity.Value, Owner, _part.Value, stepButton.Step, false, out var popup))
                     stepButton.ToolTip = popup;
             }
 

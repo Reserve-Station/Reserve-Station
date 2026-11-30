@@ -1,20 +1,3 @@
-// SPDX-FileCopyrightText: 2021 Alexander Evgrashin <evgrashin.adl@gmail.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <gradientvera@outlook.com>
-// SPDX-FileCopyrightText: 2022 Alex Evgrashin <aevgrashin@yandex.ru>
-// SPDX-FileCopyrightText: 2022 Justin Trotter <trotter.justin@gmail.com>
-// SPDX-FileCopyrightText: 2022 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Slava0135 <40753025+Slava0135@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Interaction;
@@ -23,12 +6,14 @@ using System.Linq;
 using System.Numerics;
 using Robust.Shared.Utility;
 using Content.Server.Shuttles.Events;
+using Content.Shared.Alert;
 using Content.Shared.Whitelist;
 
 namespace Content.Server.Pinpointer;
 
 public sealed class PinpointerSystem : SharedPinpointerSystem
 {
+    [Dependency] private readonly AlertsSystem _alerts = default!; // WD EDIT
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
 
@@ -39,9 +24,27 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         base.Initialize();
         _xformQuery = GetEntityQuery<TransformComponent>();
 
+        // WD EDIT START
+        SubscribeLocalEvent<PinpointerComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<PinpointerComponent, ComponentShutdown>(OnShutdown);
+        // WD EDIT END
         SubscribeLocalEvent<PinpointerComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<FTLCompletedEvent>(OnLocateTarget);
     }
+
+    // WD EDIT START
+    private void OnMapInit(EntityUid uid, PinpointerComponent component, MapInitEvent args)
+    {
+        if (component.Alert.HasValue)
+            _alerts.ShowAlert(uid, component.Alert.Value);
+    }
+
+    private void OnShutdown(EntityUid uid, PinpointerComponent component, ComponentShutdown args)
+    {
+        if (component.Alert.HasValue)
+            _alerts.ClearAlert(uid, component.Alert.Value);
+    }
+    // WD EDIT END
 
     public override bool TogglePinpointer(EntityUid uid, PinpointerComponent? pinpointer = null)
     {
@@ -67,7 +70,8 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         if (args.Handled || !args.Complex)
             return;
 
-        TogglePinpointer(uid, component);
+        if (component.CanToggle) // WD EDIT
+            TogglePinpointer(uid, component);
 
         if (!component.CanRetarget)
             LocateTarget(uid, component);
@@ -171,7 +175,7 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
                 if (!_xformQuery.TryGetComponent(otherUid, out var compXform) || compXform.MapID != mapId)
                     continue;
 
-                if (Whitelist.IsBlacklistPass(blacklist, otherUid))
+                if (Whitelist.IsWhitelistPass(blacklist, otherUid))
                     continue;
 
                 var dist = (_transform.GetWorldPosition(compXform) - worldPos).LengthSquared();
@@ -218,7 +222,7 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
                 if (!_xformQuery.TryGetComponent(otherUid, out var compXform) || compXform.MapID != mapId)
                     continue;
 
-                if (Whitelist.IsBlacklistPass(blacklist, otherUid))
+                if (Whitelist.IsWhitelistPass(blacklist, otherUid))
                     continue;
 
                 list.Add(otherUid);
@@ -240,9 +244,10 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
             return;
 
         var target = GetNearestTarget((uid, pinpointer)); // Goob edit
-        if (target == null || !EntityManager.EntityExists(target.Value))
+        if (target == null || !Exists(target.Value))
         {
             SetDistance(uid, Distance.Unknown, pinpointer);
+            LocateTarget(uid, pinpointer); // WD EDIT
             return;
         }
 

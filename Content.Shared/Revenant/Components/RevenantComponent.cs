@@ -1,20 +1,3 @@
-// SPDX-FileCopyrightText: 2023 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2023 keronshb <54602815+keronshb@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 DisposableCrewmember42 <disposablecrewmember42@proton.me>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -25,7 +8,6 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio; // Imp
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.Revenant.Components;
 
@@ -41,14 +23,14 @@ public sealed partial class RevenantComponent : Component
     [AutoNetworkedField]
     public FixedPoint2 Essence = 75;
 
-    [DataField("stolenEssenceCurrencyPrototype", customTypeSerializer: typeof(PrototypeIdSerializer<CurrencyPrototype>))]
-    public string StolenEssenceCurrencyPrototype = "StolenEssence";
+    [DataField("stolenEssenceCurrencyPrototype")]
+    public ProtoId<CurrencyPrototype> StolenEssenceCurrencyPrototype = "StolenEssence";
 
     /// <summary>
     /// Prototype to spawn when the entity dies.
     /// </summary>
-    [DataField("spawnOnDeathPrototype", customTypeSerializer:typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string SpawnOnDeathPrototype = "Ectoplasm";
+    [DataField("spawnOnDeathPrototype")]
+    public EntProtoId SpawnOnDeathPrototype = "Ectoplasm";
 
     [DataField("stasisTime"), ViewVariables(VVAccess.ReadWrite)] // Begin Imp Changes
     public TimeSpan StasisTime = TimeSpan.FromSeconds(60);
@@ -209,6 +191,12 @@ public sealed partial class RevenantComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField("overloadZapRadius")]
     public float OverloadZapRadius = 2f;
+
+    /// <summary>
+    /// Reserve edit - chance for each light in the overload radius to burst. The rest only flicker.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float OverloadBreakChance = 0.25f;
     #endregion
 
     #region Blight Ability
@@ -269,6 +257,56 @@ public sealed partial class RevenantComponent : Component
     #endregion
 
     // Begin Imp Changes
+    // Reserve edit start
+    #region Chill Ability
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public FixedPoint2 ChillCost = 30;
+
+    /// <summary>
+    /// Stun time and corporeal time after using the ability, same as the other abilities.
+    /// </summary>
+    [DataField]
+    public Vector2 ChillDebuffs = new(2, 6);
+
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillRadius = 4f;
+
+    /// <summary>
+    /// How many kelvin the air on each tile loses.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillAirTemperatureDrop = 40f;
+
+    /// <summary>
+    /// The air won't be cooled below this. -30 °C by default.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillAirMinTemperature = 243.15f;
+
+    /// <summary>
+    /// How many kelvin living beings lose.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillBodyTemperatureDrop = 25f;
+
+    /// <summary>
+    /// Bodies won't be cooled below this. Humans slow down below 293 K and take cold damage below 260 K,
+    /// so the default slows them without hurting them.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillBodyMinTemperature = 275f;
+
+    /// <summary>
+    /// Chance for frost to appear on each floor tile in range.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float ChillFrostChance = 0.6f;
+
+    [DataField]
+    public EntProtoId ChillFrostPrototype = "RevenantFrost";
+    #endregion
+    // Reserve edit end
+
     #region Blood Writing
     [ViewVariables(VVAccess.ReadWrite), DataField("bloodWritingCost")]
     public FixedPoint2 BloodWritingCost = 2;
@@ -281,6 +319,20 @@ public sealed partial class RevenantComponent : Component
     #region Animate
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public FixedPoint2 AnimateCost = 50;
+
+    // Reserve edit start
+    /// <summary>
+    /// Items within this many tiles of the revenant get animated.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public float AnimateRadius = 3f;
+
+    /// <summary>
+    /// The most items animated at once. The closest ones are picked first.
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite), DataField]
+    public int AnimateMaxItems = 6;
+    // Reserve edit end
 
     /// <summary>
     /// How long an item should be animated for

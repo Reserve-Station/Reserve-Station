@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
@@ -58,7 +60,14 @@ public sealed class GhostReturnToRoundSystem : EntitySystem
             return;
         }
 
-        var deathTime = EnsureComp<GhostComponent>(uid).TimeOfDeath;
+        if (!TryComp<GhostComponent>(uid, out var ghostComp))
+        {
+            message = Loc.GetString("ghost-respawn-error", ("players", maxPlayers));
+            wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+            return;
+        }
+
+        var deathTime = ghostComp.TimeOfDeath;
         // WD EDIT START
         if (_mindSystem.TryGetMind(uid, out _, out var mind) && mind.TimeOfDeath.HasValue)
             deathTime = mind.TimeOfDeath.Value;
@@ -81,12 +90,12 @@ public sealed class GhostReturnToRoundSystem : EntitySystem
         }
         else
         {
-        // WD EDIT START
-        message = timeLeft.Minutes > 0
-        ? Loc.GetString("ghost-respawn-minutes-left", ("time", timeLeft.Minutes))
-        : Loc.GetString("ghost-respawn-seconds-left", ("time", timeLeft.Seconds));
-        wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
-        // WD EDIT END
+            // WD EDIT START
+            message = timeLeft.Minutes > 0
+            ? Loc.GetString("ghost-respawn-minutes-left", ("time", timeLeft.Minutes))
+            : Loc.GetString("ghost-respawn-seconds-left", ("time", timeLeft.Seconds));
+            wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+            // WD EDIT END
         }
     }
 }

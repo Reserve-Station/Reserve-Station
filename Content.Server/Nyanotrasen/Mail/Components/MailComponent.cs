@@ -1,17 +1,13 @@
-// SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
 using Robust.Shared.Audio;
 using Content.Shared.Storage;
-using Content.Shared.Mail;
 
 namespace Content.Server.Mail.Components
 {
     [RegisterComponent]
-    public sealed partial class MailComponent : SharedMailComponent
+    public sealed partial class MailComponent : Component
     {
         [DataField]
         public string Recipient = "None";
@@ -25,6 +21,21 @@ namespace Content.Server.Mail.Components
         // and we don't want to add a verb.
         [DataField]
         public bool IsLocked = true;
+
+        // Reserve edit start: mail-fix #328
+        /// <summary>
+        /// Whether this parcel must be unlocked with the recipient's ID before opening.
+        /// Set by the mail teleporter; manually spawned mail stays unlocked.
+        /// </summary>
+        [DataField]
+        public bool RequiresIdUnlock;
+
+        /// <summary>
+        /// How long it takes to force-open a parcel with a sharp item.
+        /// </summary>
+        [DataField]
+        public float OpenDelay = 3f;
+        // Reserve edit end: mail-fix #328
 
         /// <summary>
         /// Is this parcel profitable to deliver for the station?
@@ -113,6 +124,6 @@ namespace Content.Server.Mail.Components
         /// </summary>
         public bool IsEnabled = true;
 
-        public CancellationTokenSource? priorityCancelToken;
+        public CancellationTokenSource? PriorityCancelToken;
     }
 }

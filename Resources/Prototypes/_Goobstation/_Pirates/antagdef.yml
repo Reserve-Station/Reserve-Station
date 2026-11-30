@@ -1,16 +1,24 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-# SPDX-FileCopyrightText: 2025 amogus <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 whateverusername0 <whateveremail>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: antag
   id: Pirate
+  name: roles-antag-pirate-name  # Reserve edit: Pirates Enhanced
   antagonist: true
-  setPreference: false
-  objective: roles-antag-syndicate-agent-objective
+  setPreference: true  # Reserve edit: Pirates Enhanced
+  objective: roles-antag-pirate-objective  # Reserve edit: Pirates Enhanced
+  requirements:
+  - !type:OverallPlaytimeRequirement
+      time: 10h #10 hrs
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - Plasmaman
+  guides: [ Pirates ]  # Reserve edit: Pirates Enhanced
+  # Reserve - antag UI
+  category: Team
+  icon:
+    sprite: Structures/Wallmounts/flags.rsi
+    state: pirate_flag
 
 - type: entity
   parent: BaseMindRoleAntag

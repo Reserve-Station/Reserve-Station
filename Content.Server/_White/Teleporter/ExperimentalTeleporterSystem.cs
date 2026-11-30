@@ -1,11 +1,8 @@
-// SPDX-FileCopyrightText: 2024 Spatison <137375981+spatison@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
+using Content.Goobstation.Common.BlockTeleport;
 using Content.Server.Body.Systems;
 using Content.Shared._White.Standing;
 using Content.Shared.Charges.Systems;
@@ -34,6 +31,7 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
     [Dependency] private readonly SharedChargesSystem _charges = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly TelefragSystem _telefrag = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
 
     public override void Initialize()
     {
@@ -47,6 +45,11 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
             || !TryComp<TransformComponent>(args.User, out var xform)
             || (_containerSystem.IsEntityInContainer(args.User)
                 && !_containerSystem.TryRemoveFromContainer(args.User)))
+            return;
+
+        var ev = new TeleportAttemptEvent(false);
+        RaiseLocalEvent(args.User, ref ev);
+        if (ev.Cancelled)
             return;
 
         var oldCoords = xform.Coordinates;
@@ -100,13 +103,14 @@ public sealed class ExperimentalTeleporterSystem : EntitySystem
 
     private bool TryCheckWall(EntityCoordinates coords)
     {
-        if (!coords.TryGetTileRef(out var tile)
+        if (!_turf.TryGetTileRef(coords, out var tile)
             || !TryComp<MapGridComponent>(tile.Value.GridUid, out var mapGridComponent))
             return false;
 
         var anchoredEntities = _mapSystem.GetAnchoredEntities(tile.Value.GridUid, mapGridComponent, coords);
 
-        return anchoredEntities.Any(x => _tag.HasTag(x, "Wall"));
+        var wallTag = "Wall";  // Reserve edit: Fix warnings
+        return anchoredEntities.Any(x => _tag.HasTag(x, wallTag));  // Reserve edit: Fix warnings
     }
 
     private Vector2 VectorRandomDirection(ExperimentalTeleporterComponent component, Vector2 offset, int length)

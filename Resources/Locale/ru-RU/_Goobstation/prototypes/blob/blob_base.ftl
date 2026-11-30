@@ -1,2 +1,2 @@
-ent-MobObserverBlobController = Игрок блоба
-    .desc = { "" }
+ent-MobObserverBlobController = наблюдатель блоба
+    .desc = Он следит.

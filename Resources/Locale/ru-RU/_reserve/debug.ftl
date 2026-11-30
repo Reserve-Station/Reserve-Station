@@ -1,0 +1,19 @@
+ent-Audio = дебаг: аудио
+    .desc = Аудиообъект, используемый движком.
+    .suffix = DEBUG
+ent-debugRotation = дебаг: поворот
+    .desc = Объект, используемый для отладки поворота.
+    .suffix = DEBUG
+ent-debugRotation1 = дебаг: поворот 1
+    .desc = Объект, используемый для отладки поворота.
+    .suffix = DEBUG
+ent-debugRotation4 = дебаг: поворот 4
+    .desc = Объект, используемый для отладки поворота.
+    .suffix = DEBUG
+ent-debugRotationTex = дебаг: поворот Tex
+    .desc = Объект, используемый для отладки поворота.
+    .suffix = DEBUG
+
+ent-ESDebugScreenshake = дебаг: дрожание экрана
+    .desc = Оооо моя голова болиииит...
+    .suffix = ES, DEBUG

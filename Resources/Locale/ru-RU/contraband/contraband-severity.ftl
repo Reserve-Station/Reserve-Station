@@ -7,3 +7,14 @@ contraband-examine-text-Syndicate = [color=crimson]Этот предмет яв�
 contraband-examine-text-Magical = [color=#b337b3]Этот предмет является крайне незаконной магической контрабандой![/color]
 contraband-examine-text-avoid-carrying-around = [color=red][italic]Вам, вероятно, не стоит носить его с собой без веской причины.[/italic][/color]
 contraband-examine-text-in-the-clear = [color=green][italic]Вы должны быть чисты, чтобы носить этот предмет на виду.[/italic][/color]
+contraband-department-plural = { $department }
+contraband-examinable-verb-message = Проверить легальность этого предмета.
+contraband-examinable-verb-text = Легальность
+contraband-examine-text-Clown = [color=yellow]Этот предмет принадлежит клоуну, верните его, прежде чем он расстроится.[/color]
+contraband-job-plural = { $job }
+comp-hands-examine-and = и
+contraband-examine-text-Highly-Illegal =
+    { $type ->
+        *[item] [color={$color}]Этот предмет является крайне незаконной контрабандой![/color]
+        [reagent] [color={$color}]Этот реагент является крайне незаконной контрабандой![/color]
+    }

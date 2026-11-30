@@ -1,17 +1,3 @@
-# SPDX-FileCopyrightText: 2025 ActiveMammmoth <140334666+ActiveMammmoth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ActiveMammmoth <kmcsmooth@gmail.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Armok <155400926+ARMOKS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Scruq445 <storchdamien@gmail.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 crasg <109207982+Scruq445@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-# SPDX-FileCopyrightText: 2025 keronshb <54602815+keronshb@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Offensive
 - type: listing
@@ -238,7 +224,7 @@
   description: spellbook-barnyard-desc
   productAction: ActionBarnyardCurse
   cost:
-    WizCoin: 2
+    WizCoin: 1
   categories:
   - SpellbookOffensive
   conditions:
@@ -338,6 +324,43 @@
     blacklist:
     - SpellbookFullRandom
     - SpellbookSemiRandom
+
+- type: listing
+  id: SpellbookRathen
+  productUpgradeId: SpellbookRathenUpgrade
+  name: spellbook-rathen-name
+  description: spellbook-rathen-desc
+  productAction: ActionRathenSpell
+  cost:
+    WizCoin: 2
+  categories:
+  - SpellbookOffensive
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyBeforeCondition
+    blacklist:
+    - SpellbookFullRandom
+    - SpellbookSemiRandom
+
+- type: listing
+  id: SpellbookSummonSupermatter
+  productUpgradeId: SpellbookSummonSupermatterUpgrade
+  name: spellbook-summon-supermatter-name
+  description: spellbook-summon-supermatter-desc
+  productAction: ActionSummonSupermatter
+  cost:
+    WizCoin: 3
+  categories:
+  - SpellbookOffensive
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyBeforeCondition
+    blacklist:
+    - SpellbookFullRandom
+    - SpellbookSemiRandom
+  disableRefund: true
 
 # Defensive
 - type: listing
@@ -662,10 +685,10 @@
   - SpellbookEquipment
 
 - type: listing
-  id: SpellbookCryoKatana
-  name: spellbook-cryo-katana-name
-  description: spellbook-cryo-katana-desc
-  productEntity: CryoKatana
+  id: SpellbookEchoKatana
+  name: spellbook-echo-katana-name
+  description: spellbook-echo-katana-desc
+  productEntity: EchoKatana
   cost:
     WizCoin: 2
   categories:
@@ -720,6 +743,20 @@
     WizCoin: 2
   categories:
   - SpellbookEquipment
+
+- type: listing
+  id: SpellbookGreyTide
+  name: uplink-grey-tide-name
+  description: uplink-grey-tide-desc
+  productEntity: SpearGreyTide
+  cost:
+    WizCoin: 1
+  categories:
+  - SpellbookEquipment
+  conditions:
+  - !type:BuyBeforeCondition
+    whitelist:
+    - SpellTiderBundle
 
 - type: listing
   id: SpellbookStaffHealing
@@ -795,6 +832,36 @@
   - SpellbookEquipment
   disableRefund: true
 
+- type: listing
+  id: SpellbookHellRipScroll
+  name: spellbook-hell-rip-name
+  description: spellbook-hell-rip-desc
+  productEntity: HellRipScroll
+  cost:
+    WizCoin: 2
+  categories:
+  - SpellbookEquipment
+  disableRefund: true
+
+- type: listing
+  id: SpellOrganMagicSlaughterHeart
+  name: spellbook-demon-heart-name
+  description: spellbook-demon-heart-desc
+  productEntity: OrganMagicSlaughterHeart
+  cost:
+    WizCoin: 4
+  categories:
+  - SpellbookEquipment
+  conditions:
+  - !type:BuyBeforeCondition
+    whitelist:
+    - SpellbookHellRipScroll
+    - SpellbookBottleOfBlood
+  disableRefund: true
+  blockRefundListings:
+  - SpellbookHellRipScroll
+  - SpellbookBottleOfBlood
+
 # Summons
 - type: listing
   id: SpellbookMagicalLamp
@@ -805,9 +872,6 @@
     WizCoin: 2
   categories:
   - SpellbookSummons
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   disableRefund: true
 
 - type: listing
@@ -823,12 +887,50 @@
   categories:
   - SpellbookSummons
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
+  #- !type:ListingLimitedStockCondition
+  #  stock: 1  changed to have many apprentices
   - !type:StoreWhitelistCondition
     blacklist:
       tags:
       - GrimoireGhost
+
+- type: listing
+  id: SpellbookBottleOfBlood
+  name: spellbook-bottle-blood-name
+  description: spellbook-bottle-blood-desc
+  productEntity: BottleOfBlood
+  icon:
+    sprite: _Goobstation/Wizard/Objects/vials.rsi
+    state: vial
+  cost:
+    WizCoin: 2
+  categories:
+  - SpellbookSummons
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - GrimoireGhost
+  disableRefund: true
+
+- type: listing
+  id: SpellbookBottleOfTickles
+  name: spellbook-bottle-tickles-name
+  description: spellbook-bottle-tickles-desc
+  productEntity: BottleOfTickles
+  icon:
+    sprite: _Goobstation/Wizard/Objects/vials.rsi
+    state: vialtickles
+  cost:
+    WizCoin: 1
+  categories:
+  - SpellbookSummons
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - GrimoireGhost
+  disableRefund: true
 
 # Event
 - type: listing
@@ -930,8 +1032,6 @@
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
     - SpellbookMimeMalaise
@@ -949,8 +1049,6 @@
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelistRequireAll: false
     whitelist:
@@ -982,13 +1080,15 @@
   name: spellbook-tider-bundle-name
   description: spellbook-tider-bundle-desc
   productEntity: ToolboxTiderFilled
+  raiseProductEventOnUser: true
+  productEvent: !type:GrantFactionsEvent
+    factions:
+    - Assistant
   cost:
     WizCoin: 0
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
     - SpellbookHomingToolbox

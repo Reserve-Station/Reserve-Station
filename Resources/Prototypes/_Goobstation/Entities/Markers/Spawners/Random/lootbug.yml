@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2024 yglop <95057024+yglop@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -30,9 +26,7 @@
       ClothingHeadHatWelding: 0.06
       Handcuffs: 0.05
       # parts
-      CapacitorStockPart: 0.1
       MicroManipulatorStockPart: 0.1
-      MatterBinStockPart: 0.1
       # id cards
       PassengerIDCard: 0.07
       TechnicalAssistantIDCard: 0.05

@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.CloneProjector.Clone;
@@ -9,12 +5,14 @@ using Content.Shared.Nyanotrasen.Holograms;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Events;
+using Robust.Shared.Containers;
 
 namespace Content.Goobstation.Shared.CloneProjector;
 
-public abstract class SharedCloneProjectorSystem : EntitySystem
+public abstract partial class SharedCloneProjectorSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -38,7 +36,8 @@ public abstract class SharedCloneProjectorSystem : EntitySystem
         // Don't be a shitter.
         foreach (var hitEntity in args.HitEntities)
         {
-            if (hitEntity != host)
+            if (hitEntity != host
+                || !_container.IsEntityOrParentInContainer(clone))
                 continue;
 
             args.BonusDamage = -args.BaseDamage;

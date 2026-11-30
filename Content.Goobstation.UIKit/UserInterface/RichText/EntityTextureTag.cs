@@ -1,24 +1,20 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using Robust.Client.UserInterface;
-using Robust.Shared.Prototypes;
+using Robust.Client.UserInterface.RichText;
 using Robust.Shared.Utility;
 
 namespace Content.Goobstation.UIKit.UserInterface.RichText;
 
-public sealed class EntityTextureTag : BaseTextureTag
+public sealed class EntityTextureTag : BaseTextureTag, IMarkupTagHandler
 {
-    public override string Name => "enttex";
+    public string Name => "enttex";
 
-    public override bool TryGetControl(MarkupNode node, [NotNullWhen(true)] out Control? control)
+    public bool TryCreateControl(MarkupNode node, [NotNullWhen(true)] out Control? control)
     {
         control = null;
-
-        if (!node.Attributes.TryGetValue("id", out var entProtoId))
+        if (node.Closing || !node.Attributes.TryGetValue("id", out var idParameter) || !idParameter.TryGetLong(out var id))
             return false;
 
         if (!node.Attributes.TryGetValue("size", out var size) || !size.TryGetLong(out var sizeValue))
@@ -26,11 +22,7 @@ public sealed class EntityTextureTag : BaseTextureTag
             sizeValue = 32;
         }
 
-        if (!TryDrawIconEntity((EntProtoId) entProtoId.ToString(), sizeValue.Value, out var texture))
-            return false;
-
-        control = texture;
-
+        control = DrawIconEntity(new NetEntity((int) id), sizeValue.Value);
         return true;
     }
 }

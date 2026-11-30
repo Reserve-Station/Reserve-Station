@@ -1,7 +1,4 @@
-// SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared.Alert;
@@ -9,7 +6,7 @@ using Content.Shared.Bed.Sleep;
 using Robust.Shared.Serialization;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.PowerCell.Components;
+using Content.Goobstation.Common.Mind;
 
 namespace Content.Shared._EinsteinEngines.Silicon.Systems;
 
@@ -17,7 +14,7 @@ namespace Content.Shared._EinsteinEngines.Silicon.Systems;
 public sealed class SharedSiliconChargeSystem : EntitySystem
 {
     [Dependency] private readonly AlertsSystem _alertsSystem = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
+    // [Dependency] private readonly ItemSlotsSystem _itemSlots = default!; // Reserve edit: Fix warnings
 
     public override void Initialize()
     {
@@ -26,11 +23,17 @@ public sealed class SharedSiliconChargeSystem : EntitySystem
         SubscribeLocalEvent<SiliconComponent, ComponentInit>(OnSiliconInit);
         SubscribeLocalEvent<SiliconComponent, SiliconChargeStateUpdateEvent>(OnSiliconChargeStateUpdate);
         SubscribeLocalEvent<SiliconComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
+        // Monolith - IPC Rework
+        /*
         SubscribeLocalEvent<SiliconComponent, ItemSlotInsertAttemptEvent>(OnItemSlotInsertAttempt);
         SubscribeLocalEvent<SiliconComponent, ItemSlotEjectAttemptEvent>(OnItemSlotEjectAttempt);
-        SubscribeLocalEvent<SiliconComponent, TryingToSleepEvent>(OnTryingToSleep);    
+        */
+        SubscribeLocalEvent<SiliconComponent, TryingToSleepEvent>(OnTryingToSleep);
+        SubscribeLocalEvent<SiliconComponent, GetAntagSelectionBlockerEvent>(OnGetAntagBlocker); // GOOB EDIT
     }
 
+    // Monolith - IPC Rework
+    /*
     private void OnItemSlotInsertAttempt(EntityUid uid, SiliconComponent component, ref ItemSlotInsertAttemptEvent args)
     {
         if (args.Cancelled
@@ -52,6 +55,7 @@ public sealed class SharedSiliconChargeSystem : EntitySystem
 
         args.Cancelled = true;
     }
+    */
 
     private void OnSiliconInit(EntityUid uid, SiliconComponent component, ComponentInit args)
     {
@@ -88,6 +92,12 @@ public sealed class SharedSiliconChargeSystem : EntitySystem
     private void OnTryingToSleep(EntityUid uid, SiliconComponent component, ref TryingToSleepEvent args)
     {
         args.Cancelled = !component.DoSiliconsDreamOfElectricSheep;
+    }
+
+    // goob edit - antag target blockers
+    private void OnGetAntagBlocker(Entity<SiliconComponent> ent, ref GetAntagSelectionBlockerEvent args)
+    {
+        args.Blocked = true;
     }
 }
 

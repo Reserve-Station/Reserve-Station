@@ -1,0 +1,12 @@
+ent-SpeechStatusEffectBase = изменённая речь
+    .desc = { ent-EffectBase.desc }
+ent-StatusEffectStutter = запинание
+    .desc = { ent-EffectBase.desc }
+ent-StatusEffectSlurred = шепелявость
+    .desc = { ent-EffectBase.desc }
+ent-StatusEffectScrambled = запутанность
+    .desc = { ent-EffectBase.desc }
+ent-StatusEffectOwO = мяуканье
+    .desc = { ent-EffectBase.desc }
+ent-StatusEffectBark = гавканье
+    .desc = { ent-EffectBase.desc }

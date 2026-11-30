@@ -1,46 +1,11 @@
-# SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <ilyukarno@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: entity
-  id: XenoVents
-  parent: BaseGameRule
-  components:
-  - type: StationEvent
-    startAnnouncement: station-event-xeno-vent-start-announcement
-    startAudio:
-      path: /Audio/Announcements/aliens.ogg
-    earliestStart: 20
-    minimumPlayers: 20
-    weight: 3
-    duration: 30
-    eventType: HostilesSpawn
-  - type: GameRule
-    chaosScore: 300
- #- type: PrecognitionResult
- #  message: psionic-power-precognition-xeno-vents-result-message
-  - type: VentCrittersRule
-    table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
-      children:
-      - id: MobXeno
-        weight: 0.55
-      - id: MobXenoRouny
-        weight: 0.01
-      - id: MobXenoDrone
-        weight: 0.25
-      - id: MobXenoSpitter
-        weight: 0.05
-      - id: MobXenoRunner
-        weight: 0.08
-      - id: MobXenoPraetorian
-        weight: 0.03
-      - id: MobXenoRavager
-        weight: 0.02
-      - id: MobXenoQueen
-        weight: 0.01
+#- type: entityTable # Goob unused
+#  id: BasicCalmEventsTableDeltaV
+#  table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
+#    children:
+#    - id: MothroachSpawn
+#    - id: MalignRiftSpawn # DeltaV
 
 - type: entity
   id: MothroachSpawn
@@ -57,5 +22,33 @@
  #- type: PrecognitionResult
  #  message: psionic-power-precognition-mothroach-spawn-result-message
   - type: VentCrittersRule
-    table: # DeltaV: EntityTable instead of spawn entries
-      id: MobMothroach
+    table: !type:GroupSelector
+      children:
+      - id: MobMothroach
+      - id: MobMothroachMustard # Goob-Mothroaches-Start
+      - id: MobMothroachLeopard
+      - id: MobMothroachCecropia
+      - id: MobMothroachLunar
+        weight: 0.02 # Goob-Mothroaches-End
+
+- type: entity
+  parent: BaseGameRule
+  id: MalignRiftSpawn
+  components:
+  - type: StationEvent
+    earliestStart: 15
+    minimumPlayers: 15
+    weight: 0.4 #this should be rare to throw people off, otherwise it happens every shift
+    chaos: # Goobstation
+      Anomaly: 20
+    eventType: Neutral
+    startAnnouncement: cosmiccult-announce-tier2-warning
+    startAnnouncementColor: "#cae8e8"
+    startAudio:
+      path: /Audio/_DV/CosmicCult/tier2.ogg
+  - type: GameRule
+    chaosScore: -50
+  - type: RandomMultipleSpawnRule
+    prototype: CosmicMalignRift
+    minAmount: 1
+    maxAmount: 3

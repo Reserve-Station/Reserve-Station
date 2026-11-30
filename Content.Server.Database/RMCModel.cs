@@ -1,29 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ichaie <167008606+Ichaie@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 JORJ949 <159719201+JORJ949@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 MortalBaguette <169563638+MortalBaguette@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Panela <107573283+AgentePanela@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Poips <Hanakohashbrown@gmail.com>
-// SPDX-FileCopyrightText: 2025 PuroSlavKing <103608145+PuroSlavKing@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 blobadoodle <me@bloba.dev>
-// SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 kamkoi <poiiiple1@gmail.com>
-// SPDX-FileCopyrightText: 2025 shibe <95730644+shibechef@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 tetra <169831122+Foralemes@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System;
@@ -58,14 +32,23 @@ public sealed class RMCLinkedAccount
 }
 
 [Table("rmc_patron_tiers")]
+[Index(nameof(LobbyMessage))]
+[Index(nameof(RoundEndShoutout))]
 public sealed class RMCPatronTier
 {
     [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)] // Goob - tiers are defined by prototypes
     public int Id { get; set; }
 
     public bool ShowOnCredits { get; set; }
 
     public bool GhostColor { get; set; }
+
+    // Goob - ghost cosmetics
+    public bool GhostCosmetics { get; set; }
+
+    // Goob - ghost cosmetics
+    public bool GhostParticles { get; set; }
 
     public bool LobbyMessage { get; set; }
 
@@ -73,12 +56,29 @@ public sealed class RMCPatronTier
 
     public string Name { get; set; } = default!;
 
+    public string? Icon { get; set; }
+
     public ulong DiscordRole { get; set; }
 
     public int Priority { get; set; }
 
     public List<RMCPatron> Patrons { get; set; } = default!;
+    public List<RMCPatronTierAssignment> Assignments { get; set; } = [];  // Reserve edit: Maecenas System
 }
+
+// Reserve edit start: Maecenas System
+[Table("rmc_patron_tier_assignments")]
+public sealed class RMCPatronTierAssignment
+{
+    public Guid PlayerId { get; set; }
+
+    public RMCPatron Patron { get; set; } = default!;
+
+    public int TierId { get; set; }
+
+    public RMCPatronTier Tier { get; set; } = default!;
+}
+// Reserve edit end: Maecenas System
 
 [Table("rmc_patrons")]
 [Index(nameof(TierId))]
@@ -92,7 +92,14 @@ public sealed class RMCPatron
     public int TierId { get; set; }
 
     public RMCPatronTier Tier { get; set; } = default!;
+    public List<RMCPatronTierAssignment> TierAssignments { get; set; } = [];  // Reserve edit: Maecenas System
     public int? GhostColor { get; set; } = default!;
+    // Goob start - ghost cosmetics: selected cosmetic prototype ids
+    public string? GhostParticles { get; set; }
+    public string? GhostHat { get; set; }
+    public string? GhostMask { get; set; }
+    public string? OocIcon { get; set; }
+    // Goob end
     public RMCPatronLobbyMessage? LobbyMessage { get; set; } = default!;
     public RMCPatronRoundEndNTShoutout? RoundEndNTShoutout { get; set; } = default!;
 }

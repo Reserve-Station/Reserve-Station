@@ -1,2 +1,2 @@
-ent-DubiousOrganSpawner = Сомнительный размножитель органов
+ent-DubiousOrganSpawner = спавнер - { ent-OrganDubiousBase }
     .desc = { ent-MarkerBase.desc }

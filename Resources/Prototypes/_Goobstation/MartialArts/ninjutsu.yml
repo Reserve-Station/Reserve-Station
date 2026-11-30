@@ -1,8 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: martialArt
   id: Ninjutsu
   martialArtsForm: Ninjutsu
   roundstartCombos: NinjutsuMoves
-  startingStage: Hard
 
 - type: comboList
   id: NinjutsuMoves

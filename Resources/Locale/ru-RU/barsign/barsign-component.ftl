@@ -59,10 +59,10 @@ barsign-prototype-description-ale-nath = По какой-то причине п�
 barsign-prototype-name-the-net = Сеть
 barsign-prototype-description-the-net = Незаметишь как затянет на пару часов.
 
-## Maid Cafe
+## Cat Cafe
 
-barsign-prototype-name-maid-cafe = Мэйдо-кафе
-barsign-prototype-description-maid-cafe = С возвращением, хозяин!
+barsign-prototype-name-maid-cafe = Кошко-кафе
+barsign-prototype-description-maid-cafe = С возвращением!
 
 ## Maltese Falcon
 
@@ -91,8 +91,8 @@ barsign-prototype-description-lv426 = Выпить с модной маской 
 
 ## The Wiggle Roomm
 
-barsign-prototype-name-wiggle-room = Комната Виггль
-barsign-prototype-description-wiggle-room = MoMMI маневрируют в танце.
+barsign-prototype-name-wiggle-room = Комната Виггля
+barsign-prototype-description-wiggle-room = Арахниды зажигают!
 
 ## The Lightbulb
 
@@ -127,7 +127,7 @@ barsign-prototype-description-maltroach = Сквик!
 ## Whiskey Echoes
 
 barsign-prototype-name-whiskeyechoes = Виски Эхо
-barsign-prototype-description-whiskeyechoes = Элитный бар для элитных опер... Подождите, это же станция Nanotrasen. Почему эта вывеска в базе данных?
+barsign-prototype-description-whiskeyechoes = Элитный бар для элитных опер... Подождите, это же станция NanoTrasen. Почему эта вывеска в базе данных?
 
 ## EmpBarSign
 

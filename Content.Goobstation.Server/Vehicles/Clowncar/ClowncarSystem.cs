@@ -1,12 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 Tim <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Goobstation.Shared.Vehicles;
@@ -18,20 +10,25 @@ using Content.Shared.Chat;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Verbs;
+using Content.Shared.Audio.Jukebox;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Goobstation.Server.Vehicles.Clowncar;
 
-public sealed class ClowncarSystem : SharedClowncarSystem
+public sealed partial class ClowncarSystem : SharedClowncarSystem
 {
-    [Dependency] private readonly ChatSystem _chatSystem = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
-
+    [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    // [Dependency] private SharedAudioSystem _audioSystem = default!; // Reserve edit: Fix warnings
+    [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
 
     /// <inheritdoc/>
+
     public override void Initialize()
     {
         base.Initialize();
@@ -41,6 +38,7 @@ public sealed class ClowncarSystem : SharedClowncarSystem
         SubscribeLocalEvent<ClowncarComponent, ClownCarOpenTrunkDoAfterEvent>(OnOpenTrunk);
         SubscribeLocalEvent<ClowncarComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<ClowncarComponent, QuietBackThereActionEvent>(OnQuietInTheBack);
+        SubscribeLocalEvent<JukeboxComponent, DrivingWithStyleActionEvent>(OnDrivingWithStyle);
     }
 
     private void OnThankRider(EntityUid uid, ClowncarComponent component, ThankRiderActionEvent args)
@@ -80,7 +78,8 @@ public sealed class ClowncarSystem : SharedClowncarSystem
         if (!TryComp<VehicleComponent>(uid, out var vehicle))
             return;
 
-        if (vehicle.Driver == null){
+        if (vehicle.Driver == null)
+        {
             AlternativeVerb verb = new();
             verb.Text = "Enter Driver seat";
             verb.Act = () => EnterDriverSeatVerb(uid, verbs.User, component);
@@ -168,6 +167,12 @@ public sealed class ClowncarSystem : SharedClowncarSystem
     {
         component.ThankCounter = 0;
         _chatSystem.TrySendInGameICMessage(args.Performer, Loc.GetString("clowncar-quiet-in-the-back"), InGameICChatType.Speak, false);
+        args.Handled = true;
     }
 
+    private void OnDrivingWithStyle(Entity<JukeboxComponent> clownCar, ref DrivingWithStyleActionEvent args)
+    {
+        _uiSystem.TryOpenUi(clownCar.Owner, JukeboxUiKey.Key, args.Performer);
+        args.Handled = true;
+    }
 }

@@ -1,18 +1,3 @@
-# SPDX-FileCopyrightText: 2022 ChilbroBaggins <107660393+ChilbroBaggins@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2022 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-# SPDX-FileCopyrightText: 2023 Dawid Bla <46636558+DawBla@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Jeff <velcroboy333@hotmail.com>
-# SPDX-FileCopyrightText: 2023 Velcroboy <107660393+IamVelcroboy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Veritius <veritiusgaming@gmail.com>
-# SPDX-FileCopyrightText: 2023 lapatison <100279397+lapatison@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Firewatch <54725557+musicmanvr@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Hanz <41141796+Hanzdegloker@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Alpaccalypse <21291379+Alpaccalypse@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -21,8 +6,10 @@
   suffix: Glass
   parent: MarkerBase
   placement:
-    mode: AlignTileAny
+    mode: PlaceFree  # Reserve: Orchid's Barmania - Vendichaos
   components:
+  - type: Transform  # Reserve: Orchid's Barmania - Vendichaos
+    anchored: false
   - type: Sprite
     layers:
       - state: red
@@ -87,7 +74,7 @@
       - DrinkJackRoseGlass
       - DrinkJungleBirdGlass
       - DrinkKalimotxoGlass
-      - DrinkKiraSpecial
+      - DrinkOrangeLimeSodaGlass
       - DrinkLongIslandIcedTeaGlass
       - DrinkManhattanGlass
       - DrinkManlyDorfGlass
@@ -136,6 +123,76 @@
       - DrinkShakeWhite
       - DrinkTheMartinez
       - DrinkMoonshineGlass
+      # Reserve: Orchid's Barmania - Visual Fixes start
+      # - Missing non-reserve juices
+      - DrinkAppleJuice
+      - DrinkBananaJuice
+      - DrinkBluePumpkinJuice
+      - DrinkBungoJuice
+      - DrinkCherryJuice
+      - DrinkPineappleJuice
+      # - Missing non-reserve sodas
+      - DrinkColaGlass
+      - DrinkEnergyDrinkGlass
+      - DrinkLemonLimeCranberryGlass
+      - DrinkLemonLime
+      - DrinkMangoJuice
+      - DrinkSodaGlass
+      - DrinkStarkistGlass
+      # - Missing non-reserve drinks
+      - DrinkCreamOfCoconutGlass
+      - DrinkMilkGoatGlass
+      - DrinkMilkOatGlass
+      - DrinkMilkSoyGlass
+      - DrinkDryRamenGlass
+      - DrinkHotRamenGlass
+      # - Missing non-reserve ingredients
+      - DrinkEggCookedGlass
+      - DrinkOilOliveGlass
+      - DrinkPumpkinFleshGlass
+      - DrinkCornoilGlass
+      - DrinkSoysauceGlass
+      - DrinkSyrupGlass
+      # - Unused non-reserve juices
+      - DrinkLimeJuice
+      - DrinkLemonJuice
+      - DrinkOrangeJuice
+      # - Unused non-reserve drinks
+      - DrinkCoconutWaterGlass
+      - DrinkCoffee
+      - DrinkCream
+      - DrinkEggnog
+      - DrinkGrapeSodaGlass
+      - DrinkGrenadineGlass
+      - DrinkIcedTeaGlass
+      - DrinkIrishCreamGlass
+      - DrinkCoffeeLiqueurGlass
+      - DrinkRootBeerGlass
+      - DrinkCogChampBase
+      - DrinkEmeraldGlass
+      - DrinkGlassWhite
+      - DrinkSolDryGlass
+      - DrinkSnowWhite
+      - DrinkSpaceUpGlass
+      - DrinkSpaceMountainWindGlass
+      - DrinkTeaGlass
+      - DrinkTequilaGlass
+      - DrinkTomatoJuice
+      - DrinkVermouthGlass
+      - DrinkVodkaGlass
+      - DrinkWhiskeyGlass
+      - DrinkCaipirinha
+      - DrinkDaiquiri
+      - DrinkDeathInTheAfternoon
+      - DrinkEmpress75
+      - DrinkEspressoMartini
+      - DrinkMimosa
+      - DrinkMoscowMule
+      - DrinkTheSunAlsoRises
+      # - Reserve drinks
+      - DrinkBrepsiGlass
+      - DrinkOrchitoGlass  # Reserve edit: Orchito 2.0
+      # Reserve: Orchid's Barmania - Visual Fixes end
     chance: 0.8
     offset: 0.0
     #rare
@@ -154,4 +211,37 @@
       - DrinkHoochGlass
       - DrinkBeepskySmashGlass
       - DrinkBacchusBlessing
+      # Reserve: Orchid's Barmania - Visual Fixes start
+      # - Missing non-reserve drinks
+      - DrinkPotatoJuice
+      - DrinkChangelingStingGlass
+      - DrinkShamblersJuice
+      - DrinkMilkSpoiledGlass
+      - DrinkMopwataGlass
+      - DrinkPilkGlass
+      # - Missing non-reserve ingredients
+      - DrinkEnzymeGlass
+      - DrinkEggGlass
+      - DrinkVinegarGlass
+      - DrinkOilGlass
+      - DrinkCapsaicinOilGlass
+      - DrinkFrostOilGlass
+      - DrinkVitaminGlass
+      - DrinkLaughinSyrupGlass
+      # - Unused non-reserve drinks
+      - DrinkBloodGlass
+      - DrinkIceGlass
+      - DrinkManhattanProjectGlass
+      - DrinkMayojito
+      - DrinkMimeosa
+      - DrinkNothing
+      - DrinkPoisonBerryJuice
+      - DrinkPoisonWineGlass
+      - DrinkTeapot
+      - DrinkWhiskeySour
+      # - Reserve drinks
+      - DrinkStardustGlass  # Reserve edit: Orchito 2.0
+      - DrinkStardustGoddessGlass  # Reserve edit: Orchito 2.0
+      - DrinkStardustOrchitoGlass  # Reserve edit: Orchito 2.0
+      # Reserve: Orchid's Barmania - Visual Fixes end
     rareChance: 0.05

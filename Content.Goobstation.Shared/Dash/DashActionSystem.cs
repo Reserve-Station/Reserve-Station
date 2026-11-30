@@ -1,24 +1,24 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Emoting;
 using Content.Shared.Actions;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Movement.Components;
 using Content.Shared.Throwing;
 
 namespace Content.Goobstation.Shared.Dash;
 
-public sealed class DashActionSystem : EntitySystem
+public sealed partial class DashActionSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAnimatedEmotesSystem _emotes = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -50,11 +50,11 @@ public sealed class DashActionSystem : EntitySystem
 
         _throwing.TryThrow(args.Performer, vec, speed, animated: false);
 
-        if (args.Emote != null && TryComp<AnimatedEmotesComponent>(args.Performer, out var emotes))
-        {
-            emotes.Emote = args.Emote;
-            Dirty(args.Performer, emotes);
-        }
+        if (args.StaminaDrain != null)
+            _stamina.TakeStaminaDamage(args.Performer, args.StaminaDrain.Value, visual: false, immediate: false, ignoreResist: true);
+
+        if (args.Emote != null)
+            _emotes.SetEmote(args.Performer, args.Emote);
     }
 
     private void OnComponentInit(EntityUid uid, DashActionComponent comp, ref ComponentInit args)

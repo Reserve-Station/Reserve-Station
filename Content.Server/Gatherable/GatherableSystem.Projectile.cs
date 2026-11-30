@@ -1,10 +1,3 @@
-// SPDX-FileCopyrightText: 2023 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ed <96445749+TheShuEd@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Gatherable.Components;
@@ -16,7 +9,6 @@ namespace Content.Server.Gatherable;
 
 public sealed partial class GatherableSystem
 {
-    [Dependency] private readonly IRobustRandom _robustRandom = default!; // Goobstation
     private void InitializeProjectile()
     {
         SubscribeLocalEvent<GatheringProjectileComponent, StartCollideEvent>(OnProjectileCollide);
@@ -29,7 +21,7 @@ public sealed partial class GatherableSystem
             gathering.Comp.Amount <= 0 ||
             !TryComp<GatherableComponent>(args.OtherEntity, out var gatherable) || // Goobstation edit
             gatherable.IsGathered || // Goobstation
-            !_robustRandom.Prob(gathering.Comp.Probability)) // Goobstation
+            !_random.Prob(gathering.Comp.Probability)) // Goobstation
         {
             return;
         }

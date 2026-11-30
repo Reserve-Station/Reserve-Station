@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 PunishedJoe <PunishedJoeseph@proton.me>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # I am making a grave mistake aren't I?
 - type: entity
@@ -47,7 +39,7 @@
   id: SyringePoisonFentUsed
   components:
   - type: Label
-    currentLabel: fentanyl
+    currentLabel: reagent-name-fentanyl  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -64,7 +56,7 @@
   id: SyringePoisonFent
   components:
   - type: Label
-    currentLabel: fentanyl
+    currentLabel: reagent-name-fentanyl  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -81,7 +73,7 @@
   suffix: lethal injection
   components:
   - type: Label
-    currentLabel: Lethal Injection
+    currentLabel: syringe-label-lethal-injection  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -103,7 +95,7 @@
   - type: Sprite
     state: pill18
   - type: Label
-    currentLabel: tramadol 7.5u
+    currentLabel: pill-label-tramadol  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       food:
@@ -119,7 +111,7 @@
   suffix: Tramadol 7.5u, 15
   components:
   - type: Label
-    currentLabel: tramadol 7.5u
+    currentLabel: pill-label-tramadol  # Reserve edit: Localization
   - type: StorageFill
     contents:
     - id: PillTramadol
@@ -136,7 +128,7 @@
   - type: Sprite
     state: pill19
   - type: Label
-    currentLabel: oxycodone 5u
+    currentLabel: pill-label-oxycodone  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       food:
@@ -152,7 +144,7 @@
   suffix: Oxycodone 5u, 15
   components:
   - type: Label
-    currentLabel: oxycodone 5u
+    currentLabel: pill-label-oxycodone  # Reserve edit: Localization
   - type: StorageFill
     contents:
     - id: PillOxycodone
@@ -169,7 +161,7 @@
   - type: Sprite
     state: pill1
   - type: Label
-    currentLabel: Ibuprofen 10u
+    currentLabel: pill-label-ibuprofen  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       food:
@@ -185,7 +177,7 @@
   suffix: Ibuprofen 10u, 15
   components:
   - type: Label
-    currentLabel: Ibuprofen 10u
+    currentLabel: pill-label-ibuprofen  # Reserve edit: Localization
   - type: StorageFill
     contents:
     - id: PillIbuprofen
@@ -199,7 +191,7 @@
   suffix: Tramadol 15u
   components:
   - type: Label
-    currentLabel: Tramadol
+    currentLabel: reagent-name-tramadol  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -216,7 +208,7 @@
   suffix: Oxycodone 15u
   components:
   - type: Label
-    currentLabel: Oxycodone
+    currentLabel: reagent-name-oxycodone  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -233,7 +225,7 @@
   suffix: Ibuprofen 15u
   components:
   - type: Label
-    currentLabel: Ibuprofen
+    currentLabel: reagent-name-ibuprofen  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
@@ -250,11 +242,27 @@
   suffix: heroin 15u
   components:
   - type: Label
-    currentLabel: Heroin
+    currentLabel: reagent-name-heroin  # Reserve edit: Localization
   - type: SolutionContainerManager
     solutions:
       injector:
         maxVol: 15
         reagents:
         - ReagentId: Heroin
+          Quantity: 15
+
+- type: entity
+  suffix: microplastics
+  parent: PrefilledSyringe
+  id: SyringeMicroplastics
+  description: Humanity used to macrodose themselves with this. Now its just a medicine for vox.
+  components:
+  - type: Label
+    currentLabel: reagent-name-microplastics
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 15
+        reagents:
+        - ReagentId: Microplastics
           Quantity: 15

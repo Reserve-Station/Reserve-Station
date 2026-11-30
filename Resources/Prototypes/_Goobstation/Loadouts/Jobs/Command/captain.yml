@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: loadout
@@ -10,3 +7,55 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MasterCap
+
+- type: loadout
+  id: CaptainEnvirosuit
+  equipment:
+    jumpsuit: ClothingUniformEnvirosuitCaptain
+  effects:
+  - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
+    species:
+    - Plasmaman
+
+- type: loadout
+  id: CaptainEnvirohelm
+  equipment:
+    head: ClothingHeadEnvirohelmCaptain
+  effects:
+  - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
+    species:
+    - Plasmaman
+
+- type: loadout
+  id: CaptainEnvirogloves
+  equipment:
+    gloves: ClothingHandsGlovesEnviroglovesCaptain
+  effects:
+  - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
+    species:
+    - Plasmaman
+
+- type: loadout
+  id: CaptainGloves
+  equipment:
+    gloves: ClothingHandsGlovesCaptain
+
+- type: loadout
+  id: CaptainSummerShirt
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCaptainSummer
+
+- type: loadout
+  id: CaptainWintercoatUnarmored
+  equipment:
+    outerClothing: ClothingOuterWinterCap
+
+- type: loadout
+  id: CaptainLeatherShoes
+  equipment:
+    shoes: ClothingShoesLeather
+
+- type: loadout
+  id: CaptainHeels
+  equipment:
+    shoes: ClothingShoesHighheelBoots

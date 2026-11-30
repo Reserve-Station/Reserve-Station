@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 namespace Content.Goobstation.Common.DelayedDeath;
@@ -11,4 +7,4 @@ namespace Content.Goobstation.Common.DelayedDeath;
 ///     (E.G, they die to it.)
 /// </summary>
 [ByRefEvent]
-public record struct DelayedDeathEvent(EntityUid User, bool Cancelled = false);
+public record struct DelayedDeathEvent(EntityUid User, bool Cancelled = false, bool PreventRevive = true);

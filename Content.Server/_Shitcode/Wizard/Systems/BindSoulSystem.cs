@@ -1,23 +1,17 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Administration.Commands;
+using Content.Server.Clothing.Systems;
 using Content.Server.Destructible;
 using Content.Server.Destructible.Thresholds;
 using Content.Server.Destructible.Thresholds.Behaviors;
-using Content.Server.Destructible.Thresholds.Triggers;
-using Content.Server.IdentityManagement;
+using Content.Shared.IdentityManagement;
 using Content.Server.Respawn;
 using Content.Shared._Goobstation.Wizard;
 using Content.Shared._Goobstation.Wizard.BindSoul;
+using Content.Shared.Destructible;
+using Content.Shared.Destructible.Thresholds.Triggers;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
+// using Content.Shared.IdentityManagement; // Reserve edit: Fix warnings
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -29,6 +23,7 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
     [Dependency] private readonly SpecialRespawnSystem _respawn = default!;
     [Dependency] private readonly WizardRuleSystem _wizard = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private readonly OutfitSystem _outfit = default!;
 
     public override void Resurrect(EntityUid mind,
         EntityUid phylactery,
@@ -45,7 +40,7 @@ public sealed class BindSoulSystem : SharedBindSoulSystem
         RemCompDeferred<TransferMindOnGibComponent>(ent);
         EnsureComp<WizardComponent>(ent);
 
-        SetOutfitCommand.SetOutfit(ent, LichGear, false, EntityManager); // Goobstation
+        _outfit.SetOutfit(ent, LichGear);
 
         if (soulBound.Name != string.Empty)
             Meta.SetEntityName(ent, soulBound.Name);

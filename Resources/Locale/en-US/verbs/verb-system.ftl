@@ -31,6 +31,7 @@ verb-self-target-pronoun = Yourself
 
 verb-categories-admin = Admin
 verb-categories-debug = Debug
+verb-categories-patron-actions = Patron actions
 verb-categories-examine = Examine
 verb-categories-eject = Eject
 verb-categories-insert = Insert
@@ -49,6 +50,8 @@ verb-categories-lever = Lever
 verb-categories-select-type = Select Type
 verb-categories-fax = Set Destination
 verb-categories-power-level = Power Level
+verb-categories-interaction = Interact
+verb-categories-adjust = Adjust
 
 verb-common-toggle-light = Toggle light
 verb-common-close = Close

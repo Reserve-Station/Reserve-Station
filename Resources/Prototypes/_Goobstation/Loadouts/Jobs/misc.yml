@@ -1,10 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 Weide <64257676+Lyacs@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 shityaml <unalterableness@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: loadoutEffectGroup
@@ -47,9 +40,10 @@
   storage:
     back:
     - PersonalAI
+  groupBy: "pai"  # Reserve edit: Better trinket loadout
 
 - type: loadout
-  id: GoldPersonalAI
+  id: GoldenPersonalAI
   effects:
   - !type:JobRequirementLoadoutEffect
     requirement:
@@ -58,10 +52,75 @@
       time: 180000 # 50 hrs
   storage:
     back:
-    - GoldPersonalAI
+    - GoldenPersonalAI
+  groupBy: "pai"  # Reserve edit: Better trinket loadout
 
 # Cheap Sunglasses
 - type: loadout
   id: CheapSunglasses
-  equipment: 
+  equipment:
     eyes: ClothingEyesGlassesCheapSunglasses
+
+- type: loadout
+  id: CrewCassette
+  storage:
+    back:
+    - CrewCassette
+  groupBy: "audio"  # Reserve edit: Better trinket loadout
+
+# Animals
+- type: loadout
+  id: Squackroach
+  effects:  # Reserve edit: Better trinket loadout
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 18000 # 5hr
+  storage:
+    back:
+    - MobSquackroach
+
+- type: loadout
+  id: Mouse
+  storage:
+    back:
+    - MobMouse
+
+- type: loadout
+  id: Mothroach
+  effects:  # Reserve edit: Better trinket loadout
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 3600 # 1hr
+  storage:
+    back:
+    - MobMothroach
+
+- type: loadout
+  id: Goldfish
+  storage:
+    back:
+    - MobCarpGoldfish
+
+#Recruit jumpsuit
+- type: loadoutEffectGroup
+  id: Noob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 18000 #5 hours
+      inverted: true
+
+#NTR Fancy suit
+- type: loadoutEffectGroup
+  id: RespectedRep
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNanotrasenRepresentative
+      time: 72000 #20 hours

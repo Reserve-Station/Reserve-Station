@@ -10,18 +10,24 @@
 
 guide-entry-space-law = Space Law
 guide-entry-medpatches = Medical Patches
+guide-entry-virology = Virology
 guide-entry-rules-nrp = NRP Ruleset
 guide-entry-sm = Supermatter Engine
 guide-entry-automation = Automation
+guide-entry-plumbing = Plumbing
+
+guide-entry-alcoholic-drinks = Alcoholic Drinks
+guide-entry-non-alcoholic-drinks = Non-Alcoholic Drinks
+guide-entry-enchanting = Enchanting
 
 # Goob SOP
 # - Main Directories
-guide-entry-sop = SOP
+guide-entry-sop = Standard Operating Procedure
 guide-entry-sop-alert-levels = Alert Levels
 guide-entry-sop-emergencies = Emergencies
-guide-entry-sop-jobs = Jobs
-guide-entry-sop-legal = Legal
-guide-entry-sop-standards = Standard Procedures
+guide-entry-sop-jobs = Job Standards
+guide-entry-sop-legal = Legal Procedures
+guide-entry-sop-standards = Command Procedures
 # - Sub/Nested Directories
 guide-entry-sop-cargo = Cargo
 guide-entry-sop-command = Command
@@ -63,6 +69,7 @@ guide-entry-sop-searches = Searches
 # - Cargo
 guide-entry-sop-cargotech = Cargo Tech
 guide-entry-sop-salvage = Salvage Specialist
+guide-entry-sop-shaft-miner = Shaft Miner
 # - Command
 guide-entry-sop-ntr = Nanotrasen Rep.
 guide-entry-sop-bso = Blueshield Officer
@@ -101,4 +108,8 @@ guide-entry-space-law-table = Codes table
 guide-entry-space-law-violations-minor = 1ХХ codes (minor)
 guide-entry-space-law-violations-average = 2ХХ codes (average)
 guide-entry-space-law-violations-serious = 3ХХ codes (serious)
+
+guide-entry-antag-revealing-conditions = Antag Revealing Conditions
+guide-entry-xenobiology = Xenobiology
+guide-entry-bingle = Bingles
 

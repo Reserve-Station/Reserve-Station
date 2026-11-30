@@ -11,6 +11,32 @@
   - StationAiIconDorf
   - StationAiIconHeartline
   - StationAiIconSmiley
+  # <Trauma>
+  - StationAiIconFirewall
+  - StationAiIconDatabase
+  - StationAiIconGlitchman
+  - StationAiIconHades
+  - StationAiIconMatrix
+  - StationAiIconMonochrome
+  - StationAiIconMurica
+  - StationAiIconNanotrasen
+  - StationAiIconPresident
+  - StationAiIconRedDot
+  - StationAiIconRed
+  - StationAiIconTooDeep
+  - StationAiIconTriumvirate
+  - StationAiIconNotMalf
+  - StationAiIconHelios
+  - StationAiIconHouse
+  - StationAiIconRainbow
+  - StationAiIconAlien
+  - StationAiIconGoon
+  - StationAiIconWeird
+  - StationAiIconInverted
+  # </Trauma>
+  - StationAiIconBingle #Goobstation
+  - StationAiIconBlank #Goobstation
+  - StationAiIconPerformer #Goobstation
 
 - type: stationAiCustomizationGroup
   id: StationAiHolograms
@@ -22,6 +48,12 @@
   - StationAiHologramFace
   - StationAiHologramCat
   - StationAiHologramDog
+  - StationAiHologramKobold
+  - StationAiHologramMonkey
+  - StationAiHologramScurret #Goobstation
+  - StationAiHologramHorror #Goobstation
+  - StationAiHologramQueen #Goobstation
+  - StationAiHologramPerformer  #Goobstation
 
 # Iconography
 - type: stationAiCustomization

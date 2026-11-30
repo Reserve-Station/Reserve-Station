@@ -1,15 +1,3 @@
-# SPDX-FileCopyrightText: 2023 LankLTE <135308300+LankLTE@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Jezithyr <jezithyr@gmail.com>
-# SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Shitmed Change: this entire file is reorganized for shitmed:
 # Instead of random species parts inheriting BaseItem and copy pasting stuff,
@@ -51,9 +39,6 @@
   - type: Appearance
   - type: StaticPrice
     price: 100
-  - type: Tag
-    tags:
-    - Trash
 
 - type: entity
   abstract: true
@@ -67,7 +52,7 @@
   - type: BodyPart
     partType: Chest
     # Shitmed Change Start
-    toolName: "a chest"
+    toolName: "surgery-tool-name-chest" # Reserve edit: localization key
     containerName: "chest_slot"
     children:
       groin:
@@ -89,8 +74,8 @@
         id: lungs
   - type: Woundable
     damageContainer: Inorganic
-    integrity: 200
-    integrityCap: 200
+    integrity: 600
+    integrityCap: 600
     thresholds:
       Minor: 180
       Moderate: 120
@@ -130,7 +115,7 @@
   - type: BodyPart
     partType: Groin
     # Shitmed Change Start
-    toolName: "a groin"
+    toolName: "surgery-tool-name-groin" # Reserve edit: localization key
     containerName: "groin_slot"
     children:
       right leg:
@@ -155,6 +140,8 @@
       Severe: 55
       Critical: 30
       Mangled: 0
+    traumaDeductions:
+      Dismemberment: 0.5
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: Groin
@@ -189,7 +176,7 @@
     state: "head_m"
   - type: BodyPart
     partType: Head
-    toolName: "a head" # Shitmed Change
+    toolName: "surgery-tool-name-head" # Shitmed Change, Reserve edit: localization key
     organs: # Shitmed Change
       brain:
         id: brain
@@ -197,24 +184,26 @@
         id: eyes
   - type: Input
     context: "ghost"
-  - type: Tag
+  - type: Tag # Goobstation
     tags:
       - Head
   - type: Woundable
     boneEntity: BoneNeck
-    integrity: 65
-    integrityCap: 65
+    integrity: 125 #Decaps should happen after the person is already dead
+    integrityCap: 125
     thresholds:
-      Minor: 50
-      Moderate: 35
-      Severe: 20
-      Critical: 10
+      Minor: 110
+      Moderate: 70
+      Severe: 50
+      Critical: 20
       Mangled: 0
     damageOnAmputate: # This seemingly arbitrary spread is the result of the default head health (65) subtracted to 200 (death threshold).
       types:
         Bloodloss: 45
         Asphyxiation: 45
         Slash: 45
+    traumaDeductions:
+      Dismemberment: 0.5
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: Head
@@ -248,7 +237,7 @@
   - type: BodyPart
     partType: Arm
     symmetry: Left
-    toolName: "a left arm" # Shitmed Change
+    toolName: "surgery-tool-name-left-arm" # Shitmed Change, Reserve edit: localization key
     children: # Shitmed Change
       left hand:
         id: left hand
@@ -264,12 +253,12 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: _Shitmed/Mobs/Effects/bleeding_damage.rsi
   - type: Woundable
-    integrity: 65
-    integrityCap: 65
+    integrity: 80
+    integrityCap: 80
     thresholds:
-      Minor: 50
-      Moderate: 35
-      Severe: 20
+      Minor: 70
+      Moderate: 50
+      Severe: 25
       Critical: 10
       Mangled: 0
 
@@ -285,7 +274,7 @@
   - type: BodyPart
     partType: Arm
     symmetry: Right
-    toolName: "a right arm" # Shitmed Change
+    toolName: "surgery-tool-name-right-arm" # Shitmed Change, Reserve edit: localization key
     children: # Shitmed Change
       right hand:
         id: right hand
@@ -301,12 +290,12 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: _Shitmed/Mobs/Effects/bleeding_damage.rsi
   - type: Woundable
-    integrity: 65
-    integrityCap: 65
+    integrity: 80
+    integrityCap: 80
     thresholds:
-      Minor: 50
-      Moderate: 35
-      Severe: 20
+      Minor: 70
+      Moderate: 50
+      Severe: 25
       Critical: 10
       Mangled: 0
 
@@ -322,7 +311,7 @@
   - type: BodyPart
     partType: Hand
     symmetry: Left
-    toolName: "a left hand" # Shitmed Change
+    toolName: "surgery-tool-name-left-hand" # Shitmed Change, Reserve edit: localization key
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LHand
@@ -355,15 +344,15 @@
   - type: BodyPart
     partType: Hand
     symmetry: Right
-    toolName: "a right hand" # Shitmed Change
+    toolName: "surgery-tool-name-right-hand" # Shitmed Change, Reserve edit: localization key
   - type: Woundable
-    integrity: 50
-    integrityCap: 50
+    integrity: 60
+    integrityCap: 60
     thresholds:
-      Minor: 42
-      Moderate: 36
-      Severe: 26
-      Critical: 15
+      Minor: 50
+      Moderate: 40
+      Severe: 30
+      Critical: 18
       Mangled: 0
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -388,7 +377,7 @@
   - type: BodyPart
     partType: Leg
     symmetry: Left
-    toolName: "a left leg" # Shitmed Change
+    toolName: "surgery-tool-name-left-leg" # Shitmed Change, Reserve edit: localization key
     children: # Shitmed Change
       left foot:
         id: left foot
@@ -405,12 +394,12 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: _Shitmed/Mobs/Effects/bleeding_damage.rsi
   - type: Woundable
-    integrity: 65
-    integrityCap: 65
+    integrity: 80
+    integrityCap: 80
     thresholds:
-      Minor: 50
-      Moderate: 35
-      Severe: 20
+      Minor: 70
+      Moderate: 50
+      Severe: 25
       Critical: 10
       Mangled: 0
 
@@ -426,7 +415,7 @@
   - type: BodyPart
     partType: Leg
     symmetry: Right
-    toolName: "a right leg" # Shitmed Change
+    toolName: "surgery-tool-name-right-leg" # Shitmed Change, Reserve edit: localization key
     children: # Shitmed Change
       right foot:
         id: right foot
@@ -443,12 +432,12 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: _Shitmed/Mobs/Effects/bleeding_damage.rsi
   - type: Woundable
-    integrity: 65
-    integrityCap: 65
+    integrity: 80
+    integrityCap: 80
     thresholds:
-      Minor: 50
-      Moderate: 35
-      Severe: 20
+      Minor: 70
+      Moderate: 50
+      Severe: 25
       Critical: 10
       Mangled: 0
 
@@ -464,7 +453,7 @@
   - type: BodyPart
     partType: Foot
     symmetry: Left
-    toolName: "a left foot" # Shitmed Change
+    toolName: "surgery-tool-name-left-foot" # Shitmed Change, Reserve edit: localization key
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LFoot
@@ -476,13 +465,13 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: null
   - type: Woundable
-    integrity: 50
-    integrityCap: 50
+    integrity: 60
+    integrityCap: 60
     thresholds:
-      Minor: 42
-      Moderate: 36
-      Severe: 26
-      Critical: 15
+      Minor: 50
+      Moderate: 40
+      Severe: 30
+      Critical: 18
       Mangled: 0
 
 - type: entity
@@ -497,7 +486,7 @@
   - type: BodyPart
     partType: Foot
     symmetry: Right
-    toolName: "a right foot" # Shitmed Change
+    toolName: "surgery-tool-name-right-foot" # Shitmed Change, Reserve edit: localization key
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RFoot
@@ -509,11 +498,11 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
     bleedingOverlay: null
   - type: Woundable
-    integrity: 50
-    integrityCap: 50
+    integrity: 60
+    integrityCap: 60
     thresholds:
-      Minor: 42
-      Moderate: 36
-      Severe: 26
-      Critical: 15
+      Minor: 50
+      Moderate: 40
+      Severe: 30
+      Critical: 18
       Mangled: 0

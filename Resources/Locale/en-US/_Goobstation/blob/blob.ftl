@@ -20,7 +20,8 @@ ghost-role-information-blob-name = Blob
 ghost-role-information-blob-description = You are the Blob Infection. Consume the station.
 
 roles-antag-blob-name = Blob
-roles-antag-blob-objective = Reach critical mass.
+roles-antag-blob-objective = You are a parasitic space creature with one purpose: consume.
+    Spread from your core, devour the station structure by structure, and assimilate or destroy every living thing aboard. Expand relentlessly. Protect your core at all costs. Leave nothing but biomass.
 
 guide-entry-blob = Blob
 
@@ -56,57 +57,52 @@ blob-target-already-connected = already connected
 # UI
 blob-chem-swap-ui-window-name = Swap chemicals
 blob-chem-reactivespines-info = Reactive Spines
-                                Deals 25 brute damage.
+                                Deals 8 brute, 8 slash, 8 pierce and 150 structural damage.
 blob-chem-blazingoil-info = Blazing Oil
-                            Deals 15 burn damage and lights targets on fire.
+                            Deals 15 burn and 150 structural damage, lights targets on fire.
                             Makes you vulnerable to water.
 blob-chem-regenerativemateria-info = Regenerative Materia
-                                    Deals 6 brute damage and 15 toxin damage.
-                                    The blob core regenerates health 10 times faster than normal and generates 1 extra resource.
+                                    Deals 150 structural damage and 15 toxin damage.
+                                    The blob core regenerates health 10 times faster than normal and resource blobs generates 1 extra resource.
 blob-chem-explosivelattice-info = Explosive Lattice
-                                    Deals 5 burn damage and explodes the target, dealing 10 brute damage.
+                                    Deals 5 burn damage and 150 structural damage, explodes the target, dealing 10 brute damage.
                                     Spores explode on death.
                                     You become immune to explosions.
                                     You take 50% more damage from burns and electrical shock.
 blob-chem-electromagneticweb-info = Electromagnetic Web
-                                    Deals 20 burn damage, 20% chance to cause an EMP pulse when attacking.
+                                    Deals 20 burn damage and 150 structural damage, 20% chance to cause an EMP pulse when attacking.
                                     Blob tiles cause an EMP pulse when destroyed.
                                     You take 25% more brute and heat damage.
+blob-chem-comatosefiber-info = Comatose Fiber
+                                Deals 22 asphyxiation damage and 150 structural damage.
+blob-chem-chaincoating-info = Chain Coating
+                                Deals 12 slash and blunt damage, and 150 structural damage.
+                                The blob becomes more resistant to all types of damage.
+                                Resource production is reduced.
+blob-chem-sinewytendons-info = Sinewy Tendons
+                                Heals 8 blunt, slash, poisons, punctures, asphyxiation, cold, and burns per hit.
+                                Pulse frequency increases, maximum number of pods increases from 3 to 5.
+                                Factories and resource blobs are cheaper.
+blob-chem-corrosiveslime-info = Corrosive Slime
+                                Deals 320 structural damage, 2 cellular damage, and 13 acid damage.
+                                Blob node price increased from 50 to 100.
+blob-chem-cryogenicpoison-info = Cryogenic Poison
+                                Deals 16 cold damage, 4 slash damage, and 100 structural damage.
+
 
 blob-alert-out-off-station = The blob was removed because it was found outside the station!
 
 # Announcment
-blob-alert-recall-shuttle = The emergency shuttle can not be sent while there is a level 5 biohazard present on the station.
+blob-alert-block-shuttle = The emergency shuttle can not be sent while there is a level 5 biohazard present on the station.
 blob-alert-detect = Confirmed outbreak of level 5 biohazard aboard the station. All personnel must contain the outbreak.
 blob-alert-critical = Biohazard level critical, nuclear authentication codes have been sent to the station. Central Command orders any remaining personnel to activate the self-destruction mechanism.
 blob-alert-critical-NoNukeCode = Biohazard level critical. Central Command orders any remaining personnel to seek shelter, and await resque.
 
 # Actions
-blob-create-factory-action-name = Place Factory Blob (80)
-blob-create-factory-action-desc = Turns selected normal blob into a factory blob, which will produce up to 3 spores and a blobbernaut if placed next to a core or a node.
-blob-create-resource-action-name = Place Resource Blob (60)
-blob-create-resource-action-desc = Turns selected normal blob into a resource blob which will generates resources if placed next to a core or a node.
-blob-create-node-action-name = Place Node Blob (50)
-blob-create-node-action-desc = Turns selected normal blob into a node blob.
-                                A node blob will activate effects of factory and resource blobs, heal other blobs and slowly expand, destroying walls and creating normal blobs.
-blob-produce-blobbernaut-action-name = Produce a Blobbernaut (60)
-blob-produce-blobbernaut-action-desc = Creates a blobbernaut on the selected factory. Each factory can only do this once. The blobbernaut will take damage outside of blob tiles and heal when close to nodes.
-blob-split-core-action-name = Split Core (400)
-blob-split-core-action-desc = You can only do this once. Turns selected node into an independent core that will act on its own.
-blob-swap-core-action-name = Relocate Core (200)
-blob-swap-core-action-desc = Swaps the location of your core and the selected node.
-blob-teleport-to-core-action-name = Jump to Core (0)
-blob-teleport-to-core-action-desc = Teleports you to your Blob Core.
 blob-teleport-to-node-action-name = Jump to Node (0)
 blob-teleport-to-node-action-desc = Teleports you to a random blob node.
 blob-help-action-name = Help
 blob-help-action-desc = Get basic information about playing as blob.
-blob-swap-chem-action-name = Swap chemicals (70)
-blob-swap-chem-action-desc = Lets you swap your current chemical.
-blob-carrier-transform-to-blob-action-name = Transform into a blob
-blob-carrier-transform-to-blob-action-desc = Instantly destoys your body and creates a blob core. Make sure to stand on a floor tile, otherwise you will simply disappear.
-blob-downgrade-action-name = downgrade blob(0)
-blob-downgrade-action-desc = Turns the selected tile back into a normal blob to install other types of cages.
 
 # Ghost role
 blob-carrier-role-name = Blob carrier
@@ -166,3 +162,7 @@ objective-condition-fail = { $condition } | [color={ $markupColor }]Failure![/co
 admin-verb-make-blob = Make the target into a blob carrier.
 admin-verb-text-make-blob = Make Blob Carrier
 
+# Language
+language-Blob-name = Blob
+chat-language-Blob-name = Blob
+language-Blob-description = Bleeb bob! Blob blob!

@@ -1,30 +1,10 @@
-// SPDX-FileCopyrightText: 2021 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Javier Guardia Fernández <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Metal Gear Sloth <metalgearsloth@gmail.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <6766154+Zumorica@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <gradientvera@outlook.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <zddm@outlook.es>
-// SPDX-FileCopyrightText: 2021 Visne <39844191+Visne@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 Acruid <shatter66@gmail.com>
-// SPDX-FileCopyrightText: 2022 keronshb <54602815+keronshb@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Jezithyr <jezithyr@gmail.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 Plykiya <58439124+Plykiya@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 plykiya <plykiya@protonmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Alert;
 using Content.Shared.CCVar;
+using Content.Shared.Friction;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Client.Physics;
@@ -42,6 +22,16 @@ public sealed class MoverController : SharedMoverController
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
 
+    // Starlight start
+    // same gating as the server, otherwise we predict per-substep, server does it per-tick and we
+    // rubber-band. replicated cvar so we just follow whatever the server's set to.
+    private bool _substepGating = true;
+    private GameTick _lastUpdateTick;
+    // who was active on the first substep. UpdateAfterSolve clears the used-set so we re-stamp it on
+    // coasted substeps, else the client friction controller stops skipping our movers.
+    private readonly List<EntityUid> _predictedUsed = new();
+    // Starlight end
+
     public override void Initialize()
     {
         base.Initialize();
@@ -53,6 +43,10 @@ public sealed class MoverController : SharedMoverController
         SubscribeLocalEvent<InputMoverComponent, UpdateIsPredictedEvent>(OnUpdatePredicted);
         SubscribeLocalEvent<MovementRelayTargetComponent, UpdateIsPredictedEvent>(OnUpdateRelayTargetPredicted);
         SubscribeLocalEvent<PullableComponent, UpdateIsPredictedEvent>(OnUpdatePullablePredicted);
+
+        // Starlight start
+        // Subs.CVar(_cfg, StarlightCCVars.PhysicsMoverSubstepGating, value => _substepGating = value, true); Reserve - change if needed
+        // Starlight end
     }
 
     private void OnUpdatePredicted(Entity<InputMoverComponent> entity, ref UpdateIsPredictedEvent args)
@@ -115,10 +109,35 @@ public sealed class MoverController : SharedMoverController
         if (_playerManager.LocalEntity is not {Valid: true} player)
             return;
 
-        if (RelayQuery.TryGetComponent(player, out var relayMover))
-            HandleClientsideMovement(relayMover.RelayEntity, frameTime);
+        // Starlight start
+        // same deal as the server: predict velocity once per tick (over the full tick) then coast the
+        // rest of the substeps, just putting the used-set back so friction keeps skipping our movers.
+        if (_substepGating)
+        {
+            if (_timing.CurTick == _lastUpdateTick)
+            {
+                for (var i = 0; i < _predictedUsed.Count; i++)
+                    UsedMobMovement[_predictedUsed[i]] = true;
+                return;
+            }
+            _lastUpdateTick = _timing.CurTick;
+        }
 
-        HandleClientsideMovement(player, frameTime);
+        var moverFrameTime = _substepGating ? (float)_timing.TickPeriod.TotalSeconds : frameTime;
+
+        _predictedUsed.Clear();
+
+        if (RelayQuery.TryGetComponent(player, out var relayMover))
+        {
+            HandleClientsideMovement(relayMover.RelayEntity, moverFrameTime);
+            if (_substepGating && UsedMobMovement.TryGetValue(relayMover.RelayEntity, out var relayUsed) && relayUsed)
+                _predictedUsed.Add(relayMover.RelayEntity);
+        }
+
+        HandleClientsideMovement(player, moverFrameTime);
+        if (_substepGating && UsedMobMovement.TryGetValue(player, out var playerUsed) && playerUsed)
+            _predictedUsed.Add(player);
+        // Starlight end
     }
 
     private void HandleClientsideMovement(EntityUid player, float frameTime)
@@ -143,8 +162,8 @@ public sealed class MoverController : SharedMoverController
         base.SetSprinting(entity, subTick, walking);
 
         if (walking && _cfg.GetCVar(CCVars.ToggleWalk))
-            _alerts.ShowAlert(entity, WalkingAlert, showCooldown: false, autoRemove: false);
+            _alerts.ShowAlert(entity.Owner, WalkingAlert, showCooldown: false, autoRemove: false);
         else
-            _alerts.ClearAlert(entity, WalkingAlert);
+            _alerts.ClearAlert(entity.Owner, WalkingAlert);
     }
 }

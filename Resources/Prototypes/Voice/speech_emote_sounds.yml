@@ -1,50 +1,3 @@
-# SPDX-FileCopyrightText: 2023 Alekshhh <44923899+Alekshhh@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Alex Evgrashin <aevgrashin@yandex.ru>
-# SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
-# SPDX-FileCopyrightText: 2023 Kevin Zheng <kevinz5000@gmail.com>
-# SPDX-FileCopyrightText: 2023 Morb <14136326+Morb0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers@gmail.com>
-# SPDX-FileCopyrightText: 2023 PixelTK <85175107+PixelTheKermit@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Visne <39844191+Visne@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 brainfood1183 <113240905+brainfood1183@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 justproggramer <68664576+Klaypexx@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 lzk228 <124214523+lzk228@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Keer-Sar <144283718+Keer-Sar@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 LankLTE <135308300+LankLTE@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 MilenVolf <63782763+MilenVolf@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Minemoder5000 <minemoder50000@gmail.com>
-# SPDX-FileCopyrightText: 2024 Mr. 27 <45323883+Dutch-VanDerLinde@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 RenQ <164364533+ImRenQ@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Wertan <48354940+Wertanchik@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 lanse12 <cloudability.ez@gmail.com>
-# SPDX-FileCopyrightText: 2024 lzk <124214523+lzk228@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 no <165581243+pissdemon@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 pocl v <24708225+Pinkbat5@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 themias <89101928+themias@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Armok <155400926+ARMOKS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 AsnDen <75905158+AsnDen@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Samuka-C <47865393+Samuka-C@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ScarKy0 <106310278+ScarKy0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Tayrtahn <tayrtahn@gmail.com>
-# SPDX-FileCopyrightText: 2025 Tom <t.jans@student.fontys.nl>
-# SPDX-FileCopyrightText: 2025 crasg <109207982+Scruq445@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 keronshb <54602815+keronshb@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 loltart <159829224+loltart@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 loltart <lo1tartyt@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: emoteSounds
@@ -82,6 +35,8 @@
       collection: Whistles
     Weh:
       collection: Weh
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     Hew:
       collection: Hew
     Gasp:
@@ -90,6 +45,12 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: MaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_male1.ogg
 
 - type: emoteSounds
   id: FemaleHuman
@@ -128,12 +89,20 @@
       collection: Weh
     Hew:
       collection: Hew
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     Gasp:
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: FemaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_female1.ogg
 
 - type: emoteSounds ## GOOB CONTENT START
   id: MonkeyMode
@@ -178,6 +147,8 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg ## GOOB CONTENT END
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
 
 - type: emoteSounds
   id: MaleReptilian
@@ -185,7 +156,7 @@
     variation: 0.125
   sounds:
     Scream:
-      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
+      collection: ReptilianScream # Omu
     Laugh:
       path: /Audio/Animals/lizard_happy.ogg
     Honk:
@@ -212,6 +183,37 @@
     # Floof end
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Sigh: # Goob
+      collection: MaleSigh
+    Cough: # Goob
+      collection: MaleCoughs
+    Yawn: # Goob
+      collection: MaleYawn
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Purr: #Omu
+      path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_purr.ogg
+    Rattle: #Omu
+      path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_rattle.ogg
+    ReptilianScreech: #Omu
+      collection: ReptilianScreech
+    Chirp: # Goob
+      collection: ReptilianChirps
+    Gurgle: # Goob
+      collection: ReptilianGurgles
+    Liss: # Goob
+      collection: ReptilianLisses
+    Lurr: # Goob
+      path: /Audio/_Starlight/Voice/Reptilian/lizard_purr.ogg
+    Snicker: # Goob
+      path: /Audio/_Mono/Voice/Reptilian/laugh_1.ogg
+    Sneeze: # Goob
+      collection: MaleSneezes
+    Snore: # Goob
+      collection: Snores
+
 
 - type: emoteSounds
   id: FemaleReptilian
@@ -219,7 +221,7 @@
     variation: 0.125
   sounds:
     Scream:
-      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
+      collection: ReptilianScream # Omu
     Laugh:
       path: /Audio/Animals/lizard_happy.ogg
     Honk:
@@ -246,16 +248,50 @@
     # Floof end
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Sigh: # Goob
+      collection: FemaleSigh
+    Cough: # Goob
+      collection: FemaleCoughs
+    Yawn: # Goob
+      collection: FemaleYawn
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Purr: #Omu
+      path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_purr.ogg
+    Rattle: #Omu
+      path: /Audio/_Omu/Voice/Reptilian/Reptilian_lizard_rattle.ogg
+    ReptilianScreech: #Omu
+      collection: ReptilianScreech
+    Chirp: # Goob
+      collection: ReptilianChirps
+    Gurgle: # Goob
+      collection: ReptilianGurgles
+    Liss: # Goob
+      collection: ReptilianLisses
+    Lurr: # Goob
+      path: /Audio/_Starlight/Voice/Reptilian/lizard_purr.ogg
+    Snicker: # Goob
+      path: /Audio/_Mono/Voice/Reptilian/laugh_1.ogg
+    Sneeze: # Goob
+      collection: FemaleSneezes
+    Snore: # Goob
+      collection: Snores
 
 - type: emoteSounds
   id: MaleSlime
   sounds:
     Squish:
       collection: Squishes
+    Bubble: # Imp
+      collection: Bubbles # Imp
+    Pop: # Imp
+      collection: Pops # Imp
     Scream:
-      collection: MaleScreams
+      collection: SlimeMaleScreams
     Laugh:
-      collection: MaleLaugh
+      collection: SlimeMaleLaughs
     Sneeze:
       collection: MaleSneezes
     Cough:
@@ -282,6 +318,8 @@
       collection: Whistles
     Weh:
       collection: Weh
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     Hew:
       collection: Hew
     Gasp:
@@ -290,6 +328,8 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
   params:
     variation: 0.125
 
@@ -298,10 +338,14 @@
   sounds:
     Squish:
       collection: Squishes
+    Bubble: # Imp
+      collection: Bubbles # Imp
+    Pop: # Imp
+      collection: Pops # Imp
     Scream:
-      collection: FemaleScreams
+      collection: SlimeFemaleScreams
     Laugh:
-      collection: FemaleLaugh
+      collection: SlimeFemaleLaughs
     Sneeze:
       collection: FemaleSneezes
     Cough:
@@ -332,10 +376,14 @@
       collection: Hew
     Gasp:
       collection: FemaleGasp
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
   params:
     variation: 0.125
 
@@ -346,18 +394,29 @@
       collection: VoxScreams
     Laugh:
       path: /Audio/Voice/Vox/vox_laugh.ogg
+    #Cough: # Goob - Tho we should doublecheck these.
+    #  path: /Audio/Voice/Vox/vox_cough.ogg
+    #Sigh:
+    #  path: /Audio/Voice/Vox/vox_sigh.ogg
+    #Click:
+    #  path: /Audio/Voice/Vox/vox_click.ogg
+    #Chitter:
+    #  path: /Audio/Voice/Vox/vox_chitter.ogg
     Honk:
       collection: BikeHorn
+    #Crying: # Goob
+    #  path: /Audio/Voice/Vox/vox_cry.ogg
     Weh:
       collection: Weh
     Hew:
       collection: Hew
+    # Goob start
     CatMeow:
-      collection: CatMeows #Goob content start
+      collection: CatMeows
     Sneeze:
       path: /Audio/_Goobstation/Voice/Vox/vox_sneeze.ogg
     Cough:
-      path: /Audio/_Goobstation/Voice/Vox/vox_cough.ogg
+      collection: VoxCough #goob
     CatHisses:
       collection: CatHisses
     MonkeyScreeches:
@@ -380,6 +439,29 @@
       path: /Audio/_Goobstation/Voice/Vox/vox_deathgasp.ogg
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Click: #imp
+      collection: VoxClick
+    Chitter: #imp
+      collection: VoxChitter
+    Hiss: #imp
+      collection: VoxHiss
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Caw:
+      collection: HarpyCaws
+    Bagawk:
+      path: /Audio/_Mono/Voice/bagawk.ogg
+    # Goob end
+    #Gasp: # Goob
+    #  path: /Audio/Effects/Gasp/vox_gasp.ogg
+    #DefaultDeathgasp:
+    #  path: /Audio/Effects/Gasp/vox_DeathGasp.ogg
+    Chirp: # Goob
+      collection: ResomiChirp
+    Coo: # Goob
+      collection: VoxCoos
   params:
     variation: 0.125
 
@@ -406,8 +488,29 @@
       collection: DeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Crying: #goob
+      collection: Dionacry
+    Whistle: #goob
+      collection: Dionawhistle
+    Cough: #goob
+      collection: Dionacough
+    Yawn: #goob
+      collection: Dionayawn
+    Sigh: #goob
+      collection: Dionasigh
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Multichirp: # Goob
+      path: /Audio/_Impstation/Effects/Emotes/multichirp.ogg
+    Sneeze: # Goob
+      path: /Audio/Voice/Diona/diona_sneeze.ogg
+    Snore: # Goob
+      collection: Snores
   params:
     variation: 0.125
+
 
 - type: emoteSounds
   id: UnisexArachnid
@@ -434,8 +537,28 @@
       collection: MaleGasp
     DefaultDeathgasp:
       collection: DeathGasp
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Cough: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_cough.ogg
+    Crying: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_cry.ogg
+    Hiss: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_hiss.ogg
+    Sigh: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_sigh.ogg
+    Yawn: # Goob
+      path: /Audio/_Impstation/Voice/Arachnid/arachnid_yawn.ogg
+    Sneeze: # Goob
+      collection: MaleSneezes
+    Snore: # Goob
+      collection: Snores
+    Whistle: # Goob
+      collection: Whistles
 
 - type: emoteSounds
   id: UnisexDwarf
@@ -470,6 +593,8 @@
       collection: Whistles
     Weh:
       collection: Weh
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     Hew:
       collection: Hew
     Gasp:
@@ -478,6 +603,12 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: MaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_male1.ogg
   params:
     variation: 0.125
     pitch: 0.75
@@ -515,14 +646,20 @@
       collection: Whistles
     Weh:
       collection: Weh
-    Hew:
-      collection: Hew
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
     Gasp:
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/Human/gulp.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    Hum: # Goob
+      collection: FemaleHums
+    Sniff: # Goob
+      path: /Audio/_WF/Wolfmed/Emotes/sniff_female1.ogg
   params:
     variation: 0.125
     pitch: 0.75
@@ -558,6 +695,130 @@
       path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    RobotBeep:
+      collection: RobotBeeps
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: MaleCry
+    Whistle:
+      collection: Whistles
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+
+- type: emoteSounds
+  id: MaleMoth
+  params:
+    variation: 0.125
+  sounds:
+    Buzz:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    Scream:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    Laugh:
+      path: /Audio/Voice/Moth/moth_laugh.ogg
+    Chitter:
+      path: /Audio/Voice/Moth/moth_chitter.ogg
+    Squeak:
+      path: /Audio/Voice/Moth/moth_squeak.ogg
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Honk:
+      collection: BikeHorn
+    CatMeow:
+      collection: CatMeows # Goobstation - effect standardization
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+    Flap: # Goobstation - Add flap to moths.
+      path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
+    Gulp: # Goob
+      path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    RobotBeep:
+      collection: RobotBeeps
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: MaleCry
+    Whistle:
+      collection: Whistles
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+
+- type: emoteSounds
+  id: FemaleMoth
+  params:
+    variation: 0.125
+  sounds:
+    Buzz:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    Scream:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    Laugh:
+      path: /Audio/Voice/Moth/moth_laugh.ogg
+    Chitter:
+      path: /Audio/Voice/Moth/moth_chitter.ogg
+    Squeak:
+      path: /Audio/Voice/Moth/moth_squeak.ogg
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Honk:
+      collection: BikeHorn
+    CatMeow:
+      collection: CatMeows # Goobstation - effect standardization
+    Gasp:
+      collection: FemaleGasp
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+    Flap: # Goobstation - Add flap to moths.
+      path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
+    Gulp: # Goob
+      path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    RobotBeep:
+      collection: RobotBeeps
+    Yawn:
+      collection: FemaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: FemaleSigh
+    Crying:
+      collection: FemaleCry
+    Whistle:
+      collection: Whistles
+    Sneeze:
+      collection: FemaleSneezes
+    Cough:
+      collection: FemaleCoughs
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
 
 - type: emoteSounds
   id: UnisexSilicon
@@ -587,6 +848,26 @@
     #Scream: # Goobstation - Cyborg Scream
     #  path: /Audio/_Goobstation/Voice/Cyborg/borgscream.ogg
 
+    # Goobstation - Cyborg emote sounds
+    Laugh:
+      path: /Audio/_EinsteinEngines/Voice/IPC/robot-laugh_3.ogg
+      params:
+        variation: 0.125
+    Sigh:
+      path: /Audio/Voice/Talk/pai.ogg
+      params:
+        variation: 0.125
+    Crying:
+      path: /Audio/_EinsteinEngines/Voice/IPC/cry_robot_1.ogg
+      params:
+        variation: 0.125
+    Whistle:
+      path: /Audio/_EinsteinEngines/Voice/IPC/pai_whistle.ogg
+      params:
+        variation: 0.125
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+
 - type: emoteSounds
   id: UnisexSiliconSyndicate
   params:
@@ -611,11 +892,29 @@
     #Scream: # Goobstation - Cyborg Scream
     #  path: /Audio/_Goobstation/Voice/Cyborg/borgscream.ogg
 
+    # Goobstation - Cyborg emote sounds
+    Sigh:
+      path: /Audio/Voice/Talk/pai.ogg
+      params:
+        variation: 0.125
+    Crying:
+      path: /Audio/_EinsteinEngines/Voice/IPC/cry_robot_1.ogg
+      params:
+        variation: 0.125
+    Whistle:
+      path: /Audio/_EinsteinEngines/Voice/IPC/pai_whistle.ogg
+      params:
+        variation: 0.125
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+
 - type: emoteSounds
   id: UnisexSiliconXenoborg
   params:
     variation: 0.05
   sounds:
+    Scream:
+      collection: XenoborgScream
     Laugh:
       collection: XenoborgLaugh
     Beep:
@@ -630,6 +929,21 @@
       collection: XenoborgBikeHorn
     Ping:
       collection: XenoborgPing
+    # Goobstation - Cyborg emote sounds
+    Sigh:
+      path: /Audio/Voice/Xenoborg/xenoborg_buzz-sigh.ogg
+      params:
+        variation: 0.125
+    Crying:
+      path: /Audio/Voice/Xenoborg/cry_robot_xenoborg.ogg
+      params:
+        variation: 0.125
+    Whistle:
+      path: /Audio/Voice/Xenoborg/xenoborg_chime.ogg
+      params:
+        variation: 0.125
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
 
 # body emotes
 - type: emoteSounds
@@ -637,18 +951,29 @@
   sounds:
     Clap:
       collection: Claps
+    ClapSingle:
+      collection: ClapSingle
     Snap:
       collection: Snaps
       params:
         volume: -6
     Salute:
       collection: Salutes
+    Crack: # Imp
+      collection: Cracks # Imp
+    Blink: # Goob
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg
+    Stomp: # Goob
+      path: /Audio/Voice/Reptilian/reptilian_tailthump.ogg
 
 - type: emoteSounds
   id: DionaBodyEmotes
   sounds:
     Clap:
       path: /Audio/Voice/Diona/diona_clap.ogg
+    # TODO: Replace this with a similar wood themed single clap
+    ClapSingle:
+      collection: ClapSingle
     Snap:
       path: /Audio/Voice/Diona/diona_snap.ogg
       params:
@@ -657,6 +982,10 @@
       path: /Audio/Voice/Diona/diona_salute.ogg
       params:
        volume: -5
+    Crack: # Imp
+      collection: Cracks # Imp
+    Blink: # Goob
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg
 
 - type: emoteSounds
   id: ReptilianBodyEmotes
@@ -667,14 +996,20 @@
         variation: 0.125
     Clap:
       collection: Claps
+    ClapSingle:
+      collection: ClapSingle
     Snap:
       collection: Snaps
       params:
         volume: -6
     Salute:
       collection: Salutes
+    Crack: # Imp
+      collection: Cracks # Imp
 
 # mobs
+    Blink: # Goob
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg
 - type: emoteSounds
   id: Zombie
   sound:
@@ -750,3 +1085,69 @@
     path: /Audio/Animals/goat_bah.ogg
     params:
       variation: 0.125
+
+- type: emoteSounds
+  id: Scurret
+  params:
+    variation: 0.125
+  sounds:
+    Thump:
+      path: /Audio/Effects/soft_thump.ogg
+      params:
+        variation: 0.125
+    Clap:
+      collection: Claps
+    Snap:
+      collection: Snaps
+      params:
+        volume: -6
+    Salute:
+      collection: Salutes
+    Laugh:
+      collection: WawaLaugh
+    Sneeze:
+      collection: WawaSneeze
+    Cough:
+      collection: MaleCoughs
+    Whistle:
+      collection: Whistles
+    Sigh:
+      collection: WawaSigh
+    Scream:
+      collection: WawaScream
+    Yawn:
+      collection: WawaYawn
+    Crying:
+      collection: WawaCry
+    Snore:
+      collection: Snores
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Honk:
+      collection: BikeHorn
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: WawaDeath
+
+- type: emoteSounds #goob edit
+  id: FeroxiBodyEmotes
+  sounds:
+    Thump:
+      path: /Audio/Voice/Reptilian/reptilian_tailthump.ogg
+      params:
+        variation: 0.125
+    Clap:
+      collection: Claps
+    Snap:
+      collection: Snaps
+      params:
+        volume: -6
+    Salute:
+      collection: Salutes
+    Crack: # Imp
+      collection: Cracks # Imp
+    Blink: # Goob
+      path: /Audio/_Starlight/Effects/Emotes/blink.ogg

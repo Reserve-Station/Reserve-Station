@@ -1,4 +1,9 @@
 ent-SpawnPointVoxRaidersCommander = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
+    .suffix = Командир Воксов рейдеров
 ent-SpawnPointVoxRaidersOperative = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
+    .suffix = Вокс-рейдер
+ent-SpawnPointMarkerBattleRoyale = { ent-BaseAntagSpawner }
+    .desc = { ent-BaseAntagSpawner.desc }
+    .suffix = Королевская битва, Battle Royale

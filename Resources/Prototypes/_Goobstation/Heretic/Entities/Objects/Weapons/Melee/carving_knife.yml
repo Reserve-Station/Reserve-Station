@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -49,21 +45,8 @@
     inHandsOnly: true
     key: enum.CarvingKnifeUiKey.Key
   - type: ActivatableUiUserWhitelist
+    checkMind: true
     whitelist:
       components:
       - Heretic
       - Ghoul
-
-- type: entity
-  id: ActionRunebreak
-  name: Rune Break
-  description: Destroys all runes carved by this blade.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: InstantAction
-    useDelay: 10
-    itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: rune_break
-    event: !type:DeleteAllCarvingsEvent

@@ -1,50 +1,3 @@
-// SPDX-FileCopyrightText: 2020 Exp <theexp111@gmail.com>
-// SPDX-FileCopyrightText: 2020 Víctor Aguilera Puerto <6766154+Zumorica@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2020 scuffedjays <yetanotherscuffed@gmail.com>
-// SPDX-FileCopyrightText: 2021 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Galactic Chimp <63882831+GalacticChimp@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <6766154+Zumorica@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 KIBORG04 <bossmira4@gmail.com>
-// SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Sailor <109166122+Equivocateur@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Visne <39844191+Visne@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2024 ShadowCommander <10494922+ShadowCommander@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <slambamactionman@gmail.com>
-// SPDX-FileCopyrightText: 2024 Winkarst <74284083+Winkarst-cpu@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 wafehling <wafehling@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ichaie <167008606+Ichaie@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 JORJ949 <159719201+JORJ949@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 MortalBaguette <169563638+MortalBaguette@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Panela <107573283+AgentePanela@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Poips <Hanakohashbrown@gmail.com>
-// SPDX-FileCopyrightText: 2025 PuroSlavKing <103608145+PuroSlavKing@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 blobadoodle <me@bloba.dev>
-// SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 kamkoi <poiiiple1@gmail.com>
-// SPDX-FileCopyrightText: 2025 shibe <95730644+shibechef@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 tetra <169831122+Foralemes@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -55,6 +8,9 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
+// Goob Station - End of Round Screen
+using Content.Client.Stylesheets;
+using Content.Shared.Mobs;
 
 namespace Content.Client.RoundEnd
 {
@@ -82,8 +38,9 @@ namespace Content.Client.RoundEnd
             var roundEndTabs = new TabContainer();
             roundEndTabs.AddChild(MakeRoundEndSummaryTab(gm, roundEnd, roundTimeSpan, roundId));
             roundEndTabs.AddChild(MakePlayerManifestTab(info));
+            roundEndTabs.AddChild(MakeStationReportTab()); //goob
 
-            Contents.AddChild(roundEndTabs);
+            ContentsContainer.AddChild(roundEndTabs);
 
             OpenCenteredRight();
             MoveToFront();
@@ -129,7 +86,7 @@ namespace Content.Client.RoundEnd
             if (!string.IsNullOrEmpty(roundEnd))
             {
                 var roundEndLabel = new RichTextLabel();
-                roundEndLabel.SetMarkup(roundEnd);
+                roundEndLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(roundEnd), tagsAllowed: null); // Goob
                 roundEndSummaryContainer.AddChild(roundEndLabel);
             }
 
@@ -139,6 +96,8 @@ namespace Content.Client.RoundEnd
             return roundEndSummaryTab;
         }
 
+        #region Goob Station
+        // Everything inside this region is heavily edited for goob.
         private BoxContainer MakePlayerManifestTab(RoundEndMessageEvent.RoundEndPlayerInfo[] playersInfo)
         {
             var playerManifestTab = new BoxContainer
@@ -163,7 +122,39 @@ namespace Content.Client.RoundEnd
             //Create labels for each player info.
             foreach (var playerInfo in sortedPlayersInfo)
             {
+                var panel = new PanelContainer
+                {
+                    StyleClasses = { StyleNano.StyleClassBackgroundBaseDark },
+                    Margin = new Thickness(0, 0, 0, 6)
+                };
+
                 var hBox = new BoxContainer
+                {
+                    Orientation = LayoutOrientation.Horizontal,
+                    VerticalExpand = true
+                };
+
+                if (playerInfo.PlayerNetEntity != null)
+                {
+                    hBox.AddChild(new SpriteView(playerInfo.PlayerNetEntity.Value, _entityManager)
+                    {
+                        OverrideDirection = Direction.South,
+                        VerticalAlignment = VAlignment.Center,
+                        SetSize = new Vector2(64, 64),
+                        VerticalExpand = true,
+                        Stretch = SpriteView.StretchMode.Fill,
+                        Margin = new Thickness(3, 0, 3, 0)
+                    });
+                }
+
+                var textVBox = new BoxContainer
+                {
+                    Orientation = LayoutOrientation.Vertical,
+                    VerticalExpand = true,
+                    SeparationOverride = 2,
+                };
+
+                var playerTitleBox = new BoxContainer
                 {
                     Orientation = LayoutOrientation.Horizontal,
                 };
@@ -173,42 +164,163 @@ namespace Content.Client.RoundEnd
                     VerticalAlignment = VAlignment.Center,
                     VerticalExpand = true,
                 };
-                /* This causes so much lag holy fuck
-                if (playerInfo.PlayerNetEntity != null)
-                {
-                    hBox.AddChild(new SpriteView(playerInfo.PlayerNetEntity.Value, _entityManager)
-                        {
-                            OverrideDirection = Direction.South,
-                            VerticalAlignment = VAlignment.Center,
-                            SetSize = new Vector2(32, 32),
-                            VerticalExpand = true,
-                        });
-                }
-                */
+
                 if (playerInfo.PlayerICName != null)
                 {
-                    if (playerInfo.Observer)
+                    var playerNameText = new Label
                     {
-                        playerInfoText.SetMarkup(
-                            Loc.GetString("round-end-summary-window-player-info-if-observer-text",
-                                          ("playerOOCName", playerInfo.PlayerOOCName),
-                                          ("playerICName", playerInfo.PlayerICName)));
-                    }
-                    else
+                        VerticalAlignment = VAlignment.Bottom,
+                        StyleClasses = { StyleNano.StyleClassLabelHeading },
+                        Margin = new Thickness(0, 0, 6, 0),
+                        Text = playerInfo.PlayerICName
+                    };
+                    playerTitleBox.AddChild(playerNameText);
+
+                    var role = Loc.GetString(playerInfo.Role);
+                    var playerRoleText = new Label
                     {
-                        //TODO: On Hover display a popup detailing more play info.
-                        //For example: their antag goals and if they completed them sucessfully.
-                        var icNameColor = playerInfo.Antag ? "red" : "white";
-                        playerInfoText.SetMarkup(
-                            Loc.GetString("round-end-summary-window-player-info-if-not-observer-text",
-                                ("playerOOCName", playerInfo.PlayerOOCName),
-                                ("icNameColor", icNameColor),
-                                ("playerICName", playerInfo.PlayerICName),
-                                ("playerRole", Loc.GetString(playerInfo.Role))));
-                    }
+                        VerticalAlignment = VAlignment.Bottom,
+                        StyleClasses = { StyleNano.StyleClassLabelSubText },
+                        Text = Loc.GetString("round-end-summary-window-player-name",
+                            ("player", playerInfo.PlayerOOCName))
+                    };
+
+                    if (role != "Unknown")
+                        playerRoleText.Text = Loc.GetString("round-end-summary-window-player-name-role",
+                                ("role", role),
+                                ("player", playerInfo.PlayerOOCName));
+
+                    playerTitleBox.AddChild(playerRoleText);
                 }
-                hBox.AddChild(playerInfoText);
-                playerInfoContainer.AddChild(hBox);
+
+                textVBox.AddChild(playerTitleBox);
+
+                if (!string.IsNullOrWhiteSpace(playerInfo.LastWords))
+                {
+                    var playerLastWordsText = new RichTextLabel
+                    {
+                        VerticalAlignment = VAlignment.Center,
+                        VerticalExpand = true,
+                    };
+
+                    playerLastWordsText.SetMarkup(Loc.GetString("round-end-summary-window-last-words",
+                        ("lastWords", playerInfo.LastWords)));
+
+                    textVBox.AddChild(playerLastWordsText);
+                }
+
+                var hDeathBox = new BoxContainer
+                {
+                    Orientation = LayoutOrientation.Horizontal,
+                };
+
+                var deathLabel = new RichTextLabel
+                {
+                    VerticalAlignment = VAlignment.Center,
+                    VerticalExpand = true,
+                };
+
+                textVBox.AddChild(deathLabel);
+
+                if (playerInfo.EntMobState == MobState.Dead
+                    && playerInfo.DamagePerGroup.Values.Any(v => v > 0))
+                {
+                    var totalDamage = playerInfo.DamagePerGroup.Values.Sum(static v => (decimal) v);
+                    var severityAdj = totalDamage switch
+                    {
+                        // Reserve edit start: Localization
+                        >= 1000 => Loc.GetString("round-end-summary-window-death-severity-catastrophic"),
+                        >= 750 => Loc.GetString("round-end-summary-window-death-severity-devastating"),
+                        >= 500 => Loc.GetString("round-end-summary-window-death-severity-agonizing"),
+                        >= 300 => Loc.GetString("round-end-summary-window-death-severity-painful"),
+                        >= 200 => Loc.GetString("round-end-summary-window-death-severity-brutal"),
+                        _ => Loc.GetString("round-end-summary-window-death-severity-tragic")
+                        // Reserve edit end: Localization
+                    };
+
+                    var highestDamage = playerInfo.DamagePerGroup
+                        .OrderByDescending(kvp => kvp.Value)
+                        .First();
+                    var typeAdj = highestDamage.Key switch
+                    {
+                        // Reserve edit start: Localization
+                        "Burn" => Loc.GetString("round-end-summary-window-death-type-burn"),
+                        "Brute" => Loc.GetString("round-end-summary-window-death-type-brute"),
+                        "Toxin" => Loc.GetString("round-end-summary-window-death-type-toxin"),
+                        "Airloss" => Loc.GetString("round-end-summary-window-death-type-airloss"),
+                        "Genetic" => Loc.GetString("round-end-summary-window-death-type-genetic"),
+                        "Metaphysical" => Loc.GetString("round-end-summary-window-death-type-metaphysical"),
+                        "Electronic" => Loc.GetString("round-end-summary-window-death-type-electronic"),
+                        _ => Loc.GetString("round-end-summary-window-death-type-unknown"),
+                        // Reserve edit end: Localization
+                    };
+
+                    deathLabel.SetMarkup(
+                        Loc.GetString("round-end-summary-window-death",
+                            ("severity", severityAdj),
+                            ("type", typeAdj)));
+
+                    var damageTable = new GridContainer
+                    {
+                        Columns = playerInfo.DamagePerGroup.Count,
+                    };
+
+                    foreach (var damage in playerInfo.DamagePerGroup)
+                    {
+                        if (damage.Value <= 0)
+                            continue;
+
+                        var color = damage.Key switch
+                        {
+                            "Burn" => Color.Orange,
+                            "Brute" => Color.Red,
+                            "Toxin" => Color.Green,
+                            "Airloss" => Color.Blue,
+                            "Genetic" => Color.Cyan,
+                            "Metaphysical" => Color.Purple,
+                            "Electronic" => Color.DarkOrange,
+                            _ => Color.White,
+                        };
+                        var damagePanel = new PanelContainer
+                        {
+                            StyleClasses = { StyleNano.StyleClassBackgroundBaseLight },
+                            Margin = new Thickness(2, 2, 2, 2)
+                        };
+                        var damageBox = new BoxContainer
+                        {
+                            Orientation = LayoutOrientation.Vertical,
+                            Margin = new Thickness(1)
+                        };
+                        var valueLabel = new Label
+                        {
+                            Text = Math.Round((float) damage.Value).ToString(),
+                            FontColorOverride = color,
+                            HorizontalAlignment = HAlignment.Center,
+                            VerticalAlignment = VAlignment.Center,
+                        };
+                        var headerLabel = new Label
+                        {
+                            Text = damage.Key,
+                            FontColorOverride = Color.Gray,
+                            HorizontalAlignment = HAlignment.Center,
+                            VerticalAlignment = VAlignment.Center,
+                        };
+                        damagePanel.AddChild(damageBox);
+                        damageBox.AddChild(valueLabel);
+                        damageBox.AddChild(headerLabel);
+                        damageTable.AddChild(damagePanel);
+                    }
+
+                    textVBox.AddChild(damageTable);
+                }
+                else if (playerInfo.EntMobState == MobState.Invalid)
+                {
+                    deathLabel.SetMarkup(Loc.GetString("round-end-summary-window-death-unknown"));
+                }
+
+                hBox.AddChild(textVBox);
+                panel.AddChild(hBox);
+                playerInfoContainer.AddChild(panel);
             }
 
             playerInfoContainerScrollbox.AddChild(playerInfoContainer);
@@ -216,6 +328,38 @@ namespace Content.Client.RoundEnd
 
             return playerManifestTab;
         }
+        private BoxContainer MakeStationReportTab()
+        {
+            //gets the stationreport varibible and sets the station report tab text to it if the map doesn't have a tablet will say No station report submitted
+            var stationReportSystem = _entityManager.System<Content.Goobstation.Common.StationReport.StationReportSystem>();
+            string stationReportText = stationReportSystem.StationReportText ?? Loc.GetString("no-station-report-summited");
+            var stationReportTab = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical,
+                Name = Loc.GetString("round-end-summary-window-station-report-tab-title")
+            };
+            var StationReportContainerScrollbox = new ScrollContainer
+            {
+                VerticalExpand = true,
+                Margin = new Thickness(10),
+                HScrollEnabled = false,
+            };
+            var StationReportContainer = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Vertical
+            };
+            var StationReportLabel = new RichTextLabel();
+            var StationReportmessage = new FormattedMessage();
+            StationReportmessage.AddMarkupPermissive(stationReportText);
+            StationReportLabel.SetMessage(StationReportmessage);
+            StationReportContainer.AddChild(StationReportLabel);
+
+
+            StationReportContainerScrollbox.AddChild(StationReportContainer);
+            stationReportTab.AddChild(StationReportContainerScrollbox);
+            return stationReportTab;
+        }
+        #endregion
     }
 
 }

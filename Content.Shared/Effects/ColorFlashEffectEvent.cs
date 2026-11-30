@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2023 Slava0135 <40753025+Slava0135@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Robust.Shared.Serialization;
@@ -21,9 +17,15 @@ public sealed class ColorFlashEffectEvent : EntityEventArgs
 
     public List<NetEntity> Entities;
 
-    public ColorFlashEffectEvent(Color color, List<NetEntity> entities)
+    /// <summary>
+    /// The length of the flash animation.
+    /// </summary>
+    public float? AnimationLength;
+
+    public ColorFlashEffectEvent(Color color, List<NetEntity> entities, float? animationLength = null)
     {
         Color = color;
         Entities = entities;
+        AnimationLength = animationLength; // EE Plasmeme Change
     }
 }

@@ -1,7 +1,3 @@
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -30,11 +26,37 @@
   - type: Sprite
     sprite: Objects/Misc/bureaucracy.rsi
     state: contract-written
+  - type: CrematoriumImmune # Dude. You're burning the paper from *hell*? Really?
+  - type: SupermatterImmune # Nope.
+  - type: PreventChasmFalling # Nope.
+    deleteOnUse: false
+  - type: CargoSellBlacklist # Nope.
+  - type: ArrivalsBlacklist # Nope.
+  - type: FTLSmashImmune # Nope.
   - type: FaxableObject
+  - type: Edible
+    requiresSpecialDigestion: true
+    delay: 12 # contracts take slightly longer to eat so shitters can't weaponize the explosions
+    forceFeedDelay: 12
+  - type: BadFood
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 1
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - paper
+    ignoreReagents:
+    - Fiber
   - type: Tag
     tags:
     - Document
     - Paper
+  - type: ScannableForPoints
+    points: 0
 
 - type: entity
   id: PaperDevilContractBlank

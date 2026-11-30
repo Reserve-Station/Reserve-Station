@@ -1,35 +1,34 @@
 <!--
-SPDX-FileCopyrightText: 2021 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
-SPDX-FileCopyrightText: 2021 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-SPDX-FileCopyrightText: 2021 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-SPDX-FileCopyrightText: 2021 Visne <39844191+Visne@users.noreply.github.com>
-SPDX-FileCopyrightText: 2022 20kdc <asdd2808@gmail.com>
-SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-SPDX-FileCopyrightText: 2022 eclips_e <67359748+Just-a-Unity-Dev@users.noreply.github.com>
-SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <ui1:EscapeMenu xmlns="https://spacestation14.io"
             xmlns:changelog="clr-namespace:Content.Client.Changelog"
+            xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
             xmlns:ui="clr-namespace:Content.Client.Voting.UI"
+            xmlns:buttons="clr-namespace:Content.Client._White.UserInterface.Buttons"
             xmlns:ui1="clr-namespace:Content.Client.Options.UI"
             Title="{Loc 'ui-escape-title'}"
-            Resizable="False">
+            Resizable="False">  <!-- Reserve edit: Maecenas System -->
 
     <BoxContainer Orientation="Vertical" SeparationOverride="4" MinWidth="150">
         <Button Access="Public" Name="PatronPerksButton" Text="{Loc 'rmc-ui-patron-perks'}" StyleClasses="Caution" Visible="False" />
+        <Button Access="Public" Name="CreditsButton" Text="{Loc 'server-info-credits-button'}" />  <!-- Reserve edit: Maecenas System -->
+        <buttons:CustomGhostsMenuOpenButton Access="Public" Name="CustomGhostsButton" Text="{Loc 'custom-ghosts-button'}" />  <!-- Reserve edit: Maecenas System -->
+        <Button Access="Public" Name="TokenShopButton" Text="{Loc 'gs-balanceui-shop-label'}" />  <!-- Reserve edit: Maecenas System -->
         <changelog:ChangelogButton Access="Public" Name="ChangelogButton"/>
         <ui:VoteCallMenuButton />
-        <Button Access="Public" Name="OptionsButton" Text="{Loc 'ui-escape-options'}" />
+        <PanelContainer StyleClasses="LowDivider" Margin="0 2.5 0 2.5" />
         <Button Access="Public" Name="RulesButton" Text="{Loc 'ui-escape-rules'}" />
         <Button Access="Public" Name="GuidebookButton" Text="{Loc 'ui-escape-guidebook'}" />
         <Button Access="Public" Name="WikiButton" Text="{Loc 'ui-escape-wiki'}" />
+        <Button Access="Public" Name="VoiceChatButton" Text="{Loc 'ui-escape-voice-chat'}" /> <!-- Goobstation - Voice chat -->
+        <cc:CommandButton Command="achievements" Text="{Loc 'achievements-button'}" /> <!-- Goobstation - Achievements -->
+        <PanelContainer StyleClasses="LowDivider" Margin="0 2.5 0 2.5" />
+        <Button Access="Public" Name="OptionsButton" Text="{Loc 'ui-escape-options'}" />
+        <Button Access="Public" Name="CharacterButton" Text="{Loc 'ui-escape-character'}" /> <!-- Goobstation - Character customization in escape menu -->
+        <PanelContainer StyleClasses="LowDivider" Margin="0 2.5 0 2.5" />
         <Button Access="Public" Name="DisconnectButton" Text="{Loc 'ui-escape-disconnect'}" />
-        <Button Access="Public" Name="QuitButton" Text="{Loc 'ui-escape-quit'}" />
+        <Button Access="Public" Name="QuitButton" Text="{Loc 'ui-escape-quit'}" StyleClasses="ButtonColorRed" />
     </BoxContainer>
 </ui1:EscapeMenu>

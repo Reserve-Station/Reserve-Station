@@ -1,21 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 ike709 <ike709@github.com>
-// SPDX-FileCopyrightText: 2022 ike709 <ike709@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2023 Ygg01 <y.laughing.man.y@gmail.com>
-// SPDX-FileCopyrightText: 2023 crazybrain23 <44417085+crazybrain23@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Winkarst <74284083+Winkarst-cpu@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 chavonadelal <156101927+chavonadelal@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 BeBright <98597725+be1bright@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 BeBright <98597725+bebr3ght@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components;
@@ -36,79 +18,28 @@ public sealed class IdExaminableSystem : EntitySystem
     [Dependency] private readonly ExamineSystemShared _examineSystem = default!;
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
 
-    [Dependency] private readonly INetManager _net = default!; // Goobstation-WantedMenu
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!; // Goobstation-WantedMenu
+    [Dependency] private readonly AccessReaderSystem _accessReader = default!; // Goobstation-WantedMenu
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<IdExaminableComponent, GetVerbsEvent<ExamineVerb>>(OnGetExamineVerbs);
+
         SubscribeLocalEvent<IdExaminableComponent, GetVerbsEvent<AlternativeVerb>>(OnWantedMenuOpen); // Goobstation-WantedMenu
-        SubscribeNetworkEvent<RefreshVerbsEvent>(OnRefreshVerbs);
-        SubscribeNetworkEvent<ResetWantedVerbEvent>(OnResetWantedVerb);
     }
 
-    /// <summary>
-    /// Goobstation-WantedMenu: Makes wantedVerb invisible again for next GetVerbsEvent.
-    /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="args"></param>
-    private void OnResetWantedVerb(ResetWantedVerbEvent ev, EntitySessionEventArgs args)
-    {
-        if (!TryGetEntity(ev.Target, out var entity) || !TryComp<IdExaminableComponent>(entity, out var component))
-            return;
-        component.WantedVerbVisible = false;
-        Dirty(entity.Value, component);
-    }
-
-    /// <summary>
-    /// Goobstation-WantedMenu: Updates UI state and make wantedVerb visible.
-    /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="args"></param>
-    private void OnRefreshVerbs(RefreshVerbsEvent ev, EntitySessionEventArgs args)
-    {
-        if (!TryGetEntity(ev.Target, out var entity))
-            return;
-        if (args.SenderSession.AttachedEntity is { } user)
-        {
-            if (!TryComp<HandsComponent>(user, out var handsComponent))
-                return;
-            var verbArgs = new GetVerbsEvent<ExamineVerb>(
-                user,
-                entity.Value,
-                null,
-                handsComponent,
-                true,
-                false,
-                true,
-                new List<VerbCategory>()
-            );
-            RaiseLocalEvent<GetVerbsEvent<ExamineVerb>>(entity.Value, verbArgs, false);
-        }
-    }
     private void OnGetExamineVerbs(EntityUid uid, IdExaminableComponent component, GetVerbsEvent<ExamineVerb> args)
     {
         var detailsRange = _examineSystem.IsInDetailsRange(args.User, uid);
         var info = GetMessage(uid);
-        var markup = FormattedMessage.FromMarkupOrThrow(info);
 
         var verb = new ExamineVerb()
         {
             Act = () =>
             {
-                if (_net.IsClient)
-                    _examineSystem.SendExamineTooltip(args.User, uid, markup, true, false);
-                if (!_inventorySystem.TryGetSlotEntity(args.User, "eyes", out var eyes))
-                    return;
-                if (!TryComp<ShowCriminalRecordIconsComponent>(eyes, out var _))
-                    return;
-                component.WantedVerbVisible = true;
-                Dirty(uid, component);
-                if (_net.IsServer)
-                {
-                    RaiseNetworkEvent(new RefreshVerbsEvent(GetNetEntity(uid)), Filter.Pvs(args.Target));
-                    RaiseNetworkEvent(new ResetWantedVerbEvent(GetNetEntity(uid)), Filter.Pvs(uid));
-                }
+                var markup = FormattedMessage.FromMarkupOrThrow(info);
+
+                _examineSystem.SendExamineTooltip(args.User, uid, markup, true, false);
             },
             Text = Loc.GetString("id-examinable-component-verb-text"),
             Category = VerbCategory.Examine,
@@ -116,8 +47,13 @@ public sealed class IdExaminableSystem : EntitySystem
             Message = detailsRange ? null : Loc.GetString("id-examinable-component-verb-disabled"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/character.svg.192dpi.png")),
         };
+        args.Verbs.Add(verb);
 
-        var wantedVerb = new ExamineVerb() // Goobstation-WantedMenu
+        // Goobstation-WantedMenu-Start
+        if (!CanAccessWantedMenu(args.User, uid))
+            return;
+
+        var wantedVerb = new ExamineVerb()
         {
             Act = () => OpenWantedUI(args.User, uid),
             Text = Loc.GetString("criminal-verb-name"),
@@ -126,22 +62,18 @@ public sealed class IdExaminableSystem : EntitySystem
             Message = detailsRange ? null : Loc.GetString("id-examinable-component-verb-disabled"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/_Goobstation/Interface/VerbIcons/wanted.png")),
             Priority = 1,
-            ShowOnExamineTooltip = component.WantedVerbVisible,
         };
-
-        args.Verbs.Add(verb);
         args.Verbs.Add(wantedVerb);
+        // Goobstation-WantedMenu-End
     }
 
     private void OnWantedMenuOpen(EntityUid uid,
             IdExaminableComponent comp,
-            GetVerbsEvent<AlternativeVerb> args) // Goobstation-WantedMenu
+            GetVerbsEvent<AlternativeVerb> args) // Goobstation-WantedMenu; Alternate activate in world hotkey
     {
-        if (!args.CanInteract || !args.CanAccess)
+        if (!args.CanInteract || !args.CanAccess || !CanAccessWantedMenu(args.User, uid))
             return;
-        if (!_inventorySystem.TryGetSlotEntity(args.User, "eyes", out var eyes) ||
-            !TryComp<ShowCriminalRecordIconsComponent>(eyes, out var _))
-            return;
+
         args.Verbs.Add(new AlternativeVerb()
         {
             Act = () => OpenWantedUI(args.User, uid),
@@ -149,6 +81,21 @@ public sealed class IdExaminableSystem : EntitySystem
             Icon = new SpriteSpecifier.Texture(new("/Textures/_Goobstation/Interface/VerbIcons/wanted.png")),
             Priority = 3
         });
+    }
+
+    private bool CanAccessWantedMenu(EntityUid user, EntityUid target) // Goobstation-WantedMenu
+    {
+        if (!_inventorySystem.TryGetSlotEntity(user, "eyes", out var eyes)
+            || !TryComp<ShowCriminalRecordIconsComponent>(eyes, out _))
+            return false;
+
+        if (TryComp<AccessReaderComponent>(target, out var accessReader))
+        {
+            if (!_accessReader.IsAllowed(user, target, accessReader))
+                return false;
+        }
+
+        return true;
     }
 
     private void OpenWantedUI(EntityUid uid, EntityUid target) // Goobstation-WantedMenu
@@ -166,13 +113,13 @@ public sealed class IdExaminableSystem : EntitySystem
         if (_inventorySystem.TryGetSlotEntity(uid, "id", out var idUid))
         {
             // PDA
-            if (EntityManager.TryGetComponent(idUid, out PdaComponent? pda) &&
+            if (TryComp(idUid, out PdaComponent? pda) &&
                 TryComp<IdCardComponent>(pda.ContainedId, out var id))
             {
                 return GetNameAndJob(id);
             }
             // ID Card
-            if (EntityManager.TryGetComponent(idUid, out id))
+            if (TryComp(idUid, out id))
             {
                 return GetNameAndJob(id);
             }
@@ -182,14 +129,22 @@ public sealed class IdExaminableSystem : EntitySystem
 
     private string GetNameAndJob(IdCardComponent id)
     {
-        var jobSuffix = string.IsNullOrWhiteSpace(id.LocalizedJobTitle) ? string.Empty : $" ({id.LocalizedJobTitle})";
+        var jobTitle = id.LocalizedJobTitle; // Reserve edit: ID Card name format
+        var hasJob = !string.IsNullOrWhiteSpace(jobTitle); // Reserve edit: ID Card name format
+        var jobSuffix = hasJob ? $" ({jobTitle})" : string.Empty; // Reserve edit: ID Card name format
 
+        // Reserve edit start: ID Card name format
         var val = string.IsNullOrWhiteSpace(id.FullName)
             ? Loc.GetString(id.NameLocId,
-                ("jobSuffix", jobSuffix))
+                ("jobSuffix", jobSuffix),
+                ("jobTitle", jobTitle ?? string.Empty),
+                ("hasJob", hasJob))
             : Loc.GetString(id.FullNameLocId,
                 ("fullName", id.FullName),
-                ("jobSuffix", jobSuffix));
+                ("jobSuffix", jobSuffix),
+                ("jobTitle", jobTitle ?? string.Empty),
+                ("hasJob", hasJob));
+        // Reserve edit end: ID Card name format
 
         return val;
     }

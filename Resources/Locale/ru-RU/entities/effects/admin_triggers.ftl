@@ -1,7 +1,10 @@
 ent-AdminInstantEffectBase = моментальный эффект
-    .desc = { "" }
+    .desc = Что произошло?
 ent-AdminInstantEffectEMP = { ent-AdminInstantEffectBase }
     .suffix = ЭМИ
+    .desc = { ent-AdminInstantEffectBase.desc }
+ent-AdminInstantEffectBluespace = { ent-AdminInstantEffectBase }
+    .suffix = Вспышка, Блюспейс
     .desc = { ent-AdminInstantEffectBase.desc }
 ent-AdminInstantEffectFlash = { ent-AdminInstantEffectBase }
     .suffix = Вспышка

@@ -1,16 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2024 AstroDogeDX <48888500+AstroDogeDX@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Theodore Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2025 loltart <lo1tartyt@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # species
 - type: emoteSounds
@@ -23,67 +10,61 @@
     Laugh:
       collection: HarpyLaugh
     Sneeze:
-      collection: MaleSneezes
+      collection: FemaleSneezes # Goob - harpy emotes fix
     Cough:
-      collection: MaleCoughs
+      collection: FemaleCoughs # Goob - harpy emotes fix
     Sigh:
-      collection: MaleSigh
+      collection: HarpySigh # Goob - harpy emotes fix
     Crying:
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-#    Click:
-#      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
+    Coo: #Floofstation
+      collection: HarpyCoos
     Gasp:
       collection: FemaleGasp
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Trill:
+      collection: Trill
+    Warble:
+      collection: Warble
+    Wurble:
+      collection: Wurble
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+# Goobstation start
+    Yawn:
+      collection: HarpyYawn
+    Bagawk:
+      path: /Audio/_Mono/Voice/bagawk.ogg
+    Flap:
+      path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
+    Hoot:
+      path: /Audio/_Goobstation/Voice/Harpy/owl_hoot.ogg
+    Hew:
+      collection: Hew
+# Goobstation end
+    Scree: # Goob
+      collection: ResomiScrees
+    Call: # Goob
+      collection: ResomiCalls
+    Squawk: # Goob
+      collection: HarpySquawks
+    Quack: # Goob
+      collection: HarpyQuacks
+    Snore: # Goob
+      collection: Snores
 
 - type: emoteSounds
   id: SoundsHarpyMale
@@ -99,63 +80,57 @@
     Cough:
       collection: MaleCoughs
     Sigh:
-      collection: MaleSigh
+      collection: HarpySigh # Goob - harpy emotes fix
     Crying:
       collection: HarpyCry
     Whistle:
       collection: Whistles
-    Hiss:
-      collection: HarpyHisses
-    Meow:
-      collection: HarpyMeows
-    Mew:
-      collection: HarpyMews
-    Growl:
-      collection: HarpyGrowls
-    Purr:
-      collection: HarpyPurrs
-    Ring:
-      collection: HarpyRings
-    Pew:
-      collection: HarpyPews
-    Bang:
-      collection: HarpyBangs
-    Beep:
-      collection: HarpyBeeps
-    Rev:
-      collection: HarpyRevs
-#    Click:
-#      collection: HarpyClicks
-    Chitter:
-      collection: HarpyChitter
-    Squeak:
-      collection: HarpySqueak
     Caw:
       collection: HarpyCaws
     Chirp:
       collection: HarpyChirps
-    Snarl:
-      collection: VulpkaninSnarls
-    Bark:
-      collection: VulpkaninBarks
-    Whine:
-      collection: VulpkaninWhines
-    Howl:
-      collection: VulpkaninHowls
-    Awoo:
-      collection: VulpkaninHowls
-    Honk:
-      collection: HarpyHonks
-    Weh:
-      collection: Weh
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
+    Coo: #Floofstation
+      collection: HarpyCoos
     Gasp:
       collection: MaleGasp
     DefaultDeathgasp:
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Trill:
+      collection: Trill
+    Warble:
+      collection: Warble
+    Wurble:
+      collection: Wurble
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+# Goobstation start
+    Yawn:
+      collection: HarpyYawn
+    Bagawk:
+      path: /Audio/_Mono/Voice/bagawk.ogg
+    Flap:
+      path: /Audio/_Goobstation/Voice/Moth/moth_flap.ogg
+    Hoot:
+      path: /Audio/_Goobstation/Voice/Harpy/owl_hoot.ogg
+    Hew:
+      collection: Hew
+# Goobstation End
+    Scree: # Goob
+      collection: ResomiScrees
+    Call: # Goob
+      collection: ResomiCalls
+    Squawk: # Goob
+      collection: HarpySquawks
+    Quack: # Goob
+      collection: HarpyQuacks
+    Snore: # Goob
+      collection: Snores
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -204,6 +179,18 @@
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Gekker: # Goob
+      path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+    Yap: # Goob
+      path: /Audio/_Floofstation/Voice/Vulpkanin/yap.ogg
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MaleVulpkanin
@@ -252,6 +239,18 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Gekker: # Goob
+      path: /Audio/_Floofstation/Voice/Vulpkanin/gekker.ogg
+    Yap: # Goob
+      path: /Audio/_Floofstation/Voice/Vulpkanin/yap.ogg
+    Squeak: # Goob
+      path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
 
 - type: emoteSounds
   id: MobDog
@@ -308,6 +307,16 @@
       collection: MaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Snort: # Goob
+      collection: LagomorphSnorts
+    Squee: # Goob
+      collection: LagomorphSqueaks
 
 - type: emoteSounds
   id: FemaleRodentia
@@ -346,3 +355,145 @@
       collection: FemaleDeathGasp
     Gulp: # Goob
       path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+    Hew: # Goob
+      collection: Hew
+    Snort: # Goob
+      collection: LagomorphSnorts
+    Squee: # Goob
+      collection: LagomorphSqueaks
+
+- type: emoteSounds
+  id: UnisexChitinid
+  params:
+    variation: 0.125
+  sounds:
+    Buzz:
+      path: /Audio/_DV/Voice/Chitinid/moth_scream.ogg
+    Scream:
+      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+    Laugh:
+      path: /Audio/_DV/Voice/Chitinid/moth_laugh.ogg
+    Chitter:
+      path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
+    Click:
+      path: /Audio/Voice/Arachnid/arachnid_click.ogg
+    Crying:
+      collection: FemaleCry
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Hiss:
+      path: /Audio/Animals/snake_hiss.ogg
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+    Sigh:
+      collection: MaleSigh
+    Whistle:
+      collection: Whistles
+    Gulp: # Goob
+      path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+
+- type: emoteSounds
+  id: FemaleFeroxi
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: FemaleScreams
+    Laugh:
+      collection: FemaleLaugh
+    Sneeze:
+      collection: FemaleSneezes
+    Cough:
+      collection: FemaleCoughs
+    Yawn:
+      collection: FemaleYawn
+    Snore:
+      collection: Snores
+    Honk:
+      collection: CluwneHorn
+    Sigh:
+      collection: FemaleSigh
+    Crying:
+      collection: FemaleCry
+    Whistle:
+      collection: Whistles
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Hiss:
+      path: /Audio/Animals/snake_hiss.ogg
+    Gasp:
+      collection: FemaleGasp
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+    Gnash:
+      collection: FeroxiGnashes
+    Gulp: # Goob
+      path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier
+
+- type: emoteSounds
+  id: MaleFeroxi
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: MaleScreams
+    Laugh:
+      collection: MaleLaugh
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Honk:
+      collection: BikeHorn
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: MaleCry
+    Whistle:
+      collection: Whistles
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Hiss:
+      path: /Audio/Animals/snake_hiss.ogg
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MothDeathGasp
+    Gnash:
+      collection: FeroxiGnashes
+    Gulp: # Goob
+      path: /Audio/_Goobstation/Voice/gulpexotic.ogg
+    Surprised: # Goob
+      path: /Audio/_Goobstation/Voice/surprised.ogg
+    # Belch: # Frontier  # Reserve edit: Disable intentional belching
+    #   collection: Belch # Frontier

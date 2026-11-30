@@ -1,15 +1,9 @@
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 ImHoks <142083149+ImHoks@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 #MISSING SATANA
 
 - type: constructionGraph
   id: AltarsGraph
-  start: start
   graph:
   - node: start
     edges:
@@ -75,6 +69,14 @@
       - tag: Meat
         name: construction-graph-tag-meat
         doAfter: 3
+    - to: BlueAltarNode
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - tag: MakeshiftShield
+        name: construction-graph-tag-blue
+        doAfter: 3
     - to: HeavenAltarNode
       completed:
       - !type:SnapToGrid
@@ -90,6 +92,7 @@
       steps:
       - tag: BudgetInsuls
         name: construction-graph-tag-budget-insuls
+        store: altar_offering
         doAfter: 3
     - to: NanotrasenAltarNode
       completed:
@@ -112,8 +115,8 @@
       - !type:SnapToGrid
         southRotation: true
       steps:
-      - tag: CapacitorStockPart
-        name: construction-graph-tag-capacitor
+      - material: Manipulator
+        amount: 1
         doAfter: 3
     - to: ToolAltarNode
       completed:
@@ -123,6 +126,31 @@
       - tag: Toolbox
         name: construction-graph-tag-toolbox
         doAfter: 3
+    - to: ClockAltarNode
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - tag: PowerCellSmall
+        name: construction-graph-tag-power-cell-small
+        doAfter: 3
+    - to: DragonAltarNode
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - tag: PlushieCarp
+        name: construction-graph-tag-plushie-carp
+        doAfter: 3
+    - to: EmpireAltarNode
+      completed:
+      - !type:SnapToGrid
+        southRotation: true
+      steps:
+      - tag: Book
+        name: construction-graph-tag-book
+        doAfter: 3
+
   #Nullrod Altars
   - node: BananiumAltarNode
     entity: AltarBananium
@@ -166,7 +194,19 @@
     - to: AltarConvertNode
       completed:
       - !type:SpawnPrototype
-        prototype: FoodMeatFish
+        prototype: FoodMeatBacon
+        amount: 1
+      steps:
+      - tool: Prying
+        doAfter: 1
+
+  - node: BlueAltarNode
+    entity: AltarConvertBlue
+    edges:
+    - to: AltarConvertNode
+      completed:
+      - !type:SpawnPrototype
+        prototype: MakeshiftShield
         amount: 1
       steps:
       - tool: Prying
@@ -189,9 +229,8 @@
     edges:
     - to: AltarConvertNode
       completed:
-      - !type:SpawnPrototype
-        prototype: ClothingHandsGlovesColorYellowBudget
-        amount: 1
+      - !type:EmptyContainer
+        container: altar_offering
       steps:
       - tool: Prying
         doAfter: 1
@@ -226,7 +265,7 @@
     - to: AltarConvertNode
       completed:
       - !type:SpawnPrototype
-        prototype: CapacitorStockPart
+        prototype: MicroManipulatorStockPart
         amount: 1
       steps:
       - tool: Prying
@@ -239,6 +278,42 @@
       completed:
       - !type:SpawnPrototype
         prototype: ToolboxEmergency
+        amount: 1
+      steps:
+      - tool: Prying
+        doAfter: 1
+
+  - node: ClockAltarNode
+    entity: AltarClock
+    edges:
+    - to: AltarConvertNode
+      completed:
+      - !type:SpawnPrototype
+        prototype: PowerCellSmallPrinted
+        amount: 1
+      steps:
+      - tool: Prying
+        doAfter: 1
+
+  - node: DragonAltarNode
+    entity: AltarDragon
+    edges:
+    - to: AltarConvertNode
+      completed:
+      - !type:SpawnPrototype
+        prototype: PlushieCarp
+        amount: 1
+      steps:
+      - tool: Prying
+        doAfter: 1
+
+  - node: EmpireAltarNode
+    entity: AltarEmpire
+    edges:
+    - to: AltarConvertNode
+      completed:
+      - !type:SpawnPrototype
+        prototype: BookRandom
         amount: 1
       steps:
       - tool: Prying

@@ -1,12 +1,4 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Threading;
@@ -14,12 +6,12 @@ using System.Threading.Tasks;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Shared.Blob;
 using Content.Goobstation.Shared.Blob.Components;
-using Content.Server.Atmos.Components;
+using Content.Shared.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Destructible;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Popups;
+// using Content.Shared.Atmos.Components; // Reserve edit: Fix warnings
 using Content.Shared.Damage;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
@@ -33,30 +25,32 @@ using Robust.Shared.CPUJob.JobQueues;
 using Robust.Shared.CPUJob.JobQueues.Queues;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 
 namespace Content.Goobstation.Server.Blob;
 
-public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
+public sealed partial class BlobCoreActionSystem : SharedBlobCoreActionSystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BlobCoreSystem _blobCoreSystem = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly FlammableSystem _flammable = default!;
-    [Dependency] private readonly EmpSystem _empSystem = default!;
-    [Dependency] private readonly AudioSystem _audioSystem = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly IMapManager _mapManager = default!;
-    [Dependency] private readonly BlobTileSystem _blobTileSystem = default!;
-    //[Dependency] private readonly GridFixtureSystem _gridFixture = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private BlobCoreSystem _blobCoreSystem = default!;
+    [Dependency] private ExplosionSystem _explosionSystem = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private EmpSystem _empSystem = default!;
+    [Dependency] private AudioSystem _audioSystem = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private BlobTileSystem _blobTileSystem = default!;
+    //[Dependency] private GridFixtureSystem _gridFixture = default!;
 
     private const double ActionJobTime = 0.005;
     private readonly JobQueue _actionJobQueue = new(ActionJobTime);
@@ -83,57 +77,98 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         _actionJobQueue.Process();
     }
 
-    public sealed class BlobMouseActionProcess(
+    public sealed partial class BlobMouseActionProcess(
         Entity<BlobObserverComponent> ent,
         Entity<BlobCoreComponent> core,
         BlobCoreActionSystem system,
         InteractEvent args,
+        bool spendPoints,
         double maxTime,
         CancellationToken cancellation = default)
         : Job<object>(maxTime, cancellation)
     {
         protected override async Task<object?> Process()
         {
-            system.BlobInteract(ent, core, args);
+            system.BlobInteract(ent, core, args, spendPoints);
             return null;
         }
     }
 
-    private void BlobInteract(Entity<BlobObserverComponent> observer, Entity<BlobCoreComponent> core, InteractEvent args)
+    private void BlobInteract(Entity<BlobObserverComponent> observer, Entity<BlobCoreComponent> core, InteractEvent args, bool spendPoints)
     {
-        if (TerminatingOrDeleted(observer) || TerminatingOrDeleted(core))
+        if (TerminatingOrDeleted(observer)
+            || TerminatingOrDeleted(core)
+            || !args.ClickLocation.IsValid(EntityManager))
             return;
 
-        var location = args.ClickLocation.AlignWithClosestGridTile(entityManager: EntityManager, mapManager: _mapManager);
-
-        if (!location.IsValid(EntityManager))
-            return;
-
+        var location = args.ClickLocation.AlignWithClosestGridTile(entityManager: EntityManager);
         var gridUid = _transform.GetGrid(location);
 
         if (!TryComp<MapGridComponent>(gridUid, out var grid))
+            return;
+
+        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid));
+        if (fromTile == null)
+            return;
+
+        var targetTile = _mapSystem.GetTileRef(gridUid.Value, grid, location);
+
+        var node = _blobCoreSystem.GetNearNode(location, core.Comp.TilesRadiusLimit);
+
+        if (node == null)
         {
+            _popup.PopupCoordinates(Loc.GetString("blob-target-nearby-not-node"),
+                location,
+                args.User,
+                PopupType.Large);
             return;
         }
 
-        var fromTile = FindNearBlobTile(location, (gridUid.Value, grid));
+        bool growTile = true;
 
-        #region OnTarget
-        if (args.Target != null && !HasComp<BlobMobComponent>(args.Target))
+        // First we try to attack some structure on that tile.
+        var anchored = _mapSystem.GetAnchoredEntities(gridUid.Value, grid, targetTile.GridIndices);
+        EntityUid? anchoredTarget = null;
+        foreach (var targetEntity in anchored)
         {
-            if (_tileQuery.TryComp(args.Target.Value, out var tileComp) && tileComp.Core != null)
-                return;
+            if (TryComp<PhysicsComponent>(targetEntity, out var physics)
+                && physics is { Hard: true, CanCollide: true }
+                && HasComp<DamageableComponent>(targetEntity)
+                && !HasComp<SubFloorHideComponent>(args.Target)
+                && !_tileQuery.HasComp(targetEntity))
+                anchoredTarget = targetEntity;
 
-            var target = args.Target;
-            if (fromTile != null && HasComp<DestructibleComponent>(target) && !HasComp<ItemComponent>(target) && !HasComp<SubFloorHideComponent>(target))
-            {
-                BlobTargetAttack(core, fromTile.Value, target.Value);
-                return;
-            }
+            // If there's a blob tile here, we can't grow new tiles on top
+            if (_tileQuery.HasComp(targetEntity))
+                growTile = false;
         }
-        #endregion
 
-        var targetTile = _mapSystem.GetTileRef(gridUid.Value, grid, location);
+        if (anchoredTarget != null)
+        {
+            BlobTargetAttack(core, fromTile.Value, anchoredTarget.Value, spendPoints);
+            return;
+        }
+
+        // Handle target attack on an entity.
+        // Only hard objects should be attacked.
+        if (args.Target != null
+            && TryComp<PhysicsComponent>(args.Target, out var physicsTarget)
+            && physicsTarget is { Hard: true, CanCollide: true })
+        {
+            // Things that we can't attack, including our own tiles.
+            if (!HasComp<DamageableComponent>(args.Target)
+                || HasComp<ItemComponent>(args.Target)
+                || HasComp<BlobMobComponent>(args.Target)
+                || _tileQuery.TryComp(args.Target, out var targetComp)
+                && targetComp.Core != null)
+                return;
+
+            BlobTargetAttack(core, fromTile.Value, args.Target.Value, spendPoints);
+            return;
+        }
+
+        if (!growTile)
+            return;
 
         var targetTileEmpty = false;
         if (targetTile.Tile.IsEmpty)
@@ -144,76 +179,37 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             targetTileEmpty = true;
         }
 
-        if (_mapSystem.GetAnchoredEntities(gridUid.Value, grid, targetTile.GridIndices).Any(_tileQuery.HasComponent))
+        var cost = core.Comp.BlobTileCosts[BlobTileType.Normal];
+
+        switch (core.Comp.CurrentChem)
         {
-            return;
+            case BlobChemType.ChainCoating:
+                cost *= 1.5f;
+                break;
         }
 
-        var node = _blobCoreSystem.GetNearNode(location, core.Comp.TilesRadiusLimit);
-
-        if (fromTile != null && node == null)
-            _popup.PopupCoordinates(Loc.GetString("blob-target-nearby-not-node"), location, args.User, PopupType.Large);
-
-        if (fromTile == null || node == null)
-            return;
-
-        // This code doesn't work.
-        // If you can debug this, please do and fix it.
-
-        /*if (targetTileEmpty)
-        {
-            var mapPos = _transform.ToMapCoordinates(location);
-            var adjacentPos = new[]
-            {
-                Direction.East,
-                Direction.West,
-                Direction.North,
-                Direction.South
-            };
-
-            var tiles = new HashSet<Entity<BlobTileComponent>>();
-            foreach (var dir in adjacentPos)
-            {
-                tiles.Clear();
-
-                _lookup.GetEntitiesIntersecting(pos.MapId,
-                    new Box2(pos.Position, pos.Position),
-                    tiles,
-                    LookupFlags.Static);
-
-                if (tiles.Count == 0)
-                    continue;
-
-                var tile = tiles.First();
-                var tilePos = Transform(tile);
-
-                if (tilePos.GridUid == gridUid || tilePos.GridUid == null ||
-                    !TryComp<MapGridComponent>(tilePos.GridUid, out var tileGrid))
-                    continue;
-
-                var locPos = _mapSystem.WorldToLocal(tilePos.GridUid.Value,
-                    tileGrid,
-                    mapPos.Position + dir.GetOpposite().ToVec());
-
-                _gridFixture.Merge(tilePos.GridUid.Value,
-                    gridUid.Value,
-                    (Vector2i)locPos,
-                    Transform(gridUid.Value).LocalRotation);
-            }
-        }*/
-
-        var cost = core.Comp.BlobTileCosts[BlobTileType.Normal];
         if (targetTileEmpty)
         {
-            cost *= 2.5f;
+            switch (core.Comp.CurrentChem)
+            {
+                case BlobChemType.ComatoseFiber:
+                    cost *= 1f;
+                    break;
+                default:
+                    cost *= 2.5f;
+                    break;
+            }
 
             var plating = _tileDefinitionManager["Plating"];
             var platingTile = new Tile(plating.TileId);
             _mapSystem.SetTile(gridUid.Value, grid, location, platingTile);
         }
 
-        if (!_blobCoreSystem.TryUseAbility(core, cost, location))
-            return;
+        if (spendPoints)
+        {
+            if (!_blobCoreSystem.TryUseAbility(core, cost, location))
+                return;
+        }
 
         _blobCoreSystem.TransformBlobTile(null,
             core,
@@ -252,12 +248,11 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
         return null;
     }
 
-    private void BlobTargetAttack(Entity<BlobCoreComponent> ent, Entity<BlobTileComponent?> from, EntityUid target)
+    private void BlobTargetAttack(Entity<BlobCoreComponent> ent, Entity<BlobTileComponent?> from, EntityUid target, bool spendPoints)
     {
-        if (ent.Comp.Observer == null)
-            return;
-
-        if (!_blobCoreSystem.TryUseAbility(ent, ent.Comp.AttackCost, Transform(target).Coordinates))
+        if (ent.Comp.Observer == null
+            || spendPoints
+            && !_blobCoreSystem.TryUseAbility(ent, ent.Comp.AttackCost, Transform(target).Coordinates))
             return;
 
         _blobTileSystem.DoLunge(from, target);
@@ -271,7 +266,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             case BlobChemType.ElectromagneticWeb:
             {
                 if (_random.Prob(0.2f))
-                    _empSystem.EmpPulse(_transform.GetMapCoordinates(target), 3f, 50f, 3f);
+                    _empSystem.EmpPulse(_transform.GetMapCoordinates(target), 3f, 50f, TimeSpan.FromSeconds(3f));
                 break;
             }
             case BlobChemType.BlazingOil:
@@ -291,7 +286,8 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
     }
 
     private static readonly TimeSpan GCd = TimeSpan.FromMilliseconds(333); // GCD?
-    private void OnInteract(EntityUid uid, BlobObserverComponent observerComponent, AfterInteractEvent args)
+
+    public void OnInteract(EntityUid uid, BlobObserverComponent observerComponent, AfterInteractEvent args, bool spendPoints = true)
     {
         if (args.Target == args.User)
             return;
@@ -315,6 +311,7 @@ public sealed class BlobCoreActionSystem : SharedBlobCoreActionSystem
             (observerComponent.Core.Value, blobCoreComponent),
             this,
             args,
+            spendPoints,
             ActionJobTime
         ));
     }

@@ -97,9 +97,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
-    - type: PhysicsMap
     - type: GridTree
-    - type: MovedGrids
     - type: Broadphase
     - type: OccluderTree
     - type: LoadedMap
@@ -13759,34 +13757,6 @@ entities:
     - type: Transform
       pos: 0.4563446,-2.5673122
       parent: 37842
-- proto: ActionToggleInternals
-  entities:
-  - uid: 1760
-    components:
-    - type: Transform
-      parent: 28888
-    - type: InstantAction
-      container: 28888
-  - uid: 1780
-    components:
-    - type: Transform
-      parent: 11597
-    - type: InstantAction
-      container: 11597
-- proto: ActionToggleJetpack
-  entities:
-  - uid: 1739
-    components:
-    - type: Transform
-      parent: 28888
-    - type: InstantAction
-      container: 28888
-  - uid: 1770
-    components:
-    - type: Transform
-      parent: 11597
-    - type: InstantAction
-      container: 11597
 - proto: AirAlarm
   entities:
   - uid: 942
@@ -139229,17 +139199,6 @@ entities:
     - type: Transform
       pos: -101.70569,49.460007
       parent: 2
-    - type: GasTank
-      toggleActionEntity: 1760
-    - type: Jetpack
-      toggleActionEntity: 1739
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 1739
-          - 1760
 - proto: JetpackMiniFilled
   entities:
   - uid: 11597
@@ -139247,17 +139206,6 @@ entities:
     - type: Transform
       pos: -39.5489,-15.375725
       parent: 2
-    - type: GasTank
-      toggleActionEntity: 1780
-    - type: Jetpack
-      toggleActionEntity: 1770
-    - type: ActionsContainer
-    - type: ContainerContainer
-      containers:
-        actions: !type:Container
-          ents:
-          - 1770
-          - 1780
   - uid: 15052
     components:
     - type: Transform
@@ -145680,7 +145628,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 111.5,57.5
       parent: 2
-    - type: Timer
   - uid: 4982
     components:
     - type: Transform
@@ -145697,14 +145644,12 @@ entities:
     - type: Transform
       pos: 94.5,59.5
       parent: 2
-    - type: Timer
   - uid: 4987
     components:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 94.5,47.5
       parent: 2
-    - type: Timer
   - uid: 4988
     components:
     - type: Transform
@@ -146111,7 +146056,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -3.5,78.5
       parent: 2
-    - type: Timer
   - uid: 11324
     components:
     - type: Transform
@@ -147356,7 +147300,6 @@ entities:
     - type: Transform
       pos: -125.5,60.5
       parent: 2
-    - type: Timer
   - uid: 25386
     components:
     - type: Transform
@@ -147553,7 +147496,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -101.5,26.5
       parent: 2
-    - type: Timer
   - uid: 30456
     components:
     - type: Transform
@@ -148316,7 +148258,6 @@ entities:
     - type: Transform
       pos: -117.5,66.5
       parent: 2
-    - type: Timer
   - uid: 27179
     components:
     - type: Transform
@@ -148480,7 +148421,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -0.5,-1.5
       parent: 2
-    - type: Timer
   - uid: 1915
     components:
     - type: Transform
@@ -148554,7 +148494,6 @@ entities:
     - type: Transform
       pos: -82.5,145.5
       parent: 2
-    - type: Timer
   - uid: 4019
     components:
     - type: Transform
@@ -148608,7 +148547,6 @@ entities:
     - type: Transform
       pos: 90.5,61.5
       parent: 2
-    - type: Timer
   - uid: 4965
     components:
     - type: Transform
@@ -148962,7 +148900,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -26.5,73.5
       parent: 2
-    - type: Timer
   - uid: 12171
     components:
     - type: Transform
@@ -149467,13 +149404,11 @@ entities:
       rot: 3.141592653589793 rad
       pos: -123.5,102.5
       parent: 2
-    - type: Timer
   - uid: 25338
     components:
     - type: Transform
       pos: -123.5,100.5
       parent: 2
-    - type: Timer
   - uid: 25340
     components:
     - type: Transform
@@ -149588,7 +149523,6 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -80.5,51.5
       parent: 2
-    - type: Timer
   - uid: 27996
     components:
     - type: Transform

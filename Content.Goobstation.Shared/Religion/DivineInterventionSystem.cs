@@ -1,15 +1,11 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Religion;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Shared.Religion;
 
@@ -17,12 +13,14 @@ namespace Content.Goobstation.Shared.Religion;
 /// Handles "Spell Denial", these methods are largely targeted towards TargetActionEvents, however,
 /// may also have other edge-cases.
 /// </summary>
-public sealed class DivineInterventionSystem : EntitySystem
+public sealed partial class DivineInterventionSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -38,10 +36,32 @@ public sealed class DivineInterventionSystem : EntitySystem
     /// </summary>
     private bool ShouldDeny(EntityUid target, out EntityUid? denyingItem)
     {
-        denyingItem = _inventory.GetHandOrInventoryEntities(target, SlotFlags.WITHOUT_POCKET)
-            .FirstOrNull(HasComp<DivineInterventionComponent>);
+        denyingItem = null;
+        var divineQuery = GetEntityQuery<DivineInterventionComponent>();
 
-        return denyingItem != null;
+        foreach (var held in _hands.EnumerateHeld(target))
+        {
+            if (!divineQuery.HasComp(held))
+                continue;
+
+            denyingItem = held;
+            return true;
+        }
+
+        var slots = _inventory.GetSlotEnumerator(target, SlotFlags.WITHOUT_POCKET);
+        while (slots.NextItem(out var item, out var slot))
+        {
+            if (!divineQuery.TryComp(item, out var comp))
+                continue;
+
+            if ((slot.SlotFlags & comp.ValidSpellDenialSlots) == 0x0)
+                continue;
+
+            denyingItem = item;
+            return true;
+        }
+
+        return false;
     }
     //Overload Method
     public bool ShouldDeny(EntityUid target) => ShouldDeny(target, out _);
@@ -77,7 +97,8 @@ public sealed class DivineInterventionSystem : EntitySystem
             && Exists(denyingItem.Value))
         {
             args.Cancel();
-            DenialEffects(denyingItem.Value, target);
+            if (args.DoEffects)
+                DenialEffects(denyingItem.Value, target);
         }
     }
 

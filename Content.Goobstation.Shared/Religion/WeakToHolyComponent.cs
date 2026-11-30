@@ -1,12 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 mikusssssss <153551970+mikusssssss@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage;
@@ -18,6 +9,8 @@ namespace Content.Goobstation.Shared.Religion;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class WeakToHolyComponent : Component
 {
+    public override bool SessionSpecific => true;
+
     /// <summary>
     /// Should this entity take holy damage no matter what?
     /// </summary>
@@ -42,11 +35,6 @@ public sealed partial class WeakToHolyComponent : Component
     [ViewVariables]
     public TimeSpan NextPassiveHealTick;
 
-    /// <summary>
-    /// Used for rune healing.
-    /// </summary>
-    [ViewVariables]
-    public TimeSpan NextSpecialHealTick;
 
     /// <summary>
     /// How much the entity is healed by runes each tick.
@@ -68,7 +56,7 @@ public sealed partial class WeakToHolyComponent : Component
     {
         DamageDict =
         {
-            ["Holy"] = -0.06,
+            ["Holy"] = -0.5, // if its less it dont work du to limb damage
         },
     };
 }

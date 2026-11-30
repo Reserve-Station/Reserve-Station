@@ -1,11 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Blob;
@@ -22,19 +14,20 @@ using Content.Shared.Mobs;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
-//using Content.Server.Language;
-// using Content.Shared.Language;
+using Content.Server._EinsteinEngines.Language;
+using Content.Shared._EinsteinEngines.Language;
+using Content.Shared._EinsteinEngines.Language.Events;
 
 namespace Content.Goobstation.Server.Blob;
 
-public sealed class BlobCarrierSystem : SharedBlobCarrierSystem
+public sealed partial class BlobCarrierSystem : SharedBlobCarrierSystem
 {
-    [Dependency] private readonly BlobCoreSystem _blobCoreSystem = default!;
-    [Dependency] private readonly MindSystem _mind = default!;
-    [Dependency] private readonly GhostRoleSystem _ghost = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
-    [Dependency] private readonly ActionsSystem _action = default!;
-   // [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private BlobCoreSystem _blobCoreSystem = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private GhostRoleSystem _ghost = default!;
+    [Dependency] private BodySystem _bodySystem = default!;
+    [Dependency] private ActionsSystem _action = default!;
+    [Dependency] private LanguageSystem _language = default!;
 
     public override void Initialize()
     {
@@ -44,21 +37,20 @@ public sealed class BlobCarrierSystem : SharedBlobCarrierSystem
         SubscribeLocalEvent<BlobCarrierComponent, TransformToBlobActionEvent>(OnTransformToBlobChanged);
 
         SubscribeLocalEvent<BlobCarrierComponent, MapInitEvent>(OnStartup);
-        //SubscribeLocalEvent<BlobCarrierComponent, DetermineEntityLanguagesEvent>(OnApplyLang);
+        SubscribeLocalEvent<BlobCarrierComponent, DetermineEntityLanguagesEvent>(OnApplyLang);
         SubscribeLocalEvent<BlobCarrierComponent, ComponentRemove>(OnRemove);
 
         SubscribeLocalEvent<BlobCarrierComponent, MindAddedMessage>(OnMindAdded);
         SubscribeLocalEvent<BlobCarrierComponent, MindRemovedMessage>(OnMindRemove);
     }
 
-    [ValidatePrototypeId<EntityPrototype>]
-    private const string ActionTransformToBlob = "ActionTransformToBlob";
-    //[ValidatePrototypeId<LanguagePrototype>]
-    //private const string BlobLang = "Blob";
+    private static readonly EntProtoId ActionTransformToBlob = "ActionTransformToBlob";
 
-    /*private void OnApplyLang(Entity<BlobCarrierComponent> ent, ref DetermineEntityLanguagesEvent args)
+    private static readonly ProtoId<LanguagePrototype> BlobLang = "Blob";
+
+    private void OnApplyLang(Entity<BlobCarrierComponent> ent, ref DetermineEntityLanguagesEvent args)
     {
-        if(ent.Comp.LifeStage is
+        if (ent.Comp.LifeStage is
            ComponentLifeStage.Removing
            or ComponentLifeStage.Stopping
            or ComponentLifeStage.Stopped)
@@ -66,31 +58,19 @@ public sealed class BlobCarrierSystem : SharedBlobCarrierSystem
 
         args.SpokenLanguages.Add(BlobLang);
         args.UnderstoodLanguages.Add(BlobLang);
-    }*/
-
-    private void OnRemove(Entity<BlobCarrierComponent> ent, ref ComponentRemove args)
-    {
-       // _language.UpdateEntityLanguages(ent.Owner);
     }
 
-    private void OnMindAdded(EntityUid uid, BlobCarrierComponent component, MindAddedMessage args)
-    {
-        component.HasMind = true;
-    }
+    private void OnRemove(Entity<BlobCarrierComponent> ent, ref ComponentRemove args) => _language.UpdateEntityLanguages(ent.Owner);
 
-    private void OnMindRemove(EntityUid uid, BlobCarrierComponent component, MindRemovedMessage args)
-    {
-        component.HasMind = false;
-    }
+    private void OnMindAdded(EntityUid uid, BlobCarrierComponent component, MindAddedMessage args) => component.HasMind = true;
 
-    private void OnTransformToBlobChanged(Entity<BlobCarrierComponent> uid, ref TransformToBlobActionEvent args)
-    {
-        TransformToBlob(uid);
-    }
+    private void OnMindRemove(EntityUid uid, BlobCarrierComponent component, MindRemovedMessage args) => component.HasMind = false;
+
+    private void OnTransformToBlobChanged(Entity<BlobCarrierComponent> uid, ref TransformToBlobActionEvent args) => TransformToBlob(uid);
 
     private void OnStartup(EntityUid uid, BlobCarrierComponent component, MapInitEvent args)
     {
-        //_language.UpdateEntityLanguages(uid);
+        _language.UpdateEntityLanguages(uid);
         _action.AddAction(uid, ref component.TransformToBlob, ActionTransformToBlob);
         //EnsureComp<BlobSpeakComponent>(uid).OverrideName = false;
 

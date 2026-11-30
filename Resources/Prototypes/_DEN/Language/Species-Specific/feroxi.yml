@@ -1,0 +1,74 @@
+# This is the language spoke by Feroxi
+- type: language
+  id: Nehina
+  isVisibleLanguage: true
+  speech:
+    color: "#8DB9D6"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 2
+    maxSyllables: 5
+    replacement:
+    # Reserve edit start: Localize feroxi language
+    - ка
+    - па
+    - та
+    - ма
+    - на
+    - ха
+    - ва
+    - ра
+    - ке
+    - пе
+    - те
+    - ме
+    - не
+    - хе
+    - ве
+    - ре
+    - ки
+    - пи
+    - ти
+    - ми
+    - ни
+    - хи
+    - ви
+    - ри
+    - ко
+    - по
+    - то
+    - мо
+    - но
+    - хо
+    - во
+    - ро
+    - ку
+    - пу
+    - ту
+    - му
+    - ну
+    - ху
+    - ву
+    - ру
+    - са
+    - ла
+    - ва
+    - я
+    - га
+    - ба
+    - да
+    - кла
+    - тра
+    - пра
+    - гра
+    - пла
+    - дра
+    - кал
+    - тар
+    - ман
+    - нап
+    - мас
+    - ван
+    - юп
+    - губ
+    # Reserve edit end: Localize feroxi language

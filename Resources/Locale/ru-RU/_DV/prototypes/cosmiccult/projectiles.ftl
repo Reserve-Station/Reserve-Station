@@ -1,8 +1,12 @@
-ent-ProjectileCosmicNova = Астральная Новая
+ent-ProjectileCosmicNova = астральная нова
     .desc = О-о-о...
-ent-ProjectileRogueCosmicNova = Узурпированная Астральная Новая
+    .suffix = Космический культ
+ent-ProjectileRogueCosmicNova = узурпированная астральная нова
     .desc = { ent-ProjectileCosmicNova.desc }
-ent-ProjectileCosmicRazor = Астральный разряд
+    .suffix = Космический культ
+ent-ProjectileCosmicRazor = астральный разряд
     .desc = Помечает цель, на которую наносится дополнительный урон.
-ent-BulletImpactEffectCosmic = { "" }
-    .desc = { "" }
+    .suffix = Космический культ
+ent-BulletImpactEffectCosmic = эффект попадания астрального снаряда
+    .desc = Больно, наверное.
+    .suffix = Космический культ

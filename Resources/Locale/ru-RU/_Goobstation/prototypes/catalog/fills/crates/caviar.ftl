@@ -1,4 +1,4 @@
-ent-CrateFunBlackCaviar = Ящик с черной икрой
-    .desc = Содержит 5 баночек черной икры.
-ent-CrateFunRedCaviar = Ящик с красной икрой
+ent-CrateFunBlackCaviar = ящик с чёрной икрой
+    .desc = Содержит 5 баночек чёрной икры.
+ent-CrateFunRedCaviar = ящик с красной икрой
     .desc = Содержит 5 баночек красной икры.

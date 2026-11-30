@@ -1,5 +1,6 @@
-﻿using Content.Shared._Shitmed.CCVar;
-using Content.Shared._Shitmed.Body.Events;
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared._Shitmed.CCVar;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -20,11 +21,10 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
 using Robust.Shared.Random;
-using System.Linq;
+using Content.Goobstation.Maths.FixedPoint;
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
 
-[Virtual]
 public sealed partial class PainSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _net = default!;
@@ -48,6 +48,9 @@ public sealed partial class PainSystem : EntitySystem
 
     private bool _screamsEnabled = false;
     private float _screamChance = 0.20f;
+
+    private static readonly TimeSpan PainUpdateInterval = TimeSpan.FromSeconds(0.2);
+
     public override void Initialize()
     {
         base.Initialize();
@@ -69,17 +72,30 @@ public sealed partial class PainSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        _painJobQueue.Process();
 
         if (!_timing.IsFirstTimePredicted)
             return;
 
+        _painJobQueue.Process();
+
+        // Process pain decay for all entities with active decay
+        var decayQuery = EntityQueryEnumerator<PainDecayComponent, NerveSystemComponent>();
+        while (decayQuery.MoveNext(out var uid, out var decay, out var nerveSystem))
+        {
+            if (TerminatingOrDeleted(uid))
+                continue;
+
+            UpdatePainDecay(uid, decay, nerveSystem);
+        }
+
+        // Process regular pain updates
         using var query = EntityQueryEnumerator<NerveSystemComponent>();
         while (query.MoveNext(out var ent, out var nerveSystem))
         {
-            if (TerminatingOrDeleted(ent))
+            if (TerminatingOrDeleted(ent) || _timing.CurTime < nerveSystem.NextUpdate)
                 continue;
 
+            nerveSystem.NextUpdate = _timing.CurTime + PainUpdateInterval;
             _painJobQueue.EnqueueJob(new PainTimerJob(this, (ent, nerveSystem), PainJobTime));
         }
     }
@@ -89,13 +105,16 @@ public sealed partial class PainSystem : EntitySystem
         if (args.Current is not NerveComponentState state)
             return;
 
-        component.ParentedNerveSystem = GetEntity(state.ParentedNerveSystem);
+        var parentEntity = GetEntity(state.ParentedNerveSystem);
+        component.ParentedNerveSystem = !TerminatingOrDeleted(parentEntity) ? parentEntity : EntityUid.Invalid;
         component.PainMultiplier = state.PainMultiplier;
 
         component.PainFeelingModifiers.Clear();
         foreach (var ((modEntity, id), modifier) in state.PainFeelingModifiers)
         {
-            component.PainFeelingModifiers.Add((GetEntity(modEntity), id), modifier);
+            var entity = GetEntity(modEntity);
+            if (!TerminatingOrDeleted(entity) && !component.PainFeelingModifiers.ContainsKey((entity, id)))
+                component.PainFeelingModifiers.Add((entity, id), modifier);
         }
     }
 
@@ -137,9 +156,20 @@ public sealed partial class PainSystem : EntitySystem
         if (!_consciousness.TryGetNerveSystem(bodyPart.Body.Value, out var brainUid) || TerminatingOrDeleted(brainUid.Value))
             return;
 
-        foreach (var modifier in brainUid.Value.Comp.Modifiers
-                     .Where(modifier => modifier.Key.Item1 == uid))
-            brainUid.Value.Comp.Modifiers.Remove((modifier.Key.Item1, modifier.Key.Item2));
+        var removedAny = false;
+        foreach (var key in new List<(EntityUid, string)>(brainUid.Value.Comp.Modifiers.Keys))
+        {
+            if (key.Item1 != uid)
+                continue;
+
+            removedAny |= brainUid.Value.Comp.Modifiers.Remove(key);
+        }
+
+        if (removedAny)
+        {
+            UpdateNerveSystemPain(brainUid.Value, brainUid.Value.Comp);
+            Dirty(brainUid.Value.Owner, brainUid.Value.Comp);
+        }
 
         UpdateNerveSystemNerves(brainUid.Value, bodyPart.Body.Value, Comp<NerveSystemComponent>(brainUid.Value));
     }
@@ -148,7 +178,8 @@ public sealed partial class PainSystem : EntitySystem
     {
         switch (args.NewMobState)
         {
-            case MobState.Critical:
+            case MobState.SoftCritical: // Reserve edit: Soft Crit port
+            case MobState.HardCritical: // Reserve edit: Soft Crit port
                 var sex = Sex.Unsexed;
                 if (TryComp<HumanoidAppearanceComponent>(args.Target, out var humanoid))
                     sex = humanoid.Sex;
@@ -171,11 +202,79 @@ public sealed partial class PainSystem : EntitySystem
             if (!TryComp<NerveComponent>(bodyPart.Id, out var nerve))
                 continue;
 
-            component.Nerves.Add(bodyPart.Id, nerve);
-            Dirty(uid, component);
+            component.Nerves.Add(bodyPart.Id);
 
             nerve.ParentedNerveSystem = uid;
             Dirty(bodyPart.Id, nerve); // ヾ(≧▽≦*)o
         }
+
+        Dirty(uid, component);
     }
+
+    #region Pain Decay
+
+    /// <summary>
+    /// Starts pain decay for a nerve system
+    /// </summary>
+
+    public void StartPainDecay(EntityUid uid, FixedPoint2 initialPain, TimeSpan decayDuration, NerveSystemComponent? nerveSystem = null)
+    {
+        if (!Resolve(uid, ref nerveSystem, false))
+            return;
+
+        // Remove any existing decay
+        if (TryComp<PainDecayComponent>(uid, out var existingDecay))
+        {
+            // If the new decay would be longer than remaining time, keep the existing one
+            var remainingTime = (existingDecay.StartTime + existingDecay.DecayDuration) - _timing.CurTime;
+            if (remainingTime > decayDuration)
+                return;
+
+            RemComp<PainDecayComponent>(uid);
+        }
+
+        var decay = EnsureComp<PainDecayComponent>(uid);
+        decay.InitialPain = initialPain;
+        decay.StartTime = _timing.CurTime;
+        decay.DecayDuration = decayDuration;
+        decay.NerveSystemUid = uid;
+        Dirty(uid, decay);
+    }
+
+    // Stops any active pain decay for an entity
+    public void StopPainDecay(EntityUid uid)
+    {
+        if (HasComp<PainDecayComponent>(uid))
+            RemComp<PainDecayComponent>(uid);
+    }
+
+    // Updates the pain value based on decay progress
+    private void UpdatePainDecay(EntityUid uid, PainDecayComponent decay, NerveSystemComponent nerveSystem)
+    {
+        var elapsed = _timing.CurTime - decay.StartTime;
+
+        // If decay duration has passed, set pain to 0 and remove decay component
+        if (elapsed >= decay.DecayDuration)
+        {
+            nerveSystem.Pain = FixedPoint2.Zero;
+            Dirty(uid, nerveSystem);
+            RemComp<PainDecayComponent>(uid);
+            UpdatePainConsciousness(uid, nerveSystem);
+            return;
+        }
+
+        // Calculate current pain based on decay progress
+        var progress = (float)(elapsed.TotalSeconds / decay.DecayDuration.TotalSeconds);
+        var currentPain = decay.InitialPain * (1 - progress);
+
+        // Only update if pain would decrease
+        if (currentPain < nerveSystem.Pain)
+        {
+            nerveSystem.Pain = currentPain;
+            Dirty(uid, nerveSystem);
+            UpdatePainConsciousness(uid, nerveSystem);
+        }
+    }
+
+    #endregion
 }

@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Polymorph;
@@ -73,6 +69,12 @@ public sealed partial class CondemnedComponent : Component
     /// </summary>
     [DataField]
     public bool FreezeDuringCondemnation;
+
+    /// <summary>
+    /// If true, scrambles the targets DNA after banishing them.
+    /// </summary>
+    [DataField]
+    public bool ScrambleAfterBanish = true;
 
     /// <summary>
     /// Should this entity be banished (sent to limbo for several minutes) or should they just be deleted?

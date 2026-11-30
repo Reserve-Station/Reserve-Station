@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared._EinsteinEngines.Language; // Goob Station - Revolutionary Language
 using Robust.Shared.GameStates;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
@@ -22,6 +25,12 @@ public sealed partial class HeadRevolutionaryComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan StunTime = TimeSpan.FromSeconds(3);
 
+    /// <summary>
+    /// The language revolutionaries can speak
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadOnly)] // Goob Station - Revolutionary Language
+    public ProtoId<LanguagePrototype> Language { get; set; } = "Revolutionary"; // Goob Station - Revolutionary Language
+
     public override bool SessionSpecific => true;
 
     //Goobstation
@@ -30,15 +39,4 @@ public sealed partial class HeadRevolutionaryComponent : Component
     /// </summary>
     [DataField]
     public bool ConvertAbilityEnabled = true;
-
-
-    // Reserve-ConsentRev-Start
-    /// <summary>
-    /// If head rev's convert can convert only with consist of other convertable person.
-    /// </summary>
-    [DataField] public bool OnlyConsentConvert = false;
-    // Reserve-ConsentRev-End
 }
-
-
-

@@ -18,26 +18,26 @@ heretic-ritual-basic-reminiscence-desc = Преобразите стул, что
 heretic-ritual-basic-owls = Праздник сов
 heretic-ritual-basic-owls-desc =
     Под мягким сиянием неразумия скрывается зверь, крадущийся в ночи. Я выведу его на свет и позволю ему предстать передо мной. Он будет наслаждаться моими ощущениями и оставит после себя знания.
-    
+
     Позволяет вам пройти ритуал, который дает вам 5 очков знаний, но не дает возможности совершить вознесение. Это можно сделать только один раз и отменить его нельзя.
 heretic-ritual-fail-sacrifice-ineligible = Руна отказывается принимать эту жертву.
 heretic-ritual-fail-reagentpuddle = Здесь нет { $reagentname }.
 heretic-ritual-fail-temperature-hot = Здесь слишком жарко.
 heretic-ritual-fail-temperature-cold = Здесь недостаточно холодно.
 heretic-ritual-fail-sacrifice-ash = Здесь либо недостаточно мертвых, либо горящих.
-heretic-ritual-fail-sacrifice-blade = У некоторых из них еще есть голова на плечах.
+heretic-ritual-fail-sacrifice-blade = У некоторых из них ещё есть голова на плечах.
 
 ## side quests
 
-heretic-ritual-fail-sacrifice-rust = Недостаточно гниющих или кремниевых трупов.
+heretic-ritual-fail-sacrifice-rust = Недостаточно гниющих или синтетных трупов.
 heretic-ritual-fail-limit = Вы достигли предела количества предметов, которые предоставляет этот ритуал.
 heretic-ritual-fail-no-lost-blades = Потерянные лезвия не могут быть найдены.
 heretic-ritual-fail-already-ascended = Вы уже вознесены.
 heretic-ritual-fail-cannot-ascend = Вы не можете вознестись.
 heretic-ritual-side-knowledge = Ритуал знания
-heretic-ritual-side-shark = Палящая акула ## Не готовая хернь
+heretic-ritual-side-shark = Палящая акула
 heretic-ritual-side-cloak = Плащ Пустоты
-heretic-ritual-side-ghoul = Ритуал разрушения ## Угадай что с этим не так
+heretic-ritual-side-ghoul = Ритуал разрушения
 heretic-ritual-side-armor = Ритуал оружейника
 heretic-ritual-side-water = Ритуал священника
 heretic-ritual-side-knife = Нож для резьбы
@@ -63,3 +63,7 @@ heretic-ritual-flesh-ascend = Последний гимн священника
 
 heretic-ritual-void-blade = Мерцание зимы
 heretic-ritual-void-ascend = Вальс в конце времен
+
+heretic-ritual-fail-cannot-ascend-objectives = Вы должны выполнить свои цели для вознесения.
+
+heretic-ritual-fail-sacrifice-cosmos = Недостаточно трупов со звёздной меткой.

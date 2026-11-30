@@ -1,27 +1,9 @@
-// SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 Tim <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 Tim <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 Timfa <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 Tom <t.jans@student.fontys.nl>
-// SPDX-FileCopyrightText: 2025 Vrilly <tnjans@outlook.de>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using Content.Server.Access.Systems;
-using Content.Server.Cargo.Components;
 using Content.Server.Cargo.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.Damage.Components;
@@ -29,8 +11,6 @@ using Content.Server._DV.Cargo.Components;
 using Content.Server._DV.Cargo.Systems;
 using Content.Server.Mail.Components;
 using Content.Server.Destructible.Thresholds.Behaviors;
-using Content.Server.Destructible.Thresholds.Triggers;
-using Content.Server.Destructible.Thresholds;
 using Content.Server.Destructible;
 using Content.Server.Mind;
 using Content.Server.Popups;
@@ -42,10 +22,13 @@ using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Access;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Delivery; // Reserve
+using Content.Shared.DoAfter; // Reserve edit: mail-fix #328
+using Content.Shared.Kitchen.Components; // Reserve edit: mail-fix #328
 using Content.Shared.Mail;
 using Content.Shared.Destructible;
-using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Fluids.Components;
@@ -64,79 +47,48 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Server.Access.Systems;
 using Content.Shared.Cargo.Components;
-using Content.Server.Cargo.Systems;
-using Content.Server.Chat.Systems;
-using Content.Server.Chemistry.Containers.EntitySystems;
-using Content.Server.Damage.Components;
-using Content.Server._DV.Cargo.Components;
-using Content.Server.Destructible;
-using Content.Server.Destructible.Thresholds;
-using Content.Server.Destructible.Thresholds.Behaviors;
-using Content.Server.Destructible.Thresholds.Triggers;
-using Content.Server.Item;
-using Content.Server.Mail.Components;
-using Content.Server.Mind;
-using Content.Server.Popups;
-using Content.Server.Power.Components;
-using Content.Server.Station.Systems;
-using Content.Server.Spawners.EntitySystems;
-using Content.Shared.Access;
-using Content.Shared.Access.Components;
-using Content.Shared.Access.Systems;
-using Content.Shared.Damage;
-using Content.Shared.Emag.Components;
-using Content.Shared.Destructible;
-using Content.Shared.Emag.Systems;
-using Content.Shared.Examine;
-using Content.Shared.Fluids.Components;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction;
-using Content.Shared.Interaction.Events;
-using Content.Shared.Mail;
 using Content.Shared.Maps;
-using Content.Shared.Nutrition.Components;
-using Content.Shared.Nutrition.EntitySystems;
-using Content.Shared.PDA;
 using Content.Shared.Random.Helpers;
-using Content.Shared.Roles;
-using Content.Shared.Storage;
-using Content.Shared.Tag;
-using Robust.Shared.Audio.Systems;
 using Timer = Robust.Shared.Timing.Timer;
-using Content.Server._DV.Cargo.Systems;
 using Content.Shared.Chat;
+using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Destructible.Thresholds.Triggers;
 
 namespace Content.Server.Mail
 {
-    public sealed class MailSystem : EntitySystem
+    public sealed partial class MailSystem : EntitySystem
     {
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly AccessReaderSystem _accessSystem = default!;
-        [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-        [Dependency] private readonly IdCardSystem _idCardSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly TagSystem _tagSystem = default!;
-        [Dependency] private readonly CargoSystem _cargoSystem = default!;
-        [Dependency] private readonly StationSystem _stationSystem = default!;
-        [Dependency] private readonly ChatSystem _chatSystem = default!;
-        [Dependency] private readonly OpenableSystem _openable = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedContainerSystem _containerSystem = default!;
-        [Dependency] private readonly SolutionContainerSystem _solutionContainerSystem = default!;
-        [Dependency] private readonly SharedAppearanceSystem _appearanceSystem = default!;
-        [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-        [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-        [Dependency] private readonly ItemSystem _itemSystem = default!;
-        [Dependency] private readonly MindSystem _mindSystem = default!;
-        [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
-        [Dependency] private readonly EmagSystem _emag = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private SharedHandsSystem _handsSystem = default!;
+        [Dependency] private IdCardSystem _idCardSystem = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private TagSystem _tagSystem = default!;
+        [Dependency] private CargoSystem _cargoSystem = default!;
+        [Dependency] private StationSystem _stationSystem = default!;
+        [Dependency] private ChatSystem _chatSystem = default!;
+        [Dependency] private OpenableSystem _openable = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private SharedContainerSystem _containerSystem = default!;
+        [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
+        [Dependency] private SharedAudioSystem _audioSystem = default!;
+        [Dependency] private DamageableSystem _damageableSystem = default!;
+        [Dependency] private AccessReaderSystem _accessReader = default!;
+        [Dependency] private MindSystem _mindSystem = default!;
+        [Dependency] private MetaDataSystem _metaDataSystem = default!;
+        [Dependency] private EmagSystem _emag = default!;
+        [Dependency] private TurfSystem _turf = default!;
+        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!; // Reserve edit: mail-fix #328
 
-        [Dependency] private readonly LogisticStatsSystem _logisticsStatsSystem = default!;
-        [Dependency] private readonly RadioSystem _radioSystem = default!; // ImpStation - for radio notifications of new mail
+        [Dependency] private LogisticStatsSystem _logisticsStatsSystem = default!;
+        [Dependency] private RadioSystem _radioSystem = default!; // ImpStation - for radio notifications of new mail
 
         private ISawmill _sawmill = default!;
+
+        private static readonly ProtoId<TagPrototype> MailTag = "Mail";
+        private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
+        private static readonly ProtoId<TagPrototype> RecyclableTag = "Recyclable";
 
         public override void Initialize()
         {
@@ -148,12 +100,14 @@ namespace Content.Server.Mail
 
             SubscribeLocalEvent<MailComponent, ComponentRemove>(OnRemove);
             SubscribeLocalEvent<MailComponent, UseInHandEvent>(OnUseInHand);
+            SubscribeLocalEvent<MailComponent, InteractUsingEvent>(OnInteractUsing); // Reserve edit: mail-fix #328
             SubscribeLocalEvent<MailComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
             SubscribeLocalEvent<MailComponent, ExaminedEvent>(OnExamined);
             SubscribeLocalEvent<MailComponent, DestructionEventArgs>(OnDestruction);
             SubscribeLocalEvent<MailComponent, DamageChangedEvent>(OnDamage);
             SubscribeLocalEvent<MailComponent, BreakageEventArgs>(OnBreak);
             SubscribeLocalEvent<MailComponent, GotEmaggedEvent>(OnMailEmagged);
+            SubscribeLocalEvent<MailComponent, MailForceOpenDoAfterEvent>(OnForceOpenDoAfter); // Reserve edit: mail-fix #328
         }
 
         public override void Update(float frameTime)
@@ -168,7 +122,7 @@ namespace Content.Server.Mail
 
                 if (mailTeleporter.Accumulator >= mailTeleporter.TeleportInterval.TotalSeconds)
                 {
-                    mailTeleporter.Accumulator -= (float)mailTeleporter.TeleportInterval.TotalSeconds;
+                    mailTeleporter.Accumulator -= (float) mailTeleporter.TeleportInterval.TotalSeconds;
                     var timeUntilNextMail = TimeSpan.FromSeconds(double.Round(mailTeleporter.TeleportInterval.TotalSeconds - mailTeleporter.Accumulator));
                     SpawnMail(mailTeleporter.Owner, timeUntilNextMail, mailTeleporter);
                 }
@@ -196,8 +150,8 @@ namespace Content.Server.Mail
         private void OnRemove(EntityUid uid, MailComponent component, ComponentRemove args)
         {
             // Make sure the priority timer doesn't run.
-            if (component.priorityCancelToken != null)
-                component.priorityCancelToken.Cancel();
+            if (component.PriorityCancelToken != null)
+                component.PriorityCancelToken.Cancel();
         }
 
         /// <summary>
@@ -228,16 +182,30 @@ namespace Content.Server.Mail
                 return;
 
             // This is a successful delivery. Keep the failure timer from triggering.
-            component.priorityCancelToken?.Cancel();
+            component.PriorityCancelToken?.Cancel();
 
             // The priority tape is visually considered to be a part of the
             // anti-tamper lock, so remove that too.
-            _appearanceSystem.SetData(uid, MailVisuals.IsPriority, false);
+            _appearanceSystem.SetData(uid, DeliveryVisuals.PriorityState, DeliveryPriorityState.Off); // Reserve
 
             // The examination code depends on this being false to not show
             // the priority tape description anymore.
             component.IsPriority = false;
         }
+
+        // Reserve edit start: mail-fix #328
+        /// <summary>
+        /// Force-open mail with a sharp item. Handled on InteractUsing so utensil eating logic on the knife does not run first.
+        /// </summary>
+        private void OnInteractUsing(EntityUid uid, MailComponent component, InteractUsingEvent args)
+        {
+            if (args.Handled || !HasComp<SharpComponent>(args.Used))
+                return;
+
+            if (TryStartForceOpenDoAfter(uid, component, args.User, args.Used))
+                args.Handled = true;
+        }
+        // Reserve edit end: mail-fix #328
 
         /// <summary>
         /// Check the ID against the mail's lock
@@ -272,7 +240,7 @@ namespace Content.Server.Mail
                     return;
                 }
 
-                if (!_accessSystem.IsAllowed(args.User, uid))
+                if (!_accessReader.IsAllowed(args.User, uid))
                 {
                     _popupSystem.PopupEntity(Loc.GetString("mail-invalid-access"), uid, args.User);
                     return;
@@ -354,7 +322,7 @@ namespace Content.Server.Mail
             component.IsProfitable = false;
 
             if (component.IsPriority)
-                _appearanceSystem.SetData(uid, MailVisuals.IsPriorityInactive, true);
+                _appearanceSystem.SetData(uid, DeliveryVisuals.PriorityState, DeliveryPriorityState.Inactive); // Reserve
 
             var query = EntityQueryEnumerator<StationBankAccountComponent>();
             while (query.MoveNext(out var station, out var account))
@@ -406,7 +374,7 @@ namespace Content.Server.Mail
 
         private void OnBreak(EntityUid uid, MailComponent component, BreakageEventArgs args)
         {
-            _appearanceSystem.SetData(uid, MailVisuals.IsBroken, true);
+            _appearanceSystem.SetData(uid, DeliveryVisuals.IsBroken, true); // Reserve
 
             if (component.IsFragile)
             {
@@ -441,6 +409,85 @@ namespace Content.Server.Mail
             component.IsProfitable = false;
             args.Handled = true;
         }
+
+        // Reserve edit start: mail-fix #328
+        public void InitializeMailOnMapInit(EntityUid uid, MailComponent component)
+        {
+            if (!component.RequiresIdUnlock)
+            {
+                component.IsLocked = false;
+                UpdateAntiTamperVisuals(uid, false);
+            }
+
+            PopulateMailContents(uid, component);
+        }
+
+        private void OnForceOpenDoAfter(EntityUid uid, MailComponent component, MailForceOpenDoAfterEvent args)
+        {
+            if (args.Handled || args.Cancelled || !component.IsEnabled)
+                return;
+
+            if (component.IsLocked)
+            {
+                ExecuteForEachLogisticsStats(uid, (station, logisticStats) =>
+                {
+                    _logisticsStatsSystem.AddTamperedMailLosses(station,
+                        logisticStats,
+                        component.IsProfitable ? component.Penalty : 0);
+                });
+
+                PenalizeStationFailedDelivery(uid, component, "mail-penalty-lock");
+                UnlockMail(uid, component);
+            }
+
+            OpenMail(uid, component, args.User);
+            args.Handled = true;
+        }
+
+        private bool TryStartForceOpenDoAfter(EntityUid uid, MailComponent component, EntityUid user, EntityUid used)
+        {
+            if (!component.IsEnabled)
+                return false;
+
+            var doAfterArgs = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(component.OpenDelay),
+                new MailForceOpenDoAfterEvent(), uid, uid, used)
+            {
+                NeedHand = true,
+                BreakOnDamage = true,
+                BreakOnMove = true,
+            };
+
+            return _doAfterSystem.TryStartDoAfter(doAfterArgs);
+        }
+
+        private void PopulateMailContents(EntityUid uid, MailComponent component, int fragileDamageThreshold = 40)
+        {
+            if (component.Contents.Count == 0)
+                return;
+
+            var container = _containerSystem.EnsureContainer<Container>(uid, "contents");
+            if (container.ContainedEntities.Count > 0)
+                return;
+
+            foreach (var item in EntitySpawnCollection.GetSpawns(component.Contents, _random))
+            {
+                var entity = Spawn(item, Transform(uid).Coordinates);
+
+                if (!_containerSystem.Insert(entity, container))
+                {
+                    _sawmill.Error($"Can't insert {ToPrettyString(entity)} into mail {ToPrettyString(uid)}! Deleting it.");
+                    QueueDel(entity);
+                }
+                else if (!component.IsFragile && IsEntityFragile(entity, fragileDamageThreshold))
+                {
+                    component.IsFragile = true;
+                }
+            }
+
+            if (component.IsFragile)
+                _appearanceSystem.SetData(uid, DeliveryVisuals.IsFragile, true); // Reserve
+        }
+        // Reserve edit end: mail-fix #328
 
         /// <summary>
         /// Returns true if the given entity is considered fragile for delivery.
@@ -496,8 +543,8 @@ namespace Content.Server.Mail
             {
                 foreach (var role in department.Roles)
                 {
-                    if (_prototypeManager.TryIndex(role, out JobPrototype? _jobPrototype)
-                        && _jobPrototype.LocalizedName == jobTitle)
+                    if (_prototypeManager.TryIndex(role, out JobPrototype? jobPrototype)
+                        && jobPrototype.LocalizedName == jobTitle)
                     {
                         jobDepartment = department.ID;
                         return true;
@@ -534,21 +581,13 @@ namespace Content.Server.Mail
         {
             var mailComp = EnsureComp<MailComponent>(uid);
 
-            var container = _containerSystem.EnsureContainer<Container>(uid, "contents");
-            foreach (var item in EntitySpawnCollection.GetSpawns(mailComp.Contents, _random))
-            {
-                var entity = EntityManager.SpawnEntity(item, Transform(uid).Coordinates);
+            // Reserve edit start: mail-fix #328
+            mailComp.RequiresIdUnlock = true;
+            mailComp.IsLocked = true;
+            UpdateAntiTamperVisuals(uid, true);
 
-                if (!_containerSystem.Insert(entity, container))
-                {
-                    _sawmill.Error($"Can't insert {ToPrettyString(entity)} into new mail delivery {ToPrettyString(uid)}! Deleting it.");
-                    QueueDel(entity);
-                }
-                else if (!mailComp.IsFragile && IsEntityFragile(entity, component.FragileDamageThreshold))
-                {
-                    mailComp.IsFragile = true;
-                }
-            }
+            PopulateMailContents(uid, mailComp, component.FragileDamageThreshold);
+            // Reserve edit end: mail-fix #328
 
             if (_random.Prob(component.PriorityChance))
                 mailComp.IsPriority = true;
@@ -574,18 +613,18 @@ namespace Content.Server.Mail
             {
                 mailComp.Bounty += component.FragileBonus;
                 mailComp.Penalty += component.FragileMalus;
-                _appearanceSystem.SetData(uid, MailVisuals.IsFragile, true);
+                _appearanceSystem.SetData(uid, DeliveryVisuals.IsFragile, true); // Reserve
             }
 
             if (mailComp.IsPriority)
             {
                 mailComp.Bounty += component.PriorityBonus;
                 mailComp.Penalty += component.PriorityMalus;
-                _appearanceSystem.SetData(uid, MailVisuals.IsPriority, true);
+                _appearanceSystem.SetData(uid, DeliveryVisuals.PriorityState, DeliveryPriorityState.Active); // Reserve
 
-                mailComp.priorityCancelToken = new CancellationTokenSource();
+                mailComp.PriorityCancelToken = new CancellationTokenSource();
 
-                Timer.Spawn((int)component.PriorityDuration.TotalMilliseconds,
+                Timer.Spawn((int) component.PriorityDuration.TotalMilliseconds,
                     () =>
                     {
                         // DeltaV - Expired mail recorded to logistic stats
@@ -598,19 +637,16 @@ namespace Content.Server.Mail
 
                         PenalizeStationFailedDelivery(uid, mailComp, "mail-penalty-expired");
                     },
-                    mailComp.priorityCancelToken.Token);
+                    mailComp.PriorityCancelToken.Token);
             }
 
-            _appearanceSystem.SetData(uid, MailVisuals.JobIcon, recipient.JobIcon);
+            _appearanceSystem.SetData(uid, DeliveryVisuals.JobIcon, recipient.JobIcon); // Reserve
 
             _metaDataSystem.SetEntityName(uid, Loc.GetString(mailEntityStrings.NameAddressed, // Frontier: move constant to MailEntityString
                 ("recipient", recipient.Name)));
 
             var accessReader = EnsureComp<AccessReaderComponent>(uid);
-            foreach (var access in recipient.AccessTags)
-            {
-                accessReader.AccessLists.Add(new HashSet<ProtoId<AccessLevelPrototype>> { access });
-            }
+            _accessReader.TryAddAccess((uid, accessReader), recipient.AccessTags);
         }
 
         /// <summary>
@@ -623,7 +659,7 @@ namespace Content.Server.Mail
             // parcels spawned by the teleporter and see if they're not carried
             // by someone, but this is simple, and simple is good.
             List<EntityUid> undeliveredParcels = new();
-            foreach (var entityInTile in TurfHelpers.GetEntitiesInTile(Transform(uid).Coordinates, LookupFlags.Dynamic | LookupFlags.Sundries))
+            foreach (var entityInTile in _turf.GetEntitiesInTile(Transform(uid).Coordinates, LookupFlags.Dynamic | LookupFlags.Sundries))
             {
                 if (HasComp<MailComponent>(entityInTile))
                     undeliveredParcels.Add(entityInTile);
@@ -784,7 +820,7 @@ namespace Content.Server.Mail
                 var mail = EntityManager.SpawnEntity(chosenParcel, Transform(uid).Coordinates);
                 SetupMail(mail, component, candidate);
 
-                _tagSystem.AddTag(mail, "Mail"); // Frontier
+                _tagSystem.AddTag(mail, MailTag); // Frontier
             }
 
             if (_containerSystem.TryGetContainer(uid, "queued", out var queued))
@@ -813,7 +849,7 @@ namespace Content.Server.Mail
             _audioSystem.PlayPvs(component.OpenSound, uid);
 
             if (user != null)
-                _handsSystem.TryDrop((EntityUid)user);
+                _handsSystem.TryDrop((EntityUid) user);
 
             if (!_containerSystem.TryGetContainer(uid, "contents", out var contents))
             {
@@ -827,20 +863,20 @@ namespace Content.Server.Mail
                 _handsSystem.PickupOrDrop(user, entity);
             }
 
-            _tagSystem.AddTag(uid, "Trash");
-            _tagSystem.AddTag(uid, "Recyclable");
+            _tagSystem.AddTag(uid, TrashTag);
+            _tagSystem.AddTag(uid, RecyclableTag);
             component.IsEnabled = false;
             UpdateMailTrashState(uid, true);
         }
 
         private void UpdateAntiTamperVisuals(EntityUid uid, bool isLocked)
         {
-            _appearanceSystem.SetData(uid, MailVisuals.IsLocked, isLocked);
+            _appearanceSystem.SetData(uid, DeliveryVisuals.IsLocked, isLocked); // Reserve
         }
 
         private void UpdateMailTrashState(EntityUid uid, bool isTrash)
         {
-            _appearanceSystem.SetData(uid, MailVisuals.IsTrash, isTrash);
+            _appearanceSystem.SetData(uid, DeliveryVisuals.IsTrash, isTrash); // Reserve
         }
 
         // DeltaV - Helper function that executes for each StationLogisticsStatsComponent

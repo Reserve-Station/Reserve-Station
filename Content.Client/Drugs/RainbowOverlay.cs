@@ -1,16 +1,8 @@
-// SPDX-FileCopyrightText: 2022 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 0x6273 <0x40@keemail.me>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Flesh <62557990+PolterTzi@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.CCVar;
 using Content.Shared.Drugs;
-using Content.Shared.StatusEffect;
+using Content.Shared.StatusEffectNew;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -22,32 +14,47 @@ namespace Content.Client.Drugs;
 
 public sealed class RainbowOverlay : Overlay
 {
+    private static readonly ProtoId<ShaderPrototype> Shader = "Rainbow";
+
     [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly IEntityManager _entityManager = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly IEntitySystemManager _sysMan = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    private readonly StatusEffectsSystem _statusEffects = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
     private readonly ShaderInstance _rainbowShader;
 
     public float Intoxication = 0.0f;
-    public float TimeTicker = 0.0f;
     public float Phase = 0.0f;
 
-    private const float VisualThreshold = 10.0f;
-    private const float PowerDivisor = 250.0f;
+    // Reserve edit start: smooth rainbow intensity
+    /// <summary>
+    ///     Remaining effect duration (in seconds) at which the overlay reaches full strength.
+    /// </summary>
+    private const float PowerDivisor = 120.0f;
+
+    /// <summary>
+    ///     How fast (in seconds) the intensity catches up with the remaining effect duration.
+    /// </summary>
+    private const float RampTime = 4.0f;
+    // Reserve edit end: smooth rainbow intensity
+
     private float _timeScale = 0.0f;
     private float _warpScale = 0.0f;
 
-    private float EffectScale => Math.Clamp((Intoxication - VisualThreshold) / PowerDivisor, 0.0f, 1.0f);
+    private float EffectScale => Math.Clamp(Intoxication / PowerDivisor, 0.0f, 1.0f); // Reserve edit: smooth rainbow intensity
 
     public RainbowOverlay()
     {
         IoCManager.InjectDependencies(this);
 
-        _rainbowShader = _prototypeManager.Index<ShaderPrototype>("Rainbow").InstanceUnique();
+        _statusEffects = _sysMan.GetEntitySystem<StatusEffectsSystem>();
+
+        _rainbowShader = _prototypeManager.Index(Shader).InstanceUnique();
         _config.OnValueChanged(CCVars.ReducedMotion, OnReducedMotionChanged, invokeImmediately: true);
     }
 
@@ -64,26 +71,18 @@ public sealed class RainbowOverlay : Overlay
         if (playerEntity == null)
             return;
 
-        if (!_entityManager.HasComponent<SeeingRainbowsComponent>(playerEntity)
-            || !_entityManager.TryGetComponent<StatusEffectsComponent>(playerEntity, out var status))
+        if (!_statusEffects.TryGetEffectsEndTimeWithComp<SeeingRainbowsStatusEffectComponent>(playerEntity, out var endTime))
             return;
 
-        var statusSys = _sysMan.GetEntitySystem<StatusEffectsSystem>();
-        if (!statusSys.TryGetTime(playerEntity.Value, DrugOverlaySystem.RainbowKey, out var time, status))
-            return;
+        // Reserve edit start: smooth rainbow intensity
+        // Intensity smoothly follows the remaining duration: ramps up on start/new doses and fades out at the end.
+        var timeLeft = endTime == null
+            ? PowerDivisor
+            : (float)(endTime.Value - _timing.CurTime).TotalSeconds;
 
-        var timeLeft = (float)(time.Value.Item2 - time.Value.Item1).TotalSeconds;
-
-        TimeTicker += args.DeltaSeconds;
-
-        if (timeLeft - TimeTicker > timeLeft / 16f)
-        {
-            Intoxication += (timeLeft - Intoxication) * args.DeltaSeconds / 16f;
-        }
-        else
-        {
-            Intoxication -= Intoxication / (timeLeft - TimeTicker) * args.DeltaSeconds;
-        }
+        var target = Math.Clamp(timeLeft, 0.0f, PowerDivisor);
+        Intoxication += (target - Intoxication) * Math.Min(1.0f, args.DeltaSeconds / RampTime);
+        // Reserve edit end: smooth rainbow intensity
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)

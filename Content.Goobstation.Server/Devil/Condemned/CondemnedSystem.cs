@@ -1,32 +1,25 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Devil.Condemned;
 using Content.Goobstation.Shared.Religion;
-using Content.Server.IdentityManagement;
+using Content.Server._Shitmed.StatusEffects;
+using Content.Shared.IdentityManagement;
 using Content.Server.Polymorph.Systems;
 using Content.Shared.Examine;
-using Content.Shared.IdentityManagement;
-using Content.Shared.Interaction.Components;
 using Content.Shared.Movement.Events;
-using Content.Shared.Polymorph;
 using Content.Shared.Popups;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 
 namespace Content.Goobstation.Server.Devil.Condemned;
 
 public sealed partial class CondemnedSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly PolymorphSystem _poly = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private PolymorphSystem _poly = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ScrambleDnaEffectSystem _scramble = default!;
     public override void Initialize()
     {
         base.Initialize();
@@ -140,12 +133,12 @@ public sealed partial class CondemnedSystem : EntitySystem
         if (comp.PhaseTimer < comp.HandDuration)
             return;
 
-        DoCondemnedBehavior(uid, comp);
+        DoCondemnedBehavior(uid, comp.ScrambleAfterBanish);
 
         comp.CurrentPhase = CondemnedPhase.Complete;
     }
 
-    private void DoCondemnedBehavior(EntityUid uid, CondemnedComponent? comp = null)
+    private void DoCondemnedBehavior(EntityUid uid, bool scramble = true, CondemnedComponent? comp = null)
     {
         if (!Resolve(uid, ref comp))
             return;
@@ -156,6 +149,8 @@ public sealed partial class CondemnedSystem : EntitySystem
                 QueueDel(uid);
                 break;
             case { CondemnedBehavior: CondemnedBehavior.Banish }:
+                if (scramble)
+                    _scramble.Scramble(uid);
                 _poly.PolymorphEntity(uid, comp.BanishProto);
                 break;
         }

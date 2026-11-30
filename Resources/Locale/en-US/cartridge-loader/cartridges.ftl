@@ -80,11 +80,11 @@ nano-task-ui-description-placeholder = Get something important
 nano-task-ui-requester-label = Requester:
 nano-task-ui-requester-placeholder = John Nanotrasen
 nano-task-ui-item-title = Edit Task
-nano-task-printed-description = Description: {$description}
-nano-task-printed-requester = Requester: {$requester}
-nano-task-printed-high-priority = Priority: High
-nano-task-printed-medium-priority = Priority: Medium
-nano-task-printed-low-priority = Priority: Low
+nano-task-printed-description = [bold]Description[/bold]: {$description}
+nano-task-printed-requester = [bold]Requester[/bold]: {$requester}
+nano-task-printed-high-priority = [bold]Priority[/bold]: [color=red]High[/color]
+nano-task-printed-medium-priority = [bold]Priority[/bold]: Medium
+nano-task-printed-low-priority = [bold]Priority[/bold]: Low
 
 # Wanted list cartridge
 wanted-list-program-name = Wanted list
@@ -108,6 +108,12 @@ wanted-list-status-label = [color=darkgray]status:[/color] {$status ->
         [detained] [color=#b18644]detained[/color]
         [paroled] [color=green]paroled[/color]
         [discharged] [color=green]discharged[/color]
+        [hostile] [color=darkred]hostile[/color]
+        [eliminated] [color=gray]eliminated[/color]
+        [search] [color=#33cccc]search[/color]
+        [perma] [color=#343434]perma[/color]
+        [dangerous] [color=red]dangerous[/color]
+        [demote] [color=red]demote[/color]
         *[other] none
     }
 

@@ -1,37 +1,15 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ichaie <167008606+Ichaie@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 JORJ949 <159719201+JORJ949@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 MortalBaguette <169563638+MortalBaguette@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Panela <107573283+AgentePanela@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 Poips <Hanakohashbrown@gmail.com>
-// SPDX-FileCopyrightText: 2025 PuroSlavKing <103608145+PuroSlavKing@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 blobadoodle <me@bloba.dev>
-// SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 kamkoi <poiiiple1@gmail.com>
-// SPDX-FileCopyrightText: 2025 shibe <95730644+shibechef@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 tetra <169831122+Foralemes@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Goobstation.Common.Patrons; // Goob
 using Content.Server.Database;
 using Content.Shared._RMC14.LinkAccount;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes; // Goob
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Color = System.Drawing.Color;
 
@@ -42,12 +20,19 @@ public sealed class LinkAccountManager : IPostInjectInit
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!; // Goob
+    [Dependency] private readonly ILogManager _log = default!; // Goob
+    [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly UserDbDataManager _userDb = default!;
 
     private readonly Dictionary<NetUserId, TimeSpan> _lastRequest = new();
     private readonly TimeSpan _minimumWait = TimeSpan.FromSeconds(0.5);
     private readonly Dictionary<NetUserId, SharedRMCPatronFull> _connected = new();
+    private readonly Dictionary<NetUserId, ProtoId<PatronTierPrototype>> _fauxPatronAssignments = new(); // Goob
+    private bool _tiersSynced; // Goob
     private readonly List<SharedRMCPatron> _allPatrons = [];
+    private readonly List<(string Message, string User)> _lobbyMessages = [];
+    private readonly List<string> _shoutouts = [];
 
     public event Action? PatronsReloaded;
     public event Action<(NetUserId Id, SharedRMCPatronFull Patron)>? PatronUpdated;
@@ -58,25 +43,18 @@ public sealed class LinkAccountManager : IPostInjectInit
         var linked = await _db.HasLinkedAccount(player.UserId, cancel);
         cancel.ThrowIfCancellationRequested();
 
-        var tier = patron?.Tier;
-        var sharedTier = tier == null
-            ? null
-            : new SharedRMCPatronTier(
-                tier.ShowOnCredits,
-                tier.GhostColor,
-                tier.LobbyMessage,
-                tier.RoundEndShoutout,
-                tier.Name
-            );
+        var tiers = GetPatronTierPrototypes(patron);  // Reserve edit: Maecenas System
+        var sharedTiers = tiers.Select(GetSharedTier).ToList();  // Reserve edit: Maecenas System
+        var sharedTier = tiers.Count == 0 ? null : GetCombinedTier(tiers); // Goob - patron tier prototypes  // Reserve edit: Maecenas System
 
         SharedRMCLobbyMessage? lobbyMessage = null;
         if (patron?.LobbyMessage is { Message.Length: > 0 } patronMsg)
             lobbyMessage = new SharedRMCLobbyMessage(patronMsg.Message);
 
-        var ntName = patron?.RoundEndNTShoutout?.Name;
-        SharedRMCRoundEndShoutouts? shoutouts = null;
-        if (ntName != null)
-            shoutouts = new SharedRMCRoundEndShoutouts(ntName);
+        SharedRMCRoundEndShoutouts? shoutouts = null;  // Reserve edit: Maecenas System
+        if (patron?.RoundEndNTShoutout is { Name.Length: > 0 } ntName)  // Reserve edit: Maecenas System
+            shoutouts = new SharedRMCRoundEndShoutouts(ntName.Name);  // Reserve edit: Maecenas System
+
 
         Robust.Shared.Maths.Color? ghostColor = null;
         if (patron?.GhostColor is { } patronColor)
@@ -85,7 +63,13 @@ public sealed class LinkAccountManager : IPostInjectInit
             ghostColor = new Robust.Shared.Maths.Color(sysColor.R, sysColor.G, sysColor.B, sysColor.A);
         }
 
-        _connected[player.UserId] = new SharedRMCPatronFull(sharedTier, linked, ghostColor, lobbyMessage, shoutouts);
+        // Goob start - ghost cosmetics
+        SharedRMCGhostCosmetics? ghostCosmetics = null;
+        if (patron is { } p && (p.GhostParticles != null || p.GhostHat != null || p.GhostMask != null))
+            ghostCosmetics = new SharedRMCGhostCosmetics(p.GhostParticles, p.GhostHat, p.GhostMask);
+        // Goob end
+
+        _connected[player.UserId] = new SharedRMCPatronFull(sharedTier, linked, ghostColor, ghostCosmetics, patron?.OocIcon, lobbyMessage, shoutouts, sharedTiers); // Goob - ghost cosmetics, ooc icon  // Reserve edit: Maecenas System
     }
 
     private void FinishLoad(ICommonSession player)
@@ -98,9 +82,9 @@ public sealed class LinkAccountManager : IPostInjectInit
         _connected.Remove(player.UserId);
     }
 
-    private void SendPatronStatus(ICommonSession player)
+    public void SendPatronStatus(ICommonSession player) // Goob - public
     {
-        var connected = _connected.GetValueOrDefault(player.UserId);
+        var connected = GetPatron(player.UserId); // Goob - include faux tiers
         var msg = new LinkAccountStatusMsg { Patron = connected, };
         _net.ServerSendMessage(msg, player.Channel);
         SendPatrons(player);
@@ -183,17 +167,253 @@ public sealed class LinkAccountManager : IPostInjectInit
         }
     }
 
-    public async Task RefreshAllPatrons()
-    {
-        var patrons = await _db.GetAllPatrons();
+    // Goob start
 
-        _allPatrons.Clear();
-        foreach (var patron in patrons)
+    public void SetGhostCosmetics(NetUserId user, string? particles, string? hat, string? mask)
+    {
+        if (GetPatron(user)?.Tier is not { } tier ||
+            !tier.GhostCosmetics && !tier.GhostParticles)
         {
-            _allPatrons.Add(new SharedRMCPatron(patron.Player.LastSeenUserName, patron.Tier.Name));
+            return;
         }
 
+        if (!tier.GhostParticles)
+            particles = null;
+
+        if (!tier.GhostCosmetics)
+        {
+            hat = null;
+            mask = null;
+        }
+
+        var cosmetics = particles == null && hat == null && mask == null
+            ? null
+            : new SharedRMCGhostCosmetics(particles, hat, mask);
+
+        _db.SetGhostCosmetics(user, particles, hat, mask);
+
+        if (_connected.TryGetValue(user, out var connected))
+        {
+            connected = connected with { GhostCosmetics = cosmetics };
+            _connected[user] = connected;
+            PatronUpdated?.Invoke((user, connected));
+        }
+    }
+
+    public void SetOocIcon(NetUserId user, string? icon)
+    {
+        var tiers = GetPatronTiers(user);  // Reserve edit: Maecenas System
+        if (tiers.Count == 0)  // Reserve edit: Maecenas System
+            return;
+
+        if (icon != null &&
+            (!_prototypes.TryIndex<OocIconPrototype>(icon, out var iconProto) ||  // Reserve edit: Maecenas System
+             !tiers.Any(tier => tier.CanUse(iconProto))))  // Reserve edit: Maecenas System
+        {
+            return;
+        }
+
+        _db.SetOocIcon(user, icon);
+
+        if (_connected.TryGetValue(user, out var connected))
+        {
+            connected = connected with { OocIcon = icon };
+            _connected[user] = connected;
+            PatronUpdated?.Invoke((user, connected));
+        }
+    }
+
+    public string? GetOocIcon(NetUserId user)
+    {
+        var tiers = GetPatronTiers(user);  // Reserve edit: Maecenas System
+        if (tiers.Count == 0)  // Reserve edit: Maecenas System
+            return null;
+
+        if (GetPatron(user)?.OocIcon is { } selected &&
+            _prototypes.TryIndex<OocIconPrototype>(selected, out var icon) &&
+            tiers.Any(tier => tier.CanUse(icon)))  // Reserve edit: Maecenas System
+        {
+            return icon.ID;
+        }
+
+        return tiers[0].Icon;  // Reserve edit: Maecenas System
+    }
+
+    public IReadOnlyList<PatronTierPrototype> GetPatronTiers(NetUserId user)  // Reserve edit: Maecenas System
+    {
+        if (GetPatron(user) is not { } patron)  // Reserve edit: Maecenas System
+            return [];  // Reserve edit: Maecenas System
+
+        return patron.Tiers  // Reserve edit: Maecenas System
+            .Select(tier => _prototypes.TryIndex(tier.Id, out var proto) ? proto : null)
+            .Where(proto => proto != null)
+            .Cast<PatronTierPrototype>()
+            .ToList();
+    }
+
+    /* Reserve edit: Maecenas System
+    private SharedRMCPatronTier? GetSharedTier(int databaseId)
+    {
+        if (_prototypes.GetPatronTierByDatabaseId(databaseId) is not { } proto)
+            return null;
+
+        return GetSharedTier(proto);
+    }
+    */
+
+    private static SharedRMCPatronTier GetSharedTier(PatronTierPrototype proto)
+    {
+        return new SharedRMCPatronTier(
+            proto.ID,
+            proto.ShowOnCredits,
+            proto.GhostColor,
+            proto.GhostCosmetics,
+            proto.GhostParticles,
+            proto.LobbyMessage,
+            proto.RoundEndShoutout,
+            proto.OocIconTiers.Count > 0,
+            Loc.GetString(proto.Name),
+            proto.Icon
+        );
+    }
+
+    // Reserve edit start: Maecenas System
+    private static SharedRMCPatronTier GetCombinedTier(IReadOnlyCollection<PatronTierPrototype> tiers)
+    {
+        var primary = tiers.OrderBy(tier => tier.Priority).ThenBy(tier => tier.ID).First();
+        var shared = GetSharedTier(primary);
+
+        return shared with
+        {
+            ShowOnCredits = tiers.Any(tier => tier.ShowOnCredits),
+            GhostColor = tiers.Any(tier => tier.GhostColor),
+            GhostCosmetics = tiers.Any(tier => tier.GhostCosmetics),
+            GhostParticles = tiers.Any(tier => tier.GhostParticles),
+            LobbyMessage = tiers.Any(tier => tier.LobbyMessage),
+            RoundEndShoutout = tiers.Any(tier => tier.RoundEndShoutout),
+            OocIcons = tiers.Any(tier => tier.OocIconTiers.Count > 0),
+        };
+    }
+
+    private List<PatronTierPrototype> GetPatronTierPrototypes(RMCPatron? patron)
+    {
+        if (patron == null)
+            return [];
+
+        IEnumerable<int> tierIds = patron.TierAssignments.Count > 0
+            ? patron.TierAssignments.Select(assignment => assignment.TierId)
+            : new[] { patron.TierId };
+
+        return tierIds
+            .Select(_prototypes.GetPatronTierByDatabaseId)
+            .Where(tier => tier != null)
+            .Cast<PatronTierPrototype>()
+            .OrderBy(tier => tier.Priority)
+            .ThenBy(tier => tier.ID)
+            .ToList();
+    }
+    // Reserve edit end: Maecenas System
+
+    private async Task SyncTiers()
+    {
+        var tiers = new List<RMCPatronTier>();
+        foreach (var proto in _prototypes.EnumeratePrototypes<PatronTierPrototype>())
+        {
+            tiers.Add(new RMCPatronTier
+            {
+                Id = proto.DatabaseId,
+                Name = Loc.GetString(proto.Name),
+                DiscordRole = proto.DiscordRole,
+                Priority = proto.Priority,
+                Icon = proto.Icon,
+                ShowOnCredits = proto.ShowOnCredits,
+                GhostColor = proto.GhostColor,
+                GhostCosmetics = proto.GhostCosmetics,
+                GhostParticles = proto.GhostParticles,
+                LobbyMessage = proto.LobbyMessage,
+                RoundEndShoutout = proto.RoundEndShoutout,
+            });
+        }
+
+        _tiersSynced = true;
+        try
+        {
+            await _db.SyncPatronTiers(tiers);
+        }
+        catch (Exception e)
+        {
+            _log.GetSawmill("link_account").Error($"Failed to sync patron tier prototypes to the database:\n{e}");
+        }
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (args.WasModified<PatronTierPrototype>())
+            _tiersSynced = false;
+    }
+
+    public async Task ReloadPatron(ICommonSession player)
+    {
+        await LoadData(player, CancellationToken.None);
+        SendPatronStatus(player);
+
+        if (_connected.TryGetValue(player.UserId, out var connected))
+            PatronUpdated?.Invoke((player.UserId, connected));
+    }
+    // Goob end
+
+    public async Task RefreshAllPatrons()
+    {
+        if (!_tiersSynced) // Goob
+            await SyncTiers(); // Goob
+
+        var patrons = await _db.GetAllPatrons();
+        var messages = await _db.GetLobbyMessages();
+        var shoutouts = await _db.GetShoutouts();
+
+        _allPatrons.Clear();
+        _lobbyMessages.Clear();
+        _shoutouts.Clear();
+
+        // Goob start - patron tier prototypes
+        foreach (var patron in patrons)
+        {
+            foreach (var tier in GetPatronTierPrototypes(patron).Where(tier => tier.ShowOnCredits))  // Reserve edit: Maecenas System
+            {
+                _allPatrons.Add(new SharedRMCPatron(patron.Player.LastSeenUserName, tier.ID));  // Reserve edit: Maecenas System
+            }
+        }
+
+        foreach (var (message, user, tierIds) in messages)  // Reserve edit: Maecenas System
+        {
+            if (tierIds.Any(tierId => _prototypes.GetPatronTierByDatabaseId(tierId) is { LobbyMessage: true }))  // Reserve edit: Maecenas System
+                _lobbyMessages.Add((message, user));
+        }
+
+        foreach (var (name, tierIds) in shoutouts)  // Reserve edit: Maecenas System
+        {
+            if (tierIds.Any(tierId => _prototypes.GetPatronTierByDatabaseId(tierId) is { RoundEndShoutout: true }))  // Reserve edit: Maecenas System
+                _shoutouts.Add(name);
+        }
+        // Goob end
+
         PatronsReloaded?.Invoke();
+    }
+
+    public (string Message, string User)? GetRandomLobbyMessage()
+    {
+        if (_lobbyMessages.Count == 0)
+            return null;
+
+        return _random.Pick(_lobbyMessages);
+    }
+
+    public string GetRandomShoutout()
+    {
+        if (_shoutouts.Count == 0)
+            return "John Nanotrasen";
+
+        return _random.Pick(_shoutouts);
     }
 
     public void SendPatronsToAll()
@@ -215,8 +435,41 @@ public sealed class LinkAccountManager : IPostInjectInit
 
     public SharedRMCPatronFull? GetPatron(NetUserId userId)
     {
+        if (_fauxPatronAssignments.TryGetValue(userId, out var tierId) &&
+            _prototypes.TryIndex(tierId, out var tier))
+        {
+            // Goob start
+            var connected = _connected.GetValueOrDefault(userId);
+            return new SharedRMCPatronFull(
+                Tier: GetSharedTier(tier),
+                Linked: true,
+                GhostColor: connected?.GhostColor,
+                GhostCosmetics: connected?.GhostCosmetics,
+                OocIcon: connected?.OocIcon,
+                LobbyMessage: connected?.LobbyMessage,
+                RoundEndShoutout: connected?.RoundEndShoutout,
+                Tiers: [GetSharedTier(tier)]  // Reserve edit: Maecenas System
+            );
+            // Goob end
+        }
+
         return _connected.GetValueOrDefault(userId);
     }
+
+    // Goob start
+    public void AssignFauxPatron(NetUserId userId, ProtoId<PatronTierPrototype>? tierId)
+    {
+        if (tierId == null)
+            _fauxPatronAssignments.Remove(userId);
+        else if (_prototypes.HasIndex(tierId.Value))
+            _fauxPatronAssignments[userId] = tierId.Value;
+    }
+
+    public IReadOnlyDictionary<NetUserId, ProtoId<PatronTierPrototype>> GetAllFauxPatronAssignments()
+    {
+        return _fauxPatronAssignments;
+    }
+    // Goob end
 
     void IPostInjectInit.PostInject()
     {
@@ -231,5 +484,6 @@ public sealed class LinkAccountManager : IPostInjectInit
         _userDb.AddOnLoadPlayer(LoadData);
         _userDb.AddOnFinishLoad(FinishLoad);
         _userDb.AddOnPlayerDisconnect(ClientDisconnected);
+        _prototypes.PrototypesReloaded += OnPrototypesReloaded; // Goob
     }
 }

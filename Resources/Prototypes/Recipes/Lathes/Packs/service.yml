@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS <deniskaporoshok@gmail.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-# SPDX-FileCopyrightText: 2025 Gareth Quaile <garethquaile@gmail.com>
-# SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 ## Static
 
@@ -33,6 +27,7 @@
   - MopItem
   - Holoprojector
   - WetFloorSign
+  - WireBrush
 
 - type: latheRecipePack
   id: ServiceBoardsStatic
@@ -42,9 +37,13 @@
   - MicrowaveMachineCircuitboard
   - ReagentGrinderMachineCircuitboard
   - ElectricGrillMachineCircuitboard
-  - BoozeDispenserMachineCircuitboard
-  - SodaDispenserMachineCircuitboard
+  # Reserve start: Orchid's Barmania - Service Heaven
+  # - BoozeDispenserMachineCircuitboard
+  # - SodaDispenserMachineCircuitboard
+  # - SauceDispenserMachineCircuitboard  # Reserve: Orchid's Barmania - Vendichaos
+  # Reserve end: Orchid's Barmania - Service Heaven
   - PrinterDocMachineCircuitboard # Corvax-Printer
+  - SmartFridgeCircuitboard
 
 ## Dynamic
 
@@ -74,3 +73,13 @@
   - JukeboxCircuitBoard
   - DawInstrumentMachineCircuitboard
   - SheetifierMachineCircuitboard # Goobstation - Moved from ScienceBoards
+  # Reserve edit start: Orchid's Barmania - Service Heaven
+  - BoozeDispenserMachineCircuitboard
+  - SodaDispenserMachineCircuitboard
+  - SauceDispenserMachineCircuitboard
+  - EnergyBoozeDispenserMachineCircuitboard
+  - EnergyDrinkDispenserMachineCircuitboard
+  - EnergySodaDispenserMachineCircuitboard
+  - EnergySauceDispenserMachineCircuitboard
+  # Reserve edit end: Orchid's Barmania - Service Heaven
+  - WashingMachineCircuitboard  # Reserve - clothing stains

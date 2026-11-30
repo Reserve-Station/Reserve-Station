@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -17,15 +14,15 @@ using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Server.Bloodtrak;
 
-public sealed class BloodtrakSystem : SharedBloodtrakSystem
+public sealed partial class BloodtrakSystem : SharedBloodtrakSystem
 {
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
-    [Dependency] private readonly UseDelaySystem _delaySystem = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private ForensicsSystem _forensicsSystem = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private UseDelaySystem _delaySystem = default!;
 
     public override void Initialize()
     {
@@ -38,12 +35,25 @@ public sealed class BloodtrakSystem : SharedBloodtrakSystem
     /// <summary>
     /// Checks the DNA of the puddle against known DNA entries to find a matching entity.
     /// </summary>
-    private EntityUid? GetPuddleDnaOwner(EntityUid target, EntityUid user)
+    private (EntityUid, TimeSpan)? GetPuddleDnaOwner(EntityUid target, BloodtrakComponent component, EntityUid user)
     {
-        if (!_tag.HasTag(target, "DNASolutionScannable") || !HasComp<PuddleComponent>(target))
+        var dNAtag = "DNASolutionScannable";  // Reserve edit: Fix warnings
+        if (!_tag.HasTag(target, dNAtag) || !HasComp<PuddleComponent>(target))  // Reserve edit: Fix warnings
         {
             _popupSystem.PopupEntity(Loc.GetString("bloodtrak-scan-failed"), user, user);
             return null;
+        }
+
+        if (component.LastScannedTarget.Equals(target) && component.ResultList.Count > 0)
+        {
+            // cycle through DNAs already acquired
+            component.ResultListOffset++;
+            if (component.ResultListOffset >= component.ResultList.Count)
+                component.ResultListOffset = 0;
+
+            var (dna, freshnessTimestamp, entityId) = component.ResultList[component.ResultListOffset];
+            _popupSystem.PopupEntity(Loc.GetString("bloodtrak-dna-saved", ("dna", dna)), user, user);
+            return (entityId, freshnessTimestamp);
         }
 
         var solutionsDna = _forensicsSystem.GetSolutionsDNA(target);
@@ -54,15 +64,28 @@ public sealed class BloodtrakSystem : SharedBloodtrakSystem
             return null;
         }
 
+        component.LastScannedTarget = target;
+        component.ResultList.Clear();
+        component.ResultListOffset = 0;
+
+        // select the first target
+
         var targetDna = GetEntityDNAs();
 
-        foreach (var dna in solutionsDna)
+        foreach (var (dna, freshnessTimestamp) in solutionsDna)
         {
+
             if (!targetDna.TryGetValue(dna, out var uid))
                 continue;
 
-            _popupSystem.PopupEntity(Loc.GetString("bloodtrak-dna-saved"), user, user);
-            return uid;
+            component.ResultList.Add((dna, freshnessTimestamp, uid));
+        }
+
+        if (component.ResultList.Count > 0)
+        {
+            var (dna, freshnessTimestamp, entityId) = component.ResultList[component.ResultListOffset];
+            _popupSystem.PopupEntity(Loc.GetString("bloodtrak-dna-saved", ("dna", dna)), user, user);
+            return (entityId, freshnessTimestamp);
         }
 
         _popupSystem.PopupEntity(Loc.GetString("bloodtrak-no-match"), user, user);
@@ -89,7 +112,15 @@ public sealed class BloodtrakSystem : SharedBloodtrakSystem
             return;
 
         args.Handled = true;
-        component.Target = GetPuddleDnaOwner(target, args.User);
+        var dnaOwner = GetPuddleDnaOwner(target, component, args.User);
+        if (dnaOwner is { })
+        {
+            component.Target = dnaOwner.Value.Item1;
+            component.Freshness = dnaOwner.Value.Item2;
+            return;
+        }
+        component.Target = null;
+        component.Freshness = TimeSpan.Zero;
     }
 
     public override bool TogglePinpointer(EntityUid uid, BloodtrakComponent? pinpointer = null)
@@ -111,7 +142,14 @@ public sealed class BloodtrakSystem : SharedBloodtrakSystem
             if (_delaySystem.IsDelayed(uid))
                 return false;
 
-            pinpointer.ExpirationTime = _gameTiming.CurTime + pinpointer.TrackingDuration;
+            // Tracking duration scales linearly with freshness.
+            var newExpirationTime = _gameTiming.CurTime + pinpointer.MaximumTrackingDuration - (_gameTiming.CurTime - pinpointer.Freshness);
+            if (newExpirationTime <= _gameTiming.CurTime)
+            {
+                _popupSystem.PopupEntity(Loc.GetString("bloodtrak-sample-expired"), uid);
+                return false;
+            }
+            pinpointer.ExpirationTime = newExpirationTime;
         }
 
         SetActive(uid, isActive, pinpointer);
@@ -221,6 +259,8 @@ public sealed class BloodtrakSystem : SharedBloodtrakSystem
             return Shared.Bloodtrak.Distance.Close;
         if (dist <= pinpointer.MediumDistance)
             return Shared.Bloodtrak.Distance.Medium;
+        if (dist > pinpointer.MaxDistance)
+            return Shared.Bloodtrak.Distance.Unknown;
 
         return Shared.Bloodtrak.Distance.Far;
     }

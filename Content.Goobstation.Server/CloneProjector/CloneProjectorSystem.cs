@@ -1,40 +1,39 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using Content.Goobstation.Maths.FixedPoint;
 using Content.Goobstation.Shared.CloneProjector;
 using Content.Goobstation.Shared.CloneProjector.Clone;
-using Content.Server.Emp;
+using Content.Goobstation.Shared.Roles.Components;
+using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared._DV.Carrying;
 using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Holopad;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Radio.Components;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
 using Content.Shared.Storage;
-using Content.Shared.Strip.Components;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
-using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -44,25 +43,27 @@ namespace Content.Goobstation.Server.CloneProjector;
 
 public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
 {
-    [Dependency] private readonly IPrototypeManager _protoManager = default!;
-    [Dependency] private readonly SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly MetaDataSystem _meta = default!;
-    [Dependency] private readonly SharedJointSystem _joints = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
-    [Dependency] private readonly CarryingSystem _carrying = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly MobThresholdSystem _thresholds = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private SharedHumanoidAppearanceSystem _humanoidAppearance = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MetaDataSystem _meta = default!;
+    [Dependency] private SharedJointSystem _joints = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private CarryingSystem _carrying = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    // [Dependency] private GhostRoleSystem _ghost = default!; // Reserve edit: Fix warnings
+    [Dependency] private SharedRoleSystem _role = default!;
 
     private ISawmill _sawmill = default!;
     public override void Initialize()
@@ -81,10 +82,15 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
 
         SubscribeLocalEvent<WearingCloneProjectorComponent, MobStateChangedEvent>(OnWearerStateChanged);
 
+        SubscribeLocalEvent<HolographicCloneComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<HolographicCloneComponent, MindRemovedMessage>(OnMindRemoved);
+
         InitializeClone();
 
         _sawmill = Logger.GetSawmill("clone-projector");
     }
+
+    private static readonly string MindRoleGemini = "MindRoleGemini";
 
     private void OnInit(Entity<CloneProjectorComponent> projector, ref MapInitEvent args) =>
         projector.Comp.CloneContainer = _container.EnsureContainer<Container>(projector.Owner, "CloneContainer");
@@ -111,7 +117,8 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
         if (!args.CanInteract
             || !args.CanComplexInteract
             || projector.Comp.CurrentHost is not { } host
-            || args.User != host)
+            || args.User != host
+            || !CanUseProjector(projector, args.User))
             return;
 
         AlternativeVerb regenerateVerb = new()
@@ -156,7 +163,8 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
 
         TryGenerateClone(projector, args.User);
 
-        _stun.TryParalyze(args.User, projector.Comp.StunDuration, true);
+        if (projector.Comp.DoStun)
+            _stun.TryUpdateParalyzeDuration(args.User, projector.Comp.StunDuration);
 
         EnsureComp<WearingCloneProjectorComponent>(args.User).ConnectedProjector = projector;
     }
@@ -169,7 +177,8 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
         var popup = Loc.GetString(projector.Comp.UnequippedMessage);
         _popup.PopupEntity(popup, args.Equipee, args.Equipee);
 
-        _stun.TryParalyze(args.Equipee, projector.Comp.StunDuration, true);
+        if (projector.Comp.DoStun)
+           _stun.TryUpdateParalyzeDuration(args.Equipee, projector.Comp.StunDuration);
 
         RemComp<WearingCloneProjectorComponent>(args.Equipee);
     }
@@ -177,7 +186,8 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
 
     private void OnProjectorActivated(Entity<CloneProjectorComponent> projector, ref CloneProjectorActivatedEvent args)
     {
-        if (args.Handled)
+        if (args.Handled
+            || !CanUseProjector(projector, args.Performer))
             return;
 
         // Does the clone match the current user?
@@ -283,19 +293,38 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
             return false;
         }
 
-        var roleComp = EnsureComp<GhostRoleComponent>(clone);
-        roleComp.RoleName = Loc.GetString(projector.Comp.GhostRoleName);
-        roleComp.RoleDescription = Loc.GetString(projector.Comp.GhostRoleDescription);
-        roleComp.RoleRules = Loc.GetString(projector.Comp.GhostRoleRules);
+        var ghostRole = EnsureComp<GhostRoleComponent>(clone); // todo marty unfuck this and make gemini mindrole
+        ghostRole.RoleName = Loc.GetString(projector.Comp.GhostRoleName);
+        ghostRole.RoleDescription = Loc.GetString(projector.Comp.GhostRoleDescription);
+        ghostRole.RoleRules = Loc.GetString(projector.Comp.GhostRoleRules);
 
-        Dirty(clone, projector.Comp);
+        if (projector.Comp.RequiredRole != null)
+        {
+            var requirement = projector.Comp.GhostRoleRequirement = new();
+            requirement.Role = projector.Comp.RequiredRole.Value;
+            requirement.Time = projector.Comp.TimeNeeded;
+            ghostRole.MindRoles.Add(MindRoleGemini);
+        }
+
+        Dirty(projector);
         return true;
+    }
+
+    private void OnMindAdded(Entity<HolographicCloneComponent> ent, ref MindAddedMessage args)
+    {
+        if (!_role.MindHasRole<GeminiRoleComponent>(args.Mind))
+            _role.MindAddRole(args.Mind, MindRoleGemini, mind: args.Mind.Comp);
+    }
+
+    private void OnMindRemoved(Entity<HolographicCloneComponent> ent, ref MindRemovedMessage args)
+    {
+        _role.MindRemoveRole<GeminiRoleComponent>((args.Mind.Owner, args.Mind.Comp));
     }
 
     public bool TryInsertClone(Entity<CloneProjectorComponent> projector, bool doCooldown = false)
     {
         if (projector.Comp.CloneUid is not { } clone
-            || _container.IsEntityOrParentInContainer(clone))
+            || !IsCloneDeployed(projector))
             return false;
 
         CleanClone(clone);
@@ -315,17 +344,23 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
         if (doCooldown)
             DoCooldown(projector);
 
-        Dirty(clone, projector.Comp);
+        Dirty(projector);
         return true;
+    }
+
+    private bool IsCloneDeployed(CloneProjectorComponent projector)
+    {
+        if (projector.CloneUid is not { } clone)
+            return false;
+
+        return !_container.IsEntityOrParentInContainer(clone);
     }
 
     private bool TryDeployClone(CloneProjectorComponent projector)
     {
         if (projector.CloneUid is not { } clone
-            || !_container.IsEntityOrParentInContainer(clone))
+            || IsCloneDeployed(projector))
             return false;
-
-        Dirty(clone, projector);
 
         return _container.TryRemoveFromContainer(clone);
     }
@@ -343,7 +378,7 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
         {
             if (slot.ContainedEntity is not { } item
                 || _whitelist.IsWhitelistFail(projector.ClonedItemWhitelist, item)
-                || _whitelist.IsBlacklistPass(projector.ClonedItemBlacklist, item))
+                || _whitelist.IsWhitelistPass(projector.ClonedItemBlacklist, item))
                 continue;
 
             var proto = Prototype(item);
@@ -376,6 +411,19 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
                 }
             }
 
+        }
+
+        // Spawn keys
+        if (TryComp<EncryptionKeyHolderComponent>(host, out var hostKey)
+            && TryComp<EncryptionKeyHolderComponent>(clone, out var cloneKey))
+        {
+            foreach (var key in hostKey.KeyContainer.ContainedEntities)
+            {
+                if (!TryPrototype(key, out var keyProto))
+                    continue;
+
+                SpawnInContainerOrDrop(keyProto.ID, clone, cloneKey.KeyContainer.ID);
+            }
         }
 
         return true;
@@ -430,12 +478,17 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
     private void DoCooldown(Entity<CloneProjectorComponent> projector)
     {
         if (projector.Comp.ActionEntity is not { } actionEntity
-            || !TryComp<InstantActionComponent>(actionEntity, out var actionComp))
+            || !TryComp<ActionComponent>(actionEntity, out var actionComp))
             return;
 
-        actionComp.Cooldown = (_timing.CurTime, _timing.CurTime + projector.Comp.DestroyedCooldown);
+        _actions.SetCooldown(projector.Owner, _timing.CurTime + projector.Comp.DestroyedCooldown);
 
-        _actions.UpdateAction(actionEntity, actionComp);
+        _actions.UpdateAction((actionEntity, actionComp));
         Dirty(actionEntity, actionComp);
+    }
+
+    private bool CanUseProjector(Entity<CloneProjectorComponent> projector, EntityUid user)
+    {
+        return _whitelist.IsWhitelistFail(projector.Comp.UserBlacklist, user);
     }
 }

@@ -1,16 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <ilyukarno@gmail.com>
-# SPDX-FileCopyrightText: 2025 IrisTheAmped <iristheamped@gmail.com>
-# SPDX-FileCopyrightText: 2025 LuciferEOS <stepanteliatnik2022@gmail.com>
-# SPDX-FileCopyrightText: 2025 NazrinNya <137837419+NazrinNya@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Rinary <72972221+Rinary1@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Rouden <149893554+Roudenn@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: collectiveMind
@@ -51,11 +38,14 @@
   keycode: 'a'
   color: "#d600bd"
 
-- type: collectiveMind
-  id: Binary
-  name: collective-mind-binary
-  keycode: 'b'
-  color: "#5ed7aa"
+# Goobstation - RE-replaced with a radio channel
+# commented out so anyone trying to use it gets errors and sees this
+# if you ARE one of said anyones, you can copy the yml of anything with the binary radio channel
+#- type: collectiveMind
+#  id: Binary
+#  name: collective-mind-binary
+#  keycode: 'b'
+#  color: "#5ed7aa"
 
 - type: collectiveMind
   id: Dronemind
@@ -80,6 +70,18 @@
   name: collective-mind-bingle
   keycode: 'w'
   color: "#386a9b"
+
+- type: collectiveMind
+  id: Shadowmind
+  name: collective-mind-shadow-mind
+  keycode: 'q'
+  color: "#77698d"
+
+- type: collectiveMind
+  id: Xenomorphivemind
+  name: collective-mind-xeno
+  keycode: 'z'
+  color: "#8c3986"
 
 - type: collectiveMind # slon
   id: Spidermind

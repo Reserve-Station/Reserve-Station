@@ -23,10 +23,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Chat window radio wrap (prefix and postfix)
-chat-radio-message-wrap = [color={$color}]{$channel} [bold]{$name}[/bold] {$verb}, [font={$fontType} size={$fontSize}]"{$message}"[/font][/color]
-chat-radio-message-wrap-bold = [color={$color}]{$channel} [bold]{$name}[/bold] {$verb}, [font={$fontType} size={$fontSize}][bold]"{$message}"[/bold][/font][/color]
+# Einstein Engines - Languages begin (change text color based on language color set in handler)
+# Goob - radiochannel tags so players can customize channel colors
+chat-radio-message-wrap = [radiochannel="{$channelId}"]{$channel} [bold]{$name}[/bold] {$verb}, "[/radiochannel][font="{$fontType}" size={$fontSize}][radiochannel="{$channelId}" lang="{$languageOverride}"]{$message}[/radiochannel][/font][radiochannel="{$channelId}"]"[/radiochannel]
+chat-radio-message-wrap-bold = [radiochannel="{$channelId}"]{$channel} [bold]{$name}[/bold] {$verb}, "[/radiochannel][radiochannel="{$channelId}" lang="{$languageOverride}"][font="{$fontType}" size={$fontSize}][bold]{$message}[/bold][/font][/radiochannel][radiochannel="{$channelId}"]"[/radiochannel]
+# Einstein Engines - Languages end
 
-examine-headset-default-channel = Use {$prefix} for the default channel ([color={$color}]{$channel}[/color]).
+# Goob - radiochannel tags so players can customize channel colors
+examine-headset-default-channel = Use {$prefix} for the default channel ([radiochannel="{$channelId}"]{$channel}[/radiochannel]).
 
 chat-radio-common = Common
 chat-radio-centcom = CentComm

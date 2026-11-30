@@ -1,9 +1,6 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Tim <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Cloning; // Goobstation
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Chat.Systems;
 using Content.Server.Cloning.Components;
@@ -13,13 +10,12 @@ using Content.Server.Fluids.EntitySystems;
 using Content.Server.Materials;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
-using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared.Atmos;
 using Content.Shared.CCVar;
-using Content.Shared.Chat;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Cloning;
-using Content.Shared.Damage;
+using Content.Shared.Chat;
+using Content.Shared.Damage.Components;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
@@ -27,7 +23,6 @@ using Content.Shared.Examine;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
-using Content.Shared.Mobs.Systems;
 using Robust.Server.Containers;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
@@ -36,6 +31,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared.Chemistry.Reagent;
 
 namespace Content.Server.Cloning;
 
@@ -46,7 +42,7 @@ public sealed class CloningPodSystem : EntitySystem
     [Dependency] private readonly EuiManager _euiManager = null!;
     [Dependency] private readonly CloningConsoleSystem _cloningConsoleSystem = default!;
     [Dependency] private readonly ContainerSystem _containerSystem = default!;
-    [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
+    // [Dependency] private readonly MobStateSystem _mobStateSystem = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly PowerReceiverSystem _powerReceiverSystem = default!;
     [Dependency] private readonly IRobustRandom _robustRandom = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
@@ -62,9 +58,11 @@ public sealed class CloningPodSystem : EntitySystem
     [Dependency] private readonly CloningSystem _cloning = default!;
     [Dependency] private readonly EmagSystem _emag = default!;
 
-    public readonly Dictionary<MindComponent, EntityUid> ClonesWaitingForMind = new();
+    // Goobstation - killed
+    //public readonly Dictionary<MindComponent, EntityUid> ClonesWaitingForMind = new();
     public readonly ProtoId<CloningSettingsPrototype> SettingsId = "CloningPod";
     public const float EasyModeCloningCost = 0.7f;
+    private static readonly ProtoId<ReagentPrototype> BloodId = "Blood";
 
     public override void Initialize()
     {
@@ -85,15 +83,23 @@ public sealed class CloningPodSystem : EntitySystem
         _signalSystem.EnsureSinkPorts(ent.Owner, ent.Comp.PodPort);
     }
 
-    // GoobStation: rewrite so it uses BeingClonedComponent instead of a dictionary
+    // <GoobStation> rewrite so it uses BeingClonedComponent instead of a dictionary
     // Most other edits in this commit are ported from f4f4e258929bdf61177a4fb61467d527dd9d103b
+    // Upstreamer note. Using this because of a few edge cases with cloning and honestly it just handles better
     internal void TransferMindToClone(EntityUid mindId, MindComponent mind)
     {
+        // Goobstation start
+        /*if (!ClonesWaitingForMind.TryGetValue(mind, out var entity) ||
+            !EntityManager.EntityExists(entity) ||
+            !TryComp<MindContainerComponent>(entity, out var mindComp) ||
+            mindComp.Mind != null)
+            return;*/
+
         // find first mob this player is meant to use and doesn't already have a mind via alternate means
         var query = EntityQueryEnumerator<BeingClonedComponent, MindContainerComponent>();
         var found = false;
-        EntityUid mob;
-        while (query.MoveNext(out mob, out var cloned, out var mc))
+        EntityUid entity;
+        while (query.MoveNext(out entity, out var cloned, out var mc))
         {
             if (cloned.Mind == mind && mc.Mind == null)
             {
@@ -104,14 +110,23 @@ public sealed class CloningPodSystem : EntitySystem
 
         if (!found)
             return;
+        // Goobstation end
 
-        _mindSystem.TransferTo(mindId, mob, ghostCheckOverride: true, mind: mind);
+        _mindSystem.TransferTo(mindId, entity, ghostCheckOverride: true, mind: mind);
         _mindSystem.UnVisit(mindId, mind);
-        ClonesWaitingForMind.Remove(mind);
+        // ClonesWaitingForMind.Remove(mind); // Goob
     }
 
     private void HandleMindAdded(EntityUid uid, BeingClonedComponent clonedComponent, MindAddedMessage message)
     {
+        // <Goobstation>
+        if (clonedComponent.Original is { } original && Exists(original))
+        {
+            var ev = new TransferredToCloneEvent(uid);
+            RaiseLocalEvent(original, ref ev);
+            clonedComponent.Original = null; // prevent multiple events from brain swaps
+        }
+        // </Goobstation>
         if (clonedComponent.Parent == EntityUid.Invalid ||
             !EntityManager.EntityExists(clonedComponent.Parent) ||
             !TryComp<CloningPodComponent>(clonedComponent.Parent, out var cloningPodComponent) ||
@@ -184,10 +199,10 @@ public sealed class CloningPodSystem : EntitySystem
         if (!TryComp<PhysicsComponent>(bodyToClone, out var physics))
             return false;
 
-        var cloningCost = (int)Math.Round(physics.FixturesMass);
+        var cloningCost = (int) Math.Round(physics.FixturesMass);
 
         if (_configManager.GetCVar(CCVars.BiomassEasyMode))
-            cloningCost = (int)Math.Round(cloningCost * EasyModeCloningCost);
+            cloningCost = (int) Math.Round(cloningCost * EasyModeCloningCost);
 
         // biomass checks
         var biomassAmount = _material.GetMaterialAmount(uid, clonePod.RequiredMaterial);
@@ -205,7 +220,7 @@ public sealed class CloningPodSystem : EntitySystem
         if (TryComp<DamageableComponent>(bodyToClone, out var damageable) &&
             damageable.Damage.DamageDict.TryGetValue("Cellular", out var cellularDmg))
         {
-            var chance = Math.Clamp((float)(cellularDmg / 100), 0, 1);
+            var chance = Math.Clamp((float) (cellularDmg / 100), 0, 1);
             chance *= failChanceModifier;
 
             if (cellularDmg > 0 && clonePod.ConnectedConsole != null)
@@ -233,8 +248,9 @@ public sealed class CloningPodSystem : EntitySystem
         var cloneMindReturn = EntityManager.AddComponent<BeingClonedComponent>(mob.Value);
         cloneMindReturn.Mind = mind;
         cloneMindReturn.Parent = uid;
+        cloneMindReturn.Original = bodyToClone; // Goobstation
         _containerSystem.Insert(mob.Value, clonePod.BodyContainer);
-        //ClonesWaitingForMind.Add(mind, mob.Value); // Goobstation: use mindId
+        // ClonesWaitingForMind.Add(mind, mob.Value); // Goobstation, if you want to use old dictionary. Make this a TryAdd else you get infiniclones
         _euiManager.OpenEui(new AcceptCloningEui(mindEnt, mind, this), client);
 
         UpdateStatus(uid, CloningPodStatus.NoMind, clonePod);
@@ -298,7 +314,7 @@ public sealed class CloningPodSystem : EntitySystem
         if (clonePod.BodyContainer.ContainedEntity is not { Valid: true } entity || clonePod.CloningProgress < clonePod.CloningTime)
             return;
 
-        EntityManager.RemoveComponent<BeingClonedComponent>(entity);
+        RemComp<BeingClonedComponent>(entity);
         _containerSystem.Remove(entity, clonePod.BodyContainer);
         clonePod.CloningProgress = 0f;
         clonePod.UsedBiomass = 0;
@@ -327,7 +343,7 @@ public sealed class CloningPodSystem : EntitySystem
         while (i < 1)
         {
             tileMix?.AdjustMoles(Gas.Ammonia, 6f);
-            bloodSolution.AddReagent("Blood", 50);
+            bloodSolution.AddReagent(BloodId, 50);
             if (_robustRandom.Prob(0.2f))
                 i++;
         }
@@ -335,7 +351,7 @@ public sealed class CloningPodSystem : EntitySystem
 
         if (!HasComp<EmaggedComponent>(uid))
         {
-            _material.SpawnMultipleFromMaterial(_robustRandom.Next(1, (int)(clonePod.UsedBiomass / 2.5)), clonePod.RequiredMaterial, Transform(uid).Coordinates);
+            _material.SpawnMultipleFromMaterial(_robustRandom.Next(1, (int) (clonePod.UsedBiomass / 2.5)), clonePod.RequiredMaterial, Transform(uid).Coordinates);
         }
 
         clonePod.UsedBiomass = 0;
@@ -344,6 +360,6 @@ public sealed class CloningPodSystem : EntitySystem
 
     public void Reset(RoundRestartCleanupEvent ev)
     {
-        ClonesWaitingForMind.Clear();
+        // ClonesWaitingForMind.Clear(); //Goobstation
     }
 }

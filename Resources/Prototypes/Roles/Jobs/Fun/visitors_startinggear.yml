@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 IProduceWidgets <107586145+IProduceWidgets@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aineias1 <142914808+Aineias1@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 JORJ949 <159719201+JORJ949@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 ### Visitors with Visitor ID
 
@@ -16,7 +8,7 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCaptain
     shoes: ClothingShoesBootsLaceup
-    eyes: ClothingEyesGlassesCommand # Reserve-CommandHUD
+    eyes: ClothingEyesGlassesCommand
     gloves: ClothingHandsGlovesCaptain
     head: ClothingHeadHatCaptain
     neck: ClothingNeckCloakCap
@@ -32,7 +24,7 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCapFormal
     shoes: ClothingShoesBootsLaceup
-    eyes: ClothingEyesGlassesCommand # Reserve-CommandHUD
+    eyes: ClothingEyesGlassesCommand
     gloves: ClothingHandsGlovesCaptain
     head: ClothingHeadHatCapcap
     neck: ClothingNeckMantleCap
@@ -49,7 +41,7 @@
     jumpsuit: ClothingUniformJumpsuitChiefEngineer
     shoes: ClothingShoesColorWhite
     head: ClothingHeadHatBeretEngineering
-    neck: ClothingNeckCloakCe
+    neck: ClothingNeckCloakWhiteCe # Goobstation
     id: VisitorPDA
     belt: ClothingBeltChiefEngineerFilled
     back: ClothingBackpackDuffelEngineering
@@ -64,7 +56,7 @@
     jumpsuit: ClothingUniformJumpsuitChiefEngineerTurtle
     shoes: ClothingShoesColorWhite
     head: ClothingHeadHatBeretEngineering
-    neck: ClothingNeckMantleCE
+    neck: ClothingNeckMantleWhiteCE
     id: VisitorPDA
     belt: ClothingBeltChiefEngineerFilled
     back: ClothingBackpackSatchelEngineering
@@ -78,13 +70,13 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCMO
     shoes: ClothingShoesColorBrown
+    eyes: ClothingEyesGlassesMedChemFlash #omu
     gloves: ClothingHandsGlovesLatex
     head: ClothingHeadMirror
     neck: ClothingCloakCmo
     id: VisitorPDA
     back: ClothingBackpackMedical
     ears: ClothingHeadsetAltMedical # Goobstation
-    eyes: ClothingEyesGlassesMedicalCommand # Reserve-CommandHUD
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterCoatLabCmo
     pocket1: WeaponDisabler
@@ -94,13 +86,13 @@
   equipment:
     jumpsuit: ClothingUniformJumpsuitCMOTurtle
     shoes: ClothingShoesColorBrown
+    eyes: ClothingEyesGlassesMedChemFlash #omu
     gloves: ClothingHandsGlovesNitrile
     head: ClothingHeadHatBeretCmo
     neck: ClothingNeckMantleCMO
     id: VisitorPDA
     back: ClothingBackpackSatchelMedical
     ears: ClothingHeadsetAltMedical # Goobstation
-    eyes: ClothingEyesGlassesMedicalCommand # Reserve-CommandHUD
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterCoatLabCmo
     pocket1: WeaponDisabler
@@ -767,7 +759,7 @@
 - type: startingGear
   id: VisitorParamedic
   equipment:
-    jumpsuit: ClothingUniformJumpsuitParamedicNT
+    jumpsuit: ClothingUniformJumpsuitParamedic
     shoes: ClothingShoesSwat
     gloves: ClothingHandsGlovesLatex
     head: ClothingHeadHatParamedicsoft
@@ -1041,11 +1033,14 @@
     head: ClothingHeadHatPlaguedoctor
     mask: ClothingMaskPlague
     id: VisitorPDA
-    belt: Bible
+    belt: ChaplainUndeterminedBible #goobstation
     ears: ClothingHeadsetService
     outerClothing: ClothingOuterPlagueSuit
     pocket1: PlushieSharkGrey
     pocket2: FoodSnackEnergy
+  inhand:                 #goobstation
+  - Nullrod               #goobstation
+  - ArmamentsBeacon       #goobstation
 
 - type: startingGear
   id: VisitorChaplainAlt
@@ -1054,11 +1049,14 @@
     shoes: ClothingShoesColorBlack
     head: ClothingHeadHatHoodNunHood
     id: VisitorPDA
-    belt: Bible
+    belt: ChaplainUndeterminedBible #goobstation
     ears: ClothingHeadsetService
     outerClothing: ClothingOuterNunRobe
     pocket1: PlushiePenguin
     pocket2: DrinkCoconutWaterCarton
+  inhand:                 #goobstation
+  - Nullrod               #goobstation
+  - ArmamentsBeacon       #goobstation
 
 - type: startingGear
   id: VisitorChef
@@ -1075,7 +1073,7 @@
     pocket1: ButchCleaver
     pocket2: BookHowToCookForFortySpaceman
   inhand:
-  - ClothingMaskItalianMoustache
+  #- ClothingMaskItalianMoustache         #Chefs now start with the space italian implant.
   - DrinkWineBottleFull
 
 - type: startingGear
@@ -1093,7 +1091,7 @@
     pocket1: RollingPin
     pocket2: BookHowToCookForFortySpaceman
   inhand:
-  - ClothingMaskItalianMoustache
+  #- ClothingMaskItalianMoustache        #Chefs now start with the space italian implant.
   - FoodCheese
 
 - type: startingGear
@@ -1268,7 +1266,7 @@
     pocket1: BookSun
     pocket2: BookRandomStory
   inhand:
-  - BoxFolderClipboard
+  - BoxFolderClipboardThreePapers
 
 - type: startingGear
   id: VisitorMusicianFancyAltA
@@ -1538,7 +1536,7 @@
     back: ClothingBackpackSatchel
     ears: ClothingHeadsetService
     pocket1: MicrophoneInstrument
-    pocket2: BoxFolderClipboard
+    pocket2: BoxFolderClipboardThreePapers
 
 - type: startingGear
   id: VisitorReporterAlt
@@ -1549,7 +1547,7 @@
     back: ClothingBackpackSatchel
     ears: ClothingHeadsetService
     pocket1: MicrophoneInstrument
-    pocket2: BoxFolderClipboard
+    pocket2: BoxFolderClipboardThreePapers
 
 - type: startingGear
   id: VisitorServiceWorker
@@ -1702,7 +1700,7 @@
     jumpsuit: ClothingUniformJumpsuitChiefEngineer
     shoes: ClothingShoesColorWhite
     head: ClothingHeadHatBeretEngineering
-    neck: ClothingNeckCloakCe
+    neck: ClothingNeckCloakWhiteCe # Goobstation
     id: VisitorPDA
     #belt: ClothingBeltChiefEngineerFilled # probably too strong?
     back: ClothingBackpackDuffelEngineering
@@ -1716,7 +1714,7 @@
     jumpsuit: ClothingUniformJumpsuitChiefEngineerTurtle
     shoes: ClothingShoesColorWhite
     head: ClothingHeadHatBeretEngineering
-    neck: ClothingNeckMantleCE
+    neck: ClothingNeckMantleWhiteCE
     id: VisitorPDA
     belt: ClothingBeltChiefEngineerFilled
     back: ClothingBackpackSatchelEngineering
@@ -1861,16 +1859,17 @@
 
 - type: startingGear
   id: PirateScoonerAltA
+  parent: BasePirateGear  # Reserve edit: Pirates Enhanced
   equipment:
-    jumpsuit: ClothingUniformJumpsuitPirate
-    shoes: ClothingShoesBootsLaceup
+    # jumpsuit: ClothingUniformJumpsuitPirate  # Reserve edit: Pirates Enhanced
+    # shoes: ClothingShoesBootsLaceup  # Reserve edit: Pirates Enhanced
     head: ClothingHeadBandRed
-    id: PiratePDA
-    back: ClothingBackpackSatchelLeather
-    belt: ClothingBeltUtility
-    ears: ClothingHeadsetFreelance
-    pocket1: WeaponPistolFlintlock
-    pocket2: HandheldGPSBasic
+    # id: PiratePDA  # Reserve edit: Pirates Enhanced
+    # back: ClothingBackpackSatchelLeather  # Reserve edit: Pirates Enhanced
+    # belt: ClothingBeltUtility  # Reserve edit: Pirates Enhanced
+    # ears: ClothingHeadsetFreelance  # Reserve edit: Pirates Enhanced
+    # pocket1: WeaponPistolFlintlock  # Reserve edit: Pirates Enhanced
+    # pocket2: HandheldGPSBasic  # Reserve edit: Pirates Enhanced
   inhand:
     - Cutlass
 
@@ -1898,13 +1897,13 @@
 
 - type: startingGear
   id: PirateCaptainScooner
-  parent: PirateScoonerAltA
+  parent: PirateCaptainGear  # Reserve edit: Pirates Enhanced
   equipment:
-    head: ClothingHeadHatPirate
-    ears: ClothingHeadsetAltFreelancer
+    # head: ClothingHeadHatPirate  # Reserve edit: Pirates Enhanced
+    # ears: ClothingHeadsetAltFreelancer  # Reserve edit: Pirates Enhanced
     neck: ClothingNeckCloakPirateCap
     outerClothing: ClothingOuterVestWeb
-    pocket1: WeaponRevolverPirate
+    # pocket1: WeaponRevolverPirate  # Reserve edit: Pirates Enhanced
 
 ### Other
 

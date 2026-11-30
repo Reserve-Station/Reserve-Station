@@ -10,9 +10,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Goobstation.Server._Slon.Spider;
 
-public sealed class WebPassageActionSystem : SharedWebPassageActionSystem
+public sealed partial class WebPassageActionSystem : SharedWebPassageActionSystem
 {
-    [Dependency] private readonly DoAfterSystem _doAfter = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {

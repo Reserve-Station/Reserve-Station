@@ -1,21 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Baptr0b0t <152836416+Baptr0b0t@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Scruq445 <storchdamien@gmail.com>
-# SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 crasg <109207982+Scruq445@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -36,7 +18,7 @@
           map: [ "implantOnly" ]
     - type: Implanter
       currentMode: Draw
-      drawTime: 30
+      drawTime: 12.5
 
 - type: entity
   id: RevsFastDrawImplanter
@@ -99,7 +81,7 @@
 
 - type: entity
   id: BluespaceLifelineImplanter
-  name: bluespace lifeline implanter
+  suffix: Bluespace Lifeline
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -107,7 +89,7 @@
 
 - type: entity
   id: CommandTrackingImplanter
-  suffix: command tracker
+  suffix: Command Tracker
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -115,7 +97,7 @@
 
 - type: entity
   id: CentcommFreedomImplanter
-  name: freedom implant implanter
+  suffix: Freedom
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -123,7 +105,7 @@
 
 - type: entity
   id: CentcommStorageImplanter
-  name: storage implant implanter
+  suffix: Storage
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -131,7 +113,7 @@
 
 - type: entity
   id: CentcommMindShieldImplanter
-  name: mindshield implanter
+  suffix: Mindshield
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -139,7 +121,7 @@
 
 - type: entity
   id: CentcommNutrimentImplanter
-  name: nutriment pump implanter
+  suffix: Nutriment Pump
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -147,7 +129,7 @@
 
 - type: entity
   id: CentcommSpaceproofImplanter
-  name: space proofing implanter
+  suffix: Space Proofing
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -155,7 +137,7 @@
 
 - type: entity
   id: CentcommStypticStimulatorImplanter
-  name: styptic stimulator implanter
+  suffix: Styptic Stimulator
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -164,7 +146,7 @@
 - type: entity
   parent: BaseImplantOnlyImplanter
   id: PacifismImplanter
-  name: pacifism implant implanter
+  suffix: Pacifism
   components:
   - type: Implanter
     implant: PacifismImplant
@@ -172,14 +154,22 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: SmokeImplanter
-  name: smoke implant implanter
+  suffix: Smoke
   components:
   - type: Implanter
     implant: SmokeImplant
 
 - type: entity
+  parent: BaseImplantOnlyImplanterSyndi
+  id: JaunterImplanter
+  suffix: the swap
+  components:
+  - type: Implanter
+    implant: SyndicateJaunterImplant
+
+- type: entity
   id: NutrimentImplanter
-  name: nutriment pump implanter
+  suffix: Nutriment Pump
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -187,7 +177,7 @@
 
 - type: entity
   id: StypticStimulatorImplanter
-  name: styptic stimulator implanter
+  suffix: Styptic Stimulator
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -196,14 +186,22 @@
 - type: entity
   parent: BaseImplantOnlyImplanterSyndi
   id: KravMagaImplanter
-  name: krav maga nanochip implanter
+  suffix: Krav Maga
   components:
   - type: Implanter
     implant: KravMagaImplant
 
 - type: entity
+  parent: BaseImplantOnlyImplanterSyndi
+  id: ClumsyImplanter
+  suffix: Clumsy
+  components:
+  - type: Implanter
+    implant: ClumsyImplant
+
+- type: entity
   id: BinaryImplanter
-  name: binary decoder implanter
+  suffix: Binary Decoder
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -213,8 +211,7 @@
 
 - type: entity
   id: VaporizeImplanter
-  name: vaporize implant implanter
-  suffix: DO NOT MAP
+  suffix: Vaporize, DO NOT MAP
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -222,8 +219,7 @@
 
 - type: entity
   id: ShiftImplanter
-  name: shift implant implanter
-  suffix: DO NOT MAP
+  suffix: Shift, DO NOT MAP
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -231,8 +227,7 @@
 
 - type: entity
   id: BlinkImplanter
-  name: blink implant implanter
-  suffix: DO NOT MAP
+  suffix: Blink, DO NOT MAP
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -240,8 +235,7 @@
 
 - type: entity
   id: StopTimeImplanter
-  name: stop time implant implanter
-  suffix: DO NOT MAP
+  suffix: Time Stop, DO NOT MAP
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -249,7 +243,7 @@
 
 - type: entity
   id: NaniteMenderImplanter
-  suffix: nanite mender, DO NOT MAP
+  suffix: Nanite Mender, DO NOT MAP
   parent: BaseImplantOnlyImplanterCentcomm
   components:
   - type: Implanter
@@ -258,25 +252,49 @@
 # Antag Planet
 
 - type: entity
-  id: AntagImplanterChangeling
-  name: changeling nanochip implanter
+  abstract: true
+  id: BaseAntagImplantOnlyImplanter
   parent: BaseImplantOnlyImplanterCentcomm
+  name: antag implanter
+
+- type: entity
+  id: AntagImplanterChangeling
+  suffix: Changeling
+  parent: BaseAntagImplantOnlyImplanter
   components:
   - type: Implanter
     implant: AntagImplantChangeling
 
 - type: entity
-  id: AntagImplanterHeretic
-  name: heretic nanochip implanter
-  parent: BaseImplantOnlyImplanterCentcomm
-  components:
-  - type: Implanter
-    implant: AntagImplantHeretic
-
-- type: entity
   id: AntagImplanterSpaceNinja
-  name: space ninja nanochip implanter
-  parent: BaseImplantOnlyImplanterCentcomm
+  suffix: Space Ninja
+  parent: BaseAntagImplantOnlyImplanter
   components:
   - type: Implanter
     implant: AntagImplantSpaceNinja
+
+# Xeno
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: XenoCompatibilityImplanter
+  suffix: Xeno Compatibility
+  components:
+  - type: Implanter
+    implant: XenoCompatibilityImplant
+
+- type: entity
+  id: RedspaceLifelineImplanter
+  suffix: Redspace Lifeline
+  parent: BaseImplantOnlyImplanterSyndi
+  components:
+    - type: Implanter
+      implant: RedspaceLifelineImplant
+
+- type: entity
+  parent: BaseImplantOnlyImplanter
+  id: TelepathyImplanter
+  suffix: Telepathy
+  components:
+  - type: Implanter
+    implant: TelepathyImplant

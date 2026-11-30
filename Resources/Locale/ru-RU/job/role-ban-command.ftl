@@ -36,7 +36,7 @@ cmd-rolebanlist-help = Использование: <name or user ID> [include un
 cmd-rolebanlist-hint-1 = <name or user ID>
 cmd-rolebanlist-hint-2 = [include unbanned]
 cmd-roleban-minutes-parse = { $time } - недопустимое количество минут.\n{ $help }
-cmd-roleban-severity-parse = ${ severity } is not a valid severity\n{ $help }.
+cmd-roleban-severity-parse = { $severity } — недопустимая строгость\n{ $help }.
 cmd-roleban-arg-count = Недопустимое количество аргументов.
 cmd-roleban-job-parse = Работа { $job } не существует.
 cmd-roleban-name-parse = Невозможно найти игрока с таким именем.
@@ -47,3 +47,6 @@ cmd-roleban-until = до { $expires }
 # Department bans
 cmd-departmentban-desc = Запрещает пользователю играть на ролях, входящих в отдел
 cmd-departmentban-help = Использование: departmentban <name or user ID> <department> <reason> [продолжительность в минутах, не указывать или 0 для навсегда]
+
+cmd-roleunban-unable-to-parse-id = Не удалось спарсить { $id } как ban id integer.
+    { $help }

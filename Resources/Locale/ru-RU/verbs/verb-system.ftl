@@ -7,6 +7,7 @@ verb-self-target-pronoun = Вы
 
 verb-categories-admin = Админ
 verb-categories-debug = Дебаг
+verb-categories-patron-actions = Меценат-действия
 verb-categories-examine = Осмотреть
 verb-categories-eject = Извлечь
 verb-categories-insert = Вставить
@@ -26,6 +27,8 @@ verb-categories-select-type = Выбрать тип
 verb-categories-fax = Задать место назначения
 verb-categories-power-level = Уровень мощности
 verb-common-toggle-light = Переключить свет
+verb-categories-interaction = Взаимодействовать
+verb-categories-adjust = Отрегулировать
 verb-common-close = Закрыть
 verb-common-open = Открыть
 verb-common-close-ui = Закрыть UI

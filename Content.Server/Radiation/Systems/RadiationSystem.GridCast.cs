@@ -1,17 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Alex Evgrashin <aevgrashin@yandex.ru>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 chromiumboy <50505512+chromiumboy@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 root <root@DESKTOP-HJPF29C>
-// SPDX-FileCopyrightText: 2024 eoineoineoin <github@eoinrul.es>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Thomas <87614336+Aeshus@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 yavuz <58685802+yahay505@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -19,7 +5,7 @@ using Content.Server.Radiation.Components;
 using Content.Server.Radiation.Events;
 using Content.Shared.Radiation.Components;
 using Content.Shared.Radiation.Systems;
-using Content.Shared.Singularity.Components;
+using Content.Shared.Singularity.Components; // Goobstation - Radiation Overhaul
 using Robust.Shared.Collections;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
@@ -37,8 +23,11 @@ public partial class RadiationSystem
         Vector2 WorldPosition)
     {
         public EntityUid? GridUid => Entity.Comp2.GridUid;
-        public float Slope => Entity.Comp1.Slope;
         public TransformComponent Transform => Entity.Comp2;
+
+        // goobstation
+        public float TerminalDecaySlope => Entity.Comp1.TerminalDecaySlope;
+        public float TerminalDecayDistance => Entity.Comp1.TerminalDecayDistance;
     }
 
     private void UpdateGridcast()
@@ -51,7 +40,7 @@ public partial class RadiationSystem
         stopwatch.Start();
 
         _sources.Clear();
-        _sources.EnsureCapacity(EntityManager.Count<RadiationSourceComponent>());
+        _sources.EnsureCapacity(Count<RadiationSourceComponent>());
 
         var sources = EntityQueryEnumerator<RadiationSourceComponent, TransformComponent>();
         var destinations = EntityQueryEnumerator<RadiationReceiverComponent, TransformComponent>();
@@ -151,14 +140,23 @@ public partial class RadiationSystem
 
         var mapId = destTrs.MapID;
 
+        // Goobstation Start - Radiation Overhaul
         // get direction from rad source to destination and its distance
         var dir = destWorld - source.WorldPosition;
-        var dist = Math.Max(dir.Length(),0.5f);
+        var dist = Math.Max(dir.Length(), 0.5f);
         if (TryComp(source.Entity.Owner, out EventHorizonComponent? horizon)) // if we have a horizon emit radiation from the horizon,
             dist = Math.Max(dist - horizon.Radius, 0.5f);
-        var rads = source.Intensity / (dist );
+
+        // Ray enters terminal decay if the distance between source->receiver >TerminalDecayDistance.
+        // Decays at an additional linear rate of TerminalDecaySlope rads per tile past TerminalDecayDistance ontop of the existing hyperbolic function.
+        // Hyperbolic function
+        var rads = source.Intensity / (dist)
+        // Terminal decay function
+        - (dist - source.TerminalDecayDistance > 0 ? (source.TerminalDecaySlope * (dist - source.TerminalDecayDistance)) : 0);
+
         if (rads < 0.01)
             return null;
+        // Goobstation End - Radiation Overhaul
 
         // create a new radiation ray from source to destination
         // at first we assume that it doesn't hit any radiation blockers
@@ -185,7 +183,7 @@ public partial class RadiationSystem
         // Avoids having to do a lookup per source*receiver.
         var box = Box2.FromTwoPoints(source.WorldPosition, destWorld);
         _grids.Clear();
-        _mapManager.FindGridsIntersecting(mapId, box, ref _grids, true);
+        _mapSystem.FindGridsIntersecting(mapId, box, ref _grids, true);
 
         // gridcast through each grid and try to hit some radiation blockers
         // the ray will be updated with each grid that has some blockers
@@ -203,19 +201,29 @@ public partial class RadiationSystem
 
         return ray;
     }
-/// <summary>
-/// Similar to GridLineEnumerator, but also returns the distance the ray traveled in each cell
-/// </summary>
-/// <param name="sourceGridPos">source of the ray, in grid space</param>
-/// <param name="destGridPos"></param>
-/// <returns></returns>
-    private static IEnumerable<(Vector2i cell, float distInCell)> AdvancedGridRaycast(Vector2 sourceGridPos,Vector2 destGridPos)
+
+    // Goobstation - Radiation Overhaul
+    /// <summary>
+    /// Similar to GridLineEnumerator, but also returns the distance the ray traveled in each cell
+    /// </summary>
+    /// <param name="sourceGridPos">source of the ray, in grid space</param>
+    /// <param name="destGridPos"></param>
+    /// <returns></returns>
+    private static IEnumerable<(Vector2i cell, float distInCell)> AdvancedGridRaycast(Vector2 sourceGridPos, Vector2 destGridPos)
     {
         var delta = destGridPos - sourceGridPos;
 
+        if (delta.LengthSquared() < 0.0001f)
+        {
+            yield return (new Vector2i((int)Math.Floor(sourceGridPos.X), (int)Math.Floor(sourceGridPos.Y)), 0f);
+            yield break;
+        }
+        
         var currentX = (int)Math.Floor(sourceGridPos.X);
         var currentY = (int)Math.Floor(sourceGridPos.Y);
-
+        var destX = (int)Math.Floor(destGridPos.X);
+        var destY = (int)Math.Floor(destGridPos.Y);
+        
         var stepX = 0;
         float tDeltaX = 0, tMaxX = float.MaxValue;
         if (delta.X != 0)
@@ -225,7 +233,7 @@ public partial class RadiationSystem
             tMaxX = (xEdge - sourceGridPos.X) / delta.X;
             tDeltaX = stepX / delta.X;
         }
-
+        
         var stepY = 0;
         float tDeltaY = 0, tMaxY = float.MaxValue;
         if (delta.Y != 0)
@@ -235,21 +243,27 @@ public partial class RadiationSystem
             tMaxY = (yEdge - sourceGridPos.Y) / delta.Y;
             tDeltaY = stepY / delta.Y;
         }
-
+        
         var entry = sourceGridPos;
+        var maxIterations = Math.Abs(destX - currentX) + Math.Abs(destY - currentY) + 2;
+        var iterations = 0;
+        
         while (true)
         {
+            if (++iterations > maxIterations)
+                yield break;
+            
             var tExit = Math.Min(tMaxX, tMaxY);
             var exitIsX = tMaxX < tMaxY;
             if (tExit > 1f)
                 tExit = 1f;
-
             var exit = sourceGridPos + delta * tExit;
             var cell = new Vector2i(currentX, currentY);
-            yield return (cell,(exit - entry).Length());
-            if (tExit >= 1f)
+            yield return (cell, (exit - entry).Length());
+            
+            if (tExit >= 1f - 1e-6f)
                 break;
-
+                
             if (exitIsX)
             {
                 currentX += stepX;
@@ -260,7 +274,6 @@ public partial class RadiationSystem
                 currentY += stepY;
                 tMaxY += tDeltaY;
             }
-
             entry = exit;
         }
     }
@@ -280,6 +293,8 @@ public partial class RadiationSystem
         var resistanceMap = resistance.ResistancePerTile;
 
         // get coordinate of source and destination in grid coordinates
+
+        // Goobstation Start - Radiation Overhaul
 
         // TODO Grid overlap. This currently assumes the grid is always parented directly to the map (local matrix == world matrix).
         // If ever grids are allowed to overlap, this might no longer be true. In that case, this should precompute and cache
@@ -305,7 +320,6 @@ public partial class RadiationSystem
             if (resistanceMap.TryGetValue(point, out var resData))
             {
                 var passRatioFromRadResistance = (1 / (resData > 2 ? (resData / 2) : 1));
-
                 var passthroughRatio = MathF.Pow(passRatioFromRadResistance, dist);
                 ray.Rads *= passthroughRatio;
 
@@ -321,6 +335,8 @@ public partial class RadiationSystem
                 }
             }
         }
+
+        // Goobstation End - Radiation Overhaul
 
 
         if (!saveVisitedTiles || blockers!.Count <= 0)
@@ -353,10 +369,12 @@ public partial class RadiationSystem
 
             if (_blockerQuery.TryComp(xform.ParentUid, out var blocker))
             {
-                var ratio =blocker.RadResistance>2? 1 / (blocker.RadResistance/2):1;
-                rads *= ratio;
-                if (rads < 0)
+                // Goobstation Start - Radiation Overhaul
+                var ratio = blocker.RadDecay>2? 1 / (blocker.RadDecay/2):1;
+                rads = (rads - blocker.RadResistance) * ratio;
+                if (rads < 0.1)
                     return 0;
+                // Goobstation End - Radiation Overhaul
             }
 
             child = parent;

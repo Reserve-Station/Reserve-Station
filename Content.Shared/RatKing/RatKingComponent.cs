@@ -1,14 +1,8 @@
-// SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Whisper <121047731+QuietlyWhisper@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.RatKing;
 
@@ -16,8 +10,8 @@ namespace Content.Shared.RatKing;
 [AutoGenerateComponentState]
 public sealed partial class RatKingComponent : Component
 {
-    [DataField("actionRaiseArmy", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionRaiseArmy = "ActionRatKingRaiseArmy";
+    [DataField("actionRaiseArmy")]
+    public EntProtoId ActionRaiseArmy = "ActionRatKingRaiseArmy";
 
     /// <summary>
     ///     The action for the Raise Army ability
@@ -34,11 +28,11 @@ public sealed partial class RatKingComponent : Component
     /// <summary>
     ///     The entity prototype of the mob that Raise Army summons
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite), DataField("armyMobSpawnId", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ArmyMobSpawnId = "MobRatServant";
+    [ViewVariables(VVAccess.ReadWrite), DataField("armyMobSpawnId")]
+    public EntProtoId ArmyMobSpawnId = "MobRatServant";
 
-    [DataField("actionDomain", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionDomain = "ActionRatKingDomain";
+    [DataField("actionDomain")]
+    public EntProtoId ActionDomain = "ActionRatKingDomain";
 
     /// <summary>
     ///     The action for the Domain ability
@@ -53,17 +47,17 @@ public sealed partial class RatKingComponent : Component
     public float HungerPerDomainUse = 50f;
 
     /// <summary>
-    ///     How many moles of ammonia are released after one us of Domain
+    ///     How many moles of ammonia are released after one use of Domain
     /// </summary>
     [DataField("molesAmmoniaPerDomain"), ViewVariables(VVAccess.ReadWrite)]
-    public float MolesAmmoniaPerDomain = 200f;
+    public float MolesAmmoniaPerDomain = 300f;
 
     /// <summary>
     /// The current order that the Rat King assigned.
     /// </summary>
     [DataField("currentOrders"), ViewVariables(VVAccess.ReadWrite)]
     [AutoNetworkedField]
-    public RatKingOrderType CurrentOrder = RatKingOrderType.Loose;
+    public RatKingOrderType CurrentOrder = RatKingOrderType.Follow;
 
     /// <summary>
     /// The servants that the rat king is currently controlling
@@ -71,26 +65,26 @@ public sealed partial class RatKingComponent : Component
     [DataField("servants")]
     public HashSet<EntityUid> Servants = new();
 
-    [DataField("actionOrderStay", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionOrderStay = "ActionRatKingOrderStay";
+    [DataField("actionOrderStay")]
+    public EntProtoId ActionOrderStay = "ActionRatKingOrderStay";
 
     [DataField("actionOrderStayEntity")]
     public EntityUid? ActionOrderStayEntity;
 
-    [DataField("actionOrderFollow", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionOrderFollow = "ActionRatKingOrderFollow";
+    [DataField("actionOrderFollow")]
+    public EntProtoId ActionOrderFollow = "ActionRatKingOrderFollow";
 
     [DataField("actionOrderFollowEntity")]
     public EntityUid? ActionOrderFollowEntity;
 
-    [DataField("actionOrderCheeseEm", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionOrderCheeseEm = "ActionRatKingOrderCheeseEm";
+    [DataField("actionOrderCheeseEm")]
+    public EntProtoId ActionOrderCheeseEm = "ActionRatKingOrderCheeseEm";
 
     [DataField("actionOrderCheeseEmEntity")]
     public EntityUid? ActionOrderCheeseEmEntity;
 
-    [DataField("actionOrderLoose", customTypeSerializer: typeof(PrototypeIdSerializer<EntityPrototype>))]
-    public string ActionOrderLoose = "ActionRatKingOrderLoose";
+    [DataField("actionOrderLoose")]
+    public EntProtoId ActionOrderLoose = "ActionRatKingOrderLoose";
 
     [DataField("actionOrderLooseEntity")]
     public EntityUid? ActionOrderLooseEntity;

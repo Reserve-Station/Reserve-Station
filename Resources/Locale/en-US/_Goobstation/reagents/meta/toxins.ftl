@@ -25,3 +25,12 @@ reagent-desc-sarin = A brutal neurotoxin that creates nasty caustic burns on con
 
 reagent-name-nevcottapowder = nevcotta powder
 reagent-desc-nevcottapowder = A highly toxic powder created from grinding the bark of the nevcotta tree. Used in the creation of a classified chemical.
+
+reagent-name-microplastics = microplastics
+reagent-desc-microplastics = A mildly toxic pollutant found in a lot of everyday objects. Its toxic effects do not seem to affect Vox.
+
+reagent-name-caffeine = caffeine
+reagent-desc-caffeine = Increases movement speed in low doses, but causes jittering, chest pain and slowed movement if too much is present in the bloodstream.
+
+reagent-name-junk-food = junk food
+reagent-desc-junk-food = Makes you sluggish if you eat too much of it.

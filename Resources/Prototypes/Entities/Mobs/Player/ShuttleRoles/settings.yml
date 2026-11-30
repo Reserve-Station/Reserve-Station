@@ -1,22 +1,3 @@
-# SPDX-FileCopyrightText: 2024 IProduceWidgets <107586145+IProduceWidgets@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Errant <35878406+Errant-4@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 MilenVolf <63782763+MilenVolf@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Tayrtahn <tayrtahn@gmail.com>
-# SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 YoungThug <ramialanbagy@gmail.com>
-# SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
-# SPDX-FileCopyrightText: 2025 GMWQ <garethquaile@gmail.com>
-# SPDX-FileCopyrightText: 2025 Gareth Quaile <garethquaile@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 MilenVolf <63782763+MilenVolf@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Tayrtahn <tayrtahn@gmail.com>
-# SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 TurboTracker <130304754+TurboTrackerss14@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 YoungThug <ramialanbagy@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 ## See also ../roles.yml and ../spawners.yml
 
@@ -114,7 +95,7 @@
       roleLoadout: [ RoleSurvivalStandard ]
 
 # Security
-# Following use EventHumanoidMindShielded since they are heads and probably should have mindshields
+# Following use EventHumanoidMindShielded since they are security and probably should have mindshields
 
 - type: randomHumanoidSettings
   id: VisitorSecurity
@@ -371,6 +352,31 @@
 
 # Civilian
 
+#Goobstation start
+- type: randomHumanoidSettings
+  id: VisitorCivilianLibrarian
+  parent: EventHumanoidLibrarian
+  components:
+    - type: GhostRole
+      name: ghost-role-information-civilian-name
+      description: ghost-role-information-civilian-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+
+- type: randomHumanoidSettings
+  id: VisitorCivilianChef
+  parent: EventHumanoidChef
+  components:
+    - type: GhostRole
+      name: ghost-role-information-civilian-name
+      description: ghost-role-information-civilian-description
+      rules: ghost-role-information-nonantagonist-rules
+      raffle:
+        settings: short
+#Goobstation end
+
+
 - type: randomHumanoidSettings
   id: VisitorCivilian
   parent: EventHumanoid
@@ -417,6 +423,7 @@
   parent: VisitorCivilian
   components:
     - type: BibleUser
+    - type: CurseImmune # Goobstation - Wraith
     - type: CanEnchant
     - type: GhostRole
       name: job-name-chaplain
@@ -426,7 +433,7 @@
 
 - type: randomHumanoidSettings
   id: VisitorChef
-  parent: VisitorCivilian
+  parent: VisitorCivilianChef #Goobstation
   components:
     - type: GhostRole
       name: job-name-chef
@@ -481,7 +488,7 @@
 
 - type: randomHumanoidSettings
   id: VisitorLibrarian
-  parent: VisitorCivilian
+  parent: VisitorCivilianLibrarian #Goobstation
   components:
     - type: GhostRole
       name: job-name-librarian
@@ -602,6 +609,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimChiefEngineer
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -622,6 +630,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimCMO
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -642,6 +651,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimHeadOfPersonnel
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -662,6 +672,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimHeadOfSecurity
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -682,6 +693,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimResearchDirector
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -702,6 +714,7 @@
 
 - type: randomHumanoidSettings
   id: ChallengeVictimQuartermaster
+  parent: EventHumanoidMindShielded
   randomizeName: false
   components:
     - type: GhostRole
@@ -808,8 +821,6 @@
       name: ghost-role-information-syndie-disaster-victim-name
       description: ghost-role-information-syndie-disaster-victim-description
       rules: ghost-role-information-nonantagonist-rules
-      mindRoles:
-      - MindRoleGhostRoleFreeAgentHarmless
       raffle:
         settings: short
     - type: Loadout
@@ -824,16 +835,16 @@
       factions:
       - Syndicate
     - type: GhostRole
-      name: ghost-role-information-pirate-name
-      description: ghost-role-information-pirate-description
-      rules: ghost-role-information-rules-team-antagonist
+      name: ghost-role-information-pirate-irs-name  # Reserve edit: Pirates Enhanced
+      description: ghost-role-information-pirate-irs-description  # Reserve edit: Pirates Enhanced
+      rules: ghost-role-information-pirate-irs-rules  # Reserve edit: Pirates Enhanced
       mindRoles:
-      - MindRoleGhostRoleTeamAntagonist
+      - MindRolePirate  # Reserve edit: Pirates Enhanced
       raffle:
         settings: default
     - type: Loadout
       prototypes: [ PirateScoonerAltA, PirateScoonerAltB, PirateScoonerAltC, PirateScoonerAltD ]
-      roleLoadout: [ RoleSurvivalEVA ]
+      # roleLoadout: [ RoleSurvivalEVA ]  # Reserve edit: Pirates Enhanced
 
 - type: randomHumanoidSettings
   id: PirateCaptainScooner
@@ -843,16 +854,16 @@
       factions:
       - Syndicate
     - type: GhostRole
-      name: ghost-role-information-pirate-captain-name
-      description: ghost-role-information-pirate-captain-description
-      rules: ghost-role-information-rules-team-antagonist
+      name: ghost-role-information-pirate-irs-captain-name  # Reserve edit: Pirates Enhanced
+      description: ghost-role-information-pirate-irs-captain-description  # Reserve edit: Pirates Enhanced
+      rules: ghost-role-information-pirate-irs-rules  # Reserve edit: Pirates Enhanced
       mindRoles:
-      - MindRoleGhostRoleTeamAntagonist
+      - MindRolePirate  # Reserve edit: Pirates Enhanced
       raffle:
         settings: default
     - type: Loadout
-      prototypes: [ PirateCaptainScooner ]
-      roleLoadout: [ RoleSurvivalEVA ]
+      prototypes: [ PirateCaptainGear, PirateCaptainScooner ]  # Reserve edit: Pirates Enhanced
+      # roleLoadout: [ RoleSurvivalEVA ]  # Reserve edit: Pirates Enhanced
 
 ### Other
 

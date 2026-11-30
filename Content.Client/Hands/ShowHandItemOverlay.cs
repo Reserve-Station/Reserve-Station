@@ -1,16 +1,3 @@
-// SPDX-FileCopyrightText: 2021 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2021 Vera Aguilera Puerto <gradientvera@outlook.com>
-// SPDX-FileCopyrightText: 2021 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -28,18 +15,20 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Direction = Robust.Shared.Maths.Direction;
 
 namespace Content.Client.Hands
 {
-    public sealed class ShowHandItemOverlay : Overlay
+    public sealed partial class ShowHandItemOverlay : Overlay // Goob
     {
         [Dependency] private readonly IConfigurationManager _cfg = default!;
         [Dependency] private readonly IInputManager _inputManager = default!;
         [Dependency] private readonly IClyde _clyde = default!;
         [Dependency] private readonly IEntityManager _entMan = default!;
         [Dependency] private readonly IPlayerManager _player = default!; // Goobstation
+        [Dependency] private readonly IPrototypeManager _protoMan = default!; // Goobstation
         [Dependency] private readonly IResourceCache _resourceCache = default!; // Goobstation
 
         private readonly SpriteSystem _sprite; // Goobstation
@@ -79,10 +68,7 @@ namespace Content.Client.Hands
 
         protected override bool BeforeDraw(in OverlayDrawArgs args)
         {
-            if (!_cfg.GetCVar(CCVars.HudHeldItemShow))
-                return false;
-
-            return base.BeforeDraw(in args);
+            return base.BeforeDraw(in args); // Goob
         }
 
         protected override void Draw(in OverlayDrawArgs args)
@@ -104,7 +90,7 @@ namespace Content.Client.Hands
             }
 
             _hands ??= _entMan.System<HandsSystem>();
-            var handEntity = _hands.GetActiveHandEntity();
+            var handEntity = EntityOverride ?? (_cfg.GetCVar(CCVars.HudHeldItemShow) ? _hands.GetActiveHandEntity() : null); // Goob
 
             // Goob edit start
             if (_player.LocalEntity != null)
@@ -140,7 +126,8 @@ namespace Content.Client.Hands
             if (_entMan.TryGetComponent(handEntity.Value, out AmmoSelectorComponent? ammoSelector) &&
                 ammoSelector.CurrentlySelected is { } selected)
             {
-                var texture = _sprite.Frame0(selected.Icon);
+                var selectedProto = _protoMan.Index(selected);
+                var texture = _sprite.Frame0(selectedProto.Icon);
                 screen.DrawTexture(texture,
                     mousePos.Position - texture.Size / 2 + offsetVec,
                     Color.White.WithAlpha(0.75f));
@@ -152,7 +139,8 @@ namespace Content.Client.Hands
             // Goob edit end
 
             var halfSize = _renderBackbuffer.Size / 2;
-            var uiScale = (args.ViewportControl as Control)?.UIScale ?? 1f;
+            var vpControl = args.ViewportControl as Control; // Goob
+            var uiScale = vpControl?.UIScale ?? 1f; // Goob
 
             screen.RenderInRenderTarget(_renderBackbuffer, () =>
             {
@@ -160,6 +148,8 @@ namespace Content.Client.Hands
             }, Color.Transparent);
 
             screen.DrawTexture(_renderBackbuffer.Texture, mousePos.Position - halfSize + offsetVec, Color.White.WithAlpha(0.75f));
+
+            DrawCooldown(args, handEntity.Value, mousePos.Position, vpControl); // Goob
         }
     }
 }

@@ -1,10 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 FaDeOkno <143940725+FaDeOkno@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 FaDeOkno <logkedr18@gmail.com>
-// SPDX-FileCopyrightText: 2025 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Lathe;
@@ -25,8 +18,8 @@ namespace Content.Goobstation.Client.Research.UI;
 [GenerateTypedNameReferences]
 public sealed partial class FancyTechnologyInfoPanel : Control
 {
-    [Dependency] private readonly IEntityManager _ent = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private IEntityManager _ent = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     public TechnologyPrototype Prototype;
     public Action<TechnologyPrototype>? BuyAction;
@@ -68,7 +61,7 @@ public sealed partial class FancyTechnologyInfoPanel : Control
         );
 
         ResearchButton.Disabled = !hasAccess || availability != ResearchAvailability.Available;
-        ResearchButton.OnPressed += Bought;
+        ResearchButton.OnPressed += OnResearchPressed; // Reserve edit: rnd-console #344
     }
 
     private void InitializePrerequisites(TechnologyPrototype proto, ResearchSystem research, SpriteSystem sprite)
@@ -99,11 +92,20 @@ public sealed partial class FancyTechnologyInfoPanel : Control
     {
         base.ExitedTree();
 
-        ResearchButton.OnPressed -= Bought;
+        ResearchButton.OnPressed -= OnResearchPressed; // Reserve edit: rnd-console #344
     }
-    private void Bought(BaseButton.ButtonEventArgs args)
+
+    // Reserve edit start: rnd-console #344
+    private void OnResearchPressed(BaseButton.ButtonEventArgs args)
+        => TryResearch();
+
+    public void TryResearch()
     {
+        if (ResearchButton.Disabled)
+            return;
+
         BuyAction?.Invoke(Prototype);
     }
+    // Reserve edit end: rnd-console #344
 
 }

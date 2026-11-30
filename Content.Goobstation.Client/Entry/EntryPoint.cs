@@ -1,29 +1,24 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
+// SPDX-FileCopyrightText: 2026 Goob Station Contributors
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Client.IoC;
-using Content.Goobstation.Client.Voice;
+using Content.Goobstation.Client.Polls;
+using Content.Goobstation.Client.VoiceChat;
 using Content.Goobstation.Client.JoinQueue;
+using Content.Goobstation.Common.ServerCurrency;
 using Robust.Shared.ContentPack;
-using Robust.Shared.IoC;
-using Robust.Shared.Timing;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Client.Entry;
 
-public sealed class EntryPoint : GameClient
+public sealed partial class EntryPoint : GameClient
 {
-    [Dependency] private readonly IVoiceChatManager _voiceManager = default!;
-    [Dependency] private readonly JoinQueueManager _joinQueue = default!;
-
-    public override void PreInit()
-    {
-        base.PreInit();
-    }
+    [Dependency] private VoiceChatManager _voiceManager = default!;
+    [Dependency] private JoinQueueManager _joinQueue = default!;
+    [Dependency] private PollManager _pollManager = default!;
+    [Dependency] private ICommonCurrencyManager _currMan = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Init()
     {
@@ -31,25 +26,25 @@ public sealed class EntryPoint : GameClient
 
         IoCManager.BuildGraph();
         IoCManager.InjectDependencies(this);
+
+        _prototypeManager.RegisterIgnore("achievement");
     }
 
     public override void PostInit()
     {
         base.PostInit();
 
-        _voiceManager.Initalize();
+        _voiceManager.Initialize();
         _joinQueue.Initialize();
+        _pollManager.Initialize();
+        _currMan.Initialize();
     }
 
-    public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)
+    protected override void Dispose(bool disposing)
     {
-        base.Update(level, frameEventArgs);
+        base.Dispose(disposing);
 
-        switch (level)
-        {
-            case ModUpdateLevel.FramePreEngine:
-                _voiceManager.Update();
-                break;
-        }
+        _currMan.Shutdown();
+        _voiceManager.Shutdown();
     }
 }

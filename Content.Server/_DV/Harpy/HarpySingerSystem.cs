@@ -1,11 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 JohnOakman <sremy2012@hotmail.fr>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Instruments;
@@ -30,6 +22,7 @@ using Content.Shared._DV.Harpy.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._DV.Harpy
 {
@@ -75,7 +68,7 @@ namespace Content.Server._DV.Harpy
 
         private void OnMobStateChangedEvent(EntityUid uid, InstrumentComponent component, MobStateChangedEvent args)
         {
-            if (args.NewMobState is MobState.Critical or MobState.Dead)
+            if (args.NewMobState is MobState.SoftCritical or MobState.HardCritical or MobState.Dead) // Reserve edit: Soft Crit port
                 CloseMidiUi(args.Target);
         }
 

@@ -1,24 +1,3 @@
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2023 Ygg01 <y.laughing.man.y@gmail.com>
-// SPDX-FileCopyrightText: 2023 keronshb <keronshb@live.com>
-// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Krunklehorn <42424291+Krunklehorn@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 nikthechampiongr <32041239+nikthechampiongr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 to4no_fix <156101927+chavonadelal@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 BombasterDS <deniskaporoshok@gmail.com>
-// SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Clothing;
@@ -59,6 +38,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
     [Dependency] private readonly SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly ClothingSystem _clothing = default!;
 
     public override void Initialize()
     {
@@ -78,10 +58,12 @@ public sealed class ToggleableClothingSystem : EntitySystem
         SubscribeLocalEvent<AttachedClothingComponent, GotUnequippedEvent>(OnAttachedUnequip);
         SubscribeLocalEvent<AttachedClothingComponent, ComponentRemove>(OnRemoveAttached);
         SubscribeLocalEvent<AttachedClothingComponent, BeingUnequippedAttemptEvent>(OnAttachedUnequipAttempt);
+        SubscribeLocalEvent<AttachedClothingComponent, GetVerbsEvent<EquipmentVerb>>(OnGetAttachedStripVerbsEvent);
+        SubscribeLocalEvent<AttachedClothingComponent, AttachClothingDoAfterEvent>(OnAttachedDoAfterComplete);
+
 
         SubscribeLocalEvent<ToggleableClothingComponent, InventoryRelayedEvent<GetVerbsEvent<EquipmentVerb>>>(GetRelayedVerbs);
         SubscribeLocalEvent<ToggleableClothingComponent, GetVerbsEvent<EquipmentVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<AttachedClothingComponent, GetVerbsEvent<EquipmentVerb>>(OnGetAttachedStripVerbsEvent);
         SubscribeLocalEvent<ToggleableClothingComponent, ToggleClothingDoAfterEvent>(OnDoAfterComplete);
     }
 
@@ -130,6 +112,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
     private void StartDoAfter(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid wearer)
     {
+        _popupSystem.PopupClient("You begin toggling the suit.", wearer, user);
         var comp = toggleable.Comp;
 
         if (comp.StripDelay == null)
@@ -142,6 +125,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
             BreakOnDamage = true,
             BreakOnMove = true,
             DistanceThreshold = 2,
+            FaceTarget = false, // Goob
         };
 
         if (!_doAfter.TryStartDoAfter(args))
@@ -151,6 +135,37 @@ public sealed class ToggleableClothingSystem : EntitySystem
         {
             var popup = Loc.GetString("strippable-component-alert-owner-interact", ("user", Identity.Entity(user, EntityManager)), ("item", toggleable));
             _popupSystem.PopupEntity(popup, wearer, wearer, PopupType.Large);
+        }
+    }
+
+    private void StartAttachedDoAfter(EntityUid user, Entity<AttachedClothingComponent> attached, EntityUid wearer)
+    {
+        var acomp = attached.Comp;
+
+        if (!TryComp<ToggleableClothingComponent>(acomp.AttachedUid, out var toggleableComp))
+            return;
+        var comp = toggleableComp;
+
+        if (comp.StripDelay == null)
+            return;
+        var (time, stealth) = _strippable.GetStripTimeModifiers(user, wearer, acomp.AttachedUid, comp.StripDelay.Value*3/4); // 3/4's of toggleable
+
+        var args = new DoAfterArgs(EntityManager, user, time, new AttachClothingDoAfterEvent(), attached, wearer, attached)
+        {
+            BreakOnDamage = true,
+            BreakOnMove = true,
+            DistanceThreshold = 2,
+            FaceTarget = false, // Goob
+        };
+
+        if (!_doAfter.TryStartDoAfter(args))
+            return;
+
+        if (!stealth)
+        {
+            var popup = Loc.GetString("strippable-component-alert-owner-interact", ("user", Identity.Entity(user, EntityManager)), ("item", attached));
+            _popupSystem.PopupEntity(popup, wearer, wearer, PopupType.Large);
+
         }
     }
 
@@ -169,8 +184,26 @@ public sealed class ToggleableClothingSystem : EntitySystem
     {
         if (args.Cancelled)
             return;
-
         ToggleClothing(args.User, toggleable);
+    }
+
+    private void OnAttachedDoAfterComplete(Entity<AttachedClothingComponent> attached, ref AttachClothingDoAfterEvent args)
+    {
+        if (args.Cancelled)
+            return;
+        var attachedComp = attached.Comp;
+        if (!TryComp<ToggleableClothingComponent>(attachedComp.AttachedUid, out var toggleableComp))
+            return;
+        if (!toggleableComp.ClothingUids.TryGetValue(attached.Owner, out var slot) || string.IsNullOrEmpty(slot))
+            return;
+        var wearer = Transform(attachedComp.AttachedUid).ParentUid;
+        UnequipClothing(wearer, new Entity<ToggleableClothingComponent>(attachedComp.AttachedUid, toggleableComp), attached.Owner, slot);
+    }
+
+    public bool IsToggled(Entity<ToggleableClothingComponent> ent, EntityUid clothing) // Goobstation
+///
+    {
+        return !ent.Comp.Container.Contains(clothing);
     }
 
     private void OnInteractHand(Entity<AttachedClothingComponent> attached, ref InteractHandEvent args)
@@ -222,22 +255,23 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
+        if (_transferringInventory.Contains(args.Equipee)) // Goobstation
+            return;
+
+        _clothing.SetEquippedPrefix(toggleable, null);
+
         // Check if container exists and we have linked clothings
         if (comp.Container == null || comp.ClothingUids.Count == 0)
             return;
 
         var parts = comp.ClothingUids;
 
-        foreach (var part in parts)
+        foreach (var (partUid, slot) in parts)
         {
-            // Check if entity in container what means it already unequipped
-            if (comp.Container.Contains(part.Key))
+            if (comp.Container.Contains(partUid) || string.IsNullOrEmpty(slot))
                 continue;
 
-            if (part.Value == null)
-                continue;
-
-            _inventorySystem.TryUnequip(args.Equipee, part.Value, force: true, triggerHandContact: true);
+            _inventorySystem.TryUnequip(args.Equipee, slot, force: true, triggerHandContact: true);
         }
     }
 
@@ -263,7 +297,20 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
     private void OnAttachedUnequipAttempt(Entity<AttachedClothingComponent> attached, ref BeingUnequippedAttemptEvent args)
     {
-        args.Cancel();
+        if (!HasComp<ToggleableClothingComponent>(attached.Comp.AttachedUid))
+            return;
+
+        if (!TryComp<AttachedClothingComponent>(args.Equipment, out var attachedComp))
+            return;
+
+        var attachedEnt = new Entity<AttachedClothingComponent>(args.Equipment, attachedComp);
+        if (args.UnEquipTarget != args.Unequipee)
+        {
+            StartAttachedDoAfter(args.Unequipee, attachedEnt, args.UnEquipTarget);
+            args.Cancel(); // Cancel original unequip, DoAfter will handle it
+        }
+        else
+            args.Cancel(); // Goob - attempt events are also raised by CanUnequip queries (e.g. building the context menu), so retracting here unequipped the part
     }
 
     private void OnRemoveAttached(Entity<AttachedClothingComponent> attached, ref ComponentRemove args)
@@ -305,19 +352,28 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
+        if (_transferringInventory.Contains(args.Equipee)) // Goobstation
+            return;
+
         if (comp.LifeStage > ComponentLifeStage.Running)
             return;
 
         if (!TryComp(comp.AttachedUid, out ToggleableClothingComponent? toggleableComp))
             return;
 
-        if (toggleableComp.LifeStage > ComponentLifeStage.Running)
+        if (LifeStage(attached.Comp.AttachedUid) > EntityLifeStage.MapInitialized) // Goobstation
             return;
 
         // As unequipped gets called in the middle of container removal, we cannot call a container-insert without causing issues.
         // So we delay it and process it during a system update:
         if (!toggleableComp.ClothingUids.ContainsKey(attached.Owner))
             return;
+
+        if (!toggleableComp.ClothingUids.TryGetValue(attached.Owner, out var slot))
+            return;
+
+        // Handle re-equipping contained items
+        UnequipClothing(args.Equipee, (comp.AttachedUid, toggleableComp), attached.Owner, slot);
 
         if (toggleableComp.Container != null)
             _containerSystem.Insert(attached.Owner, toggleableComp.Container);
@@ -357,24 +413,47 @@ public sealed class ToggleableClothingSystem : EntitySystem
     }
 
     /// <summary>
+    ///     Attempts to equip a suit storage item to a user, showing a popup if the equip fails.
+    /// </summary>
+    private void ForceSuitStorage(EntityUid user, EntityUid? suitStorageItem)
+    {
+        if (suitStorageItem != null && !_inventorySystem.TryEquip(user, suitStorageItem.Value, "suitstorage", silent: true))
+            _popupSystem.PopupClient(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), user, user);
+    }
+
+    /// <summary>
+    ///    Finds and unequips the suit storage item from the user, returning it if found.
+    /// </summary>
+    private EntityUid? FindSuitStorage(EntityUid user) =>
+        _inventorySystem.TryGetSlotEntity(user, "suitstorage", out var item) &&
+        _inventorySystem.TryUnequip(user, "suitstorage", silent: true) ? item : null;
+
+    /// <summary>
     ///     Toggle function for single clothing
     /// </summary>
     private void ToggleClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid attachedUid)
     {
+        var suitStorageItem = FindSuitStorage(user);
         var comp = toggleable.Comp;
         var attachedClothings = comp.ClothingUids;
         var container = comp.Container;
 
-        if (!CanToggleClothing(user, toggleable))
+        if (!CanToggleClothing(toggleable))
             return;
 
         if (!attachedClothings.TryGetValue(attachedUid, out var slot) || string.IsNullOrEmpty(slot))
             return;
 
         if (!container!.Contains(attachedUid))
+        {
             UnequipClothing(user, toggleable, attachedUid, slot!);
+            ForceSuitStorage(user, suitStorageItem);
+        }
         else
+        {
             EquipClothing(user, toggleable, attachedUid, slot!);
+            ForceSuitStorage(user, suitStorageItem);
+        }
     }
 
     /// <summary>
@@ -386,14 +465,16 @@ public sealed class ToggleableClothingSystem : EntitySystem
         var attachedClothings = comp.ClothingUids;
         var container = comp.Container;
 
-        if (!CanToggleClothing(user, toggleable))
+        if (!CanToggleClothing(toggleable))
             return;
 
         if (GetAttachedToggleStatus(user, toggleable, false, comp) == ToggleableClothingAttachedStatus.NoneToggled)
         {
             foreach (var clothing in attachedClothings)
             {
+                var suitStorageItem = FindSuitStorage(user);
                 EquipClothing(user, toggleable, clothing.Key, clothing.Value);
+                ForceSuitStorage(user, suitStorageItem);
             }
         }
         else
@@ -401,34 +482,56 @@ public sealed class ToggleableClothingSystem : EntitySystem
             foreach (var clothing in attachedClothings)
             {
                 if (!container!.Contains(clothing.Key))
+                {
+                    var suitStorageItem = FindSuitStorage(user);
                     UnequipClothing(user, toggleable, clothing.Key, clothing.Value);
+                    ForceSuitStorage(user, suitStorageItem);
+                }
             }
         }
     }
 
-    private bool CanToggleClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable)
+    // <Goobstation>
+    private readonly HashSet<EntityUid> _transferringInventory = new();
+
+    /// <summary>
+    ///     While set, deployed pieces stay deployed when unequipped, so a whole-inventory
+    ///     transfer (e.g. polymorph) carries the worn state over to the new body as-is.
+    /// </summary>
+    public void SetInventoryTransferring(EntityUid wearer, bool transferring)
     {
-        var comp = toggleable.Comp;
-        var attachedClothings = comp.ClothingUids;
-        var container = comp.Container;
+        if (transferring)
+            _transferringInventory.Add(wearer);
+        else
+            _transferringInventory.Remove(wearer);
+    }
 
-        if (container == null || attachedClothings.Count == 0)
-            return false;
+    public bool IsInventoryTransferring(EntityUid wearer)
+    {
+        return _transferringInventory.Contains(wearer);
+    }
+    // </Goobstation>
 
-        var ev = new ToggleClothingAttemptEvent(user, toggleable);
-        RaiseLocalEvent(toggleable, ev);
-
-        if (ev.Cancelled)
-            return false;
-
-        return true;
+    private bool CanToggleClothing(Entity<ToggleableClothingComponent> toggleable)
+    {
+        return toggleable.Comp.Container != null && toggleable.Comp.ClothingUids.Count != 0;
     }
 
     private void UnequipClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid clothing, string slot)
     {
         var parent = Transform(toggleable.Owner).ParentUid;
-
-        _inventorySystem.TryUnequip(user, parent, slot, force: true);
+        var clothingQuery = GetEntityQuery<ClothingComponent>();
+        if (_inventorySystem.TryUnequip(parent, slot, force: true))
+        {
+            var prefix = toggleable.Comp.EquippedPrefixes
+                .IntersectBy(toggleable.Comp.ClothingUids
+                        .Where(x => clothingQuery.TryComp(x.Key, out var c) && c.InSlot == x.Value)
+                        .Select(x => x.Value),
+                    kvp => kvp.Key)
+                .FirstOrNull()
+                ?.Value;
+            _clothing.SetEquippedPrefix(toggleable, prefix);
+        }
 
         // If attached have clothing in container - equip it
         if (!TryComp<AttachedClothingComponent>(clothing, out var attachedComp) || attachedComp.ClothingContainer == null)
@@ -437,9 +540,9 @@ public sealed class ToggleableClothingSystem : EntitySystem
         var storedClothing = attachedComp.ClothingContainer.ContainedEntity;
 
         if (storedClothing != null)
-            _inventorySystem.TryEquip(parent, storedClothing.Value, slot, force: true, triggerHandContact: true);
+            _inventorySystem.TryEquip(parent, storedClothing.Value, slot, force: true, triggerHandContact: true, silent:true);
     }
-    private void EquipClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid clothing, string slot)
+    public bool EquipClothing(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid clothing, string slot, bool silent = false) // Goobstation
     {
         var parent = Transform(toggleable.Owner).ParentUid;
         var comp = toggleable.Comp;
@@ -450,18 +553,22 @@ public sealed class ToggleableClothingSystem : EntitySystem
             if (!TryComp<AttachedClothingComponent>(clothing, out var attachedComp) || !comp.ReplaceCurrentClothing)
             {
                 _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", currentClothing)), user, user);
-                return;
+                return false; // Goobstation
             }
 
             // Check if attached clothing have container or this container not empty
             if (attachedComp.ClothingContainer == null || attachedComp.ClothingContainer.ContainedEntity != null)
-                return;
+                return false; // Goobstation
 
             if (_inventorySystem.TryUnequip(user, parent, slot))
                 _containerSystem.Insert(currentClothing.Value, attachedComp.ClothingContainer);
         }
 
-        _inventorySystem.TryEquip(user, parent, clothing, slot);
+        if (_inventorySystem.TryEquip(user, parent, clothing, slot, silent) &&
+            toggleable.Comp.EquippedPrefixes.TryGetValue(slot, out var prefix))
+            _clothing.SetEquippedPrefix(toggleable, toggleable.Comp.EquippedPrefixes.GetValueOrDefault(slot, prefix));
+
+        return true; // Goobstation
     }
 
     private void OnGetActions(Entity<ToggleableClothingComponent> toggleable, ref GetItemActionsEvent args)
@@ -534,7 +641,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         Dirty(toggleable, comp);
 
         if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out var action, comp.Action))
-            _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable, action);
+            _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable.Owner);
     }
 
     // Checks status of all attached clothings toggle status
@@ -556,7 +663,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
         {
             if (container.Contains(attached.Key)
                 && unequipping
-                || CheckEquipped(user, attached.Key, attached.Value) < EquipAbility.MissingSlot)
+                || CheckEquipped(Transform(toggleable).ParentUid, attached.Key, attached.Value) < EquipAbility.MissingSlot)
                 continue;
 
             toggledCount++;
@@ -634,19 +741,9 @@ public sealed partial class ToggleClothingDoAfterEvent : SimpleDoAfterEvent
 {
 }
 
-/// <summary>
-///     Event raises on toggleable clothing when someone trying to toggle it
-/// </summary>
-public sealed class ToggleClothingAttemptEvent : CancellableEntityEventArgs
+[Serializable, NetSerializable]
+public sealed partial class AttachClothingDoAfterEvent : SimpleDoAfterEvent
 {
-    public EntityUid User { get; }
-    public EntityUid Target { get; }
-
-    public ToggleClothingAttemptEvent(EntityUid user, EntityUid target)
-    {
-        User = user;
-        Target = target;
-    }
 }
 
 /// <summary>

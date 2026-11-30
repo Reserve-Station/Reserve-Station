@@ -1,0 +1,16 @@
+ent-SpawnSupplyEmpty = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodAnimation = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodPermaMarkerAnimation = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodStartAnimationSound = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodLandingAnimation = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodLanded = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodLandedOpening = припасы
+    .desc = Пустой контейнер с припасами.
+ent-SpawnSupplypodWooshSound = припасы
+    .desc = Пустой контейнер с припасами.

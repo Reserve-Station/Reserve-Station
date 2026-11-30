@@ -1,8 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -15,13 +10,21 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Content.Shared._Shitmed.Damage; // Shitmed Change
+using Content.Shared._Shitmed.Damage;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
+using Content.Shared._Shitmed.Medical.Surgery.Pain.Systems;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard.SanguineStrike;
 
 public abstract class SharedSanguineStrikeSystem : EntitySystem
 {
     [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly PainSystem _pain = default!;
+    [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
 
     public override void Initialize()
     {
@@ -92,10 +95,28 @@ public abstract class SharedSanguineStrikeSystem : EntitySystem
     {
     }
 
-    public void LifeSteal(EntityUid uid, FixedPoint2 amount, DamageableComponent? damageable = null)
+    public void LifeSteal(EntityUid uid, FixedPoint2 amount, DamageableComponent? damageable = null, ConsciousnessComponent? consciousness = null)
     {
         if (!Resolve(uid, ref damageable, false))
             return;
+
+        if (Resolve(uid, ref consciousness, false))
+        {
+            if (consciousness.NerveSystem != default)
+                _pain.RemoveAllPainEffects(consciousness.NerveSystem);
+
+            foreach (var multiplier in
+                     consciousness.Multipliers.Where(multiplier => multiplier.Value.Type == ConsciousnessModType.Pain))
+            {
+                _consciousness.RemoveConsciousnessMultiplier(uid, multiplier.Key.Item1, multiplier.Key.Item2, consciousness);
+            }
+
+            foreach (var modifier in
+                     consciousness.Modifiers.Where(modifier => modifier.Value.Type == ConsciousnessModType.Pain))
+            {
+                _consciousness.RemoveConsciousnessModifier(uid, modifier.Key.Item1, modifier.Key.Item2, consciousness);
+            }
+        }
 
         var totalUserDamage = damageable.TotalDamage;
         if (totalUserDamage <= FixedPoint2.Zero)
@@ -107,11 +128,10 @@ public abstract class SharedSanguineStrikeSystem : EntitySystem
         else
             toHeal = damageable.Damage;
 
-        _damageable.TryChangeDamage(uid,
+        _damageable.ChangeDamage(uid,
             -toHeal,
             true,
             false,
-            damageable,
             null,
             false,
             targetPart: TargetBodyPart.All,

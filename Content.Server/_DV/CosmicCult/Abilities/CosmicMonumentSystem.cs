@@ -1,8 +1,4 @@
-// SPDX-FileCopyrightText: 2025 AftrLite <61218133+AftrLite@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Content.Server.Actions;
@@ -12,6 +8,7 @@ using Content.Server.Station.Systems;
 using Content.Shared._DV.CosmicCult.Components;
 using Content.Shared._DV.CosmicCult;
 using Content.Shared.Maps;
+using Content.Shared.Station.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -23,12 +20,13 @@ public sealed class CosmicMonumentSystem : EntitySystem
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly CosmicCultRuleSystem _cultRule = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDef = default!;
+    // [Dependency] private readonly ITileDefinitionManager _tileDef = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly MonumentSystem _monument = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
 
     private static readonly EntProtoId MonumentCollider = "MonumentCollider";
     private static readonly EntProtoId MonumentCosmicCultMoveEnd = "MonumentCosmicCultMoveEnd";
@@ -49,12 +47,21 @@ public sealed class CosmicMonumentSystem : EntitySystem
     //actually might not want to fix it?
     //I've got the client stuff working well & this works out to making the ghost stay up so long as you consistently try (& fail) to place the monument
     //guess I should ask for specific feedback for this one tiny feature?
+    //they never asked for specific feedback for this one tiny feature and I can't be bothered fixing it. If it ain't broke, don't fix it.
     private void OnCosmicPlaceMonument(Entity<CosmicCultLeadComponent> uid, ref EventCosmicPlaceMonument args)
     {
+        if (_cultRule.AssociatedGamerule(uid) is not {} cult)
+            return;
+
         if (!VerifyPlacement(uid, out var pos))
             return;
 
-        _actions.RemoveAction(uid, uid.Comp.CosmicMonumentPlaceActionEntity);
+        cult.Comp.MonumentPlaced = true;
+        var leadQuery = EntityQueryEnumerator<CosmicCultLeadComponent>(); // If there are ever multiple leaders for some reason, they all use the action once it's used.
+        while (leadQuery.MoveNext(out var lead, out var leadComp))
+        {
+            _actions.RemoveAction(lead, leadComp.CosmicMonumentPlaceActionEntity);
+        }
 
         Spawn(MonumentCollider, pos);
         var monument = Spawn(uid.Comp.MonumentPrototype, pos);
@@ -68,13 +75,19 @@ public sealed class CosmicMonumentSystem : EntitySystem
             || !VerifyPlacement(uid, out var pos))
             return;
 
-        _actions.RemoveAction(uid, uid.Comp.CosmicMonumentMoveActionEntity);
+        args.Handled = true;
+        cult.Comp.MonumentMoved = true;
+        var leadQuery = EntityQueryEnumerator<CosmicCultLeadComponent>(); // If there are ever multiple leaders for some reason, they all use the action once it's used.
+        while (leadQuery.MoveNext(out var lead, out var leadComp))
+        {
+            _actions.RemoveAction(lead, leadComp.CosmicMonumentMoveActionEntity);
+        }
 
         //delete all old monument colliders for 100% safety
         var colliderQuery = EntityQueryEnumerator<MonumentCollisionComponent>();
 
         while (colliderQuery.MoveNext(out var collider, out _))
-            QueueDel(collider);
+           QueueDel(collider);
 
         //spawn the destination effect first because we only need one
         var destEnt = Spawn(MonumentCosmicCultMoveEnd, pos);
@@ -112,7 +125,7 @@ public sealed class CosmicMonumentSystem : EntitySystem
         var worldPos = _transform.GetWorldPosition(xform);
         foreach (var tile in _map.GetTilesIntersecting(xform.GridUid.Value, grid, new Circle(worldPos, spaceDistance)))
         {
-            if (tile.IsSpace(_tileDef))
+            if (_turf.IsSpace(tile))
             {
                 _popup.PopupEntity(Loc.GetString("cosmicability-monument-spawn-error-space", ("DISTANCE", spaceDistance)), uid, uid);
                 return false;
@@ -124,8 +137,8 @@ public sealed class CosmicMonumentSystem : EntitySystem
 
         EntityUid? stationGrid = null;
 
-        if (TryComp<StationDataComponent>(station, out var stationData))
-            stationGrid = _station.GetLargestGrid(stationData);
+        if (TryComp<StationDataComponent>(station, out _))
+            stationGrid = _station.GetLargestGrid(station.Value);
 
         if (stationGrid is not null && stationGrid != xform.GridUid)
         {

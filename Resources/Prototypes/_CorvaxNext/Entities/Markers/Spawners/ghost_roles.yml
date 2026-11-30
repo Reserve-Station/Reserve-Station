@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]
   parent: BaseAntagSpawner
@@ -31,3 +33,16 @@
     - state: green
     - sprite: Structures/Wallmounts/signs.rsi
       state: radiation
+
+- type: entity
+  id: SpawnPointMarkerBattleRoyale
+  parent: MarkerBase
+  name: Battle Royale Spawn
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Skeleton/parts.rsi
+      state: skull_icon

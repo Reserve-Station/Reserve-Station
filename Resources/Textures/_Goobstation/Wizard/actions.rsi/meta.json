@@ -137,7 +137,13 @@
       "name": "tileglobal"
     },
     {
-      "name": "curseofbyond"
+        "name": "curseofbyond"
+    },
+    {
+        "name": "rathen"
+    },
+    {
+      "name": "summon_supermatter"
     }
   ]
 }

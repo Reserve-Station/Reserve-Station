@@ -1,97 +1,3 @@
-// SPDX-FileCopyrightText: 2022 Flipp Syder <76629141+vulppine@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-// SPDX-FileCopyrightText: 2023 Alekshhh <44923899+Alekshhh@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2023 Jezithyr <jezithyr@gmail.com>
-// SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
-// SPDX-FileCopyrightText: 2023 LankLTE <135308300+LankLTE@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Visne <39844191+Visne@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 keronshb <54602815+keronshb@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 keronshb <keronshb@live.com>
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Alzore <140123969+Blackern5000@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Brandon Hu <103440971+Brandon-Huu@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 CaasGit <87243814+CaasGit@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Chief-Engineer <119664036+Chief-Engineer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Cojoke <83733158+Cojoke-dot@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <10968691+DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ed <96445749+TheShuEd@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Emisse <99158783+Emisse@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 EmoGarbage404 <retron404@gmail.com>
-// SPDX-FileCopyrightText: 2024 Eoin Mcloughlin <helloworld@eoinrul.es>
-// SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Flareguy <78941145+Flareguy@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Hrosts <35345601+Hrosts@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 IProduceWidgets <107586145+IProduceWidgets@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ian <ignaz.k@live.de>
-// SPDX-FileCopyrightText: 2024 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Joel Zimmerman <JoelZimmerman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 JustCone <141039037+JustCone14@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Killerqu00 <47712032+Killerqu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ko4ergaPunk <62609550+Ko4ergaPunk@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Kukutis96513 <146854220+Kukutis96513@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Lye <128915833+Lyroth001@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 MerrytheManokit <167581110+MerrytheManokit@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Mervill <mervills.email@gmail.com>
-// SPDX-FileCopyrightText: 2024 MilenVolf <63782763+MilenVolf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Mr. 27 <45323883+Dutch-VanDerLinde@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 MureixloI <132683811+MureixloI@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 NakataRin <45946146+NakataRin@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 OrangeMoronage9622 <whyteterry0092@gmail.com>
-// SPDX-FileCopyrightText: 2024 PJBot <pieterjan.briers+bot@gmail.com>
-// SPDX-FileCopyrightText: 2024 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2024 Plykiya <58439124+Plykiya@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Preston Smith <92108534+thetolbean@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Psychpsyo <60073468+Psychpsyo@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Repo <47093363+Titian3@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 RiceMar1244 <138547931+RiceMar1244@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 ShadowCommander <10494922+ShadowCommander@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Simon <63975668+Simyon264@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SlamBamActionman <83650252+SlamBamActionman@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 SoulFN <164462467+SoulFN@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Stalen <33173619+stalengd@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 TakoDragon <69509841+BackeTako@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-// SPDX-FileCopyrightText: 2024 TemporalOroboros <TemporalOroboros@gmail.com>
-// SPDX-FileCopyrightText: 2024 Thomas <87614336+Aeshus@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Tornado Tech <54727692+Tornado-Technology@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 TsjipTsjip <19798667+TsjipTsjip@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Unkn0wn_Gh0st <shadowstalkermll@gmail.com>
-// SPDX-FileCopyrightText: 2024 Vasilis <vasilis@pikachu.systems>
-// SPDX-FileCopyrightText: 2024 Vigers Ray <60344369+VigersRay@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 beck-thompson <107373427+beck-thompson@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deathride58 <deathride58@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2024 dffdff2423 <dffdff2423@gmail.com>
-// SPDX-FileCopyrightText: 2024 eoineoineoin <github@eoinrul.es>
-// SPDX-FileCopyrightText: 2024 foboscheshir <156405958+foboscheshir@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 icekot8 <93311212+icekot8@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 lzk <124214523+lzk228@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <comedian_vs_clown@hotmail.com>
-// SPDX-FileCopyrightText: 2024 nikthechampiongr <32041239+nikthechampiongr@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 plykiya <plykiya@protonmail.com>
-// SPDX-FileCopyrightText: 2024 saintmuntzer <47153094+saintmuntzer@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 shamp <140359015+shampunj@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 strO0pwafel <153459934+strO0pwafel@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 stroopwafel <j.o.luijkx@student.tudelft.nl>
-// SPDX-FileCopyrightText: 2024 themias <89101928+themias@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 to4no_fix <156101927+chavonadelal@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 voidnull000 <18663194+voidnull000@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 J <billsmith116@gmail.com>
-// SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 ScarKy0 <106310278+ScarKy0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Popups;
@@ -99,10 +5,10 @@ using Content.Shared.Damage;
 using Content.Shared.Revenant;
 using Robust.Shared.Random;
 using Content.Shared.Tag;
-using Content.Server.Storage.Components;
-using Content.Server.Light.Components;
+using Content.Shared.Storage.Components;
 using Content.Server.Light.EntitySystems;
 using Content.Server.Ghost;
+using Content.Server.Mind;
 using Robust.Shared.Physics;
 using Content.Shared.Throwing;
 using Content.Server.Storage.EntitySystems;
@@ -117,6 +23,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Emag.Systems;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Humanoid;
+using Content.Shared.Light.Components;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -134,12 +41,16 @@ using Robust.Shared.Player;
 using Content.Shared.StatusEffect;
 using Content.Shared.Flash.Components;
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes; // End Imp Changes
+using Content.Goobstation.Shared.Wraith.Components;
+using Content.Server.Atmos.EntitySystems; // Reserve edit
+using Content.Server.Temperature.Systems; // Reserve edit
+using Content.Shared.Temperature.Components; // Reserve edit
 
 namespace Content.Server.Revenant.EntitySystems;
 
 public sealed partial class RevenantSystem
 {
+    [Dependency] private readonly EmagSystem _emagSystem = default!;
     [Dependency] private readonly ThrowingSystem _throwing = default!;
     [Dependency] private readonly EntityStorageSystem _entityStorage = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
@@ -155,12 +66,13 @@ public sealed partial class RevenantSystem
     [Dependency] private readonly RevenantAnimatedSystem _revenantAnimated = default!;
     [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
     [Dependency] private readonly ISharedPlayerManager _playerManager = default!;
+    [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly AtmosphereSystem _atmosphere = default!; // Reserve edit
+    [Dependency] private readonly TemperatureSystem _temperature = default!; // Reserve edit
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string RevenantEssenceRegen = "EssenceRegen";
+    private static readonly ProtoId<StatusEffectPrototype> RevenantEssenceRegen = "EssenceRegen";
 
-    [ValidatePrototypeId<StatusEffectPrototype>]
-    private const string FlashedId = "Flashed"; // End Imp Changes
+    private static readonly ProtoId<StatusEffectPrototype> FlashedId = "Flashed"; // End Imp Changes
 
     private void InitializeAbilities()
     {
@@ -175,6 +87,7 @@ public sealed partial class RevenantSystem
         SubscribeLocalEvent<RevenantComponent, RevenantBloodWritingEvent>(OnBloodWritingAction); // Imp
         SubscribeLocalEvent<RevenantComponent, RevenantAnimateEvent>(OnAnimateAction); // Imp
         SubscribeLocalEvent<RevenantComponent, RevenantHauntActionEvent>(OnHauntAction); // Imp
+        SubscribeLocalEvent<RevenantComponent, RevenantChillActionEvent>(OnChillAction); // Reserve edit
     }
 
     private void OnInteract(EntityUid uid, RevenantComponent component, UserActivateInWorldEvent args)
@@ -265,7 +178,7 @@ public sealed partial class RevenantSystem
             return;
         }
 
-        if (_physics.GetEntitiesIntersectingBody(uid, (int)CollisionGroup.Impassable).Count > 0)
+        if (_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
         {
             _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
             return;
@@ -329,7 +242,7 @@ public sealed partial class RevenantSystem
             return;
         DamageSpecifier dspec = new();
         dspec.DamageDict.Add("Cold", damage.Value);
-        _damage.TryChangeDamage(args.Args.Target, dspec, true, origin: uid);
+        _damage.ChangeDamage(args.Args.Target.Value, dspec, true, origin: uid);
 
         PlayHauntSound(uid, component);
 
@@ -339,7 +252,7 @@ public sealed partial class RevenantSystem
     // Begin Imp Changes
     private void PlayHauntSound(EntityUid uid, RevenantComponent comp)
     {
-     // Copy-paste but should i care?
+        // Copy-paste but should i care?
         var witnessAndRevenantFilter = Filter.Pvs(uid).RemoveWhere(player =>
         {
             if (player.AttachedEntity == null)
@@ -473,9 +386,10 @@ public sealed partial class RevenantSystem
             //chucks shit
             if (items.HasComponent(ent) &&
                 TryComp<PhysicsComponent>(ent, out var phys) && phys.BodyType != BodyType.Static)
-                _throwing.TryThrow(ent, _random.NextAngle().ToWorldVec());
+                _throwing.TryThrow(ent, _random.NextAngle().ToWorldVec(),
+                    predicted: false); // Trauma
 
-        //reserve Revenant buff start
+            //reserve Revenant buff start
             //flicker lights
             //if (lights.HasComponent(ent))
             //    _ghost.DoGhostBooEvent(ent);
@@ -534,6 +448,20 @@ public sealed partial class RevenantSystem
             var comp = EnsureComp<RevenantOverloadedLightsComponent>(allLight.First());
             comp.Target = ent; //who they gon fire at?
         }
+
+        // Reserve edit start - lights react even with nobody around: they flicker and some burst
+        foreach (var light in _lookup.GetEntitiesInRange<PoweredLightComponent>(xform.Coordinates, component.OverloadRadius))
+        {
+            // Lights about to zap someone have to stay intact
+            if (HasComp<RevenantOverloadedLightsComponent>(light))
+                continue;
+
+            if (_random.Prob(component.OverloadBreakChance))
+                _poweredLight.TryDestroyBulb(light, light.Comp);
+            else
+                _ghost.DoGhostBooEvent(light);
+        }
+        // Reserve edit end
     }
 
     private void OnBlightAction(EntityUid uid, RevenantComponent component, RevenantBlightActionEvent args)
@@ -563,13 +491,71 @@ public sealed partial class RevenantSystem
         foreach (var ent in _lookup.GetEntitiesInRange(uid, component.MalfunctionRadius))
         {
             if (_whitelistSystem.IsWhitelistFail(component.MalfunctionWhitelist, ent) ||
-                _whitelistSystem.IsBlacklistPass(component.MalfunctionBlacklist, ent))
+                _whitelistSystem.IsWhitelistPass(component.MalfunctionBlacklist, ent))
                 continue;
 
-            var ev = new GotEmaggedEvent(uid, EmagType.Interaction | EmagType.Access);
-            RaiseLocalEvent(ent, ref ev);
+            _emagSystem.TryEmagEffect(uid, uid, ent);
         }
     }
+
+    // Reserve edit start
+    /// <summary>
+    /// Freezes the area around the revenant: the air gets colder, frost covers the floor
+    /// and everyone nearby gets chilled to the bone, which slows them down.
+    /// </summary>
+    private void OnChillAction(EntityUid uid, RevenantComponent component, RevenantChillActionEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (!TryUseAbility(uid, component, component.ChillCost, component.ChillDebuffs))
+            return;
+
+        args.Handled = true;
+        PlayHauntSound(uid, component);
+
+        var xform = Transform(uid);
+        var center = _transformSystem.GetWorldPosition(xform);
+
+        // Cold air and frost on the floor
+        if (TryComp<MapGridComponent>(xform.GridUid, out var grid))
+        {
+            var box = Box2.CenteredAround(center, new Vector2(component.ChillRadius * 2, component.ChillRadius * 2));
+            foreach (var tile in _mapSystem.GetTilesIntersecting(xform.GridUid.Value, grid, box))
+            {
+                var tileCenter = _turf.GetTileCenter(tile);
+                if ((_transformSystem.ToMapCoordinates(tileCenter).Position - center).Length() > component.ChillRadius)
+                    continue;
+
+                if (_atmosphere.GetTileMixture(xform.GridUid, xform.MapUid, tile.GridIndices, true) is { } air
+                    && air.Temperature > component.ChillAirMinTemperature)
+                {
+                    air.Temperature = MathF.Max(air.Temperature - component.ChillAirTemperatureDrop, component.ChillAirMinTemperature);
+                }
+
+                if (_turf.IsSpace(tile)
+                    || _turf.IsTileBlocked(tile, CollisionGroup.Impassable)
+                    || !_random.Prob(component.ChillFrostChance))
+                    continue;
+
+                Spawn(component.ChillFrostPrototype, tileCenter);
+            }
+        }
+
+        // Chill everyone nearby to the bone
+        foreach (var victim in _lookup.GetEntitiesInRange<TemperatureComponent>(xform.Coordinates, component.ChillRadius))
+        {
+            if (victim.Owner == uid
+                || !HasComp<MobStateComponent>(victim)
+                || victim.Comp.CurrentTemperature <= component.ChillBodyMinTemperature)
+                continue;
+
+            var temp = MathF.Max(victim.Comp.CurrentTemperature - component.ChillBodyTemperatureDrop, component.ChillBodyMinTemperature);
+            _temperature.ForceChangeTemperature(victim, temp, victim.Comp);
+            _popup.PopupEntity(Loc.GetString("revenant-chill-victim"), victim, victim, PopupType.MediumCaution);
+        }
+    }
+    // Reserve edit end
 
     // Begin Imp Changes
     private void OnBloodWritingAction(EntityUid uid, RevenantComponent component, RevenantBloodWritingEvent args)
@@ -589,10 +575,11 @@ public sealed partial class RevenantSystem
         }
         else
         {
-            _handsSystem.AddHand(uid, "crayon", HandLocation.Middle);
+            var handId = "crayon";
+            _handsSystem.AddHand((uid, hands), handId, HandLocation.Middle);
             var crayon = Spawn("CrayonBlood");
             component.BloodCrayon = crayon;
-            _handsSystem.DoPickup(uid, hands.Hands["crayon"], crayon);
+            _handsSystem.DoPickup(uid, handId, crayon);
             EnsureComp<UnremoveableComponent>(crayon);
         }
     }
@@ -602,10 +589,37 @@ public sealed partial class RevenantSystem
         if (args.Handled)
             return;
 
+        // Reserve edit start - animate every item around the revenant instead of a single target
+        var coords = _transformSystem.GetMapCoordinates(uid);
+        var items = new List<(EntityUid Uid, float Dist)>();
+        foreach (var item in _lookup.GetEntitiesInRange<ItemComponent>(coords, comp.AnimateRadius))
+        {
+            if (!_revenantAnimated.CanAnimateObject(item))
+                continue;
+
+            var dist = (_transformSystem.GetMapCoordinates(item).Position - coords.Position).LengthSquared();
+            items.Add((item, dist));
+        }
+
+        if (items.Count == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("revenant-animate-no-items"), uid, uid);
+            return;
+        }
+
+        // Only charge essence and start the cooldown when something will actually be animated
+        if (!TryUseAbility(uid, comp, comp.AnimateCost, comp.AnimateDebuffs))
+            return;
+
+        args.Handled = true;
         PlayHauntSound(uid, comp); //Reserve edit
 
-        if (_revenantAnimated.CanAnimateObject(args.Target) && TryUseAbility(uid, comp, comp.AnimateCost, comp.AnimateDebuffs))
-            _revenantAnimated.TryAnimateObject(args.Target, comp.AnimateTime, (uid, comp));
+        items.Sort((a, b) => a.Dist.CompareTo(b.Dist));
+        for (var i = 0; i < Math.Min(items.Count, comp.AnimateMaxItems); i++)
+        {
+            _revenantAnimated.TryAnimateObject(items[i].Uid, comp.AnimateTime, (uid, comp));
+        }
+        // Reserve edit end
     }
     // End Imp Changes
 }

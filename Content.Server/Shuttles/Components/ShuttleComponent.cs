@@ -1,15 +1,7 @@
-// SPDX-FileCopyrightText: 2022 Radrark <76271993+Radrark@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 metalgearsloth <metalgearsloth@gmail.com>
-// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 Kevin Zheng <kevinz5000@gmail.com>
-// SPDX-FileCopyrightText: 2023 router <messagebus@vk.com>
-// SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
+using Content.Shared._NF.Shuttles.Events;
 
 namespace Content.Server.Shuttles.Components
 {
@@ -31,7 +23,7 @@ namespace Content.Server.Shuttles.Components
         /// Maximum velocity.
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
-        public float BaseMaxLinearVelocity = 20f;
+        public float BaseMaxLinearVelocity = 60f;
 
         public const float MaxAngularVelocity = 4f;
 
@@ -79,5 +71,25 @@ namespace Content.Server.Shuttles.Components
         /// </summary>
         [DataField]
         public float DampingModifier;
+
+        /// <summary>
+        /// Optional override for the FTL cooldown for this shuttle.
+        /// If not null, then the value will be used instead of the shuttle.cooldown CCVar.
+        /// </summary>
+        [DataField]
+        public TimeSpan? FTLCooldownOverride = null;
+
+        /// <summary>
+        /// Frontier
+        /// Contains info about BodyModifiers for all Dampening modes.
+        /// </summary>
+        [DataField]
+        public Dictionary<InertiaDampeningMode, float> DampingModifiers = new()
+        {
+            [InertiaDampeningMode.Cruise] = 0.0075f,
+            [InertiaDampeningMode.Dampen] = 0.25f,
+            [InertiaDampeningMode.Anchor] = 2f,
+            [InertiaDampeningMode.None] = 0.25f, // Normally unobtainable
+        };
     }
 }

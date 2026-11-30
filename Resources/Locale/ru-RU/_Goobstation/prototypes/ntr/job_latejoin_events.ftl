@@ -1,0 +1,12 @@
+ent-SecurityJobUnlock = Больше ролей СБ
+    .desc = { ent-BaseGameRule.desc }
+ent-ScienceJobUnlock = Больше ролей РнД
+    .desc = { ent-BaseGameRule.desc }
+ent-ServiceJobUnlock = Больше ролей сервиса
+    .desc = { ent-BaseGameRule.desc }
+ent-CargoJobUnlock = Больше ролей карго
+    .desc = { ent-BaseGameRule.desc }
+ent-EngineeringJobUnlock = Больше ролей инженерии
+    .desc = { ent-BaseGameRule.desc }
+ent-MedicalJobUnlock = Больше ролей медицины
+    .desc = { ent-BaseGameRule.desc }

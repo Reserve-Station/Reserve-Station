@@ -1,8 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 collective-mind-dragon = Космический дракон
 collective-mind-lingmind = Разум улья
 collective-mind-tidemind = Приливной разум
@@ -13,3 +8,6 @@ collective-mind-binary = Двоичный
 collective-mind-mousemind = Мышиный разум
 collective-mind-dronemind = Разум дрона
 collective-mind-empathy = Сочувствие
+collective-mind-bingle = Бингл-разум
+collective-mind-shadow-mind = Разум Теней
+collective-mind-xeno = Разум Улья

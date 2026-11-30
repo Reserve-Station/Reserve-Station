@@ -1,39 +1,57 @@
 job-name-futureagent = Агент будущего
-job-name-salvagediver = Утилизатор Десантник
-job-name-ntr = Представитель НаноТразен
-job-name-bs = Офицер Синиего Щита
+job-name-salvagediver = Утилизатор-десантинк
+job-name-ntr = Представитель NanoTrasen
+job-name-bs = Агент Синего Щита
+job-name-bso = Офицер Синего Щита
 job-name-overall = Общий
-job-name-exec = Исполнительный доступ
+job-name-tider = Тайдер
 
 # Флот
 
-job-name-navyofficer = Офицер военно-морского флота
-job-name-navy-officer-undercover = Офицер военно-морского флота под прикрытием
-job-name-navycaptain = Капитан флота
+job-name-navyofficer = Офицер ВКФ
+job-name-navy-officer-undercover = Офицер ВКФ под прикрытием
+job-name-special-operations-officer = Офицер спецопераций
+job-name-navycaptain = Капитан ВКФ
 job-name-diplomat = Дипломат
 job-name-inspector = Аудитор Центрального Командования
-job-name-nct = Карьерный тренер Нанотрейзен
+job-name-nct = Карьерный тренер NanoTrasen
 
 # Half Life
 
-job-name-hecu = Оперативник ХЕКУ
-job-name-gman = Джи-Мен
+job-name-hecu = Оперативник HECU
+job-name-highcommander = Верховный главнокомандующий
+job-name-governmentman = Джи-мэн
 
 # Misc
 
-job-name-conquest = Конквест
-job-name-greytide = Грейтайдер
+job-name-conquest = Завоеватель
+job-name-mercenarycaptain = Капитан наёмников
+job-name-radiohost = Радиоведущий
 
 # Таймеры ролей - сделайте их в алфавитном порядке или я вас порежу (не слушайте апстрим, я скопировал и вставил это, сделайте их не в алфавитном порядке :godo:)
 
-JobBlueshieldOfficer = Офицер "Синий Щит"
-JobNanotrasenRepresentative = Представитель НаноТрейзен
-JobHecuOperative = Оперативник ХЕКУ
-JobNanotrasenCareerTrainer = Профессиональный тренер НаноТрейзен
-JobNavyOfficer = Офицер военно-морского флота
-JobNavyOfficerUndercover = Офицер флота под прикрытием
-JobNavyCaptain = Капитан флота
+JobBlueshieldOfficer = Офицер Синего Щита
+JobNanotrasenRepresentative = Представитель NanoTrasen
+JobHecuOperative = Оперативник HECU
+JobNanotrasenCareerTrainer = Карьерный тренер NanoTrasen
+JobNavyOfficer = Офицер ВКФ
+JobNavyOfficerUndercover = Офицер ВКФ под прикрытием
+JobSpecialOperationsOfficer = Офицер спецопераций
+JobNavyCaptain = Капитан ВКФ
 JobDiplomat = Дипломат
-JobGovernmentMan = Джи-Мен
-JobConquest = Конквест
+JobGovernmentMan = Джи-мэн
+JobConquest = Завоеватель
 JobInspector = Аудитор Центрального Командования
+JobMercenaryCaptain = Капитан наёмников
+JobRoboticist = Робототехник
+JobRadioHost = Радиоведущий
+JobVirologist = Вирусолог
+JobShaftMiner = Шахтёр
+
+job-name-exec = служебный доступ
+
+job-name-navy-captain = капитан ВКФ
+
+job-name-navy-officer = офицер ЦК
+
+job-name-outercommander = офицер ТСФ

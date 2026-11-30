@@ -1,18 +1,21 @@
-# SPDX-FileCopyrightText: 2023 brainfood1183 <113240905+brainfood1183@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: vendingMachineInventory
   id: HappyHonkDispenserInventory
   startingInventory:
-    HappyHonk: 10
+    HappyHonk: 6  # Reserve: Orchid's Barmania - Vendichaos
     HappyHonkMime: 4
+    # Reserve: Orchid's Barmania - Vendichaos start
+    FoodMealHappyHonkBigBite: 2
+    DrinkEggCan: 3
+    DrinkNothingCan: 3
+    # Reserve: Orchid's Barmania - Vendichaos end
   contrabandInventory:
     ToyFigurineClown: 1
     ToyFigurineMime: 1
     ToyFigurineNukie: 1
-  emaggedInventory:
     HappyHonkCluwne: 1
+    FoodBoxDonkpocketHonk: 1  # Reserve: Orchid's Barmania - Vendichaos
+  emaggedInventory:
     HappyHonkNukie: 1
+    HappyHonkNukieSnacks: 1  # Reserve: Orchid's Barmania - Vendichaos

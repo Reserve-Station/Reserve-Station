@@ -1,35 +1,11 @@
-# SPDX-FileCopyrightText: 2023 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Aru Moon <anton17082003@gmail.com>
-# SPDX-FileCopyrightText: 2023 ElectroJr <leonsfriedrich@gmail.com>
-# SPDX-FileCopyrightText: 2023 Julian Giebel <juliangiebel@live.de>
-# SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Naive817 <31364560+Naive817@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-# SPDX-FileCopyrightText: 2023 Visne <39844191+Visne@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 chromiumboy <50505512+chromiumboy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 end <72604018+laok233@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2023 metalgearsloth <comedian_vs_clown@hotmail.com>
-# SPDX-FileCopyrightText: 2023 moonheart08 <moonheart08@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Ben Velie <veliebm@gmail.com>
-# SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 GrownSamoyedDog <61863648+GrownSamoyedDog@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-# SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: guideEntry
   id: Engineering
-  abstract: true #Reserve guidebook
   name: guide-entry-engineering
   text: "/ServerInfo/Guidebook/Engineering/Engineering.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Engineering.xml"
   children:
   - Atmospherics
   - Construction
@@ -40,9 +16,10 @@
 
 - type: guideEntry
   id: Construction
-  abstract: true #Reserve guidebook
   name: guide-entry-construction
   text: "/ServerInfo/Guidebook/Engineering/Construction.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Construction.xml"
   children:
   - Airlocks
   - ExpandingRepairingStation
@@ -50,35 +27,40 @@
 
 - type: guideEntry
   id: ExpandingRepairingStation
-  abstract: true #Reserve guidebook
   name: guide-entry-expandingrepairingstation
   text: "/ServerInfo/Guidebook/Engineering/ExpandingRepairingStation.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/ExpandingRepairingStation.xml"
 
 - type: guideEntry
   id: Airlocks
-  abstract: true #Reserve guidebook
   name: guide-entry-airlocks
   text: "/ServerInfo/Guidebook/Engineering/Airlocks.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Airlocks.xml"
   children:
   - AirlockSecurity
 
 - type: guideEntry
   id: WirePanels
-  abstract: true #Reserve guidebook
   name: guide-entry-wirepanels
   text: "/ServerInfo/Guidebook/Engineering/WirePanels.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/WirePanels.xml"
 
 - type: guideEntry
   id: AirlockSecurity
-  abstract: true #Reserve guidebook
   name: guide-entry-airlock-security
   text: "/ServerInfo/Guidebook/Engineering/AirlockSecurity.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AirlockSecurity.xml"
 
 - type: guideEntry
   id: Atmospherics
-  abstract: true #Reserve guidebook
   name: guide-entry-atmospherics
   text: "/ServerInfo/Guidebook/Engineering/Atmospherics.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Atmospherics.xml"
   children:
   - GasManipulation
   - AtmosphericsSystems
@@ -88,9 +70,10 @@
 
 - type: guideEntry
   id: GasManipulation
-  abstract: true #Reserve guidebook
   name: guide-entry-gasmanipulation
   text: "/ServerInfo/Guidebook/Engineering/GasManipulation.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/GasManipulation.xml"
   children:
   - AtmosphereInOut
   - Pipes
@@ -100,24 +83,28 @@
   - GasCanisters
   - Thermomachines
   - GasCondensing
+  - GasRecycling
 
 - type: guideEntry
   id: Pipes
-  abstract: true #Reserve guidebook
   name: guide-entry-pipes
   text: "/ServerInfo/Guidebook/Engineering/Pipes.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Pipes.xml"
 
 - type: guideEntry
   id: Pumps
-  abstract: true #Reserve guidebook
   name: guide-entry-pumps
   text: "/ServerInfo/Guidebook/Engineering/Pumps.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Pumps.xml"
 
 - type: guideEntry
   id: AtmosphereInOut
-  abstract: true #Reserve guidebook
   name: guide-entry-atmosphereinout
   text: "/ServerInfo/Guidebook/Engineering/AtmosphereInOut.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosphereInOut.xml"
   children:
   - AirVent
   - PassiveVent
@@ -127,106 +114,137 @@
 
 - type: guideEntry
   id: AirVent
-  abstract: true #Reserve guidebook
   name: guide-entry-airvent
   text: "/ServerInfo/Guidebook/Engineering/AirVent.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AirVent.xml"
 
 - type: guideEntry
   id: PassiveVent
-  abstract: true #Reserve guidebook
   name: guide-entry-passivevent
   text: "/ServerInfo/Guidebook/Engineering/PassiveVent.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PassiveVent.xml"
 
 - type: guideEntry
   id: AirInjector
-  abstract: true #Reserve guidebook
   name: guide-entry-airinjector
   text: "/ServerInfo/Guidebook/Engineering/AirInjector.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AirInjector.xml"
 
 - type: guideEntry
   id: AirScrubber
-  abstract: true #Reserve guidebook
   name: guide-entry-airscrubber
   text: "/ServerInfo/Guidebook/Engineering/AirScrubber.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AirScrubber.xml"
 
 - type: guideEntry
   id: PortableScrubber
-  abstract: true #Reserve guidebook
   name: guide-entry-portablescrubber
   text: "/ServerInfo/Guidebook/Engineering/PortableScrubber.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PortableScrubber.xml"
 
 - type: guideEntry
   id: Valves
-  abstract: true #Reserve guidebook
   name: guide-entry-valves
   text: "/ServerInfo/Guidebook/Engineering/Valves.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Valves.xml"
   children:
   - ManualValve
   - SignalValve
   - PneumaticValve
   - PassiveGate
+  - PressureRegulator
 
 - type: guideEntry
   id: ManualValve
-  abstract: true #Reserve guidebook
   name: guide-entry-manualvalve
   text: "/ServerInfo/Guidebook/Engineering/ManualValve.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/ManualValve.xml"
 
 - type: guideEntry
   id: SignalValve
-  abstract: true #Reserve guidebook
   name: guide-entry-signalvalve
   text: "/ServerInfo/Guidebook/Engineering/SignalValve.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/SignalValve.xml"
 
 - type: guideEntry
   id: PneumaticValve
-  abstract: true #Reserve guidebook
   name: guide-entry-pneumaticvalve
   text: "/ServerInfo/Guidebook/Engineering/PneumaticValve.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PneumaticValve.xml"
 
 - type: guideEntry
   id: PassiveGate
-  abstract: true #Reserve guidebook
   name: guide-entry-passivegate
   text: "/ServerInfo/Guidebook/Engineering/PassiveGate.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PassiveGate.xml"
+
+- type: guideEntry
+  id: PressureRegulator
+  name: guide-entry-ressureregulator
+  text: "/ServerInfo/Guidebook/Engineering/PressureRegulator.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PressureRegulator.xml"
 
 - type: guideEntry
   id: MixingAndFiltering
-  abstract: true #Reserve guidebook
   name: guide-entry-mixingandfiltering
   text: "/ServerInfo/Guidebook/Engineering/MixingAndFiltering.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/MixingAndFiltering.xml"
 
 - type: guideEntry
   id: GasCanisters
-  abstract: true #Reserve guidebook
   name: guide-entry-gascanisters
   text: "/ServerInfo/Guidebook/Engineering/GasCanisters.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/GasCanisters.xml"
 
 - type: guideEntry
   id: Thermomachines
-  abstract: true #Reserve guidebook
   name: guide-entry-thermomachines
   text: "/ServerInfo/Guidebook/Engineering/Thermomachines.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Thermomachines.xml"
   children:
   - Radiators
 
 - type: guideEntry
   id: GasCondensing
-  abstract: true #Reserve guidebook
   name: guide-entry-gascondensing
   text: "/ServerInfo/Guidebook/Engineering/GasCondensing.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/GasCondensing.xml"
+
+- type: guideEntry
+  id: GasRecycling
+  name: guide-entry-gasrecycling
+  text: "/ServerInfo/Guidebook/Engineering/GasRecycling.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/GasRecycling.xml"
 
 - type: guideEntry
   id: Radiators
-  abstract: true #Reserve guidebook
   name: guide-entry-radiators
   text: "/ServerInfo/Guidebook/Engineering/Radiators.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Radiators.xml"
 
 - type: guideEntry
   id: AtmosphericsSystems
-  abstract: true #Reserve guidebook
   name: guide-entry-atmosphericssystems
   text: "/ServerInfo/Guidebook/Engineering/AtmosphericsSystems.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosphericsSystems.xml"
   children:
   - PipeNetworks
   - DeviceMonitoringAndControl
@@ -235,15 +253,17 @@
 
 - type: guideEntry
   id: PipeNetworks
-  abstract: true #Reserve guidebook
   name: guide-entry-pipenetworks
   text: "/ServerInfo/Guidebook/Engineering/PipeNetworks.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PipeNetworks.xml"
 
 - type: guideEntry
   id: DeviceMonitoringAndControl
-  abstract: true #Reserve guidebook
   name: guide-entry-devicemonitoringandcontrol
   text: "/ServerInfo/Guidebook/Engineering/DeviceMonitoringAndControl.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/DeviceMonitoringAndControl.xml"
   children:
   - AirAlarms
   - AtmosphericAlertsComputer
@@ -251,92 +271,114 @@
 
 - type: guideEntry
   id: AirAlarms
-  abstract: true #Reserve guidebook
   name: guide-entry-airalarms
   text: "/ServerInfo/Guidebook/Engineering/AirAlarms.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AirAlarms.xml"
 
 - type: guideEntry
   id: AtmosphericAlertsComputer
-  abstract: true #Reserve guidebook
   name: guide-entry-atmosphericalertscomputer
   text: "/ServerInfo/Guidebook/Engineering/AtmosphericAlertsComputer.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosphericAlertsComputer.xml"
 
 - type: guideEntry
   id: AtmosphericNetworkMonitor
-  abstract: true #Reserve guidebook
   name: guide-entry-atmosphericnetworkmonitor
   text: "/ServerInfo/Guidebook/Engineering/AtmosphericNetworkMonitor.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosphericNetworkMonitor.xml"
 
 - type: guideEntry
   id: FireAndGasControl
-  abstract: true #Reserve guidebook
   name: guide-entry-fireandgascontrol
   text: "/ServerInfo/Guidebook/Engineering/FireAndGasControl.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/FireAndGasControl.xml"
 
 - type: guideEntry
   id: GasMiningAndStorage
-  abstract: true #Reserve guidebook
   name: guide-entry-gasminingandstorage
   text: "/ServerInfo/Guidebook/Engineering/GasMiningAndStorage.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/GasMiningAndStorage.xml"
 
 - type: guideEntry
   id: AtmosphericUpsets
-  abstract: true #Reserve guidebook
   name: guide-entry-atmosphericupsets
   text: "/ServerInfo/Guidebook/Engineering/AtmosphericUpsets.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosphericUpsets.xml"
   children:
   - Fires
   - Spacing
+  - DeltaPressure
 
 - type: guideEntry
   id: Fires
-  abstract: true #Reserve guidebook
   name: guide-entry-fires
   text: "/ServerInfo/Guidebook/Engineering/Fires.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Fires.xml"
 
 - type: guideEntry
   id: Spacing
-  abstract: true #Reserve guidebook
   name: guide-entry-spacing
   text: "/ServerInfo/Guidebook/Engineering/Spacing.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Spacing.xml"
+
+- type: guideEntry
+  id: DeltaPressure
+  name: guide-entry-deltapressure
+  text: "/ServerInfo/Guidebook/Engineering/DeltaPressure.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/DeltaPressure.xml"
 
 - type: guideEntry
   id: AtmosTools
-  abstract: true #Reserve guidebook
   name: guide-entry-atmostools
   text: "/ServerInfo/Guidebook/Engineering/AtmosTools.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AtmosTools.xml"
 
 - type: guideEntry
   id: Gasses
-  abstract: true #Reserve guidebook
   name: guide-entry-gasses
   text: "/ServerInfo/Guidebook/Engineering/Gasses.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Gasses.xml"
 
 - type: guideEntry
   id: ShuttleCraft
-  abstract: true #Reserve guidebook
   name: guide-entry-shuttle-craft
   text: "/ServerInfo/Guidebook/Engineering/Shuttlecraft.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Shuttlecraft.xml"
 
 - type: guideEntry
   id: Networking
-  abstract: true #Reserve guidebook
   name: guide-entry-networking
   text: "/ServerInfo/Guidebook/Engineering/Networking.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Networking.xml"
   children:
   - AccessConfigurator
 
 - type: guideEntry
   id: AccessConfigurator
-  abstract: true #Reserve guidebook
   name: guide-entry-access-configurator
   text: "/ServerInfo/Guidebook/Engineering/AccessConfigurator.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AccessConfigurator.xml"
 
 - type: guideEntry
   id: Power
-  abstract: true #Reserve guidebook
   name: guide-entry-power
   text: "/ServerInfo/Guidebook/Engineering/Power.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Power.xml"
   children:
     - Generators
     - InspectingPower
@@ -346,33 +388,38 @@
 
 - type: guideEntry
   id: InspectingPower
-  abstract: true #Reserve guidebook
   name: guide-entry-inspectingpower
   text: "/ServerInfo/Guidebook/Engineering/InspectingPower.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/InspectingPower.xml"
 
 - type: guideEntry
   id: PowerStorage
-  abstract: true #Reserve guidebook
   name: guide-entry-powerstorage
   text: "/ServerInfo/Guidebook/Engineering/PowerStorage.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PowerStorage.xml"
 
 - type: guideEntry
   id: Ramping
-  abstract: true #Reserve guidebook
   name: guide-entry-ramping
   text: "/ServerInfo/Guidebook/Engineering/Ramping.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Ramping.xml"
 
 - type: guideEntry
   id: VoltageNetworks
-  abstract: true #Reserve guidebook
   name: guide-entry-voltagenetworks
   text: "/ServerInfo/Guidebook/Engineering/VoltageNetworks.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/VoltageNetworks.xml"
 
 - type: guideEntry
   id: Generators
-  abstract: true #Reserve guidebook
   name: guide-entry-generators
   text: "/ServerInfo/Guidebook/Engineering/Generators.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/Generators.xml"
   children:
   - PortableGenerator
   - AME
@@ -384,51 +431,59 @@
 
 - type: guideEntry
   id: AME
-  abstract: true #Reserve guidebook
   name: guide-entry-ame
   text: "/ServerInfo/Guidebook/Engineering/AME.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/AME.xml"
 
 - type: guideEntry
   id: SingularityTeslaEngine
-  abstract: true #Reserve guidebook
   name: guide-entry-singularityteslaengine
   text: "/ServerInfo/Guidebook/Engineering/SingularityTeslaEngine.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/SingularityTeslaEngine.xml"
   children:
   - SingularityEngine
   - TeslaEngine
 
 - type: guideEntry
   id: SingularityEngine
-  abstract: true #Reserve guidebook
   name: guide-entry-singularityengine
   text: "/ServerInfo/Guidebook/Engineering/SingularityEngine.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/SingularityEngine.xml"
 
 - type: guideEntry
   id: TeslaEngine
-  abstract: true #Reserve guidebook
   name: guide-entry-teslaengine
   text: "/ServerInfo/Guidebook/Engineering/TeslaEngine.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/TeslaEngine.xml"
 
 - type: guideEntry
   id: TEG
-  abstract: true #Reserve guidebook
   name: guide-entry-teg
   text: "/ServerInfo/Guidebook/Engineering/TEG.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/TEG.xml"
 
 - type: guideEntry
   id: RTG
-  abstract: true #Reserve guidebook
   name: guide-entry-rtg
   text: "/ServerInfo/Guidebook/Engineering/RTG.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/RTG.xml"
 
 - type: guideEntry
   id: PortableGenerator
-  abstract: true #Reserve guidebook
   name: guide-entry-portable-generator
   text: "/ServerInfo/Guidebook/Engineering/PortableGenerator.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/PortableGenerator.xml"
 
 - type: guideEntry
   id: SolarPanels
-  abstract: true #Reserve guidebook
   name: guide-entry-solarpanels
   text: "/ServerInfo/Guidebook/Engineering/SolarPanels.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Engineering/SolarPanels.xml"

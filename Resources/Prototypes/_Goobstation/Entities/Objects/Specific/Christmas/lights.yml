@@ -1,19 +1,11 @@
-# SPDX-FileCopyrightText: 2024 Emisse <99158783+Emisse@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 IProduceWidgets <107586145+IProduceWidgets@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-# SPDX-FileCopyrightText: 2024 Plykiya <58439124+Plykiya@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Southbridge <7013162+southbridge-fur@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Spanky <scott@wearejacob.com>
-# SPDX-FileCopyrightText: 2024 Spessmann <156740760+Spessmann@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Ubaser <134914314+UbaserB@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # I couldn't figure out how randomsprite works so this mess was created!!!
 # Also pointlight masks were probably created by yakub or some shit to fuck with people holy god
 # Pointlight masks were coded in hell and sent up to us ong
 - type: entity
   id: SpawnerChristmasLightsWhite
+  name: Christmas Lights Spawner
+  suffix: White
   parent: MarkerBase
   components:
   - type: Sprite
@@ -33,6 +25,8 @@
 
 - type: entity
   id: SpawnerChristmasLightsRed
+  name: Christmas Lights Spawner
+  suffix: Red
   parent: MarkerBase
   components:
   - type: Sprite
@@ -53,6 +47,8 @@
 
 - type: entity
   id: SpawnerChristmasLightsBlue
+  name: Christmas Lights Spawner
+  suffix: Blue
   parent: MarkerBase
   components:
   - type: Sprite
@@ -73,7 +69,9 @@
 
 - type: entity
   id: ChristmasLightsWhite1
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -84,11 +82,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite2
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -99,11 +99,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite3
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -114,11 +116,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite4
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -129,11 +133,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite5
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -144,11 +150,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsWhite6
+  name: white christmas lights
   description: Some white Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -159,11 +167,13 @@
     color: "#f9f375"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed1
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -175,11 +185,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed2
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -191,11 +203,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed3
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -207,11 +221,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed4
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -223,11 +239,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed5
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -239,11 +257,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsRed6
+  name: red christmas lights
   description: Some red Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -255,11 +275,13 @@
     color: "#fc8d8d"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue1
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -271,11 +293,13 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue2
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -287,11 +311,13 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue3
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -303,11 +329,13 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue4
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -319,11 +347,13 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue5
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -335,11 +365,13 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle
 
 - type: entity
   id: ChristmasLightsBlue6
+  name: blue christmas lights
   description: Some blue Christmas lights.
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: "/Textures/_Goobstation/Objects/Specific/Christmas/lights.rsi"
@@ -351,4 +383,4 @@
     color: "#61accf"
     radius: 3
     energy: 4
-    mask: /Textures/Effects/LightMasks/sparklemask.png
+    lightMask: Sparkle

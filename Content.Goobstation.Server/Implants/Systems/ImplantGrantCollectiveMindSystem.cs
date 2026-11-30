@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Server.Implants.Components;
@@ -16,21 +13,22 @@ public sealed class ImplantGrantCollectiveMindSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ImplantGrantCollectiveMindComponent, ImplantImplantedEvent>(OnImplanted);
-        SubscribeLocalEvent<CollectiveMindComponent, ImplantRemovedFromEvent>(OnUnimplanted);
+        SubscribeLocalEvent<ImplantGrantCollectiveMindComponent, ImplantRemovedEvent>(OnRemoved);
     }
 
-    public void OnImplanted(EntityUid uid, ImplantGrantCollectiveMindComponent comp, ref ImplantImplantedEvent ev)
+    public void OnImplanted(Entity<ImplantGrantCollectiveMindComponent> ent, ref ImplantImplantedEvent args)
     {
-        if (ev.Implanted == null)
+        var mind = EnsureComp<CollectiveMindComponent>(args.Implanted);
+        mind.Channels.Add(ent.Comp.CollectiveMind);
+    }
+
+    public void OnRemoved(Entity<ImplantGrantCollectiveMindComponent> ent, ref ImplantRemovedEvent args)
+    {
+        if (!TryComp<CollectiveMindComponent>(args.Implanted, out var comp))
             return;
 
-        var mind = EnsureComp<CollectiveMindComponent>(ev.Implanted.Value);
-        mind.Channels.Add(comp.CollectiveMind);
-    }
-
-    public void OnUnimplanted(Entity<CollectiveMindComponent> ent, ref ImplantRemovedFromEvent args)
-    {
-        if (TryComp<ImplantGrantCollectiveMindComponent>(args.Implant, out var implant))
-            ent.Comp.Channels.Remove(implant.CollectiveMind);
+        comp.Channels.Remove(ent.Comp.CollectiveMind);
+        if (comp.Channels.Count == 0)
+            RemComp(args.Implanted, comp);
     }
 }

@@ -1,13 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2024 Fishbait <Fishbait@git.ml>
-// SPDX-FileCopyrightText: 2024 fishbait <gnesse@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 August Eymann <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -22,7 +12,6 @@ using Content.Server.Actions;
 using Content.Server.AlertLevel;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.GameTicking;
-using Content.Server.RoundEnd;
 using Content.Server.Station.Systems;
 using Content.Server.Store.Systems;
 using Content.Shared.Actions;
@@ -44,36 +33,35 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Server.Blob;
 
-public sealed class BlobCoreSystem : EntitySystem
+public sealed partial class BlobCoreSystem : EntitySystem
 {
-    [Dependency] private readonly AlertsSystem _alerts = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly GameTicker _gameTicker = default!;
-    [Dependency] private readonly ExplosionSystem _explosionSystem = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly StationSystem _stationSystem = default!;
-    [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
-    [Dependency] private readonly RoundEndSystem _roundEndSystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaDataSystem = default!;
-    [Dependency] private readonly ActionsSystem _action = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly StoreSystem _storeSystem = default!;
-    [Dependency] private readonly BlobTileSystem _blobTile = default!;
+    [Dependency] private AlertsSystem _alerts = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
+    [Dependency] private ExplosionSystem _explosionSystem = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private StationSystem _stationSystem = default!;
+    [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
+    [Dependency] private MetaDataSystem _metaDataSystem = default!;
+    [Dependency] private ActionsSystem _action = default!;
+    [Dependency] private MapSystem _mapSystem = default!;
+    [Dependency] private StoreSystem _storeSystem = default!;
+    [Dependency] private BlobTileSystem _blobTile = default!;
 
     private EntityQuery<BlobTileComponent> _tile;
     private EntityQuery<BlobFactoryComponent> _factory;
     private EntityQuery<BlobNodeComponent> _node;
 
-    [ValidatePrototypeId<AlertPrototype>]
-    private const string BlobHealth = "BlobHealth";
-    [ValidatePrototypeId<AlertPrototype>]
-    private const string BlobResource = "BlobResource";
-    [ValidatePrototypeId<CurrencyPrototype>]
-    private const string BlobMoney = "BlobPoint";
+    private static readonly ProtoId<AlertPrototype> BlobHealth = "BlobHealth";
+    private static readonly ProtoId<AlertPrototype> BlobResource = "BlobResource";
+    private static readonly ProtoId<CurrencyPrototype> BlobMoney = "BlobPoint";
 
     private readonly ReaderWriterLockSlim _pointsChange = new();
 
@@ -101,7 +89,7 @@ public sealed class BlobCoreSystem : EntitySystem
     private const double KillCoreJobTime = 0.5;
     private readonly JobQueue _killCoreJobQueue = new(KillCoreJobTime);
 
-    public sealed class KillBlobCore(
+    public sealed partial class KillBlobCore(
         BlobCoreSystem system,
         EntityUid? station,
         Entity<BlobCoreComponent> ent,
@@ -219,8 +207,8 @@ public sealed class BlobCoreSystem : EntitySystem
 
     private void OnBlobCaptureInfo(EntityUid uid, Objectives.BlobCaptureConditionComponent component, ref ObjectiveAfterAssignEvent args)
     {
-        _metaDataSystem.SetEntityName(uid,Loc.GetString("objective-condition-blob-capture-title"));
-        _metaDataSystem.SetEntityDescription(uid,Loc.GetString("objective-condition-blob-capture-description", ("count", component.Target)));
+        _metaDataSystem.SetEntityName(uid, Loc.GetString("objective-condition-blob-capture-title"));
+        _metaDataSystem.SetEntityDescription(uid, Loc.GetString("objective-condition-blob-capture-description", ("count", component.Target)));
     }
 
     private void OnBlobCaptureProgress(EntityUid uid, Objectives.BlobCaptureConditionComponent component, ref ObjectiveGetProgressEvent args)
@@ -301,7 +289,7 @@ public sealed class BlobCoreSystem : EntitySystem
             blobTileComponent.Color = component.ChemСolors[newChem];
             Dirty(blobTile, blobTileComponent);
 
-            ChangeBlobEntChem(blobTile, newChem);
+            ChangeBlobEntChem(blobTile, newChem, blobTileComponent);
 
             if (!_factory.TryGetComponent(blobTile, out var blobFactoryComponent))
                 continue;
@@ -326,8 +314,11 @@ public sealed class BlobCoreSystem : EntitySystem
         }
     }
 
-    private void ChangeBlobEntChem(EntityUid uid, BlobChemType newChem)
+    private void ChangeBlobEntChem(EntityUid uid, BlobChemType newChem, BlobTileComponent? compo = null)
     {
+        // No change for reflective blobs! SPCR-2025
+        if (compo is not null && compo.BlobTileType == BlobTileType.Reflective)
+            return;
         switch (newChem)
         {
             case BlobChemType.ExplosiveLattice:
@@ -336,6 +327,12 @@ public sealed class BlobCoreSystem : EntitySystem
                 break;
             case BlobChemType.ElectromagneticWeb:
                 _damageable.SetDamageModifierSetId(uid, "ElectromagneticWebBlob");
+                break;
+            case BlobChemType.SinewyTendons:
+                _damageable.SetDamageModifierSetId(uid, "SinewyTendonsBlob");
+                break;
+            case BlobChemType.ChainCoating:
+                _damageable.SetDamageModifierSetId(uid, "ChainCoatingBlob");
                 break;
             default:
                 _damageable.SetDamageModifierSetId(uid, "BaseBlob");
@@ -378,7 +375,7 @@ public sealed class BlobCoreSystem : EntitySystem
         }
 
         ConnectBlobTile((blobTileUid, blobTileComp), blobCore, nearNode);
-        ChangeBlobEntChem(blobTileUid, blobCoreComp.CurrentChem);
+        ChangeBlobEntChem(blobTileUid, blobCoreComp.CurrentChem, blobTileComp);
 
         Dirty(blobTileUid, blobTileComp);
 
@@ -400,7 +397,6 @@ public sealed class BlobCoreSystem : EntitySystem
         var tileComp = tile.Comp;
 
         coreComp.BlobTiles.Add(tile);
-
         tileComp.Color = coreComp.ChemСolors[coreComp.CurrentChem];
         tileComp.Core = core;
         Dirty(tile, tileComp);
@@ -469,7 +465,7 @@ public sealed class BlobCoreSystem : EntitySystem
         if (tile.Comp.Core == null ||
             tile.Comp.BlobTileType == newTile ||
             tile.Comp.BlobTileType == BlobTileType.Core ||
-            tile.Comp.BlobTileType != checkTile)
+            tile.Comp.BlobTileType != checkTile && checkTile != BlobTileType.Invalid)
         {
             _popup.PopupCoordinates(Loc.GetString("blob-target-normal-blob-invalid"), coords, performer, PopupType.Large);
             return false;
@@ -524,7 +520,7 @@ public sealed class BlobCoreSystem : EntitySystem
         if (!CheckValidBlobTile(blobTile.Value, nearNode, args.RequireNode, args))
             return;
 
-        if (!TryUseAbility(blobCore, blobCore.Comp.BlobTileCosts[tileType], coords))
+        if (!TryUseAbility(blobCore, GetTileCost(blobCore, tileType), coords))
             return;
 
         TransformBlobTile(
@@ -574,10 +570,9 @@ public sealed class BlobCoreSystem : EntitySystem
                 if (blobRuleComp.Stage is BlobStage.TheEnd or BlobStage.Default)
                     continue;
 
-                if(stationUid != null)
+                if (stationUid != null)
                     _alertLevelSystem.SetLevel(stationUid.Value, "green", true, true, true);
 
-                _roundEndSystem.CancelRoundEndCountdown(null, false);
                 blobRuleComp.Stage = BlobStage.Default;
             }
         }
@@ -592,6 +587,16 @@ public sealed class BlobCoreSystem : EntitySystem
         _killCoreJobQueue.EnqueueJob(job);
     }
 
+    public FixedPoint2 GetTileCost(Entity<BlobCoreComponent> core, BlobTileType tileType)
+    {
+        if (core.Comp.BlobTileCostsByChem.TryGetValue(tileType, out var chemCosts) && chemCosts.TryGetValue(core.Comp.CurrentChem, out var specialCost))
+        {
+            return specialCost;
+        }
+
+        return core.Comp.BlobTileCosts[tileType];
+    }
+
     public void RemoveTileWithReturnCost(Entity<BlobTileComponent> target, Entity<BlobCoreComponent> core)
     {
         RemoveBlobTile(target, core);
@@ -601,7 +606,7 @@ public sealed class BlobCoreSystem : EntitySystem
 
         if (target.Comp.ReturnCost)
         {
-            returnCost = core.Comp.BlobTileCosts[tileComp.BlobTileType];
+            returnCost = GetTileCost(core, tileComp.BlobTileType);
         }
 
         if (returnCost <= 0)

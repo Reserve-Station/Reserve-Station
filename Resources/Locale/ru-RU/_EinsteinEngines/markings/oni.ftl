@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2024 ScyronX <166930367+ScyronX@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 marking-OniHornTallCurved = Высокие Изогнутые
 marking-OniHornTallCurved-tall_curved = Высокие Изогнутые
 marking-OniHornTallCurved3Tone = Высокие Изогнутые (Три тона)
@@ -137,3 +131,7 @@ marking-OniHornDoubleCurvedOutwards3Tone = Двойные Изогнутые Н�
 marking-OniHornDoubleCurvedOutwards3Tone-double_curved_outwards_3tone_1 = Нижняя треть
 marking-OniHornDoubleCurvedOutwards3Tone-double_curved_outwards_3tone_2 = Средняя треть
 marking-OniHornDoubleCurvedOutwards3Tone-double_curved_outwards_3tone_3 = Верхняя треть
+
+marking-OniTwoToedFeet = Двупалые стопы
+
+marking-OniTwoToedFeet-two_toes = Двупалые стопы
