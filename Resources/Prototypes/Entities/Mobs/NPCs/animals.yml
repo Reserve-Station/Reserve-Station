@@ -2878,7 +2878,7 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: CollectiveMind # Slon
+  - type: CollectiveMind # Reserve
     defaultChannel: Spidermind
     respectAccents: true
     channels:

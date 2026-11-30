@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   id: MobMaintSpider
   name: maintenance spider
@@ -20,7 +22,7 @@
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: spider
-      sprite: _Slon/Objects/Fun/SpecialSpiders/maintspider.rsi
+      sprite: _Reserve/Objects/Fun/SpecialSpiders/maintspider.rsi
   - type: DamageStateVisuals
     states:
       Alive:
@@ -114,7 +116,7 @@
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: spiderling
-      sprite: _Slon/Objects/Fun/SpecialSpiders/maintspiderling.rsi
+      sprite: _Reserve/Objects/Fun/SpecialSpiders/maintspiderling.rsi
   - type: Tag
     tags: # removed bumdoor opener
     - FootstepSound

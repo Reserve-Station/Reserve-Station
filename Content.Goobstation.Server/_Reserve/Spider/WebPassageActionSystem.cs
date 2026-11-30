@@ -1,15 +1,12 @@
-// SPDX-FileCopyrightText: 2025 LuciferEOS <stepanteliatnik2022@gmail.com>
-// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared._Slon.Spider;
+using Content.Goobstation.Shared._Reserve.Spider;
 using Content.Server.Popups;
 using Content.Shared.DoAfter;
 using Content.Shared.Maps;
 using Content.Shared.Spider;
 
-namespace Content.Goobstation.Server._Slon.Spider;
+namespace Content.Goobstation.Server._Reserve.Spider;
 
 public sealed partial class WebPassageActionSystem : SharedWebPassageActionSystem
 {
