@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2025 BeBright <98597725+be1bright@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Generic subtypes
@@ -260,3 +257,11 @@
   id: service_rover
   spritePath: _Goobstation/Mobs/Silicon/Service/rover.rsi
   dummyPrototype: BorgChassisServiceRover
+
+- type: borgSubtype
+  parentBorgType: generic
+  id: generic_claptrap
+  spritePath: _Goobstation/Mobs/Silicon/steward.rsi
+  dummyPrototype: BorgChassisGenericClaptrap
+
+

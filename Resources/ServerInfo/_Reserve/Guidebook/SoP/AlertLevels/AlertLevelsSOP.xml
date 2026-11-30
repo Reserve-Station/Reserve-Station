@@ -142,14 +142,14 @@
 
 [color=#cc74fc]Фиолетовый код[/color] устанавливается из-за вирусных вспышек, когда возникает зомби-инфекция или другая болезнь.
 
-These alerts can be found in entries listed below:
-- [textlink="Зелёный код" link="GreenAlert SOP Reserve"]
-- [textlink="Синий код" link="BlueAlert SOP Reserve"]
-- [textlink="Жёлтый код" link="YellowAlert SOP Reserve"]
-- [textlink="Красный код" link="RedAlert SOP Reserve"]
-- [textlink="Дельта код" link="DeltaAlert SOP Reserve"]
-- [textlink="Код Эпсилон" link="EpsilonAlert SOP Reserve"]
-- [textlink="Гамма код" link="GammaAlert SOP Reserve"]
-- [textlink="Фиолетовый код" link="VioletAlert SOP Reserve"]
+Подробнее о каждом коде — в разделах ниже:
+- [textlink="Зелёный код" link="GreenAlertSOP"]
+- [textlink="Синий код" link="BlueAlertSOP"]
+- [textlink="Жёлтый код" link="YellowAlertSOP"]
+- [textlink="Красный код" link="RedAlertSOP"]
+- [textlink="Дельта код" link="DeltaAlertSOP"]
+- [textlink="Код Эпсилон" link="EpsilonAlertSOP"]
+- [textlink="Гамма код" link="GammaAlertSOP"]
+- [textlink="Фиолетовый код" link="VioletAlertSOP"]
 
 </Document>

@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 popup-grab-soft-target = { CAPITALIZE($puller) } легко схватил вас.
 popup-grab-hard-target = { CAPITALIZE($puller) } крепко ухватился за вас.
 popup-grab-suffocate-target = { CAPITALIZE($puller) } начал душить вас!
@@ -25,3 +19,4 @@ popup-grab-retake-success = Вы освободили { CAPITALIZE($pulled) } и
 popup-grab-retake-success-puller = { CAPITALIZE($puller) } вырывается { CAPITALIZE($pulled) } из вашего захвата!
 popup-grabbed-cant-speak = Вы не можешь дышать!
 popup-grab-need-hand = Вам нужна свободная рука!
+popup-grab-release-too-soon = Вы всё ещё устали после предыдущей попытки.

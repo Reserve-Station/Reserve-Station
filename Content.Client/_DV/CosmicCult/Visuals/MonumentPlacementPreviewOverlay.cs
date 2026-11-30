@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2025 AftrLite <61218133+AftrLite@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
@@ -14,6 +10,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Goobstation.Maths.Vectors;
 
 namespace Content.Client._DV.CosmicCult.Visuals;
 
@@ -74,14 +71,18 @@ public sealed class MonumentPlacementPreviewOverlay : Overlay
         var outlineRsiState = outlineState ?? $"stage{tier}-placement-ghost-1";
         var starRsiState = starState ?? $"stage{tier}-placement-ghost-2";
 
-        _saturationShader = protoMan.Index<ShaderPrototype>("SaturationShuffle").InstanceUnique();
-        _saturationShader.SetParameter("tileSize", new Vector2(96, 96));
-        _saturationShader.SetParameter("hsv", new Robust.Shared.Maths.Vector3(1.0f, 0.25f, 0.2f));
+        var protoIdSaturation = "SaturationShuffle";  // Reserve edit: Fix warnings
+        var protoIdStars = "MonumentPulse";  // Reserve edit: Fix warnings
+        var protoIdUnshaded = "unshaded";  // Reserve edit: Fix warnings
 
-        _starsShader = protoMan.Index<ShaderPrototype>("MonumentPulse").InstanceUnique();
+        _saturationShader = protoMan.Index<ShaderPrototype>(protoIdSaturation).InstanceUnique();  // Reserve edit: Fix warnings
+        _saturationShader.SetParameter("tileSize", new Vector2(96, 96));
+        _saturationShader.SetParameter("hsv", new Vector3(1.0f, 0.25f, 0.2f));
+
+        _starsShader = protoMan.Index<ShaderPrototype>(protoIdStars).InstanceUnique();  // Reserve edit: Fix warnings
         _starsShader.SetParameter("tileSize", new Vector2(96, 96));
 
-        _unshadedShader = protoMan.Index<ShaderPrototype>("unshaded").Instance(); //doesn't need a unique instance
+        _unshadedShader = protoMan.Index<ShaderPrototype>(protoIdUnshaded).Instance(); //doesn't need a unique instance  // Reserve edit: Fix warnings
 
         ZIndex = (int) Shared.DrawDepth.DrawDepth.Mobs; //make the overlay render at the same depth as the actual sprite. might want to make it 1 lower if things get wierd with it.
 

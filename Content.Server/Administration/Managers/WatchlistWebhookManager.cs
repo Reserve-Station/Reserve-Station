@@ -1,8 +1,6 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Palladinium <patrick.chieppe@hotmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server._Reserve.Discord.Logger; // Reserve edit: Reserve Red - AdminGuard
 using Content.Server.Administration.Notes;
 using Content.Server.Database;
 using Content.Server.Discord;
@@ -31,13 +29,14 @@ public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
     [Dependency] private readonly DiscordWebhook _discord = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IDiscordLogger _discordLogger = default!; // Reserve edit: Reserve Red - AdminGuard
 
     private ISawmill _sawmill = default!;
 
     private string _webhookUrl = default!;
     private TimeSpan _bufferTime;
 
-    private List<WatchlistConnection> watchlistConnections = new();
+    private List<WatchlistConnection> _watchlistConnections = new();
     private TimeSpan? _bufferStartTime;
 
     public void Initialize()
@@ -63,12 +62,17 @@ public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
         if (e.NewStatus != SessionStatus.Connected)
             return;
 
+        // Reserve edit start: Reserve Red - AdminGuard (если настроен бот, наблюдение за игроком уходит через AdminGuard в канал админ-чата, вебхук не нужен)
+        if (_discordLogger.UsesBot(DiscordLogChannel.AdminChat))
+            return;
+        // Reserve edit end: Reserve Red - AdminGuard
+
         var watchlists = await _adminNotes.GetActiveWatchlists(e.Session.UserId);
 
         if (watchlists.Count == 0)
             return;
 
-        watchlistConnections.Add(new WatchlistConnection(e.Session.Name, watchlists));
+        _watchlistConnections.Add(new WatchlistConnection(e.Session.Name, watchlists));
 
         if (_bufferTime > TimeSpan.Zero)
         {
@@ -104,10 +108,10 @@ public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
             var webhookIdentifier = webhookData.Value.ToIdentifier();
 
             var messageBuilder = new StringBuilder(Loc.GetString("discord-watchlist-connection-header",
-                    ("players", watchlistConnections.Count),
+                    ("players", _watchlistConnections.Count),
                     ("serverName", _baseServer.ServerName)));
 
-            foreach (var connection in watchlistConnections)
+            foreach (var connection in _watchlistConnections)
             {
                 messageBuilder.Append('\n');
 
@@ -131,7 +135,7 @@ public sealed class WatchlistWebhookManager : IWatchlistWebhookManager
 
         // Clear the buffered list regardless of whether the message is sent successfully
         // This prevents infinitely buffering connections if we fail to send a message
-        watchlistConnections.Clear();
+        _watchlistConnections.Clear();
     }
 
     private sealed class WatchlistConnection

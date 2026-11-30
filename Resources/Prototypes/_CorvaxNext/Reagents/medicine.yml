@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: reagent
   id: RoyalOmniheal
   name: reagent-name-royal-omniheal
@@ -16,17 +18,29 @@
             Burn: -4
             Airloss: -4
             Toxin: -4
+            Genetic: -4
           types:
             Cellular: -4
             Holy: -4
-      - !type:ModifyBleedAmount
+            Radiation: -4
+      - !type:ModifyBleed
         amount: -2
-      - !type:ChemHealEyeDamage
+      - !type:EyeDamage
       - !type:PopupMessage
         type: Local
         visualType: Medium
         messages: ["omniheal-effect-rejuvenating"]
         probability: 0.3
+      - !type:AdjustTemperature
+        conditions:
+        - !type:TemperatureCondition
+          max: 293.15
+        amount: 10
+      - !type:AdjustTemperature
+        conditions:
+        - !type:TemperatureCondition
+          min: 293.15
+        amount: -10
 
 - type: reagent
   id: RoyalHyperphase
@@ -39,38 +53,30 @@
   metabolisms:
     Medicine:
       effects:
-      - !type:MovespeedModifier
+      - !type:MovementSpeedModifier
         walkSpeedModifier: 1.35
         sprintSpeedModifier: 1.35
       - !type:GenericStatusEffect
         key: Adrenaline
         component: IgnoreSlowOnDamage
         time: 10
-        type: Add
-        refresh: true
       - !type:GenericStatusEffect
         key: PressureImmunity
         component: PressureImmunity
         time: 10
-        type: Add
-        refresh: true
       - !type:GenericStatusEffect
         key: RadiationProtection
         component: RadiationProtection
         time: 10
-        type: Add
-        refresh: true
       - !type:GenericStatusEffect
         key: StaminaModifier
         component: StaminaModifier
         time: 10
-        type: Add
-        refresh: true
-      - !type:ChemHealEyeDamage
+      - !type:EyeDamage
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           min: 1
-      - !type:ChemCleanBloodstream
+      - !type:CleanBloodstream
         cleanseRate: 5
       - !type:AdjustReagent
         reagent: Histamine
@@ -141,8 +147,8 @@
         key: ForcedSleep
         time: 10
         type: Remove
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 10
         type: Remove
       - !type:GenericStatusEffect
@@ -165,18 +171,8 @@
         type: Remove
       - !type:ResetNarcolepsy
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           min: 1
-      - !type:Emote
-        emote: Scream
-        showInChat: false
-        force: true
-        probability: 0.6
-      - !type:Emote
-        emote: Crying
-        showInChat: false
-        force: true
-        probability: 0.6
       - !type:PopupMessage
         type: Local
         visualType: Medium
@@ -184,7 +180,7 @@
         probability: 0.3
       - !type:HealthChange
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           min: 25
         damage:
@@ -192,23 +188,23 @@
             Poison: 5
             Asphyxiation: 5
             Caustic: 5
-      - !type:ChemVomit
+      - !type:Vomit
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           min: 25
         probability: 0.25
       - !type:Emote
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           min: 25
         emote: Scream
-        showInChat: true
+        showInChat: false
         probability: 0.3
       - !type:PopupMessage
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           min: 25
         type: Local
@@ -218,14 +214,14 @@
       - !type:AdjustAlert
         alertType: Walking
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           max: 1
         clear: False
         time: 10
-      - !type:MovespeedModifier
+      - !type:MovementSpeedModifier
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: RoyalHyperphase
           max: 1
         walkSpeedModifier: 0.3

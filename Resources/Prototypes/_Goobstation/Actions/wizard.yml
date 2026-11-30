@@ -1,11 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -67,7 +59,7 @@
     canTargetSelf: false
     event: !type:CluwneCurseEvent
   - type: SpeakOnAction
-    sentence: action-speech-spell-cluwne
+    sentence: action-speech-spell-cluwne-goob # Goobstation?
   - type: Magic
     requiresClothes: true
     requiresSpeech: true
@@ -229,6 +221,15 @@
       3: ActionRepulseIII
       4: ActionRepulseIV
       5: ActionRepulseV
+
+- type: entity
+  parent: ActionRepulse
+  id: ActionRepulseNoRobes
+  components:
+  - type: Magic
+    requiresClothes: false
+    requiresSpeech: true
+    school: Evocation
 
 - type: entity
   parent: BaseAction
@@ -1135,3 +1136,61 @@
 #  - type: Magic
 #    requiresSpeech: true
 #    school: Conjuration
+
+- type: entity
+  parent: BaseAction
+  id: ActionRathenSpell
+  name: Rathen's Secret 
+  description: Blast off any nearby victims ass.
+  components:
+  - type: Action
+    raiseOnUser: true
+    useDelay: 50
+    itemIconStyle: BigAction
+    sound: !type:SoundCollectionSpecifier
+      collection: SuperFart
+    icon:
+      sprite: _Goobstation/Wizard/actions.rsi
+      state: rathen
+  - type: InstantAction
+    event: !type:RathenEvent
+  - type: SpeakOnAction
+    sentence: action-speech-spell-rathen
+  - type: Magic
+    requiresClothes: true
+    school: Evocation
+  - type: ActionUpgrade
+    effectedLevels:
+      2: ActionRathenSpellII
+      3: ActionRathenSpellIII
+
+- type: entity
+  parent: BaseAction
+  id: ActionSummonSupermatter
+  name: Summon Supermatter
+  description: Summons an active supermatter crystal. Imbues you with some supermatter, giving you resistance to its ashing and radiation immunity.
+  components:
+  - type: Sprite # For apprentices
+    sprite: _Goobstation/Wizard/actions.rsi
+    state: summon_supermatter
+  - type: Action
+    raiseOnUser: true
+    useDelay: 300
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Goobstation/Wizard/actions.rsi
+      state: summon_supermatter
+  - type: InstantAction
+    event: !type:SummonSupermatterEvent
+  - type: SpeakOnAction
+    sentence: action-speech-spell-summon-supermatter
+  - type: Magic
+    requiresSpeech: true
+    requiresClothes: true
+    school: Conjuration
+  - type: ActionUpgrade
+    effectedLevels:
+      2: ActionSummonSupermatterII
+      3: ActionSummonSupermatterIII
+      4: ActionSummonSupermatterIV
+      5: ActionSummonSupermatterV

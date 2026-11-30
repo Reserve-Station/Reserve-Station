@@ -1,25 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   parent: BaseGameRule
   id: XenomorphsInfestation
   components:
   - type: StationEvent
-    weight: 3 # Goobstation - was 7.5
+    weight: 1
     duration: null
-    minimumPlayers: 50 # Goobstation - was 20
-    earliestStart: 30 # Goobstation
-    #reoccurrenceDelay: 50 # Goobstation - no longer needed
-    maxOccurrences: 1 # Goobstation
+    minimumPlayers: 50
+    earliestStart: 30
+    maxOccurrences: 1
     chaos:
       Hostile: 400
       Medical: 400
       Death: 400
+    destruction: 2 # Goobstation
     eventType: HostilesSpawn
   - type: GameRule
-    chaosScore: 400
+    chaosScore: 700
   - type: VentSpawnRule
   - type: AntagSpawner
     prototype: MobXenomorphLarva
   - type: XenomorphsRule
+    xenomorphInfestationSound:
+      collection: xeno_start #Goobstation
+      volume: -2
   - type: AntagObjectives
     objectives:
     - XenomorphSurviveObjective
@@ -35,3 +40,4 @@
         color: "#8c3986"
       mindRoles:
       - MindRoleXenomorph
+  - type: GhostPingRule # Reserve

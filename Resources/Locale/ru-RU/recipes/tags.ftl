@@ -16,8 +16,8 @@ construction-graph-tag-mime-meal = обед хэппи хонк в стиле м
 # crayon
 construction-graph-tag-purple-crayon = фиолетовый мелок
 construction-graph-tag-red-crayon = красный мелок
-construction-graph-tag-yellow-crayon = желтый мелок
-construction-graph-tag-black-crayon = черный мелок
+construction-graph-tag-yellow-crayon = жёлтый мелок
+construction-graph-tag-black-crayon = чёрный мелок
 
 # eva
 construction-graph-tag-eva-suit = скафандр EVA
@@ -69,23 +69,23 @@ construction-graph-tag-potato = картофель
 construction-graph-tag-wheat-bushel = пучок пшеницы
 construction-graph-tag-corgi-hide = шкура корги
 soil-construction-graph-any-mushroom = любой гриб
-
+construction-graph-tag-mop-basic = швабра
 # toys
 construction-graph-tag-rubber-ducky = резиновая уточка
 construction-graph-tag-ghost = плюшевое привидение
 construction-graph-tag-ectoplasm = эктоплазма
-construction-graph-tag-lizard-plushie = плюшевая ящерица
+construction-graph-tag-lizard-plushie = плюшевый унатх
 
 # carpet
-construction-graph-tag-black-carpet = черный ковер
-construction-graph-tag-blue-carpet = синий ковер
-construction-graph-tag-cyan-carpet = бирюзовый ковер
-construction-graph-tag-green-carpet = зеленый ковер
-construction-graph-tag-orange-carpet = оранжевый ковер
-construction-graph-tag-pink-carpet = розовый ковер
-construction-graph-tag-purple-carpet = фиолетовый ковер
-construction-graph-tag-red-carpet = красный ковер
-construction-graph-tag-white-carpet = белый ковер
+construction-graph-tag-black-carpet = чёрный ковёр
+construction-graph-tag-blue-carpet = синий ковёр
+construction-graph-tag-cyan-carpet = бирюзовый ковёр
+construction-graph-tag-green-carpet = зелёный ковёр
+construction-graph-tag-orange-carpet = оранжевый ковёр
+construction-graph-tag-pink-carpet = розовый ковёр
+construction-graph-tag-purple-carpet = фиолетовый ковёр
+construction-graph-tag-red-carpet = красный ковёр
+construction-graph-tag-white-carpet = белый ковёр
 
 # mechs
 construction-graph-tag-hamtr-central-control-module = центральный модуль управления ХАМЯК
@@ -129,9 +129,9 @@ construction-graph-tag-blue-crystal-shard = синий осколок крист
 construction-graph-tag-pink-crystal-shard = розовый осколок кристалла
 construction-graph-tag-orange-crystal-shard = оранжевый осколок кристалла
 construction-graph-tag-red-crystal-shard = красный осколок кристалла
-construction-graph-tag-green-crystal-shard = зеленый осколок кристалла
-construction-graph-tag-yellow-crystal-shard = желтый осколок кристалла
-construction-graph-tag-black-crystal-shard = черный осколок кристалла
+construction-graph-tag-green-crystal-shard = зелёный осколок кристалла
+construction-graph-tag-yellow-crystal-shard = жёлтый осколок кристалла
+construction-graph-tag-black-crystal-shard = чёрный осколок кристалла
 
 # unknown
 construction-graph-tag-weapon-pistol-chimp-upgrade-kit = набор для улучшения пистолета МАРТЫХ
@@ -142,4 +142,14 @@ construction-graph-tag-fire-extinguisher = огнетушитель
 construction-graph-tag-fire-helmet = пожарный шлем
 
 # salvage
-construction-graph-tag-spationaut-hardsuit = скафандр косьмонавта
+construction-graph-tag-spationaut-hardsuit = скафандр утилизатора
+construction-graph-tag-apron = фартук
+construction-graph-tag-backpack = рюкзак
+construction-graph-tag-manipulator = манипулятор
+construction-graph-tag-utility-belt = пояс для инструментов
+
+construction-graph-tag-boxhug = коробка обнимашек
+construction-graph-tag-core-pinpointer-piece = часть пинпоинтера ядра
+construction-graph-tag-station-ai-core-electronics = микросхема ядра станционного ИИ
+construction-graph-tag-turret-control-electronics = микросхема панели управления охранной турели
+construction-graph-tag-centrifuge-compatible = пробирка

@@ -1,18 +1,13 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Actions;
 using Content.Goobstation.Common.Bloodstream;
+using Content.Goobstation.Maths.FixedPoint;
+using Content.Goobstation.Shared.Emoting;
+using Content.Goobstation.Shared.Teleportation.Systems;
+using Content.Goobstation.Shared.Religion;
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server.Antag;
 using Content.Server.Body.Systems;
@@ -21,41 +16,49 @@ using Content.Server.Chat.Systems;
 using Content.Server.Emp;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Fluids.EntitySystems;
-using Content.Server.IdentityManagement;
+using Content.Shared.IdentityManagement;
 using Content.Server.Inventory;
 using Content.Server.Polymorph.Systems;
-using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Singularity.EntitySystems;
 using Content.Server.Spreader;
 using Content.Server.Store.Components;
 using Content.Server.Store.Systems;
-using Content.Server.Teleportation;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared._Goobstation.Wizard;
 using Content.Shared._Goobstation.Wizard.BindSoul;
 using Content.Shared._Goobstation.Wizard.Chuuni;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
 using Content.Shared._Goobstation.Wizard.SpellCards;
-using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Damage; // Shitmed Change
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
+using Content.Shared._Shitmed.Targeting;
+using Content.Shared.Actions.Components;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Part;
 using Content.Shared.Chat;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Construction.Components;
 using Content.Shared.Coordinates.Helpers;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Friction;
 using Content.Shared.Gibbing.Events;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
-using Content.Shared.IdentityManagement;
+using Content.Shared.Item;
 using Content.Shared.Magic.Components;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Physics;
+using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Speech.Components;
+using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
@@ -69,14 +72,10 @@ using Robust.Shared.Random;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Actions.Components;
-using Content.Shared.Body.Components;
-using Content.Shared.Construction.Components;
-using Content.Shared.Friction;
-using Content.Shared.Item;
-using Content.Shared.Tag;
+using Content.Shared._Shitcode.Wizard.Components;
+using Content.Shared.Power.Components;
 
-namespace Content.Server._Goobstation.Wizard.Systems;
+namespace Content.Server._Goobstation.Wizard.Systems; //todo refactor wiz
 
 public sealed class SpellsSystem : SharedSpellsSystem
 {
@@ -94,12 +93,18 @@ public sealed class SpellsSystem : SharedSpellsSystem
     [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
     [Dependency] private readonly BatterySystem _battery = default!;
-    [Dependency] private readonly TeleportSystem _teleport = default!;
+    [Dependency] private readonly SharedRandomTeleportSystem _teleport = default!;
     [Dependency] private readonly NpcFactionSystem _faction = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly TurfSystem _turf = default!;
     [Dependency] private readonly SharedItemSystem _item = default!;
     [Dependency] private readonly TileFrictionController _tileFriction = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly WoundSystem _wounds = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly PuddleSystem _puddle = default!;
+    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private readonly DivineInterventionSystem _divineIntervention = default!;
 
     public override void Initialize()
     {
@@ -177,8 +182,12 @@ public sealed class SpellsSystem : SharedSpellsSystem
         var coords = TransformSystem.GetMapCoordinates(ev.Performer);
         foreach (var uid in Lookup.GetEntitiesInRange(coords, ev.Range))
         {
-            _emp.TryEmpEffects(uid, ev.EnergyConsumption, ev.DisableDuration);
+            if (_divineIntervention.TouchSpellDenied(uid))
+                continue;
+
+            _emp.TryEmpEffects(uid, ev.EnergyConsumption, TimeSpan.FromSeconds(ev.DisableDuration));
         }
+
 
         Spawn(ev.Effect, coords);
     }
@@ -190,7 +199,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
         var xform = Transform(ev.Performer);
         var mapCoords = TransformSystem.GetMapCoordinates(ev.Performer, xform);
 
-        if (!MapManager.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
+        if (!Map.TryFindGridAt(mapCoords, out var gridUid, out var grid) ||
             !Map.TryGetTileRef(gridUid, grid, xform.Coordinates, out var tileRef) ||
             tileRef.Tile.IsEmpty)
             return;
@@ -232,6 +241,9 @@ public sealed class SpellsSystem : SharedSpellsSystem
             if (entity == ev.Performer)
                 continue;
 
+            if (_divineIntervention.TouchSpellDenied(entity))
+                continue;
+
             if (!_gravityWell.CanGravPulseAffect(entity))
                 continue;
 
@@ -242,7 +254,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
             if (distance2 < minRange2)
                 continue;
 
-            Stun.TryParalyze(entity, ev.StunTime, true);
+            Stun.TryUpdateParalyzeDuration(entity, ev.StunTime);
 
             Spawn(ev.EffectProto, TransformSystem.GetMapCoordinates(entity, xform));
 
@@ -326,7 +338,7 @@ public sealed class SpellsSystem : SharedSpellsSystem
         Faction.AddFaction(newEntity, WizardRuleSystem.Faction);
         RemCompDeferred<TransferMindOnGibComponent>(newEntity);
         EnsureComp<WizardComponent>(newEntity);
-        if (!Role.MindHasRole<WizardRoleComponent>(mind, out _))
+        if (!Role.MindHasRole<GoobWizardRoleComponent>(mind, out _))
             Role.MindAddRole(mind, WizardRuleSystem.Role.Id, mindComponent, true);
 
         EnsureComp<PhylacteryComponent>(item);
@@ -638,21 +650,21 @@ public sealed class SpellsSystem : SharedSpellsSystem
 
     protected override bool ChargeItem(EntityUid uid, ChargeMagicEvent ev)
     {
-        if (!TryComp(uid, out BatteryComponent? battery) || battery.CurrentCharge >= battery.MaxCharge)
+        if (!TryComp(uid, out BatteryComponent? battery) || battery.LastCharge >= battery.MaxCharge)
             return false;
 
         if (Tag.HasTag(uid, ev.WandTag))
         {
-            var difference = battery.MaxCharge - battery.CurrentCharge;
+            var difference = battery.MaxCharge - battery.LastCharge;
             var charge = MathF.Min(difference, ev.WandChargeRate);
             var degrade = charge * ev.WandDegradePercentagePerCharge;
             var afterDegrade = MathF.Max(ev.MinWandDegradeCharge, battery.MaxCharge - degrade);
             if (battery.MaxCharge > ev.MinWandDegradeCharge)
-                _battery.SetMaxCharge(uid, afterDegrade, battery);
-            _battery.AddCharge(uid, charge, battery);
+                _battery.SetMaxCharge(uid, afterDegrade);
+            _battery.SetCharge(uid, battery.LastCharge + charge);
         }
         else
-            _battery.SetCharge(uid, battery.MaxCharge, battery);
+            _battery.SetCharge(uid, battery.MaxCharge);
 
         PopupCharged(uid, ev.Performer, false);
         return true;
@@ -663,5 +675,64 @@ public sealed class SpellsSystem : SharedSpellsSystem
         base.Blink(ev);
 
         _teleport.RandomTeleport(ev.Performer, ev.Radius);
+    }
+
+    protected override void Rathen(RathenEvent ev)
+    {
+        base.Rathen(ev);
+
+        var mapPos = TransformSystem.GetMapCoordinates(ev.Performer);
+        var stunTime = ev.StunTime;
+
+        foreach (var (target, _) in Lookup.GetEntitiesInRange<FartComponent>(mapPos, ev.MaxRange))
+        {
+            if (target == ev.Performer)
+                continue;
+
+            if (_divineIntervention.TouchSpellDenied(target))
+                continue;
+
+            if (!TryComp<FartComponent>(target, out var fart)
+                || !TryComp<BodyComponent>(target, out var body)
+                || _mobState.IsDead(target))
+                continue;
+
+            Stun.KnockdownOrStun(target, stunTime, true);
+
+            if (!fart.Buttless)
+            {
+                fart.Inhaled = true;
+                _chat.TryEmoteWithChat(target, "FartSuper", ignoreActionBlocker: true, forceEmote: true);
+            }
+            else
+            {
+                _popup.PopupEntity(
+                Loc.GetString("spell-rathen-gut-popup"),
+                target,
+                target,
+                PopupType.LargeCaution);
+
+                Damageable.TryChangeDamage(target,
+                    ev.SuperFartDamage,
+                    true,
+                    origin: ev.Performer);
+
+                if (TryComp<BloodstreamComponent>(target, out var bloodstream)
+                    && _solutionContainer.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution))
+                {
+                    var toSpill = _solutionContainer.SplitSolution(bloodstream.BloodSolution.Value, 15);
+                    _puddle.TrySpillAt(target, toSpill, out _);
+                }
+
+                foreach (var limbType in new[] { BodyPartType.Arm, BodyPartType.Leg })
+                    foreach (var (partId, _) in Body.GetBodyChildrenOfType(target, limbType, body))
+                    {
+                        if (Random.Prob(ev.LimbTearChance)
+                            && TryComp<WoundableComponent>(partId, out var woundable)
+                            && woundable.ParentWoundable.HasValue)
+                            _wounds.AmputateWoundable(woundable.ParentWoundable.Value, partId, woundable);
+                    }
+            }
+        }
     }
 }

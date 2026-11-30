@@ -1,9 +1,7 @@
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Shitcode.Heretic.Systems;
 using Content.Shared.CombatMode;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Heretic;
@@ -16,46 +14,50 @@ using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Shared.Weapons.Multihit;
 
-public sealed class MultihitSystem : EntitySystem
+public sealed partial class MultihitSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedCombatModeSystem _combatMode = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly ISharedPlayerManager _player = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedCombatModeSystem _combatMode = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedHereticSystem _heretic = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MultihitComponent, MeleeHitEvent>(OnHit);
+        SubscribeLocalEvent<MeleeHitEvent>(OnHit, before: [typeof(ActiveMultihitSystem)]);
 
-        SubscribeLocalEvent<HereticComponent, MultihitUserHereticEvent>(HereticCheck);
+        SubscribeLocalEvent<MultihitUserHereticEvent>(HereticCheck);
         SubscribeLocalEvent<MultihitUserWhitelistEvent>(WhitelistCheck);
     }
 
     private void WhitelistCheck(MultihitUserWhitelistEvent ev)
     {
         ev.Handled = ev.Blacklist
-            ? _whitelist.IsBlacklistFail(ev.Whitelist, ev.User)
+            ? _whitelist.IsWhitelistFail(ev.Whitelist, ev.User)
             : _whitelist.IsWhitelistPass(ev.Whitelist, ev.User);
     }
 
-    private void HereticCheck(Entity<HereticComponent> ent, ref MultihitUserHereticEvent args)
+    private void HereticCheck(MultihitUserHereticEvent args)
     {
-        args.Handled = (args.RequiredPath == null || ent.Comp.CurrentPath == args.RequiredPath) &&
-                       ent.Comp.PathStage >= args.MinPathStage;
+        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
+            return;
+
+        args.Handled = (args.RequiredPath == null || heretic.CurrentPath == args.RequiredPath) &&
+                       heretic.PathStage >= args.MinPathStage;
     }
 
-    private void OnHit(EntityUid uid, MultihitComponent component, MeleeHitEvent args)
+    private void OnHit(MeleeHitEvent args)
     {
         if (_net.IsClient && _player.LocalEntity != args.User)
             return;
 
-        if (!_timing.IsFirstTimePredicted || !args.IsHit || args.Weapon == args.User)
+        if (!_timing.IsFirstTimePredicted || !args.IsHit)
             return;
 
         if (args.Direction == null)
@@ -67,19 +69,38 @@ public sealed class MultihitSystem : EntitySystem
                 return;
         }
 
-        if (HasComp<ActiveMultihitComponent>(uid))
+        if (HasComp<ActiveMultihitComponent>(args.Weapon))
             return;
 
+        if (TryComp<MultihitComponent>(args.Weapon, out var weaponMultihit)
+            && (args.Weapon == args.User || _hands.IsHolding(args.User, args.Weapon)))
+            DoMultihit(args.Weapon, weaponMultihit, args);
+
+        if (args.Weapon != args.User && TryComp<MultihitComponent>(args.User, out var userMultihit))
+            DoMultihit(args.User, userMultihit, args);
+    }
+
+    private void DoMultihit(EntityUid uid, MultihitComponent component, MeleeHitEvent args)
+    {
         if (!CheckConditions())
             return;
 
         var delay = component.MultihitDelay;
 
-        foreach (var held in _hands.EnumerateHeld(args.User))
+        if (uid == args.User)
         {
-            if (TryMultihitAttack(held))
-                delay += component.MultihitDelay;
+            var gather = new MultihitGetWeaponsEvent(args.User, args.Weapon, component.DamageMultiplier, component.MultihitDelay, new());
+            RaiseLocalEvent(args.User, ref gather);
+
+            delay = gather.Delay;
+            foreach (var weapon in gather.Weapons)
+                if (TryMultihitAttack(weapon, gather.DamageMultiplier, requireHeld: false))
+                    delay += gather.Delay;
         }
+        else
+            foreach (var held in _hands.EnumerateHeld(args.User))
+                if (TryMultihitAttack(held, component.DamageMultiplier, requireHeld: true))
+                    delay += component.MultihitDelay;
 
         return;
 
@@ -105,9 +126,19 @@ public sealed class MultihitSystem : EntitySystem
             return component.RequireAllConditions;
         }
 
-        bool TryMultihitAttack(EntityUid weapon)
+        bool StillValid(EntityUid weapon, bool requireHeld)
         {
-            if (weapon == uid)
+            if (requireHeld)
+                return _hands.IsHolding(args.User, weapon);
+
+            var gather = new MultihitGetWeaponsEvent(args.User, args.Weapon, component.DamageMultiplier, component.MultihitDelay, new());
+            RaiseLocalEvent(args.User, ref gather);
+            return gather.Weapons.Contains(weapon);
+        }
+
+        bool TryMultihitAttack(EntityUid weapon, float damageMultiplier, bool requireHeld)
+        {
+            if (weapon == args.Weapon)
                 return false;
 
             if (component.MultihitWhitelist != null && !_whitelist.IsValid(component.MultihitWhitelist, weapon))
@@ -116,7 +147,7 @@ public sealed class MultihitSystem : EntitySystem
             if (!TryComp(weapon, out MeleeWeaponComponent? melee))
                 return false;
 
-            EnsureComp<ActiveMultihitComponent>(weapon).DamageMultiplier *= component.DamageMultiplier;
+            EnsureComp<ActiveMultihitComponent>(weapon).DamageMultiplier *= damageMultiplier;
 
             if (args.Direction == null)
             {
@@ -129,8 +160,10 @@ public sealed class MultihitSystem : EntitySystem
 
                         var target = args.HitEntities[0];
 
-                        if (TerminatingOrDeleted(args.User) || TerminatingOrDeleted(target) ||
-                            !Resolve(weapon, ref melee, false) || !_hands.IsHolding(args.User, weapon))
+                        if (TerminatingOrDeleted(args.User)
+                        || TerminatingOrDeleted(target)
+                        || !Resolve(weapon, ref melee, false)
+                        || !StillValid(weapon, requireHeld))
                         {
                             RemComp(weapon, activeMultihit);
                             return;
@@ -156,9 +189,11 @@ public sealed class MultihitSystem : EntitySystem
                             !TryComp(weapon, out ActiveMultihitComponent? activeMultihit))
                             return;
 
-                        if (TerminatingOrDeleted(args.User) || TerminatingOrDeleted(weapon) ||
-                            !TryComp(args.User, out TransformComponent? xform) ||
-                            !Resolve(weapon, ref melee, false) || !_hands.IsHolding(args.User, weapon))
+                        if (TerminatingOrDeleted(args.User)
+                        || TerminatingOrDeleted(weapon)
+                        || !TryComp(args.User, out TransformComponent? xform)
+                        || !Resolve(weapon, ref melee, false)
+                        || !StillValid(weapon, requireHeld))
                         {
                             RemComp(weapon, activeMultihit);
                             return;

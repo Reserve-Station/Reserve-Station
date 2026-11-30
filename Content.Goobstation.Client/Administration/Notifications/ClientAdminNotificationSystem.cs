@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Goob Station Contributors
+// SPDX-FileCopyrightText: 2026 Goob Station Contributors
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -13,11 +13,11 @@ using Robust.Shared.Network;
 
 namespace Content.Goobstation.Client.Administration.Notifications;
 
-public sealed class ClientAdminNotificationsSystem : SharedAdminNotificationSystem
+public sealed partial class ClientAdminNotificationsSystem : SharedAdminNotificationSystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private float _volume;
 

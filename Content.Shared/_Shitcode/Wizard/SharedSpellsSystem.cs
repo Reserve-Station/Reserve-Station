@@ -1,14 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
@@ -29,7 +18,6 @@ using Content.Shared._Goobstation.Wizard.SpellCards;
 using Content.Shared._Goobstation.Wizard.Teleport;
 using Content.Shared._Goobstation.Wizard.TeslaBlast;
 using Content.Shared._Goobstation.Wizard.Traps;
-using Content.Shared._Lavaland.Mobs.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Abilities.Mime;
 using Content.Shared.Access.Components;
@@ -44,6 +32,7 @@ using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared._Lavaland.Movement;
 using Content.Shared.Ghost;
 using Content.Shared.Gibbing.Events;
 using Content.Shared.Hands.Components;
@@ -98,6 +87,8 @@ using Robust.Shared.Timing;
 using Content.Shared.Actions.Components;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Goobstation.Wizard;
 
@@ -107,7 +98,6 @@ public abstract class SharedSpellsSystem : EntitySystem
 
     [Dependency] protected readonly IGameTiming Timing = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
-    [Dependency] protected readonly IMapManager MapManager = default!;
     [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
     [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] protected readonly EntityLookupSystem Lookup = default!;
@@ -189,6 +179,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         SubscribeLocalEvent<BlinkSpellEvent>(OnBlink);
         SubscribeLocalEvent<TileToggleSpellEvent>(OnTileToggle);
         SubscribeLocalEvent<PredictionToggleSpellEvent>(OnPredictionToggle);
+        SubscribeLocalEvent<RathenEvent>(OnRathen);
         SubscribeAllEvent<SetSwapSecondaryTarget>(OnSwapSecondaryTarget);
     }
 
@@ -222,7 +213,7 @@ public abstract class SharedSpellsSystem : EntitySystem
 
         if (TryComp(ev.Target, out StatusEffectsComponent? status))
         {
-            Stun.TryParalyze(ev.Target, ev.ParalyzeDuration, true, status);
+            Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
             _jitter.DoJitter(ev.Target, ev.StutterDuration, true, status: status);
         }
 
@@ -244,9 +235,9 @@ public abstract class SharedSpellsSystem : EntitySystem
 
         if (TryComp(ev.Target, out StatusEffectsComponent? status))
         {
-            Stun.TryParalyze(ev.Target, ev.ParalyzeDuration, true, status);
+            Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
             _jitter.DoJitter(ev.Target, ev.JitterStutterDuration, true, status: status);
-            _stutter.DoStutter(ev.Target, ev.JitterStutterDuration, true, status);
+            _stutter.DoStutter(ev.Target, ev.JitterStutterDuration, true);
         }
 
         var targetWizard = HasComp<WizardComponent>(ev.Target) || HasComp<ApprenticeComponent>(ev.Target);
@@ -273,7 +264,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!TryComp(ev.Target, out StatusEffectsComponent? status))
             return;
 
-        Stun.TryParalyze(ev.Target, ev.ParalyzeDuration, true, status);
+        Stun.TryUpdateParalyzeDuration(ev.Target, ev.ParalyzeDuration);
 
         var targetWizard = HasComp<WizardComponent>(ev.Target) || HasComp<ApprenticeComponent>(ev.Target);
 
@@ -414,9 +405,8 @@ public abstract class SharedSpellsSystem : EntitySystem
 
             range = MathF.Max(1f, range);
 
-            Damageable.TryChangeDamage(target,
+            Damageable.ChangeDamage((target, damageable),
                 ev.Damage / range,
-                damageable: damageable,
                 origin: ev.Performer,
                 targetPart: TargetBodyPart.All);
 
@@ -424,9 +414,9 @@ public abstract class SharedSpellsSystem : EntitySystem
                 continue;
 
             if (HasComp<SiliconComponent>(target) || HasComp<BorgChassisComponent>(target))
-                Stun.TryParalyze(target, ev.SiliconStunTime / range, true, status);
+                Stun.TryUpdateParalyzeDuration(target, ev.SiliconStunTime / range);
             else
-                Stun.KnockdownOrStun(target, ev.KnockdownTime / range, true, status);
+                Stun.KnockdownOrStun(target, ev.KnockdownTime / range, true);
         }
 
         ev.Handled = true;
@@ -780,7 +770,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (held != null && held == summons.Entity)
             return;
 
-        if (!Exists(summons.Entity) || !TryComp(summons.Entity.Value, out TransformComponent? xform))
+        if (!Exists(summons.Entity) || !TryComp(summons.Entity.Value, out TransformComponent? xform) || xform.MapID == MapId.Nullspace)
         {
             if (ItemValid(held))
                 MarkItem(held.Value);
@@ -878,7 +868,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         var box = Box2.CenteredAround(mapPos.Position, new Vector2(range, range));
         var circle = new Circle(mapPos.Position, range);
         var grids = new List<Entity<MapGridComponent>>();
-        MapManager.FindGridsIntersecting(mapPos.MapId, box, ref grids);
+        Map.FindGridsIntersecting(mapPos.MapId, box, ref grids);
 
         bool IsTileValid((EntityCoordinates, TileRef) data)
         {
@@ -1084,9 +1074,13 @@ public abstract class SharedSpellsSystem : EntitySystem
             kill = true;
         }
 
-        if (_threshold.TryGetThresholdForState(ev.Performer, MobState.Critical, out var crit, thresholds) &&
-            targetHealth <= crit)
-            _threshold.SetMobStateThreshold(ev.Performer, targetHealth - 0.01, MobState.Critical, thresholds);
+        // Reserve edit start: Soft Crit port
+        foreach (var state in new[] { MobState.SoftCritical, MobState.HardCritical })
+        {
+            if (_threshold.TryGetThresholdForState(ev.Performer, state, out var crit, thresholds) && crit >= targetHealth)
+                _threshold.SetMobStateThreshold(ev.Performer, targetHealth - 0.01, state, thresholds);
+        }
+        // Reserve edit end: Soft Crit port
 
         _threshold.SetMobStateThreshold(ev.Performer, targetHealth, MobState.Dead, thresholds);
 
@@ -1096,7 +1090,7 @@ public abstract class SharedSpellsSystem : EntitySystem
 
             Popup(ev.Performer, "spell-soul-tap-dead-message-user", PopupType.LargeCaution);
 
-            var dmg = Damageable.TryChangeDamage(ev.Performer,
+            var dmg = Damageable.ChangeDamage(ev.Performer,
                 new DamageSpecifier(ProtoMan.Index(ev.KillDamage), 666),
                 true);
             if ((dmg == null || dmg.GetTotal() < 1) && Timing.IsFirstTimePredicted)
@@ -1170,7 +1164,7 @@ public abstract class SharedSpellsSystem : EntitySystem
                     basicAmmoComp is { Count: not null, Capacity: not null } &&
                     basicAmmoComp.Count < basicAmmoComp.Capacity)
                 {
-                    _gunSystem.UpdateBasicEntityAmmoCount(item, basicAmmoComp.Capacity.Value, basicAmmoComp);
+                    _gunSystem.UpdateBasicEntityAmmoCount((item, basicAmmoComp), basicAmmoComp.Capacity.Value);
                     PopupCharged(item, ev.Performer);
                     break;
                 }
@@ -1241,6 +1235,14 @@ public abstract class SharedSpellsSystem : EntitySystem
         else
             EnsureComp<CurseOfByondComponent>(ev.Target);
 
+        ev.Handled = true;
+    }
+    private void OnRathen(RathenEvent ev)
+    {
+        if (ev.Handled || !_magic.PassesSpellPrerequisites(ev.Action, ev.Performer))
+            return;
+
+        Rathen(ev);
         ev.Handled = true;
     }
 
@@ -1446,7 +1448,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         var mapCoords = TransformSystem.ToMapCoordinates(coords);
 
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
-        var spawnCoords = MapManager.TryFindGridAt(mapCoords, out var gridUid, out _)
+        var spawnCoords = Map.TryFindGridAt(mapCoords, out var gridUid, out _)
             ? TransformSystem.WithEntityId(coords, gridUid)
             : new(Map.GetMapOrInvalid(mapCoords.MapId), mapCoords.Position);
 
@@ -1537,6 +1539,8 @@ public abstract class SharedSpellsSystem : EntitySystem
     }
 
     protected virtual void Blink(BlinkSpellEvent ev) { }
+
+    protected virtual void Rathen(RathenEvent ev) { }
 
     #endregion
 }

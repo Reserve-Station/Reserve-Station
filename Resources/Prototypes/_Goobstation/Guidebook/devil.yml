@@ -1,13 +1,15 @@
 - type: guideEntry
   id: Devil
-  abstract: true #Reserve guidebook
-  name: "Devil"
+  name: guide-entry-devil # Reserve edit: localization-fix
   text: "/ServerInfo/_Goobstation/Guidebook/Antagonist/Devil.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/Devil.xml"
   children:
   - DevilClauses
 
 - type: guideEntry
   id: DevilClauses
-  abstract: true #Reserve guidebook
-  name: "Devil Clauses"
+  name: guide-entry-devil-clauses # Reserve edit: localization-fix
   text: "/ServerInfo/_Goobstation/Guidebook/Antagonist/DevilClauses.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/DevilClauses.xml"

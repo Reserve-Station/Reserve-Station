@@ -1,8 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # BASE
 - type: entity
@@ -196,9 +191,9 @@
   - type: Sprite
     layers:
     - state: icon-base
-      color: "#c99840"
+      color: "#b7793d" # Goob
     - state: icon-base-top
-      color: "#aaaaaa"
+      color: "#494b4e" # Goob
     - state: icon-sling
       color: "#776756"
     - state: icon-clasp

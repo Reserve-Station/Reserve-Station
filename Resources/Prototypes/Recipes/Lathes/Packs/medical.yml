@@ -1,12 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Nyxilath <colton.malone@gmail.com>
-# SPDX-FileCopyrightText: 2025 SX_7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 Speebro <100388782+Speebr0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Speebro <speebro@notreal.com>
-# SPDX-FileCopyrightText: 2025 TurboTracker <130304754+TurboTrackerss14@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 ## Static
 
@@ -16,6 +7,7 @@
   - Brutepack
   - Ointment
   - Gauze
+  - SynthBloodpack # Goob - Afterlight synths
 
 - type: latheRecipePack
   id: BasicChemistryStatic
@@ -23,10 +15,13 @@
   - Beaker
   - LargeBeaker
   - Syringe
+  - Dropper #Goobstation
   - PillCanister
   - HandLabeler
-  - ChemicalPayload
-  - BaseChemistryEmptyVial
+  - ChemistryEmptyVial
+  - ChemistryEmptyVialSmall
+  - ChemicalPayload # Goobstation?
+  - Dropper
 
 - type: latheRecipePack
   parent: BasicChemistryStatic
@@ -55,6 +50,9 @@
   - DiseaseSwab
   - BodyBag
   - WhiteCane
+  - OffsetCane
+  - OffsetCaneWood
+  - JetInjector
 
 - type: latheRecipePack
   id: RollerBedsStatic
@@ -69,6 +67,12 @@
   - ClothingHandsGlovesLatex
   - ClothingHandsGlovesNitrile
   - ClothingMaskSterile
+  # Reserve edit start: Orchid's Barmania - Service Heaven
+  - ClothingOuterApronChemist
+  - ClothingHandsGlovesChemistAdvanced
+  - ClothingHandsGlovesMittsChemist
+  - ClothingMaskBreathChemist
+  # Reserve edit end: Orchid's Barmania - Service Heaven
 
 # These are all empty
 - type: latheRecipePack
@@ -103,8 +107,12 @@
   - SyringeCryostasis
   - BluespaceBeaker
   - SyringeBluespace
+  #- LauncherSyringe # Goob i think  we dont have these
+  #- MiniSyringe # Goob i think  we dont have these
+  - AdvancedJetInjector
   - MedkitCombat #goob - Move combat kit to research
   - VialBluespace # goob edit - bluespace vials
+  - CryostasisCigarette # goob - cryo cig
 
 - type: latheRecipePack
   id: MedicalBoards
@@ -113,3 +121,4 @@
   - CryoPodMachineCircuitboard
   - BiomassReclaimerMachineCircuitboard
   - StasisOperatingTableCircuitboard # Corvax-Goob-StasisOperatingTable
+  - EnergyChemDispenserMachineCircuitboard #Goob

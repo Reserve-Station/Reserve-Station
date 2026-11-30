@@ -1,0 +1,20 @@
+
+ent-DrinkBaseEmptyTrash = { ent-DrinkBase }
+    .suffix = Пустой
+    .desc = { ent-DrinkBase.desc }
+ent-DrinkBaseOpenable = { ent-DrinkBase }
+    .desc = { ent-DrinkBase.desc }
+ent-DrinkBaseOpenableOpen = { ent-DrinkBaseOpenable }
+    .desc = { ent-DrinkBaseOpenable.desc }
+ent-DrinkVisualsOpenable = { ent-DrinkBase }
+    .desc = { ent-DrinkBase.desc }
+ent-DrinkVisualsFill = { ent-DrinkBase }
+    .desc = { ent-DrinkBase.desc }
+ent-DrinkVisualsFillOverlay = { ent-DrinkVisualsFill }
+    .desc = { ent-DrinkVisualsFill.desc }
+ent-DrinkVisualsFillFilled = { ent-DrinkVisualsFill }
+    .desc = { ent-DrinkVisualsFill.desc }
+ent-DrinkVisualsAll = { ent-DrinkVisualsOpenable }
+    .desc = { ent-DrinkVisualsOpenable.desc }
+ent-DrinkVisualsAllFilled = { ent-DrinkVisualsAll }
+    .desc = { ent-DrinkVisualsAll.desc }

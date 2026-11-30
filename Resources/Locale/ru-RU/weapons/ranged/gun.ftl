@@ -52,3 +52,9 @@ gun-revolver-insert = Заряжен
 gun-revolver-spin = Вращать барабан
 gun-revolver-spun = Барабан вращается
 gun-speedloader-empty = Спидлоадер пуст
+
+examine-gun-spread-modifier-increase = Разброс был увеличен на [color=yellow]{ $percentage }%[/color].
+examine-gun-spread-modifier-reduction = Разброс был уменьшен на [color=yellow]{ $percentage }%[/color].
+
+gun-set-fire-mode-examine = Установлен в [color=yellow]{ $mode }[/color].
+gun-set-fire-mode-popup = Изменён на { $mode }

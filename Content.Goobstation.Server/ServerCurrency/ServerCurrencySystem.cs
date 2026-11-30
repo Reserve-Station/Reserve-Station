@@ -1,17 +1,8 @@
-// SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Milon <milonpl.git@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Tim <timfalken@hotmail.com>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
+using Content.Server._Reserve.LenaApi; //Reserve
 using Content.Server._RMC14.LinkAccount;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
@@ -23,22 +14,24 @@ using Content.Shared.Roles.Jobs;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player;
 
 namespace Content.Goobstation.Server.ServerCurrency
 {
     /// <summary>
     /// Connects <see cref="ServerCurrencyManager"/> to the simulation state.
     /// </summary>
-    public sealed class ServerCurrencySystem : EntitySystem
+    public sealed partial class ServerCurrencySystem : EntitySystem
     {
-        [Dependency] private readonly ICommonCurrencyManager _currencyMan = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-        [Dependency] private readonly SharedMindSystem _mind = default!;
-        [Dependency] private readonly SharedJobSystem _jobs = default!;
-        [Dependency] private readonly IPlayerManager _players = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
-        [Dependency] private readonly LinkAccountManager _linkAccount = default!;
-        [Dependency] private readonly GameTicker _gameTicker = default!;
+        [Dependency] private ICommonCurrencyManager _currencyMan = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+        [Dependency] private SharedMindSystem _mind = default!;
+        [Dependency] private SharedJobSystem _jobs = default!;
+        [Dependency] private IPlayerManager _players = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
+        // [Dependency] private LinkAccountManager _linkAccount = default!; // Reserve edit: Fix warnings
+        [Dependency] private GameTicker _gameTicker = default!;
+        [Dependency] private LenaApiManager _lenaApiManager = default!; //Reserve
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;
@@ -79,6 +72,7 @@ namespace Content.Goobstation.Server.ServerCurrency
             var lowPopMultiplier = 1.0 - (_players.PlayerCount / (double)_players.MaxPlayers);
 
             var query = EntityQueryEnumerator<MindContainerComponent>();
+            var roundId = _gameTicker.RoundId; // Reserve-LenaApi
 
             while (query.MoveNext(out var uid, out var mindContainer))
             {
@@ -110,8 +104,11 @@ namespace Content.Goobstation.Server.ServerCurrency
                         if (_goobcoinsServerMultiplier != 1)
                             money *= _goobcoinsServerMultiplier;
 
-                        if (session != null && _linkAccount.GetPatron(session)?.Tier != null)
+                        // Reserve-LenaApi-Start
+                        var user = _lenaApiManager.GetUser(mind.OriginalOwnerUserId.Value);
+                        if (user != null && user.HasActiveSub(out _))
                             money *= 2;
+                        // Reserve-LenaApi-End
 
                         if (_goobcoinsUseShortRoundPenalty)
                         {
@@ -119,7 +116,23 @@ namespace Content.Goobstation.Server.ServerCurrency
                             money = (int) (money * Math.Min(1, roundMinutesActual / _goobcoinsShortRoundPenaltyTargetMinutes));
                         }
 
-                        _currencyMan.AddCurrency(mind.OriginalOwnerUserId.Value, money);
+                        // Reserve-LenaApi-Start
+                        if (_lenaApiManager.IsIntegrationEnabled)
+                        {
+                            if (user != null &&
+                                _lenaApiManager.Wrapper != null &&
+                                _players.TryGetSessionById(mind.OriginalOwnerUserId, out var originalSession))
+                            {
+                                var balance = user.ReserveCoins;
+                                ShowPopup(originalSession, balance, balance + money);
+                                _ = user.ModifyBalance(_lenaApiManager.Wrapper, money, 0, comment: $"РљРѕРЅРµС† СЂР°СѓРЅРґР° #{roundId}");
+                            }
+                        }
+                        else
+                        {
+                            _currencyMan.AddCurrency(mind.OriginalOwnerUserId.Value, money);
+                        }
+                        // Reserve-LenaApi-End
                     }
                 }
             }
@@ -143,13 +156,26 @@ namespace Content.Goobstation.Server.ServerCurrency
 
             if (ev.UserSes.AttachedEntity.HasValue)
             {
-                var userEnt = ev.UserSes.AttachedEntity.Value;
-                if (ev.NewBalance > ev.OldBalance)
-                    _popupSystem.PopupEntity("+" + _currencyMan.Stringify(ev.NewBalance - ev.OldBalance), userEnt, userEnt, PopupType.Medium);
-                else if (ev.NewBalance < ev.OldBalance)
-                    _popupSystem.PopupEntity("-" + _currencyMan.Stringify(ev.OldBalance - ev.NewBalance), userEnt, userEnt, PopupType.MediumCaution);
+                // Reserve-LenaApi-Start
+                // Code moved to ShowPopup()
+                ShowPopup(ev.UserSes, ev.OldBalance, ev.NewBalance);
+                // Reserve-LenaApi-End
+            }
+        }
+
+        // Reserve-LenaApi-Start
+        private void ShowPopup(ICommonSession session, int oldBalance, int newBalance)
+        {
+            if (session.AttachedEntity.HasValue)
+            {
+                var userEnt = session.AttachedEntity.Value;
+                if (newBalance > oldBalance)
+                    _popupSystem.PopupEntity("+" + _currencyMan.Stringify(newBalance - oldBalance), userEnt, userEnt, PopupType.Medium);
+                else if (newBalance < oldBalance)
+                    _popupSystem.PopupEntity("-" + _currencyMan.Stringify(oldBalance - newBalance), userEnt, userEnt, PopupType.MediumCaution);
                 // I really wanted to do some fancy shit where we also display a little sprite next to the pop-up, but that gets pretty complex for such a simple interaction, so, you get this.
             }
         }
+        // Reserve-LenaApi-End
     }
 }

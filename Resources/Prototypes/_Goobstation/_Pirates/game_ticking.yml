@@ -1,33 +1,22 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Ilya246 <ilyukarno@gmail.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 amogus <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-# SPDX-FileCopyrightText: 2025 whateverusername0 <whateveremail>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
   parent: BaseGameRule
-  id: SpacePirates
+  id: PiratesMidroundStart  # Reserve edit: Pirates Enhanced - was SpacePirates
   components:
   - type: StationEvent
-    weight: 5
+    weight: 3
     duration: null
     earliestStart: 20
     reoccurrenceDelay: 60
     minimumPlayers: 30
     chaos:
-      Hostile: 50
+      Hostile: 60
       Medical: 50
       Death: 25
     eventType: HostilesSpawn
   - type: GameRule
-    chaosScore: 500
+    chaosScore: 650
   - type: PendingPirateRule
     ransomPrototype: BikeHornRansom
   - type: Tag
@@ -36,24 +25,37 @@
 
 - type: entity
   parent: BaseGameRule
-  id: PiratesSpawn
+  id: PiratesMidround  # Reserve edit: Pirates Enhanced - was PiratesSpawn
   components:
   - type: ActivePirateRule
   - type: RuleGrids
   - type: LoadMapRule
-    mapPath: /Maps/_Goobstation/Shuttles/pirates_irs.yml
+    mapPath: /Maps/_Reserve/Shuttles/pirates_square.yml  # Reserve edit: Pirates Enhanced
   - type: AntagLoadProfileRule
     speciesOverride: Human
     alwaysUseSpeciesOverride: true
   - type: AntagSelection
+    agentName: pirates-roundend-name  # Reserve edit: Pirates Enhanced
     definitions:
-    - spawnerPrototype: SpawnPointPirateCaptain
-      pickPlayer: false
-      min: 5
+    - spawnerPrototype: GhostRolePirateCaptain  # Reserve edit: Pirates Enhanced
+      min: 1
+      max: 1
+      mindRoles:
+      - MindRolePirate
+      startingGear: PirateCaptainGear
+      unequipOldGear: true  # Reserve edit: Pirates Enhanced
+      components:
+      - type: RandomMetadata
+        nameSegments:
+        - NamesDeathCommando
+    - spawnerPrototype: GhostRolePirates  # Reserve edit: Admin Antag Verbs Enhanced
+      min: 2  # Reserve edit: Admin Antag Verbs Enhanced
       max: 5
+      playerRatio: 7  # Reserve edit: Admin Antag Verbs Enhanced
       mindRoles:
       - MindRolePirate
       startingGear: PirateGear
+      unequipOldGear: true  # Reserve edit: Pirates Enhanced
       components:
       - type: RandomMetadata
         nameSegments:
@@ -61,6 +63,7 @@
   - type: Tag
     tags:
     - MidroundAntag
+  - type: GhostPingRule  # Reserve edit: Pirates Enhanced
 
 - type: entity
   parent: BikeHorn

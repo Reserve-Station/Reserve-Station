@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   id: EvacPodCarpet
   name: EvacPod carpet
@@ -55,6 +57,11 @@
   - type: Tag
     tags:
     - EvacPod
+  # Reserve edit start: Better Recycling
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 25
+  # Reserve edit end: Better Recycling
 
 - type: entity
   parent: [ BoxCardboard, BaseBagOpenClose ]
@@ -71,7 +78,7 @@
       visible: false
   - type: MultiHandedItem
   - type: Storage
-    maxItemSize: Huge
+    maxItemSize: Large  # Reserve edit: Random maints
     grid:
       - 0,0,15,1
       - 0,3,0,4
@@ -80,6 +87,8 @@
     whitelist:
       tags:
         - EvacPod
+  - type: Item
+    size: Large  # Reserve edit: Random maints
   - type: StorageFill
     contents:
       - id: CardBoxEvacPodCatastrophe

@@ -1,40 +1,64 @@
 ent-ClothingModsuitStandard = стандартный скафандр MOD
-    .desc = Специальный контроллер скафандром, содержащий все необходимые части костюма.
+    .desc = Специальный контроллер MOD, содержащий все необходимые части костюма.
 ent-ClothingModsuitStandardPowerCell = { ent-ClothingModsuitStandard }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitStandard.desc }
-ent-ClothingModsuitSecurity = контроллер скафандра MOD "Солдат"
-    .desc = Надёжный контроллер скафандром для уничтожения врагов в космосе.
+    .suffix = Батарея высокой ёмкости
+ent-ClothingModsuitStandardNoStorage = { ent-ClothingModsuitStandard }
+    .desc = { ent-ClothingModsuitStandard.desc }
+    .suffix = Без инвентаря
+
+ent-ClothingModsuitSecurity = контроллер MOD «Солдат»
+    .desc = Надёжный контроллер MOD для уничтожения врагов в космосе.
+    .suffix = Служба безопасности
 ent-ClothingModsuitSecurityPowerCell = { ent-ClothingModsuitSecurity }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitSecurity.desc }
-ent-ClothingModsuitHeadOfSecurity = контроллер скафандра MOD "Бастион"
-    .desc = Надёжный контроллер скафандром главы службы безопасности.
+    .suffix = Служба безопасности, Батарея высокой ёмкости
+
+ent-ClothingModsuitHeadOfSecurity = контроллер MOD «Бастион»
+    .desc = Надёжный контроллер MOD главы службы безопасности.
+    .suffix = Глава службы безопасности
 ent-ClothingModsuitHeadOfSecurityPowerCell = { ent-ClothingModsuitHeadOfSecurity }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitHeadOfSecurity.desc }
-ent-ClothingModsuitParamedic = контроллер скафандра MOD "Санитар"
-    .desc = Надёжный контроллер скафандра для парамедиков.
+    .suffix = Глава службы безопасности, Батарея высокой ёмкости
+
+ent-ClothingModsuitParamedic = контроллер MOD «Санитар»
+    .desc = Надёжный контроллер MOD для парамедиков.
+    .suffix = Парамедик
 ent-ClothingModsuitParamedicPowerCell = { ent-ClothingModsuitParamedic }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitParamedic.desc }
-ent-ClothingModsuitEngineer = контроллер скафандра MOD "Сапёр"
-    .desc = Надёжный контроллер скафандра, предназначенный для выдерживания самых серьёзных опасностей на работе.
+    .suffix = Парамедик, Батарея высокой ёмкости
+
+ent-ClothingModsuitEngineer = контроллер MOD «Сапёр»
+    .desc = Надёжный контроллер MOD, предназначенный для выдерживания самых серьёзных опасностей на работе.
+    .suffix = Инженер
 ent-ClothingModsuitEngineerPowerCell = { ent-ClothingModsuitEngineer }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitEngineer.desc }
-ent-ClothingModsuitAtmostech = контроллер скафандра MOD "Эол"
-    .desc = Надёжный контроллер скафандра, предназначенный для выдерживания самых серьёзных опасностей на работе.
+    .suffix = Инженер, Батарея высокой ёмкости
+
+ent-ClothingModsuitAtmostech = контроллер MOD «Эол»
+    .desc = Надёжный контроллер MOD, предназначенный для выдерживания самых серьёзных опасностей на работе.
+    .suffix = Атмосферный техник
 ent-ClothingModsuitAtmostechPowerCell = { ent-ClothingModsuitAtmostech }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitAtmostech.desc }
-ent-ClothingModsuitResearchDirector = контроллер скафандра MOD "Минерва"
-    .desc = Надёжный контроллер скафандра, способный выдержать ещё одну бомбёжку шаттла.
+    .suffix = Атмосферный техник, Батарея высокой ёмкости
+
+ent-ClothingModsuitResearchDirector = контроллер MOD «Минерва»
+    .desc = Надёжный контроллер MOD, способный выдержать ещё одну бомбёжку шаттла.
+    .suffix = Научный руководитель
 ent-ClothingModsuitResearchDirectorPowerCell = { ent-ClothingModsuitResearchDirector }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitResearchDirector.desc }
-ent-ClothingModsuitCaptain = контроллер скафандра MOD "Магнат"
-    .desc = Украшенный драгоценными камнями, зеркально отполированный и абсолютно бронированный скафандр. Охлаждающая жидкость — кровь дракона, разбавленная доктором Гиббом. Это для тебя очень дорого.
+    .suffix = Научный руководитель, Батарея высокой ёмкости
+
+ent-ClothingModsuitCaptain = контроллер MOD «Магнат»
+    .desc = Украшенный драгоценными камнями, зеркально отполированный и абсолютно бронированный MOD. Охлаждающая жидкость — кровь дракона, разбавленная доктором Гиббом. Это для тебя очень дорого.
+    .suffix = Капитан
 ent-ClothingModsuitCaptainPowerCell = { ent-ClothingModsuitCaptain }
-    .suffix = Батарея высокой ёмкости
     .desc = { ent-ClothingModsuitCaptain.desc }
+    .suffix = Капитан, Батарея высокой ёмкости
+
+ent-ClothingModsuitBrigMed = контроллер MOD «Травматолог»
+    .desc = Надёжный контроллер MOD для лечения пострадавших в космосе.
+    .suffix = Бригмедик
+ent-ClothingModsuitBrigMedPowerCell = { ent-ClothingModsuitBrigMed }
+    .desc = { ent-ClothingModsuitBrigMed.desc }
+    .suffix = Бригмедик, Батарея высокой ёмкости

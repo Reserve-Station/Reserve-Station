@@ -1,0 +1,322 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Alt recipes for existing food
+
+# Soups
+
+- type: microwaveMealRecipe
+  id: RecipeStewSoupAlt
+  name: stew recipe
+  result: FoodSoupStew
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodMeatPatty: 2
+    FoodTomatoSlice: 5
+    FoodGarlicSlice: 3
+    FoodCarrotSlice: 4
+    FoodOnionRedSlice: 4
+    FoodMushroom: 1
+
+# Salads
+
+- type: microwaveMealRecipe
+  id: RecipeJungleSaladAlt
+  name: jungle salad recipe
+  result: FoodSaladJungle
+  time: 5
+  group: Salad
+  solids:
+    FoodBowlBig: 1
+    FoodOrangeSlice: 5
+    FoodBungo: 3
+    FoodPineappleSlice: 3
+
+- type: microwaveMealRecipe
+  id: RecipeHerbSaladAlt
+  name: herb salad recipe
+  result: FoodSaladHerb
+  time: 5
+  group: Salad
+  solids:
+    FoodBowlBig: 1
+    LeavesTea: 4
+    FoodAppleSlice: 6
+
+- type: microwaveMealRecipe
+  id: RecipeWatermelonFruitBowlSaladAlt
+  name: watermelon fruit bowl recipe
+  result: FoodSaladWatermelonFruitBowl
+  time: 5
+  group: Salad
+  solids:
+    FoodHolymelon: 1
+    FoodGoldenAppleSlice: 4
+    FoodMimanaSlice: 4
+    FoodLemoonSlice: 4
+    LeavesTea: 1
+
+# endregion
+
+# region Missing recipes for existing food
+
+# Soups
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSoupMiso
+  name: miso soup recipe
+  result: FoodSoupMiso
+  time: 15
+  group: Soup
+  reagents:
+    Water: 10
+    Soysauce: 5
+    EggCooked: 5
+    Oil: 5
+  solids:
+    FoodMeatCutletCooked: 2
+    FoodCarrotSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSoupMystery
+  name: mystery soup recipe
+  result: FoodSoupMystery
+  time: 15
+  group: Soup
+  reagents:
+    Nothing: 10
+    Astrotame: 5
+  solids:
+    FoodBluePumpkinSlice: 2
+    FoodBlueTomatoSlice: 5
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSoupPotato
+  name: sweet potato soup recipe
+  result: FoodSoupPotato
+  time: 15
+  group: Soup
+  reagents:
+    Water: 10
+    Sugar: 5
+  solids:
+    FoodPotatoSlice: 8
+    FoodTomatoSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSoupElectron
+  name: electron soup recipe
+  result: FoodSoupElectron
+  time: 15
+  group: Soup
+  reagents:
+    Plasma: 10
+  solids:
+    FoodMushroom: 2
+    FoodBluespaceTomatoSlice: 6
+
+# Salads
+
+- type: microwaveMealRecipe
+  id: RecipeFoodMealCornedbeef
+  name: corned beef and cabbage recipe
+  result: FoodMealCornedbeef
+  time: 5
+  group: Salad
+  reagents:
+    Blackpepper: 5
+  solids:
+    FoodCabbageSlice: 3
+    FoodMeatCutletCooked: 2
+    FoodCornSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSaladAesir
+  name: aesir salad recipe
+  result: FoodSaladAesir
+  time: 5
+  group: Salad
+  solids:
+    FoodHolymelonSlice: 4
+    FoodGoldenAppleSlice: 6
+    FoodAmbrosiaDeus: 3
+
+- type: microwaveMealRecipe
+  id: RecipeFoodSaladEden
+  name: eden salad recipe
+  result: FoodSaladEden
+  time: 5
+  group: Salad
+  solids:
+    FoodBungo: 2
+    FoodGoldenAppleSlice: 6
+    FoodStrangeBerries: 3
+
+# Desserts
+
+- type: microwaveMealRecipe
+  id: RecipeFoodBakedCannoli
+  name: cannoli recipe
+  result: FoodBakedCannoli
+  time: 10
+  group: Dessert
+  reagents:
+    Flour: 5
+    Wine: 5
+    Vinegar: 5
+    Sugar: 5
+    TableSalt: 5
+    Egg: 5
+    Oil: 5
+  solids:
+    FoodButterSlice: 1
+    FoodCheeseSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFoodMealMilkape
+  name: milk ape recipe
+  result: FoodMealMilkape
+  time: 10
+  group: Dessert
+  reagents:
+    Milk: 10
+  solids:
+    FoodBanana: 1
+    FoodCocoaBeans: 2
+
+# Pizza
+
+- type: microwaveMealRecipe
+  id: RecipeSassysagePizza
+  name: sassysage pizza recipe
+  result: FoodPizzaSassysage
+  time: 30
+  group: Pizza
+  solids:
+    FoodDoughFlat: 1
+    FoodMeatSalamiSlice: 3
+    FoodCheeseSlice: 1
+    FoodPotatoSlice: 2
+    FoodTomatoSlice: 3
+
+- type: microwaveMealRecipe
+  id: RecipeArnoldPizza
+  name: Arnold pizza recipe
+  result: FoodPizzaArnold
+  time: 30
+  group: Pizza
+  reagents:
+    Blackpepper: 15
+  solids:
+    FoodDoughFlat: 1
+    FoodChiliPepper: 3
+    FoodTomatoSlice: 4
+
+# Pies
+
+- type: microwaveMealRecipe
+  id: RecipeFoodPiePlump
+  name: plump pie recipe
+  result: FoodPiePlump
+  time: 15
+  group: Pie
+  solids:
+    FoodDoughPie: 1
+    FoodPlumpHelmet: 3
+    FoodPlateTin: 1
+
+# Breakfast
+
+- type: microwaveMealRecipe
+  id: RecipeFoodBakedWaffleSoylent
+  name: soylent waffle recipe
+  result: FoodBakedWaffleSoylent
+  time: 10
+  group: Breakfast
+  reagents:
+    Flour: 5
+    Milk: 5
+    SodaWater: 5
+  solids:
+    FoodMeatHuman: 1
+
+# Breads
+
+- type: microwaveMealRecipe
+  id: RecipeFoodBreadNutriBatard
+  name: nutri-batard recipe
+  result: FoodBreadNutriBatard
+  time: 15
+  group: Breads
+  reagents:
+    TableSalt: 5
+    Blackpepper: 5
+  solids:
+    FoodDough: 1
+    FoodSnackNutribrick: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFoodBreadCottonNutriBatard
+  name: cotton nutri-batard recipe
+  result: FoodBreadCottonNutriBatard
+  time: 15
+  group: Breads
+  reagents:
+    TableSalt: 5
+    Blackpepper: 5
+  solids:
+    FoodDoughCotton: 1
+    FoodSnackNutribrick: 1
+
+# Savory
+
+- type: microwaveMealRecipe
+  id: RecipeFoodMealPigblanket
+  name: pig in a blanket recipe
+  result: FoodMealPigblanket
+  time: 10
+  group: Savory
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatSausage: 1
+    FoodButterSlice: 1
+
+# endregion
+
+# region Recipes for new food
+
+- type: microwaveMealRecipe
+  id: RecipeFoodMeatSausage
+  name: sausage recipe
+  result: FoodMeatSausage
+  time: 5
+  group: Ingredients
+  reagents:
+    TableSalt: 5
+    Blackpepper: 5
+  solids:
+    FoodMeatMeatball: 1
+
+# endregion
+
+# region Grilling recipes for existing items
+
+- type: constructionGraph
+  id: RecipeTrashBakedBananaPeelAlt
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: end
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+  - node: end
+    entity: TrashBakedBananaPeel
+
+# endregion

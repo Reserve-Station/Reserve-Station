@@ -1,4 +1,4 @@
-ent-OrganDubiousBase = Загадочная железа
+ent-OrganDubiousBase = загадочная железа
     .desc = Подозрительная инопланетная железа, заменяющая сердце.
 ent-OrganDubiousHealth = { ent-OrganDubiousBase }
     .desc = { ent-OrganDubiousBase.desc }
@@ -35,4 +35,6 @@ ent-OrganDubiousGas = { ent-OrganDubiousBase }
 ent-OrganDubiousSteptriggerImmune = { ent-OrganDubiousBase }
     .desc = { ent-OrganDubiousBase.desc }
 ent-OrganDubiousVentcrawler = { ent-OrganDubiousBase }
+    .desc = { ent-OrganDubiousBase.desc }
+ent-OrganDubiousRepairable = { ent-OrganDubiousBase }
     .desc = { ent-OrganDubiousBase.desc }

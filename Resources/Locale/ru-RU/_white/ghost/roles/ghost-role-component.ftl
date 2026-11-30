@@ -7,8 +7,8 @@ ghost-role-information-xenomorph-hunter-description = Вы ксеноморф-о
 ghost-role-information-xenomorph-larva-name = личинка ксеноморфа
 ghost-role-information-xenomorph-larva-description = Вы личинка ксеноморфа. Помогайте своему улью расширяться и эволюционировать в высшую касту.
 
-ghost-role-information-xenomorph-maid-name = Похотливая ксено-горничная
-ghost-role-information-xenomorph-maid-description = Вы ксено-горничная. Будьте похотливы. Выполняйте самую важную работу в вашем улье - соблазняйте космонавтов.
+ghost-role-information-xenomorph-maid-name = ксеноморф-слуга
+ghost-role-information-xenomorph-maid-description = Вы ксено-слуга. Выполняйте самую важную работу в вашем улье - завлекайте космонавтов.
 
 ghost-role-information-xenomorph-praetorian-name = ксеноморф преторианец
 ghost-role-information-xenomorph-praetorian-description = Вы ксеноморф-преторианец. Защищайте улей и королеву. Внушайте страх своим врагам.
@@ -18,3 +18,6 @@ ghost-role-information-xenomorph-queen-description = Вы королева кс�
 
 ghost-role-information-xenomorph-sentinel-name = ксеноморф плевальщик
 ghost-role-information-xenomorph-sentinel-description = Вы ксеноморф-плевальщик. Помогайте преторианцу защищать улей и атакуйте гуманоидов, если потребуется.
+
+ghost-role-information-xenomorph-facehugger-name = ксеноморф лицехват
+ghost-role-information-xenomorph-facehugger-description = Вы - лицехват ксеноморфов. Находите гуманоидов для заражения, чтобы ваш улей мог стать сильнее.

@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 smudge <138918973+Cerise-Cattowo@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 accent-medieval-prefix-1 = Ах,
 accent-medieval-prefix-2 = Увы,
 accent-medieval-prefix-3 = Достопочтенный,
@@ -88,7 +82,7 @@ accent-medieval-words-replace-20 = до свидания
 accent-medieval-words-21 = пока
 accent-medieval-words-replace-21 = до свидания
 accent-medieval-words-22 = увидимся
-accent-medieval-words-replace-22 = еще свидимся
+accent-medieval-words-replace-22 = ещё свидимся
 accent-medieval-words-23 = убили
 accent-medieval-words-replace-23 = казнили
 accent-medieval-words-24 = убийство
@@ -271,7 +265,7 @@ accent-medieval-words-112 = нуки
 accent-medieval-words-replace-112 = предвестник разрушения
 accent-medieval-words-113 = ядерное оружие
 accent-medieval-words-replace-113 = предвестники смерти
-accent-medieval-words-114 = адмеме
+accent-medieval-words-114 = адмем
 accent-medieval-words-replace-114 = бог из машины
 accent-medieval-words-115 = административная шина
 accent-medieval-words-replace-115 = бог из машины
@@ -496,9 +490,9 @@ accent-medieval-words-replace-225 = негодяй
 accent-medieval-words-226 = приливы
 accent-medieval-words-replace-226 = негодяи
 accent-medieval-words-227 = помощник
-accent-medieval-words-replace-227 = черный страж
+accent-medieval-words-replace-227 = чёрный страж
 accent-medieval-words-228 = ассистенты
-accent-medieval-words-replace-228 = черные стражи
+accent-medieval-words-replace-228 = чёрные стражи
 accent-medieval-words-229 = бот
 accent-medieval-words-replace-229 = фермеры
 accent-medieval-words-230 = бармены

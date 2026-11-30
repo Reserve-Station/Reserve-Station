@@ -1,10 +1,19 @@
-# SPDX-FileCopyrightText: 2025 Kirill <kirill@example.com>
-# SPDX-FileCopyrightText: 2025 Kutosss <k65952443@gmail.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 XeliteXFXX <gamesvitalik20@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Abstract
+
+# Abstract entproto to force transparency on all custom ghosts
+- type: entity
+  abstract: true
+  parent: MobObserver
+  id: MobObserverCkey
+  components:
+  - type: Sprite
+    color: "#ffffffcc" # 0.8 alpha
+
+# endregion Abstract
+
+# region Ca4tuk
 
 - type: customGhost
   id: ca4tuk-ghost
@@ -12,9 +21,17 @@
   proto: MobObserverCkeyCa4tuk
   restrictions:
   - !type:CkeyRestriction
-    ckey: [ca4tuk]
+    ckey: [ca4tuk, AwareFoxy]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
   name: ca4tuk
-  desc: ДА
+  description: ДА
 
 - type: entity
   parent: MobObserverCkey
@@ -24,6 +41,10 @@
     sprite: _Reserve/Ghosts/ca4tuk-ghost.rsi
     color: "#F2F2F2"
 
+# endregion Ca4tuk
+
+# region Svarshik
+
 - type: customGhost
   id: svarshik-ghost
   category: personal
@@ -31,8 +52,16 @@
   restrictions:
   - !type:CkeyRestriction
     ckey: [Svarshik]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
   name: Svarshik
-  desc: Вам кажется.
+  description: Вам кажется.
 
 - type: entity
   parent: MobObserverCkey
@@ -42,41 +71,9 @@
     sprite: _Reserve/Ghosts/svarshik-ghost.rsi
     color: "#999999"
 
-#- type: customGhost
-#  id: duga-ghost
-#  category: personal
-#  proto: MobObserverCkeyDuga
-#  restrictions:
-#  - !type:CkeyRestriction
-#    ckey: [Duga]
-#  name: Duga
-#  desc: Порядок направлений сохранён намеренно. Это метаирония. Он наблюдает сквозь стены, но не туда.
+# endregion Svarshik
 
-#- type: entity
-#  parent: MobObserverCkey
-#  id: MobObserverCkeyDuga
-#  components:
-#  - type: Sprite
-#    sprite: _Reserve/Ghosts/duga-ghost.rsi
-#    color: "#E6E6E6"
-
-- type: customGhost
-  id: fxx-ghost
-  category: personal
-  proto: MobObserverCkeyFXX
-  restrictions:
-  - !type:CkeyRestriction
-    ckey: [FXX]
-  name: FXX
-  desc: Космическая Гидра.
-
-- type: entity
-  parent: MobObserverCkey
-  id: MobObserverCkeyFXX
-  components:
-  - type: Sprite
-    sprite: _Reserve/Ghosts/fxx-ghost.rsi
-    color: "#B3B3B3"
+# region AlreadyTaken
 
 - type: customGhost
   id: already-taken-ghost
@@ -85,8 +82,16 @@
   restrictions:
   - !type:CkeyRestriction
     ckey: [is_already_taken]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
   name: Раймонд Роберт (Is_already_taken)
-  desc: РП Аллах
+  description: РП Аллах
 
 - type: entity
   parent: MobObserverCkey
@@ -96,6 +101,10 @@
     sprite: _Reserve/Ghosts/already-taken-ghost.rsi
     color: "#CCCCCC"
 
+# endregion AlreadyTaken
+
+# region Kutos
+
 - type: customGhost
   id: pzakusik-ghost
   category: personal
@@ -103,15 +112,25 @@
   restrictions:
   - !type:CkeyRestriction
     ckey: [PZAKusik]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 64
+    lineWidth: 0.65
+    minDistance: 0.10
+    shader: NightSkyTrail
   name: Kutos
-  desc: ...
+  description: ...
 
 - type: entity
   parent: MobObserverCkey
   id: MobObserverCkeyPZAKusik
   components:
   - type: Sprite
-    sprite: _White/Ghosts/ckey/pzakusik-ghost.rsi
+    sprite: _Reserve/Ghosts/pzakusik-ghost.rsi
+
+# endregion Kutos
+
+# region ThxMqninq
 
 - type: customGhost
   id: thxmqninq-ghost
@@ -119,9 +138,17 @@
   proto: MobObserverCkeyThxMqninq
   restrictions:
   - !type:CkeyRestriction
-    ckey: [ _____, ThxMqninq ]
+    ckey: [ MagmaShow, ThxMqninq ]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
   name: ThxMqninq
-  desc: korovka
+  description: korovka
 
 - type: entity
   parent: MobObserverCkey
@@ -129,3 +156,177 @@
   components:
   - type: Sprite
     sprite: _Reserve/Ghosts/thxmqninq-ghost.rsi
+
+# endregion ThxMqninq
+
+# region PerlovkaIsMyName
+
+- type: customGhost
+  id: perlovka_is_my_name
+  category: personal
+  proto: MobObserverCkeyPerlovkaIsMyName
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [perlovka_is_my_name]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
+  name: Перловка
+  description: Waiting...
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyPerlovkaIsMyName
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/perlovka_is_my_name.rsi
+    color: "#FFFFFF"
+
+# endregion PerlovkaIsMyName
+
+# region MrSamuel
+
+- type: customGhost
+  id: goose-in-a-hat-ghost
+  category: personal
+  proto: MobObserverCkeyGooseInAHat
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [Mr_Samuel]
+  trail:
+    color: "#FFFFFF"
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
+  name: Гусь в шляпе
+  description: ¯\_(ツ)_/¯
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyGooseInAHat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/goose-in-a-hat-ghost.rsi
+    color: "#ffffff88"
+
+# endregion MrSamuel
+
+# region Glagol
+
+- type: customGhost
+  id: glagol-ghost
+  category: personal
+  proto: MobObserverCkeyGlagol
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [ _elster_ ]
+  name: Angela
+  description: Я Анжела, ИИ. Смотритель, секретарь, и та, с кем вы можете поговорить.
+    Надеюсь, я смогу сделать ваше времяпрепровождение здесь более комфортным.
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyGlagol
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/glagol-ghost.rsi
+    color: "#ffffff88"
+
+# endregion Glagol
+
+# region Felix163
+
+- type: customGhost
+  id: felix163-ghost
+  category: personal
+  proto: MobObserverCkeyFelix163
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [felix163]
+  name: felix163
+  description: ползёт, ползёт... # Кошмар
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyFelix163
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/felix163-ghost.rsi
+    color: "#ffff" # 1.0 alpha
+
+# endregion Felix163
+
+# region Dexp
+
+# - type: customGhost
+#   id: cyou-ghost
+#   category: personal
+#   proto: MobObserverCkeyCyou
+#   restrictions:
+#   - !type:CkeyRestriction
+#     ckey: [cyou]
+#   name: Марина
+#   description: Я, наверное, открою небольшой оккультный магазин где-нибудь. Где-нибудь далеко от Прехевиля... Может, в Рондоне. Хочу жить в оживлённом месте, среди множества людей. Людей, которые не будут осуждать меня или кого-то ещё вокруг…
+
+# - type: entity
+#   parent: MobObserverCkey
+#   id: MobObserverCkeyCyou # Marina
+#   components:
+#   - type: Sprite
+#     sprite: _Reserve/Ghosts/cyou-ghost.rsi
+
+# endregion Dexp
+
+# region Valentinos
+
+- type: customGhost
+  id: valentinos-ghost
+  category: personal
+  proto: MobObserverCkeyValentinos
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [Valentinos]
+  name: Шишка кедровая
+  description: Да-да я потратил 1 тысячу рубликов, чтобы загрузить гифку с головой своей фурри куклой на которой играю, не удивляйтесь.
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyValentinos
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/valentinos-ghost.rsi
+    color: "#ffffff88"
+    scale: 0.4, 0.4
+
+# endregion Valentinos
+
+# region Lordich_
+
+- type: customGhost
+  id: lordich-ghost
+  category: personal
+  proto: MobObserverCkeyLordich
+  restrictions:
+  - !type:CkeyRestriction
+    ckey: [Lordich_]
+  name: Император Человечества
+  description: Икона основателя Империума.
+
+- type: entity
+  parent: MobObserverCkey
+  id: MobObserverCkeyLordich
+  components:
+  - type: Sprite
+    sprite: _Reserve/Ghosts/lordich-ghost.rsi
+    color: "#ffffffaa"
+    scale: 0.6, 0.6
+
+# endregion Lordich_

@@ -1,12 +1,7 @@
-// SPDX-FileCopyrightText: 2020 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-// SPDX-FileCopyrightText: 2021 Acruid <shatter66@gmail.com>
-// SPDX-FileCopyrightText: 2021 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2021 Visne <39844191+Visne@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
+using Content.Server._Reserve.Discord.AdminGuard; // Reserve edit: Reserve Red - AdminGuard
+using Content.Server._Reserve.Discord.Logger; // Reserve edit: Reserve Red - AdminGuard
 using Content.Server.Administration.Managers;
 using JetBrains.Annotations;
 using Robust.Server.Player;
@@ -19,6 +14,7 @@ namespace Content.Server.Administration.Commands
     {
         [Dependency] private readonly IAdminManager _adminManager = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private readonly IAdminGuardManager _adminGuard = default!; // Reserve edit: Reserve Red - AdminGuard
 
         public override string Command => "promotehost";
 
@@ -37,6 +33,7 @@ namespace Content.Server.Administration.Commands
             }
 
             _adminManager.PromoteHost(targetPlayer);
+            _adminGuard.HostPromoted(DiscordLogActor.From(targetPlayer), DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
         }
     }
 }

@@ -16,7 +16,7 @@ namespace Content.Goobstation.Client.Polls.UI;
 [GenerateTypedNameReferences]
 public sealed partial class PollVotingWindow : FancyWindow
 {
-    [Dependency] private readonly PollManager _pollManager = default!;
+    [Dependency] private PollManager _pollManager = default!;
 
     public PollVotingWindow()
     {
@@ -149,7 +149,7 @@ public sealed partial class PollVotingWindow : FancyWindow
     }
 }
 
-public sealed class PollControl : BoxContainer
+public sealed partial class PollControl : BoxContainer
 {
     private readonly PollManager _pollManager;
     private PollData _poll;
@@ -281,6 +281,14 @@ public sealed class PollControl : BoxContainer
             };
             metaBox.AddChild(multiLabel);
         }
+
+        var seenLabel = new Label
+        {
+            Text = Loc.GetString("poll-control-seen-by", ("count", _poll.SeenCount)),
+            FontColorOverride = new Color(0.7f, 0.7f, 0.8f),
+            StyleClasses = { "LabelSubText" }
+        };
+        metaBox.AddChild(seenLabel);
 
         var separator = new BoxContainer
         {

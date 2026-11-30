@@ -1,2 +1,3 @@
-ent-PointingArrow = pointing arrow
-    .desc = { "" }
+ent-PointingArrow = указательная стрелка
+    .desc = ...
+    .suffix = Эффект

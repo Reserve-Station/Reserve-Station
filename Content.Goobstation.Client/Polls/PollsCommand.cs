@@ -4,12 +4,14 @@
 
 using Robust.Client.UserInterface;
 using Robust.Shared.Console;
+using Content.Shared.Administration;
 
 namespace Content.Goobstation.Client.Polls;
 
-public sealed class PollsCommand : LocalizedCommands
+[AnyCommand]
+public sealed partial class PollsCommand : LocalizedCommands
 {
-    [Dependency] private readonly IUserInterfaceManager _uiManager = default!;
+    [Dependency] private IUserInterfaceManager _uiManager = default!;
 
     public override string Command => "polls";
     public override string Description => "Opens the community polls window.";

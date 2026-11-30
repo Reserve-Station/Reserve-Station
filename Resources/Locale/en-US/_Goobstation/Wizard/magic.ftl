@@ -10,6 +10,7 @@ spell-fail-not-dead = Target must be dead.
 spell-fail-target-borg = Can't cast on borgs.
 spell-fail-target-silicon = Can't cast on silicons.
 spell-fail-no-held-entity = Any item should be in your hands to cast this spell.
+spell-fail-no-grid = You need solid ground beneath you to cast this spell.
 spell-fail-no-soul = You don't have a soul!
 spell-fail-unremoveable = {CAPITALIZE($item)} is stuck to your hand - it wouldn't be a wise idea to place your soul into it.
 spell-fail-soul-item-not-suitable = {CAPITALIZE($item)} is not suitable for emplacement of your fragile soul.
@@ -55,6 +56,10 @@ spell-charge-spells-charged-entity = {CAPITALIZE($entity)} suddenly feels very w
 
 spell-summon-simians-maxed-out-message = Your simian power has reached maximum capacity! You can now cast this spell naked, and have additionally been granted a gorilla transformation spell!
 
+spell-rathen-gut-popup = You have no appendix, but something had to give!
+
 ghosts-summoned-message = Ghosts have been summoned!
 dimension-shift-message = Dimensions shift!
 global-tile-movement-message = An ominous beat starts playing!
+
+ice-cube-melt = The ice melts away!

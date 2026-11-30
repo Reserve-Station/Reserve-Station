@@ -40,7 +40,7 @@ ui-options-event-music = Музыка событий
 ui-options-admin-sounds = Музыка админов
 ui-options-bwoink-sound = Звук оповещения админ-помощи
 # Goobstation - Highlight Volume
-ui-options-highlight-volume = Chat Highlight Ping Volume:
+ui-options-highlight-volume = Цвет подсветки имён в IC чате:
 
 ## Graphics menu
 
@@ -56,7 +56,7 @@ ui-options-highlights-color-example = Это выделенный текст!
 ui-options-show-held-item = Показать удерживаемый элемент рядом с курсором
 ui-options-show-combat-mode-indicators = Показать индикатор боевого режима рядом с курсором
 ui-options-opaque-storage-window = Непрозрачность окна хранилища
-ui-options-show-ooc-patron-color = Цветной ник в OOC для патронов с Patreon
+ui-options-show-ooc-patron-color = Иконка и цветной ник в OOC для меценатов
 ui-options-show-looc-on-head = Показывать LOOC-чат над головами персонажей
 ui-options-fancy-speech = Показывать имена в облачках с текстом
 ui-options-fancy-name-background = Добавить фон облачкам с текстом
@@ -102,6 +102,7 @@ ui-options-vp-vertical-fit-tooltip =
 ui-options-vp-low-res = Изображение низкого разрешения
 ui-options-parallax-low-quality = Низкокачественный параллакс (фон)
 ui-options-ambient-occlusion = Показывать Ambient Occlusion
+ui-options-light-glow = Включить шейдеры свечения света
 ui-options-fps-counter = Показать счётчик FPS
 ui-options-vp-width = Ширина окна игры:
 ui-options-hud-layout = Тип HUD:
@@ -358,8 +359,8 @@ ui-options-function-target-left-hand = Левая ладонь
 ui-options-function-target-right-hand = Правая ладонь
 ui-options-function-target-left-leg = Левая нога
 ui-options-function-target-right-leg = Правая нога
-ui-options-function-target-left-foot = Левая ступня
-ui-options-function-target-right-foot = Правая ступня
+ui-options-function-target-left-foot = Левая стопа
+ui-options-function-target-right-foot = Правая стопа
 
 ui-options-admin-player-panel = Список персонажей в админ меню
 
@@ -386,14 +387,64 @@ ui-options-admin-overlay-antag-format-off = Не показывать антаг
 ui-options-admin-overlay-antag-symbol = Стиль символа антагониста
 ui-options-admin-overlay-antag-symbol-off = Без символа антагониста
 ui-options-admin-overlay-antag-symbol-basic = Показывать стандартный символ антагониста
-ui-options-admin-overlay-antag-symbol-specific = Показывать особый символ антагониста
-
-ui-options-admin-enable-overlay-playtime = Показывать наигранное время
-ui-options-admin-enable-overlay-starting-job = Показывать должность
-ui-options-admin-overlay-merge-distance = Расстояние слияния стека
+ui-options-admin-overlay-antag-symbol-specific = Показывать конкретный символ антагониста
+ui-options-admin-enable-overlay-playtime = Показывать время игры
+ui-options-admin-enable-overlay-starting-job = Показывать стартовую должность
+ui-options-admin-overlay-merge-distance = Расстояние слияния наложений
 ui-options-admin-overlay-ghost-fade-distance = Расстояние начала затухания оверлея при наведении
 ui-options-admin-overlay-ghost-hide-distance = Расстояние полного затухания оверлея при наведении
 
 ## ganimed->reserve port - TranslitSystem
 ui-options-toggle-translit-en-to-ru = (Чат) Транслитерирует ваш ввод в латинском алфавите на кириллицу
 ui-options-toggle-translit-ru-to-en = (Чат) Транслитерирует все в окне чата с кириллицы на латиницу
+ui-options-enable-overlay-symbols = Добавить символ антага к тексту
+ui-options-enable-overlay-playtime = Отображать наигранное время
+ui-options-enable-overlay-starting-job = Показывать начальную должность
+ui-options-overlay-merge-distance = Расстояние для стака
+ui-options-overlay-ghost-fade-distance = Дальность затухания наложения призрака от мыши
+ui-options-overlay-ghost-hide-distance = Дальность скрытия наложения призрака от мыши
+
+ui-options-admin-player-tab-symbol-setting = Символы антагонистов в колонке персонажей
+ui-options-admin-player-tab-symbol-setting-basic = Показывать стандартный символ антагониста
+ui-options-admin-player-tab-symbol-setting-off = Без символа антагониста
+ui-options-admin-player-tab-symbol-setting-specific = Показывать конкретный символ антагониста
+
+ui-options-filter-bilinear = Билинейный (сглаживание)
+ui-options-filter-label = Фильтр масштабирования:
+ui-options-filter-nearest = По соседним пикселям (без сглаживания)
+
+ui-options-function-hotbar-shift0 = Слот хотбара Shift+0
+ui-options-function-hotbar-shift1 = Слот хотбара Shift+1
+ui-options-function-hotbar-shift2 = Слот хотбара Shift+2
+ui-options-function-hotbar-shift3 = Слот хотбара Shift+3
+ui-options-function-hotbar-shift4 = Слот хотбара Shift+4
+ui-options-function-hotbar-shift5 = Слот хотбара Shift+5
+ui-options-function-hotbar-shift6 = Слот хотбара Shift+6
+ui-options-function-hotbar-shift7 = Слот хотбара Shift+7
+ui-options-function-hotbar-shift8 = Слот хотбара Shift+8
+ui-options-function-hotbar-shift9 = Слот хотбара Shift+9
+
+ui-options-function-smart-equip-back = Умная экипировка на спину
+
+ui-options-function-swap-hands-reverse = Поменять руки (другое направление)
+
+ui-options-function-toggle-knockdown = Переключить ползание
+
+ui-options-highlight-sound = Проигрывать звук упоминаний
+
+ui-options-hotkey-default-walk = Ходьба по умолчанию
+
+ui-options-function-mapping-enable-pick = Выбрать объект/тайл
+
+ui-options-function-smart-equip-suit-storage = Умная экипировка на хранилище костюма
+
+ui-options-function-smart-equip-pocket1 = Умная экипировка в карман 1
+ui-options-function-smart-equip-pocket2 = Умная экипировка в карман 2
+
+ui-options-function-inspect-entity-tooltip = Открыть меню ViewVariables сущности, над которой находится курсор.
+
+ui-options-function-inspect-server-component = Изучить серверный компонент
+ui-options-function-inspect-server-component-tooltip = Открыть меню ViewVariables для сущности под курсором, используя серверный компонент, заданный командой "quickinspect".
+
+ui-options-function-inspect-client-component = Изучить клиентский компонент
+ui-options-function-inspect-client-component-tooltip = Открыть меню ViewVariables для сущности под курсором, используя клиентский компонент, заданный командой "quickinspect".

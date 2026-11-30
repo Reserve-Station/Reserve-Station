@@ -130,8 +130,8 @@
   components:
   - type: Sprite
     state: combat_hypo
-  - type: Hypospray
-    transferAmount: 10
+  - type: Injector
+    currentTransferAmount: 10
   - type: UseDelay
     delay: 1
   - type: SolutionContainerManager
@@ -232,7 +232,7 @@
             Toxin: -12
             Airloss: -8
             Brute: -3
-      - !type:ModifyBleedAmount
+      - !type:ModifyBleed
         amount: -1
       - !type:ModifyBloodLevel
         amount: 2
@@ -246,26 +246,26 @@
         type: Remove
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: ChloralHydrate
           min: 1
         reagent: ChloralHydrate
         amount: -20
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThreshold
+        - !type:ReagentThresholdCondition
           reagent: Nocturine
           min: 1
         reagent: Nocturine
         amount: -20
       - !type:AdjustTemperature
         conditions:
-        - !type:Temperature
+        - !type:TemperatureCondition
           max: 293.15
         amount: 1000
       - !type:AdjustTemperature
         conditions:
-        - !type:Temperature
+        - !type:TemperatureCondition
           min: 293.15
         amount: -1000
 
@@ -279,15 +279,17 @@
     maxItemSize: Normal
     grid:
     - 0,0,2,3
-  - type: StorageFill
-    contents:
-      - id: FoodSnackNutribrick
-      - id: FoodSnackMREBrownie
-      - id: FoodTinMRE
-      - id: FoodSnackEnergy
-      - id: DrinkMREFlask
-      - id: DrinkIcedTeaCan
-      - id: DrinkEnergyDrinkCan
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodSnackNutribrick
+        - id: FoodSnackMREBrownie
+        - id: FoodTinMRE
+        - id: FoodSnackEnergy
+        - id: DrinkMREFlask
+        - id: DrinkIcedTeaCan
+        - id: DrinkEnergyDrinkCan
 
 #ПРОТОКОЛ
 - type: entity
@@ -299,9 +301,9 @@
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
-    - stampedName: ДСО
+    - stampedName: stamp-component-stamped-name-deathsquad
       stampedColor: "#800000"
-    content: "[color=#1b487e]███░███░░░░██░░░░[/color]\n[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]     Бланк документа[/head]\n[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]    NanoTrasen[/head]\n[color=#1b487e]░░░░██░░██░██░██░[/color]              [bold]    ДСО-ЭС ТФ-832[/bold]\n[color=#1b487e]░░░░██░░░████░███[/color][bold][color=#A52A2A]        СОВЕРШЕННО СЕКРЕТНО[/color][/bold]\n====================================================\n                                         [head=3]ПРОТОКОЛ МИССИИ[/head]\n====================================================\n[head=3]Основная цель[/head]\nЗащита репутации NanoTrasen любой ценой. Полное уничтожение объекта.\n[bold]Взаимодействие с экипажем[/bold]\nПолная ликвидация. Без исключений.\n[bold]Вербальный контант с экипажем[/bold]\nЗапрещен.\n[bold]Применение корабельной артилерии[/bold]\nБез ограничений.\n[bold]Запрос БСА[/bold]\nПо необходимости.\n[bold]Уничтожение станции[/bold]\nВ обязательном порядке."
+    content: doc-text-deathsquad
 
 #ЯДЕРНЫЕ КОДЫ
 - type: entity
@@ -312,7 +314,7 @@
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
-    - stampedName: ДСО
+    - stampedName: stamp-component-stamped-name-deathsquad
       stampedColor: "#800000"
 
 ###СТРУКТУРЫ
@@ -333,7 +335,7 @@
         params:
           volume: -1
 
-#ПЛАТА ДСО
+#ПЛАТА Эскадрона смерти
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsDSO

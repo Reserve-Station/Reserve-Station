@@ -1,8 +1,8 @@
 ent-DoorElectronicsCentralCommandCaptain = { ent-DoorElectronics }
-    .suffix = Капитан ЦК, Закрытый
+    .suffix = Капитан ЦентКом, Закрытый
     .desc = { ent-DoorElectronics.desc }
 ent-DoorElectronicsNTR = { ent-DoorElectronics }
-    .suffix = Представитель Nanotrasen, Закрытый
+    .suffix = Представитель NanoTrasen, Закрытый
     .desc = { ent-DoorElectronics.desc }
 ent-DoorElectronicsBSO = { ent-DoorElectronics }
     .suffix = Офицер Синего Щита, Закрытый

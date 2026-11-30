@@ -1,9 +1,3 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Lumminal <81829924+Lumminal@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Rouden <149893554+Roudenn@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 the biggest bruh <199992874+thebiggestbruh@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Devour;
@@ -12,17 +6,18 @@ using Content.Goobstation.Shared.SlaughterDemon.Systems;
 using Content.Server.Administration.Systems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
+using Content.Shared.Administration.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
 using Robust.Shared.Containers;
 
 namespace Content.Goobstation.Server.SlaughterDemon;
 
-public sealed class SlaughterDemonSystem : SharedSlaughterDemonSystem
+public sealed partial class SlaughterDemonSystem : SharedSlaughterDemonSystem
 {
-    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly BloodstreamSystem _bloodstream = default!;
+    [Dependency] private RejuvenateSystem _rejuvenate = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
 
     private EntityQuery<BloodstreamComponent> _bloodstreamQuery;
 

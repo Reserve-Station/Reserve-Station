@@ -1,6 +1,6 @@
-ent-ClothingOuterHardsuitSyndieStealthDebug = защитный костюм-невидимка синдиката
+ent-ClothingOuterHardsuitSyndieStealthDebug = защитный костюм-невидимка Синдиката
     .desc = Надеваемый защитный костюм со скрытым покрытием для операций, но защита не работает, когда вы двигаетесь! Для активации маскировочного поля необходим шлем.
-    .suffix = ДЕБАГ, НЕ МАППИТЬ, стелс
-ent-ClothingHeadHelmetHardsuitSyndieStealthDebug = защитный шлем-невидимка синдиката
+    .suffix = DEBUG, НЕ МАППИТЬ, стелс
+ent-ClothingHeadHelmetHardsuitSyndieStealthDebug = защитный шлем-невидимка Синдиката
     .desc = Шлем с защитным покрытием для скрытных операций.
-    .suffix = ДЕБАГ, НЕ МАППИТЬ, стелс
+    .suffix = DEBUG, НЕ МАППИТЬ, стелс

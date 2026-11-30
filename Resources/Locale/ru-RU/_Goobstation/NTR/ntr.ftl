@@ -72,8 +72,8 @@ ntr-executive-holopad-name = Платы голопадов
 ntr-executive-holopad-desc = Содержит 2 платы голопадов. Выгодней в начале смены.
 ntr-executive-monitoring-name = Плата сервера мониторинга экипажа
 ntr-executive-monitoring-desc = Плата для систем мониторинга экипажа. Обращайтесь с осторожностью, ведь замена стоит дорого.
-ntr-executive-rnd-name = Плата сервера НИО
-ntr-executive-rnd-desc = Позволяет построить сервер НИО после установки.
+ntr-executive-rnd-name = Плата сервера РнД
+ntr-executive-rnd-desc = Позволяет построить сервер РнД после установки.
 ntr-executive-comms-name = Плата консоли связи
 ntr-executive-comms-desc = Высококачественная плата для консоли экстренной связи.
 ntr-executive-cargosell-name = Плата консоли продаж карго
@@ -112,3 +112,11 @@ ntr-console-insufficient-reagent-debug = Недостаточно реагент
 ntr-console-task-fail = Не удалось загрузить задачу.
 ntr-bounty-console-menu-title = Консоль заданий ПNT
 ntr-bounty-console-print-button = Принять
+
+ntr-executive-cassette-desc = Кассетный плеер для прослушивания музыки, пока вы заключаете важные сделки.
+
+ntr-executive-cassette-name = Административный кассетный плеер
+
+ntr-experimental-hardsuit-desc = NanoTrasen тестирует экспериментальный экокостюм, собранный из блюспейс-проводящих пластин, созданный путём обратной инженерии скафандра Дредноут от CyberSun.
+
+ntr-experimental-hardsuit-name = Заказать скафандр

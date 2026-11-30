@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
   parent: MarkerBase
   id: SpawnMobBee
@@ -210,11 +212,16 @@
     - sprite: Mobs/Animals/mouse.rsi
       state: icon-2
     - state: ai
-  - type: ConditionalSpawner
+  # Goobstation
+  - type: RandomSpawner
     prototypes:
     - MobMouse
     - MobMouse1
     - MobMouse2
+    rareChance: 0.06
+    offset: 0
+    rarePrototypes:
+    - MobMousePlague
 
 - type: entity
   parent: MarkerBase

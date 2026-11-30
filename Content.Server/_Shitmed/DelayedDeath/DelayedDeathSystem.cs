@@ -1,12 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.DelayedDeath;
@@ -45,7 +36,7 @@ public partial class DelayedDeathSystem : EntitySystem
             if (comp.DeathTimer >= comp.DeathTime && !_mobState.IsDead(ent, mob))
             {
                 // go crit then dead so deathgasp can happen
-                _mobState.ChangeMobState(ent, MobState.Critical, mob);
+                _mobState.ChangeMobState(ent, MobState.SoftCritical, mob); // Reserve edit: Soft Crit port
                 _mobState.ChangeMobState(ent, MobState.Dead, mob);
 
                 // goob code

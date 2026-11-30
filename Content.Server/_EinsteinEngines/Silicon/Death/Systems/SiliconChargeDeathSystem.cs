@@ -1,16 +1,12 @@
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
 using Content.Shared._EinsteinEngines.Silicon.Systems;
-using Content.Shared.Bed.Sleep;
+// using Content.Shared.Bed.Sleep;
 using Content.Server._EinsteinEngines.Silicon.Charge;
 using Content.Server.Humanoid;
 using Content.Shared.Humanoid;
-using Content.Shared.StatusEffectNew;
+// using Content.Shared.StatusEffectNew;
 // Goobstation Start - Energycrit
 using Content.Goobstation.Shared.Sprinting;
 using Content.Server.Radio;
@@ -18,6 +14,8 @@ using Content.Shared._EinsteinEngines.Silicon.Death;
 using Content.Shared.Actions;
 using Content.Shared.CombatMode;
 using Content.Shared.Interaction.Components;
+using Content.Shared.Popups;
+using Content.Shared.Power.Components;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 // Goobstation End - Energycrit
@@ -26,14 +24,15 @@ namespace Content.Server._EinsteinEngines.Silicon.Death;
 
 public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 {
-    [Dependency] private readonly SleepingSystem _sleep = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    // [Dependency] private readonly SleepingSystem _sleep = default!;
+    // [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly SiliconChargeSystem _silicon = default!;
     [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearanceSystem = default!;
     // Goobstation Start - Energycrit
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly SharedStunSystem _stun = default!;
     // Goobstation End - Energycrit
 
     public override void Initialize()
@@ -44,7 +43,7 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 
         // Goobstation Start - Energycrit
         SubscribeLocalEvent<SiliconDownOnDeadComponent, RadioSendAttemptEvent>(OnRadioSendAttempt);
-        SubscribeLocalEvent<SiliconDownOnDeadComponent, StandAttemptEvent>(OnStandAttempt);
+        SubscribeLocalEvent<SiliconDownOnDeadComponent, StandUpAttemptEvent>(OnStandAttempt);
         // Goobstation End - Energycrit
     }
 
@@ -83,14 +82,15 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
     ///     Some actions, like picking up an IPC and carrying it remove the KnockedDownComponent, if they try to stand when they
     ///     shouldn't, just knock them down again
     /// </summary>
-    private void OnStandAttempt(Entity<SiliconDownOnDeadComponent> ent, ref StandAttemptEvent args)
+    private void OnStandAttempt(Entity<SiliconDownOnDeadComponent> ent, ref StandUpAttemptEvent args)
     {
         // Prevent standing up if discharged
         if (args.Cancelled || !ent.Comp.Dead)
             return;
 
-        EnsureComp<KnockedDownComponent>(ent);
-        args.Cancel();
+        args.Message = (Loc.GetString("silicon-no-charge-stand"), PopupType.SmallCaution); // Reserve edit: localization #325; localization #359
+        args.Autostand = false;
+        args.Cancelled = true;
     }
 
     private void SiliconDead(EntityUid uid, SiliconDownOnDeadComponent siliconDeadComp, BatteryComponent? batteryComp, EntityUid batteryUid)
@@ -100,6 +100,10 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
 
         if (deadEvent.Cancelled)
             return;
+
+        // Knock down
+        if (!TryComp<CrawlerComponent>(uid, out var crawler))
+            return; // unless they cant.
 
         // Goobstation Start - Energycrit
 
@@ -123,9 +127,8 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
             _actions.SetEnabled(combatMode.CombatToggleActionEntity, false);
         }
 
-        // Knock down
         _standing.Down(uid);
-        EnsureComp<KnockedDownComponent>(uid);
+        _stun.TryCrawling((uid, crawler), autoStand:false);
 
         if (TryComp(uid, out HumanoidAppearanceComponent? humanoidAppearanceComponent))
         {
@@ -167,7 +170,7 @@ public sealed class SiliconDeathSystem : SharedSiliconDeathSystem
             _actions.SetEnabled(combatMode.CombatToggleActionEntity, true);
 
         // Let you stand again
-        RemComp<KnockedDownComponent>(uid);
+        _standing.Stand(uid, force: true);
 
         // Update component
         siliconDeadComp.Dead = false;

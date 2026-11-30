@@ -1,16 +1,10 @@
-// SPDX-FileCopyrightText: 2024 BombasterDS <115770678+BombasterDS@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2025 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 deltanedas <@deltanedas:kde.org>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._DV.Cargo.Components;
 using Content.Server._DV.Cargo.Systems;
 using Content.Server.Station.Systems;
 using Content.Server.CartridgeLoader;
+using Content.Server.Mail;  // Reserve edit: mail-fix #328
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Server.Mail.Components;
@@ -21,6 +15,7 @@ public sealed class MailMetricsCartridgeSystem : EntitySystem
 {
     [Dependency] private readonly CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private readonly MailSystem _mail = default!;  // Reserve edit: mail-fix #328
 
     public override void Initialize()
     {
@@ -43,6 +38,8 @@ public sealed class MailMetricsCartridgeSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, MailComponent mail, MapInitEvent args)
     {
+        _mail.InitializeMailOnMapInit(uid, mail);  // Reserve edit: mail-fix #328
+
         if (_station.GetOwningStation(uid) is { } station)
             UpdateAllCartridges(station);
     }

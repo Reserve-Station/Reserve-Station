@@ -1,9 +1,10 @@
 ent-RMCOverheadSign = знак
-    .desc = { "" }
+    .desc = Знак, на котором явно что-то написано.
 ent-RMCOverheadSignNeon = неоновый знак
     .desc = { ent-RMCOverheadSign.desc }
 ent-RMCOverheadSignNeonArcade = неоновый знак "аркада"
     .desc = { ent-RMCOverheadSignNeon.desc }
+    .suffix = { ent-ArcadeBase.suffix }
 ent-RMCOverheadSignNeonBar = неоновый знак "бар"
     .desc = { ent-RMCOverheadSignNeon.desc }
 ent-RMCOverheadSignNeonCafe = неоновый знак "кафе"

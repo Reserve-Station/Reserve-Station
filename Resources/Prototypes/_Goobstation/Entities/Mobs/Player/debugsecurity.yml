@@ -1,4 +1,3 @@
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -9,36 +8,6 @@
   components:
   - type: Loadout
     prototypes: [ SecurityOfficerSuit ]
-    roleLoadout: [ RoleSurvivalSecurity ]
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFirst
-    - NamesLast
-    nameFormat: name-format-standard
-
-- type: entity
-  categories: [ ]
-  parent: MobHumanSecurityBase
-  id: MobHumanSecurityOfficerModSuit
-  name: Security Officer ModSuit
-  components:
-  - type: Loadout
-    prototypes: [ SecurityOfficerModSuit ]
-    roleLoadout: [ RoleSurvivalSecurity ]
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFirst
-    - NamesLast
-    nameFormat: name-format-standard
-
-- type: entity
-  categories: [ ]
-  parent: MobHumanSecurityBase
-  id: MobHumanHosModSuit
-  name: Head Of Security ModSuit
-  components:
-  - type: Loadout
-    prototypes: [ SecurityHoSModSuit ]
     roleLoadout: [ RoleSurvivalSecurity ]
   - type: RandomMetadata
     nameSegments:
@@ -255,22 +224,3 @@
     - MindShieldImplant
     #adding bluespace implanter would be stupid
 
-- type: entity
-  categories: [ ]
-  parent: MobHuman
-  id: MobHumanBSOModSuit
-  name: Blueshield Officer
-  suffix: DEBUG
-  components:
-  - type: Loadout
-    prototypes: [ BlueShieldOfficerGearModSuit ]
-    roleLoadout: [ RoleSurvivalSecurity ]
-  - type: RandomMetadata
-    nameSegments:
-    - NamesFirst
-    - NamesLast
-    nameFormat: name-format-standard
-  - type: AutoImplant
-    implants:
-    - MindShieldImplant
-    #adding bluespace implanter would be stupid

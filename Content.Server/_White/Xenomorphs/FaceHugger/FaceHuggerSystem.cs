@@ -2,7 +2,6 @@ using Content.Server.Body.Systems;
 using Content.Server.Popups;
 using Content.Server.Stunnable;
 using Content.Shared.Clothing.Components;
-using Content.Shared.Damage;
 using Content.Shared.Hands;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
@@ -19,18 +18,24 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared._White.Xenomorphs.Infection;
-using Content.Shared.Body.Components; // Goobstation start
+using Content.Shared.Body.Components;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Goobstation.Shared.Clothing.Components;
+using Content.Goobstation.Shared.ModSuits.Components;
 using Content.Shared._White.Xenomorphs.FaceHugger;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Throwing;
 using Content.Shared.Atmos.Components;
-using Content.Server.Nutrition.EntitySystems;
 using Content.Shared.Nutrition.Components; // Goobstation end
+using Content.Goobstation.Shared.Xenomorph; // Omu
+using Content.Shared.Mind.Components;
+using Content.Server.Mind;
+using Content.Server._White.Xenomorphs.Infection;
+using Content.Shared.Damage.Systems;
 
 namespace Content.Server._White.Xenomorphs.FaceHugger;
 
@@ -52,6 +57,7 @@ public sealed class FaceHuggerSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly StunSystem _stun = default!;
+    [Dependency] private readonly MindSystem _mind = default!;
 
     public override void Initialize()
     {
@@ -64,13 +70,24 @@ public sealed class FaceHuggerSystem : EntitySystem
         SubscribeLocalEvent<FaceHuggerComponent, GotEquippedEvent>(OnGotEquipped);
         SubscribeLocalEvent<FaceHuggerComponent, BeingUnequippedAttemptEvent>(OnBeingUnequippedAttempt);
 
-        // Goobstation - Throwing behavior
-        SubscribeLocalEvent<ThrowableFacehuggerComponent, ThrownEvent>(OnThrown);
+        SubscribeLocalEvent<ThrowableFacehuggerComponent, ThrowEvent>(OnThrown);
         SubscribeLocalEvent<ThrowableFacehuggerComponent, ThrowDoHitEvent>(OnThrowDoHit);
+        SubscribeLocalEvent<FaceHuggerLeapComponent, ThrowDoHitEvent>(OnLeapHit);
+    }
+
+    private bool IsSentient(EntityUid uid)
+    {
+        return TryComp<MindContainerComponent>(uid, out var mindContainer)
+            && mindContainer.HasMind;
     }
 
     private void OnCollideEvent(EntityUid uid, FaceHuggerComponent component, StartCollideEvent args)
-        => TryEquipFaceHugger(uid, args.OtherEntity, component);
+    {
+        if (IsSentient(uid))
+            return;
+
+        TryEquipFaceHugger(uid, args.OtherEntity, component);
+    }
 
     private void OnMeleeHit(EntityUid uid, FaceHuggerComponent component, MeleeHitEvent args)
     {
@@ -81,10 +98,18 @@ public sealed class FaceHuggerSystem : EntitySystem
     }
 
     private void OnPickedUp(EntityUid uid, FaceHuggerComponent component, GotEquippedHandEvent args)
-        => TryEquipFaceHugger(uid, args.User, component);
+    {
+        if (IsSentient(uid))
+            return;
+
+        TryEquipFaceHugger(uid, args.User, component);
+    }
 
     private void OnStepTriggered(EntityUid uid, FaceHuggerComponent component, ref StepTriggeredOffEvent args)
     {
+        if (IsSentient(uid))
+            return;
+
         if (component.Active)
             TryEquipFaceHugger(uid, args.Tripper, component);
     }
@@ -93,7 +118,7 @@ public sealed class FaceHuggerSystem : EntitySystem
     {
         if (args.Slot != component.Slot
             || _mobState.IsDead(uid)
-            || _entityWhitelist.IsBlacklistPass(component.Blacklist, args.Equipee))
+            || _entityWhitelist.IsWhitelistPass(component.Blacklist, args.Equipee))
             return;
         _popup.PopupEntity(Loc.GetString("xenomorphs-face-hugger-equip", ("equipment", uid)), uid, args.Equipee);
         _popup.PopupEntity(
@@ -120,7 +145,7 @@ public sealed class FaceHuggerSystem : EntitySystem
         BeingUnequippedAttemptEvent args)
     {
         if (component.Slot != args.Slot || args.Unequipee != args.UnEquipTarget ||
-            !component.InfectionPrototype.HasValue || _mobState.IsDead(uid))
+            !component.InfectionPrototype.HasValue || _mobState.IsDead(uid) || HasComp<FacehuggerImmuneComponent>(args.Unequipee)) // Omu, add check for FacehuggerImmune
             return;
 
         _popup.PopupEntity(
@@ -150,7 +175,7 @@ public sealed class FaceHuggerSystem : EntitySystem
 
             // Handle continuous chemical injection when equipped
             // Goobstation
-            if (TryComp<ClothingComponent>(uid, out var clothing) && clothing.InSlot != null)
+            if (TryComp<ClothingComponent>(uid, out var clothing) && clothing.InSlot != null && !_mobState.IsDead(uid))
             {
                 // Initialize NextInjectionTime if it's zero
                 if (faceHugger.NextInjectionTime == TimeSpan.Zero)
@@ -164,7 +189,10 @@ public sealed class FaceHuggerSystem : EntitySystem
                     // Get the entity that has this item equipped
                     if (_container.TryGetContainingContainer(uid, out var container) && container.Owner != uid)
                     {
-                        InjectChemicals(uid, faceHugger, container.Owner);
+                        if (!HasComp<FacehuggerImmuneComponent>(container.Owner)) // Omu, don't inject into people who the facehugger wont infect
+                        {
+                            InjectChemicals(uid, faceHugger, container.Owner);
+                        }
                         // Set the next injection time based on the current time plus interval
                         faceHugger.NextInjectionTime = time + faceHugger.InjectionInterval;
                     }
@@ -173,7 +201,8 @@ public sealed class FaceHuggerSystem : EntitySystem
             // Goobstaion end
 
             // Check for nearby entities to latch onto
-            if (faceHugger.Active && clothing?.InSlot == null)
+            if (faceHugger.Active && clothing?.InSlot == null
+                && !IsSentient(uid))
             {
                 foreach (var entity in _entityLookup.GetEntitiesInRange<InventoryComponent>(Transform(uid).Coordinates,
                              1.5f))
@@ -209,16 +238,23 @@ public sealed class FaceHuggerSystem : EntitySystem
             return;
         }
 
+        if (_mind.TryGetMind(uid, out var mindId, out var mindComp)
+            && TryComp<XenomorphInfectionComponent>(organ, out var xenoInfection))
+        {
+            xenoInfection.SourceMindId = mindId;
+            _mind.TransferTo(mindId, organ, mind: mindComp);
+        }
+
         _damageable.TryChangeDamage(uid, component.DamageOnInfect, true);
     }
 
     public bool TryEquipFaceHugger(EntityUid uid, EntityUid target, FaceHuggerComponent component)
     {
-        if (!component.Active || _mobState.IsDead(uid) || _entityWhitelist.IsBlacklistPass(component.Blacklist, target))
+        if (!component.Active || _mobState.IsDead(uid) || _mobState.IsDead(target) || _entityWhitelist.IsWhitelistPass(component.Blacklist, target))
             return false;
 
         // Check for any blocking masks or equipment
-        if (CheckAndHandleMask(target, out var blocker))
+        if (CheckAndHandleMaskOrHemet(target, out var blocker))
         {
             // If blocked by a breathable mask, deal damage and schedule a retry
             if (blocker.HasValue && TryComp<BreathToolComponent>(blocker, out _))
@@ -298,7 +334,7 @@ public sealed class FaceHuggerSystem : EntitySystem
 
         // Check if target already has the sleep chemical
         if (TryComp<BloodstreamComponent>(target, out var bloodstream) &&
-            _solutions.ResolveSolution(target, bloodstream.ChemicalSolutionName, ref bloodstream.ChemicalSolution, out var chemSolution) &&
+            _solutions.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var chemSolution) &&
             chemSolution.TryGetReagentQuantity(new ReagentId(component.SleepChem, null), out var quantity) &&
             quantity > FixedPoint2.New(component.MinChemicalThreshold))
         {
@@ -325,7 +361,7 @@ public sealed class FaceHuggerSystem : EntitySystem
         if (!TryComp<BloodstreamComponent>(target, out var bloodstream))
             return false;
 
-        if (!_solutions.TryGetSolution(target, bloodstream.ChemicalSolutionName, out var chemSolution, out _))
+        if (!_solutions.TryGetSolution(target, bloodstream.BloodSolutionName, out var chemSolution, out _))
             return false;
 
         if (!_solutions.TryAddSolution(chemSolution.Value, solution))
@@ -340,7 +376,7 @@ public sealed class FaceHuggerSystem : EntitySystem
     /// </summary>
     public void InjectChemicals(EntityUid uid, FaceHuggerComponent component, EntityUid target)
     {
-        if (!CanInject(uid, component, target))
+        if (component.SleepChemAmount <= 0 || !CanInject(uid, component, target))
             return;
 
         var sleepChem = CreateSleepChemicalSolution(component, component.SleepChemAmount);
@@ -354,10 +390,20 @@ public sealed class FaceHuggerSystem : EntitySystem
     /// Returns true if there's a blocker, false otherwise.
     /// Goobstation
     /// </summary>
-    private bool CheckAndHandleMask(EntityUid target, out EntityUid? blocker)
+    private bool CheckAndHandleMaskOrHemet(EntityUid target, out EntityUid? blocker)
     {
         blocker = null;
-
+        if (_inventory.TryGetSlotEntity(target, "head", out var headUid))
+        {
+            // If the headgear has an ingestion blocker component, it's a blocker
+            if (HasComp<FaceHuggerBlockerComponent>(headUid) && (!TryComp<ModPartComponent>(headUid, out var modPart) || modPart.Sealed))
+            {
+                blocker = headUid;
+                return true;
+            }
+            // If it's just regular headgear, remove it
+            _inventory.TryUnequip(target, "head", true);
+        }
         // Check for breathable mask
         if (_inventory.TryGetSlotEntity(target, "mask", out var maskUid))
         {
@@ -382,7 +428,7 @@ public sealed class FaceHuggerSystem : EntitySystem
     /// Marks the facehugger as being in flight to track its state.
     /// Goobstation
     /// </summary>
-    private void OnThrown(EntityUid uid, ThrowableFacehuggerComponent component, ThrownEvent args)
+    private void OnThrown(EntityUid uid, ThrowableFacehuggerComponent component, ThrowEvent args)
     {
         // Mark the facehugger as flying to track its airborne state
         component.IsFlying = true;
@@ -414,6 +460,24 @@ public sealed class FaceHuggerSystem : EntitySystem
         if (TryComp<FaceHuggerComponent>(uid, out var faceHugger))
             // Make sure the facehugger is active before trying to attach
             faceHugger.Active = true;
+    }
+
+    #endregion
+
+    #region Leap Action
+
+    private void OnLeapHit(Entity<FaceHuggerLeapComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (!ent.Comp.IsLeaping)
+            return;
+
+        ent.Comp.IsLeaping = false;
+
+        if (!HasComp<MobStateComponent>(args.Target))
+            return;
+
+        if (TryComp<FaceHuggerComponent>(ent.Owner, out var faceHugger))
+            TryEquipFaceHugger(ent.Owner, args.Target, faceHugger);
     }
 
     #endregion

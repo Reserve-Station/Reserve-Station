@@ -1,26 +1,12 @@
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 NazrinNya <137837419+NazrinNya@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Rouden <149893554+Roudenn@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Roudenn <romabond091@gmail.com>
-// SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-// SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-// SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Flammability;
 using Content.Goobstation.Shared.Clothing.Components;
+using Content.Server.Heretic.EntitySystems;
 using Content.Shared.Atmos;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Heretic;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Jittering;
@@ -30,13 +16,15 @@ using Robust.Shared.Random;
 
 namespace Content.Goobstation.Server.Clothing;
 
-public sealed class MadnessMaskSystem : EntitySystem
+public sealed partial class MadnessMaskSystem : EntitySystem
 {
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedJitteringSystem _jitter = default!;
-    [Dependency] private readonly StatusEffectsSystem _statusEffect = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private SharedJitteringSystem _jitter = default!;
+    [Dependency] private StatusEffectsSystem _statusEffect = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private HereticSystem _heretic = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -50,7 +38,7 @@ public sealed class MadnessMaskSystem : EntitySystem
 
     private void OnUnequip(Entity<MadnessMaskComponent> ent, ref BeingUnequippedAttemptEvent args)
     {
-        if (IsHereticOrGhoul(args.Unequipee))
+        if (_heretic.IsHereticOrGhoul(args.Unequipee))
             return;
 
         if (TryComp<ClothingComponent>(ent, out var clothing) && (clothing.Slots & args.SlotFlags) == SlotFlags.NONE)
@@ -62,17 +50,16 @@ public sealed class MadnessMaskSystem : EntitySystem
     private void OnTemperatureChangeAttempt(Entity<MadnessMaskComponent> ent,
         ref InventoryRelayedEvent<ModifyChangedTemperatureEvent> args)
     {
-        if (!IsHereticOrGhoul(args.Args.Target))
+        if (!_heretic.IsHereticOrGhoul(args.Args.Target))
             return;
 
         if (args.Args.TemperatureDelta > 0)
             args.Args.TemperatureDelta = 0;
     }
 
-    private void OnGetProtection(Entity<MadnessMaskComponent> ent,
-        ref InventoryRelayedEvent<GetFireProtectionEvent> args)
+    private void OnGetProtection(Entity<MadnessMaskComponent> ent, ref InventoryRelayedEvent<GetFireProtectionEvent> args)
     {
-        if (!IsHereticOrGhoul(args.Args.Target))
+        if (!_heretic.IsHereticOrGhoul(args.Args.Target) || HasComp<VeryFlammableComponent>(args.Args.Target))
             return;
 
         args.Args.Multiplier = -10f; // Basically ignore fire AP
@@ -99,28 +86,28 @@ public sealed class MadnessMaskSystem : EntitySystem
             foreach (var look in lookup)
             {
                 // heathens exclusive
-                if (IsHereticOrGhoul(look))
+                if (_heretic.IsHereticOrGhoul(look))
                     continue;
 
-                if (HasComp<StaminaComponent>(look) && _random.Prob(.4f))
-                    _stamina.TakeOvertimeStaminaDamage(look, 10f);
+                if (!mask.AffectWearer
+                    && _inventory.TryGetContainingEntity(uid, out var wearer)
+                    && look == wearer)
+                    continue;
 
-                if (_random.Prob(.4f))
+                if (HasComp<StaminaComponent>(look) && _random.Prob(mask.StaminaProb))
+                    _stamina.TakeOvertimeStaminaDamage(look, mask.StaminaDamage);
+
+                if (_random.Prob(mask.JitterProb))
                     _jitter.DoJitter(look, TimeSpan.FromSeconds(.5f), true, amplitude: 5, frequency: 10);
 
-                if (_random.Prob(.25f))
+                if (_random.Prob(mask.RainbowProb))
                 {
                     _statusEffect.TryAddStatusEffectDuration(look,
                         "StatusEffectSeeingRainbow",
                         out _,
-                        TimeSpan.FromSeconds(10f));
+                        mask.RainbowDuration);
                 }
             }
         }
-    }
-
-    private bool IsHereticOrGhoul(EntityUid uid)
-    {
-        return HasComp<HereticComponent>(uid) || HasComp<GhoulComponent>(uid);
     }
 }

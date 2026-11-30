@@ -1,8 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 RadsammyT <32146976+RadsammyT@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.GameStates;
@@ -35,6 +30,15 @@ public sealed partial class CardComponent : Component
     [DataField("flipped", readOnly: true), AutoNetworkedField]
     public bool Flipped = false;
 
+    // Reserve edit start: Fix special animation for cards
+
+    /// <summary>
+    /// If it can be flipped on regular use (true) or requires using the verb.
+    /// </summary>
+    [DataField("flipOnUse", readOnly: false), AutoNetworkedField]
+    public bool FlipOnUse = true;
+
+    // Reserve edit end: Fix special animation for cards
 
     /// <summary>
     /// The name of the card.

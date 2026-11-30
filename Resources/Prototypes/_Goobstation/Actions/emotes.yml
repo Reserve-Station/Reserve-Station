@@ -1,23 +1,9 @@
-# SPDX-FileCopyrightText: 2024 router <messagebus@vk.com>
-# SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS <deniskaporoshok@gmail.com>
-# SPDX-FileCopyrightText: 2025 BombasterDS2 <shvalovdenis.workmail@gmail.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 MoutardOMiel <108993081+Moutardomiel@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 OnsenCapy <101037138+OnsenCapy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <sn1.test.preria.2002@gmail.com>
-# SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: emote
   id: Flip
   name: chat-emote-name-flip
+  icon: _Goobstation/Interface/Emotes/flip.png
   chatMessages: ["chat-emote-msg-flip"]
   chatTriggers:
   - flip
@@ -27,6 +13,10 @@
   - does a flip
   - does a flip.
   - does a flip!
+  # Reserve-Localization-Start
+  - переворачивается
+  - делает сальто
+  # Reserve-Localization-End
   event: !type:AnimationFlipEmoteEvent
 
 - type: emote
@@ -41,6 +31,9 @@
   - tweaks
   - tweaks.
   - tweaks!
+  # Reserve-Localization-Start
+  - приплясывает
+  # Reserve-Localization-End
   event: !type:AnimationTweakEmoteEvent
 
 - type: emote
@@ -59,6 +52,16 @@
   - shows off muscles
   - shows off its muscles
   - intimidates
+  # Reserve-Localization-Start
+  - хвастается мускулами
+  - хвастается мышцами
+  - играет мускулами
+  - играет мышцами
+  - напрягает мускулы
+  - напрягает мышцы
+  - выпендривается
+  - запугивает
+  # Reserve-Localization-End
   event: !type:AnimationFlexEmoteEvent
 
 - type: emote
@@ -71,15 +74,25 @@
   - spins
   - spins.
   - spins!
+  # Reserve-Localization-Start
+  - крутится
+  - вертится
+  # Reserve-Localization-End
   event: !type:AnimationSpinEmoteEvent
 
 - type: emote
   id: Jump
   name: chat-emote-name-jump
+  icon: _Goobstation/Interface/Emotes/jump.png
   chatMessages: ["chat-emote-msg-jump"]
   chatTriggers:
   - jump
   - jumps
   - jumps.
   - jumps!
+  # Reserve-Localization-Start
+  - прыгает
+  - скачет
+  - подпрыгивает
+  # Reserve-Localization-End
   event: !type:AnimationJumpEmoteEvent

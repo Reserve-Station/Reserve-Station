@@ -1,6 +1,3 @@
-// SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Popups;
@@ -13,6 +10,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Damage.Components;
 
 namespace Content.Server._EinsteinEngines.Silicon.EmitBuzzOnCrit;
 
@@ -38,7 +36,7 @@ public sealed class EmitBuzzWhileDamagedSystem : EntitySystem
         {
 
             if (_mobState.IsDead(uid, mobStateComponent)
-                || !_mobThreshold.TryGetThresholdForState(uid, MobState.Critical, out var threshold, thresholdsComponent)
+                || !_mobThreshold.TryGetThresholdForState(uid, MobState.SoftCritical, out var threshold, thresholdsComponent) // Reserve edit: Soft Crit port
                 || damageableComponent.TotalDamage < threshold / 2)
                 continue;
 

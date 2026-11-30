@@ -1,11 +1,11 @@
 ent-BaseMobXenomorph = { ent-SimpleSpaceMobBase }
     .desc = { ent-SimpleSpaceMobBase.desc }
-    .suffix = { "" }
+    .suffix = { roles-antag-xenomorph-name }
 
 ent-BaseMobXenomorphAdult = { ent-BaseMobXenomorph }
     .desc = { ent-BaseMobXenomorph.desc }
     .suffix = { ent-BaseMobXenomorph.suffix }
 
-ent-BaseMobXenomorphDungeon = { "" }
-    .desc = { "" }
-    .suffix = Подземелья
+ent-BaseMobXenomorphDungeon = { ent-SimpleSpaceMobBase }
+    .desc = { ent-SimpleSpaceMobBase.desc }
+    .suffix = { roles-antag-xenomorph-name }, Подземелья

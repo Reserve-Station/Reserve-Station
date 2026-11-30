@@ -5,10 +5,10 @@ chat-speech-verb-gondola-1 = вглядывается
 chat-speech-verb-gondola-2 = дышит
 
 chat-speech-verb-name-dead = Мертвый
-chat-speech-verb-dead-1 = соли
-chat-speech-verb-dead-2 = мальдирует
+chat-speech-verb-dead-1 = солит
+chat-speech-verb-dead-2 = злится
 chat-speech-verb-dead-3 = справляется
-chat-speech-verb-dead-4 = проливает
+chat-speech-verb-dead-4 = протекает
 chat-speech-verb-dead-5 = плачет
 chat-speech-verb-dead-6 = ноет
 chat-speech-verb-dead-7 = стонет
@@ -33,3 +33,7 @@ chat-speech-verb-holier-than-thou-7 = возвещает
 chat-speech-verb-holier-than-thou-8 = произносит
 
 chat-manager-entity-say-bolded-language-wrap-message = [BubbleHeader][bold][Name]{$entityName}[/Name][/bold][/BubbleHeader] {$verb}, [font={$fontType} size={$fontSize}]"[BubbleContent][font="{$boldFontType}" size={$fontSize}][color={$color}]{$message}[/color][/font][/BubbleContent]"[/font]
+
+chat-speech-verb-name-station-radio = Станционное радио
+
+chat-speech-verb-station-radio-1 = транслирует

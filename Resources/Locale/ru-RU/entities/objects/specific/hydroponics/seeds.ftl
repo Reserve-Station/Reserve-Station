@@ -1,5 +1,6 @@
-ent-SeedBase = { ent-BaseItem }
-    .desc = { ent-BaseItem.desc }
+ent-SeedBase = пакет семян
+    .desc = Набор семян для выращивания растений.
+
 ent-WheatSeeds = пакет семян (пшеница)
     .desc = { ent-SeedBase.desc }
 ent-MeatwheatSeeds = пакет семян (мясница)
@@ -140,4 +141,6 @@ ent-FakeCapfruitSeeds = { ent-RealCapfruitSeeds }
 ent-CherrySeeds = пакет семян (вишня)
     .desc = { ent-SeedBase.desc }
 ent-AnomalyBerrySeeds = пакет семян (аномальные ягоды)
+    .desc = { ent-SeedBase.desc }
+ent-BloonionSeeds = пакет семян (шаролук)
     .desc = { ent-SeedBase.desc }

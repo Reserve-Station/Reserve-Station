@@ -8,8 +8,8 @@ reagent-name-cream-of-coconut = кокосовые сливки
 reagent-desc-cream-of-coconut = Сладкая, сиропообразная версия кокосовых сливок с добавлением сахара.
 reagent-name-cafe-latte = кофе латте
 reagent-desc-cafe-latte = Приятный, крепкий и вкусный напиток на время чтения.
-reagent-name-tea-powder = tea powder
-reagent-desc-tea-powder = Finely ground tea leaves, used for making tea.
+reagent-name-tea-powder = чайный порошок
+reagent-desc-tea-powder = Мелко измельчённые листья, используемые для приготовления чая.
 reagent-name-green-tea = зелёный чай
 reagent-desc-green-tea = Вкусный зелёный чай.
 reagent-name-grenadine = сироп гренадин
@@ -66,3 +66,7 @@ reagent-name-white-gilgamesh = белый Гильгамеш
 reagent-desc-white-gilgamesh = Тошнотворная смесь молока и пива. Вызывает ощущение одеревенелости.
 reagent-name-mopwata = швабода
 reagent-desc-mopwata = Грязная, застоявшаяся вода из-под швабры, швабровая вода.
+
+reagent-name-orange-lime-soda = цитрусовый трёп
+
+reagent-desc-orange-lime-soda = Газировка должна быть апельсиновая! Нет, она должна быть лимон-лайм!

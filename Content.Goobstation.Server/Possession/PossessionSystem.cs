@@ -1,11 +1,8 @@
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Solstice <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Common.Changeling;
+using Content.Goobstation.Common.Magic;
 using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Shared.Changeling.Components;
 using Content.Goobstation.Shared.Devil;
 using Content.Goobstation.Shared.Possession;
 using Content.Goobstation.Shared.Religion;
@@ -20,6 +17,8 @@ using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Coordinates;
 using Content.Shared.Database;
 using Content.Shared.Examine;
+using Content.Shared.Follower;
+using Content.Shared.Follower.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Heretic;
 using Content.Shared.Mind;
@@ -34,26 +33,25 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
-using Content.Shared.Follower;
-using Content.Shared.Follower.Components;
+using static Content.Shared.Administration.Notes.AdminMessageEuiState;
 
 namespace Content.Goobstation.Server.Possession;
 
 public sealed partial class PossessionSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly ISharedAdminLogManager _admin = default!;
-    [Dependency] private readonly ActionsSystem _action = default!;
-    [Dependency] private readonly PolymorphSystem _polymorph = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly FollowerSystem _follower = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StunSystem _stun = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private ISharedAdminLogManager _admin = default!;
+    [Dependency] private ActionsSystem _action = default!;
+    [Dependency] private PolymorphSystem _polymorph = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private FollowerSystem _follower = default!;
 
     public override void Initialize()
     {
@@ -91,8 +89,8 @@ public sealed partial class PossessionSystem : EntitySystem
             possessed.Comp.HiddenActions = _action.HideActions(possessed);
 
         _action.AddAction(possessed, ref possessed.Comp.ActionEntity, possessed.Comp.EndPossessionAction);
-
-        _tag.AddTag(possessed, "CannotSuicideAny");
+        var cannotSuicideTag = "CannotSuicideAny";  // Reserve edit: Fix warnings
+        _tag.AddTag(possessed, cannotSuicideTag);  // Reserve edit: Fix warnings
 
         possessed.Comp.PossessedContainer = _container.EnsureContainer<Container>(possessed, "PossessedContainer");
     }
@@ -120,7 +118,8 @@ public sealed partial class PossessionSystem : EntitySystem
         if (possessed.Comp.PolymorphEntity && HasComp<PolymorphedEntityComponent>(possessed))
             _polymorph.Revert(possessed.Owner);
 
-        _tag.RemoveTag(possessed, "CannotSuicideAny");
+        var cannotSuicideTag = "CannotSuicideAny";  // Reserve edit: Fix warnings
+        _tag.RemoveTag(possessed, cannotSuicideTag);  // Reserve edit: Fix warnings
 
         // Remove associated components.
         if (!possessed.Comp.WasPacified)
@@ -145,7 +144,7 @@ public sealed partial class PossessionSystem : EntitySystem
             coordinates = _transform.ToMapCoordinates(possessed.Comp.OriginalEntity.ToCoordinates());
 
         // Paralyze, so you can't just magdump them.
-        _stun.TryParalyze(possessed, TimeSpan.FromSeconds(2), false);
+        _stun.TryUpdateParalyzeDuration(possessed, TimeSpan.FromSeconds(10));
         _popup.PopupEntity(Loc.GetString("possession-end-popup", ("target", possessed)), possessed, PopupType.LargeCaution);
 
         // Teleport to the entity, kinda like you're popping out of their head!
@@ -217,11 +216,13 @@ public sealed partial class PossessionSystem : EntitySystem
             return false;
         }
 
+        var swapEv = new BeforeMindSwappedEvent();
+        RaiseLocalEvent(possessed, ref swapEv);
+
+        // have fun moving all these to the event
         List<(Type, string)> blockers =
         [
-            (typeof(ChangelingComponent), "changeling"),
             (typeof(DevilComponent), "devil"),
-            (typeof(HereticComponent), "heretic"),
             (typeof(GhoulComponent), "ghoul"),
             (typeof(GhostComponent), "ghost"),
             (typeof(SpectralComponent), "ghost"),
@@ -229,6 +230,12 @@ public sealed partial class PossessionSystem : EntitySystem
             (typeof(FadingTimedDespawnComponent), "temporary"),
             (typeof(ShadowlingComponent), "shadowling"),
         ];
+
+        if (swapEv.Cancelled)
+        {
+            _popup.PopupEntity(Loc.GetString($"possession-fail-{swapEv.Message}"), possessor, possessor);
+            return false;
+        }
 
         foreach (var (item1, item2) in blockers)
         {

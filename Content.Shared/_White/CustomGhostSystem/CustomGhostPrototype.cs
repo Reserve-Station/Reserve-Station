@@ -1,29 +1,28 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Starlight.Trail; // Reserve
 using Content.Shared.Ghost;
-using Content.Shared.Players.PlayTimeTracking;
-using Content.Shared.Roles;
-using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 
 namespace Content.Shared._White.CustomGhostSystem;
 
-[Prototype("customGhost")]
-public sealed class CustomGhostPrototype : IPrototype, IInheritingPrototype
+[Prototype]
+public sealed partial class CustomGhostPrototype : IPrototype, IInheritingPrototype
 {
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { set; get; } = default!;
 
     [ViewVariables]
     [NeverPushInheritance]
     [AbstractDataField]
-    public bool Abstract { get; }
+    public bool Abstract { set; get; }
 
     [ViewVariables]
     [ParentDataFieldAttribute(typeof(AbstractPrototypeIdArraySerializer<CustomGhostPrototype>))]
-    public string[]? Parents { get; }
+    public string[]? Parents { set; get; }
 
     [DataField]
     public string Category { get; private set; } = "Misc";
@@ -31,6 +30,8 @@ public sealed class CustomGhostPrototype : IPrototype, IInheritingPrototype
     [DataField]
     public List<CustomGhostRestriction>? Restrictions { get; private set; }
 
+    [DataField("trail")] // Reserve
+    public TrailSettings? Trail = null;
 
     public bool CanUse(ICommonSession session) => CanUse(session, out _, out _);
     public bool CanUse(ICommonSession session, out string fullFailReason) => CanUse(session, out fullFailReason, out _);
@@ -42,9 +43,9 @@ public sealed class CustomGhostPrototype : IPrototype, IInheritingPrototype
             return true;
 
         bool result = true;
-        foreach(var restriction in Restrictions)
+        foreach (var restriction in Restrictions)
         {
-            if(!restriction.CanUse(session, out var failReason))
+            if (!restriction.CanUse(session, out var failReason))
             {
                 result = false;
                 fullFailReason += $"\n{failReason}";
@@ -55,21 +56,19 @@ public sealed class CustomGhostPrototype : IPrototype, IInheritingPrototype
     }
 
     [DataField("proto", required: true)]
-    public EntProtoId<GhostComponent> GhostEntityPrototype { get; private set; } = default!;
-
+    public EntProtoId<GhostComponent> GhostEntityPrototype { get; private set; }
     /// <summary>
     /// If null, the default of "custom-ghost-[id]-name" will be used.
     /// </summary>
-    [DataField("name")]
+    [DataField]
     public string? Name { get; private set; }
-
     public string DisplayName => Loc.GetString(Name ?? $"custom-ghost-{ID.ToLowerInvariant()}-name");
     public string DisplayDesc => Loc.GetString(Description ?? $"custom-ghost-{ID.ToLowerInvariant()}-desc");
 
     /// <summary>
     /// If null, the default of "custom-ghost-[id]-desc" will be used.
     /// </summary>
-    [DataField("desc")]
+    [DataField]
     public string? Description { get; private set; }
 }
 

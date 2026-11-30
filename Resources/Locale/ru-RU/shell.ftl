@@ -46,7 +46,7 @@ shell-invalid-color-hex = Недопустимый HEX-цвет!
 shell-target-player-does-not-exist = Целевой игрок не существует!
 shell-target-entity-does-not-have-message = Целевая сущность не имеет { $missing }!
 shell-timespan-minutes-must-be-correct = { $span } не является допустимым промежутком времени в минутах.
-shell-argument-must-be-prototype = Аргумент { $index } должен быть ${ prototypeName }!
+shell-argument-must-be-prototype = Аргумент { $index } должен быть { LOC($prototypeName) }!
 shell-argument-number-must-be-between = Аргумент { $index } должен быть числом от { $lower } до { $upper }!
 shell-argument-station-id-invalid = Аргумент { $index } должен быть валидным station id!
 shell-argument-map-id-invalid = Аргумент { $index } должен быть валидным map id!
@@ -54,3 +54,10 @@ shell-argument-number-invalid = Аргумент { $index } должен быт�
 # Hints
 shell-argument-username-hint = <username>
 shell-argument-username-optional-hint = [username]
+
+shell-entity-target-lacks-component = Целевая сущность не имеет компонента { $componentName }.
+shell-missing-required-permission = Вам нужен { $perm } для этой команды!
+shell-must-have-body = У вас должно быть тело для использования этой команды.
+shell-need-exactly-zero-arguments = Эта команда принимает ноль аргументов.
+shell-can-only-run-from-pre-round-lobby = Эту команду можно выполнить только пока игра в предраундовом лобби.
+shell-can-only-run-while-round-is-active = Эту команду можно выполнить только пока игра в раунде.

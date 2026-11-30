@@ -1,0 +1,10 @@
+ent-BaseMobSlimeXenobio = базовый слайм
+    .desc = Это так похоже на желе. Интересно, каково оно на вкус?
+ent-MobSlimeXenobioBaby = слайм
+    .suffix = Малыш
+    .desc = Это так похоже на желе. Интересно, каково оно на вкус?
+ent-MobSlimeXenobioAdult = слайм
+    .suffix = Взрослый
+    .desc = Это так похоже на желе. Интересно, каково оно на вкус?
+ent-MobSlimeXenobioBabyPending = неопределенный слайм
+    .desc = Похоже, ещё не понятно, что это за слайм.

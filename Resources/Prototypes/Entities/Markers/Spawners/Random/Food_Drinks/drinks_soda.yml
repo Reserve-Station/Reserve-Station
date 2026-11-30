@@ -1,25 +1,15 @@
-# SPDX-FileCopyrightText: 2022 ChilbroBaggins <107660393+ChilbroBaggins@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2022 DrSmugleaf <DrSmugleaf@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-# SPDX-FileCopyrightText: 2022 Pieter-Jan Briers <pieterjan.briers+git@gmail.com>
-# SPDX-FileCopyrightText: 2023 Jeff <velcroboy333@hotmail.com>
-# SPDX-FileCopyrightText: 2023 Velcroboy <107660393+IamVelcroboy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Firewatch <54725557+musicmanvr@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Hannah Giovanna Dawson <karakkaraz@gmail.com>
-# SPDX-FileCopyrightText: 2024 RumiTiger <154005209+RumiTiger@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 c4llv07e <kseandi@gmail.com>
-# SPDX-FileCopyrightText: 2024 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
   id: RandomDrinkSoda
-  name: random soda spawner
+  name: random drink spawner  # Reserve: Orchid's Barmania - Vendichaos
+  suffix: Vending
   parent: MarkerBase
   placement:
-    mode: AlignTileAny
+    mode: PlaceFree  # Reserve: Orchid's Barmania - Vendichaos
   components:
+  - type: Transform  # Reserve: Orchid's Barmania - Vendichaos
+    anchored: false
   - type: Sprite
     layers:
       - state: green
@@ -57,10 +47,97 @@
       - DrinkWaterCup
       - DrinkBeerCan
       - DrinkWineCan
+      # Reserve: Orchid's Barmania - Vendichaos start
+      # - Cans
+      - DrinkEggCookedCan
+      - DrinkHotRamenCan
+      - DrinkSpritexCan
+      - DrinkFantaxCan
+      - DrinkBlueSpaceUpCan
+      - DrinkCherryBoomCan
+      - DrinkBerryBoomCan
+      - DrinkMangoBoomCan
+      - DrinkPumpkinBoomCan
+      - DrinkBlueBoomCan
+      - DrinkBungoBoomCan
+      - DrinkLemonLimeStillCan
+      - DrinkMojitoCan
+      - DrinkJuiceMultifruitCan
+      - DrinkTeaFakeCan
+      - DrinkTonicMutagenCan
+      - DrinkWaterFakeCan
+      - DrinkRespawnCan
+      - DrinkTonicFakeCan
+      - DrinkClassicColaCan
+      - DrinkBerryColaCan
+      - DrinkSodaAccelerateCan
+      - DrinkAltColaCan
+      - DrinkLemonadeCan
+      - DrinkLemonadeSodaCan
+      - DrinkIcedMilkCan
+      - DrinkIcedGreenTeaCan
+      - DrinkIcedCoffeeCan
+      - DrinkOrchitoCan
+      - DrinkEnergySugarCan
+      - DrinkEnergyReserveCan
+      # - Cups
+      - DrinkEggCooked
+      - DrinkHotRamen
+      - DrinkMisoSoup
+      - DrinkTomYamSoup
+      - DrinkPumpkinSoup
+      - DrinkGarlicSoup
+      - DrinkPumpkinSpiceLatte
+      - DrinkHotSoyLatte
+      - DrinkHotCream
+      - DrinkCreamOfCoconut
+      - DrinkMilkChoco
+      - DrinkCreamCoffee
+      # - Bottles
+      - DrinkJuiceBluePumpkinBottleFull
+      - DrinkJuiceMultifruitBottleFull
+      - DrinkBlueBoomBottleFull
+      - DrinkMangoBoomBottleFull
+      - DrinkLemonLimeStillBottleFull
+      - DrinkSupermaxBottleFull
+      # - Cartons
+      - DrinkJuiceBluePumpkinCarton
+      - DrinkJuiceMangoCarton
+      - DrinkJuiceMultifruitCarton
+      - DrinkJuiceTropicalCarton
+      - DrinkJuiceBungoCarton
+      - DrinkOatMilkCartonMini
+      - DrinkSoyMilkCartonMini
+      - DrinkMilkCartonMini
+      - DrinkMilkCartonMiniChocolate
+      # Reserve: Orchid's Barmania - Vendichaos end
     chance: 0.8
     offset: 0.0
-    #rare
     rarePrototypes:
       - DrinkNukieCan
       - DrinkLean
+      # Reserve: Orchid's Barmania - Vendichaos start
+      # - Cans
+      - DrinkEggCan
+      - DrinkNothingCan
+      - DrinkPotatoBoomCan
+      - DrinkPoisonBoomCan
+      - DrinkAnomalyBoomCan
+      - DrinkDoctorMomCan
+      - DrinkDoctorNutCan
+      - DrinkDoctorPwrCan
+      - DrinkBloodCan
+      - DrinkPilkCan
+      - DrinkJuiceVeggieCan
+      - DrinkEnergyMaxCan
+      - DrinkEnergyReserveRobustCan
+      # - Cups
+      - DrinkBluePumpkinSoup
+      - DrinkNettleSoup
+      # - Bottles
+      - DrinkPoisonBoomBottleFull
+      - DrinkJuicePumpkinBottleFull
+      # - Cartons
+      - DrinkWineCarton
+      # Reserve: Orchid's Barmania - Vendichaos end
     rareChance: 0.01

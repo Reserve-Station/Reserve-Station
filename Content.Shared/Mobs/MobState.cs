@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2023 DrSmugleaf <drsmugleaf@gmail.com>
-// SPDX-FileCopyrightText: 2023 Jezithyr <jezithyr@gmail.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Shared.Mobs.Components;
@@ -21,8 +17,10 @@ public enum MobState : byte
 {
     Invalid = 0,
     Alive = 1,
-    Critical = 2,
-    Dead = 3
+    SoftCritical = 2, // Reserve edit: Soft Crit port
+    Critical = SoftCritical, // Reserve edit: Soft Crit port
+    HardCritical = 3, // Reserve edit: Soft Crit port
+    Dead = 4, // Reserve edit: Soft Crit port
 }
 
 /// <summary>

@@ -1,12 +1,3 @@
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
@@ -43,12 +34,9 @@ public sealed partial class HereticAbilitySystem
     {
         base.SubscribeRust();
 
-        SubscribeLocalEvent<HereticComponent, HereticLeechingWalkEvent>(OnLeechingWalk);
-        SubscribeLocalEvent<HereticComponent, EventHereticRustConstruction>(OnRustConstruction);
-        SubscribeLocalEvent<GhoulComponent, EventHereticAggressiveSpread>(OnGhoulAggressiveSpread);
-        SubscribeLocalEvent<HereticComponent, EventHereticAggressiveSpread>(OnHereticAggressiveSpread);
-        SubscribeLocalEvent<HereticComponent, EventHereticEntropicPlume>(OnEntropicPlume);
-        SubscribeLocalEvent<HereticComponent, HereticAscensionRustEvent>(OnAscensionRust);
+        SubscribeLocalEvent<EventHereticRustConstruction>(OnRustConstruction);
+        SubscribeLocalEvent<EventHereticAggressiveSpread>(OnAggressiveSpread);
+        SubscribeLocalEvent<EventHereticEntropicPlume>(OnEntropicPlume);
 
         SubscribeLocalEvent<SpriteRandomOffsetComponent, ComponentStartup>(OnRandomOffsetStartup);
 
@@ -73,32 +61,12 @@ public sealed partial class HereticAbilitySystem
         args.Cancelled = true;
     }
 
-    private void OnAscensionRust(Entity<HereticComponent> ent, ref HereticAscensionRustEvent args)
+    private void OnEntropicPlume(EventHereticEntropicPlume args)
     {
-        EnsureComp<LeechingWalkComponent>(ent); // Just in case
-        EnsureComp<RustbringerComponent>(ent);
-    }
-
-    private void OnHereticAggressiveSpread(Entity<HereticComponent> ent, ref EventHereticAggressiveSpread args)
-    {
-        var effectiveStage = MathF.Max(ent.Comp.PathStage - 4f, 1f);
-        var multiplier = ent.Comp.CurrentPath == "Rust" ? MathF.Sqrt(effectiveStage) : 1f;
-        OnAggressiveSpread(ent, ref args, multiplier);
-    }
-
-    private void OnGhoulAggressiveSpread(Entity<GhoulComponent> ent, ref EventHereticAggressiveSpread args)
-    {
-        OnAggressiveSpread(ent, ref args, 2.2f);
-    }
-
-    private void OnEntropicPlume(Entity<HereticComponent> ent, ref EventHereticEntropicPlume args)
-    {
-        var uid = ent.Owner;
-
-        if (!TryUseAbility(uid, args))
+        if (!TryUseAbility(args))
             return;
 
-        args.Handled = true;
+        var uid = args.Performer;
 
         var xform = Transform(uid);
 
@@ -125,7 +93,7 @@ public sealed partial class HereticAbilitySystem
         var circle = new Circle(mapPos.Position, radius);
         var grids = new List<Entity<MapGridComponent>>();
         var box = Box2.CenteredAround(mapPos.Position, new Vector2(radius, radius));
-        _mapMan.FindGridsIntersecting(mapPos.MapId, box, ref grids);
+        _map.FindGridsIntersecting(mapPos.MapId, box, ref grids);
 
         var tiles = new List<(EntityCoordinates, TileRef, EntityUid, MapGridComponent)>();
         foreach (var grid in grids)
@@ -155,12 +123,16 @@ public sealed partial class HereticAbilitySystem
             _random.NextVector2Box(comp.MinX, comp.MinY, comp.MaxX, comp.MaxY));
     }
 
-    private void OnAggressiveSpread(EntityUid ent, ref EventHereticAggressiveSpread args, float multiplier = 1f)
+    private void OnAggressiveSpread(EventHereticAggressiveSpread args)
     {
-        if (!TryUseAbility(ent, args))
+        if (!TryUseAbility(args))
             return;
 
-        args.Handled = true;
+        var uid = args.Performer;
+
+        Heretic.TryGetHereticComponent(uid, out var heretic, out _);
+        var effectiveStage = MathF.Max(heretic?.PathStage ?? 9f - 4f, 1f);
+        var multiplier = heretic?.CurrentPath is null or "Rust" ? MathF.Sqrt(effectiveStage) : 1f;
 
         var aoeRadius = MathF.Max(args.AoeRadius, args.AoeRadius * multiplier);
         var range = MathF.Max(args.Range, args.Range * multiplier);
@@ -169,7 +141,7 @@ public sealed partial class HereticAbilitySystem
         var box = Box2.CenteredAround(mapPos.Position, new Vector2(range, range));
         var circle = new Circle(mapPos.Position, range);
         var grids = new List<Entity<MapGridComponent>>();
-        _mapMan.FindGridsIntersecting(mapPos.MapId, box, ref grids);
+        _map.FindGridsIntersecting(mapPos.MapId, box, ref grids);
 
         var tiles = new List<(EntityCoordinates, TileRef, EntityUid, MapGridComponent)>();
         foreach (var grid in grids)
@@ -254,14 +226,15 @@ public sealed partial class HereticAbilitySystem
 
             var xform = Transform(target);
             var rotation = xform.LocalRotation;
-            var coords = _transform.GetMapCoordinates(target, xform);
+            var coords = xform.Coordinates;
 
             Del(target);
 
-            targetEntity = Spawn(transformation, coords, rotation: rotation);
+            targetEntity = SpawnAttachedTo(transformation, coords, rotation: rotation);
         }
 
-        if (TerminatingOrDeleted(targetEntity) || !_tag.HasTag(targetEntity, "Wall"))
+        var wallTag = "Wall";  // Reserve edit: Fix warnings
+        if (TerminatingOrDeleted(targetEntity) || !_tag.HasTag(targetEntity, wallTag))  // Reserve edit: Fix warnings
             return false;
 
         if (targetEntity == target && !canRust)
@@ -276,10 +249,12 @@ public sealed partial class HereticAbilitySystem
         return true;
     }
 
-    private void OnRustConstruction(Entity<HereticComponent> ent, ref EventHereticRustConstruction args)
+    private void OnRustConstruction(EventHereticRustConstruction args)
     {
-        if (!TryUseAbility(ent, args))
+        if (!TryUseAbility(args, false))
             return;
+
+        var ent = args.Performer;
 
         if (!IsTileRust(args.Target, out var pos))
         {
@@ -310,7 +285,8 @@ public sealed partial class HereticAbilitySystem
             var dir = _transform.GetWorldPosition(xform) - mapCoords.Position;
             if (dir.LengthSquared() < 0.001f)
                 continue;
-            _throw.TryThrow(entity, dir.Normalized() * args.ThrowRange, args.ThrowSpeed);
+            _throw.TryThrow(entity, dir.Normalized() * args.ThrowRange, args.ThrowSpeed,
+                predicted: false); // Trauma
             _stun.KnockdownOrStun(entity, args.KnockdownTime, true);
             if (entity != args.Performer)
                 _dmg.TryChangeDamage(entity, args.Damage, targetPart: TargetBodyPart.All);
@@ -344,10 +320,5 @@ public sealed partial class HereticAbilitySystem
             });
 
         return rune;
-    }
-
-    private void OnLeechingWalk(Entity<HereticComponent> ent, ref HereticLeechingWalkEvent args)
-    {
-        EnsureComp<LeechingWalkComponent>(ent);
     }
 }

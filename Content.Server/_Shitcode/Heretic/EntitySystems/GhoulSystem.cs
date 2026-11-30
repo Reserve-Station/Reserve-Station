@@ -1,19 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
-// SPDX-FileCopyrightText: 2024 username <113782077+whateverusername0@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2024 whateverusername0 <whateveremail>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aidenkrz <aiden@djkraz.com>
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-// SPDX-FileCopyrightText: 2025 JohnOakman <sremy2012@hotmail.fr>
-// SPDX-FileCopyrightText: 2025 Misandry <mary@thughunt.ing>
-// SPDX-FileCopyrightText: 2025 SolsticeOfTheWinter <solsticeofthewinter@gmail.com>
-// SPDX-FileCopyrightText: 2025 TheBorzoiMustConsume <197824988+TheBorzoiMustConsume@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 github-actions <github-actions@github.com>
-// SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Administration.Systems;
@@ -65,6 +49,12 @@ using Content.Shared.Roles;
 using Content.Shared.Species.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Content.Shared.Polymorph;
+using Content.Server.Polymorph.Systems;
+using Content.Shared._Shitcode.Roles;
+using Content.Shared.Administration.Systems;
+using Content.Shared.Roles.Components;
+using Content.Shared.Temperature.Components;
 
 namespace Content.Server.Heretic.EntitySystems;
 
@@ -87,6 +77,7 @@ public sealed class GhoulSystem : EntitySystem
     [Dependency] private readonly NPCSystem _npc = default!;
     [Dependency] private readonly HTNSystem _htn = default!;
     [Dependency] private readonly SharedRoleSystem _role = default!;
+    [Dependency] private readonly HereticSystem _heretic = default!;
 
     public override void Initialize()
     {
@@ -94,25 +85,37 @@ public sealed class GhoulSystem : EntitySystem
 
         SubscribeLocalEvent<GhoulComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<GhoulComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<GhoulComponent, AttackAttemptEvent>(OnTryAttack);
-        SubscribeLocalEvent<GhoulComponent, TakeGhostRoleEvent>(OnTakeGhostRole);
         SubscribeLocalEvent<GhoulComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<GhoulComponent, MobStateChangedEvent>(OnMobStateChange);
 
         SubscribeLocalEvent<GhoulRoleComponent, GetBriefingEvent>(OnGetBriefing);
 
         SubscribeLocalEvent<GhoulWeaponComponent, ExaminedEvent>(OnWeaponExamine);
+
+        SubscribeLocalEvent<HereticMinionComponent, AttackAttemptEvent>(OnTryAttack);
+        SubscribeLocalEvent<HereticMinionComponent, TakeGhostRoleEvent>(OnTakeGhostRole);
+        SubscribeLocalEvent<HereticMinionComponent, ComponentShutdown>(OnMinionShutdown);
+    }
+
+    private void OnMinionShutdown(Entity<HereticMinionComponent> ent, ref ComponentShutdown args)
+    {
+        var query = EntityQueryEnumerator<HereticComponent>();
+        while (query.MoveNext(out var mind, out var heretic))
+        {
+            if (heretic.Minions.Remove(ent))
+                Dirty(mind, heretic);
+        }
     }
 
     private void OnGetBriefing(Entity<GhoulRoleComponent> ent, ref GetBriefingEvent args)
     {
         var uid = args.Mind.Comp.OwnedEntity;
 
-        if (!TryComp(uid, out GhoulComponent? ghoul))
+        if (!TryComp(uid, out HereticMinionComponent? minion))
             return;
 
         var start = Loc.GetString("heretic-ghoul-briefing-start-noname");
-        var master = ghoul.BoundHeretic;
+        var master = minion.BoundHeretic;
 
         if (Exists(master))
         {
@@ -129,10 +132,20 @@ public sealed class GhoulSystem : EntitySystem
         args.PushMarkup(Loc.GetString(ent.Comp.ExamineMessage));
     }
 
-    public void SetBoundHeretic(Entity<GhoulComponent> ent, EntityUid heretic, bool dirty = true)
+    public void SetBoundHeretic(Entity<HereticMinionComponent?> ent, EntityUid heretic, bool dirty = true)
     {
+        if (!_heretic.TryGetHereticComponent(heretic, out var hereticComp, out var mind))
+            return;
+
+        hereticComp.Minions.Add(ent);
+        Dirty(mind, hereticComp);
+
+        if (!Resolve(ent, ref ent.Comp, false))
+            ent.Comp = AddComp<HereticMinionComponent>(ent);
+
         ent.Comp.BoundHeretic = heretic;
         _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget, heretic.ToCoordinates());
+
         if (dirty)
             Dirty(ent);
     }
@@ -155,18 +168,21 @@ public sealed class GhoulSystem : EntitySystem
 
         EnsureComp<CollectiveMindComponent>(ent).Channels.Add(HereticAbilitySystem.MansusLinkMind);
 
-        if (Exists(ent.Comp.BoundHeretic))
-            SetBoundHeretic(ent, ent.Comp.BoundHeretic.Value, false);
+        if (TryComp(ent.Owner, out HereticMinionComponent? minion) && minion.BoundHeretic is { } heretic)
+            SetBoundHeretic((ent.Owner, minion), heretic, false);
 
         _faction.ClearFactions(ent.Owner);
-        _faction.AddFaction(ent.Owner, HereticRuleSystem.HereticFactionId);
+        _faction.AddFaction(ent.Owner, HereticSystem.HereticFactionId);
 
         var hasMind = _mind.TryGetMind(ent, out var mindId, out var mind);
         if (hasMind)
         {
             _mind.UnVisit(mindId, mind);
-            SendBriefing(ent);
-            _role.MindAddRole(mindId, GhoulRole, mind);
+            if (!_role.MindHasRole<GhoulRoleComponent>(mindId))
+            {
+                SendBriefing(ent.Owner);
+                _role.MindAddRole(mindId, GhoulRole, mind);
+            }
         }
         else
         {
@@ -188,10 +204,10 @@ public sealed class GhoulSystem : EntitySystem
         if (TryComp<MobThresholdsComponent>(ent, out var th))
         {
             _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth, MobState.Dead, th);
-            _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.99f, MobState.Critical, th);
+            _threshold.SetMobStateThreshold(ent, ent.Comp.TotalHealth * 0.99f, MobState.SoftCritical, th); // Reserve edit: Soft Crit port
         }
 
-        MakeSentientCommand.MakeSentient(ent, EntityManager);
+        _mind.MakeSentient(ent);
 
         if (!hasMind)
         {
@@ -231,8 +247,11 @@ public sealed class GhoulSystem : EntitySystem
             _storage.Insert(slotEnt.Value, blade, out _, out _, playSound: false);
     }
 
-    private void SendBriefing(Entity<GhoulComponent> ent)
+    private void SendBriefing(Entity<HereticMinionComponent?> ent)
     {
+        if (!Resolve(ent, ref ent.Comp, false))
+            return;
+
         var brief = Loc.GetString("heretic-ghoul-greeting-noname");
         var master = ent.Comp.BoundHeretic;
 
@@ -259,14 +278,18 @@ public sealed class GhoulSystem : EntitySystem
         QueueDel(ent.Comp.BoundWeapon.Value);
     }
 
-    private void OnTakeGhostRole(Entity<GhoulComponent> ent, ref TakeGhostRoleEvent args)
+    private void OnTakeGhostRole(Entity<HereticMinionComponent> ent, ref TakeGhostRoleEvent args)
     {
-        SendBriefing(ent);
+        SendBriefing(ent.AsNullable());
     }
 
-    private void OnTryAttack(Entity<GhoulComponent> ent, ref AttackAttemptEvent args)
+    private void OnTryAttack(Entity<HereticMinionComponent> ent, ref AttackAttemptEvent args)
     {
-        if (args.Target != null && args.Target == ent.Comp.BoundHeretic)
+        if (args.Target == null)
+            return;
+
+        if (args.Target == ent.Comp.BoundHeretic || HasComp<ShadowCloakEntityComponent>(args.Target.Value) &&
+            Transform(args.Target.Value).ParentUid == ent.Comp.BoundHeretic)
             args.Cancel();
     }
 

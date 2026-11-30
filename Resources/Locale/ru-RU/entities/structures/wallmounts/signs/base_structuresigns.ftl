@@ -1,2 +1,2 @@
-ent-BaseSign = base sign
-    .desc = { "" }
+ent-BaseSign = табличка
+    .desc = Тут что-то написано.

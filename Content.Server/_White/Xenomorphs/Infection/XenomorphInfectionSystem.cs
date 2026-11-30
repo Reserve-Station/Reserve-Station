@@ -2,6 +2,7 @@ using Content.Shared._White.Xenomorphs.Infection;
 using Content.Shared._White.Xenomorphs.Larva;
 using Content.Shared.Body.Events;
 using Content.Shared.EntityEffects;
+using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
 using Robust.Server.Containers;
 using Robust.Shared.Random;
@@ -13,9 +14,10 @@ public sealed class XenomorphInfectionSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-
     [Dependency] private readonly ContainerSystem _container = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedEntityEffectsSystem _effect = default!;
+    [Dependency] private readonly SharedMindSystem _mind = default!;
 
     public override void Initialize()
     {
@@ -75,9 +77,10 @@ public sealed class XenomorphInfectionSystem : EntitySystem
 
             if (infection.Effects.TryGetValue(infection.GrowthStage, out var effects))
             {
-                var effectsArgs = new EntityEffectBaseArgs(infection.Infected.Value, EntityManager);
                 foreach (var effect in effects)
-                    effect.Effect(effectsArgs);
+                {
+                    _effect.TryApplyEffect(infection.Infected.Value, effect);
+                }
             }
 
             if (infection.GrowthStage < infection.MaxGrowthStage)
@@ -103,6 +106,10 @@ public sealed class XenomorphInfectionSystem : EntitySystem
 
             _container.Remove(uid, container);
             _container.Insert(larva, container);
+
+            if (infection.SourceMindId is { } mindId
+                && HasComp<MindComponent>(mindId))
+                _mind.TransferTo(mindId, larva);
 
             QueueDel(uid);
         }

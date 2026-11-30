@@ -1,16 +1,39 @@
 # Generic
-lathe-category-ammo = Боеприпасы
 lathe-category-circuitry = Электроника
 lathe-category-lights = Лампы
-lathe-category-mechs = Мехи
 lathe-category-parts = Компоненты
-lathe-category-robotics = Робототехника
 lathe-category-tools = Инструменты
 lathe-category-weapons = Вооружение
+lathe-category-machines = Оборудование
 # Biogen
 lathe-category-food = Пища
 lathe-category-chemicals = Химикаты
 lathe-category-materials = Материалы
+# Circuit imprinter
+lathe-category-computers = Компьютеры
+lathe-category-engineering = Инженерия
+lathe-category-general = Общее
+lathe-category-medical = Медицина
+lathe-category-research = Исследования
+lathe-category-security = Безопасность
+lathe-category-service = Сервис
+lathe-category-supply = Снабжение
+# Cutter
+lathe-category-concrete = Бетон
+lathe-category-dark = Тёмная
+lathe-category-maints = Техи
+lathe-category-steel = Стальная
+lathe-category-white = Белая
+lathe-category-wood = Деревянная
+lathe-category-marble = Мрамор
+# Science
+lathe-category-mechs = Мехи
+lathe-category-modules = Модули
+lathe-category-robotics = Робототехника
+# Security TechFab
+lathe-category-ammo = Боеприпасы
+lathe-category-boxes = Коробки
+lathe-category-magazines = Магазины
 # Uniform
 lathe-category-bedsheets = Одеяла
 lathe-category-carpets = Ковры
@@ -19,3 +42,12 @@ lathe-category-command = Командование
 lathe-category-hats = Шляпы
 lathe-category-jumpsuits = Комбинезоны
 lathe-category-neck = Шея
+# Tiles
+lathe-category-circuit-tile = Микросхема
+lathe-category-concrete-tile = Бетон
+lathe-category-dark-tile = Тёмная
+lathe-category-faux-tile = Искусственная
+lathe-category-maints-tile = Техи
+lathe-category-steel-tile = Сталь
+lathe-category-white-tile = Белая
+lathe-category-wood-tile = Деревянная

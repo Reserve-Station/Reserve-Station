@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 Goob Station Contributors
+// SPDX-FileCopyrightText: 2026 Goob Station Contributors
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -10,9 +10,9 @@ using Robust.Shared.Player;
 
 namespace Content.Goobstation.Server.Administration.Notifications;
 
-public sealed class ServerAdminNotificationsSystem : SharedAdminNotificationSystem
+public sealed partial class ServerAdminNotificationsSystem : SharedAdminNotificationSystem
 {
-    [Dependency] private readonly IAdminManager _admin = default!;
+    [Dependency] private IAdminManager _admin = default!;
 
     /// <inheritdoc/>
     public override void PlayNotification(SoundSpecifier? path)

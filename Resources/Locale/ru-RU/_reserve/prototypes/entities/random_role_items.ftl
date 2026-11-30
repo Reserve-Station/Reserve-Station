@@ -1,0 +1,37 @@
+ent-RandomBotanistTool = { ent-RandomInstruments }
+    .suffix = Ботаник, Гидропоника
+    .desc = { ent-MarkerBase.desc }
+ent-RandomJanitorTool = { ent-RandomInstruments }
+    .suffix = Уборщик
+    .desc = { ent-MarkerBase.desc }
+ent-RandomAtmosTool = { ent-RandomInstruments }
+    .suffix = Атмосферный инженер
+    .desc = { ent-MarkerBase.desc }
+ent-RandomChefTool = { ent-RandomInstruments }
+    .suffix = Повар
+    .desc = { ent-MarkerBase.desc }
+ent-RandomBartenderTool = { ent-RandomInstruments }
+    .suffix = Бармен
+    .desc = { ent-MarkerBase.desc }
+
+ent-GeneratorBasic15kWChance = спавнер генератора
+    .suffix = 15кВт, 50% шанс спавна
+    .desc = { ent-MarkerBase.desc }
+ent-SolarPanelChance = спавнер солнечной панели
+    .suffix = 10% шанс что сломана
+    .desc = { ent-MarkerBase.desc }
+ent-RandomCanister = спавнер канистры
+    .desc = { ent-MarkerBase.desc }
+
+ent-LockerFreezerFilledRandom = { ent-LockerFreezer }
+    .desc = { ent-LockerFreezer.desc }
+    .suffix = { ent-LockerFreezer.suffix }, Заполненный, Случайный
+ent-CrateFreezerFilledRandom = { ent-CrateFreezer }
+    .desc = { ent-CrateFreezer.desc }
+    .suffix = { ent-CrateFreezer.suffix }, Заполненный, Случайный
+ent-ShelfWallFreezerWhiteFilledRandom = { ent-ShelfWallFreezerWhite }
+    .desc = { ent-ShelfWallFreezerWhite.desc }
+    .suffix = { ent-ShelfWallFreezerWhite.suffix }, Заполненный, Случайный
+ent-ShelfWallFreezerDarkFilledRandom = { ent-ShelfWallFreezerDark }
+    .desc = { ent-ShelfWallFreezerDark.desc }
+    .suffix = { ent-ShelfWallFreezerDark.suffix }, Заполненный, Случайный

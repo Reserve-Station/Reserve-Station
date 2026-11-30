@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: job
   id: Roboticist
   name: job-name-roboticist
@@ -10,16 +12,22 @@
   startingGear: RoboticistGear
   icon: "JobIconRoboticist"
   supervisors: job-supervisors-rd
+  guides: [ Robotics ]
+  goobcoins: 20
+  weight: 9  # Reserve edit: Fix Assistant job order
   access:
   - Research
   - Maintenance
   - Robotics
+  alternateTitles: # Reserve - alternate titles
+  - RoboticistCybersurgeon
+  - RoboticistAISpecialist
 
 - type: startingGear
   id: RoboticistGear
   equipment:
     ears: ClothingHeadsetRobotics
-    eyes: ClothingEyesHudDiagnostic
+    # eyes: ClothingEyesHudDiagnostic  # Reserve edit: Orchid's Barmania - Service Heaven
 
 - type: chameleonOutfit
   id: RoboticistChameleonOutfit
@@ -36,3 +44,10 @@
     shoes: ClothingShoesColorBlack
     id: RoboticistPDA
 
+- type: jobAlternateTitle
+  id: RoboticistCybersurgeon
+  name: job-name-alt-roboticist-1
+
+- type: jobAlternateTitle
+  id: RoboticistAISpecialist
+  name: job-name-alt-roboticist-2

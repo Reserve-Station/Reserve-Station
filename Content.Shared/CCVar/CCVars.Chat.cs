@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2024 Simon <63975668+Simyon264@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Aineias1 <142914808+Aineias1@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Configuration;
@@ -44,6 +40,9 @@ public sealed partial class CCVars
 
     public static readonly CVarDef<bool> ChatSanitizerEnabled =
         CVarDef.Create("chat.chat_sanitizer_enabled", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> ChatSanitizerWordReplacementsEnabled =
+        CVarDef.Create("chat.chat_sanitizer_word_replacements_enabled", true, CVar.SERVERONLY);
 
     public static readonly CVarDef<bool> ChatShowTypingIndicator =
         CVarDef.Create("chat.show_typing_indicator", true, CVar.ARCHIVE | CVar.REPLICATED | CVar.SERVER);
@@ -88,7 +87,7 @@ public sealed partial class CCVars
     /// The color in which the highlights will be displayed.
     /// </summary>
     public static readonly CVarDef<string> ChatHighlightsColor =
-        CVarDef.Create("chat.highlights_color", "#17FFC1FF", CVar.CLIENTONLY | CVar.ARCHIVE, "The color in which the highlights will be displayed.");
+        CVarDef.Create("chat.highlights_color", "#c23c2d", CVar.CLIENTONLY | CVar.ARCHIVE, "The color in which the highlights will be displayed.");  // Reserve edit: ReserveRedStyle
 
     #region Goobstation - Chat Highlight sounds!
     // Goobstation - Chat Highlight sounds!

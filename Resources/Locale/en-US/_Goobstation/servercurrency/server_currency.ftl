@@ -1,12 +1,5 @@
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
-# SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-server-currency-name-singular = Goob Coin
-server-currency-name-plural = Goob Coins
+server-currency-name-singular = Reserve Coin
+server-currency-name-plural = Reserve Coins
 
 ## Commands
 
@@ -45,6 +38,22 @@ server-currency-command-error-1 = Unable to find a player by that name.
 server-currency-command-error-2 = Value must be an integer.
 server-currency-command-return = {$player} has {$balance}.
 
+server-currency-operation-gift = transfer
+server-currency-operation-add = give coins
+server-currency-operation-remove = revoke coins
+server-currency-operation-set = set balance
+server-currency-operation-get = get balance
+server-currency-error-format = Coin operation "{$operation}" failed: {$reason} [Error ID: {$id}, {$time} UTC] If this keeps happening, show this message to a maintainer.
+server-currency-error-unexpected = unexpected error ({$type}: {$message}).
+server-currency-error-never-joined = player {$player} has never joined this server, so they have no coin balance.
+server-currency-error-integration-enabled = this command is disabled while the Reserve API integration is enabled.
+server-currency-admin-add-author = You gave {$player} {$amount}. Their balance is now {$balance}.
+server-currency-admin-add-target = An administrator gave you {$amount}. Your balance is now {$balance}.
+server-currency-admin-remove-author = You took {$amount} from {$player}. Their balance is now {$balance}.
+server-currency-admin-remove-target = An administrator took {$amount} from you. Your balance is now {$balance}.
+server-currency-admin-set-author = You set the balance of {$player} to {$balance}.
+server-currency-admin-set-target = An administrator set your balance to {$balance}.
+
 # 65% Update
 
 gs-balanceui-title = Store
@@ -64,9 +73,9 @@ gs-balanceui-shop-footer = ⚠ Ahelp to use your token. Only 1 use per day.
 gs-balanceui-shop-token-label = Tokens
 gs-balanceui-shop-tittle-label = Titles
 
-gs-balanceui-shop-buy-token-antag = Buy an Antag Token - {$price} Goob Coins
-gs-balanceui-shop-buy-token-admin-abuse = Buy an Admin Abuse Token - {$price} Goob Coins
-gs-balanceui-shop-buy-token-hat = Buy a Hat Token - {$price} Goob Coins
+gs-balanceui-shop-buy-token-antag = Buy an Antag Token - {$price} Reserve Coins
+gs-balanceui-shop-buy-token-admin-abuse = Buy an Admin Abuse Token - {$price} Reserve Coins
+gs-balanceui-shop-buy-token-hat = Buy a Hat Token - {$price} Reserve Coins
 
 gs-balanceui-shop-token-antag = High Tier Antag Token
 gs-balanceui-shop-token-admin-abuse = Admin Abuse Token
@@ -76,6 +85,7 @@ gs-balanceui-shop-buy-token-antag-desc = Allows you become any antag. (Excluding
 gs-balanceui-shop-buy-token-admin-abuse-desc = Allows you to request an admin to abuse their powers against you. Admins are encouraged to go wild.
 gs-balanceui-shop-buy-token-hat-desc = An admin will give you a random hat.
 
+gs-balanceui-admin-add-title = Admin panel
 gs-balanceui-admin-add-label = Add (or subtract) money:
 gs-balanceui-admin-add-player = Player name
 gs-balanceui-admin-add-value = Value

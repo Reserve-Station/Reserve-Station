@@ -1,16 +1,20 @@
-markings-used = Используемые черты
+markings-used = Используемые черты и настройки
 markings-unused = Неиспользуемые черты
 markings-add = Добавить черту
 markings-remove = Убрать черту
-markings-rank-up = Вверх
-markings-rank-down = Вниз
-markings-search = Поиск
-marking-points-remaining = Черт осталось: { $points }
+markings-rank-up = ▲
+markings-rank-down = ▼
+markings-search = Поиск...
+marking-points-remaining = Осталось: [{$current}/{$max}]
 marking-used = { $marking-name }
 marking-used-forced = { $marking-name } (Принудительно)
 marking-slot-add = Добавить
 marking-slot-remove = Удалить
 marking-slot = Слот { $number }
+marking-forced-colors = Данная черта имеет предустановленные цвета и не может быть изменена.
+marking-select-to-customize = Выберите черту на правой панели,
+    чтобы настроить её цвет.
+marking-customize-colors = Окрас
 
 # Categories
 
@@ -19,9 +23,12 @@ markings-category-Hair = Причёска
 markings-category-FacialHair = Лицевая растительность
 markings-category-Face = Лицо
 markings-category-Head = Голова
-markings-category-HeadTop = Голова (верх)
-markings-category-HeadSide = Голова (бок)
+markings-category-HeadTop = Голова (Верх)
+markings-category-HeadSide = Голова (Бок)
 markings-category-Snout = Морда
+markings-category-SnoutCover = Морда (Наложение)
+markings-category-UndergarmentTop = Нижнее белье (Верх)
+markings-category-UndergarmentBottom = Нижнее белье (Низ)
 markings-category-Chest = Грудь
 markings-category-Arms = Руки
 markings-category-RightArm = Правая рука
@@ -37,3 +44,8 @@ markings-category-Tail = Хвост
 markings-category-Undershirt = Майка
 markings-category-Underwear = Нижнее белье
 markings-category-Overlay = Наложение
+markings-category-Groin = Пах
+
+humanoid-marking-modifier-base-layers = Базовый слой
+humanoid-marking-modifier-enable = Включить
+humanoid-marking-modifier-prototype-id = ID прототипа:

@@ -1,7 +1,3 @@
-// SPDX-FileCopyrightText: 2023 deltanedas <39013340+deltanedas@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2023 deltanedas <@deltanedas:kde.org>
-// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-//
 // SPDX-License-Identifier: MIT
 
 using Content.Server.Objectives.Components;
@@ -29,7 +25,7 @@ public sealed class EscapeShuttleConditionSystem : EntitySystem
         args.Progress = GetProgress(args.MindId, args.Mind);
     }
 
-    private float GetProgress(EntityUid mindId, MindComponent mind)
+    public float GetProgress(EntityUid mindId, MindComponent mind) // Harmony: make this public
     {
         // not escaping alive if you're deleted/dead
         if (mind.OwnedEntity == null || _mind.IsCharacterDeadIc(mind))

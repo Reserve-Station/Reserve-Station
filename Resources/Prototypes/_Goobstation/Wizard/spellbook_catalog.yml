@@ -1,17 +1,3 @@
-# SPDX-FileCopyrightText: 2025 ActiveMammmoth <140334666+ActiveMammmoth@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 ActiveMammmoth <kmcsmooth@gmail.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Armok <155400926+ARMOKS@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
-# SPDX-FileCopyrightText: 2025 Scruq445 <storchdamien@gmail.com>
-# SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 crasg <109207982+Scruq445@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 gluesniffler <linebarrelerenthusiast@gmail.com>
-# SPDX-FileCopyrightText: 2025 gus <august.eymann@gmail.com>
-# SPDX-FileCopyrightText: 2025 keronshb <54602815+keronshb@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Offensive
 - type: listing
@@ -338,6 +324,43 @@
     blacklist:
     - SpellbookFullRandom
     - SpellbookSemiRandom
+
+- type: listing
+  id: SpellbookRathen
+  productUpgradeId: SpellbookRathenUpgrade
+  name: spellbook-rathen-name
+  description: spellbook-rathen-desc
+  productAction: ActionRathenSpell
+  cost:
+    WizCoin: 2
+  categories:
+  - SpellbookOffensive
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyBeforeCondition
+    blacklist:
+    - SpellbookFullRandom
+    - SpellbookSemiRandom
+
+- type: listing
+  id: SpellbookSummonSupermatter
+  productUpgradeId: SpellbookSummonSupermatterUpgrade
+  name: spellbook-summon-supermatter-name
+  description: spellbook-summon-supermatter-desc
+  productAction: ActionSummonSupermatter
+  cost:
+    WizCoin: 3
+  categories:
+  - SpellbookOffensive
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyBeforeCondition
+    blacklist:
+    - SpellbookFullRandom
+    - SpellbookSemiRandom
+  disableRefund: true
 
 # Defensive
 - type: listing
@@ -731,8 +754,6 @@
   categories:
   - SpellbookEquipment
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
     - SpellTiderBundle
@@ -828,7 +849,7 @@
   description: spellbook-demon-heart-desc
   productEntity: OrganMagicSlaughterHeart
   cost:
-    WizCoin: 6
+    WizCoin: 4
   categories:
   - SpellbookEquipment
   conditions:
@@ -851,9 +872,6 @@
     WizCoin: 2
   categories:
   - SpellbookSummons
-  conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   disableRefund: true
 
 - type: listing
@@ -869,8 +887,8 @@
   categories:
   - SpellbookSummons
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
+  #- !type:ListingLimitedStockCondition
+  #  stock: 1  changed to have many apprentices
   - !type:StoreWhitelistCondition
     blacklist:
       tags:
@@ -889,8 +907,6 @@
   categories:
   - SpellbookSummons
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 3
   - !type:StoreWhitelistCondition
     blacklist:
       tags:
@@ -910,8 +926,6 @@
   categories:
   - SpellbookSummons
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 3
   - !type:StoreWhitelistCondition
     blacklist:
       tags:
@@ -1018,8 +1032,6 @@
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
     - SpellbookMimeMalaise
@@ -1037,8 +1049,6 @@
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelistRequireAll: false
     whitelist:
@@ -1079,8 +1089,6 @@
   categories:
   - SpellbookBundles
   conditions:
-  - !type:ListingLimitedStockCondition
-    stock: 1
   - !type:BuyBeforeCondition
     whitelist:
     - SpellbookHomingToolbox

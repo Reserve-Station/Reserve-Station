@@ -1,9 +1,3 @@
-# SPDX-FileCopyrightText: 2024 Velcroboy <107660393+IamVelcroboy@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2024 Velcroboy <velcroboy333@hotmail.com>
-# SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-# SPDX-FileCopyrightText: 2025 pathetic meowmeow <uhhadd@gmail.com>
-# SPDX-FileCopyrightText: 2025 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
-#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #Spawners
 - type: entity
@@ -81,6 +75,7 @@
             amount: !type:RangeNumberSelector
               range: 1, 5
       - !type:GroupSelector
+        weight: 2  # Reserve: Orchid's Barmania - Vendichaos
         children:
         - id: FoodCondimentBottleColdsauce
         - id: FoodCondimentBottleVinegar
@@ -89,6 +84,38 @@
         - id: FoodCondimentBottleBBQ
         - id: FoodCondimentBottleKetchup
         - id: FoodCondimentBottleKetchup
+        # Reserve: Orchid's Barmania - Vendichaos start
+        - id: FoodCondimentBottleKetchunaise
+        - id: FoodCondimentBottleMayo
+        - id: FoodCondimentBottleMustard
+        - id: FoodCondimentBottleSoySauce
+        # Ingredients
+        - id: FoodCondimentBottleEnzyme
+        - id: FoodCondimentBottleVinaigrette
+        - id: FoodCondimentBottleHorseradishSauce
+        - id: FoodCondimentBottleSyrup
+        - id: FoodCondimentBottleBlackpepper
+        - id: FoodCondimentBottleTonic
+        - id: FoodCondimentBottleGrenadine
+        - id: FoodCondimentBottleTeaPowder
+        - id: FoodCondimentBottleAllicin
+        # Oils
+        - id: FoodCondimentBottleOil
+        - id: FoodCondimentBottleOliveOil
+        - id: FoodCondimentBottleCapsaicinOil
+        - id: FoodCondimentBottleFrostOil
+        - id: FoodCondimentBottleCornOil
+        - id: FoodCondimentBottleRefinedOil
+        # Mixes
+        - id: FoodCondimentBottleExoticBitter
+        - id: FoodCondimentBottleTeriyaki
+        - id: FoodCondimentBottleVodkaSauce
+        - id: FoodCondimentBottleEveryspice
+        # Special condiments
+        - id: FoodCondimentBottleAstrotame
+        - id: FoodCondimentBottleLaughinSyrup
+        - id: DrinkJuicePumpkinBottleFull
+        # Reserve: Orchid's Barmania - Vendichaos end
     #Rare
     - !type:GroupSelector
       weight: 0.5
