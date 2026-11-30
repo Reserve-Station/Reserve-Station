@@ -173,7 +173,7 @@
   id: MobCatRuntime
   description: The cat who walks by himself.
   components:
-  - type: RandomMetadata # Reserve - keep the fixed pet name
+  - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
     nameSegments: null
   - type: NpcFactionMember
     factions:
@@ -204,7 +204,7 @@
   parent: MobCatCalico
   description: Ask nicely, and maybe they'll give you one of their spare lives.
   components:
-  - type: RandomMetadata # Reserve - keep the fixed pet name
+  - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
     nameSegments: null
   - type: NpcFactionMember
     factions:
@@ -232,7 +232,7 @@
   parent: MobCatCaracal
   description: He out here.
   components:
-  - type: RandomMetadata # Reserve - keep the fixed pet name
+  - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
     nameSegments: null
   - type: Fixtures
     fixtures:
@@ -983,7 +983,7 @@
   id: MobMonkeyPunpun
   description: A prominent representative of monkeys with unlimited access to alcohol.
   components:
-  - type: RandomMetadata # Reserve - keep the fixed pet name
+  - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
     nameSegments: null
   - type: GhostRole
     prob: 1
