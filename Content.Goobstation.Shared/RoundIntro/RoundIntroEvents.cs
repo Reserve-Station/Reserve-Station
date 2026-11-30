@@ -13,7 +13,7 @@ public sealed class RoundIntroEvent(
     bool antagBody,
     string? location,
     bool lateJoin,
-    string? jobTitle = null) : EntityEventArgs // Reserve: Alternate Job Titles
+    AlternateJobTitle? altTitle = null) : EntityEventArgs // Reserve: Alternate Job Titles
 {
     public NetEntity Entity = entity;
     public string Name = name;
@@ -22,7 +22,7 @@ public sealed class RoundIntroEvent(
     public bool AntagBody = antagBody;
     public string? Location = location;
     public bool LateJoin = lateJoin;
-    public string? JobTitle = jobTitle; // Reserve: Alternate Job Titles - overrides the job prototype's name
+    public AlternateJobTitle? AltTitle = altTitle; // Reserve: Alternate Job Titles - overrides the job prototype's name, localized on the client
 }
 
 [Serializable, NetSerializable]
@@ -38,7 +38,7 @@ public readonly record struct RoundIntroCoworker(
     string Name,
     ProtoId<JobPrototype>? Job,
     ProtoId<AntagPrototype>? Antag,
-    string? JobTitle = null); // Reserve: Alternate Job Titles - overrides the job prototype's name
+    AlternateJobTitle? AltTitle = null); // Reserve: Alternate Job Titles - overrides the job prototype's name, localized on the client
 
 [ByRefEvent]
 public record struct ClientJoinGameAttemptEvent(bool Handled = false);

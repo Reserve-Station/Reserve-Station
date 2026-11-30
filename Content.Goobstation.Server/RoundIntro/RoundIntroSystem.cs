@@ -45,14 +45,14 @@ public sealed partial class RoundIntroSystem : EntitySystem
     private void OnSpawnComplete(PlayerSpawnCompleteEvent ev)
     {
         ProtoId<JobPrototype>? job = null;
-        string? jobTitle = null; // Reserve: Alternate Job Titles
+        AlternateJobTitle? altTitle = null; // Reserve: Alternate Job Titles
         if (ev.JobId != null && _proto.HasIndex<JobPrototype>(ev.JobId))
         {
             job = ev.JobId;
-            jobTitle = ev.Profile.GetLocalizedAlternateTitle(ev.JobId, _proto, _cfg); // Reserve: Alternate Job Titles
+            altTitle = ev.Profile.TryGetAlternateTitle(ev.JobId, _proto, _cfg); // Reserve: Alternate Job Titles
         }
 
-        _pending.Add(new PendingIntro(ev.Player, ev.Mob, job, ev.Station, ev.LateJoin, jobTitle)); // Reserve: Alternate Job Titles
+        _pending.Add(new PendingIntro(ev.Player, ev.Mob, job, ev.Station, ev.LateJoin, altTitle)); // Reserve: Alternate Job Titles
     }
 
     public override void Update(float frameTime)
@@ -127,7 +127,7 @@ public sealed partial class RoundIntroSystem : EntitySystem
                     false,
                     Name(pending.Station),
                     pending.LateJoin,
-                    pending.JobTitle), // Reserve: Alternate Job Titles
+                    pending.AltTitle), // Reserve: Alternate Job Titles
                 pending.Session.Channel);
 
             if (!pending.LateJoin)
@@ -174,7 +174,7 @@ public sealed partial class RoundIntroSystem : EntitySystem
                 || !SharesDepartment(departments, otherJob))
                 continue;
 
-            coworkers.Add((other.Entity, new RoundIntroCoworker(GetNetEntity(other.Entity), Name(other.Entity), otherJob, null, other.Pending.JobTitle))); // Reserve: Alternate Job Titles
+            coworkers.Add((other.Entity, new RoundIntroCoworker(GetNetEntity(other.Entity), Name(other.Entity), otherJob, null, other.Pending.AltTitle))); // Reserve: Alternate Job Titles
         }
 
         return coworkers;
@@ -264,7 +264,7 @@ public sealed partial class RoundIntroSystem : EntitySystem
         ProtoId<JobPrototype>? Job,
         EntityUid Station,
         bool LateJoin,
-        string? JobTitle); // Reserve: Alternate Job Titles
+        AlternateJobTitle? AltTitle); // Reserve: Alternate Job Titles
 
     private readonly record struct ResolvedIntro(
         PendingIntro Pending,
