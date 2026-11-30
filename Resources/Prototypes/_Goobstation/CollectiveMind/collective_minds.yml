@@ -82,9 +82,3 @@
   name: collective-mind-xeno
   keycode: 'z'
   color: "#8c3986"
-
-- type: collectiveMind # slon
-  id: Spidermind
-  name: collective-mind-spider
-  keycode: 'i'
-  color: "#8C8C8C"

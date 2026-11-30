@@ -4,15 +4,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared._Slon.Spider;
-using Content.Server.DoAfter;
+using Content.Server.Popups;
 using Content.Shared.DoAfter;
-using Robust.Shared.Serialization;
+using Content.Shared.Maps;
+using Content.Shared.Spider;
 
 namespace Content.Goobstation.Server._Slon.Spider;
 
 public sealed partial class WebPassageActionSystem : SharedWebPassageActionSystem
 {
-    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private TurfSystem _turf = default!;
+
+    private readonly HashSet<EntityUid> _tileEntities = [];
 
     public override void Initialize()
     {
@@ -21,27 +26,52 @@ public sealed partial class WebPassageActionSystem : SharedWebPassageActionSyste
         SubscribeLocalEvent<WebPassageActionComponent, WebPassageDoAfterEvent>(OnDoAfter);
     }
 
-    private void OnAction(EntityUid uid, WebPassageActionComponent comp, WebPassageActionEvent args)
+    private void OnAction(Entity<WebPassageActionComponent> ent, ref WebPassageActionEvent args)
     {
-        var ev = new WebPassageDoAfterEvent();
-        var doAfterArgs = new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(comp.DoAfter), ev, uid)
-        {
-            BreakOnMove = true,
-            BreakOnDamage = true
-        };
-
-        _doAfter.TryStartDoAfter(doAfterArgs);
-    }
-
-    private void OnDoAfter(EntityUid uid, WebPassageActionComponent comp, WebPassageDoAfterEvent ev)
-    {
-        if (ev.Cancelled
-            || ev.Handled)
+        if (args.Handled || !CanPlaceWeb(ent))
             return;
 
-        var coords = Transform(uid).Coordinates;
-        EntityManager.SpawnEntity(comp.SpawnId, coords);
-        ev.Handled = true;
+        var doAfterArgs = new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(ent.Comp.DoAfter), new WebPassageDoAfterEvent(), ent)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+        };
+
+        args.Handled = _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
+    private void OnDoAfter(Entity<WebPassageActionComponent> ent, ref WebPassageDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || !CanPlaceWeb(ent))
+            return;
+
+        SpawnAtPosition(ent.Comp.SpawnId, Transform(ent).Coordinates);
+        args.Handled = true;
+    }
+
+    /// <summary>
+    /// Webs can only be woven on a grid tile (not from inside vents or containers), one per tile.
+    /// </summary>
+    private bool CanPlaceWeb(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (xform.GridUid == null || xform.ParentUid != xform.GridUid)
+        {
+            _popup.PopupEntity(Loc.GetString("spider-web-action-nogrid"), uid, uid);
+            return false;
+        }
+
+        _tileEntities.Clear();
+        _turf.GetEntitiesInTile(xform.Coordinates, _tileEntities);
+        foreach (var entity in _tileEntities)
+        {
+            if (!HasComp<SpiderWebObjectComponent>(entity))
+                continue;
+
+            _popup.PopupEntity(Loc.GetString("web-passage-action-blocked"), uid, uid);
+            return false;
+        }
+
+        return true;
+    }
 }

@@ -4,28 +4,36 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
-using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 
+namespace Content.Goobstation.Shared._Slon.Spider;
 
-namespace Content.Goobstation.Shared._Slon.Spider
+/// <summary>
+/// Gives the entity an action that weaves a dense web passage on its tile after a do-after.
+/// </summary>
+[RegisterComponent]
+public sealed partial class WebPassageActionComponent : Component
 {
-    [RegisterComponent]
-    public sealed partial class WebPassageActionComponent : Component
-    {
-        [DataField]
-        public EntProtoId SpawnId = "SpiderWebPassage";
+    /// <summary>
+    /// The web entity spawned when the do-after finishes.
+    /// </summary>
+    [DataField]
+    public EntProtoId SpawnId = "SpiderWebPassage";
 
-        [DataField]
-        public EntProtoId WebAction = "ActionWebPassage";
+    /// <summary>
+    /// The action granted on map init.
+    /// </summary>
+    [DataField]
+    public EntProtoId WebAction = "ActionWebPassage";
 
-        [DataField] public EntityUid? Action;
-        [DataField] public float DoAfter { get; set; } = 10f;
-    }
+    [DataField]
+    public EntityUid? Action;
 
-    [Serializable]
-    public sealed partial class WebPassageActionEvent : InstantActionEvent
-    {
-    }
+    /// <summary>
+    /// How long weaving the web takes, in seconds.
+    /// </summary>
+    [DataField]
+    public float DoAfter = 10f;
 }
+
+public sealed partial class WebPassageActionEvent : InstantActionEvent;

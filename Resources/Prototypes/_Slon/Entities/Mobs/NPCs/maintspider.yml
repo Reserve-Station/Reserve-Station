@@ -1,12 +1,7 @@
-# SPDX-FileCopyrightText: 2025 LuciferEOS <stepanteliatnik2022@gmail.com>
-# SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-#
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: MobMaintSpider
-  name: паук техтунелей
-  description: Широко признано, что это буквально худшее, что может быть на свете, но это не совсем так.
+  name: maintenance spider
+  description: Widely recognized to be the literal worst thing in existence, but not quite.
   suffix: AI, Grown
   parent: MobSpiderBase
   components:
@@ -27,7 +22,6 @@
       state: spider
       sprite: _Slon/Objects/Fun/SpecialSpiders/maintspider.rsi
   - type: DamageStateVisuals
-    rotate: true
     states:
       Alive:
         Base: spider
@@ -63,19 +57,16 @@
       melee:
         reagents:
         - ReagentId: ChloralHydrate # to compensate for the low damage
-          Quantity: 50 # 5u, the space spider value halved
-  #- type: LanguageKnowledge # Einstein Engines - Language
-    # speaks:
-    # - Xeno
-    # understands:
-    # - TauCetiBasic # "Hos ive got you a new shiva!" also they are not evil by default so they could be pets
-    # - Xeno
+          Quantity: 50
   - type: EggLayer
     eggSpawn:
     - id: EggMaintSpiderFertilized
     hungerUsage: 20
-    eggLayAction: MouseMultiply
     hungerRequired: true
+    # Only player-controlled spiders multiply (via the action). Without this, unpossessed
+    # spiders lay eggs on their own and the population grows exponentially.
+    eggLayCooldownMin: 999999
+    eggLayCooldownMax: 999999
   - type: Hunger
     startingHunger: 19
     thresholds:
@@ -91,15 +82,14 @@
 - type: entity
   id: MobMaintSpiderling
   parent: MobSpiderBase
-  name: паучок
-  description: Посмотрите на эту милашку!
+  name: spiderling
+  description: Look at this cutie!
   components:
   - type: MobThresholds
     thresholds:
       0: Alive
       45: Dead
   - type: DamageStateVisuals
-    rotate: true
     states:
       Alive:
         Base: spiderling
@@ -114,9 +104,11 @@
         shape:
           !type:PhysShapeCircle
           radius: 0.2
-        density: 100 # cant walk under the tables or airlocks because ingame they would run away constantly
-        mask:
-          - MidImpassable
+        density: 100
+        mask: # cant walk under the tables or airlocks because ingame they would run away constantly
+        - MobMask
+        layer:
+        - SmallMobLayer
   - type: Sprite
     drawdepth: SmallMobs
     layers:
@@ -135,7 +127,14 @@
     damage:
       types:
         Piercing: 3
-  - type: TimedDespawn # it wouldve been peak to make a normal logic for this, but there is no "TriggerOnTime" or something
+  - type: TimedDespawn # grows up into an adult spider
     lifetime: 150
   - type: SpawnOnDespawn # also one of the reasons why it isnt a ghostrole, it wipes mind
     prototype: MobMaintSpider
+  - type: TriggerOnMobstateChange # dead spiderlings don't grow up
+    mobState:
+    - Dead
+  - type: RemoveComponentsOnTrigger
+    components:
+    - type: TimedDespawn
+    - type: SpawnOnDespawn
