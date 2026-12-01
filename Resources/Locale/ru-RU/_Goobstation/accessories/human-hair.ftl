@@ -1,4 +1,4 @@
-marking-HumanHairBraidedExtension = Плетеное удлинение
+marking-HumanHairBraidedExtension = Плетёное удлинение
 marking-HumanHairCometTail = Хвост кометы
 marking-HumanHairFantasyHair = Фантазийные волосы
 marking-HumanHairFlatTwistsUpdo = Укладка с плоскими витками
@@ -30,9 +30,9 @@ marking-HumanHairSpaceLoops = Космические петли
 marking-HumanHairStar = Звезда
 marking-HumanHairStarFro = Звезда фро
 marking-HumanHairStyledCurls = Уложенные локоны
-marking-HumanHairUnkemptScientist = Неопрятный ученый
+marking-HumanHairUnkemptScientist = Неопрятный учёный
 marking-HumanHairWispy = Мудрый
-marking-HumanHairSpikeHawk = Заостренный ирокез
+marking-HumanHairSpikeHawk = Заострённый ирокез
 marking-HumanHairClassicBun = Классический пучок
 marking-HumanHairLongTwinTails = Длинные хвостики
 marking-HumanHairLooseBun = Свободный пучок

@@ -32,7 +32,7 @@ highlights-technical-assistant = Технический ассистент, Те
 # Medical
 highlights-chemist = Химик, Химия, "Химка", Медицинский, "Мед"
 highlights-medical-doctor = Врач, Доктор, "Док", Медицинский, "Мед"
-highlights-medical-intern = Интерн, "Док", Стажер, Медицинский, "Мед"
+highlights-medical-intern = Интерн, "Док", Стажёр, Медицинский, "Мед"
 highlights-paramedic = Парамедик, "Пара", Медицинский, "Мед"
 
 # Science

@@ -22,7 +22,7 @@ marking-DwarfTattooShootingStar-shootingstar = Татуировка падающ
 
 marking-DwarfBearCheeks = Щёки (светящиеся)
 
-marking-DwarfBearCheeks-bearcheeks = Светящиеся щеки
+marking-DwarfBearCheeks-bearcheeks = Светящиеся щёки
 
 marking-DwarfConstellationHead = Голова (созвездие)
 

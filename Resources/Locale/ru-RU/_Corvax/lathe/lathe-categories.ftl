@@ -1,4 +1,4 @@
-lathe-category-reports = Отчеты
+lathe-category-reports = Отчёты
 lathe-category-statements = Заявления
 lathe-category-inquiries-and-appeals = Запросы и апелляции
 lathe-category-complaints = Жалобы

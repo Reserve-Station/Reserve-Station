@@ -15,4 +15,4 @@ voice-mask-name-change-accent-toggle = Блокировать акцент
 
 voice-mask-popup-toggle = Голосовая маска переключена
 
-voice-mask-popup-accent-toggle = Переключен акцент.
+voice-mask-popup-accent-toggle = Переключён акцент.

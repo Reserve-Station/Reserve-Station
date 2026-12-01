@@ -1,5 +1,5 @@
 ent-RMCOverheadLattice = решётка
-    .desc = Опорная решетка.
+    .desc = Опорная решётка.
 ent-RMCOverheadLatticeVertical1 = { ent-RMCOverheadLattice }
     .suffix = Вертикальная
     .desc = { ent-RMCOverheadLattice.desc }

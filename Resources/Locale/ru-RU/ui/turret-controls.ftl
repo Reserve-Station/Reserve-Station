@@ -5,7 +5,7 @@ turret-controls-window-armament-controls-label = Настройка вооруж
 turret-controls-window-targeting-controls-label = Уполномоченный персонал
 
 # Status reports
-turret-controls-window-no-turrets = <! Нет подключенных устройств !>
+turret-controls-window-no-turrets = <! Нет подключённых устройств !>
 turret-controls-window-turret-status = » {$device} - Статус: {$status}
 turret-controls-window-turret-disabled = ***ОТКЛЮЧЕНО***
 turret-controls-window-turret-retracted = НЕАКТИВНО

@@ -42,7 +42,7 @@ chat-emote-name-hoot = Ухать
 # Message
 
 chat-emote-msg-fart = пукает.
-chat-emote-msg-fart-inhale = вдыхает пердеж.
+chat-emote-msg-fart-inhale = вдыхает пердёж.
 chat-emote-msg-fart-super = пердит.
 chat-emote-msg-flap = машет { POSS-ADJ($entity) } крыльями.
 chat-emote-msg-trill = издаёт трель!
@@ -86,6 +86,6 @@ emote-fart-already-loaded = Вы уже готовы пердеть!
 emote-fart-ass-off = У вас нет задницы, чтобы пукнуть!
 emote-fart-out-of-farts = У вас закончился потенциал пердеть!
 emote-fart-super-fart = Вы (буквально) пердите во всю задницу!
-emote-fart-inhale-notice = Вы вдыхаете воздух, чтобы зарядить пердеж.
-emote-fart-inhale-disarm-notice = Вы обезвреживаете свой пердеж.
+emote-fart-inhale-notice = Вы вдыхаете воздух, чтобы зарядить пердёж.
+emote-fart-inhale-disarm-notice = Вы обезвреживаете свой пердёж.
 emote-menu-category-farts = Пукать

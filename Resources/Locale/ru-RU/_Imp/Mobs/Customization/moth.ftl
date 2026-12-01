@@ -26,7 +26,7 @@ marking-ChestTwistingRightMaleMoth-twistingrightm = Скрученный шра�
 
 marking-ChestStarMoth = Ниан - грудь (шрам, звезда)
 
-marking-ChestStarMoth-star = Звездный шрам
+marking-ChestStarMoth-star = Звёздный шрам
 
 marking-MothBodyClaw = Ниан - грудь (шрам, когти)
 

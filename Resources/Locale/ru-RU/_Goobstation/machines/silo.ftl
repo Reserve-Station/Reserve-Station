@@ -1,4 +1,4 @@
-lathe-menu-connected-to-silo-message = Подключен к блюспейс хранилищу.
+lathe-menu-connected-to-silo-message = Подключён к блюспейс хранилищу.
 signal-port-name-material-silo = Блюспейс хранилище для материалов
 lathe-menu-mining-points-no-connection-warning = [bold][color=red]WARNING:[/color][/bold] Данный девайс не подключен к Блюспейс хранилищу. Высыпав в него руду вы НЕ получите очки опыта.
 lathe-menu-mining-points-silo-not-on-same-grid = [bold][color=red]WARNING:[/color][/bold] Данный девайс расположен не на текущей станции. Высыпав в него руду вы НЕ получите очки опыта.

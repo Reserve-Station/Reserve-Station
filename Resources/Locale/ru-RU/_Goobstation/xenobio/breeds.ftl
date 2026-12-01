@@ -1,4 +1,4 @@
-xenobio-breed-undetermined = неопределенная слизь
+xenobio-breed-undetermined = неопределённая слизь
 
 xenobio-breed-grey = серая слизь
 

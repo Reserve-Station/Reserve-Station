@@ -31,7 +31,7 @@ injector-component-injecting-target = { CAPITALIZE($user) } начинает в�
 
 injector-component-deny-user = Экзоскелет слишком тонкий!
 
-injector-volume-transfer-label = Объем: [color=white]{ $currentVolume }/{ $totalVolume }ед.[/color]
+injector-volume-transfer-label = Объём: [color=white]{ $currentVolume }/{ $totalVolume }ед.[/color]
     Режим: [color=white]{ $modeString }[/color] ([color=white]{ $transferVolume }ед.[/color])
 
 injector-toggle-verb-text = Переключить режим Инъектора
@@ -86,4 +86,4 @@ injector-component-spray-injecting-user = Вы начинаете вводить
 injector-component-spray-injecting-target = { CAPITALIZE($user) } начинает вводить содержимое инъектора в вас!
 
 
-injector-component-feel-prick-message = Вы чувствуете легкий укол!
+injector-component-feel-prick-message = Вы чувствуете лёгкий укол!

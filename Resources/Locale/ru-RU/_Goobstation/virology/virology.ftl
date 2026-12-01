@@ -4,7 +4,7 @@ disease-swab-swabbed = Вы берёте образец из {$target}.
 disease-swab-swabbed-by = {$user} берёт образец из вас.
 disease-swab-yourself = себя
 
-disease-analyzer-report-title = Отчет об анализе заболевания
+disease-analyzer-report-title = Отчёт об анализе заболевания
 disease-analyzer-report-genotype = Генотип: {$genotype}
 disease-analyzer-report-type = Тип: {$type}
 disease-analyzer-report-infection-rate = Уровень заражения: {NATURALFIXED($rate, 4)}
