@@ -9,13 +9,13 @@ chat-emote-name-warble = Поскрипеть
 chat-emote-name-wurble = Урчать
 chat-emote-name-mars = Мар
 chat-emote-name-boop = Буп
-chat-emote-name-whirr = Шуметь
+chat-emote-name-whirr = Жужжать приводами
 chat-emote-name-flip = Сделать сальто
 chat-emote-name-spin = Крутиться
 chat-emote-name-jump = Прыгать
 chat-emote-name-tweak = Приплясывать
-chat-emote-name-flex = Напрягите мышцы
-chat-emote-name-yip = Лаять
+chat-emote-name-flex = Напрячь мышцы
+chat-emote-name-yip = Тявкать
 chat-emote-name-gulp = Глотать
 chat-emote-name-surprised = Выглядеть удивлённым
 chat-emote-name-bagawk = Кудахтать
@@ -37,6 +37,7 @@ chat-emote-name-multichirp = Щебетать хором
 chat-emote-name-synth-laugh = Синтетически смеяться
 chat-emote-name-hum = Гудеть
 chat-emote-name-sniff = Понюхать
+chat-emote-name-hoot = Ухать
 
 # Message
 
@@ -54,7 +55,7 @@ chat-emote-msg-spin = крутится!
 chat-emote-msg-jump = прыгает!
 chat-emote-msg-tweak = приплясывает!
 chat-emote-msg-flex = напрягает свои мускулы.
-chat-emote-msg-yip = лает!
+chat-emote-msg-yip = тявкает!
 chat-emote-msg-gulp = глотает.
 chat-emote-msg-surprised = выглядит удивлённым.
 chat-emote-msg-blink = моргает.
@@ -74,6 +75,9 @@ chat-emote-msg-snicker = хихикает.
 chat-emote-msg-multichirp = щебечет хором!
 chat-emote-msg-hum = гудит.
 chat-emote-msg-sniff = нюхает.
+chat-emote-msg-hoot = ухает.
+chat-emote-msg-boop = бупает.
+chat-emote-msg-whirr = жужжит приводами.
 
 # Misc
 

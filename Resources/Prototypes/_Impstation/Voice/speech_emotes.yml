@@ -32,6 +32,13 @@
     - bubbles
     - bubbling
     - bubbled
+    # Reserve-Localization-Start
+    - пузырится
+    - запузырился
+    - запузырилась
+    - запузырились
+    - запузырилось
+    # Reserve-Localization-End
     # End Frontier: emote consistency
 
 - type: emote
@@ -59,6 +66,13 @@
     - pops
     - popping
     - popped
+    # Reserve-Localization-Start
+    - лопается
+    - лопнул
+    - лопнула
+    - лопнули
+    - лопнуло
+    # Reserve-Localization-End
     # End Frontier: emote consistency
 
 # hand emotes
@@ -83,3 +97,15 @@
     - cracks her knuckles
     - cracks his knuckles
     - cracks its knuckles
+    # Reserve-Localization-Start
+    - хрустит костяшками
+    - хрустит пальцами
+    - хрустнул костяшками
+    - хрустнула костяшками
+    - хрустнули костяшками
+    - хрустнуло костяшками
+    - хрустнул пальцами
+    - хрустнула пальцами
+    - хрустнули пальцами
+    - хрустнуло пальцами
+    # Reserve-Localization-End
