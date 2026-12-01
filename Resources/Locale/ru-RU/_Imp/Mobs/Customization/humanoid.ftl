@@ -12,363 +12,363 @@ marking-BodyhairHumanUnsexed = Волосы на теле
 
 marking-BodyhairHumanUnsexed-bodyhairmale = Волосы на теле
 
-marking-ChestBackstabbed = Удар в спину
+marking-ChestBackstabbed = Грудь (удар в спину)
 
 marking-ChestBackstabbed-backstabbed = Удар в спину
 
-marking-ChestCutHere = Татуировка «Режь здесь»
+marking-ChestCutHere = Грудь (татуировка "Режь здесь")
 
-marking-ChestCutHere-cuthere = Татуировка «Режь здесь»
+marking-ChestCutHere-cuthere = Татуировка "Режь здесь"
 
-marking-ChestHeavyTattoos = Тяжёлые татуировки на груди
+marking-ChestHeavyTattoos = Грудь (тяжёлые татуировки)
 
-marking-ChestHeavyTattoos-heavy1 = Тяжёлые татуировки на груди (Верх)
+marking-ChestHeavyTattoos-heavy1 = Тяжёлые татуировки на груди (верх)
 
-marking-ChestHeavyTattoos-heavy2 = Тяжёлые татуировки на груди (Средина)
+marking-ChestHeavyTattoos-heavy2 = Тяжёлые татуировки на груди (средина)
 
-marking-ChestHeavyTattoos-heavy3 = Тяжёлые татуировки на груди (Низ)
+marking-ChestHeavyTattoos-heavy3 = Тяжёлые татуировки на груди (низ)
 
-marking-ChestNecklace = Ожерелье
+marking-ChestNecklace = Грудь (ожерелье)
 
 marking-ChestNecklace-necklace = Ожерелье
 
-marking-ChestTwistingLeft = Скрученный шрам (Слева)
+marking-ChestTwistingLeft = Грудь (скрученный шрам, слева)
 
-marking-ChestTwistingLeft-twistingleft = Скрученный шрам (Слева)
+marking-ChestTwistingLeft-twistingleft = Скрученный шрам (слева)
 
-marking-ChestTwistingRight = Скрученный шрам (Справа)
+marking-ChestTwistingRight = Грудь (скрученный шрам, справа)
 
-marking-ChestTwistingRight-twistingright = Скрученный шрам (Справа)
+marking-ChestTwistingRight-twistingright = Скрученный шрам (справа)
 
-marking-HumanoidAbs = Мышцы
+marking-HumanoidAbs = Грудь (мышцы)
 
 marking-HumanoidAbs-muscular = Мышцы
 
-marking-ProstheticShoulderL = Протез (Левое плечо)
+marking-ProstheticShoulderL = Грудь (протез, левое плечо)
 
 marking-ProstheticShoulderL-prostheticshoulderleft = Протез
 
-marking-ProstheticShoulderR = Протез (Правое плечо)
+marking-ProstheticShoulderR = Грудь (протез, правое плечо)
 
-marking-ProstheticShoulderR-prostheticshoulderright = Протез (Правое плечо)
+marking-ProstheticShoulderR-prostheticshoulderright = Протез (правое плечо)
 
-marking-TattooAnchor = Татуировка (Якорь)
+marking-TattooAnchor = Грудь (татуировка, якорь)
 
 marking-TattooAnchor-anchor = Татуировка
 
-marking-TattooCode1 = Татуировка (QR-код на спине маленький)
+marking-TattooCode1 = Спина (татуировка, маленький QR-код)
 
 marking-TattooCode1-code1 = Татуировка
 
-marking-TattooCode2 = Татуировка (QR-код на спине средний)
+marking-TattooCode2 = Спина (татуировка, штрихкод)
 
 marking-TattooCode2-code2 = Татуировка
 
-marking-TattooCode3 = Татуировка (QR-код на спине большой)
+marking-TattooCode3 = Спина (татуировка, большой QR-код)
 
 marking-TattooCode3-code3 = Татуировка
 
-marking-TattooDragon = Татуировка (Дракон)
+marking-TattooDragon = Грудь (татуировка, дракон)
 
 marking-TattooDragon-dragontattoo1 = Тело
 
 marking-TattooDragon-dragontattoo2 = Акценты
 
-marking-ChestStar = Звёздный шрам
+marking-ChestStar = Грудь (звёздный шрам)
 
 marking-ChestStar-star = Звёздный шрам
 
-marking-TorsoIncision = Разрез на туловище
+marking-TorsoIncision = Тело (разрез)
 
 marking-TorsoIncision-torso_incision = Разрез на туловище
 
-marking-TattooVinesHumanoid = Татуировка (Вьюнки)
+marking-TattooVinesHumanoid = Грудь (татуировка, вьюнки)
 
-marking-TattooVinesHumanoid-vines = Татуировка (Вьюнки)
+marking-TattooVinesHumanoid-vines = Татуировка (вьюнки)
 
-marking-VitiligoChestF = Распространение витилиго
+marking-VitiligoChestF = Грудь (распространение витилиго)
 
-marking-VitiligoChestSpots = Пятна витилиго
+marking-VitiligoChestSpots = Грудь (пятна витилиго)
 
-marking-EyebrowsBig = Брови (Большие)
+marking-EyebrowsBig = Брови (большие)
 
-marking-EyebrowsBig-eyebrowsthick = Брови (Большие)
+marking-EyebrowsBig-eyebrowsthick = Брови (большие)
 
-marking-EyebrowsBigger = Брови (Ещё больше)
+marking-EyebrowsBigger = Брови (ещё больше)
 
-marking-EyebrowsBigger-eyebrowsultra = Брови (Ещё больше)
+marking-EyebrowsBigger-eyebrowsultra = Брови (ещё больше)
 
-marking-EyebrowsUnibrow = Монобровь
+marking-EyebrowsUnibrow = Глаза (монобровь)
 
 marking-EyebrowsUnibrow-eyebrowsunibrow = Монобровь
 
-marking-HeadHeavyTattoos = Тяжёлые татуировки на шее
+marking-HeadHeavyTattoos = Шея (тяжёлые татуировки)
 
-marking-HeadHeavyTattoos-heavy1 = Тяжёлые татуировки на шее (Нижняя часть)
+marking-HeadHeavyTattoos-heavy1 = Тяжёлые татуировки на шее (нижняя часть)
 
-marking-HeadHeavyTattoos-heavy2 = Тяжёлые татуировки на шее (Верхняя часть)
+marking-HeadHeavyTattoos-heavy2 = Тяжёлые татуировки на шее (верхняя часть)
 
-marking-HeadTwisting = Скрученный шрам
+marking-HeadTwisting = Голова (скрученный шрам)
 
 marking-HeadTwisting-twisting = Скрученный шрам
 
-marking-HeadTwistingFlipped = Скрученный шрам, перевёрнутый
+marking-HeadTwistingFlipped = Голова (скрученный шрам, перевёрнутый)
 
-marking-HeadTwistingFlipped-twistingflipped = Скрученный шрам, перевёрнутый
+marking-HeadTwistingFlipped-twistingflipped = Скрученный шрам (перевёрнутый)
 
-marking-HumanoidEyebags = Мешки под глазами
+marking-HumanoidEyebags = Глаза (мешки под глазами)
 
 marking-HumanoidEyebags-eyebags = Мешки под глазами
 
-marking-SmileScars = Джонкер
+marking-SmileScars = Голова (Джонкер)
 
 marking-SmileScars-smile = Джонкер
 
-marking-VitiligoHeadJaw = Витилиго (Челюсть)
+marking-VitiligoHeadJaw = Челюсть (витилиго)
 
-marking-VitiligoHeadL = Витилиго (Левый глаз)
+marking-VitiligoHeadL = Глаза (витилиго, левый)
 
-marking-VitiligoHeadR = Витилиго (Правый глаз)
+marking-VitiligoHeadR = Глаза (витилиго, правый)
 
-marking-HeadSeptum = Пирсинг в перегородке носа
+marking-HeadSeptum = Морда (пирсинг в перегородке носа)
 
 marking-HeadSeptum-septum = Пирсинг в перегородке носа
 
-marking-ArmDollJointsTattooRight = Татуировка шарниров куклы (Правая рука)
+marking-ArmDollJointsTattooRight = Правая рука (татуировка шарниров куклы)
 
-marking-ArmDollJointsTattooRight-doll = Татуировка шарниров куклы (Правая рука)
+marking-ArmDollJointsTattooRight-doll = Татуировка шарниров куклы (правая рука)
 
-marking-ArmHeavyTattoosRight = Тяжёлые татуировки на правой руке
+marking-ArmHeavyTattoosRight = Правая рука (тяжёлые татуировки)
 
-marking-ArmHeavyTattoosRight-heavy1 = Тяжёлые татуировки на руке (Верхняя часть)
+marking-ArmHeavyTattoosRight-heavy1 = Тяжёлые татуировки на руке (верхняя часть)
 
-marking-ArmHeavyTattoosRight-heavy2 = Тяжёлые татуировки на руке (Нижняя часть)
+marking-ArmHeavyTattoosRight-heavy2 = Тяжёлые татуировки на руке (нижняя часть)
 
-marking-ArmProstheticRight = Протез (Правая рука)
+marking-ArmProstheticRight = Правая рука (протез)
 
-marking-ArmProstheticRight-prosthetic = Протез (Правая рука)
+marking-ArmProstheticRight-prosthetic = Протез (правая рука)
 
-marking-ArmTwistingRight = Скрученный шрам (Правая рука)
+marking-ArmTwistingRight = Правая рука (скрученный шрам)
 
-marking-ArmTwistingRight-twisting = Скрученный шрам (Правая рука)
+marking-ArmTwistingRight-twisting = Скрученный шрам (правая рука)
 
-marking-TattooCode4 = Татуировка (QR-код правая рука)
+marking-TattooCode4 = Правая рука (татуировка, QR-код)
 
 marking-TattooCode4-code4 = Татуировка
 
-marking-TattooCode5 = Татуировка (Штрихкод правая рука)
+marking-TattooCode5 = Правая рука (татуировка, штрихкод)
 
 marking-TattooCode5-code5 = Татуировка
 
-marking-TattooHeartR = Татуировка (Сердце правая рука)
+marking-TattooHeartR = Правая рука (татуировка, сердце)
 
 marking-TattooHeartR-heart = Татуировка
 
-marking-VitiligoArmR = Витилиго (Правая рука)
+marking-VitiligoArmR = Правая рука (витилиго)
 
-marking-ArmDollJointsTattooLeft = Татуировка шарниров куклы (Левая рука)
+marking-ArmDollJointsTattooLeft = Левая рука (татуировка шарниров куклы)
 
-marking-ArmDollJointsTattooLeft-doll = Татуировка шарниров куклы (Левая рука)
+marking-ArmDollJointsTattooLeft-doll = Татуировка шарниров куклы (левая рука)
 
-marking-ArmHeavyTattoosLeft = Тяжёлые татуировки на левой руке
+marking-ArmHeavyTattoosLeft = Левая рука (тяжёлые татуировки)
 
-marking-ArmHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на руке (Верхняя часть)
+marking-ArmHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на руке (верхняя часть)
 
-marking-ArmHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на руке (Нижняя часть)
+marking-ArmHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на руке (нижняя часть)
 
-marking-ArmProstheticLeft = Протез (Левая рука)
+marking-ArmProstheticLeft = Левая рука (протез)
 
-marking-ArmProstheticLeft-prosthetic = Протез (Левая рука)
+marking-ArmProstheticLeft-prosthetic = Протез (левая рука)
 
-marking-ArmTwistingLeft = Скрученный шрам (Левая рука)
+marking-ArmTwistingLeft = Левая рука (скрученный шрам)
 
-marking-ArmTwistingLeft-twisting = Скрученный шрам (Левая рука)
+marking-ArmTwistingLeft-twisting = Скрученный шрам (левая рука)
 
-marking-TattooHeartL = Татуировка (Сердце левая рука)
+marking-TattooHeartL = Левая рука (татуировка, сердце)
 
 marking-TattooHeartL-heart = Татуировка
 
-marking-VitiligoArmL = Витилиго (Левая рука)
+marking-VitiligoArmL = Левая рука (витилиго)
 
-marking-LegDollJointsTattooRight = Татуировка шарниров куклы (Правая нога)
+marking-LegDollJointsTattooRight = Правая нога (татуировка шарниров куклы)
 
-marking-LegDollJointsTattooRight-doll = Татуировка шарниров куклы (Правая нога)
+marking-LegDollJointsTattooRight-doll = Татуировка шарниров куклы (правая нога)
 
-marking-LegHeavyTattoosRight = Тяжёлые татуировки на правой ноге
+marking-LegHeavyTattoosRight = Правая нога (тяжёлые татуировки)
 
-marking-LegHeavyTattoosRight-heavy1 = Тяжёлые татуировки на ноге (Верхняя часть)
+marking-LegHeavyTattoosRight-heavy1 = Тяжёлые татуировки на ноге (верхняя часть)
 
-marking-LegHeavyTattoosRight-heavy2 = Тяжёлые татуировки на ноге (Нижняя часть)
+marking-LegHeavyTattoosRight-heavy2 = Тяжёлые татуировки на ноге (нижняя часть)
 
-marking-LegTwistingRight = Скрученный шрам (Правая нога)
+marking-LegTwistingRight = Правая нога (скрученный шрам)
 
-marking-LegTwistingRight-twisting = Скрученный шрам (Правая нога)
+marking-LegTwistingRight-twisting = Скрученный шрам (правая нога)
 
-marking-VitiligoLegR = Витилиго (Правая нога)
+marking-VitiligoLegR = Правая нога (витилиго)
 
-marking-LegDollJointsTattooLeft = Татуировка шарниров куклы (Левая нога)
+marking-LegDollJointsTattooLeft = Левая нога (татуировка шарниров куклы)
 
-marking-LegDollJointsTattooLeft-doll = Татуировка шарниров куклы (Левая нога)
+marking-LegDollJointsTattooLeft-doll = Татуировка шарниров куклы (левая нога)
 
-marking-LegHeavyTattoosLeft = Тяжёлые татуировки на левой ноге
+marking-LegHeavyTattoosLeft = Левая нога (тяжёлые татуировки)
 
-marking-LegHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на ноге (Верхняя часть)
+marking-LegHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на ноге (верхняя часть)
 
-marking-LegHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на ноге (Нижняя часть)
+marking-LegHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на ноге (нижняя часть)
 
-marking-LegTwistingLeft = Скрученный шрам (Левая нога)
+marking-LegTwistingLeft = Левая нога (скрученный шрам)
 
-marking-LegTwistingLeft-twisting = Скрученный шрам (Левая нога)
+marking-LegTwistingLeft-twisting = Скрученный шрам (левая нога)
 
-marking-VitiligoLegL = Витилиго (Левая нога)
+marking-VitiligoLegL = Левая нога (витилиго)
 
-marking-FootDollJointsTattooLeft = Татуировка шарниров куклы (Левая стопа)
+marking-FootDollJointsTattooLeft = Левая стопа (татуировка шарниров куклы)
 
-marking-FootDollJointsTattooLeft-doll = Татуировка шарниров куклы (Левая стопа)
+marking-FootDollJointsTattooLeft-doll = Татуировка шарниров куклы (левая стопа)
 
-marking-FootHeavyTattoosLeft = Тяжёлые татуировки на левой стопе
+marking-FootHeavyTattoosLeft = Левая стопа (тяжёлые татуировки)
 
 marking-FootHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на внутренней стороне стопы
 
 marking-FootHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на внешней стороне стопы
 
-marking-FootDollJointsTattooRight = Татуировка шарниров куклы (Правая стопа)
+marking-FootDollJointsTattooRight = Правая стопа (татуировка шарниров куклы)
 
-marking-FootDollJointsTattooRight-doll = Татуировка шарниров куклы (Правая стопа)
+marking-FootDollJointsTattooRight-doll = Татуировка шарниров куклы (правая стопа)
 
-marking-FootHeavyTattoosRight = Тяжёлые татуировки на правой стопе
+marking-FootHeavyTattoosRight = Правая стопа (тяжёлые татуировки)
 
 marking-FootHeavyTattoosRight-heavy1 = Тяжёлые татуировки на внутренней стороне стопы
 
 marking-FootHeavyTattoosRight-heavy2 = Тяжёлые татуировки на внешней стороне стопы
 
-marking-HandBraceletLeft = Браслет (Левая рука)
+marking-HandBraceletLeft = Левая кисть (браслет)
 
-marking-HandBraceletLeft-bracelet = Браслет (Левая рука)
+marking-HandBraceletLeft-bracelet = Браслет (левая рука)
 
-marking-HandDollJointsTattooLeft = Татуировка шарниров куклы (Левая рука)
+marking-HandDollJointsTattooLeft = Левая кисть (татуировка шарниров куклы)
 
-marking-HandDollJointsTattooLeft-doll = Татуировка шарниров куклы (Левая рука)
+marking-HandDollJointsTattooLeft-doll = Татуировка шарниров куклы (левая рука)
 
-marking-HandHeavyTattoosLeft = Тяжёлые татуировки на левой руке
+marking-HandHeavyTattoosLeft = Левая кисть (тяжёлые татуировки)
 
 marking-HandHeavyTattoosLeft-heavy1 = Тяжёлые татуировки на внешней стороне руки
 
 marking-HandHeavyTattoosLeft-heavy2 = Тяжёлые татуировки на внутренней стороне руки
 
-marking-HandProstheticLeft = Протез (Левая рука)
+marking-HandProstheticLeft = Левая кисть (протез)
 
-marking-HandProstheticLeft-prosthetic = Протез (Левая рука)
+marking-HandProstheticLeft-prosthetic = Протез (левая рука)
 
-marking-HandRingsLeft = Кольца (Левая рука)
+marking-HandRingsLeft = Левая кисть (кольца)
 
 marking-HandRingsLeft-rings1 = Левый указательный палец
 
 marking-HandRingsLeft-rings2 = Левый безымянный палец
 
-marking-HandTwistingLeft = Скрученный шрам (Левая рука)
+marking-HandTwistingLeft = Левая кисть (скрученный шрам)
 
-marking-HandTwistingLeft-twisting = Скрученный шрам (Левая рука)
+marking-HandTwistingLeft-twisting = Скрученный шрам (левая рука)
 
-marking-VitiligoHandL = Витилиго (Левая рука)
+marking-VitiligoHandL = Левая кисть (витилиго)
 
-marking-HandBraceletRight = Браслет (Правая рука)
+marking-HandBraceletRight = Правая кисть (браслет)
 
-marking-HandBraceletRight-bracelet = Браслет (Правая рука)
+marking-HandBraceletRight-bracelet = Браслет (правая рука)
 
-marking-HandDollJointsTattooRight = Татуировка шарниров куклы (Правая рука)
+marking-HandDollJointsTattooRight = Правая кисть (татуировка шарниров куклы)
 
-marking-HandDollJointsTattooRight-doll = Татуировка шарниров куклы (Правая рука)
+marking-HandDollJointsTattooRight-doll = Татуировка шарниров куклы (правая рука)
 
-marking-HandHeavyTattoosRight = Тяжёлые татуировки на правой руке
+marking-HandHeavyTattoosRight = Правая кисть (тяжёлые татуировки)
 
 marking-HandHeavyTattoosRight-heavy1 = Тяжёлые татуировки на внешней стороне руки
 
 marking-HandHeavyTattoosRight-heavy2 = Тяжёлые татуировки на внутренней стороне руки
 
-marking-HandProstheticRight = Протез (Правая рука)
+marking-HandProstheticRight = Правая кисть (протез)
 
-marking-HandProstheticRight-prosthetic = Протез (Правая рука)
+marking-HandProstheticRight-prosthetic = Протез (правая рука)
 
-marking-HandRingsRight = Кольца (Правая рука)
+marking-HandRingsRight = Правая кисть (кольца)
 
 marking-HandRingsRight-rings1 = Правый указательный палец
 
 marking-HandRingsRight-rings2 = Правый безымянный палец
 
-marking-HandTwistingRight = Скрученный шрам (Правая рука)
+marking-HandTwistingRight = Правая кисть (скрученный шрам)
 
-marking-HandTwistingRight-twisting = Скрученный шрам (Правая рука)
+marking-HandTwistingRight-twisting = Скрученный шрам (правая рука)
 
-marking-VitiligoHandR = Витилиго (Правая рука)
+marking-VitiligoHandR = Правая кисть (витилиго)
 
-marking-FloralBeard = Борода (Цветочная)
+marking-FloralBeard = Борода (цветочная)
 
 marking-BurqaSolid = Бурка
 
-marking-HairFloralLong = Цветочные волосы (Длинные)
+marking-HairFloralLong = Цветочные волосы (длинные)
 
-marking-HairFloralMid = Цветочные волосы (Средние)
+marking-HairFloralMid = Цветочные волосы (средние)
 
-marking-HijabFashionable = Хиджаб (Модный)
+marking-HijabFashionable = Хиджаб (модный)
 
-marking-HijabSimple = Хиджаб (Простой)
+marking-HijabSimple = Хиджаб (простой)
 
 marking-HumanHairFrenchBraid = Французская коса
 
 marking-HumanHairGatheredlow = Низко собранные волосы
 
-marking-HumanHairHalfUpShort = Полу хвост (Короткий)
+marking-HumanHairHalfUpShort = Полухвост (короткий)
 
-marking-HumanHairHalfUpLong = Полу хвост (Длинный)
+marking-HumanHairHalfUpLong = Полухвост (длинный)
 
-marking-HumanHairHalfUpUndercut = Полу хвост (Андеркат)
+marking-HumanHairHalfUpUndercut = Полухвост (андеркат)
 
 marking-HumanHairLowpigtails = Низкие хвостики
 
-marking-HumanHairMidPartLong = Пробор посередине (Длинные)
+marking-HumanHairMidPartLong = Пробор посередине (длинные)
 
-marking-HumanHairMidPartLonger = Пробор посередине (Ещё длиннее)
+marking-HumanHairMidPartLonger = Пробор посередине (ещё длиннее)
 
-marking-HumanHairMulletSideshave = Маллет (Бритьё по бокам)
+marking-HumanHairMulletSideshave = Маллет (бритьё по бокам)
 
-marking-HumanHairSpikyPonytailLong = Хвост (Длинный колючий)
+marking-HumanHairSpikyPonytailLong = Хвостик (колючий, длинный)
 
-marking-HumanHairUndercutCurly = Андеркат (Кудрявый)
+marking-HumanHairUndercutCurly = Андеркат (кудрявый)
 
-marking-HumanHairSideshaveCurly = Бритьё по бокам (Кудрявый)
+marking-HumanHairSideshaveCurly = Бритьё по бокам (кудрявый)
 
-marking-MessyPonytail = Неопрятный хвост
+marking-MessyPonytail = Растрёпанный хвостик
 
 marking-Niqab = Никаб
 
-marking-TichelFashionable = Тикель (Модный)
+marking-TichelFashionable = Тихель (модный)
 
-marking-TichelSimple = Тикель (Простой)
+marking-TichelSimple = Тихель (простой)
 
-marking-HumanHairShaggy = Кудрявый
+marking-HumanHairShaggy = Лохматая
 
-marking-HumanHairShaggyLonger = Кудрявый (Длиннее)
+marking-HumanHairShaggyLonger = Лохматая (длиннее)
 
-marking-HumanHairShaggyMessy = Кудрявый (Неаккуратный)
+marking-HumanHairShaggyMessy = Лохматая (растрёпанная)
 
-marking-HumanHairSusie = Злая Девчонка (Челка)
+marking-HumanHairSusie = Дрянная девчонка (чёлка)
 
-marking-HumanHairSusieNoBangs = Злая Девчонка
+marking-HumanHairSusieNoBangs = Дрянная девчонка
 
-marking-HeadEarrings = Серьги (Маленькие)
+marking-HeadEarrings = Уши (серьги, маленькие)
 
 marking-HeadEarrings-earrings1 = Правая серьга
 
 marking-HeadEarrings-earrings2 = Левая серьга
 
-marking-HeadEarringsDrop = Серьги (Капельки)
+marking-HeadEarringsDrop = Уши (серьги, капельки)
 
 marking-HeadEarringsDrop-earringsdrop1 = Правая серьга
 
 marking-HeadEarringsDrop-earringsdrop2 = Левая серьга
 
-marking-HeadEarringsWeights = Серьги (Грузики)
+marking-HeadEarringsWeights = Уши (серьги, грузики)
 
 marking-HeadEarringsWeights-earringsweights1 = Правая серьга
 

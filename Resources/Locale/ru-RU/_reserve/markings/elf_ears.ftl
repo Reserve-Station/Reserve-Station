@@ -1,1 +1,1 @@
-marking-ElfEars = Эльфийские уши
+marking-ElfEars = Уши (эльфийские)
