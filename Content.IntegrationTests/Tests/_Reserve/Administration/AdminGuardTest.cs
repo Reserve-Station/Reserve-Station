@@ -106,11 +106,13 @@ public sealed class AdminGuardTest
             guard.CurrencyTransferred(player.UserId, other, 5, 10, 5);
             guard.AdminCurrencyChanged(other, AdminCurrencyAction.Set, 5, 50, actor);
             guard.TokenBought(player.UserId, "Token", 500, 100);
-            guard.RoundPayout(player.UserId, 50, 150, "Captain", false);
-            guard.RoundPayout(player.UserId, 30, 180, null, true);
-            guard.RoundPayout(other, 30, 30, null, true);
-            guard.RoundPayoutsDone(1);
-            guard.RoundPayoutsDone(2); // Nothing left to send
+            guard.TokenRefunded(player.UserId, "Token", 500, 600);
+            guard.RoundPayoutsDone(1,
+            [
+                new RoundPayouts.Payout(player.UserId) { Shift = 50, Objectives = 30, Job = "Captain", After = 180 },
+                new RoundPayouts.Payout(other) { Objectives = 30 }, // Not paid
+            ]);
+            guard.RoundPayoutsDone(2, []); // Nothing to send
 
             guard.PlayerKicked(actor, "reason", DiscordLogActor.Server);
             guard.PlayerFrozen(actor, AdminFreezeAction.Freeze, actor);

@@ -8,14 +8,13 @@ using Robust.Shared.Network;
 namespace Content.Server._Reserve.Discord.AdminGuard;
 
 /// <summary>
-///     Coin log: every coin change the game makes, one line each (<see cref="CoinLog"/>), sent to
+///     Coin log: every coin change the game makes, one line each (<see cref="CoinLog"/>; round-end pay is
+///     paid and handed over by <c>RoundCoinsSystem</c>), sent to
 ///     <c>admin.coin_discord_channel_id</c> or <c>discord.admin_coin_webhook</c>.
 /// </summary>
 public sealed partial class AdminGuardManager
 {
     private const DiscordLogChannel CoinChannel = DiscordLogChannel.AdminCoins;
-
-    private readonly RoundPayouts _roundPayouts = new();
 
     /// <summary>
     ///     What goes after amounts: <c>admin.coin_discord_label</c> (plain text or an emoji like <c>&lt;:coin:1234&gt;</c>),
@@ -70,26 +69,44 @@ public sealed partial class AdminGuardManager
         });
     }
 
-    public void RoundPayout(NetUserId player, int amount, int after, string? job, bool objective)
+    public void TokenRefunded(NetUserId player, string token, int price, int after)
     {
-        var name = _players.TryGetSessionById(player, out var session) ? session.Name : null;
-        _roundPayouts.Add(player, amount, after, job, objective, name);
+        _ = _logger.Guarded(async () =>
+        {
+            var line = CoinLog.Line("↩️", Loc.GetString("admin-guard-coin-token-refund"),
+                await _logger.PlayerLabel(player),
+                token,
+                CoinLog.Change(price, after - price, after, Coin));
+
+            await _logger.SendText(line, CoinChannel);
+        });
     }
 
-    public void RoundPayoutsDone(int roundId)
+    public void RoundPayoutsDone(int roundId, IReadOnlyList<RoundPayouts.Payout> payouts)
     {
-        var payouts = _roundPayouts.Take();
         if (payouts.Count == 0)
             return;
 
         _ = _logger.Guarded(async () =>
         {
+            var coin = Coin;
             var lines = new List<string>(payouts.Count);
             var total = 0;
+            var unpaid = 0;
 
-            foreach (var (player, payout) in payouts)
+            foreach (var payout in payouts)
             {
-                total += payout.Total;
+                string change;
+                if (payout.After is { } after)
+                {
+                    total += payout.Total;
+                    change = CoinLog.Change(payout.Total, after - payout.Total, after, coin);
+                }
+                else
+                {
+                    unpaid++;
+                    change = $"{CoinLog.Signed(payout.Total)} {coin} ({Loc.GetString("admin-guard-coin-round-failed")})";
+                }
 
                 var shift = payout.Shift == 0
                     ? null
@@ -102,8 +119,8 @@ public sealed partial class AdminGuardManager
 
                 lines.Add(string.Join(CoinLog.Separator, new[]
                 {
-                    await _logger.PlayerLabel(player, payout.Name),
-                    CoinLog.Change(payout.Total, payout.Before, payout.After, Coin),
+                    await _logger.PlayerLabel(payout.Player, payout.Name),
+                    change,
                     shift,
                     objectives,
                 }.Where(part => part != null)));
@@ -111,7 +128,8 @@ public sealed partial class AdminGuardManager
 
             var header = CoinLog.Line("💼", Loc.GetString("admin-guard-coin-round", ("round", roundId.ToString())),
                 Loc.GetString("admin-guard-coin-round-players", ("count", payouts.Count)),
-                Loc.GetString("admin-guard-coin-round-total", ("total", $"{CoinLog.Signed(total)} {Coin}")));
+                Loc.GetString("admin-guard-coin-round-total", ("total", $"{CoinLog.Signed(total)} {coin}")),
+                unpaid == 0 ? null : Loc.GetString("admin-guard-coin-round-unpaid", ("count", unpaid)));
 
             foreach (var message in CoinLog.SplitMessages(header, lines, DiscordLogger.TextLimit))
                 await _logger.SendText(message, CoinChannel);

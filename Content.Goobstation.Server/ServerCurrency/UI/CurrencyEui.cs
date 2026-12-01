@@ -70,9 +70,11 @@ namespace Content.Goobstation.Server.ServerCurrency.UI
             }
             catch (Exception e)
             {
-                // The note is the token: without it the player would pay for nothing
-                _currencyMan.AddCurrency(userId, token.Price);
+                // The note is the token: without it the player would pay for nothing.
+                // Logged too: if the note was saved before the error, the player got the token for free
+                var refunded = _currencyMan.AddCurrency(userId, token.Price);
                 _logManager.GetSawmill("currency.shop").Error($"Token {token.ID} for {userId} not given, coins returned: {e}");
+                _adminGuard.TokenRefunded(userId, Loc.GetString(token.Label), token.Price, refunded);
                 return;
             }
 

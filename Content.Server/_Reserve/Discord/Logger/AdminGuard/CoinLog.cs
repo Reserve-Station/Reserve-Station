@@ -80,36 +80,46 @@ public static class CoinLog
 }
 
 /// <summary>
-///     Coins paid at round end, merged per player: shift pay (ServerCurrencySystem) and objective rewards
-///     (ObjectivesSystem) are paid separately, but logged as one line per player.
+///     Coins earned at round end, merged per player: shift pay (ServerCurrencySystem) and objective rewards
+///     (ObjectivesSystem) are added separately, then each player is paid once and logged as one line.
 /// </summary>
 public sealed class RoundPayouts
 {
     public sealed class Payout
     {
+        public readonly NetUserId Player;
         public int Shift;
         public int Objectives;
-        public int Before;
-        public int After;
         public string? Job;
         public string? Name; // Known for online players, saves a DB query
 
+        /// <summary>
+        ///     The balance right after the payment; null until it's paid, or if it failed.
+        /// </summary>
+        public int? After;
+
+        public Payout(NetUserId player)
+        {
+            Player = player;
+        }
+
         public int Total => Shift + Objectives;
+
+        public int? Before => After - Total;
     }
 
     private readonly Dictionary<NetUserId, Payout> _payouts = new();
 
     public int Count => _payouts.Count;
 
-    /// <param name="after">The balance right after this payment.</param>
-    public void Add(NetUserId player, int amount, int after, string? job, bool objective, string? name = null)
+    public void Add(NetUserId player, int amount, bool objective, string? job = null, string? name = null)
     {
         if (amount == 0)
             return;
 
         if (!_payouts.TryGetValue(player, out var payout))
         {
-            payout = new Payout { Before = after - amount };
+            payout = new Payout(player);
             _payouts[player] = payout;
         }
 
@@ -124,19 +134,14 @@ public sealed class RoundPayouts
             payout.Shift += amount;
             payout.Job ??= job;
         }
-
-        payout.After = after;
     }
 
     /// <summary>
-    ///     Everyone paid since the last call, biggest total first. Starts over.
+    ///     Everyone added since the last call, biggest total first. Starts over.
     /// </summary>
-    public List<(NetUserId Player, Payout Payout)> Take()
+    public List<Payout> Take()
     {
-        var list = _payouts
-            .Select(kv => (kv.Key, kv.Value))
-            .OrderByDescending(p => p.Value.Total)
-            .ToList();
+        var list = _payouts.Values.OrderByDescending(p => p.Total).ToList();
         _payouts.Clear();
         return list;
     }

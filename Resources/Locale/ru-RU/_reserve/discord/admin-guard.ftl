@@ -77,6 +77,7 @@ admin-guard-coin-remove = админ: списание
 admin-guard-coin-set = админ: баланс
 admin-guard-coin-transfer = перевод
 admin-guard-coin-token = покупка
+admin-guard-coin-token-refund = покупка не удалась: возврат
 admin-guard-coin-round = итоги раунда #{ $round }
 admin-guard-coin-round-players = { $count } { $count ->
     [one] игрок
@@ -84,6 +85,8 @@ admin-guard-coin-round-players = { $count } { $count ->
    *[other] игроков
 }
 admin-guard-coin-round-total = всего { $total }
+admin-guard-coin-round-unpaid = ⚠️ не выплачено: { $count }
+admin-guard-coin-round-failed = не выплачено
 admin-guard-coin-round-shift = 💼 смена { $amount }
 admin-guard-coin-round-shift-job = 💼 смена ({ $job }) { $amount }
 admin-guard-coin-round-objectives = 🎯 цели { $amount }

@@ -122,15 +122,16 @@ public interface IAdminGuardManager
     void TokenBought(NetUserId player, string token, int price, int after);
 
     /// <summary>
-    ///     Coins paid at round end: shift pay, or an objective reward (<paramref name="objective"/>). Only collected;
-    ///     <see cref="RoundPayoutsDone"/> sends them all as one list, one line per player.
+    ///     A token purchase failed after the coins were taken, so they were given back. <paramref name="after"/> is
+    ///     the balance after the refund.
     /// </summary>
-    void RoundPayout(NetUserId player, int amount, int after, string? job, bool objective);
+    void TokenRefunded(NetUserId player, string token, int price, int after);
 
     /// <summary>
-    ///     Sends the round-end list collected by <see cref="RoundPayout"/> and starts over. Nothing if nobody was paid.
+    ///     Round-end pay (shift and objectives), one line per player, after RoundCoinsSystem paid it. A payout
+    ///     without <see cref="RoundPayouts.Payout.After"/> wasn't paid and is marked so. Nothing if the list is empty.
     /// </summary>
-    void RoundPayoutsDone(int roundId);
+    void RoundPayoutsDone(int roundId, IReadOnlyList<RoundPayouts.Payout> payouts);
 
     #endregion
 

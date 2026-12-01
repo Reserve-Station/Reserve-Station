@@ -56,33 +56,44 @@ public sealed class CoinLogTest
         var antag = new NetUserId(Guid.NewGuid());
         var payouts = new RoundPayouts();
 
-        payouts.Add(captain, 50, 150, "Капитан", objective: false);
-        payouts.Add(antag, 30, 30, null, objective: true);
-        payouts.Add(captain, 30, 180, null, objective: true);
-        payouts.Add(antag, 0, 30, "Ассистент", objective: false); // Nothing paid: no shift part
+        payouts.Add(antag, 30, objective: true);
+        payouts.Add(captain, 50, objective: false, "Капитан", "ckey");
+        payouts.Add(captain, 30, objective: true);
+        payouts.Add(antag, 0, objective: false, "Ассистент"); // Nothing earned: no shift part, no job
 
         var list = payouts.Take();
         Assert.That(list.Select(p => p.Player), Is.EqualTo(new[] { captain, antag })); // Biggest total first
 
-        var first = list[0].Payout;
-        Assert.That((first.Shift, first.Objectives, first.Total, first.Before, first.After, first.Job), Is.EqualTo((50, 30, 80, 100, 180, "Капитан")));
+        var first = list[0];
+        Assert.That((first.Shift, first.Objectives, first.Total, first.Job, first.Name), Is.EqualTo((50, 30, 80, "Капитан", "ckey")));
 
-        var second = list[1].Payout;
-        Assert.That((second.Shift, second.Objectives, second.Before, second.After, second.Job), Is.EqualTo((0, 30, 0, 30, (string?) null)));
+        var second = list[1];
+        Assert.That((second.Shift, second.Objectives), Is.EqualTo((0, 30)));
+        Assert.That(second.Job, Is.Null);
 
         Assert.That(payouts.Take(), Is.Empty); // Starts over
     }
 
     [Test]
-    public void RoundPayoutsKeepTheFirstBalanceWhicheverIsPaidFirst()
+    public void RoundPayoutsTakeTheJobFromShiftPayOnly()
     {
         var player = new NetUserId(Guid.NewGuid());
         var payouts = new RoundPayouts();
 
-        payouts.Add(player, 30, 130, null, objective: true);
-        payouts.Add(player, 50, 180, "Ассистент", objective: false, name: "ckey"); // Online by now
+        payouts.Add(player, 30, objective: true, "Не работа");
+        payouts.Add(player, 50, objective: false, "Ассистент", "ckey"); // Online by now
 
-        var payout = payouts.Take().Single().Payout;
-        Assert.That((payout.Before, payout.After, payout.Job, payout.Name), Is.EqualTo((100, 180, "Ассистент", "ckey")));
+        var payout = payouts.Take().Single();
+        Assert.That((payout.Job, payout.Name), Is.EqualTo(("Ассистент", "ckey")));
+    }
+
+    [Test]
+    public void RoundPayoutBalanceIsKnownOnlyOncePaid()
+    {
+        var payout = new RoundPayouts.Payout(new NetUserId(Guid.NewGuid())) { Shift = 50, Objectives = 30 };
+        Assert.That((payout.Before, payout.After), Is.EqualTo(((int?) null, (int?) null))); // Not paid (yet)
+
+        payout.After = 180;
+        Assert.That(payout.Before, Is.EqualTo(100));
     }
 }

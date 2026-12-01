@@ -76,12 +76,15 @@ admin-guard-coin-remove = admin: take
 admin-guard-coin-set = admin: set balance
 admin-guard-coin-transfer = transfer
 admin-guard-coin-token = purchase
+admin-guard-coin-token-refund = purchase failed: refund
 admin-guard-coin-round = round #{ $round } results
 admin-guard-coin-round-players = { $count } { $count ->
     [one] player
    *[other] players
 }
 admin-guard-coin-round-total = total { $total }
+admin-guard-coin-round-unpaid = ⚠️ { $count } not paid
+admin-guard-coin-round-failed = not paid
 admin-guard-coin-round-shift = 💼 shift { $amount }
 admin-guard-coin-round-shift-job = 💼 shift ({ $job }) { $amount }
 admin-guard-coin-round-objectives = 🎯 objectives { $amount }
