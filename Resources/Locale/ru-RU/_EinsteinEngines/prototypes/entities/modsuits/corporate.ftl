@@ -22,13 +22,13 @@ ent-ClothingModsuitTrainerFilled = { ent-ClothingModsuitTrainer }
     .desc = { ent-ClothingModsuitTrainer.desc }
     .suffix = Заполненный
 
-ent-ClothingModsuitGauntletsTrainer = { ent-ClothingModsuitGauntletsCorporate }
+ent-ClothingModsuitGauntletsTrainer = рукавицы модсьюта карьерного тренера NanoTrasen
     .desc = { ent-ClothingModsuitGauntletsCorporate.desc }
-ent-ClothingModsuitHelmetTrainer = { ent-ClothingModsuitHelmetCorporate }
+ent-ClothingModsuitHelmetTrainer = шлем модсьюта карьерного тренера NanoTrasen
     .desc = { ent-ClothingModsuitHelmetCorporate.desc }
-ent-ClothingModsuitChestplateTrainer = { ent-ClothingModsuitChestplateCorporate }
+ent-ClothingModsuitChestplateTrainer = нагрудный щиток модсьюта карьерного тренера NanoTrasen
     .desc = { ent-ClothingModsuitChestplateCorporate.desc }
-ent-ClothingModsuitBootsTrainer = { ent-ClothingModsuitBootsCorporate }
+ent-ClothingModsuitBootsTrainer = ботинки модсьюта карьерного тренера NanoTrasen
     .desc = { ent-ClothingModsuitBootsCorporate.desc }
 ent-SuitStorageTrainer = { ent-SuitStorageBase }
     .suffix = Модсьют карьерного тренера NanoTrasen
