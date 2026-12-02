@@ -40,3 +40,4 @@ research-technology-cloning = Биологическая реконструкц�
 research-technology-service-energy-chem = Органический электросинтез
 
 research-technology-xeno-compatibility = Ксеносовместимость
+research-technology-security-cyborg = Технологии боргов службы безопасности
