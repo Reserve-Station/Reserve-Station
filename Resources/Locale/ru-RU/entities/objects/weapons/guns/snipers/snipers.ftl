@@ -9,7 +9,7 @@ ent-WeaponSniperHristov = Христов
     .desc = Портативная крупнокалиберная снайперская винтовка. Стреляет мощными бронебойными патронами, калибра .60 крупнокалиберный.
     .suffix = Оружие, Винтовка
 
-ent-WeaponPistolFlintlock = кремниевый пистолет
+ent-WeaponPistolFlintlock = кремнёвый пистолет
     .desc = Спутник пирата. Яррр! Использует патроны калибра .45.
     .suffix = Оружие, Пистолет, Винтовка, Пират
 ent-WeaponPistolFlintlockEmpty = { ent-WeaponPistolFlintlock }

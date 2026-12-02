@@ -60,5 +60,5 @@ highlights-psychologist = Психолог, Психология
 
 # Silicon
 highlights-personal-ai = Персоналный ИИ, "пИИ"
-highlights-cyborg = Киборг, Кремниевый, Борг
-highlights-station-ai = Станционный ИИ, Кремниевый, "ИИ", "сИИ"
+highlights-cyborg = Борг, Синтет
+highlights-station-ai = Станционный ИИ, Синтет, "ИИ", "сИИ"

@@ -282,7 +282,7 @@ uplink-smugglers-satchel-desc = Прочная сумка, который мож
 # Disruption
 
 uplink-syndicate-weapon-module-advanced-name = Продвинутый оружейный модуль
-uplink-syndicate-weapon-module-advanced-desc = Улучшает киборга энергетическим мечом и пистолетом Анаконда
+uplink-syndicate-weapon-module-advanced-desc = Улучшает борга энергетическим мечом и пистолетом Анаконда
 
 # Martial Arts
 

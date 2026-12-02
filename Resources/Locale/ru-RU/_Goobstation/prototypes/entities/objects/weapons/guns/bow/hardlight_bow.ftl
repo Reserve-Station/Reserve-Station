@@ -10,5 +10,5 @@ selectable-ammo-hardlight-arrow-freeze-desc = Ледяная стрела из �
 selectable-ammo-hardlight-arrow-explosive-desc = Взрывная стрела из твёрдого света. Создаёт слабый взрыв при попадании.
 selectable-ammo-hardlight-arrow-xray-desc = Рентгеновская стрела из твёрдого света. Наносит меньше урона. Пробивает что угодно.
 selectable-ammo-hardlight-arrow-bee-desc = Пчелиная стрела из твёрдого света. Призывает злых пчёл при попадании в любое живое существо, кроме самих пчёл.
-selectable-ammo-hardlight-arrow-ion-desc = Ионная стрела из твёрдого света. Наносит огромный урон силиконам и вызывает небольшой ЭМИ в области попадания.
+selectable-ammo-hardlight-arrow-ion-desc = Ионная стрела из твёрдого света. Наносит огромный урон синтетам и вызывает небольшой ЭМИ в области попадания.
 # Reserve edit end
