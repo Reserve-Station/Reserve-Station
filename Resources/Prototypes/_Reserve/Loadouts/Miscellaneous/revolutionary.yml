@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Head revolutionaries start as ordinary crew - keep these mundane, at most an in-joke.
+
+- type: roleLoadout
+  id: AntagHeadRev
+  groups:
+  - TrinketsHeadRev
+
+- type: loadoutGroup
+  id: TrinketsHeadRev
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - FigurineGreytiderHeadRev
+  - CrayonRedHeadRev
+  - HeadBandRedHeadRev
+  - ScarfStripedRedHeadRev
+  - PosterRolledRevolt
+  - PaperManifestoHeadRev
+  - BookAntagHeadRevBargaining
+  - NewspaperGuideHeadRev
+  - TowelHeadRev
+
+- type: loadout
+  id: FigurineGreytiderHeadRev
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - ToyFigurineGreytider
+  groupBy: "plushies"
+
+- type: loadout
+  id: CrayonRedHeadRev
+  storage:
+    back:
+    - CrayonRed
+  groupBy: "cards"
+
+- type: loadout
+  id: HeadBandRedHeadRev
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - ClothingHeadBandRed
+  groupBy: "hats"
+
+- type: loadout
+  id: ScarfStripedRedHeadRev
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - ClothingNeckScarfStripedRed
+
+- type: entity
+  parent: BaseItem
+  id: PosterRolledRevolt
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/posters.rsi
+    state: rolled_contraband
+  - type: Item
+    size: Small
+
+- type: loadout
+  id: PosterRolledRevolt
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 45h
+  storage:
+    back:
+    - PosterRolledRevolt
+  groupBy: "misc"
+
+- type: entity
+  parent: Paper
+  id: PaperManifestoHeadRev
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: pamphlet
+    # Kept so PaperVisuals has layers to toggle; the pamphlet sprite has no writing overlay of its own.
+    - state: pamphlet
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: doc-text-manifesto-head-rev
+
+- type: loadout
+  id: PaperManifestoHeadRev
+  storage:
+    back:
+    - PaperManifestoHeadRev
+  groupBy: "folders"
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorHeadRev
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#b01818"
+    - state: iconstripe
+      color: "#f0c040"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#b01818"
+      right:
+      - state: inhand-right
+        color: "#b01818"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#b01818"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#b01818"
+      belt:
+      - state: equipped-BELT
+        color: "#b01818"
+  - type: Fiber
+    fiberColor: fibers-red
+
+- type: loadout
+  id: TowelHeadRev
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorHeadRev
+  groupBy: "towels"
+
+# endregion

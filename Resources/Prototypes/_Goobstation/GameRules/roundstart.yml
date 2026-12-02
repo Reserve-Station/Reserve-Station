@@ -35,6 +35,8 @@
     agentName: changeling-roundend-name
     definitions:
     - prefRoles: [ Changeling ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagChangeling
       max: 4
       playerRatio: 12
       chaosScore: 200
@@ -77,6 +79,8 @@
       lateJoinAdditional: true
       mindRoles:
       - MindRoleTraitor
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagCorporateAgent
   - type: CorporateAgentRule
 
 - type: entity
@@ -99,6 +103,8 @@
       lateJoinAdditional: true
       mindRoles:
       - MindRoleTraitor
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagTraitor
 
 - type: entity
   parent: Changeling
@@ -111,6 +117,8 @@
     agentName: changeling-roundend-name
     definitions:
     - prefRoles: [ Changeling ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagChangeling
       max: 2
       playerRatio: 15
       blacklist:
@@ -136,6 +144,8 @@
       spawnerPrototype: SpawnPointNukeopsCommander
       playerRatio: 15
       startingGear: SyndicateCommanderGearFull
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagNukeopsCommander
       unequipOldGear: true
       components:
       - type: NukeOperative
@@ -153,6 +163,8 @@
       spawnerPrototype: SpawnPointNukeopsMedic
       playerRatio: 15
       startingGear: SyndicateOperativeMedicFull
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagNukeopsMedic
       unequipOldGear: true
       components:
       - type: NukeOperative
@@ -173,6 +185,8 @@
       max: 10
       playerRatio: 20
       startingGear: SyndicateOperativeGearFull
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagNukeops
       unequipOldGear: true
       components:
       - type: NukeOperative
@@ -197,6 +211,8 @@
     selectionTime: IntraPlayerSpawn
     definitions:
     - prefRoles: [ HeadRev ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagHeadRev
       max: 1
       playerRatio: 20
       blacklist:
@@ -250,6 +266,8 @@
         sound: /Audio/Announcements/bloblarm.ogg
       mindRoles:
       - MindRoleBlob
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagBlob
 
 - type: entity
   id: BlobSpawn
@@ -300,6 +318,7 @@
       startingGear: SyndicateCommanderGearFullHonkops
       chaosScore: 300
       roleLoadout:
+      - AntagNukeopsCommander  # Reserve edit: Antag loadouts
       - RoleSurvivalNukieHonkops
       components:
       - type: SleepEmitSound
@@ -322,6 +341,7 @@
       startingGear: SyndicateOperativeMedicFullHonkops
       chaosScore: 300
       roleLoadout:
+      - AntagNukeopsMedic  # Reserve edit: Antag loadouts
       - RoleSurvivalNukieHonkops
       components:
       - type: SleepEmitSound
@@ -348,6 +368,7 @@
       startingGear: SyndicateOperativeGearFullHonkops
       chaosScore: 300
       roleLoadout:
+      - AntagNukeops  # Reserve edit: Antag loadouts
       - RoleSurvivalNukieHonkops
       components:
       - type: SleepEmitSound
@@ -422,6 +443,8 @@
       mindRoles:
       - DevilMindRole
       startingGear: DevilStartingGear
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagDevil
   - type: Tag
     tags:
     - RoundstartAntag
@@ -443,6 +466,8 @@
       allowNonHumans: true
       multiAntagSetting: NotExclusive
       startingGear: ThiefGear
+      roleLoadout:
+      - AntagThief
       components:
       - type: Pacified
       - type: Thieving

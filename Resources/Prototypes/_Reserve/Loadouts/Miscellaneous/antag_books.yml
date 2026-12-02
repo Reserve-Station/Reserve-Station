@@ -1,0 +1,1068 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# In-universe items that open the matching antag guidebook page when used.
+# Not every guide has to be a book: pamphlets, newspapers, scrolls, rolled-up posters, PDA cartridges, data disks.
+# Titles are disguised as ordinary items, but anyone examining one still gets the guidebook help verb -
+# carrying one is the player's own risk.
+
+- type: entity
+  abstract: true
+  parent: BaseGuidebook
+  id: BaseAntagGuidebook
+
+# Plain items with no other function - only GuideHelp.
+# Guide cartridges look and store like real PDA cartridges, but have no Cartridge component, so they can't be installed.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseAntagGuideItem
+  components:
+  - type: Item
+    size: Small
+  - type: GuideHelp
+    openOnActivation: true
+    guides:
+    - SS14
+
+# region Syndicate
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagSyndicateHandbook
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2b2b2b"
+    - state: decor_wingette
+      color: "#940000"
+    - state: icon_briefcase
+      color: "#c23030"
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: loadout
+  id: BookAntagSyndicateHandbook
+  storage:
+    back:
+    - BookAntagSyndicateHandbook
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagDonkCatalogue
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#c23030"
+    - state: decor_bottom
+      color: "#f0c040"
+    - state: icon_text
+      color: "#f0c040"
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: loadout
+  id: BookAntagDonkCatalogue
+  storage:
+    back:
+    - BookAntagDonkCatalogue
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: NewspaperGuideSyndicate
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: newspaper
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: loadout
+  id: NewspaperGuideSyndicate
+  storage:
+    back:
+    - NewspaperGuideSyndicate
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: [ BasePDACartridge, BaseAntagGuideItem ]
+  id: CartridgeGuideSyndicate
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-s
+  - type: GuideHelp
+    guides:
+    - Traitors
+
+- type: loadout
+  id: CartridgeGuideSyndicate
+  storage:
+    back:
+    - CartridgeGuideSyndicate
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Nuclear Operative
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagNukeopsManual
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#3a3a3a"
+    - state: decor_spine
+      color: "#940000"
+    - state: icon_nuclear
+      color: "#e0c341"
+  - type: GuideHelp
+    guides:
+    - NuclearOperatives
+
+- type: loadout
+  id: BookAntagNukeopsManual
+  storage:
+    back:
+    - BookAntagNukeopsManual
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PosterRolledGuideNukeops
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/posters.rsi
+    state: rolled_contraband
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - NuclearOperatives
+
+- type: loadout
+  id: PosterRolledGuideNukeops
+  storage:
+    back:
+    - PosterRolledGuideNukeops
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Thief
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagThiefAcquisition
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#1e1e1e"
+    - state: decor_diagonal
+      color: "#555555"
+    - state: icon_magnifier
+      color: "#aaaaaa"
+  - type: GuideHelp
+    guides:
+    - Thieves
+
+- type: loadout
+  id: BookAntagThiefAcquisition
+  storage:
+    back:
+    - BookAntagThiefAcquisition
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagThiefRegister
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#6b5a3a"
+    - state: icon_question
+      color: "#d9c9a0"
+  - type: GuideHelp
+    guides:
+    - Thieves
+
+- type: loadout
+  id: BookAntagThiefRegister
+  storage:
+    back:
+    - BookAntagThiefRegister
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PamphletGuideThief
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: pamphlet
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Thieves
+
+- type: loadout
+  id: PamphletGuideThief
+  storage:
+    back:
+    - PamphletGuideThief
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Wizard
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagWizardBeginner
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#304094"
+    - state: decor_wingette
+      color: "#881bc1"
+    - state: icon_magic
+      color: "#f0c040"
+  - type: GuideHelp
+    guides:
+    - Wizard
+
+- type: loadout
+  id: BookAntagWizardBeginner
+  storage:
+    back:
+    - BookAntagWizardBeginner
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagWizardAdvanced
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#881bc1"
+    - state: decor_wingette_circle
+      color: "#f0c040"
+    - state: icon_magic_fireball
+      color: "#ff8a3d"
+  - type: GuideHelp
+    guides:
+    - WizardSpells
+
+- type: loadout
+  id: BookAntagWizardAdvanced
+  storage:
+    back:
+    - BookAntagWizardAdvanced
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: ScrollGuideWizard
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Wizard/Objects/scroll.rsi
+    state: scroll2
+    color: "#f0d890"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Wizard
+
+- type: loadout
+  id: ScrollGuideWizard
+  storage:
+    back:
+    - ScrollGuideWizard
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Corporate Agent
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagCorporateCompliance
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2a4a8a"
+    - state: decor_wingette
+      color: "#c9a227"
+    - state: icon_letter_N
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - CorporateAgents
+
+- type: loadout
+  id: BookAntagCorporateCompliance
+  storage:
+    back:
+    - BookAntagCorporateCompliance
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: [ BasePDACartridge, BaseAntagGuideItem ]
+  id: CartridgeGuideCorporateAgent
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-h
+  - type: GuideHelp
+    guides:
+    - CorporateAgents
+
+- type: loadout
+  id: CartridgeGuideCorporateAgent
+  storage:
+    back:
+    - CartridgeGuideCorporateAgent
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Blob
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagBlobRemedies
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#6a8f3a"
+    - state: icon_medical_cross
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Blob
+
+- type: loadout
+  id: BookAntagBlobRemedies
+  storage:
+    back:
+    - BookAntagBlobRemedies
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: DiskGuideBlob
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    layers:
+    - state: datadisk_base
+      color: "#7fbf5a"
+    - state: datadisk_label
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - CD  # Fits wherever other disks do: CD cases, CD racks, folders.
+  - type: GuideHelp
+    guides:
+    - Blob
+
+- type: loadout
+  id: DiskGuideBlob
+  storage:
+    back:
+    - DiskGuideBlob
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Devil
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagDevilContracts
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#5a0000"
+    - state: decor_wingette
+      color: "#c9a227"
+    - state: icon_law
+      color: "#c9a227"
+  - type: GuideHelp
+    guides:
+    - Devil
+
+- type: loadout
+  id: BookAntagDevilContracts
+  storage:
+    back:
+    - BookAntagDevilContracts
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagDevilFinePrint
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#3b0f0f"
+    - state: icon_text2
+      color: "#c23030"
+  - type: GuideHelp
+    guides:
+    - DevilClauses
+
+- type: loadout
+  id: BookAntagDevilFinePrint
+  storage:
+    back:
+    - BookAntagDevilFinePrint
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagDevilShadowCodex
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1a0a0a"
+    - state: decor_wingette
+      color: "#8b0000"
+    - state: icon_pentagramm
+      color: "#c23030"
+    - state: overlay_blood
+  - type: GuideHelp
+    guides:
+    - Devil
+
+- type: loadout
+  id: BookAntagDevilShadowCodex
+  storage:
+    back:
+    - BookAntagDevilShadowCodex
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: ScrollGuideDevil
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Wizard/Objects/scroll.rsi
+    state: scroll2
+    color: "#d8a0a0"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Devil
+
+- type: loadout
+  id: ScrollGuideDevil
+  storage:
+    back:
+    - ScrollGuideDevil
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Changeling
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagChangelingSelf
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#8f7a5a"
+    - state: icon_question
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Changelings
+
+- type: loadout
+  id: BookAntagChangelingSelf
+  storage:
+    back:
+    - BookAntagChangelingSelf
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagChangelingAdaptation
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3a6b4a"
+    - state: decor_spine
+      color: "#a0c8a0"
+    - state: icon_dna
+      color: "#a0e0a0"
+  - type: GuideHelp
+    guides:
+    - ChangelingsAbilities
+
+- type: loadout
+  id: BookAntagChangelingAdaptation
+  storage:
+    back:
+    - BookAntagChangelingAdaptation
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PamphletGuideChangeling
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: pamphlet
+    color: "#d8e8d0"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Changelings
+
+- type: loadout
+  id: PamphletGuideChangeling
+  storage:
+    back:
+    - PamphletGuideChangeling
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Heretic
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagHereticDreams
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#2b2340"
+    - state: icon_eye
+      color: "#c9a227"
+  - type: GuideHelp
+    guides:
+    - Heretics
+
+- type: loadout
+  id: BookAntagHereticDreams
+  storage:
+    back:
+    - BookAntagHereticDreams
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: NewspaperGuideHeretic
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: newspaper
+    color: "#c8c0e0"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Heretics
+
+- type: loadout
+  id: NewspaperGuideHeretic
+  storage:
+    back:
+    - NewspaperGuideHeretic
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Head Revolutionary
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagHeadRevBargaining
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#a01010"
+    - state: decor_bottom
+      color: "#f0c040"
+    - state: icon_manifesto
+      color: "#f0c040"
+  - type: GuideHelp
+    guides:
+    - Revolutionaries
+
+- type: loadout
+  id: BookAntagHeadRevBargaining
+  storage:
+    back:
+    - BookAntagHeadRevBargaining
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: NewspaperGuideHeadRev
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: newspaper
+    color: "#f0c8c8"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Revolutionaries
+
+- type: loadout
+  id: NewspaperGuideHeadRev
+  storage:
+    back:
+    - NewspaperGuideHeadRev
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Vampire
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagVampireNightShift
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#1a1a2a"
+    - state: decor_wingette
+      color: "#6b0f1a"
+    - state: icon_time
+      color: "#c23030"
+  - type: GuideHelp
+    guides:
+    - Vampire
+
+- type: loadout
+  id: BookAntagVampireNightShift
+  storage:
+    back:
+    - BookAntagVampireNightShift
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagVampireFamilies
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#4a0a14"
+    - state: icon_tree
+      color: "#c9a227"
+  - type: GuideHelp
+    guides:
+    - VampireClasses
+
+- type: loadout
+  id: BookAntagVampireFamilies
+  storage:
+    back:
+    - BookAntagVampireFamilies
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagVampireMyths
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#6b0f1a"
+    - state: icon_skull
+      color: "#e0e0e0"
+  - type: GuideHelp
+    guides:
+    - VampireCounterplay
+
+- type: loadout
+  id: BookAntagVampireMyths
+  storage:
+    back:
+    - BookAntagVampireMyths
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: ScrollGuideVampire
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Wizard/Objects/scroll.rsi
+    state: scroll2
+    color: "#c06070"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - VampireProgression
+
+- type: loadout
+  id: ScrollGuideVampire
+  storage:
+    back:
+    - ScrollGuideVampire
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Cosmic Cultist
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagCosmicStargazing
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#1a1440"
+    - state: decor_wingette_circle
+      color: "#b48cff"
+    - state: icon_stars
+      color: "#b48cff"
+  - type: GuideHelp
+    guides:
+    - CosmicCult
+
+- type: loadout
+  id: BookAntagCosmicStargazing
+  storage:
+    back:
+    - BookAntagCosmicStargazing
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagCosmicMonuments
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#2a2050"
+    - state: icon_temple
+      color: "#b48cff"
+  - type: GuideHelp
+    guides:
+    - CosmicCultMonument
+
+- type: loadout
+  id: BookAntagCosmicMonuments
+  storage:
+    back:
+    - BookAntagCosmicMonuments
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: DiskGuideCosmicCultist
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    layers:
+    - state: datadisk_base
+      color: "#8a6bff"
+    - state: datadisk_label
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - CD  # Fits wherever other disks do: CD cases, CD racks, folders.
+  - type: GuideHelp
+    guides:
+    - CosmicCult
+
+- type: loadout
+  id: DiskGuideCosmicCultist
+  storage:
+    back:
+    - DiskGuideCosmicCultist
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Shadowling
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagShadowlingLight
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#111111"
+    - state: icon_eye
+      color: "#444444"
+  - type: GuideHelp
+    guides:
+    - Shadowlings
+
+- type: loadout
+  id: BookAntagShadowlingLight
+  storage:
+    back:
+    - BookAntagShadowlingLight
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PamphletGuideShadowling
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: pamphlet
+    color: "#a0a0a0"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - Shadowlings
+
+- type: loadout
+  id: PamphletGuideShadowling
+  storage:
+    back:
+    - PamphletGuideShadowling
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Conspirator
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagConspiratorSocieties
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2b2b2b"
+    - state: decor_wingette
+      color: "#c9a227"
+    - state: icon_eye
+      color: "#c9a227"
+  - type: GuideHelp
+    guides:
+    - Conspirators
+
+- type: loadout
+  id: BookAntagConspiratorSocieties
+  storage:
+    back:
+    - BookAntagConspiratorSocieties
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: [ BasePDACartridge, BaseAntagGuideItem ]
+  id: CartridgeGuideConspirator
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-eye
+  - type: GuideHelp
+    guides:
+    - Conspirators
+
+- type: loadout
+  id: CartridgeGuideConspirator
+  storage:
+    back:
+    - CartridgeGuideConspirator
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Blood Brother
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagBloodBrotherFriendship
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#7a1010"
+    - state: icon_text
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - BloodBrothers
+
+- type: loadout
+  id: BookAntagBloodBrotherFriendship
+  storage:
+    back:
+    - BookAntagBloodBrotherFriendship
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PosterRolledGuideBloodBrother
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/posters.rsi
+    state: rolled_legit
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - BloodBrothers
+
+- type: loadout
+  id: PosterRolledGuideBloodBrother
+  storage:
+    back:
+    - PosterRolledGuideBloodBrother
+  groupBy: "guidebooks"
+
+# endregion
+
+# region Evil bookshelf
+
+# Everything above that a bookshelf accepts, i.e. all of it except the cartridges and data disks.
+- type: entityTable
+  id: RandomAntagGuidebookTable
+  table: !type:GroupSelector
+    children:
+    - id: BookAntagSyndicateHandbook
+    - id: BookAntagDonkCatalogue
+    - id: NewspaperGuideSyndicate
+    - id: BookAntagNukeopsManual
+    - id: PosterRolledGuideNukeops
+    - id: BookAntagThiefAcquisition
+    - id: BookAntagThiefRegister
+    - id: PamphletGuideThief
+    - id: BookAntagWizardBeginner
+    - id: BookAntagWizardAdvanced
+    - id: ScrollGuideWizard
+    - id: BookAntagCorporateCompliance
+    - id: BookAntagBlobRemedies
+    - id: BookAntagDevilContracts
+    - id: BookAntagDevilFinePrint
+    - id: BookAntagDevilShadowCodex
+    - id: ScrollGuideDevil
+    - id: BookAntagChangelingSelf
+    - id: BookAntagChangelingAdaptation
+    - id: PamphletGuideChangeling
+    - id: BookAntagHereticDreams
+    - id: NewspaperGuideHeretic
+    - id: BookAntagHeadRevBargaining
+    - id: NewspaperGuideHeadRev
+    - id: BookAntagVampireNightShift
+    - id: BookAntagVampireFamilies
+    - id: BookAntagVampireMyths
+    - id: ScrollGuideVampire
+    - id: BookAntagCosmicStargazing
+    - id: BookAntagCosmicMonuments
+    - id: BookAntagShadowlingLight
+    - id: PamphletGuideShadowling
+    - id: BookAntagConspiratorSocieties
+    - id: BookAntagBloodBrotherFriendship
+    - id: PosterRolledGuideBloodBrother
+
+- type: entity
+  parent: Bookshelf
+  id: BookshelfEvilFilled
+  components:
+  - type: Sprite
+    color: "#a06a6a"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        rolls: !type:RangeNumberSelector
+          range: 5, 12
+        tableId: RandomAntagGuidebookTable
+
+# Weights add up to 100 outside of Halloween, so they read as percentages.
+# migration.yml replaces every mapped BookshelfFilled with this.
+- type: entity
+  parent: MarkerBase
+  id: RandomBookshelf
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Structures/Furniture/bookshelf.rsi
+      state: base
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: BookshelfFilled
+        weight: 90
+      - id: Bookshelf
+        weight: 9
+      - id: BookshelfEvilFilled
+        weight: 1
+      # - id: BookshelfEvilFilled  # Reserve edit: Halloween on Reserve  # Uncomment on Halloween
+      #   weight: 16  # Makes evil bookshelves ~15%
+
+# endregion

@@ -20,6 +20,8 @@
   - type: AntagSelection
     definitions:
     - prefRoles: [ CosmicAntagCultist ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagCosmicAntagCultist
       min: 2
       max: 6
       playerRatio: 10

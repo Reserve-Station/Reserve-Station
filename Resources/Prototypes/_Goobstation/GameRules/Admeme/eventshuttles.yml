@@ -157,6 +157,7 @@
       pickPlayer: false
       startingGear: ContractorGear
       roleLoadout:
+      - AntagTraitor  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       mindRoles:
       - MindRoleContractor

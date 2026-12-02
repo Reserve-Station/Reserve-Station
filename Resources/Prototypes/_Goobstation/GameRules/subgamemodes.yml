@@ -18,3 +18,5 @@
       lateJoinAdditional: true
       mindRoles:
       - MindRoleTraitor
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagTraitor
