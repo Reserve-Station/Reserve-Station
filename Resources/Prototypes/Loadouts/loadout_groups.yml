@@ -91,6 +91,7 @@
   - CigarGoldCase
   - Vape
   - SmokingPipe
+  - FlippoLighter
   - LighterGold
   # Reserve edit end: Better trinket loadout
   # GoobStation Start
@@ -146,6 +147,21 @@
   - FoodSnackLollypopOrchiDea
   - TowelColorBorgNT
   - TowelColorRoboticist
+  - TowelColorAtmosphericTechnician
+  - TowelColorVirologist
+  - TowelColorParamedic
+  - TowelColorChemist
+  - TowelColorBrigmedic
+  - TowelColorPsychologist
+  - TowelColorBoxer
+  - TowelColorLibrarian
+  - TowelColorMusician
+  - TowelColorReporter
+  - TowelColorRadioHost
+  - TowelColorZookeeper
+  - TowelColorBotanist
+  - TowelColorBotanistAdvanced
+  - TowelColorJanitor
   - TowelColorNT
   - TowelColorCaptain
   - TowelColorCentcom
@@ -288,6 +304,15 @@
   minLimit: 0
   loadouts:
   - LizardPlushieCaptain
+  # Reserve edit start: Better trinket loadout
+  - BookJobCommand
+  - BoxFolderBlueCaptainsThoughts
+  - PlushieHampterCaptain
+  - CdDiskCapTrainingCaptain
+  - PlushieNazrinNyaCaptain
+  - TowelColorCaptainJob
+  - RingSignetGoldenCaptain
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: HoPHead
@@ -338,6 +363,11 @@
   minLimit: 0
   loadouts:
   - LizardPlushieHeadOfPersonnel
+  # Reserve edit start: Better trinket loadout
+  - BookJobCommand
+  - BoxFolderBlueHoP
+  - RubberStampGoldenHoP
+  # Reserve edit end: Better trinket loadout
 
 # Civilian
 - type: loadoutGroup
@@ -424,6 +454,15 @@
   minLimit: 0
   loadouts:
   - LizardPlushiePassenger
+  # Reserve edit start: Better trinket loadout
+  - BookHowToSurvive
+  - BookTheBookOfControl
+  - BookSpaceEncyclopedia
+  - BookJobRadio
+  - BookJobWriting
+  - BookJobPainting
+  - BookJobSpecies
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: BartenderHead
@@ -458,6 +497,12 @@
   loadouts:
   - LizardPlushieBartender
   - BartenderGoldenShaker
+  # Reserve edit start: Better trinket loadout
+  - BookBartendersManual
+  - DrinkBeerBottleFullOfHolding
+  - Rag
+  - RagGold
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ServiceWorkerJobTrinkets
@@ -465,6 +510,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieServiceWorker
+  - BookJobService  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: ChefHead
@@ -503,6 +549,14 @@
   minLimit: 0
   loadouts:
   - LizardPlushieChef
+  # Reserve edit start: Better trinket loadout
+  - BookHowToCookForFortySpaceman
+  - FoodCheeseSliceOld
+  - PlushieLouieChef
+  - VinylDiskPizzaChef
+  - VinylDiskLunchChef
+  - UtensilSetGold
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: LibrarianJumpsuit
@@ -520,6 +574,18 @@
   minLimit: 0
   loadouts:
   - LizardPlushieLibrarian
+  # Reserve edit start: Better trinket loadout
+  - BookJobWriting
+  - QuillLibrarian
+  - DrinkMugLibrarian
+  - PlushieLamp
+  - SignLibraryHandheld
+  - d6DiceLeatherboundLibrarian
+  - TowelColorLibrarianJob
+  - BookOverdueNotices
+  - RubberStampLibrarian
+  - RingSignetLibrarian
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: LawyerJumpsuit
@@ -550,6 +616,15 @@
   minLimit: 0
   loadouts:
   - LizardPlushieLawyer
+  # Reserve edit start: Better trinket loadout
+  - BookJobLegal
+  - LuxuryPenLawyer
+  - PaperLawyerBusinessCards
+  - SignLawHandheld
+  - CdDiskHeisenbeeTrialLawyer
+  - BookPrecedentsVolumeFour
+  - RingSignetLawyer
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ChaplainHead
@@ -602,6 +677,11 @@
   minLimit: 0
   loadouts:
   - LizardPlushieChaplain
+  # Reserve edit start: Better trinket loadout
+  - BookJobChaplain
+  - PlushieTheHolyCrusaderChaplain
+  - VinylDiskGraveyardChaplain
+  # Reserve edit end: Better trinket loadout
 
 # Goobstation - redundant due to chaplains spawning with a bluespace scripture beacon
 #- type: loadoutGroup
@@ -658,6 +738,10 @@
   loadouts:
   - LizardPlushieJanitor
   - JanitorGoldenPlunger
+  # Reserve edit start: Better trinket loadout
+  - BookHowToKeepStationClean
+  - TowelColorJanitorJob
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: BotanistHead
@@ -702,6 +786,16 @@
   minLimit: 0
   loadouts:
   - LizardPlushieBotanist
+  # Reserve edit start: Better trinket loadout
+  - BookLeafLoversSecret
+  - TowelColorBotanistJob
+  - VinylDiskSpaceGardenerBotanist
+  - VinylDiskFlowerDuetBotanist
+  - TowelColorBotanistAdvancedJob
+  - TomatoRing
+  - PlushiePumpkinBotanist
+  - PlushieCeteraiOrchiDeaBotanist
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ClownHead
@@ -762,9 +856,22 @@
   id: ClownJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieClown
   - FlowerWaterClown
+  # Reserve edit start: Better trinket loadout
+  - BookJobService
+  - DrinkEggCanClown
+  - TrashBananaPeelClown
+  - WhoopieCushionClown
+  - PlasticBananaClown
+  - CrazyGlueClown
+  - RubberChickenClown
+  - FoodBurgerClown
+  - VinylDiskBananaClown
+  - FoodFrozenSnowconeClown
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: MimeHead
@@ -832,8 +939,26 @@
   id: MimeJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieMime
+  # Reserve edit start: Better trinket loadout
+  - BookJobPainting
+  - DrinkNothingCanMime
+  - TrashMimanaPeelMime
+  - CrayonMime
+  - MimeRingMime
+  - ButtonRedBigMime
+  - CrayonMimeBig
+  - FoodBurgerMime
+  - FoodFrozenSnowconeMime
+  - FoodTartMime
+  - TowelColorMimeJob
+  - CdDiskSilenceMime
+  - VinylDiskSilenceMime
+  - BoxAdvMimeryMime
+  - PlushieCeteraiOrchiDeaMime
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: MusicianJumpsuit
@@ -891,6 +1016,12 @@
   minLimit: 0
   loadouts:
   - LizardPlushieMusician
+  # Reserve edit start: Better trinket loadout
+  - BookJobService
+  - TowelColorMusicianJob
+  - d6DiceCarpskinMusician
+  - BoxFolderBlackMusicNotebook
+  # Reserve edit end: Better trinket loadout
 
 # Cargo
 - type: loadoutGroup
@@ -942,6 +1073,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieQuartermaster
+  - BookJobCargo  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: CargoTechnicianHead
@@ -1000,6 +1132,13 @@
   minLimit: 0
   loadouts:
   - LizardPlushieCargoTechnician
+  # Reserve edit start: Better trinket loadout
+  - BookJobCargo
+  - BoxEnvelope
+  - RubberStampCargoTechnician
+  - PlushieBoggleCargoTechnician
+  - PlushieThronglerCargoTechnician
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: SalvageSpecialistBackpack
@@ -1030,6 +1169,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieSalvageSpecialist
+  - BookHowToRockAndStone  # Reserve edit: Better trinket loadout
 
 # Engineering
 - type: loadoutGroup
@@ -1083,6 +1223,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieChiefEngineer
+  - BookJobSupermatter  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: TechnicalAssistantJumpsuit
@@ -1098,6 +1239,10 @@
   minLimit: 0
   loadouts:
   - LizardPlushieTechnicalAssistant
+  # Reserve edit start: Better trinket loadout
+  - BookJobAtmospherics
+  - BookJobSupermatter
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: StationEngineerHead
@@ -1158,6 +1303,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieStationEngineer
+  - BookEngineersHandbook  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: AtmosphericTechnicianHead
@@ -1206,6 +1352,13 @@
   minLimit: 0
   loadouts:
   - LizardPlushieAtmosphericTechnician
+  # Reserve edit start: Better trinket loadout
+  - BookJobAtmospherics
+  - TowelColorAtmosphericTechnicianJob
+  - PlushieAtmosian
+  - VinylDiskAtmosphereAtmosphericTechnician
+  - PlushieDurkAtmosphericTechnician
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: SurvivalExtended
@@ -1271,6 +1424,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieResearchDirector
+  - BookAILawCompendium  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: ScientistHead
@@ -1353,6 +1507,12 @@
   minLimit: 0
   loadouts:
   - LizardPlushieScientist
+  # Reserve edit start: Better trinket loadout
+  - BookScientistsGuidebook
+  - PlushieExperimentScientist
+  - VinylDiskWantYouGoneScientist
+  - PlushieHolocarpScientist
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ResearchAssistantJumpsuit
@@ -1368,6 +1528,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieResearchAssistant
+  - BookJobRobotics  # Reserve edit: Better trinket loadout
 
 # Security
 - type: loadoutGroup
@@ -1418,6 +1579,7 @@
   loadouts:
   - LizardPlushieHeadofSecurity
   - SecStar
+  - BookSpaceLaw  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: WardenHead
@@ -1450,6 +1612,7 @@
   loadouts:
   - LizardPlushieWarden
   - SecStar
+  - BookSpaceLaw  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: SecurityHead
@@ -1526,6 +1689,11 @@
   loadouts:
   - LizardPlushieSecurity
   - SecStar
+  # Reserve edit start: Better trinket loadout
+  - BookSecurity
+  - CdDiskSecurityPsaSecurityOfficer
+  - VinylDiskGetThatAntagSecurityOfficer
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: DetectiveHead
@@ -1567,6 +1735,7 @@
   loadouts:
   - LizardPlushieDetective
   - SecStar
+  - BookJobForensics  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: SecurityCadetJumpsuit
@@ -1582,6 +1751,7 @@
   minLimit: 0
   loadouts:
   - LizardPlushieSecurityCadet
+  - BookSpaceLaw  # Reserve edit: Better trinket loadout
 
 - type: loadoutGroup
   id: SurvivalSecurity
@@ -1648,6 +1818,10 @@
   minLimit: 0
   loadouts:
   - LizardPlushieChiefMedicalOfficer
+  # Reserve edit start: Better trinket loadout
+  - BookJobSurgery
+  - PlushieMnwaarChiefMedicalOfficer
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: MedicalDoctorHead
@@ -1728,6 +1902,11 @@
   minLimit: 0
   loadouts:
   - LizardPlushieMedicalDoctor
+  # Reserve edit start: Better trinket loadout
+  - BookMedicalReferenceBook
+  - CdDiskCloningPsaMedicalDoctor
+  - PlushieLehminMedicalDoctor
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: MedicalInternJumpsuit
@@ -1743,6 +1922,10 @@
   minLimit: 0
   loadouts:
   - LizardPlushieMedicalIntern
+  # Reserve edit start: Better trinket loadout
+  - BookChemicalCompendium
+  - BookJobSurgery
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ChemistJumpsuit
@@ -1780,6 +1963,12 @@
   minLimit: 0
   loadouts:
   - LizardPlushieChemist
+  # Reserve edit start: Better trinket loadout
+  - BookChemicalCompendium
+  - CdDiskChemistryChemist
+  - TowelColorChemistJob
+  - VinylDiskEphedrineChemist
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ParamedicHead
@@ -1821,8 +2010,18 @@
   id: ParamedicJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieParamedic
+  # Reserve edit start: Better trinket loadout
+  - BookMedicalReferenceBook
+  - WhistleParamedic
+  - GlowsticksParamedic
+  - DrinkIcedCoffeeCanParamedic
+  - DefibrillatorTraining
+  - LunchboxParamedic
+  - TowelColorParamedicJob
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: MedicalEyewear
@@ -1866,8 +2065,75 @@
   id: ReporterJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieReporter
+  # Reserve edit start: Better trinket loadout
+  - BookJobWriting
+  - BoxFolderReporterNotebook
+  - CassetteTapeInterviewReporter
+  - ClothingHeadHatFedoraBrownReporter
+  - SignNewsHandheld
+  - TowelColorReporterJob
+  - PaperNewspaperYesterday
+  - RubberStampReporter
+  # Reserve edit end: Better trinket loadout
+
+# Reserve edit start: Better trinket loadout
+- type: loadoutGroup
+  id: RadioHostJobTrinkets
+  name: loadout-group-jobtrinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - BookJobRadio
+  - VinylDiskGreenRadioHost
+  - GlowsticksRave
+  - DrinkMugDJ
+  - TowelColorRadioHostJob
+  - MegaphoneRadioHost
+  - PlushieJvneRadioHost
+  - DiscoBeachBallRadioHost
+
+- type: loadoutGroup
+  id: BoxerJobTrinkets
+  name: loadout-group-jobtrinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - LizardPlushieBoxer
+  - BookJobMartialArts
+  - DeskBellBoxingRing
+  - ClothingHeadBandRedBoxer
+  - TowelColorBoxerJob
+  - ClothingNeckBoxingLeagueMedal
+  - PlushieWachtelBoxer
+
+- type: loadoutGroup
+  id: ZookeeperJobTrinkets
+  name: loadout-group-jobtrinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - LizardPlushieZookeeper
+  - BookJobSpecies
+  - ClothingBagPetZookeeper
+  - FoodTinMREZookeeper
+  - WhistleDog
+  - TowelColorZookeeperJob
+  - ClothingHeadHatAnimalCatZookeeper
+  - ClothingHeadHatAnimalCatBrownZookeeper
+  - ClothingHeadHatAnimalCatBlackZookeeper
+  - PlushiePenguinZookeeper
+  - PlushieSnakeZookeeper
+  - PlushieCarpZookeeper
+  - PlushieHampterZookeeper
+  - BinocularsZookeeper
+  - VinylDiskMonkeyRiotZookeeper
+  - PetCarrierZookeeper
+  - ClothingMaskMuzzleZookeeper
+  - PetCarrierGoldenZookeeper
+# Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: PsychologistJumpsuit
@@ -1896,8 +2162,23 @@
   id: PsychologistJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushiePsychologist
+  # Reserve edit start: Better trinket loadout
+  - BookJobSpecies
+  - BoxFolderPinkPatientFiles
+  - OrganHumanBrainPlastic
+  - NewtonCradlePsychologist
+  - TowelColorPsychologistJob
+  - ToyRubberDuckPsychologist
+  - TennisBallStress
+  - PillCanisterPlacebo
+  - DrinkTeapotTeaSet
+  - MoodOrb
+  - PocketWatchHypnotist
+  - RubberStampPsychologistSane
+  # Reserve edit end: Better trinket loadout
 
 # Other
 - type: loadoutGroup
