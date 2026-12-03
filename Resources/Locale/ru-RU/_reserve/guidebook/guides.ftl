@@ -45,3 +45,19 @@ guide-entry-rules-reserve8 = Валидхант
 guide-entry-rules-reserve9 = ERP
 guide-entry-rules-reserve10 = Нечестная игра
 guide-entry-reverse-engineering = Обратная инженерия
+
+# Service / jobs
+guide-entry-entertainment = Клоун, мим, музыкант
+guide-entry-mass-media = СМИ: новости и радио
+guide-entry-fitness-and-sports = Фитнес и спорт
+guide-entry-zookeeping = Уход за животными
+guide-entry-games = Игры и досуг
+guide-entry-passenger = Ассистент
+guide-entry-psychologist = Психология
+guide-entry-mood = Настроение
+guide-entry-station-ai = ИИ станции
+guide-entry-modsuits = Скафандры MOD
+guide-entry-cybernetics = Кибернетика и аугментации
+guide-entry-bots = Боты и дроны
+guide-entry-mechs = Мехи
+guide-entry-ipc-repair = Ремонт КПБ

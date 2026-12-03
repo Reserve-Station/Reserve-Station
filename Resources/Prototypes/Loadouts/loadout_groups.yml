@@ -461,12 +461,15 @@
   loadouts:
   - LizardPlushiePassenger
   # Reserve edit start: Better trinket loadout
+  - BookJobPassenger
   - BookHowToSurvive
   - BookTheBookOfControl
   - BookSpaceEncyclopedia
   - BookJobRadio
   - BookJobWriting
   - BookJobPainting
+  - BookJobGames
+  - BookJobFitnessAndSports
   - BookJobSpecies
   # Reserve edit end: Better trinket loadout
 
@@ -582,6 +585,7 @@
   - LizardPlushieLibrarian
   # Reserve edit start: Better trinket loadout
   - BookJobWriting
+  - BookJobGames
   - QuillLibrarian
   - DrinkMugLibrarian
   - PlushieLamp
@@ -867,7 +871,7 @@
   - LizardPlushieClown
   - FlowerWaterClown
   # Reserve edit start: Better trinket loadout
-  - BookJobService
+  - BookJobEntertainment
   - DrinkEggCanClown
   - TrashBananaPeelClown
   - WhoopieCushionClown
@@ -950,6 +954,7 @@
   - LizardPlushieMime
   # Reserve edit start: Better trinket loadout
   - BookJobPainting
+  - BookJobEntertainment
   - DrinkNothingCanMime
   - TrashMimanaPeelMime
   - CrayonMime
@@ -1023,7 +1028,7 @@
   loadouts:
   - LizardPlushieMusician
   # Reserve edit start: Better trinket loadout
-  - BookJobService
+  - BookJobEntertainment
   - TowelColorMusicianJob
   - d6DiceCarpskinMusician
   - BoxFolderBlackMusicNotebook
@@ -1430,7 +1435,10 @@
   minLimit: 0
   loadouts:
   - LizardPlushieResearchDirector
-  - BookAILawCompendium  # Reserve edit: Better trinket loadout
+  # Reserve edit start: Better trinket loadout
+  - BookAILawCompendium
+  - BookJobStationAI
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: ScientistHead
@@ -2075,6 +2083,7 @@
   loadouts:
   - LizardPlushieReporter
   # Reserve edit start: Better trinket loadout
+  - BookJobMassMedia
   - BookJobWriting
   - BoxFolderReporterNotebook
   - CassetteTapeInterviewReporter
@@ -2092,6 +2101,7 @@
   minLimit: 0
   maxLimit: 2
   loadouts:
+  - BookJobMassMedia
   - BookJobRadio
   - VinylDiskGreenRadioHost
   - GlowsticksRave
@@ -2109,6 +2119,7 @@
   loadouts:
   - LizardPlushieBoxer
   - BookJobMartialArts
+  - BookJobFitnessAndSports
   - DeskBellBoxingRing
   - ClothingHeadBandRedBoxer
   - TowelColorBoxerJob
@@ -2122,7 +2133,7 @@
   maxLimit: 2
   loadouts:
   - LizardPlushieZookeeper
-  - BookJobSpecies
+  - BookJobZookeeping
   - ClothingBagPetZookeeper
   - FoodTinMREZookeeper
   - WhistleDog
@@ -2172,7 +2183,7 @@
   loadouts:
   - LizardPlushiePsychologist
   # Reserve edit start: Better trinket loadout
-  - BookJobSpecies
+  - BookJobPsychologist
   - BoxFolderPinkPatientFiles
   - OrganHumanBrainPlastic
   - NewtonCradlePsychologist

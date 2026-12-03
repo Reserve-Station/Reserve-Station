@@ -18,7 +18,7 @@
   Так происходит потому, что часть панелей загорожена самой станцией, так что не стоит из-за этого сильно переживать.
   На большинстве станций солнечные массивы расположены со всех сторон, поэтому какая-то энергия вырабатывается всегда.
 
-  Если панель смотрит прямо на солнце и ничем не загорожена, обычная солнечная панель вырабатывает [color=orange][protodata="SolarPanel" comp="SolarPanel" member="MaxSupply" format="N0"] Вт[/color].
+  Если панель смотрит прямо на солнце и ничем не загорожена, обычная солнечная панель вырабатывает [color=orange][protodata="SolarPanel" comp="SolarPanel" member="MaxSupply" format="N0"/] Вт[/color].
 
   Солнечные панели вырабатывают [color=orange]высоковольтную (ВВ) энергию[/color], поэтому для подключения к энергосети станции под ними должен быть проложен [color=orange]ВВ-кабель[/color].
 
@@ -107,6 +107,6 @@
 
   Для этого при сборке замените обычные листы стекла на листы плазменного или уранового стекла.
 
-  Плазменные и урановые солнечные панели вырабатывают [color=orange][protodata="SolarPanelPlasma" comp="SolarPanel" member="MaxSupply" format="N0"] Вт[/color] и [color=orange][protodata="SolarPanelUranium" comp="SolarPanel" member="MaxSupply" format="N0"] Вт[/color] соответственно.
+  Плазменные и урановые солнечные панели вырабатывают [color=orange][protodata="SolarPanelPlasma" comp="SolarPanel" member="MaxSupply" format="N0"/] Вт[/color] и [color=orange][protodata="SolarPanelUranium" comp="SolarPanel" member="MaxSupply" format="N0"/] Вт[/color] соответственно.
   Кроме того, они намного прочнее обычных солнечных панелей.
 </Document>

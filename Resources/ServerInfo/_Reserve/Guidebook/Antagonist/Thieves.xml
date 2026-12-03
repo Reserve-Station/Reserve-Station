@@ -36,8 +36,11 @@
 
   В [color=cyan]сумке[/color] лежит... ну, то, что вы не забыли упаковать. [bold]Можно выбрать два готовых набора[/bold], которые помогут провернуть более грандиозные ограбления.
 
+  Воры могут заменить сумку на [color=cyan]воровской ящик для инструментов[/color] в снаряжении вора. Наборы в нём те же самые - выбирайте то, что лучше подходит к вашей маскировке.
+
   <Box>
     <GuideEntityEmbed Entity="SatchelThief"/>
+    <GuideEntityEmbed Entity="ToolboxThief"/>
   </Box>
   <Box>
     <GuideEntityEmbed Entity="Implanter" Caption="Анатомия"/>

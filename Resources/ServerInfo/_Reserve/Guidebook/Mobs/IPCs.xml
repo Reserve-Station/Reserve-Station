@@ -42,6 +42,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   Новые ключи можно найти на станции или достать из настенной рации [color=yellow]отвёрткой[/color].
 
   ### Ремонт
+  Подробная инструкция для тех, кто чинит: [textlink="Ремонт КПБ" link="IPCRepair"].
+
   <Box HorizontalAlignment="Stretch">
     <GuideEntityEmbed Entity="WelderIndustrialAdvanced" Caption="Сварочный аппарат"/>
     Сварочным аппаратом чинят [color=yellow]физические[/color] повреждения.
