@@ -87,7 +87,7 @@ namespace Content.Client.RoundEnd
             if (!string.IsNullOrEmpty(roundEnd))
             {
                 var roundEndLabel = new RichTextLabel();
-                roundEndLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(roundEnd), tagsAllowed: SafeMarkupTags.WithoutCommandLinks); // Goob // Reserve edit: cmdlink protection
+                roundEndLabel.SetMessage(FormattedMessage.FromMarkupPermissive(roundEnd), tagsAllowed: SafeMarkupTags.WithoutCommandLinks); // Goob // Reserve edit: cmdlink protection
                 roundEndSummaryContainer.AddChild(roundEndLabel);
             }
 

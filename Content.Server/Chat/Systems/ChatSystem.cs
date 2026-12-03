@@ -472,7 +472,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             return;
 
         // Reserve edit start: cmdlink protection
-        message = FormattedMessage.EscapeText(message);
+        var escapedMessage = FormattedMessage.EscapeText(message);
         var sourceName = FormattedMessage.EscapeText(Name(source));
         // Reserve edit end
 
@@ -499,16 +499,16 @@ public sealed partial class ChatSystem : SharedChatSystem
             .Select(p => p.Channel);
 
         string messageWrap = Loc.GetString("collective-mind-chat-wrap-message",
-            ("message", message),
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName),
             ("number", number));
         string namedMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-named",
             ("source", sourceName), // Reserve edit: cmdlink protection
-            ("message", message),
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName));
         string adminMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-admin",
             ("source", sourceName), // Reserve edit: cmdlink protection
-            ("message", message),
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName),
             ("number", number));
 
