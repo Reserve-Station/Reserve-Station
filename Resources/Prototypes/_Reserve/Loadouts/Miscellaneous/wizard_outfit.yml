@@ -1,0 +1,234 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Wizard outfit picker. The wizard's own gear is fully replaced on spawn, so the hat, robes, shoes
+# and neck slot are chosen here instead of coming from WizardGear.
+# Spell-granting (papier-mâché), admin (CentComm), lich (black) and Oblivion Enforcer sets are left out on purpose.
+
+# Same as WizardGear, minus the slots the outfit loadout fills.
+# Keep WizardGear itself intact - debug mobs and anything without the AntagWizard loadout still use it.
+- type: startingGear
+  id: WizardGearLoadout
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorDarkBlue
+    back: ClothingBackpack
+    belt: ScrollTeleport
+    gloves: ClothingHandsGlovesWizard
+    id: WizardPDA
+    pocket1: CrowbarWizard
+    pocket2: WizardsGrimoire
+
+# region Groups
+
+- type: loadoutGroup
+  id: HeadWizard
+  name: loadout-group-wizard-head
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - WizardHatBlue
+  - WizardHatRed
+  - WizardHatViolet
+  - WizardHatYellow
+  - WizardHatPsy
+  - WizardHatCrimson
+  - WizardHatTape
+  - WizardHatClown
+  - WizardHatMime
+  - WizardHatWitch
+  - WizardHatShrineMaiden
+  - WizardHatChanterelle
+
+- type: loadoutGroup
+  id: OuterClothingWizard
+  name: loadout-group-wizard-outerclothing
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - WizardRobesBlue
+  - WizardRobesRed
+  - WizardRobesViolet
+  - WizardRobesYellow
+  - WizardRobesPsy
+  - WizardRobesCrimson
+  - WizardRobesTape
+  - WizardRobesClown
+  - WizardRobesMime
+  - WizardRobesWitch
+  - WizardRobesShrineMaiden
+
+- type: loadoutGroup
+  id: ShoesWizard
+  name: loadout-group-wizard-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - WizardShoes
+  - WizardShoesCrimson
+
+- type: loadoutGroup
+  id: NeckWizard
+  name: loadout-group-wizard-neck
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - WizardCapeCrimson
+  - WizardCloakCarp
+  - WizardMantle
+
+# endregion
+
+# region Head
+
+- type: loadout
+  id: WizardHatBlue
+  equipment:
+    head: ClothingHeadHatWizardReal
+
+- type: loadout
+  id: WizardHatRed
+  equipment:
+    head: ClothingHeadHatRedwizardReal
+
+- type: loadout
+  id: WizardHatViolet
+  equipment:
+    head: ClothingHeadHatVioletwizardReal
+
+- type: loadout
+  id: WizardHatYellow
+  equipment:
+    head: ClothingHeadHatYellowwizardReal
+
+- type: loadout
+  id: WizardHatPsy
+  equipment:
+    head: ClothingHeadHatPsyReal
+
+- type: loadout
+  id: WizardHatCrimson
+  equipment:
+    head: ClothingHeadHatCrimsonReal
+
+- type: loadout
+  id: WizardHatTape
+  equipment:
+    head: ClothingHeadHatTapewizardReal
+
+- type: loadout
+  id: WizardHatClown
+  equipment:
+    head: ClothingHeadHatClownReal
+
+- type: loadout
+  id: WizardHatMime
+  equipment:
+    head: ClothingHeadHatMimeReal
+
+- type: loadout
+  id: WizardHatWitch
+  equipment:
+    head: ClothingHeadHatWitchReal
+
+- type: loadout
+  id: WizardHatShrineMaiden
+  equipment:
+    head: ClothingHeadHatShrineMaidenWigReal
+
+- type: loadout
+  id: WizardHatChanterelle
+  equipment:
+    head: ClothingHeadHatChanterelleReal
+
+# endregion
+
+# region Outer clothing
+
+- type: loadout
+  id: WizardRobesBlue
+  equipment:
+    outerClothing: ClothingOuterWizardReal
+
+- type: loadout
+  id: WizardRobesRed
+  equipment:
+    outerClothing: ClothingOuterWizardRedReal
+
+- type: loadout
+  id: WizardRobesViolet
+  equipment:
+    outerClothing: ClothingOuterWizardVioletReal
+
+- type: loadout
+  id: WizardRobesYellow
+  equipment:
+    outerClothing: ClothingOuterWizardYellowReal
+
+- type: loadout
+  id: WizardRobesPsy
+  equipment:
+    outerClothing: ClothingOuterWizardPsyReal
+
+- type: loadout
+  id: WizardRobesCrimson
+  equipment:
+    outerClothing: ClothingOuterWizardCrimsonReal
+
+- type: loadout
+  id: WizardRobesTape
+  equipment:
+    outerClothing: ClothingOuterWizardTapeReal
+
+- type: loadout
+  id: WizardRobesClown
+  equipment:
+    outerClothing: ClothingOuterWizardClownReal
+
+- type: loadout
+  id: WizardRobesMime
+  equipment:
+    outerClothing: ClothingOuterWizardMimeReal
+
+- type: loadout
+  id: WizardRobesWitch
+  equipment:
+    outerClothing: ClothingOuterSuitWitchRobesReal
+
+- type: loadout
+  id: WizardRobesShrineMaiden
+  equipment:
+    outerClothing: ClothingOuterSuitShrineMaidenReal
+
+# endregion
+
+# region Shoes
+
+- type: loadout
+  id: WizardShoes
+  equipment:
+    shoes: ClothingShoesWizard
+
+- type: loadout
+  id: WizardShoesCrimson
+  equipment:
+    shoes: ClothingUnderShoesCrimson
+
+# endregion
+
+# region Neck
+
+- type: loadout
+  id: WizardCapeCrimson
+  equipment:
+    neck: ClothingNeckCloakCrimson
+
+- type: loadout
+  id: WizardCloakCarp
+  equipment:
+    neck: ClothingNeckCloakCarp
+
+- type: loadout
+  id: WizardMantle
+  equipment:
+    neck: ClothingNeckMantle
+
+# endregion

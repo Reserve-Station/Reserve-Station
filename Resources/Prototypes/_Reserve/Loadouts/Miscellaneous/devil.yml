@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: roleLoadout
+  id: AntagDevil
+  groups:
+  - TrinketsDevil
+
+- type: loadoutGroup
+  id: TrinketsDevil
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - SkullBloodRed
+  - BrimstoneRock
+  - MatchboxInfernal
+  - CoinDevil
+  - RubberStampDevil
+  - RingSignetDevil
+  - BookAntagDevilContracts
+  - BookAntagDevilFinePrint
+  - BookAntagDevilShadowCodex
+  - ScrollGuideDevil
+  - TowelDevil
+
+# region Bones
+
+- type: entity
+  parent: HeadSkeleton
+  id: HeadSkeletonBloodRed
+  components:
+  - type: Sprite
+    state: "skull_icon"
+    color: "#940000"
+
+- type: loadout
+  id: SkullBloodRed
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChaplain
+      time: 15h
+  storage:
+    back:
+    - HeadSkeletonBloodRed
+  groupBy: "skulls"
+
+# endregion
+
+# region Hellfire
+
+- type: entity
+  parent: BaseItem
+  id: BrimstoneRock
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/ore.rsi
+    state: salt
+    color: "#e0c341"
+  - type: Item
+    size: Tiny
+    sprite: Objects/Materials/ore.rsi
+    heldPrefix: salt
+
+- type: loadout
+  id: BrimstoneRock
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSalvageSpecialist
+      time: 10h
+  storage:
+    back:
+    - BrimstoneRock
+  groupBy: "misc"
+
+- type: entity
+  parent: Matchbox
+  id: MatchboxInfernal
+  components:
+  - type: Sprite
+    color: "#b02a2a"
+
+- type: loadout
+  id: MatchboxInfernal
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - MatchboxInfernal
+  groupBy: "smokeables"
+
+# Not real treasure - keep the sell price low so it can't be farmed.
+- type: entity
+  parent: TreasureCoinGold
+  id: CoinDevil
+  components:
+  - type: Sprite
+    color: "#c0392b"
+  - type: StaticPrice
+    price: 5
+
+- type: loadout
+  id: CoinDevil
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 60h
+  storage:
+    back:
+    - CoinDevil
+  groupBy: "misc"
+
+# endregion
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorDevil
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#8b0000"
+    - state: iconstripe
+      color: "#1a0a0a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#8b0000"
+      right:
+      - state: inhand-right
+        color: "#8b0000"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#8b0000"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#8b0000"
+      belt:
+      - state: equipped-BELT
+        color: "#8b0000"
+  - type: Fiber
+    fiberColor: fibers-red
+
+- type: loadout
+  id: TowelDevil
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorDevil
+  groupBy: "towels"
+
+# endregion

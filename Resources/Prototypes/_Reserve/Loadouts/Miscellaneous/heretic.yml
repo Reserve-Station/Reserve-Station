@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Heretics start as ordinary crew - keep these mundane, at most an in-joke.
+
+- type: roleLoadout
+  id: AntagHeretic
+  groups:
+  - TrinketsHeretic
+
+- type: loadoutGroup
+  id: TrinketsHeretic
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - FigurineSkeletonHeretic
+  - CandleBlackHeretic
+  - BookRandomStoryHeretic
+  - CardDeckBlackHeretic
+  - PaperNotebookPageHeretic
+  - BookAntagHereticDreams
+  - NewspaperGuideHeretic
+  - TowelHeretic
+
+- type: loadout
+  id: FigurineSkeletonHeretic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - ToyFigurineSkeleton
+  groupBy: "plushies"
+
+- type: loadout
+  id: CandleBlackHeretic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChaplain
+      time: 5h
+  storage:
+    back:
+    - CandleBlack
+  groupBy: "misc"
+
+- type: loadout
+  id: BookRandomStoryHeretic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 5h
+  storage:
+    back:
+    - BookRandomStory
+  groupBy: "folders"
+
+- type: loadout
+  id: CardDeckBlackHeretic
+  storage:
+    back:
+    - CardDeckBlack
+  groupBy: "cards"
+
+- type: entity
+  parent: Paper
+  id: PaperNotebookPageHeretic
+  components:
+  - type: Paper
+    content: doc-text-notebook-page-heretic
+
+- type: loadout
+  id: PaperNotebookPageHeretic
+  storage:
+    back:
+    - PaperNotebookPageHeretic
+  groupBy: "folders"
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorHeretic
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#2b2340"
+    - state: iconstripe
+      color: "#5fbf6a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#2b2340"
+      right:
+      - state: inhand-right
+        color: "#2b2340"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#2b2340"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#2b2340"
+      belt:
+      - state: equipped-BELT
+        color: "#2b2340"
+  - type: Fiber
+    fiberColor: fibers-purple
+
+- type: loadout
+  id: TowelHeretic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorHeretic
+  groupBy: "towels"
+
+# endregion

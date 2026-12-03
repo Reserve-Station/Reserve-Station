@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Cosmic cultists start as ordinary crew - keep these mundane, at most an in-joke.
+
+- type: roleLoadout
+  id: AntagCosmicAntagCultist
+  groups:
+  - TrinketsCosmicCultist
+
+- type: loadoutGroup
+  id: TrinketsCosmicCultist
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - GlowstickPurpleCosmicCultist
+  - PaperStarChartCosmicCultist
+  - ShardCrystalBlueWizard  # Shared with the wizard trinkets
+  - ShardCrystalPinkWizard  # Shared with the wizard trinkets
+  - CandlePurpleWizard  # Shared with the wizard trinkets
+  - BookAntagCosmicStargazing
+  - BookAntagCosmicMonuments
+  - DiskGuideCosmicCultist
+  - TowelCosmicCultist
+
+- type: loadout
+  id: GlowstickPurpleCosmicCultist
+  storage:
+    back:
+    - GlowstickPurple
+  groupBy: "misc"
+
+- type: entity
+  parent: Paper
+  id: PaperStarChartCosmicCultist
+  components:
+  - type: Paper
+    content: doc-text-star-chart-cosmic-cultist
+
+- type: loadout
+  id: PaperStarChartCosmicCultist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - PaperStarChartCosmicCultist
+  groupBy: "folders"
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorCosmicCultist
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#2a2050"
+    - state: iconstripe
+      color: "#b48cff"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#2a2050"
+      right:
+      - state: inhand-right
+        color: "#2a2050"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#2a2050"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#2a2050"
+      belt:
+      - state: equipped-BELT
+        color: "#2a2050"
+  - type: Fiber
+    fiberColor: fibers-purple
+
+- type: loadout
+  id: TowelCosmicCultist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorCosmicCultist
+  groupBy: "towels"
+
+# endregion

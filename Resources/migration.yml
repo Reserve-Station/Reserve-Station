@@ -1321,3 +1321,6 @@ SpawnMobHumanBSOModSuit: null
 SpawnMobHumanCaptainModsuit: null
 ClothingModsuitStandardNoStorage: ClothingModsuitStandard
 BlueshieldUndeterminedHardsuit: ClothingOuterHardsuitBlueshieldLight
+
+# 2026-12-02 Station edit: Antag loadouts - random bookshelves (filled, empty or, rarely, evil)
+BookshelfFilled: RandomBookshelf

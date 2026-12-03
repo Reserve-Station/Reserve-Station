@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Changelings start as ordinary crew - keep these mundane, at most an in-joke.
+
+- type: roleLoadout
+  id: AntagChangeling
+  groups:
+  - TrinketsChangeling
+
+- type: loadoutGroup
+  id: TrinketsChangeling
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - FigurinePassengerChangeling
+  - PlushieLizardChangeling
+  - PaperNameTagChangeling
+  - BookAntagChangelingSelf
+  - BookAntagChangelingAdaptation
+  - PamphletGuideChangeling
+
+- type: loadout
+  id: FigurinePassengerChangeling
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - ToyFigurinePassenger
+  groupBy: "plushies"
+
+# Lizards shed their skin.
+- type: loadout
+  id: PlushieLizardChangeling
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 60h
+  storage:
+    back:
+    - PlushieLizard
+  groupBy: "plushies"
+
+- type: entity
+  parent: Paper
+  id: PaperNameTagChangeling
+  components:
+  - type: Paper
+    content: doc-text-name-tag-changeling
+
+- type: loadout
+  id: PaperNameTagChangeling
+  storage:
+    back:
+    - PaperNameTagChangeling
+  groupBy: "folders"
