@@ -24,6 +24,15 @@ ent-ClothingHandsGlovesSecuritySwat = перчатки спецназа СБ
 
 loadout-group-security-officer-mask = Офицер СБ, маска
 
+# Crafting
+
+construction-graph-tag-breath-mask = дыхательная маска
+
+# Uplink
+
+uplink-balaclava-name = Балаклава
+uplink-balaclava-desc = Чёрная вязаная маска, которая скрывает лицо и подключается к баллону. СБ может заинтересоваться, зачем она вам.
+
 # Debug ghost roles
 
 ent-RandomHumanoidSpawnerSecuritySwatOperative = оперативник спецназа СБ

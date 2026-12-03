@@ -19,14 +19,19 @@
     sprite: _Reserve/Clothing/Head/Helmets/swat.rsi
 
 - type: entity
-  parent: [ ClothingMaskBaseButcherable, BaseSecurityContraband ]
+  parent: [ ClothingMaskBaseButcherable, BaseMinorContraband ]
   id: ClothingMaskBalaclavaSecuritySwat
   components:
   - type: Sprite
     sprite: _Reserve/Clothing/Mask/balaclava.rsi
   - type: Clothing
     sprite: _Reserve/Clothing/Mask/balaclava.rsi
+  - type: Contraband
+    allowedDepartments: [ Security ] # Minor contraband for everyone else
   - type: BreathMask # Works with internals, so Vox can wear it too
+  - type: Construction
+    graph: Balaclava
+    node: balaclava
   - type: IdentityBlocker
   - type: HideLayerClothing
     layers:
@@ -128,6 +133,55 @@
   - SecuritySwatBalaclava
 
 # endregion Loadouts
+
+# region Crafting
+
+- type: constructionGraph
+  id: Balaclava
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: balaclava
+      steps:
+      - material: Cloth
+        amount: 5
+        doAfter: 10
+      - material: Cable
+        amount: 2
+        doAfter: 5
+      - tag: BreathMask
+        name: construction-graph-tag-breath-mask
+        icon:
+          sprite: Clothing/Mask/breath.rsi
+          state: icon
+        doAfter: 5
+  - node: balaclava
+    entity: ClothingMaskBalaclavaSecuritySwat
+
+- type: construction
+  id: Balaclava
+  graph: Balaclava
+  startNode: start
+  targetNode: balaclava
+  category: construction-category-clothing
+  objectType: Item
+
+# endregion Crafting
+
+# region Uplink
+
+- type: listing
+  id: UplinkBalaclava
+  name: uplink-balaclava-name
+  description: uplink-balaclava-desc
+  productEntity: ClothingMaskBalaclavaSecuritySwat
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkWearables
+
+# endregion Uplink
 
 # region Debug Gear
 

@@ -24,6 +24,15 @@ ent-ClothingHandsGlovesSecuritySwat = security SWAT gloves
 
 loadout-group-security-officer-mask = Security mask
 
+# Crafting
+
+construction-graph-tag-breath-mask = breath mask
+
+# Uplink
+
+uplink-balaclava-name = Balaclava
+uplink-balaclava-desc = A black knitted mask that hides your face and works with internals. Security may take an interest in why you have it.
+
 # Debug ghost roles
 
 ent-RandomHumanoidSpawnerSecuritySwatOperative = security SWAT operative
