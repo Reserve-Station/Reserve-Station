@@ -24,7 +24,6 @@ public sealed partial class AdminGuardManager : IAdminGuardManager
     private const int ColorPlaytime = 0x3498db;
     private const int ColorPerms = 0x9b59b6;
     private const int ColorDiscord = 0x1abc9c;
-    private const int ColorCurrency = 0xf1c40f;
     private const int ColorAlert = 0xe74c3c;
 
     private const DiscordLogChannel LogChannel = DiscordLogChannel.AdminLogs;
@@ -296,43 +295,6 @@ public sealed partial class AdminGuardManager : IAdminGuardManager
             var msg = _logger.NewMessage("admin-guard-title-discord-unlinked", ColorDiscord);
             msg.Add("admin-guard-target", ("target", player is { } id ? await _logger.PlayerLabel(id) : Loc.GetString("admin-guard-unknown")));
             AddField(msg, "admin-guard-field-discord", $"<@{discordId}> (`{discordId}`)");
-
-            await _logger.Send(msg, LogChannel);
-        });
-    }
-
-    public void AdminCurrencyChanged(NetUserId target, AdminCurrencyAction action, string amount, string newBalance, DiscordLogActor admin)
-    {
-        _ = _logger.Guarded(async () =>
-        {
-            var titleKey = action switch
-            {
-                AdminCurrencyAction.Add => "admin-guard-title-currency-added",
-                AdminCurrencyAction.Remove => "admin-guard-title-currency-removed",
-                _ => "admin-guard-title-currency-set",
-            };
-
-            var msg = _logger.NewMessage(titleKey, ColorCurrency);
-            msg.Add("admin-guard-target", ("target", await _logger.PlayerLabel(target)));
-
-            if (action != AdminCurrencyAction.Set)
-                AddField(msg, "admin-guard-field-amount", amount);
-
-            AddField(msg, "admin-guard-field-balance", newBalance);
-            msg.Add("admin-guard-by", ("admin", await _logger.ActorLabel(admin)));
-
-            await _logger.Send(msg, LogChannel);
-        });
-    }
-
-    public void CurrencyTransferred(NetUserId from, NetUserId to, string amount)
-    {
-        _ = _logger.Guarded(async () =>
-        {
-            var msg = _logger.NewMessage("admin-guard-title-currency-transfer", ColorCurrency);
-            AddField(msg, "admin-guard-field-from", await _logger.PlayerLabel(from));
-            AddField(msg, "admin-guard-field-to", await _logger.PlayerLabel(to));
-            AddField(msg, "admin-guard-field-amount", amount);
 
             await _logger.Send(msg, LogChannel);
         });

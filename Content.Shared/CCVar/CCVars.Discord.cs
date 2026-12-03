@@ -121,11 +121,10 @@ public sealed partial class CCVars
 
     // Reserve edit start: Reserve Red - AdminGuard
     /// <summary>
-    ///     Discord channel ID (bot) for admin security logs: admin sessions with IPs, host logins, blocked permission changes.
-    ///     No fallback to other channels - keep it restricted.
+    ///     Webhook for the coin log, used when the bot channel is not available. Falls back to the admin logs webhook.
     /// </summary>
-    public static readonly CVarDef<string> AdminSecurityDiscordChannelId =
-        CVarDef.Create("discord.admin_security_channel_id", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    public static readonly CVarDef<string> DiscordAdminCoinWebhook =
+        CVarDef.Create("discord.admin_coin_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     /// <summary>
     ///     Webhook for admin security logs, used when the bot channel is not available. No fallback.
