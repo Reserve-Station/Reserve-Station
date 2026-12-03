@@ -2,6 +2,7 @@
 using Content.Server.PDA; // Reserve edit: Proper ID name after "Set Outfit" admin verb
 using Content.Server.Preferences.Managers;
 using Content.Shared._EinsteinEngines.Silicon.IPC;
+using Content.Shared._Reserve.PersonalizedItem; // Reserve edit: Personalized items after "Set Outfit" admin verb
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems; // Reserve edit: Proper ID name after "Set Outfit" admin verb
 using Content.Shared.Clothing;
@@ -33,6 +34,7 @@ public sealed class OutfitSystem : EntitySystem
     [Dependency] private readonly InternalEncryptionKeySpawner _encryptionSystem = default!; // Goobstation
     [Dependency] private readonly SharedIdCardSystem _idCard = default!; // Reserve edit: Proper ID name after "Set Outfit" admin verb
     [Dependency] private readonly PdaSystem _pda = default!; // Reserve edit: Proper ID name after "Set Outfit" admin verb
+    [Dependency] private readonly PersonalizedItemSystem _personalizedItem = default!; // Reserve edit: Personalized items after "Set Outfit" admin verb
 
     public bool SetOutfit(EntityUid target, string gear, Action<EntityUid, EntityUid>? onEquipped = null, bool unremovable = false,
         bool doSpecial = false // Goobstation?
@@ -161,6 +163,8 @@ public sealed class OutfitSystem : EntitySystem
         if (HasComp<EncryptionKeyHolderComponent>(target))
             _encryptionSystem.TryInsertEncryptionKey(target, startingGear);
         // Goobstation edit end
+
+        _personalizedItem.PersonalizeItems(target); // Reserve edit: Personalized items after "Set Outfit" admin verb
 
         return true;
     }
