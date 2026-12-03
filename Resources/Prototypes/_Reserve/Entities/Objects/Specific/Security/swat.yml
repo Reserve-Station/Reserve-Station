@@ -1,0 +1,306 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Security SWAT
+#
+# Station security SWAT set: a veteran officer loadout, plus armed debug ghost roles.
+# Not related to the OCG, ERT or CBURN.
+
+# region Clothing
+
+# Protection matches the standard officer gear on purpose: this is a playtime reward, not an upgrade.
+
+- type: entity
+  parent: ClothingHeadHelmetBasic
+  id: ClothingHeadHelmetSecuritySwat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Head/Helmets/swat.rsi
+  - type: Clothing
+    sprite: _Reserve/Clothing/Head/Helmets/swat.rsi
+
+- type: entity
+  parent: [ ClothingMaskBaseButcherable, BaseSecurityContraband ]
+  id: ClothingMaskBalaclavaSecuritySwat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Mask/balaclava.rsi
+  - type: Clothing
+    sprite: _Reserve/Clothing/Mask/balaclava.rsi
+  - type: BreathMask # Works with internals, so Vox can wear it too
+  - type: IdentityBlocker
+  - type: HideLayerClothing
+    layers:
+      Hair: MASK
+      FacialHair: MASK
+      Snout: MASK
+  - type: Tag
+    tags:
+    - Mask
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: ClothingOuterArmorSecuritySwat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/OuterClothing/Armor/swat.rsi
+  - type: Clothing
+    sprite: _Reserve/Clothing/OuterClothing/Armor/swat.rsi
+
+- type: entity
+  parent: [ ClothingUniformBase, BaseSecurityContraband ]
+  id: ClothingUniformJumpsuitSecuritySwat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Uniforms/Jumpsuit/swat.rsi
+  - type: Clothing
+    sprite: _Reserve/Clothing/Uniforms/Jumpsuit/swat.rsi
+
+- type: entity
+  parent: [ ClothingHandsGlovesColorBlack, BaseSecurityContraband ]
+  id: ClothingHandsGlovesSecuritySwat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
+  - type: Clothing
+    sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
+
+# endregion Clothing
+
+# region Loadouts
+
+- type: loadoutEffectGroup
+  id: SecuritySwatOfficer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 150h
+
+- type: loadout
+  id: SecuritySwatHelmet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    head: ClothingHeadHelmetSecuritySwat
+
+- type: loadout
+  id: SecuritySwatBalaclava
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    mask: ClothingMaskBalaclavaSecuritySwat
+
+- type: loadout
+  id: SecuritySwatArmor
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    outerClothing: ClothingOuterArmorSecuritySwat
+
+- type: loadout
+  id: SecuritySwatJumpsuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecuritySwat
+
+- type: loadout
+  id: SecuritySwatGloves
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    gloves: ClothingHandsGlovesSecuritySwat
+
+- type: loadoutGroup
+  id: SecurityOfficerMask
+  name: loadout-group-security-officer-mask
+  minLimit: 0
+  loadouts:
+  - SecuritySwatBalaclava
+
+# endregion Loadouts
+
+# region Debug Gear
+
+- type: startingGear
+  id: SecuritySwatGear
+  equipment:
+    head: ClothingHeadHelmetSecuritySwat
+    eyes: ClothingEyesGlassesSecurity
+    mask: ClothingMaskBalaclavaSecuritySwat
+    ears: ClothingHeadsetAltSecurityRegular
+    jumpsuit: ClothingUniformJumpsuitSecuritySwat
+    outerClothing: ClothingOuterArmorSecuritySwat
+    gloves: ClothingHandsGlovesSecuritySwat
+    shoes: ClothingShoesBootsCombat
+    back: ClothingBackpackSecurity
+    belt: ClothingBeltSecurityWebbingFilled
+    id: SecurityPDA
+    pocket1: WeaponPistolMk58
+    pocket2: MagazinePistol
+
+- type: startingGear
+  parent: SecuritySwatGear
+  id: SecuritySwatGearOperative
+  equipment:
+    suitstorage: WeaponSubmachineGunMP5
+  storage:
+    back:
+    - MagazineCaselessRifle
+    - MagazineCaselessRifle
+    - MagazineCaselessRifle
+    - GrenadeFlashBang
+    - GrenadeFlashBang
+    - CombatKnife
+
+- type: startingGear
+  parent: SecuritySwatGear
+  id: SecuritySwatGearRifleman
+  equipment:
+    suitstorage: WeaponRifleLecter
+  storage:
+    back:
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+    - GrenadeFlashBang
+    - CombatKnife
+
+- type: startingGear
+  parent: SecuritySwatGear
+  id: SecuritySwatGearBreacher
+  equipment:
+    suitstorage: WeaponShotgunEnforcer
+  inhand:
+  - RiotShield
+  storage:
+    back:
+    - BoxLethalshot
+    - BoxBeanbag
+    - GrenadeFlashBang
+    - GrenadeStinger
+    - CrowbarRed
+
+# endregion Debug Gear
+
+# region Debug Ghost Roles
+
+# Operative
+
+- type: entity
+  id: RandomHumanoidSpawnerSecuritySwatOperative
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Reserve/Clothing/Uniforms/Jumpsuit/swat.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
+      state: equipped-HAND
+    - sprite: _Reserve/Clothing/OuterClothing/Armor/swat.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Reserve/Clothing/Mask/balaclava.rsi
+      state: equipped-MASK
+    - sprite: _Reserve/Clothing/Head/Helmets/swat.rsi
+      state: equipped-HELMET
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: SecuritySwatOperative
+
+- type: randomHumanoidSettings
+  parent: EventHumanoidMindShielded
+  id: SecuritySwatOperative
+  randomizeName: false
+  speciesBlacklist: # Same as EventHumanoid, plus Vox: their nitrogen tank needs the suit storage slot, which holds the weapon
+  - Monkey
+  - Kobold
+  - Abductor
+  - Yowie
+  - IPC
+  - Diona
+  - Harpy
+  - Plasmaman
+  - Synth
+  - Vox
+  components:
+  - type: GhostRole
+    name: ghost-role-information-security-swat-operative-name
+    description: ghost-role-information-security-swat-operative-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+    job: SecurityOfficer
+  - type: Loadout
+    prototypes: [ SecuritySwatGearOperative ]
+    roleLoadout: [ RoleSurvivalSecurity ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+
+# Rifleman
+
+- type: entity
+  parent: RandomHumanoidSpawnerSecuritySwatOperative
+  id: RandomHumanoidSpawnerSecuritySwatRifleman
+  components:
+  - type: RandomHumanoidSpawner
+    settings: SecuritySwatRifleman
+
+- type: randomHumanoidSettings
+  parent: SecuritySwatOperative
+  id: SecuritySwatRifleman
+  components:
+  - type: GhostRole
+    name: ghost-role-information-security-swat-rifleman-name
+    description: ghost-role-information-security-swat-rifleman-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+    job: SecurityOfficer
+  - type: Loadout
+    prototypes: [ SecuritySwatGearRifleman ]
+    roleLoadout: [ RoleSurvivalSecurity ]
+
+# Breacher
+
+- type: entity
+  parent: RandomHumanoidSpawnerSecuritySwatOperative
+  id: RandomHumanoidSpawnerSecuritySwatBreacher
+  components:
+  - type: RandomHumanoidSpawner
+    settings: SecuritySwatBreacher
+
+- type: randomHumanoidSettings
+  parent: SecuritySwatOperative
+  id: SecuritySwatBreacher
+  components:
+  - type: GhostRole
+    name: ghost-role-information-security-swat-breacher-name
+    description: ghost-role-information-security-swat-breacher-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+    job: SecurityOfficer
+  - type: Loadout
+    prototypes: [ SecuritySwatGearBreacher ]
+    roleLoadout: [ RoleSurvivalSecurity ]
+
+# endregion Debug Ghost Roles

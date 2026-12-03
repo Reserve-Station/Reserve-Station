@@ -576,6 +576,7 @@
   id: JobSecurityOfficer
   groups:
   - SecurityHead
+  - SecurityOfficerMask # Reserve edit: Security SWAT
   - SecurityJumpsuit
   - SecurityBackpack
   - SecurityMelee # Goobstation

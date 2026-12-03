@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Security SWAT
+
+# Clothing
+
+ent-ClothingHeadHelmetSecuritySwat = security SWAT helmet
+    .desc = A dark helmet with a chin strap, issued to seasoned officers of the security SWAT team. Protects just as well as the standard one, but looks much more serious.
+    .suffix = Security, SWAT
+ent-ClothingMaskBalaclavaSecuritySwat = balaclava
+    .desc = A black knitted mask with a slit for the eyes. Hides the face from suspects, and from their complaints. Has a built-in breathing filter that connects to internals.
+    .suffix = Security, SWAT
+ent-ClothingOuterArmorSecuritySwat = security SWAT vest
+    .desc = A black armored vest with pouches and a large NT marking on the back. Provides the same protection as the standard security vest.
+    .suffix = Security, SWAT
+ent-ClothingUniformJumpsuitSecuritySwat = security SWAT jumpsuit
+    .desc = A practical grey jumpsuit worn by the security SWAT team.
+    .suffix = Security, SWAT
+ent-ClothingHandsGlovesSecuritySwat = security SWAT gloves
+    .desc = Dark tactical gloves with a firm grip. They do not protect from electric shocks.
+    .suffix = Security, SWAT
+
+# Loadouts
+
+loadout-group-security-officer-mask = Security mask
+
+# Debug ghost roles
+
+ent-RandomHumanoidSpawnerSecuritySwatOperative = security SWAT operative
+    .desc = Spawns a random humanoid security SWAT operative with an MP5.
+    .suffix = DEBUG, Ghost Role, Armed, MP5
+ent-RandomHumanoidSpawnerSecuritySwatRifleman = security SWAT rifleman
+    .desc = Spawns a random humanoid security SWAT rifleman with a Lecter.
+    .suffix = DEBUG, Ghost Role, Armed, Lecter
+ent-RandomHumanoidSpawnerSecuritySwatBreacher = security SWAT breacher
+    .desc = Spawns a random humanoid security SWAT breacher with an Enforcer and a riot shield.
+    .suffix = DEBUG, Ghost Role, Armed, Enforcer, Shield
+
+ghost-role-information-security-swat-operative-name = Security SWAT Operative
+ghost-role-information-security-swat-operative-description = Assist station security in the most dangerous operations.
+ghost-role-information-security-swat-rifleman-name = Security SWAT Rifleman
+ghost-role-information-security-swat-rifleman-description = Cover your team with rifle fire and assist station security.
+ghost-role-information-security-swat-breacher-name = Security SWAT Breacher
+ghost-role-information-security-swat-breacher-description = Go in first, hold the shield, and assist station security.
