@@ -337,6 +337,90 @@
 
 # endregion Rings
 
+# region Dog Tags
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckDogTag
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Neck/Misc/dog_tag.rsi
+    scale: 0.6, 0.6 # The icon is drawn larger than a single inventory cell
+  - type: Item
+    size: Tiny
+  - type: Clothing
+    sprite: _Reserve/Clothing/Neck/Misc/dog_tag.rsi
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg
+  - type: PersonalizedItem
+    examineText: dog-tag-examine-owner
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: loadout
+  id: DogTag
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 100h
+  storage:
+    back:
+    - ClothingNeckDogTag
+  groupBy: "dogtags"
+
+- type: entity
+  parent: ClothingNeckDogTag
+  id: ClothingNeckDogTagGold
+  components:
+  - type: Sprite
+    color: "#ffc833"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#ffc833"
+      right:
+      - state: inhand-right
+        color: "#ffc833"
+  - type: Clothing
+    clothingVisuals:
+      neck:
+      - state: equipped-NECK
+        color: "#ffc833"
+  - type: PhysicalComposition
+    materialComposition:
+      Gold: 100
+  - type: StaticPrice
+    price: 75
+
+- type: loadout
+  id: DogTagGold
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 200h
+  storage:
+    back:
+    - ClothingNeckDogTagGold
+  groupBy: "dogtags"
+
+# endregion Dog Tags
+
 # region Games
 
 - type: loadout
