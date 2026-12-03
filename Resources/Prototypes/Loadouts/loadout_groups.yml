@@ -1630,6 +1630,7 @@
   - SecurityBeret
   - SecurityHat
   - TrooperHat
+  - SecuritySwatHelmet # Reserve edit: Security SWAT
 
 - type: loadoutGroup
   id: SecurityJumpsuit
@@ -1645,6 +1646,7 @@
   - VeteranOfficerBlackJumpsuit # Goobstation
   - SecurityMJ # Goob
   - SecurityMJSenior # Goob
+  - SecuritySwatJumpsuit # Reserve edit: Security SWAT
 
 - type: loadoutGroup
   id: SecurityBackpack
@@ -1672,6 +1674,7 @@
   - SecurityOfficerWintercoat
   - WinterCoatSeniorSecArmored # Goobstation
   - VeteranOfficerArmor # Goobstation
+  - SecuritySwatArmor # Reserve edit: Security SWAT
 
 - type: loadoutGroup
   id: SecurityShoes
