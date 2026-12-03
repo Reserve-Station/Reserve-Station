@@ -235,7 +235,7 @@
   equipment:
     suitstorage: WeaponShotgunEnforcer
   inhand:
-  - RiotShield
+  - RiotBulletShield
   storage:
     back:
     - BoxLethalshot
