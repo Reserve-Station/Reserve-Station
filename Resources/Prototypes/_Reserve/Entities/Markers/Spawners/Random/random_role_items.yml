@@ -517,21 +517,14 @@
     - id: FoodFrozenSnowconeClown
     - id: FoodFrozenSnowconeMime
 
+# Shared by all filled freezers. Has to fit into wall freezers, which use grid storage (30 cells), not entity storage.
+# The largest possible roll fills the grid completely, so check the sizes before adding anything here.
 - type: entityTable
   id: FillFreezer
   table: !type:AllSelector
     children:
     - !type:NestedSelector
-      tableId: MeatTable
-    - !type:NestedSelector
-      tableId: MeatTable
-    - !type:GroupSelector
-      children:
-      - id: FoodMeatSynth
-        amount: 2
-      - !type:NestedSelector
-        tableId: MeatTable
-      prob: 0.25
+      tableId: MeatTable # up to 16 cells
     - !type:GroupSelector
       children:
       - id: DrinkIceGlass
@@ -540,6 +533,9 @@
       prob: 0.65
     - !type:GroupSelector
       children:
+      - id: FoodMeatSynth
+        amount: 2
+        weight: 2
       - id: DrinkIcedTeaCan
         amount: 2
       - id: DrinkFrostOilGlass
@@ -547,7 +543,7 @@
       - id: FoodCondimentPacketColdsauce
         amount: 2
       - id: DrinkIcedTeaJug
-      prob: 0.25
+      prob: 0.375
     - !type:NestedSelector
       tableId: RandomFrozenSnackTable
       prob: 0.80
