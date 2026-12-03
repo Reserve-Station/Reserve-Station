@@ -1,0 +1,24 @@
+- type: entity
+  parent: BaseGameRule
+  id: MaintenanceSpiderSpawn
+  components:
+  - type: GameRule
+    chaosScore: 75 # less than the tarantula spawn because it spawns only 1 spider instead of a ton of tarantulas.
+  - type: StationEvent
+    weight: 2
+    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAudio:
+      path: /Audio/Announcements/aliens.ogg
+    earliestStart: 10
+    minimumPlayers: 15
+    duration: 30
+    chaos:
+      Hostile: 10 # 1 not hostile spider...
+      Medical: 20
+    eventType: HostilesSpawn
+  - type: VentCrittersRule
+    # Always exactly one spider: with min/max 0 the player-scaled count is 0, and the rule spawns at least 1.
+    min: 0
+    max: 0
+    table:
+      id: MobMaintSpider

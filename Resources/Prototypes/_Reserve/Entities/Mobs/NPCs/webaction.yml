@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseAction
+  id: ActionWebPassage
+  name: Web passage
+  description: Weave a dense web that only spiders can crawl through.
+  components:
+  - type: Action
+    icon: { sprite: _Reserve/Objects/Fun/SpecialSpiders/specialweb.rsi, state: webpassage }
+  - type: InstantAction
+    event: !type:WebPassageActionEvent

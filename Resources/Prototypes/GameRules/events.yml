@@ -33,6 +33,7 @@
     - id: MalignRiftSpawn # DeltaV
     - id: FloorGoblinMidRound # Goobstation
     - id: ClownGoblinMigration # Goobstation - New Midrounds
+    - id: MaintenanceSpiderSpawn # Reserve
     # - id: SantaClausSpawn # Goobstation, remove after new year
 
 - type: entityTable
