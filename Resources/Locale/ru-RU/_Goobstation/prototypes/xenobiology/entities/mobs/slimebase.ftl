@@ -6,5 +6,5 @@ ent-MobSlimeXenobioBaby = слайм
 ent-MobSlimeXenobioAdult = слайм
     .suffix = Взрослый
     .desc = Это так похоже на желе. Интересно, каково оно на вкус?
-ent-MobSlimeXenobioBabyPending = неопределенный слайм
+ent-MobSlimeXenobioBabyPending = неопределённый слайм
     .desc = Похоже, ещё не понятно, что это за слайм.

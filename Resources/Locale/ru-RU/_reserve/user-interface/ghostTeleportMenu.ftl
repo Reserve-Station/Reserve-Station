@@ -11,7 +11,7 @@ global-antagonist-ninja-name = Ниндзя
 global-antagonist-ninja-description = Напичканный высокими технологиями элитный боец.
 
 global-antagonist-zombie-name = Зомби
-global-antagonist-zombie-description = Восставший из мертвых под действием вируса.
+global-antagonist-zombie-description = Восставший из мёртвых под действием вируса.
 
 global-antagonist-dragon-name = Космический дракон
 global-antagonist-dragon-description = Дракон! Я вижу дракона!!
@@ -20,7 +20,7 @@ global-antagonist-revenant-name = Ревенант
 global-antagonist-revenant-description = Призрачное существо питающееся жизненной силой.
 
 global-antagonist-slime-name = Слизень
-global-antagonist-slime-description = Голодный сгусток чего-то одновременно твердого и жидкого.
+global-antagonist-slime-description = Голодный сгусток чего-то одновременно твёрдого и жидкого.
 
 global-antagonist-spider-name = Гигантский паук
 global-antagonist-spider-description = Соразмерный с человеком агрессивный паук.
@@ -69,7 +69,7 @@ global-antagonist-unknown-description = Подозрительно!!!
 
 ghost-teleport-menu-antagonists-label = Антагонисты
 ghost-teleport-menu-alive-label = Живые
-ghost-teleport-menu-dead-label = Мертвые
+ghost-teleport-menu-dead-label = Мёртвые
 ghost-teleport-menu-ghosts-label = Призраки
 ghost-teleport-menu-left-label = Вышедшие из тела
 ghost-teleport-menu-locations-label = Локации и объекты

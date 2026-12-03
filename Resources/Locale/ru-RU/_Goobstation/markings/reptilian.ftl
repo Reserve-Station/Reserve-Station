@@ -1,4 +1,4 @@
-marking-LizardHornsEasternDragon = Драконьи рога
+marking-LizardHornsEasternDragon = Унатх - рога (драконьи)
 
 marking-LizardHornsEasternDragon-dragon-antlers-left = Левый рог
 

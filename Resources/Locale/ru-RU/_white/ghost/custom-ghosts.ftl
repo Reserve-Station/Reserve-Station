@@ -2,7 +2,7 @@ custom-ghost-personal-name = Эксклюзивный призрак
 custom-ghost-personal-desc = Доступен только вам.
 
 custom-ghost-personal-placeholder-name = А где?
-custom-ghost-personal-placeholder-desc = Ваш кастомный призрак был удален. Если вы считаете, что произошла ошибка - обратитесь в дискорд.
+custom-ghost-personal-placeholder-desc = Ваш кастомный призрак был удалён. Если вы считаете, что произошла ошибка - обратитесь в дискорд.
 
 custom-ghost-default-name = Белый призрак
 custom-ghost-default-desc = Без всяких свистелок и перделок. Красота в простоте.

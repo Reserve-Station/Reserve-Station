@@ -19,8 +19,8 @@ card-stack-examine =
     }
 cards-stackquantitychange-added = Карта была добавлена (Всего карт: { $quantity })
 cards-stackquantitychange-removed = Карта была удалена (Всего карт: { $quantity })
-cards-stackquantitychange-joined = Стек был объединен (Всего карт: { $quantity })
-cards-stackquantitychange-split = Стек был разделен (Всего карт: { $quantity })
+cards-stackquantitychange-joined = Стек был объединён (Всего карт: { $quantity })
+cards-stackquantitychange-split = Стек был разделён (Всего карт: { $quantity })
 cards-stackquantitychange-unknown = Количество стеков изменилось (Всего карт: { $quantity })
 cards-verb-convert-to-deck = Преобразовать в колоду
 cards-verb-split = Разделить пополам

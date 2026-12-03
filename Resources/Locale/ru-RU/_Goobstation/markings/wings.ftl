@@ -1,5 +1,5 @@
 markings-category-Wings = Крылья
-marking-WingsRobotic = Роботизированные крылья
-marking-WingsRoboticMerciful = Крылья милосердного робота
+marking-WingsRobotic = КПБ - крылья (роботизированные)
+marking-WingsRoboticMerciful = КПБ - крылья (милосердного робота)
 
-marking-WingsMinimalistic = Минималистичные крылья
+marking-WingsMinimalistic = КПБ - крылья (минималистичные)

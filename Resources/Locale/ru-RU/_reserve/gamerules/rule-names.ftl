@@ -1,7 +1,7 @@
 # Names for game rules that have no name in their prototype, otherwise the admin log shows an empty event name
 ent-ColossusSpawn = Появление колосса
     .desc = { ent-BaseGameRule.desc }
-ent-DerelictSyndicateAssaultCyborgSpawn = Заброшенный штурмовой киборг Синдиката
+ent-DerelictSyndicateAssaultCyborgSpawn = Заброшенный штурмовой борг Синдиката
     .desc = { ent-BaseGameRule.desc }
 ent-DynamicRule = Динамический режим
     .desc = { ent-BaseGameRule.desc }
