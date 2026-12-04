@@ -8,6 +8,7 @@
   startingGear: PassengerGear
   icon: "JobIconPassenger"
   supervisors: job-supervisors-everyone
+  guides: [ Passenger, Games, FitnessAndSports, Painting ] # Reserve
   goobcoins: 20 #Goob content
   weight: 1  # Reserve edit: Fix Service Department job order
   access:

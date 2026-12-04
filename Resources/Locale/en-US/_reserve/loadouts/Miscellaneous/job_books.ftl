@@ -65,3 +65,35 @@ ent-BookJobLegal = objection!
 ent-BookJobChaplain = faith for beginners
     .desc = A book about the duties of a chaplain. Compatible with most known gods.
     .suffix = Loadout, Job Trinkets, Guidebook, Chaplain
+
+ent-BookJobEntertainment = the show must go on
+    .desc = A book about entertainers. The chapter on mimes is blank.
+    .suffix = Loadout, Job Trinkets, Guidebook, Entertainment
+
+ent-BookJobMassMedia = sources say
+    .desc = A book about news and broadcasting. The sources wished to remain anonymous.
+    .suffix = Loadout, Job Trinkets, Guidebook, Mass Media
+
+ent-BookJobFitnessAndSports = one more rep
+    .desc = A book about fitness and sports. Heavy enough to replace a dumbbell.
+    .suffix = Loadout, Job Trinkets, Guidebook, Fitness and Sports
+
+ent-BookJobZookeeping = it does not bite
+    .desc = A book about animal care. All the corners have been chewed.
+    .suffix = Loadout, Job Trinkets, Guidebook, Zookeeping
+
+ent-BookJobGames = roll for initiative
+    .desc = A book about games and leisure. Someone's game piece is stuck between the pages.
+    .suffix = Loadout, Job Trinkets, Guidebook, Games
+
+ent-BookJobPassenger = just passing through
+    .desc = A book about the duties of a passenger. It is very thin.
+    .suffix = Loadout, Job Trinkets, Guidebook, Passenger
+
+ent-BookJobPsychologist = and how does that make you feel?
+    .desc = A book about psychology and mood. It answers every question with another question.
+    .suffix = Loadout, Job Trinkets, Guidebook, Psychology
+
+ent-BookJobStationAI = ai, open the door
+    .desc = A book about the station AI. Half of it is about asking nicely.
+    .suffix = Loadout, Job Trinkets, Guidebook, Station AI
