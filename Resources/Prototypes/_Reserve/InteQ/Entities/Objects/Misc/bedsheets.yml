@@ -1,0 +1,14 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Misc/bedsheets.yml
+
+- type: entity
+  parent: BedsheetBase
+  id: BedsheetInteQ
+  name: InteQ bedsheet
+  description: It's decorated with a gold emblem.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Misc/inteq_bedsheet.rsi
+    state: sheetinteq
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Neck/Bedsheets/inteq_bedsheet.rsi

@@ -1,0 +1,11 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Devices/station_beacon.yml
+
+- type: entity
+  parent: DefaultStationBeacon
+  id: DefaultStationBeaconInteQSizo73
+  suffix: InteQ, Sizo-73
+  components:
+  - type: NavMapBeacon
+    defaultText: station-beacon-sizo-73
+    color: "#8B4513"

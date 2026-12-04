@@ -1,0 +1,38 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Catalog/Fills/Lockers/suit_storage.yml
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageInteQEliteHardsuit
+  suffix: InteQ Elite
+  components:
+  - type: StorageFill
+    contents:
+        - id: NitrogenTankFilled
+        - id: OxygenTankFilled
+        - id: ClothingOuterHardsuitInteQElite
+        - id: ClothingMaskBreath
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageInteQEVA
+  suffix: InteQ EVA
+  components:
+  - type: StorageFill
+    contents:
+        - id: NitrogenTankFilled
+        - id: OxygenTankFilled
+        - id: ClothingOuterEVASuitInteQ
+        - id: ClothingHeadHelmetEVAInteQ
+
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageInteQHardsuit
+  suffix: InteQ
+  components:
+  - type: StorageFill
+    contents:
+        - id: NitrogenTankFilled
+        - id: OxygenTankFilled
+        - id: ClothingOuterHardsuitInteQ
+        - id: ClothingMaskBreath

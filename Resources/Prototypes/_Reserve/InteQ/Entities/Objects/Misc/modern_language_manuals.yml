@@ -1,0 +1,18 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Misc/language_manuals.yml
+
+- type: entity
+  parent: BaseItem
+  id: ManualOldFastCodes
+  name: old fast code manual
+  description: Manual that teaches you the old fast code language.
+  suffix: 2 uses
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Misc/books.rsi
+    layers:
+    - state: inteq
+  - type: InteQLanguageManual
+    remainingUses: 2
+  - type: ScannableForPoints # Goob
+    points: 1

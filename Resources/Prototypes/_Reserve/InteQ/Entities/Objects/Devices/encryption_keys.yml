@@ -1,0 +1,20 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Devices/encryption_keys.yml
+
+- type: entity
+  parent: [EncryptionKey, BaseMinorContraband]
+  id: EncryptionKeyInteQ
+  name: InteQ encryption key
+  description: An encryption key used by InteQ.
+  components:
+  - type: EncryptionKey
+    channels:
+    - InteQ
+    defaultChannel: InteQ
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_brown
+    - state: inteq_label
+  - type: ScannableForPoints # Goob
+    points: 1

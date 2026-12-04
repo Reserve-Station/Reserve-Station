@@ -1,0 +1,17 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Weapons/Guns/Pistols/Pistols.yml
+
+- type: entity
+  parent: [BaseMajorContraband, WeaponPistolViper]
+  id: WeaponPistolInteQCommissar
+  name: Commissar
+  description: Small, easily concealable, but somewhat underpowered gun. Retrofitted with a fully automatic receiver. Uses 9mm auto ammo. It is painted in the InteQ brand color.
+  suffix: Pistol
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Weapons/Guns/Pistols/inteq_commissar.rsi
+  - type: Gun
+    selectedMode: FullAuto
+    availableModes:
+      - SemiAuto
+      - FullAuto

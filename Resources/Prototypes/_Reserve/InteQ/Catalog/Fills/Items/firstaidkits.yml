@@ -1,0 +1,21 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Catalog/Fills/Items/firstaidkits.yml
+
+- type: entity
+  parent: Surgerykit
+  id: SurgerykitFilled
+  suffix: Filled
+  components:
+  - type: StorageFill
+    contents:
+      - id: SawElectric
+      - id: Drill
+      - id: Hemostat
+      - id: Scalpel
+      - id: Retractor
+      - id: MedicalStitches
+      - id: BoneGel
+      - id: Cautery
+      - id: ClothingHandsGlovesLatex
+      - id: ClothingMaskSterile
+      - id: PillCanisterTramadol

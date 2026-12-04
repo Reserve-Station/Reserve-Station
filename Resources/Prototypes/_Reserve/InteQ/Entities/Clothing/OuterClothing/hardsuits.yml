@@ -1,0 +1,16 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/OuterClothing/hardsuits.yml
+
+- type: entity
+  parent: [ BaseMajorContraband, ClothingOuterHardsuitSyndie ]
+  id: ClothingOuterHardsuitInteQ
+  name: InteQ hardsuit
+  description: An upgraded version of the syndicate hardsuit that features enhanced fireproofing, pressure resist, and superior armor.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Hardsuits/inteq_hardsuit.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Hardsuits/inteq_hardsuit.rsi
+  - type: ToggleableClothing
+    clothingPrototypes: #Изменение Goobstation
+      head: ClothingHeadHelmetHardsuitInteQ

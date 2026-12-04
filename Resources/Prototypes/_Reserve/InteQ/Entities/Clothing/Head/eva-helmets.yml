@@ -1,0 +1,15 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Head/eva-helmets.yml
+
+- type: entity
+  parent: [ClothingHeadEVAHelmetBase, BaseMinorContraband]
+  id: ClothingHeadHelmetEVAInteQ
+  name: InteQ EVA helmet
+  description: A simple, stylish EVA helmet. Designed for maximum humble space-badassery.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_eva.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_eva.rsi
+  - type: Item
+    size: Normal

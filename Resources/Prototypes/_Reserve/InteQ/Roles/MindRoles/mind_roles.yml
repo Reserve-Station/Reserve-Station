@@ -1,0 +1,14 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Roles/MindRoles/mind_roles.yml
+
+- type: entity
+  parent: [ BaseMindRoleAntag, MindRoleGhostRoleNeutral ]
+  id: MindRoleGhostRoleInteQAntagonist
+  name: Ghost Role (InteQ Antagonist)
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    subtype: global-antagonist-inteq-name
+    antagPrototype: GenericTeamAntagonist
+
+# Кортикальный бурильщик

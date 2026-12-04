@@ -1,0 +1,16 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Ears/headsets_alt.yml
+
+- type: entity
+  parent: [ClothingHeadsetAlt, BaseMinorContraband]
+  id: ClothingHeadsetAltInteQ
+  name: InteQ over-ear headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyInteQ
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Ears/inteq_headset.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Ears/inteq_headset.rsi

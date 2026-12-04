@@ -1,0 +1,14 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+
+- type: entity
+  id: ActionToggleInteQEnergyDome
+  name: Toggle energy dome
+  description: Turn the energy barrier on or off.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    priority: -10
+    icon: { sprite: Objects/Weapons/Melee/e_shield.rsi, state: eshield-on }
+    useDelay: 1
+  - type: InstantAction
+    event: !type:ToggleActionEvent

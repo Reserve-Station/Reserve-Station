@@ -1,0 +1,10 @@
+# Адаптировано из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548 для штатной системы MOD-костюмов Резерва.
+
+- type: entity
+  parent: ClothingModsuitGauntletsStandard
+  id: ClothingModsuitGauntletsSuspicious
+  name: suspicious hardsuit gauntlets
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Hands/Modsuits/suspicious.rsi

@@ -1,0 +1,7 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Furniture/Tables/operating_table.yml
+
+- type: entity
+  parent: OperatingTable
+  id: OperatingTableFilled
+  suffix: Filled, Nitrous Oxide Tank

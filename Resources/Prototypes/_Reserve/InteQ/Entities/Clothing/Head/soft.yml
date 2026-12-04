@@ -1,0 +1,13 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Head/soft.yml
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatInteQSoft
+  name: InteQ cap
+  description: A truly.. badass accessory.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Soft/inteq_softhat.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Soft/inteq_softhat.rsi

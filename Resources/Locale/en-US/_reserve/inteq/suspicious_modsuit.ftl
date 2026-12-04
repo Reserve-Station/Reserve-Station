@@ -1,0 +1,13 @@
+ent-ClothingModsuitSuspicious = suspicious modsuit control unit
+    .desc = { ent-ClothingModsuitStandard.desc }
+ent-ClothingModsuitGauntletsSuspicious = suspicious modsuit gauntlets
+    .desc = { ent-ClothingModsuitGauntletsStandard.desc }
+ent-ClothingModsuitHelmetSuspicious = suspicious modsuit helmet
+    .desc = { ent-ClothingModsuitHelmetStandard.desc }
+ent-ClothingModsuitChestplateSuspicious = suspicious modsuit chestplate
+    .desc = { ent-ClothingModsuitChestplateStandard.desc }
+ent-ClothingModsuitBootsSuspicious = suspicious modsuit boots
+    .desc = { ent-ClothingModsuitBootsStandard.desc }
+ent-ClothingModsuitSuspiciousPowerCell = { ent-ClothingModsuitSuspicious }
+    .desc = { ent-ClothingModsuitSuspicious.desc }
+    .suffix = High-Capacity Battery

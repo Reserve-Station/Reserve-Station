@@ -1,0 +1,22 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Misc/inteq_mech_figurines.yml
+
+- type: entity
+  parent: BaseFigurineMech
+  id: ToyAres
+  name: Ares toy
+  description: Mini-Mecha action figure! 'Mecha InteQ. 1/2' is written on the back.
+  components:
+    - type: Sprite
+      sprite: _Reserve/InteQ/Objects/Fun/inteq_mech_figurines.rsi
+      state: ares
+
+- type: entity
+  parent: BaseFigurineMech
+  id: ToyHermes
+  name: Hermes toy
+  description: Mini-Mecha action figure! 'Mecha InteQ. 2/2' is written on the back.
+  components:
+    - type: Sprite
+      sprite: _Reserve/InteQ/Objects/Fun/inteq_mech_figurines.rsi
+      state: hermes

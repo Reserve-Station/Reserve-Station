@@ -1,0 +1,16 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Access/inteq.yml
+
+- type: accessLevel
+  id: InteQVanguard
+  name: id-card-access-level-inteq-vanguard
+
+- type: accessLevel
+  id: InteQVanguardLeader
+  name: id-card-access-level-inteq-vanguard-leader
+
+- type: accessGroup
+  id: InteQ
+  tags:
+  - InteQVanguardLeader
+  - InteQVanguard

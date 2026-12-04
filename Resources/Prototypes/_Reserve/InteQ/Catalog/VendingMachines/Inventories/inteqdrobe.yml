@@ -1,0 +1,39 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Catalog/VendingMachines/Inventories/inteqdrobe.yml
+
+- type: vendingMachineInventory
+  id: InteQDrobeInventory
+  startingInventory:
+    ClothingBackpackInteQ: 5
+    ClothingBackpackDuffelInteQ: 5
+    ClothingBackpackSatchelInteQ: 5
+    ClothingBackpackMessengerInteQ: 5
+    ClothingHeadHatInteQSoft: 5
+    ClothingHeadHelmetSwatInteQ: 5
+    ClothingEyesGogglessInteQ: 5
+    ClothingHeadInteQBeret: 5
+    ClothingHeadInteQHonorableBeret: 1
+    ClothingHeadHatInteQMAA: 1
+    ClothingNeckCloakInteQ: 1
+    ClothingHeadHelmetEVAInteQ: 2
+    ClothingOuterEVASuitInteQ: 2
+    ClothingUniformJumpsuitInteQFormal: 5
+    ClothingUniformJumpskirtInteQFormalDress: 5
+    ClothingUniformJumpsuitInteQOperative: 5
+    ClothingUniformJumpskirtInteQOperative: 5
+    ClothingUniformJumpsuitInteQMedical: 3
+    ClothingUniformJumpskirtInteQMedical: 3
+    ClothingUniformJumpsuitInteQHonorable: 1
+    ClothingOuterCoatInteQBattle: 3
+#    ClothingOuterCoatInteQHonorableBattle: 1 # Слишком сильная экипировка
+    ClothingOuterCoatInteQMedical: 3
+    ClothingOuterWinterInteQ: 5
+    ClothingOuterHoodieInteQ: 5
+    ItemFlagMiniInteQ: 5
+    FoodSnackInteQCookies: 20
+    CigPackInteQ: 10
+    HandledBoomBox: 1
+  contrabandInventory:
+    ClothingHeadHatInteQTacticalMaidHeadband: 5
+    ClothingUniformJumpskirtInteQTacticalMaid: 5
+    ClothingHandsInteQTacticalMaidGloves: 5

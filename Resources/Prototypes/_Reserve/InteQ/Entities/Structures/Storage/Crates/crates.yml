@@ -1,0 +1,26 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Arcane/Entities/Structures/Storage/Crates/crates.yml
+
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateInteQ
+  name: inteq crate
+  description: A brown steel crate with the signature orange shield of the InteQ PMC.
+  components:
+  - type: Icon
+    sprite: _Reserve/InteQ/Arcane/Structures/Storage/Crates/inteq.rsi
+  - type: Sprite
+    sprite: _Reserve/InteQ/Arcane/Structures/Storage/Crates/inteq.rsi
+
+- type: entity
+  parent: CrateBaseSecure
+  id: CrateInteQSecure
+  name: secure inteq crate
+  description: A brown steel crate with the signature orange shield of the InteQ PMC.
+  components:
+  - type: Icon
+    sprite: _Reserve/InteQ/Arcane/Structures/Storage/Crates/inteq_secure.rsi
+  - type: Sprite
+    sprite: _Reserve/InteQ/Arcane/Structures/Storage/Crates/inteq_secure.rsi
+  - type: AccessReader
+    access: [["InteQVanguardLeader"], ["InteQVanguard"]]

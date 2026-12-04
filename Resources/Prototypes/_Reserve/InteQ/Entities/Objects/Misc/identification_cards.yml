@@ -1,0 +1,39 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Misc/identification_cards.yml
+
+- type: entity
+  parent: IDCardStandard
+  id: InteQVanguardIDCard
+  name: InteQ ID card
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Reserve/InteQ/Objects/Misc/id_cards.rsi
+      state: brown
+    - sprite: _Reserve/InteQ/Objects/Misc/id_cards.rsi
+      state: sword
+  - type: PresetIdCard
+    job: InteQVanguard
+  - type: Access
+    tags:
+    - InteQVanguard
+    - Maintenance
+
+- type: entity
+  parent: IDCardStandard
+  id: InteQVanguardLeaderIDCard
+  name: InteQ ID card
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _Reserve/InteQ/Objects/Misc/id_cards.rsi
+      state: brown
+    - sprite: _Reserve/InteQ/Objects/Misc/id_cards.rsi
+      state: sword
+  - type: PresetIdCard
+    job: InteQVanguardLeader
+  - type: Access
+    groups:
+    - InteQ
+    tags:
+    - Maintenance

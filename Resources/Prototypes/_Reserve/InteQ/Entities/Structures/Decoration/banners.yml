@@ -1,0 +1,12 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Decoration/banners.yml
+
+- type: entity
+  parent: BannerBase
+  id: BannerInteQ
+  name: InteQ banner
+  description: Banner displaying the InteQ logo.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Decoration/banner.rsi
+    state: banner_inteq

@@ -1,0 +1,17 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Weapons/Guns/Ammunition/Boxes/inteq_boxes.yml
+
+- type: entity
+  parent: BaseMagazineBoxInteQ
+  id: MagazineBoxRifle762InteQ
+  name: ammunition box (7.62mm rifle)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeRifle762
+    whitelist:
+      tags:
+      - CartridgeRifle762
+  - type: Sprite
+    layers:
+      - state: icon
+      - state: 762

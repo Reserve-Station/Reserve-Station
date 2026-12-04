@@ -1,0 +1,9 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Arcane/Decals/tile_bricktile_white.yml
+
+- type: decal
+  id: ADTTileBrickTileWhiteEndW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Imported/_ADT/Decals/tile_bricktile.rsi
+    state: white_end_w

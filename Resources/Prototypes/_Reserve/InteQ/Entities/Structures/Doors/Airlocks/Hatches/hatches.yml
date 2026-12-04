@@ -1,0 +1,26 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Doors/Airlocks/Hatches/hatches.yml
+
+- type: entity
+  parent: Airlock
+  id: AirlockHatchInteQ
+  suffix: InteQ
+  name: brown hatch
+  description: Protects, pretty good.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Doors/Airlocks/Hatches/hatch_inteq.rsi
+  - type: Weldable
+    time: 10
+
+- type: entity
+  parent: AirlockGlass
+  id: AirlockHatchInteQGlass
+  suffix: InteQ
+  name: brown glass hatch
+  description: Protects, pretty good.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Doors/Airlocks/Hatches/hatch_glass_inteq.rsi
+  - type: Weldable
+    time: 10
