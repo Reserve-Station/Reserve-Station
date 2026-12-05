@@ -153,13 +153,16 @@ ent-PillCanisterCharcoal = баночка для таблеток
     .suffix = Уголь 10 ед, 3
     .desc = { ent-PillCanister.desc }
 
-ent-PillRomerol = таблетка ромерола
+ent-PillRomerol = таблетка
     .desc = { ent-Pill.desc }
+    .suffix = Ромерол 10 ед
 
-ent-PillAmbuzol = таблетка амбузола
+ent-PillAmbuzol = таблетка
     .desc = { ent-Pill.desc }
-ent-PillAmbuzolPlus = таблетка амбузола плюс
+    .suffix = Амбузол 10 ед
+ent-PillAmbuzolPlus = таблетка
     .desc = { ent-Pill.desc }
+    .suffix = Амбузол плюс 5 ед
 
 ent-PillCanisterRandom = { ent-PillCanister }
     .suffix = Случайный
