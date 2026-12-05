@@ -1,0 +1,72 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Wallmounts/posters.yml
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQ
+  name: InteQ
+  description: InteQ.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster4
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQJulie
+  name: Hot Lizards
+  description: Most beautiful lizards in the whole universe, join us!
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster7
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQNoSex
+  name: No Sex in InteQ
+  description: NO SEX!!!
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster5
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQRecruitment
+  name: Recruitment to the InteQ
+  description: Recruitment to the InteQ.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster1
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQVulp
+  name: InteQ Vulp
+  description: We even take furry freaks, join us!
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster6
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQWorkship
+  name: Workship with InteQ
+  description: Workship with InteQ.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster2
+
+- type: entity
+  parent: PosterBase
+  id: PosterContrabandInteQWorkship2
+  name: Workship with InteQ
+  description: Workship with InteQ.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Wallmounts/Posters/inteq_posters.rsi
+    state: inteq_poster3

@@ -1,0 +1,52 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/ai_factions.yml
+
+- type: npcFaction
+  id: InteQ
+  hostile:
+  - Dragon
+  - SimpleHostile
+  - AllHostile
+  - Xeno
+  - Zombie
+  - Xenoborg
+  # Goobstation: начало изменений
+  - Blob
+  - Shadowling
+  - Lavafauna
+  - Wraith
+  # Goobstation: конец изменений
+  friendly:
+  - NanoTrasen
+  - Syndicate
+  - InteQHostile
+
+- type: npcFaction
+  id: InteQHostile # Как AllHostile, но без враждебности к InteQ
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleHostile
+  - SimpleNeutral
+  - AllHostile
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Xenoborg
+  # Goobstation: начало изменений
+  - Changeling
+  - Heretic
+  - Blob
+  - Wizard
+  - PirateFaction
+  - Shadowling
+  - Lavafauna
+  - Wraith
+  - Assistant
+  # Goobstation: конец изменений
+  friendly:
+  - InteQ

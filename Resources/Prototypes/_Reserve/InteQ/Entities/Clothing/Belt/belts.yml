@@ -1,0 +1,24 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Belt/belts.yml
+
+- type: entity
+  parent: [ BaseMinorContraband, ClothingBeltStorageBase ]
+  id: ClothingBeltInteQWebbing
+  name: combat webbing
+  description: Unique and versatile chest mount in which you can store weapons and ammunition.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Belt/inteq_webbing.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Belt/inteq_webbing.rsi
+
+- type: entity
+  parent: [ BaseMinorContraband, ClothingBeltStorageBase ]
+  id: ClothingBeltInteQDropPouch
+  name: combat drop pouch
+  description: Improved unloading for storing various items
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Belt/inteq_droppouch.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Belt/inteq_droppouch.rsi

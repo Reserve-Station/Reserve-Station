@@ -1,0 +1,25 @@
+# Адаптировано из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/GameRules/events.yml
+
+- type: entity
+  parent: BaseGameRule
+  id: InteQAgentInvasion
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-inteqagent-start-announcement
+    startAudio:
+      path: /Audio/Effects/metal_break1.ogg
+    weight: 6
+    duration: 1
+    minimumPlayers: 30
+    earliestStart: 30
+    maxOccurrences: 1
+    eventType: HostilesSpawn
+    chaos:
+      Hostile: 30
+      Combat: 30
+      Medical: 20
+  - type: GameRule
+    chaosScore: 25
+  - type: RandomSpawnRule
+    prototype: SpawnPointGhostInteQAgent

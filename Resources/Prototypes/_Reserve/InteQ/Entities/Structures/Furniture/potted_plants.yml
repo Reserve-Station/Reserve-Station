@@ -1,0 +1,18 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Furniture/potted_plants.yml
+
+- type: entity
+  parent: PottedPlantBase
+  id: Hedge
+  name: hedge
+  description: Large bushy hedge
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Furniture/potted_plants.rsi
+    offset: "0.0,0.0"
+    state: hedge
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Physics
+    bodyType: Static

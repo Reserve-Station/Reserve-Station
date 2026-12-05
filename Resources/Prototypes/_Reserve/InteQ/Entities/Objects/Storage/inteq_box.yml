@@ -1,0 +1,17 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Storage/inteq_box.yml
+
+- type: entity
+  parent: [BoxCardboard, BaseMinorContraband]
+  id: BoxInteQ
+  name: brown box
+  suffix: InteQ, Empty
+  description: Brown box with a golden shield on its lid.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Storage/inteq_box.rsi
+    state: icon
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,3,3

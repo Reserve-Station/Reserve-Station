@@ -1,0 +1,12 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Head/helmets.yml
+
+- type: entity
+  parent: ClothingHeadHelmetInteQDarkTemplar
+  id: ClothingHeadHelmetInteQDarkTemplarAlt
+  name: dark crusader helmet
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_alt_dark_templar.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_alt_dark_templar.rsi

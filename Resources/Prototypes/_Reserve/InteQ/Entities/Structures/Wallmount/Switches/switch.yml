@@ -1,0 +1,13 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Arcane/Entities/Structures/Wallmount/Switches/switch.yml
+
+- type: entity
+  parent: LockableButton
+  id: LockableButtonInteQ
+  suffix: InteQ
+  components:
+  - type: AccessReader
+    access: [["InteQVanguard"]]
+  - type: Tag
+    tags:
+    - EmagImmune

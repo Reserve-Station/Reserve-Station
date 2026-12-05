@@ -1,0 +1,29 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Consumable/Food/snacks.yml
+
+- type: entity
+  parent: FoodSnackBase
+  id: FoodSnackInteQCookies
+  name: InteQ cookies
+  description: Cookies with something black.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - fortunecookie
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Consumable/Food/inteq_cookies.rsi
+    state: inteq_cookies
+  - type: Item
+  - type: Edible
+    trash:
+    - FoodPacketInteQCookiesTrash
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: FoodPacketTrash
+  id: FoodPacketInteQCookiesTrash
+  name: InteQ cookies packet
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Consumable/Food/inteq_cookies.rsi
+    state: inteq_cookies_trash

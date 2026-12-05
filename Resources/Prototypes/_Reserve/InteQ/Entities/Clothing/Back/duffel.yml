@@ -1,0 +1,20 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Back/duffel.yml
+
+- type: entity
+  parent: ClothingBackpackDuffelInteQ
+  id: ClothingBackpackDuffelInteQMedical
+  name: combat duffel bag
+  description: A large duffel bag for holding weapons and medical things.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Back/Duffels/inteq_duffel_med.rsi
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelInteQ
+  name: combat duffel bag
+  description: A large duffel bag for holding weapons and supplies.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Back/Duffels/inteq_duffel.rsi

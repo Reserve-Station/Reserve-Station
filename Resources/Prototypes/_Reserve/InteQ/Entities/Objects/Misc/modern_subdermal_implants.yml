@@ -1,0 +1,14 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Misc/subdermal_implants.yml
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: RadioImplantInteQ
+  name: radio implant
+  description: This implant grants access to the InteQ channel without a headset.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SubdermalImplant
+  - type: RadioImplant
+    radioChannels:
+    - InteQ

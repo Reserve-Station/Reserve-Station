@@ -1,0 +1,16 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/StatusIcon/job.yml
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconInteQ
+  icon:
+    sprite: /Textures/_Reserve/InteQ/Interface/Misc/job_icons.rsi
+    state: InteQ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconInteQLeader
+  icon:
+    sprite: /Textures/_Reserve/InteQ/Interface/Misc/job_icons.rsi
+    state: InteQ-Leader

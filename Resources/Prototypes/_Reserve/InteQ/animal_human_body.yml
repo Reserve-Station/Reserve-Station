@@ -1,0 +1,30 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+
+- type: body
+  id: InteQAnimalHuman
+  name: "animal"
+  root: torso
+  slots:
+    torso:
+      part: ChestHuman # Arcane
+      connections:
+      - right leg
+      - left leg
+      organs:
+        lungs: OrganAnimalLungs
+        stomach: OrganAnimalStomach
+        liver: OrganAnimalLiver
+        heart: OrganAnimalHeart
+        kidneys: OrganAnimalKidneys
+    right leg:
+      part: RightLegHuman # Arcane
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegHuman # Arcane
+      connections:
+      - left foot
+    right foot:
+      part: RightFootHuman # Arcane
+    left foot:
+      part: LeftFootHuman # Arcane

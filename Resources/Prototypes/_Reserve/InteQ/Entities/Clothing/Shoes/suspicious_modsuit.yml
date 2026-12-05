@@ -1,0 +1,17 @@
+# Адаптировано из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548 для штатной системы MOD-костюмов Резерва.
+
+- type: entity
+  parent: ClothingModsuitBootsStandard
+  id: ClothingModsuitBootsSuspicious
+  name: suspicious hardsuit boots
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Shoes/Modsuits/suspicious.rsi
+  - type: ModSuitSealedVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET-sealed
+      shoes-reptilian:
+      - state: equipped-FEET-sealed-reptilian

@@ -1,0 +1,36 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Hands/gloves.yml
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: ClothingHandsInteQTacticalMaidGloves
+  name: tactical maid gloves
+  description: Tactical maid gloves, every self-respecting maid should be able to discreetly eliminate her goals.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Hands/Gloves/inteq_maid_gloves.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Hands/Gloves/inteq_maid_gloves.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: ClothingHandsGlovesInteQInfiltrator
+  name: infiltrator gloves
+  description: Specialized combat gloves for carrying people around. Transfers tactical kidnapping and tackling knowledge to the user via the use of nanochips.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Hands/Gloves/inteq_infiltrator.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Hands/Gloves/inteq_infiltrator.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
+  - type: Thieving
+    stripTimeReduction: 1
+    stealthy: true
+  - type: ScannableForPoints # Goob
+    points: 1

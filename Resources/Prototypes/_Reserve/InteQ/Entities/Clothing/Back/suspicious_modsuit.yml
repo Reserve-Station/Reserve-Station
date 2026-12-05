@@ -1,0 +1,30 @@
+# Адаптировано из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548 для штатной системы MOD-костюмов Резерва.
+
+- type: entity
+  parent: ClothingModsuitStandard
+  id: ClothingModsuitSuspicious
+  name: suspicious modsuit control unit
+  description: A special modular suit control unit containing all necessary modular hardsuit parts.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Back/Modsuits/suspicious.rsi
+  - type: ModSuit
+    parts:
+      head: ClothingModsuitHelmetSuspicious
+      gloves: ClothingModsuitGauntletsSuspicious
+      outerClothing: ClothingModsuitChestplateSuspicious
+      shoes: ClothingModsuitBootsSuspicious
+
+- type: entity
+  parent: ClothingModsuitSuspicious
+  id: ClothingModsuitSuspiciousPowerCell
+  suffix: High-Capacity Battery
+  components:
+  - type: ItemSlots
+    slots:
+      mod-core:
+        name: modsuit-core-slot-name
+        startingItem: ModsuitCoreStandardHighCapacity
+        whitelist:
+          components:
+          - ModCore

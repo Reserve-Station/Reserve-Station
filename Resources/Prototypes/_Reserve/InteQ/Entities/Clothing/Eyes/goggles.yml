@@ -1,0 +1,18 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Clothing/Eyes/goggles.yml
+
+- type: entity
+  parent: [ ClothingEyesBase, BaseMinorContraband ]
+  id: ClothingEyesGogglessInteQ
+  name: yellow goggles
+  description: Used to help provide rudimentary eye cover. Enhanced shielding blocks many flashes.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Eyes/Goggles/inteq_goggles.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Eyes/Goggles/inteq_goggles.rsi
+  - type: FlashImmunity
+  - type: EyeProtection
+  - type: ShowJobIcons
+  - type: ScannableForPoints # Goob
+    points: 1

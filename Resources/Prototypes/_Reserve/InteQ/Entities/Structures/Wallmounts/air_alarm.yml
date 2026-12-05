@@ -1,0 +1,10 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Wallmounts/air_alarm.yml
+
+- type: entity
+  parent: AirAlarm
+  id: AirAlarmUnlocked
+  suffix: Unlocked
+  components:
+  - type: AccessReader
+    access: [ ]

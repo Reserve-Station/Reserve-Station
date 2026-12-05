@@ -1,0 +1,29 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Structures/Doors/Airlocks/access.yml
+
+- type: entity
+  parent: AirlockHatchInteQGlass
+  id: AirlockHatchInteQGlassVanguardLocked
+  suffix: InteQ, Vanguard, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsInteQVanguard ]
+
+- type: entity
+  parent: AirlockHatchInteQ
+  id: AirlockHatchInteQVanguardLeaderLocked
+  suffix: InteQ, Vanguard Leader, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsInteQVanguardLeader ]
+
+- type: entity
+  parent: AirlockHatchInteQ
+  id: AirlockHatchInteQVanguardLocked
+  suffix: InteQ, Vanguard, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsInteQVanguard ]

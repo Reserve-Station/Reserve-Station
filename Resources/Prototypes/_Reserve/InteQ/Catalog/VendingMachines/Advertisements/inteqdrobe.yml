@@ -1,0 +1,8 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Catalog/VendingMachines/Advertisements/inteqdrobe.yml
+
+- type: localizedDataset
+  id: InteQDrobeAds
+  values:
+    prefix: advertisement-inteqdrobe-
+    count: 1

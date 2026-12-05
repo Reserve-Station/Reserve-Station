@@ -1,0 +1,14 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Weapons/Guns/Ammunition/Projectiles/30rifle.yml
+
+- type: entity
+  parent: BaseBullet
+  id: BulletRifle762
+  name: bullet (7.62mm rifle)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 24
+      armorPenetration: 0.25

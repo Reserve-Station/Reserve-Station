@@ -1,0 +1,15 @@
+# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+# Источник: Resources/Prototypes/_Orion/Entities/Objects/Shields/shields.yml
+
+- type: entity
+  parent: [ BaseMajorContraband, EnergyShield ]
+  id: EnergyShieldInteQ
+  name: InteQ energy shield
+  description: Exotic energy shield, when folded, can even fit in your pocket.
+  components:
+    - type: Sprite
+      sprite: _Reserve/InteQ/Objects/Weapons/Melee/inteq_e_shield.rsi
+    - type: Item
+      sprite: _Reserve/InteQ/Objects/Weapons/Melee/inteq_e_shield.rsi
+
+# UEG
