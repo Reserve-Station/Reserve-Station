@@ -1668,6 +1668,7 @@
   - SecuritySatchel
   - SecurityDuffel
   - SecurityMessenger # Frontier
+  - SecuritySwatBackpack # Reserve edit: Security SWAT
 
 - type: loadoutGroup
   id: SecurityBelt

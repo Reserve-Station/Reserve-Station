@@ -31,6 +31,9 @@ ent-ClothingBeltWebbingSecuritySwatPlain = { ent-ClothingBeltWebbingSecuritySwat
 ent-ClothingBeltWebbingSecuritySwatPlainFilled = { ent-ClothingBeltWebbingSecuritySwat }
     .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
     .suffix = Security, SWAT, B, Filled
+ent-ClothingBackpackSecuritySwat = security SWAT backpack
+    .desc = A security backpack in grey. Holds just as much.
+    .suffix = Security, SWAT
 
 # Loadouts
 

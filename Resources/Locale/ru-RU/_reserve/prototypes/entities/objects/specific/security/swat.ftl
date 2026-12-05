@@ -31,6 +31,9 @@ ent-ClothingBeltWebbingSecuritySwatPlain = { ent-ClothingBeltWebbingSecuritySwat
 ent-ClothingBeltWebbingSecuritySwatPlainFilled = { ent-ClothingBeltWebbingSecuritySwat }
     .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
     .suffix = СБ, Спецназ, B, Заполненный
+ent-ClothingBackpackSecuritySwat = рюкзак спецназа СБ
+    .desc = Рюкзак СБ в серой расцветке. Вмещает столько же.
+    .suffix = СБ, Спецназ
 
 # Loadouts
 

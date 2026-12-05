@@ -73,7 +73,7 @@
     sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
 
 # Security carrier with a military chest rig look: same storage, whitelist and contraband status.
-# A: red-striped, the default one. B: plain.
+# A: red-striped, the default. B: plain.
 - type: entity
   parent: ClothingBeltSecurityWebbing
   id: ClothingBeltWebbingSecuritySwat
@@ -109,6 +109,30 @@
     containers:
       storagebase: !type:NestedSelector
         tableId: BeltSecurityEntityTable
+
+# Army backpack tinted grey. Standard backpack size, unlike the army one.
+- type: entity
+  parent: [ ClothingMilitaryBackpack, BaseSecurityContraband ]
+  id: ClothingBackpackSecuritySwat
+  components:
+  - type: Sprite
+    color: "#FFD5ED" # Cancels out the green tone.
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#FFD5ED"
+      right:
+      - state: inhand-right
+        color: "#FFD5ED"
+  - type: Clothing
+    clothingVisuals:
+      back:
+      - state: equipped-BACKPACK
+        color: "#FFD5ED"
+  - type: Storage
+    grid:
+    - 0,0,6,3
 
 # endregion Clothing
 
@@ -162,6 +186,14 @@
     proto: SecuritySwatOfficer
   equipment:
     gloves: ClothingHandsGlovesSecuritySwat
+
+- type: loadout
+  id: SecuritySwatBackpack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    back: ClothingBackpackSecuritySwat
 
 - type: loadout
   id: SecuritySwatWebbing
@@ -252,7 +284,7 @@
     outerClothing: ClothingOuterArmorSecuritySwat
     gloves: ClothingHandsGlovesSecuritySwat
     shoes: ClothingShoesBootsCombat
-    back: ClothingBackpackSecurity
+    back: ClothingBackpackSecuritySwat
     belt: ClothingBeltWebbingSecuritySwatFilled
     id: SecurityPDA
     pocket1: WeaponPistolMk58
