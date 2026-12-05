@@ -6,6 +6,7 @@
     DiceBag: 6
     Paper: 8
     d6Dice: 8
+    d20Dice: 4  # Reserve edit
     ChessBoard: 1
     BackgammonBoard: 1
     ParchisBoard: 1
@@ -21,10 +22,12 @@
     CardBoxBlack: 3 # GoobStation
     BoxPlaysetEvacPod: 1 # WD EDIT
     PokerChips100: 6 # GoobStation
+    BookJobGames: 1  # Reserve edit
   contrabandInventory:
     Basketball: 1
     FoodSnackBoritos: 3
     DrinkPwrGameCan: 3  # Reserve: Orchid's Barmania - Vendichaos
+    CardBoxNanotrasen: 1  # Reserve edit
   emaggedInventory: #Goob
     CardBoxSyndicate: 1
     ToyFigurineNukieElite: 1  # Reserve: Orchid's Barmania - Vendichaos
