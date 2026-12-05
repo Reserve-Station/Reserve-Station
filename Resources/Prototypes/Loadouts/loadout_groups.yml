@@ -89,9 +89,10 @@
   - ClothingHeadHatPartyWaterCup
   - MaterialCotton
   - CigarGoldCase
+  - Matchbox
+  - FlippoLighter
   - Vape
   - SmokingPipe
-  - FlippoLighter
   - LighterGold
   # Reserve edit end: Better trinket loadout
   # GoobStation Start
@@ -511,8 +512,8 @@
   # Reserve edit start: Better trinket loadout
   - BookBartendersManual
   - DrinkBeerBottleFullOfHolding
-  - Rag
-  - RagGold
+  - RagJob
+  - RagGoldJob
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
@@ -566,7 +567,7 @@
   - PlushieLouieChef
   - VinylDiskPizzaChef
   - VinylDiskLunchChef
-  - UtensilSetGold
+  - UtensilSetGoldJob
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup

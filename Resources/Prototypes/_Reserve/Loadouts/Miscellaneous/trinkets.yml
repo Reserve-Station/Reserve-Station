@@ -1849,6 +1849,18 @@
     - FlippoLighter
   groupBy: "smokeables"
 
+- type: loadout
+  id: Matchbox
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 5h
+  storage:
+    back:
+    - Matchbox
+  groupBy: "smokeables"
+
 - type: entity
   parent: Lighter
   id: LighterGold
