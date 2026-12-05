@@ -1047,6 +1047,13 @@
     - MaterialCotton
   groupBy: "species"
 
+- type: loadout
+  id: BrbSign
+  storage:
+    back:
+    - BrbSign
+  groupBy: "misc"
+
 # endregion Miscellaneous
 
 # region Towels
