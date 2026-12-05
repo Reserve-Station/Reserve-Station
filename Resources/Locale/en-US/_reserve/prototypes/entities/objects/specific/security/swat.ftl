@@ -20,11 +20,17 @@ ent-ClothingHandsGlovesSecuritySwat = security SWAT gloves
     .desc = Dark tactical gloves with a firm grip. They do not protect from electric shocks.
     .suffix = Security, SWAT
 ent-ClothingBeltWebbingSecuritySwat = security SWAT chest rig
-    .desc = A plain military-pattern chest rig. Holds the same security gear as the standard carrier, just without the bright colours.
-    .suffix = Security, SWAT
+    .desc = A military-pattern chest rig. Holds the same security gear as the standard carrier, just in a sterner look.
+    .suffix = Security, SWAT, A
 ent-ClothingBeltWebbingSecuritySwatFilled = { ent-ClothingBeltWebbingSecuritySwat }
     .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
-    .suffix = Security, SWAT, Filled
+    .suffix = Security, SWAT, A, Filled
+ent-ClothingBeltWebbingSecuritySwatPlain = { ent-ClothingBeltWebbingSecuritySwat }
+    .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
+    .suffix = Security, SWAT, B
+ent-ClothingBeltWebbingSecuritySwatPlainFilled = { ent-ClothingBeltWebbingSecuritySwat }
+    .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
+    .suffix = Security, SWAT, B, Filled
 
 # Loadouts
 

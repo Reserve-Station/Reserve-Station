@@ -72,10 +72,29 @@
   - type: Clothing
     sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
 
-# Security carrier with the plain military chest rig look: same storage, whitelist and contraband status.
+# Security carrier with a military chest rig look: same storage, whitelist and contraband status.
+# A: red-striped, the default one. B: plain.
 - type: entity
   parent: ClothingBeltSecurityWebbing
   id: ClothingBeltWebbingSecuritySwat
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/militarywebbingmed.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/militarywebbingmed.rsi
+
+- type: entity
+  parent: ClothingBeltWebbingSecuritySwat
+  id: ClothingBeltWebbingSecuritySwatFilled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: BeltSecurityEntityTable
+
+- type: entity
+  parent: ClothingBeltWebbingSecuritySwat
+  id: ClothingBeltWebbingSecuritySwatPlain
   components:
   - type: Sprite
     sprite: Clothing/Belt/militarywebbing.rsi
@@ -83,8 +102,8 @@
     sprite: Clothing/Belt/militarywebbing.rsi
 
 - type: entity
-  parent: ClothingBeltWebbingSecuritySwat
-  id: ClothingBeltWebbingSecuritySwatFilled
+  parent: ClothingBeltWebbingSecuritySwatPlain
+  id: ClothingBeltWebbingSecuritySwatPlainFilled
   components:
   - type: EntityTableContainerFill
     containers:
@@ -151,6 +170,16 @@
     proto: SecuritySwatOfficer
   equipment:
     belt: ClothingBeltWebbingSecuritySwatFilled
+  groupBy: "swatwebbing"
+
+- type: loadout
+  id: SecuritySwatWebbingPlain
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    belt: ClothingBeltWebbingSecuritySwatPlainFilled
+  groupBy: "swatwebbing"
 
 - type: loadoutGroup
   id: SecurityOfficerMask

@@ -20,11 +20,17 @@ ent-ClothingHandsGlovesSecuritySwat = перчатки спецназа СБ
     .desc = Тёмные тактические перчатки с цепким хватом. От удара током не защищают.
     .suffix = СБ, Спецназ
 ent-ClothingBeltWebbingSecuritySwat = РПС спецназа СБ
-    .desc = Простая РПС армейского образца. Вмещает то же снаряжение СБ, что и стандартная, только без ярких цветов.
-    .suffix = СБ, Спецназ
+    .desc = РПС армейского образца. Вмещает то же снаряжение СБ, что и стандартная, только выглядит строже.
+    .suffix = СБ, Спецназ, A
 ent-ClothingBeltWebbingSecuritySwatFilled = { ent-ClothingBeltWebbingSecuritySwat }
     .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
-    .suffix = СБ, Спецназ, Заполненный
+    .suffix = СБ, Спецназ, A, Заполненный
+ent-ClothingBeltWebbingSecuritySwatPlain = { ent-ClothingBeltWebbingSecuritySwat }
+    .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
+    .suffix = СБ, Спецназ, B
+ent-ClothingBeltWebbingSecuritySwatPlainFilled = { ent-ClothingBeltWebbingSecuritySwat }
+    .desc = { ent-ClothingBeltWebbingSecuritySwat.desc }
+    .suffix = СБ, Спецназ, B, Заполненный
 
 # Loadouts
 
