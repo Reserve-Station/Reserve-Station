@@ -1674,6 +1674,7 @@
   loadouts:
   - SecurityBelt
   - SecurityWebbing
+  - SecuritySwatWebbing # Reserve edit: Security SWAT
   - SecurityJudoBelt # Goobstation - Martial Arts
 
 - type: loadoutGroup

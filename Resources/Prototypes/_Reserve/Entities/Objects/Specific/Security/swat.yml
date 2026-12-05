@@ -72,6 +72,25 @@
   - type: Clothing
     sprite: _Reserve/Clothing/Hands/Gloves/swat.rsi
 
+# Security carrier with the plain military chest rig look: same storage, whitelist and contraband status.
+- type: entity
+  parent: ClothingBeltSecurityWebbing
+  id: ClothingBeltWebbingSecuritySwat
+  components:
+  - type: Sprite
+    sprite: Clothing/Belt/militarywebbing.rsi
+  - type: Clothing
+    sprite: Clothing/Belt/militarywebbing.rsi
+
+- type: entity
+  parent: ClothingBeltWebbingSecuritySwat
+  id: ClothingBeltWebbingSecuritySwatFilled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: BeltSecurityEntityTable
+
 # endregion Clothing
 
 # region Loadouts
@@ -124,6 +143,14 @@
     proto: SecuritySwatOfficer
   equipment:
     gloves: ClothingHandsGlovesSecuritySwat
+
+- type: loadout
+  id: SecuritySwatWebbing
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SecuritySwatOfficer
+  equipment:
+    belt: ClothingBeltWebbingSecuritySwatFilled
 
 - type: loadoutGroup
   id: SecurityOfficerMask
@@ -197,7 +224,7 @@
     gloves: ClothingHandsGlovesSecuritySwat
     shoes: ClothingShoesBootsCombat
     back: ClothingBackpackSecurity
-    belt: ClothingBeltSecurityWebbingFilled
+    belt: ClothingBeltWebbingSecuritySwatFilled
     id: SecurityPDA
     pocket1: WeaponPistolMk58
     pocket2: MagazinePistol
