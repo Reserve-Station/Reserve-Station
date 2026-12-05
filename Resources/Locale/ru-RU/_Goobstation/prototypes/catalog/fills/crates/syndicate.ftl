@@ -12,6 +12,7 @@ ent-CrateSyndicateDreadnought = { ent-CrateSyndicate } с дредноутом C
 
 ent-CratePizzaParty = аварийная доставка пиццы
     .desc = В конечном счёте, если все остальное не помогло, утешайтесь мыслью о том, что большее количество пиццы решает все проблемы. В набор входит 16 видов пиццы.
+    .suffix = Бомбы
 
 ent-CrateSyndicateUndetermined = { ent-CrateSyndicate } с неопределённым набором
     .desc = Содержит набор Cиндиката. Какой именно, ещё предстоит определить.

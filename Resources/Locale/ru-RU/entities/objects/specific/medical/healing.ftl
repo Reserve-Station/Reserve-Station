@@ -66,6 +66,7 @@ ent-Gauze10Lingering = { ent-Gauze }
 
 ent-AloeCream = алоэ крем
     .desc = Крем для наружного применения при ожогах.
+    .suffix = { ent-Ointment.suffix }
 
 ent-HealingToolbox = лечащий тулбокс
     .desc = Мощный тулбокс, пропитанный энергией робаста. Залечит ваши ранения и наполнит вас убийственными намерениями.

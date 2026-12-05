@@ -121,6 +121,7 @@ ent-ERTSecurityPDA = КПК офицера безопасности ОБР
     .desc = Красный значит мощный. На боку нацарапаны метки подсчёта.
 ent-CBURNPDA = КПК РХБЗЗ
     .desc = Пахнет гнилой плотью.
+    .suffix = { ent-ERTLeaderPDA.suffix }
 ent-PsychologistPDA = КПК психолога
     .desc = Выглядит безупречно чистым.
 ent-ReporterPDA = КПК репортёра

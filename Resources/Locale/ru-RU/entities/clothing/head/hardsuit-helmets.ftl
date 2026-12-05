@@ -42,6 +42,7 @@ ent-ClothingHeadHelmetHardsuitCybersun = шлем джаггернаута Cyber
     .desc = Изготовленный из спрессованной красной материи, этот шлем был разработан в хромосферном комплексе Тау.
 ent-ClothingHeadHelmetHardsuitWizard = шлем скафандра волшебника
     .desc = Причудливый шлем, инкрустированный драгоценными камнями, излучающий магическую энергию.
+    .suffix = { ent-ClothingHeadHatWizardBaseArmor.suffix }
 ent-ClothingHeadHelmetHardsuitLing = органический космический шлем
     .desc = Устойчивая к космическому давлению и температуре биомасса.
 ent-ClothingHeadHelmetHardsuitSpatio = шлем лёгкого скафандра утилизатора

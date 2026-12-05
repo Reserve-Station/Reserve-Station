@@ -5,5 +5,6 @@ ent-MopBucketFull = ведро для швабры
     .desc = { ent-MopBucket.desc }
 ent-MopBucketCubeWrapped = кубик ведра для швабры
     .desc = Разверни это чтобы получить кубик ведра для швабры.
+    .suffix = Упакованный
 ent-JanitorialTrolley = тележка уборщика
     .desc = Это альфа и омега санитарии.

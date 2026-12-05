@@ -44,6 +44,7 @@ ent-HappyHonkNukieSnacks = коробка закусок Синдиката
     .desc = { ent-HappyHonkNukie.desc }
 ent-HappyHonkCluwne = обед Жалкий Клувень
     .desc = Ничего хорошего из этого не выйдет.
+    .suffix = { ent-HappyHonk.suffix }
 ent-FoodMealHappyHonkClown = { ent-HappyHonk }
     .suffix = спавнер случайный обед
     .desc = { ent-HappyHonk.desc }

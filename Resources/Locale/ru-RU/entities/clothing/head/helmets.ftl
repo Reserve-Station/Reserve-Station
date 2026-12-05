@@ -25,6 +25,7 @@ ent-ClothingHeadHelmetThunderdome = шлем громовержца
     .desc = Да начнётся битва!
 ent-ClothingHeadHelmetWizardHelm = шлем волшебника
     .desc = Странного вида шлем, который, несомненно, принадлежал настоящему магу.
+    .suffix = { ent-ClothingHeadHatWizardBaseArmor.suffix }
 ent-ClothingHeadHelmetFire = пожарный шлем
     .desc = Лучший друг борцов с огнём. Обеспечивает определённую жаростойкость и выглядит круто.
 ent-ClothingHeadHelmetERTLeader = шлем лидера ОБР

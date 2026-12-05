@@ -19,6 +19,7 @@ ent-RPDRecharging = экспериментальный РФУ
     .suffix = Автоматически заражается
 ent-RCDRechargingCE = экспериментальный РСУ
     .desc = Усовершенствованное РСУ, которое пассивно генерирует заряд из внутреннего фабрикатора.
+    .suffix = Автозарядка
 ent-HandheldFaxNTR = ручной факс представителя NanoTrasen
     .desc = { ent-HandheldFax.desc }
     .suffix = ЦентКом

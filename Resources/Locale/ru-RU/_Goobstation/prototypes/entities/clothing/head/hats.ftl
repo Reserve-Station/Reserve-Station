@@ -16,6 +16,7 @@ ent-ClothingHeadHatPropeller = шляпа с пропеллером
     .desc = О, черт, вилликерс!
 ent-ClothingHeadHatPropellerFlipped = шляпа с пропеллером имеет
     .desc = { ent-ClothingHeadHatPropeller.desc }
+    .suffix = { ent-ClothingHeadHeadHatBaseFlipped.suffix }
 ent-ClothingHeadHatImam = повязка имама
     .desc = Хвала Аллаху.
 ent-ClothingHeadHatTrainer = шляпа карьерного тренера NanoTrasen

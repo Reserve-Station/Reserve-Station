@@ -65,6 +65,7 @@ ent-SpawnCMMobXenoQueen = спавнер - { ent-CMMobXenoQueen }
     .desc = { ent-MarkerBase.desc }
 ent-SpawnCMMobXenoRogueKing = спавнер - { ent-CMMobXenoRogueKing }
     .desc = { ent-MarkerBase.desc }
+    .suffix = НЕ МАППИТЬ
 
 ent-SpawnCMMobXenoDroneSentient = спавнер - { ent-CMMobXenoDroneSentient }
     .desc = { ent-MarkerBase.desc }

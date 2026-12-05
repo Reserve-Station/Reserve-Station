@@ -3,3 +3,4 @@ ent-ClothingNeckAmberFocus = янтарный фокус
     .suffix = Волшебство
 ent-ClothingEldritchMedalion = тёплый сверхъестественный медальон
     .desc = Странный медальон. Когда смотришь сквозь прозрачную поверхность, мир вокруг тебя тает. Ты видишь своё собственное бьющееся сердце и пульс тысячи других.
+    .suffix = { ent-ClothingNeckAmberFocus.suffix }

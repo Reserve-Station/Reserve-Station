@@ -4,5 +4,7 @@ ent-ClothingBackpackBlueshield = рюкзак офицера Синего Щит
     .desc = Очень прочный рюкзак, пахнет энергетическим пистолетом.
 ent-ClothingBackpackUnremoveable = { ent-ClothingBackpack }
     .desc = { ent-ClothingBackpack.desc }
+    .suffix = Несъёмный
 ent-ClothingBackpackSantasSack = мешок Санты
     .desc = Все, что вам нужно для распространения рождественского настроения, содержится внутри!
+    .suffix = Несъёмный
