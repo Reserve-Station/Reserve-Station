@@ -93,12 +93,11 @@ public sealed class ContrabandSystem : EntitySystem
             }
         }
 
-        var jobs = component.Comp.AllowedJobs.Select(p => _proto.Index(p).LocalizedName).ToArray(); //Goobstation?
         // if it is fully restricted, you're department-less, or your department isn't in the allowed list, you cannot carry it. Otherwise, you can.
         var carryingMessage = Loc.GetString("contraband-examine-text-avoid-carrying-around");
         var iconTexture = "/Textures/Interface/VerbIcons/lock-red.svg.192dpi.png";
         if (departments.Intersect(component.Comp.AllowedDepartments).Any() // Goobstation?
-            || jobs.Contains(jobId))
+            || component.Comp.AllowedJobs.Any(p => _proto.Index(p).MatchesJobTitle(jobId, _proto))) // Reserve: Alternate Job Titles
         {
             carryingMessage = Loc.GetString("contraband-examine-text-in-the-clear");
             iconTexture = "/Textures/Interface/VerbIcons/unlock-green.svg.192dpi.png";

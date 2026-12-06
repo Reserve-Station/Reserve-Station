@@ -3,6 +3,7 @@
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.ServerCurrency;
 using Content.Server._Reserve.LenaApi; //Reserve
+using Content.Server._Reserve.ServerCurrency; // Reserve edit: Reserve Red - AdminGuard
 using Content.Server._RMC14.LinkAccount;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
@@ -32,6 +33,7 @@ namespace Content.Goobstation.Server.ServerCurrency
         // [Dependency] private LinkAccountManager _linkAccount = default!; // Reserve edit: Fix warnings
         [Dependency] private GameTicker _gameTicker = default!;
         [Dependency] private LenaApiManager _lenaApiManager = default!; //Reserve
+        [Dependency] private RoundCoinsSystem _roundCoins = default!; // Reserve edit: Reserve Red - AdminGuard
 
         private int _goobcoinsPerPlayer = 10;
         private int _goobcoinsNonAntagMultiplier = 1;
@@ -72,7 +74,6 @@ namespace Content.Goobstation.Server.ServerCurrency
             var lowPopMultiplier = 1.0 - (_players.PlayerCount / (double)_players.MaxPlayers);
 
             var query = EntityQueryEnumerator<MindContainerComponent>();
-            var roundId = _gameTicker.RoundId; // Reserve-LenaApi
 
             while (query.MoveNext(out var uid, out var mindContainer))
             {
@@ -116,23 +117,7 @@ namespace Content.Goobstation.Server.ServerCurrency
                             money = (int) (money * Math.Min(1, roundMinutesActual / _goobcoinsShortRoundPenaltyTargetMinutes));
                         }
 
-                        // Reserve-LenaApi-Start
-                        if (_lenaApiManager.IsIntegrationEnabled)
-                        {
-                            if (user != null &&
-                                _lenaApiManager.Wrapper != null &&
-                                _players.TryGetSessionById(mind.OriginalOwnerUserId, out var originalSession))
-                            {
-                                var balance = user.ReserveCoins;
-                                ShowPopup(originalSession, balance, balance + money);
-                                _ = user.ModifyBalance(_lenaApiManager.Wrapper, money, 0, comment: $"РљРѕРЅРµС† СЂР°СѓРЅРґР° #{roundId}");
-                            }
-                        }
-                        else
-                        {
-                            _currencyMan.AddCurrency(mind.OriginalOwnerUserId.Value, money);
-                        }
-                        // Reserve-LenaApi-End
+                        _roundCoins.AddShiftPay(mind.OriginalOwnerUserId.Value, money, mindContainer.Mind.Value); // Reserve edit: Reserve Red - AdminGuard (paid to LenaApi or the local balance, and logged)
                     }
                 }
             }

@@ -20,6 +20,94 @@
 <GuideEntityEmbed Entity="PillCanister"/>
 </Box>
 
+## Посуда для реагентов
+Мензурки бывают разного объёма. Обычная мензурка вмещает 50 единиц, большая - 100. В техтоннелях иногда находят [color=#9fed58]огромную мензурку[/color] на 200 единиц. [color=#9fed58]Криостазисная мензурка[/color] (60 единиц) не даёт содержимому вступать в реакции - в ней можно хранить и переносить смеси, которые иначе прореагировали бы раньше времени. [color=#9fed58]Блюспейс-мензурка[/color] вмещает целых 1000 единиц. Мерный стакан на 25 единиц удобен для точных доз.
+<Box>
+<GuideEntityEmbed Entity="SmallBeakerMeasuringCup"/>
+<GuideEntityEmbed Entity="Beaker"/>
+<GuideEntityEmbed Entity="LargeBeaker"/>
+<GuideEntityEmbed Entity="HugeBeaker"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CryostasisBeaker"/>
+<GuideEntityEmbed Entity="BluespaceBeaker"/>
+<GuideEntityEmbed Entity="Jug"/>
+<GuideEntityEmbed Entity="ChemistryEmptyVial"/>
+</Box>
+
+## Шприцы, пипетки и гипоспреи
+- [bold]Шприц[/bold] набирает реагенты и вводит их пациенту или переливает в другую ёмкость. Режим (набор/ввод) переключается использованием шприца в руке.
+- [bold]Криостазисный шприц[/bold] хранит содержимое без реакций, [bold]блюспейс-шприц[/bold] вмещает 100 единиц.
+- [bold]Пипетка[/bold] вмещает всего 5 единиц - идеальна для точного дозирования. Ботаники тоже любят её за возможность отмерить удобрения.
+- [bold]Гипоспрей[/bold] мгновенно вводит лекарство без иглы. Обычно он есть у главного врача.
+<Box>
+<GuideEntityEmbed Entity="Syringe"/>
+<GuideEntityEmbed Entity="SyringeCryostasis"/>
+<GuideEntityEmbed Entity="SyringeBluespace"/>
+<GuideEntityEmbed Entity="Dropper"/>
+<GuideEntityEmbed Entity="Hypospray"/>
+</Box>
+Криостазисные и блюспейс-версии открываются исследованиями:
+<GuideTechnologyEmbed Technology="BiochemicalStasis"/>
+<GuideTechnologyEmbed Technology="BluespaceChemistry"/>
+
+## Химическое оборудование
+- [bold]Раздатчик химикатов[/bold] выдаёт базовые элементы. [bold]Энерго-раздатчик[/bold] работает от энергии станции и не требует картриджей.
+- [bold]ХимМастер[/bold] разделяет растворы, делает таблетки, бутылочки и пластыри.
+- [bold]Электроплитка[/bold] нагревает мензурки - многие реакции идут только при высокой температуре.
+- [bold]Настольная центрифуга[/bold] и [bold]электролизная установка[/bold] нужны для реакций, требующих центрифугирования или электролиза (это указано в рецепте).
+- [bold]Измельчитель[/bold] перемалывает и выжимает твёрдые ингредиенты.
+<Box>
+<GuideEntityEmbed Entity="ChemDispenser"/>
+<GuideEntityEmbed Entity="EnergyChemDispenser"/>
+<GuideEntityEmbed Entity="ChemMaster"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ChemistryHotplate"/>
+<GuideEntityEmbed Entity="MachineCentrifuge"/>
+<GuideEntityEmbed Entity="MachineElectrolysisUnit"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="KitchenReagentGrinder"/>
+<GuideEntityEmbed Entity="SmartFridgeMedical"/>
+</Box>
+Расходники можно взять в [color=#9fed58]ХимкоМате[/color], а форму - в [color=#9fed58]ХимШкафу[/color]. Сумка химика вмещает много таблеток и бутылочек.
+<Box>
+<GuideEntityEmbed Entity="VendingMachineChemicals"/>
+<GuideEntityEmbed Entity="VendingMachineChemDrobe"/>
+<GuideEntityEmbed Entity="ChemBag"/>
+<GuideEntityEmbed Entity="PillCanister"/>
+</Box>
+
+## Защитное снаряжение
+Химия опасна: кислоты разъедают, яды впитываются, а некоторые реакции взрываются или выделяют газ. Защищайтесь!
+- [bold]Химические очки[/bold] защищают глаза от брызг.
+- [bold]Перчатки химика[/bold] защищают руки от химических и термических ожогов, а [bold]химические прихватки[/bold] позволяют брать горячие мензурки.
+- [bold]Фартук химика[/bold] и халат защищают тело от брызг.
+- [bold]Противогаз[/bold] спасёт от ядовитых газов, а [bold]биозащитный костюм[/bold] - от самых опасных веществ.
+<Box>
+<GuideEntityEmbed Entity="ClothingEyesGlassesChemical"/>
+<GuideEntityEmbed Entity="ClothingMaskGas"/>
+<GuideEntityEmbed Entity="ClothingHeadHatHoodBioGeneral"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingHandsGlovesChemistAdvanced"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesMittsChemist"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesNitrile"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingOuterApronChemist"/>
+<GuideEntityEmbed Entity="ClothingOuterCoatLabChem"/>
+<GuideEntityEmbed Entity="ClothingOuterBioGeneral"/>
+</Box>
+Фартук, перчатки и прихватки химика можно распечатать в медицинском ТехФабе.
+
+## Модуль борга
+Борг с [color=#9fed58]химическим модулем[/color] получает мензурки, шприц, таблетницу и этикетировщик и может помогать в лаборатории.
+<Box>
+<GuideEntityEmbed Entity="BorgModuleChemical"/>
+</Box>
+
 ## Основы:
 На самом деле весь процесс изготовления предельно прост, нужно лишь знать чего ожидать. Внизу для вас расписан простой, пошаговый процесс.
 

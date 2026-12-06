@@ -207,9 +207,10 @@
       pickPlayer: false
       mindRoles:
       - MindRoleWizard
-      startingGear: WizardGear
+      startingGear: WizardGearLoadout  # Reserve edit: Antag loadouts
       unequipOldGear: true
       roleLoadout:
+      - AntagWizard  # Reserve edit: Antag loadouts
       - RoleSurvivalEVA
       components:
       - type: Wizard
@@ -531,6 +532,7 @@
       startingGear: ContractorGear
       unequipOldGear: true
       roleLoadout:
+      - AntagTraitor  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       components:
       - type: RandomMetadata

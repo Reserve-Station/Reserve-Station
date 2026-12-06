@@ -214,10 +214,8 @@ public sealed class DiscordProfileCog
             var jobName = Loc.GetString("discord-profile-no-job");
             if (!string.IsNullOrEmpty(highJob.Id) && _prototypes.TryIndex(highJob, out JobPrototype? job))
             {
-                jobName = humanoid.JobAlternateTitles.TryGetValue(highJob, out var altTitleId) &&
-                          _prototypes.TryIndex(altTitleId, out JobAlternateTitlePrototype? altTitle)
-                    ? altTitle.LocalizedName(humanoid.Gender)
-                    : Loc.GetString(job.Name);
+                jobName = humanoid.GetLocalizedAlternateTitle(highJob, _prototypes, _configuration)
+                          ?? Loc.GetString(job.Name);
             }
 
             var speciesName = humanoid.Species;

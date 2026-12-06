@@ -2,155 +2,155 @@
 
 ## patterns
 
-marking-RodentiaHeadBlaze = Голова - Блейз
+marking-RodentiaHeadBlaze = Родентия - голова (проточина)
 marking-RodentiaHeadBlaze-head_m = Голова
 marking-RodentiaHeadBlaze-blaze = Паттерн
-marking-RodentiaHeadRound = Голова - Цвет лица
+marking-RodentiaHeadRound = Родентия - голова (цвет лица)
 marking-RodentiaHeadRound-head_m = Голова
 marking-RodentiaHeadRound-round = Паттерн
 
 ## ears
 
-marking-RodentiaHeadTopEarBat = Уши - Летучая мышь
-marking-RodentiaHeadTopEarDefault = Rodentia Ears
+marking-RodentiaHeadTopEarBat = Родентия - уши (летучая мышь)
+marking-RodentiaHeadTopEarDefault = Уши
 marking-RodentiaHeadTopEarBat-bat = Наружное ухо
-marking-RodentiaHeadTopEarBatLarge = Уши - летучая мышь (большие)
+marking-RodentiaHeadTopEarBatLarge = Родентия - уши (летучая мышь, большие)
 marking-RodentiaHeadTopEarBatLarge-bat_large = Наружное ухо
-marking-RodentiaHeadTopEarHamster = Уши - Хомяк
+marking-RodentiaHeadTopEarHamster = Родентия - уши (хомяк)
 marking-RodentiaHeadTopEarHamster-hamster = Наружное ухо
 marking-RodentiaHeadTopEarHamster-hamster_overlay = Внутреннее ухо
-marking-RodentiaHeadTopEarLong = Уши - длинные
+marking-RodentiaHeadTopEarLong = Родентия - уши (длинные)
 marking-RodentiaHeadTopEarLong-long = Внешнее ухо
 marking-RodentiaHeadTopEarLong-long_overlay = Внутреннее ухо
-marking-RodentiaHeadTopEarMouse = Уши - Мышь
+marking-RodentiaHeadTopEarMouse = Родентия - уши (мышь)
 marking-RodentiaHeadTopEarMouse-mouse = Внешнее ухо
 marking-RodentiaHeadTopEarMouse-mouse_overlay = Внутреннее ухо
-marking-RodentiaHeadTopEarMouseLarge = Уши - Мышь (большие)
+marking-RodentiaHeadTopEarMouseLarge = Родентия - уши (мышь, большие)
 marking-RodentiaHeadTopEarMouseLarge-mouse_large = Внешнее
 marking-RodentiaHeadTopEarMouseLarge-mouse_large_overlay = Внутреннее ухо
-marking-RodentiaHeadTopEarNone = Уши - скрыты
+marking-RodentiaHeadTopEarNone = Родентия - уши (скрыты)
 marking-RodentiaHeadTopEarNone-none = Нет
-marking-RodentiaHeadTopEarPointy = Уши - заостренные
+marking-RodentiaHeadTopEarPointy = Родентия - уши (заострённые)
 marking-RodentiaHeadTopEarPointy-pointy = Наружное ухо
-marking-RodentiaHeadTopEarRabbit = Уши - кроличьи
+marking-RodentiaHeadTopEarRabbit = Родентия - уши (кролик)
 marking-RodentiaHeadTopEarRabbit-rabbit = Наружное ухо
 marking-RodentiaHeadTopEarRabbit-rabbit_overlay = Внутреннее ухо
-marking-RodentiaHeadTopEarSmall = Уши - маленькие
+marking-RodentiaHeadTopEarSmall = Родентия - уши (маленькие)
 marking-RodentiaHeadTopEarSmall-small = Внешнее ухо
 
 ## snout
 
-marking-RodentiaSnoutBat = Рыло - летучая мышь
+marking-RodentiaSnoutBat = Родентия - морда (летучая мышь)
 marking-RodentiaSnoutBat-bat = Рыло
 marking-RodentiaSnoutBat-bat_nose = Нос
-marking-RodentiaSnoutBatCounter = Рыло - летучая мышь, двухцветный
+marking-RodentiaSnoutBatCounter = Родентия - морда (летучая мышь, двухцветная)
 marking-RodentiaSnoutBatCounter-bat = Рыло
 marking-RodentiaSnoutBatCounter-bat_nose = Нос
 marking-RodentiaSnoutBatCounter-bat_overlay = Контр-тень
-marking-RodentiaSnoutFlat = Морда - плоская
+marking-RodentiaSnoutFlat = Родентия - морда (плоская)
 marking-RodentiaSnoutFlat-flat = Рыло
 marking-RodentiaSnoutFlat-flat_nose = Нос
-marking-RodentiaSnoutFlatCounter = Морда - плоская, двухцветная
+marking-RodentiaSnoutFlatCounter = Родентия - морда (плоская, двухцветная)
 marking-RodentiaSnoutFlatCounter-flat = Рыло
 marking-RodentiaSnoutFlatCounter-flat_nose = Нос
 marking-RodentiaSnoutFlatCounter-flat_overlay = Контрзатенение
-marking-RodentiaSnoutRound = Рыло - круглое
+marking-RodentiaSnoutRound = Родентия - морда (круглая)
 marking-RodentiaSnoutRound-round = Рыло
 marking-RodentiaSnoutRound-round_nose = Нос
-marking-RodentiaSnoutRoundCounter = Морда - круглая, двухцветная
+marking-RodentiaSnoutRoundCounter = Родентия - морда (круглая, двухцветная)
 marking-RodentiaSnoutRoundCounter-round = Рыло
 marking-RodentiaSnoutRoundCounter-round_nose = Нос
 marking-RodentiaSnoutRoundCounter-round_overlay = Контрзавеса
 
 ## cheeks
 
-marking-RodentiaCheeksRound = Щеки - круглые
+marking-RodentiaCheeksRound = Родентия - щёки (круглые)
 marking-RodentiaCheeksRound-cheeks = Щеки
-marking-RodentiaCheeksRoundCounter = Щеки - круглые, двухцветные
+marking-RodentiaCheeksRoundCounter = Родентия - щёки (круглые, двухцветные)
 marking-RodentiaCheeksRoundCounter-cheeks = Щеки
-marking-RodentiaCheeksRoundCounter-cheeks_overlay = Счетная тень
-marking-RodentiaCheeksFluff = Щеки - пух
+marking-RodentiaCheeksRoundCounter-cheeks_overlay = Счётная тень
+marking-RodentiaCheeksFluff = Родентия - щёки (пушистые)
 marking-RodentiaCheeksFluff-fluff = Пух на щеках
-marking-RodentiaCheeksFluffCounter = Щеки - пух, двухцветный
+marking-RodentiaCheeksFluffCounter = Родентия - щёки (пушистые, двухцветные)
 marking-RodentiaCheeksFluffCounter-fluff = Пух на щеках
-marking-RodentiaCheeksFluffCounter-fluff_overlay = Счетный оттенок
-marking-RodentiaCheeksFluffAlt = Щеки - пух, Alt
+marking-RodentiaCheeksFluffCounter-fluff_overlay = Счётный оттенок
+marking-RodentiaCheeksFluffAlt = Родентия - щёки (пушистые, альт.)
 marking-RodentiaCheeksFluffAlt-fluff_alt = Пух на щеках
-marking-RodentiaCheeksFluffAltCounter = Щеки - пух, альт, двухцветные
+marking-RodentiaCheeksFluffAltCounter = Родентия - щёки (пушистые, альт., двухцветные)
 marking-RodentiaCheeksFluffAltCounter-fluff_alt = Пух на щеках
-marking-RodentiaCheeksFluffAltCounter-fluff_alt_overlay = Счетная тень
-marking-RodentiaCheeksWhiskers = Усики
+marking-RodentiaCheeksFluffAltCounter-fluff_alt_overlay = Счётная тень
+marking-RodentiaCheeksWhiskers = Родентия - голова (вибриссы)
 marking-RodentiaCheeksWhiskers-whiskers = Усики
 
 # body markings
 
 ## tail
 
-marking-RodentiaTailBeaver = Хвост - Бобр
-marking-RodentiaTailDefault = Хвост - Грызун
+marking-RodentiaTailBeaver = Родентия - хвост (бобр)
+marking-RodentiaTailDefault = Хвост
 marking-RodentiaTailBeaver-beaver = Хвост
-marking-RodentiaTailHamster = Хвост - хомяк
+marking-RodentiaTailHamster = Родентия - хвост (хомяк)
 marking-RodentiaTailHamster-hamster = Хвост
-marking-RodentiaTailLong = Хвост - длинный
+marking-RodentiaTailLong = Родентия - хвост (длинный)
 marking-RodentiaTailLong-long = Хвост
-marking-RodentiaTailLongCounter = Хвост - длинный, двухцветный
+marking-RodentiaTailLongCounter = Родентия - хвост (длинный, двухцветный)
 marking-RodentiaTailLongCounter-long = Хвост
 marking-RodentiaTailLongCounter-long_overlay = Контр-тень
-marking-RodentiaTailLongCounterTip = Хвост - длинный, трехцветный
+marking-RodentiaTailLongCounterTip = Родентия - хвост (длинный, трёхцветный)
 marking-RodentiaTailLongCounterTip-long = Хвост
 marking-RodentiaTailLongCounterTip-long_overlay = Контражур
 marking-RodentiaTailLongCounterTip-long_tip = Наконечник
-marking-RodentiaTailMouse = Хвост - мышь
+marking-RodentiaTailMouse = Родентия - хвост (мышь)
 marking-RodentiaTailMouse-mouse = Хвост
-marking-RodentiaTailRabbit = Хвост - кролик
+marking-RodentiaTailRabbit = Родентия - хвост (кролик)
 marking-RodentiaTailRabbit-rabbit = Хвост
-marking-RodentiaTailRabbitCounter = Хвост - кролик, двухцветный
+marking-RodentiaTailRabbitCounter = Родентия - хвост (кролик, двухцветный)
 marking-RodentiaTailRabbitCounter-rabbit = Хвост
-marking-RodentiaTailRabbitCounter-rabbit_overlay = Счетный оттенок
-marking-RodentiaTailShort = Хвост - короткий
+marking-RodentiaTailRabbitCounter-rabbit_overlay = Счётный оттенок
+marking-RodentiaTailShort = Родентия - хвост (короткий)
 marking-RodentiaTailShort-short = Хвост
-marking-RodentiaTailSquirrel = Хвост - белка
+marking-RodentiaTailSquirrel = Родентия - хвост (белка)
 marking-RodentiaTailSquirrel-squirrel = Хвост
-marking-RodentiaTailSquirrelBicolor = Хвост - белка, двухцветный
+marking-RodentiaTailSquirrelBicolor = Родентия - хвост (белка, двухцветный)
 marking-RodentiaTailSquirrelBicolor-squirrel = Хвост
 marking-RodentiaTailSquirrelBicolor-squirrel_overlay = Вторичный
 
 ## patterns
 
-marking-RodentiaChestCountershade = Сундук - контр-тень
+marking-RodentiaChestCountershade = Родентия - грудь (контрастная окраска)
 marking-RodentiaChestCountershade-countershade = Контршейд
-marking-RodentiaChestCountershadeF = Грудь - контршейд
+marking-RodentiaChestCountershadeF = Родентия - грудь (контрастная окраска)
 marking-RodentiaChestCountershadeF-countershade_f = Контршейд
-marking-RodentiaLegLeftCountershade = Левая нога - контртень
+marking-RodentiaLegLeftCountershade = Родентия - левая нога (контрастная окраска)
 marking-RodentiaLegLeftCountershade-l_leg = Нога
 marking-RodentiaLegLeftCountershade-countershade_lleg = Контр-тень
-marking-RodentiaLegRightCountershade = Правая нога - контртень
+marking-RodentiaLegRightCountershade = Родентия - правая нога (контрастная окраска)
 marking-RodentiaLegRightCountershade-r_leg = Нога
 marking-RodentiaLegRightCountershade-countershade_rleg = Контр-тень
-marking-RodentiaChestFawn = Грудь - Олененок
+marking-RodentiaChestFawn = Родентия - грудь (оленёнок)
 marking-RodentiaChestFawn-fawn = Узор
-marking-RodentiaChestHooded = Грудь - с капюшоном
+marking-RodentiaChestHooded = Родентия - грудь (капюшон)
 marking-RodentiaChestHooded-hooded = Узор
-marking-RodentiaChestHoodedF = Грудь - с капюшоном
+marking-RodentiaChestHoodedF = Родентия - грудь (капюшон)
 marking-RodentiaChestHoodedF-hooded_f = Образец
 
 # base parts
 
-marking-RodentiaHeadBasic = Голова - базовый
+marking-RodentiaHeadBasic = Родентия - голова (базовая)
 marking-RodentiaHeadBasic-head_m = Голова
-marking-RodentiaArmLeftBasic = Левая рука - базовая
+marking-RodentiaArmLeftBasic = Родентия - левая рука (базовая)
 marking-RodentiaArmLeftBasic-l_arm = Рука
-marking-RodentiaArmRightBasic = Правая рука - базовая
+marking-RodentiaArmRightBasic = Родентия - правая рука (базовая)
 marking-RodentiaArmRightBasic-r_arm = Рука
-marking-RodentiaLegLeftBasic = Левая нога - базовая
+marking-RodentiaLegLeftBasic = Родентия - левая нога (базовая)
 marking-RodentiaLegLeftBasic-l_leg = Нога
-marking-RodentiaLegRightBasic = Правая нога - базовая
+marking-RodentiaLegRightBasic = Родентия - правая нога (базовая)
 marking-RodentiaLegRightBasic-r_leg = Нога
-marking-RodentiaHandLeftBasic = Левая кисть руки - базовая
+marking-RodentiaHandLeftBasic = Родентия - левая кисть (базовая)
 marking-RodentiaHandLeftBasic-l_hand = Кисть руки
-marking-RodentiaHandRightBasic = Правая кисть руки - базовая
+marking-RodentiaHandRightBasic = Родентия - правая кисть (базовая)
 marking-RodentiaHandRightBasic-r_hand = Кисть руки
-marking-RodentiaFootLeftBasic = Левая стопа - базовая
-marking-RodentiaFootLeftBasic-l_foot = Ступня
-marking-RodentiaFootRightBasic = Правая стопа - базовая
-marking-RodentiaFootRightBasic-r_foot = Ступня
+marking-RodentiaFootLeftBasic = Родентия - левая стопа (базовая)
+marking-RodentiaFootLeftBasic-l_foot = Стопа
+marking-RodentiaFootRightBasic = Родентия - правая стопа (базовая)
+marking-RodentiaFootRightBasic-r_foot = Стопа

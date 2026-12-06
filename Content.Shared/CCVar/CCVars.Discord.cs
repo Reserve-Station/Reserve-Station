@@ -42,13 +42,13 @@ public sealed partial class CCVars
     ///     URL of the Discord webhook which will relay all custom votes. If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordVoteWebhook =
-        CVarDef.Create("discord.vote_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.vote_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     URL of the Discord webhook which will relay all votekick votes. If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordVotekickWebhook =
-        CVarDef.Create("discord.votekick_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.votekick_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     URL of the Discord webhook which will relay round restart messages.
@@ -119,6 +119,20 @@ public sealed partial class CCVars
         CVarDef.Create("discord.admin_logs_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
     // Reserve edit end: Reserve Red - BanGuard
 
+    // Reserve edit start: Reserve Red - AdminGuard
+    /// <summary>
+    ///     Webhook for the coin log, used when the bot channel is not available. Falls back to the admin logs webhook.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordAdminCoinWebhook =
+        CVarDef.Create("discord.admin_coin_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    ///     Webhook for admin security logs, used when the bot channel is not available. No fallback.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordAdminSecurityWebhook =
+        CVarDef.Create("discord.admin_security_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    // Reserve edit end: Reserve Red - AdminGuard
+
     // Reserve start: Brainrot trigger logs
     public static readonly CVarDef<string> CustosDiscordChannelId =
         CVarDef.Create("discord.custos_channel_id", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
@@ -138,7 +152,7 @@ public sealed partial class CCVars
     ///     If left empty, disables the webhook.
     /// </summary>
     public static readonly CVarDef<string> DiscordNewsWebhook =
-        CVarDef.Create("discord.news_webhook", string.Empty, CVar.SERVERONLY);
+        CVarDef.Create("discord.news_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL); // Reserve edit: Make all webhooks confidential
 
     /// <summary>
     ///     HEX color of station news discord webhook's embed.

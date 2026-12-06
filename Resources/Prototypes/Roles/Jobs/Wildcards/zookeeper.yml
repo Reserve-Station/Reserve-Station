@@ -8,6 +8,7 @@
   startingGear: ZookeeperGear
   icon: "JobIconZookeeper"
   supervisors: job-supervisors-hop
+  guides: [ Zookeeping ] # Reserve
   goobcoins: 15 #Goob content
   weight: 2  # Reserve edit: Fix Service Department job order
   access:

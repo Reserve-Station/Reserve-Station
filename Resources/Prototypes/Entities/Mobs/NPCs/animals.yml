@@ -95,6 +95,8 @@
     deactivateSound: null
   - type: Body  # Reserve edit: Proper small animal organs
     prototype: Critter
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
 
 - type: entity
   name: bee
@@ -1017,6 +1019,7 @@
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
       state: crab
       sprite: Mobs/Animals/crab.rsi
+    scale: 0.8, 0.8  # Reserve edit: Hold more critters
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -1078,6 +1081,10 @@
       task: RuminantCompound
   - type: Body
     prototype: AnimalHemocyanin
+  - type: Item  # Reserve edit: Hold more critters
+    size: Small
+    storedRotation: 135
+    storedOffset: -2, 0
 
 - type: entity
   name: goat
@@ -1599,8 +1606,17 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
   - type: NameIdentifier
-    group: Monkey
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMonkey
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: Speech
     speechSounds: GoobMonkey # GoobStation
     speechVerb: Monkey
@@ -1644,8 +1660,17 @@
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   suffix: syndicate base
   components:
+  # Reserve edit start: Cat, kobold & monkey names
   - type: NameIdentifier
-    group: Monkey
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMonkey
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-primate
   - type: Speech
@@ -1826,6 +1851,17 @@
   parent: MobBaseKobold
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: Clumsy
     gunShootFailDamage:
       types:
@@ -1843,6 +1879,17 @@
   parent: MobBaseKobold
   suffix: syndicate base
   components:
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -1877,6 +1924,8 @@
   id: MobGuidebookMonkey
   description: A hopefully helpful monkey whose only purpose in life is for you to click on. Does this count as having a monkey give you a tutorial?
   components:
+    - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
+      nameSegments: null
     - type: GuidebookControlsTest
 
 - type: entity
@@ -2347,6 +2396,9 @@
   - type: Tag
     tags:
     - VimPilot
+  - type: Item  # Reserve edit: Hold more critters
+    size: Small
+    storedOffset: 0, -5
 
 
 - type: entity
@@ -2399,6 +2451,9 @@
       reagents:
       - ReagentId: Blood
         Quantity: 50
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
+    storedOffset: 0, -13
 
 - type: entity
   name: frog
@@ -2474,6 +2529,9 @@
   - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
     growth: 0.05
     maxGrowth: 1.25
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
+    storedOffset: 0, -10
 
 # Would be cool to have some functionality for the parrot to be able to sit on stuff
 - type: entity
@@ -3498,6 +3556,7 @@
   - type: Grammar
     attributes:
       gender: epicene
+      proper: true  # Reserve edit: Cat, kobold & monkey names
   - type: MobPrice
     price: 200
   - type: Tag
@@ -3507,6 +3566,14 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 4
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesCat
+    nameFormat: random-metadata-name-format-default
+  # Reserve edit end: Cat, kobold & monkey names
 
 - type: entity
   name: calico cat

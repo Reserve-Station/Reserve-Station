@@ -8,9 +8,6 @@
 		<GuideEntityEmbed Entity="ToyFigurineAtmosTech" Caption="Атмосферник"/>
 		<GuideEntityEmbed Entity="ToyFigurineChiefEngineer" Caption="СИ"/>
 	</Box>
-	<Box>
-		[color=#999999][italic][italic][/color]
-	</Box>
 
 	## Обязанности
 	Как правило, вы будете реагировать на [textlink="нарушения атмосферы" link="AtmosphericUpsets"] по всей станции.
@@ -22,7 +19,7 @@
 	В свободное время можно улучшать станцию: обустраивать помещения с особой атмосферой для [textlink="воксов" link="Vox"] и других рас или наладить производство [textlink="экзотических газов" link="Gasses"] для нужд станции.
 
 	## Справочный лист
-	- Стандартный состав атмосферы — [color=#a4885c]78% N2 и 22% O2 при давлении 101,24 кПа.[/color]
+	- Стандартный состав атмосферы — [color=#a4885c]79% N2 и 21% O2 при давлении 101,3 кПа.[/color]
 	- Газ подчиняется реальной математике. Можно использовать уравнение:
 	<Box>
 		[color=cyan]PV = nRT[/color]

@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Blood brothers start as ordinary crew - keep these mundane, at most an in-joke.
+# Only the initial brothers are roundstart; converted ones join mid-round and get nothing here.
+
+- type: roleLoadout
+  id: AntagBloodBrother
+  groups:
+  - TrinketsBloodBrother
+
+- type: loadoutGroup
+  id: TrinketsBloodBrother
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - PaperHalfCardBloodBrother
+  - RingBloodBrother
+  - RagSyndicate  # Blood-red rag, shared with the syndicate trinkets
+  - BookAntagBloodBrotherFriendship
+  - PosterRolledGuideBloodBrother
+  - TowelBloodBrother
+
+- type: entity
+  parent: Paper
+  id: PaperHalfCardBloodBrother
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: scrap
+    # Kept so PaperVisuals has layers to toggle; the scrap sprite has no writing overlay of its own.
+    - state: scrap
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: doc-text-half-card-blood-brother
+
+- type: loadout
+  id: PaperHalfCardBloodBrother
+  storage:
+    back:
+    - PaperHalfCardBloodBrother
+  groupBy: "folders"
+
+- type: entity
+  parent: PlasticRing
+  id: RingBloodBrother
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#7a1010"
+      - state: gem
+        color: "#d01c1c"
+
+- type: loadout
+  id: RingBloodBrother
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 50h
+  storage:
+    back:
+    - RingBloodBrother
+  groupBy: "ring"
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorBloodBrother
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#e0e0e0"
+    - state: iconstripe
+      color: "#7a1010"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#e0e0e0"
+      right:
+      - state: inhand-right
+        color: "#e0e0e0"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#e0e0e0"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#e0e0e0"
+      belt:
+      - state: equipped-BELT
+        color: "#e0e0e0"
+  - type: Fiber
+    fiberColor: fibers-white
+
+- type: loadout
+  id: TowelBloodBrother
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorBloodBrother
+  groupBy: "towels"
+
+# endregion

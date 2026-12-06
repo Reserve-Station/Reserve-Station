@@ -79,6 +79,12 @@
     ru-RU: "/ServerInfo/_Reserve/Guidebook/Science/Robotics.xml"
   children:
   - Cyborgs
+  - Bots # Reserve
+  - Mechs # Reserve
+  - IPCRepair # Reserve
+  - StationAI # Reserve
+  - Modsuits # Reserve
+  - Cybernetics # Reserve
 
 # - type: guideEntry
 #   id: ArtifactReports

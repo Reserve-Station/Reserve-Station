@@ -74,3 +74,7 @@ emote-fart-inhale-disarm-notice = You disarm your super fart.
 
 chat-emote-name-boop = Boop
 chat-emote-name-whirr = Whirr
+chat-emote-msg-boop = boops.
+chat-emote-msg-whirr = whirrs.
+chat-emote-name-hoot = Hoot
+chat-emote-msg-hoot = hoots.

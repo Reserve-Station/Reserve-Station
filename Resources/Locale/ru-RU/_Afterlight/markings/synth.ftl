@@ -1,124 +1,124 @@
 # Antennas
 
-marking-SynthAntenna = Антенна синта (Заводская)
+marking-SynthAntenna = Синт - антенны (заводская)
 marking-SynthAntenna-antenna_synth = Антенна
 
-marking-SynthAntennaCurl = Антенна синта (Завиток)
+marking-SynthAntennaCurl = Синт - антенны (завиток)
 marking-SynthAntennaCurl-antenna_curl = Антенна
 
-marking-SynthAntennaCurlSoft = Антенна синта (Мягкий завиток)
+marking-SynthAntennaCurlSoft = Синт - антенны (мягкий завиток)
 marking-SynthAntennaCurlSoft-antenna_curl_soft = Антенна
 
-marking-SynthAntennaLight = Антенна синта (Лёгкая)
+marking-SynthAntennaLight = Синт - антенны (лёгкая)
 marking-SynthAntennaLight-antenna_light = Лёгкая
 
-marking-SynthAntennaMajestic = Антенна синта (Величественная)
+marking-SynthAntennaMajestic = Синт - антенны (величественная)
 marking-SynthAntennaMajestic-antenna_majestic = Антенна
 
-marking-SynthAntennaSharp = Антенна синта (Острая)
+marking-SynthAntennaSharp = Синт - антенны (острая)
 marking-SynthAntennaSharp-antenna_sharp = Антенна
 
-marking-SynthAntennaSlash = Антенна синта (Скользящая)
+marking-SynthAntennaSlash = Синт - антенны (косая)
 marking-SynthAntennaSlash-antenna_slash = Антенна
 
-marking-SynthAntennaThick = Антенна синта (Толстая)
+marking-SynthAntennaThick = Синт - антенны (толстая)
 marking-SynthAntennaThick-antenna_thick = Антенна
 
-marking-SynthAntennaTwin = Антенна синта (Двойная)
+marking-SynthAntennaTwin = Синт - антенны (двойная)
 marking-SynthAntennaTwin-antenna_twin = Антенна
 
 # Arms
 
-marking-SynthLArmLight = Рука синта (Лёгкая) (Левая)
+marking-SynthLArmLight = Синт - левая рука (лёгкая)
 marking-SynthLArmLight-arm_light_l = Лёгкая
 
-marking-SynthRArmLight = Рука синта (Лёгкая) (Правая)
+marking-SynthRArmLight = Синт - правая рука (лёгкая)
 marking-SynthRArmLight-arm_light_r = Лёгкая
 
-marking-SynthLArmStarPauldron = Рука синта (Звёздная наплечная деталь) (Левая)
+marking-SynthLArmStarPauldron = Синт - левая рука (звёздный наплечник)
 marking-SynthLArmStarPauldron-star_pauldron_l = Наплечная деталь
 
-marking-SynthRArmStarPauldron = Рука синта (Звёздная наплечная деталь) (Правая)
+marking-SynthRArmStarPauldron = Синт - правая рука (звёздный наплечник)
 marking-SynthRArmStarPauldron-star_pauldron_r = Наплечная деталь
 
 # Chest
 
-marking-SynthChestComposite = Грудь синта (Композитная)
+marking-SynthChestComposite = Синт - грудь (композитная)
 marking-SynthChestComposite-composite = Композитная
 marking-SynthChestComposite-composite_frame = Рама
 
-marking-SynthChestLight = Грудь синта (Лёгкая)
+marking-SynthChestLight = Синт - грудь (лёгкая)
 marking-SynthChestLight-chest_light = Лёгкая
 
-marking-SynthChestStarCross = Грудь синта (Звёздный крест)
+marking-SynthChestStarCross = Синт - грудь (звёздный крест)
 marking-SynthChestStarCross-star_cross = Крест
 
 # Eyes
 
 # Head
 
-marking-SynthJawComposite = Челюсть синта (Композитная)
+marking-SynthJawComposite = Синт - челюсть (композитная)
 marking-SynthJawComposite-jaw_composite = Композитная
 
-marking-SynthVisor = Визор синта (Заводской)
+marking-SynthVisor = Синт - визор (заводской)
 marking-SynthVisor-visor = Визор
 marking-SynthVisor-visor_frame = Рама
 marking-SynthVisor-visor_plate = Пластина
 
-marking-SynthVisorStarCross = Визор синта (Звёздный крест)
+marking-SynthVisorStarCross = Синт - визор (звёздный крест)
 marking-SynthVisorStarCross-visor = Визор
 marking-SynthVisorStarCross-visor_frame = Рама
 marking-SynthVisorStarCross-visor_plate_star_cross = Пластина
 
 # Head Side
 
-marking-SynthCompositeHood = Капюшон синта (Композитный)
+marking-SynthCompositeHood = Синт - капюшон (композитный)
 marking-SynthCompositeHood-composite_hood = Композитный
 
-marking-SynthCompositeHoodLight = Капюшон синта (Композитный) (Лёгкий)
+marking-SynthCompositeHoodLight = Синт - капюшон (композитный, лёгкий)
 marking-SynthCompositeHoodLight-composite_hood_light = Лёгкий
 
-marking-SynthSolarFans = Солнечные вентиляторы синта
-marking-SynthSolarFans-solar_fans = Вентиляторы
+marking-SynthSolarFans = Синт - голова (солнечные панели)
+marking-SynthSolarFans-solar_fans = Вееры
 
 # Legs
 
-marking-SynthLFootToes = Ступня синта (Пальцы) (Левая)
+marking-SynthLFootToes = Синт - левая стопа (пальцы)
 marking-SynthLFootToes-toes_l = Пальцы
 
-marking-SynthLLegLight = Нога синта (Лёгкая) (Левая)
+marking-SynthLLegLight = Синт - левая нога (лёгкая)
 marking-SynthLLegLight-leg_light_l = Лёгкая
 
-marking-SynthRFootToes = Ступня синта (Пальцы) (Правая)
+marking-SynthRFootToes = Синт - правая стопа (пальцы)
 marking-SynthRFootToes-toes_r = Пальцы
 
-marking-SynthRLegLight = Нога синта (Лёгкая) (Правая)
+marking-SynthRLegLight = Синт - правая нога (лёгкая)
 marking-SynthRLegLight-leg_light_r = Лёгкая
 
 # Snout
 
-marking-SynthSnout = Морда синта (Заводская)
+marking-SynthSnout = Синт - морда (заводская)
 marking-SynthSnout-nose = Нос
 marking-SynthSnout-chin = Композитная
 
-marking-SynthSnoutBox = Морда синта (Коробка)
+marking-SynthSnoutBox = Синт - морда (коробка)
 marking-SynthSnoutBox-nose_box = Нос
 marking-SynthSnoutBox-chin = Композитная
 
 # Tails
 
-marking-SynthTail = Хвост синта (Заводской)
+marking-SynthTail = Синт - хвост (заводской)
 marking-SynthTail-factory = Хвост
 marking-SynthTail-factory_composite = Композитный
 
-marking-SynthTailLarge = Хвост синта (Большой)
+marking-SynthTailLarge = Синт - хвост (большой)
 marking-SynthTailLarge-large = Хвост
 marking-SynthTailLarge-large_composite = Композитный
 
-marking-SynthTailXenoCurl = Хвост ксеносинта (Завиток)
+marking-SynthTailXenoCurl = Синт - хвост (ксеносинта, завиток)
 marking-SynthTailXenoCurl-xeno_curl = Хвост
 
-marking-SynthTailXenoSpike = Хвост ксеносинта (Шип)
+marking-SynthTailXenoSpike = Синт - хвост (ксеносинта, шип)
 marking-SynthTailXenoSpike-xeno_spike = Хвост
 
 # Wings

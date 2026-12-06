@@ -1,34 +1,34 @@
-marking-VoxHairShortQuills = Вокс, Короткие перья
-marking-VoxHairBraids = Вокс, Косички
-marking-VoxHairCrestedQuills = Вокс, Гребнистые перья
-marking-VoxHairEmperorQuills = Вокс, Императорские перья
-marking-VoxHairFlowing = Вокс, Струящаяся
-marking-VoxHairHawk = Вокс, Ястреб
-marking-VoxHairKingly = Вокс, Королевская
-marking-VoxHairKeelQuills = Вокс, Килевые перья
-marking-VoxHairKeetQuills = Вокс, Перья цесарки
-marking-VoxHairAfro = Вокс, Афро
-marking-VoxHairLongBraid = Вокс, Длинная коса
-marking-VoxHairMohawk = Вокс, Могавк
-marking-VoxHairHorns = Вокс, Рога
-marking-VoxHairNights = Вокс, Ночная
-marking-VoxHairRazorClipped = Вокс, Бритва (Обрезанные)
-marking-VoxHairRazor = Вокс, Бритва
-marking-VoxHairSortBraid = Вокс, Короткая коса
-marking-VoxHairSurf = Вокс, Сёрфер
-marking-VoxHairTielQuills = Вокс, Тилские перья
-marking-VoxHairYasu = Вокс, Ясухиро
-marking-VoxHairMange = Вокс, Лишай
-marking-VoxHairPony = Вокс, Пони
-marking-VoxHairWiseBraid = Вокс, Мудрые косы
-marking-VoxHairSpotty = Вокс, Пёстрые волосы
+marking-VoxHairShortQuills = Короткие перья (вокс)
+marking-VoxHairBraids = Косички (вокс)
+marking-VoxHairCrestedQuills = Гребнистые перья (вокс)
+marking-VoxHairEmperorQuills = Императорские перья (вокс)
+marking-VoxHairFlowing = Струящаяся (вокс)
+marking-VoxHairHawk = Ястреб (вокс)
+marking-VoxHairKingly = Королевская (вокс)
+marking-VoxHairKeelQuills = Килевые перья (вокс)
+marking-VoxHairKeetQuills = Перья цесарки (вокс)
+marking-VoxHairAfro = Афро (вокс)
+marking-VoxHairLongBraid = Длинная коса (вокс)
+marking-VoxHairMohawk = Ирокез (вокс)
+marking-VoxHairHorns = Рога (вокс)
+marking-VoxHairNights = Ночная (вокс)
+marking-VoxHairRazorClipped = Бритва (вокс, обрезанные)
+marking-VoxHairRazor = Бритва (вокс)
+marking-VoxHairSortBraid = Короткая коса (вокс)
+marking-VoxHairSurf = Сёрфер (вокс)
+marking-VoxHairTielQuills = Тилские перья (вокс)
+marking-VoxHairYasu = Ясухиро (вокс)
+marking-VoxHairMange = Лишай (вокс)
+marking-VoxHairPony = Пони (вокс)
+marking-VoxHairWiseBraid = Мудрые косы (вокс)
+marking-VoxHairSpotty = Пёстрые волосы (вокс)
 
-marking-VoxHairBushy = Вокс, Пышные иглы
+marking-VoxHairBushy = Пышные иглы (вокс)
 
-marking-VoxHairHedgehog = Вокс, Ёж
+marking-VoxHairHedgehog = Ёж (вокс)
 
-marking-VoxHairMadScientist = Вокс, Безумный учёный
+marking-VoxHairMadScientist = Безумный учёный (вокс)
 
-marking-VoxHairSlick = Вокс, Гладкие иглы
+marking-VoxHairSlick = Гладкие иглы (вокс)
 
-marking-VoxHairCatfish = Вокс, Сом
+marking-VoxHairCatfish = Сом (вокс)

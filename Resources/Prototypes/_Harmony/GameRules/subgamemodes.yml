@@ -16,6 +16,8 @@
     selectionTime: IntraPlayerSpawn
     definitions:
     - prefRoles: [ BloodBrother ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagBloodBrother
       max: 1
       playerRatio: 1
       chaosScore: 300 # Goobstation

@@ -29,7 +29,10 @@ using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Players;
+using Content.Shared.Preferences;  // Reserve edit: Antag loadouts
+using Content.Shared.Preferences.Loadouts;  // Reserve edit: Antag loadouts
 using Content.Shared.Roles;
+using Content.Shared.Station;  // Reserve edit: Antag loadouts
 using Content.Shared.Whitelist;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
@@ -63,6 +66,9 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
     [Dependency] private readonly PlayTimeTrackingManager _playTimeManager = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ArrivalsSystem _arrivals = default!;
+    [Dependency] private readonly SharedStationSpawningSystem _spawningSystem = default!;  // Reserve edit: Antag loadouts
+    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;  // Reserve edit: Antag loadouts
+    [Dependency] private readonly IDependencyCollection _dependencies = default!;  // Reserve edit: Antag loadouts
 
     // arbitrary random number to give late joining some mild interest.
     public const float LateJoinRandomChance = 0.5f;
@@ -518,11 +524,13 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         EntityManager.AddComponents(player, def.Components);
 
         // Equip the entity's RoleLoadout and LoadoutGroup
-        List<ProtoId<StartingGearPrototype>> gear = new();
-        if (def.StartingGear is not null)
-            gear.Add(def.StartingGear.Value);
+        // Reserve edit start: Antag loadouts - equip starting gear, then every listed role loadout, then raise the event once
+        if (def.StartingGear is { } startingGear)
+            _spawningSystem.EquipStartingGear(player, startingGear, raiseEvent: false);
 
-        _loadout.Equip(player, gear, def.RoleLoadout);
+        EquipAntagRoleLoadouts(player, session, def.RoleLoadout);
+        _loadout.GearEquipped(player);
+        // Reserve edit end: Antag loadouts
 
         if (session != null)
         {
@@ -552,6 +560,81 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         var afterEv = new AfterAntagEntitySelectedEvent(session, player, ent, def);
         RaiseLocalEvent(ent, ref afterEv, true);
     }
+
+    // Reserve edit start: Antag loadouts
+    /// <summary>
+    /// Equips every listed role loadout, using the player's saved selections where they have them
+    /// and the loadout's defaults otherwise (e.g. survival loadouts, or entities without a player).
+    /// </summary>
+    private void EquipAntagRoleLoadouts(EntityUid player, ICommonSession? session, List<ProtoId<RoleLoadoutPrototype>>? roleLoadouts)
+    {
+        if (roleLoadouts is not { Count: > 0 })
+            return;
+
+        // The antag's body may not have a player attached yet (nukies and wizards get a fresh body,
+        // the mind is transferred later), so prefer the session we were given over the entity's actor.
+        if (session == null && TryComp(player, out ActorComponent? actor))
+            session = actor.PlayerSession;
+
+        HumanoidCharacterProfile? profile = null;
+        if (session != null && _pref.TryGetCachedPreferences(session.UserId, out var prefs))
+            profile = prefs.SelectedCharacter as HumanoidCharacterProfile;
+
+        // Don't require a player, so this works on Urists.
+        // Validate against the species of the body actually being equipped, which may not be the
+        // character's species - otherwise e.g. a vox nukie could get default survival gear meant for humans.
+        var speciesOverridden = false;
+        if (TryComp<HumanoidAppearanceComponent>(player, out var appearance))
+        {
+            profile ??= HumanoidCharacterProfile.DefaultWithSpecies(appearance.Species);
+            if (profile.Species != appearance.Species)
+            {
+                profile = profile.WithSpecies(appearance.Species);
+                speciesOverridden = true;
+            }
+        }
+
+        profile ??= new HumanoidCharacterProfile();
+
+        foreach (var roleLoadoutId in roleLoadouts.Distinct())
+        {
+            if (!_prototypeManager.TryIndex(roleLoadoutId, out var roleProto))
+            {
+                Log.Error($"Unable to find role loadout prototype {roleLoadoutId}");
+                continue;
+            }
+
+            if (!profile.Loadouts.TryGetValue(roleProto.ID, out var roleLoadout))
+            {
+                roleLoadout = new RoleLoadout(roleProto.ID);
+                roleLoadout.SetDefault(profile, session, _prototypeManager);
+            }
+            else if (speciesOverridden && session != null)
+            {
+                // Saved selections (including survival loadouts cached by the preferences manager) were validated
+                // against the character's species, not this body's - e.g. a plasmaman forced into a human wizard.
+                // Re-validate a copy so we don't hand out the wrong internals, and don't touch the cached prefs.
+                roleLoadout = roleLoadout.Clone();
+                roleLoadout.EnsureValid(profile, session, _dependencies);
+            }
+
+            // Order loadout selections by the order they appear on the prototype.
+            foreach (var group in roleLoadout.SelectedLoadouts.OrderBy(x => roleProto.Groups.FindIndex(e => e == x.Key)))
+            {
+                foreach (var item in group.Value)
+                {
+                    if (!_prototypeManager.TryIndex(item.Prototype, out var loadoutProto))
+                    {
+                        Log.Error($"Unable to find loadout prototype for {item.Prototype}");
+                        continue;
+                    }
+
+                    _spawningSystem.EquipStartingGear(player, loadoutProto, raiseEvent: false);
+                }
+            }
+        }
+    }
+    // Reserve edit end: Antag loadouts
 
     /// <summary>
     /// Gets an ordered player pool based on player preferences and the antagonist definition.

@@ -66,12 +66,12 @@
 
   [bold]Также инженерный ксеноборг начинает с инженерными модулями, например:[/bold]
   <Box>
-    <GuideEntityEmbed Entity="BorgModuleAdvancedTool" Caption="продвинутый инструментарный модуль киборга"/>
-    <GuideEntityEmbed Entity="BorgModuleConstruction" Caption="строительный модуль киборга"/>
+    <GuideEntityEmbed Entity="BorgModuleAdvancedTool" Caption="продвинутый инструментальный модуль борга"/>
+    <GuideEntityEmbed Entity="BorgModuleConstruction" Caption="строительный модуль борга"/>
   </Box>
   <Box>
-    <GuideEntityEmbed Entity="BorgModuleRCD" Caption="инженерный модуль киборга"/>
-    <GuideEntityEmbed Entity="BorgModuleCable" Caption="кабельный модуль киборга"/>
+    <GuideEntityEmbed Entity="BorgModuleRCD" Caption="РСУ-модуль борга"/>
+    <GuideEntityEmbed Entity="BorgModuleCable" Caption="кабельный модуль борга"/>
   </Box>
 
   ### Тяжёлый ксеноборг

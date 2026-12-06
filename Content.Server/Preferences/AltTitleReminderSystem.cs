@@ -7,6 +7,7 @@ using Content.Shared.Chat;
 using Content.Shared.GameTicking;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Preferences;
@@ -16,6 +17,7 @@ public sealed class AltTitleReminderSystem : EntitySystem
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly ILocalizationManager _loc = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
 
     public override void Initialize()
     {
@@ -31,11 +33,10 @@ public sealed class AltTitleReminderSystem : EntitySystem
         if (string.IsNullOrEmpty(ev.JobId) || !_prototype.TryIndex<JobPrototype>(ev.JobId, out var jobProto))
             return;
 
-        if (profile.JobAlternateTitles.TryGetValue(jobProto.ID, out var altTitleId) &&
-            _prototype.TryIndex(altTitleId, out var altTitleProto))
+        if (profile.GetLocalizedAlternateTitle(jobProto.ID, _prototype, _cfg) is { } altTitle) // Reserve: Alternate Job Titles
         {
             var message = _loc.GetString("job-alt-title-reminder",
-                ("altTitle", altTitleProto.LocalizedName(profile.Gender)),
+                ("altTitle", altTitle),
                 ("jobName", jobProto.LocalizedName));
 
             var wrappedMessage = _loc.GetString("chat-manager-server-wrap-message", ("message", message));

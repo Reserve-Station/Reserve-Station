@@ -7,4 +7,4 @@ station-ai-customization-window = Кастомизация ИИ
 # Info window
 sai-info-name-label = Имя ИИ: [color=white]{ $name }[/color]
 sai-ui-menu-title = Интерфейс ИИ
-sai-ui-robotics-button = Манифест киборгов
+sai-ui-robotics-button = Манифест боргов

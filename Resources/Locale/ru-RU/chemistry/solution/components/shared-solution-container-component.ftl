@@ -9,21 +9,21 @@ examinable-solution-has-recognizable-chemicals = В этом растворе в
 examinable-solution-recognized-first = [color={ $color }]{ $chemical }[/color]
 examinable-solution-recognized-next = , [color={ $color }]{ $chemical }[/color]
 examinable-solution-recognized-last = и [color={ $color }]{ $chemical }[/color]
-examinable-solution-on-examine-volume = Емкость { $fillLevel ->
+examinable-solution-on-examine-volume = Ёмкость { $fillLevel ->
     [exact] заполнена на [color=white]{$current}/{$max}[/color] ед.
    *[other] [bold]{ -solution-vague-fill-level(fillLevel: $fillLevel) }[/bold].
 }
 
-examinable-solution-on-examine-volume-no-max = Емкость { $fillLevel ->
+examinable-solution-on-examine-volume-no-max = Ёмкость { $fillLevel ->
     [exact] заполнена на [color=white]{$current}[/color] ед.
    *[other] [bold]{ -solution-vague-fill-level(fillLevel: $fillLevel) }[/bold].
 }
 
 examinable-solution-on-examine-volume-puddle = Лужа { $fillLevel ->
     [exact] [color=white]{$current}[/color] ед.
-    [full] течет через края!
-    [mostlyfull] течет через края!
-    [halffull] глубокая и течет.
+    [full] течёт через края!
+    [mostlyfull] течёт через края!
+    [halffull] глубокая и течёт.
     [halfempty] глубокая.
    *[mostlyempty] небольшая.
     [empty] еле заметна.

@@ -24,9 +24,10 @@
       max: 1
       mindRoles:
       - MindRoleWizard
-      startingGear: WizardGear
+      startingGear: WizardGearLoadout  # Reserve edit: Wizard outfit picker
       unequipOldGear: true
       roleLoadout:
+      - AntagWizard  # Reserve edit: Antag loadouts
       - RoleSurvivalEVA
       components:
       - type: Wizard
@@ -83,9 +84,10 @@
       pickPlayer: false
       mindRoles:
       - MindRoleWizard
-      startingGear: WizardGear
+      startingGear: WizardGearLoadout  # Reserve edit: Wizard outfit picker
       unequipOldGear: true
       roleLoadout:
+      - AntagWizard  # Reserve edit: Antag loadouts
       - RoleSurvivalEVA
       components:
       - type: Wizard

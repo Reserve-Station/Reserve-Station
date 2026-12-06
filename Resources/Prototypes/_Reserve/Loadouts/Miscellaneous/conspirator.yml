@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Conspirators start as ordinary crew - keep these mundane, at most an in-joke.
+
+- type: roleLoadout
+  id: AntagConspirator
+  groups:
+  - TrinketsConspirator
+
+- type: loadoutGroup
+  id: TrinketsConspirator
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - EnvelopeConspirator
+  - RingConspirator
+  - CardDeckBlackHeretic  # Shared with the heretic trinkets
+  - FolderThief  # Shared with the thief trinkets
+  - BookAntagConspiratorSocieties
+  - CartridgeGuideConspirator
+  - TowelConspirator
+
+- type: entity
+  parent: Envelope
+  id: EnvelopeConspirator
+  components:
+  - type: Paper
+    content: doc-text-envelope-conspirator
+
+- type: loadout
+  id: EnvelopeConspirator
+  storage:
+    back:
+    - EnvelopeConspirator
+  groupBy: "folders"
+
+# region Towel
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorConspirator
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#2b2b2b"
+    - state: iconstripe
+      color: "#c9a227"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#2b2b2b"
+      right:
+      - state: inhand-right
+        color: "#2b2b2b"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#2b2b2b"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#2b2b2b"
+      belt:
+      - state: equipped-BELT
+        color: "#2b2b2b"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: loadout
+  id: TowelConspirator
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 30h
+  storage:
+    back:
+    - TowelColorConspirator
+  groupBy: "towels"
+
+# endregion

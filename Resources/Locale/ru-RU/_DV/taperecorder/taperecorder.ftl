@@ -1,7 +1,7 @@
 cassette-repair-start = Вы начинаете наматывать ленту обратно на { THE($item) }.
-cassette-repair-finish = Вам удается перемотать ленту обратно в { THE($item) }.
+cassette-repair-finish = Вам удаётся перемотать ленту обратно в { THE($item) }.
 tape-cassette-position = Кассета имеет размер около [color=green]{ $position }%[/color] путь до конца.
-tape-cassette-damaged = Кассета размотана, почините ее с помощью ручки или отвертки.
+tape-cassette-damaged = Кассета размотана, почините её с помощью ручки или отвёртки.
 tape-recorder-playing = Магнитофон находится в режиме воспроизведения [color=green][/color].
 tape-recorder-stopped = Магнитофон остановлен.
 tape-recorder-empty = Магнитофон пуст.

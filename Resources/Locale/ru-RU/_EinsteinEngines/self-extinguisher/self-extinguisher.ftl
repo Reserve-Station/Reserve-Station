@@ -16,7 +16,7 @@ self-extinguisher-not-on-fire-other = { $target } { CONJUGATE-BE($target) } не
 
 self-extinguisher-not-immune-to-fire-self = Вы не защищены от огня!
 
-self-extinguisher-not-immune-to-fire-other = { $target } { CONJUGATE-BE($target) } не защищен от огня!
+self-extinguisher-not-immune-to-fire-other = { $target } { CONJUGATE-BE($target) } не защищён от огня!
 
 self-extinguisher-extinguish-self = { $item } тушит вас!
 

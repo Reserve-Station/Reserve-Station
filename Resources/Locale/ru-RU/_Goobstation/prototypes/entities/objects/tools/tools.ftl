@@ -1,4 +1,4 @@
-ent-SonicScrewdriver = звуковая отвертка
+ent-SonicScrewdriver = звуковая отвёртка
     .desc = Вззззз....
     .suffix = НЕ МАППИТЬ
 ent-RCDChrono = футуристичный РСУ

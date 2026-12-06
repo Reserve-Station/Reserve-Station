@@ -1,5 +1,5 @@
 ent-ClothingHeadHatHoodZeusHood = капюшон Зевса
-    .desc = Гарантированно не слетит при перепрыгивании с небоскреба на небоскреб.
+    .desc = Гарантированно не слетит при перепрыгивании с небоскрёба на небоскрёб.
 ent-ClothingHeadHatHoodWinterBso = капюшон зимнего пальто офицера Синего Щита
     .desc = { ent-ClothingHeadHatHoodWinterBase.desc }
 ent-ClothingHeadHatHoodWinterCapFancy = капюшон зимнего пальто капитана

@@ -1,0 +1,249 @@
+<Document>
+# Игры и досуг
+Даже на самой опасной станции найдётся время отдохнуть. Игры - отличный способ познакомиться с экипажем, поднять себе настроение и скоротать спокойную смену. Особенно это пригодится [color=#9fed58]ассистентам[/color], [color=#9fed58]библиотекарю[/color] и всем, у кого выдалась свободная минутка.
+
+# Аркадные автоматы
+Аркады обычно стоят в баре или комнате отдыха. В [color=#9fed58]«Космическом злодее»[/color] вы сражаетесь с космическим негодяем в пошаговой битве - а за победу автомат выдаёт приз-игрушку. [color=#9fed58]«NT-блоки»[/color] - старая добрая игра с падающими фигурками.
+<Box>
+<GuideEntityEmbed Entity="SpaceVillainArcadeFilled"/>
+<GuideEntityEmbed Entity="BlockGameArcade"/>
+</Box>
+
+# Автомат с игрушками
+Играть в [color=#9fed58]автомат с игрушками[/color] можно бесплатно: попробуйте ухватить клешнёй плюшевую игрушку! Выигрывать будете не всегда. Говорят, что взломанный автомат выдаёт совсем другие, «злые» игрушки... Автомат можно заказать в отделе снабжения - он приходит в ящике или упакованным.
+<Box>
+<GuideEntityEmbed Entity="ClawMachine"/>
+</Box>
+
+# Азартные игры
+[color=#a4885c]Играйте ответственно![/color] Азартные игры - быстрый способ остаться без денег.
+
+- [bold]Игровой автомат[/bold]: одна прокрутка стоит 250 кредитов. Выигрыш может быть от скромного до огромного - вплоть до джекпота. У квартирмейстера бывает личный автомат «для хайроллеров»: 100 000 за прокрутку и шанс выиграть миллион.
+- [bold]Подбрасыватель монет[/bold]: возьмите деньги в руку, используйте автомат - и с вероятностью 50% ставка удвоится. Или пропадёт.
+- [bold]Покерные фишки[/bold] пригодятся для покера и других карточных игр на интерес.
+<Box>
+<GuideEntityEmbed Entity="SlotMachine"/>
+<GuideEntityEmbed Entity="SlotMachineHighRoller"/>
+<GuideEntityEmbed Entity="CoinFlipper"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="PokerChips10"/>
+<GuideEntityEmbed Entity="PokerChips50"/>
+<GuideEntityEmbed Entity="PokerChips100"/>
+<GuideEntityEmbed Entity="PokerChips500"/>
+</Box>
+Игровые автоматы и подбрасыватели монет можно заказать в отделе снабжения.
+
+## Лотерея
+[color=#9fed58]«Грандиозная лотерея»[/color] - ящик-сюрприз из отдела снабжения. Внутри может оказаться что угодно: от пачки купюр (иногда на миллион!) до мусора, канистр, одежды, оружия, плюшевых игрушек, полезных или совершенно бесполезных вещей. Кроме того, через консоль сервисных событий можно официально объявить [bold]лотерею[/bold] для всей станции.
+<Box>
+<GuideEntityEmbed Entity="CrateCargoGambling"/>
+</Box>
+
+# Карты
+Колоды карт годятся для покера, «дурака» и любых других игр, которые вы знаете. Карты можно тасовать, раздавать и переворачивать.
+<Box>
+<GuideEntityEmbed Entity="CardBoxBlack"/>
+<GuideEntityEmbed Entity="CardBoxNanotrasen"/>
+</Box>
+
+# Настольные игры
+Шахматы, шашки, нарды и «парчиси» можно разложить на любом столе. Кости пригодятся почти в любой настольной игре.
+<Box>
+<GuideEntityEmbed Entity="ChessBoard"/>
+<GuideEntityEmbed Entity="CheckerBoard"/>
+<GuideEntityEmbed Entity="BackgammonBoard"/>
+<GuideEntityEmbed Entity="ParchisBoard"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DiceBag"/>
+<GuideEntityEmbed Entity="d6Dice"/>
+<GuideEntityEmbed Entity="d20Dice"/>
+</Box>
+
+## Карпы и Крипты
+[color=#9fed58]«Карпы и Крипты»[/color] - настольная ролевая игра, в которой один игрок - Мастер - ведёт историю, а остальные играют за своих героев. Для игры понадобятся:
+- [bold]лист персонажа[/bold] для каждого игрока - в нём записывают характеристики, снаряжение и историю героя;
+- [bold]мешочек с костями[/bold] - результат почти каждого действия решает бросок;
+- [bold]поле боя[/bold] - карта местности для сражений (бывают трава, снег, песок, луна и корабль);
+- фигурки для героев и монстров - подойдут минифигурки или любые мелкие предметы.
+
+Правила придумывает и объясняет Мастер. Библиотекарь - естественный Мастер станции: у него с начала смены есть двадцатигранник.
+<Box>
+<GuideEntityEmbed Entity="PaperCNCSheet"/>
+<GuideEntityEmbed Entity="DiceBag"/>
+<GuideEntityEmbed Entity="MagicDiceBag"/>
+<GuideEntityEmbed Entity="BooksBag"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="GrassBattlemap"/>
+<GuideEntityEmbed Entity="SnowBattlemap"/>
+<GuideEntityEmbed Entity="SandBattlemap"/>
+<GuideEntityEmbed Entity="MoonBattlemap"/>
+<GuideEntityEmbed Entity="ShipBattlemap"/>
+</Box>
+
+### Кости
+Мешочек с костями содержит полный набор для ролевых игр: к4, к6, к8, к10, к12, к20 и процентную кость (десятки для броска к100). Бросьте кость, используя её в руке или бросив на стол. Волшебный мешочек вмещает больше костей - пригодится для большой коллекции.
+<Box>
+<GuideEntityEmbed Entity="d4Dice"/>
+<GuideEntityEmbed Entity="d6Dice"/>
+<GuideEntityEmbed Entity="d8Dice"/>
+<GuideEntityEmbed Entity="d10Dice"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="d12Dice"/>
+<GuideEntityEmbed Entity="d20Dice"/>
+<GuideEntityEmbed Entity="PercentileDie"/>
+</Box>
+
+Кости - отличный предмет для коллекционирования! Самые опытные работники отдела снабжения могут взять в снаряжение редкие [color=#ffd700]золотую[/color] и [color=#ff77ff]радужную[/color] кости - покажите их друзьям за игровым столом.
+<Box>
+<GuideEntityEmbed Entity="d6DiceGold"/>
+<GuideEntityEmbed Entity="d6DiceRainbow"/>
+<GuideEntityEmbed Entity="d6Dice"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="d6DiceBloodRed"/>
+<GuideEntityEmbed Entity="d6DiceBlack"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="d6DiceCarpskinNavy"/>
+<GuideEntityEmbed Entity="d6DiceCarpskinPink"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="d6DiceLeatherboundCrimson"/>
+<GuideEntityEmbed Entity="d6DiceLeatherboundOrange"/>
+</Box>
+
+## EvacPod
+[color=#9fed58]EvacPod[/color] - карточная игра на выживание и обсуждение для 4 и более игроков. В секторе случилась катастрофа, и все добрались до эвакуационного шаттла - но мест на нём хватит не всем. Каждый игрок получает карты своего персонажа: профессию, биологию, здоровье, хобби, багаж, факт о себе и особое условие. Раунд за раундом игроки раскрывают карты, убеждают остальных в своей полезности и голосуют, кого не брать на шаттл. Карты шаттла и угроз меняют ситуацию по ходу игры.
+
+Всё нужное лежит в [color=#9fed58]игровом наборе EvacPod[/color]: колоды карт всех типов, ковры для разметки мест игроков и книга с подробными правилами.
+<Box>
+<GuideEntityEmbed Entity="BoxPlaysetEvacPod"/>
+<GuideEntityEmbed Entity="BookEvacPodStandartRules"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="EvacPodCarpet"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CardBoxEvacPodCatastrophe"/>
+<GuideEntityEmbed Entity="CardBoxEvacPodProfession"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CardBoxEvacPodHealth"/>
+<GuideEntityEmbed Entity="CardBoxEvacPodShuttle"/>
+</Box>
+
+## Дартс
+Повесьте мишень, возьмите дротики - и устройте чемпионат в баре. Подробнее - в разделе [textlink="Фитнес и спорт" link="FitnessAndSports"].
+<Box>
+<GuideEntityEmbed Entity="TargetDarts"/>
+<GuideEntityEmbed Entity="BoxDarts"/>
+</Box>
+
+# Торгомат «Безобидные развлечения»
+Почти всё для настольных игр продаётся в торгомате [color=#9fed58]«Безобидные развлечения»[/color]: кости, доски, поля боя, листы персонажей, колоды карт, покерные фишки, набор EvacPod и коробки с минифигурками. Если покопаться в нём как следует, можно найти и кое-что ещё.
+<Box>
+<GuideEntityEmbed Entity="VendingMachineGames"/>
+</Box>
+
+# Игрушки
+## Коллекционные минифигурки
+В коробке [color=#9fed58]«Загадочные космонавты»[/color] лежит случайная фигурка одного из членов экипажа - соберите их все! Фигурки также отлично подходят для «Карпов и Крипт».
+<Box>
+<GuideEntityEmbed Entity="MysteryFigureBox"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ToyFigurineCaptain"/>
+<GuideEntityEmbed Entity="ToyFigurineClown"/>
+<GuideEntityEmbed Entity="ToyFigurineLibrarian"/>
+</Box>
+
+## Разные игрушки
+<Box>
+<GuideEntityEmbed Entity="ToyRubberDuck"/>
+<GuideEntityEmbed Entity="ToyHonk"/>
+<GuideEntityEmbed Entity="ToyIan"/>
+<GuideEntityEmbed Entity="ToyNuke"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ToyAi"/>
+<GuideEntityEmbed Entity="ToyRipley"/>
+<GuideEntityEmbed Entity="ToyGygax"/>
+<GuideEntityEmbed Entity="ToyDurand"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ToyPhazon"/>
+<GuideEntityEmbed Entity="ToyMauler"/>
+</Box>
+
+## Игрушечное оружие
+Игрушечные мечи, поролоновые клинки и арбалеты, пистонные пистолеты и водные пистолеты - для дружеских сражений. Помните: служба безопасности может не сразу понять, что ваш пистолет - игрушка. Не размахивайте им у неё перед носом!
+<Box>
+<GuideEntityEmbed Entity="FoamBlade"/>
+<GuideEntityEmbed Entity="FoamCutlass"/>
+<GuideEntityEmbed Entity="ToyHammer"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ToySword"/>
+<GuideEntityEmbed Entity="FoamCrossbow"/>
+<GuideEntityEmbed Entity="RevolverCapGun"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="WeaponWaterPistol"/>
+<GuideEntityEmbed Entity="WeaponWaterBlaster"/>
+<GuideEntityEmbed Entity="WeaponWaterBlasterSuper"/>
+</Box>
+
+## Плюшевые игрушки
+Плюшевые игрушки можно обнимать, бросать и коллекционировать. Их выдают автоматы с игрушками, их можно заказать ящиком или выиграть в лотерею. Опытные члены экипажа могут взять плюшевую ящерицу своей профессии в снаряжение.
+<Box>
+<GuideEntityEmbed Entity="PlushieCarp"/>
+<GuideEntityEmbed Entity="PlushieLizard"/>
+<GuideEntityEmbed Entity="PlushieBee"/>
+<GuideEntityEmbed Entity="PlushieMoth"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="PlushieSharkBlue"/>
+<GuideEntityEmbed Entity="PlushieSlime"/>
+<GuideEntityEmbed Entity="PlushieNuke"/>
+<GuideEntityEmbed Entity="PlushiePenguin"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="PlushieLizardJobClown"/>
+<GuideEntityEmbed Entity="PlushieLizardJobLibrarian"/>
+</Box>
+
+## Воздушные шары
+Шарики - лучшее украшение для праздника. Их можно заказать наборами в отделе снабжения.
+<Box>
+<GuideEntityEmbed Entity="BalloonCorgi"/>
+<GuideEntityEmbed Entity="BalloonNT"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="RedBalloon"/>
+<GuideEntityEmbed Entity="RainbowBalloon"/>
+</Box>
+
+## Где взять
+Отдел снабжения продаёт ящики с весельем на любой вкус: игрушки, плюшевые игрушки, поролоновое и водное оружие, наборы для дартса и шарики.
+<Box>
+<GuideEntityEmbed Entity="CrateFunToyBox"/>
+<GuideEntityEmbed Entity="CrateFunPlushie"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateFunFoamGuns"/>
+<GuideEntityEmbed Entity="CrateFunWaterGuns"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateFunDartsSet"/>
+<GuideEntityEmbed Entity="CrateBalloonPackage"/>
+</Box>
+
+# Костюмированные вечеринки
+Для тематических вечеринок и спектаклей загляните в театральный торгомат - подробнее в разделе [textlink="Артисты" link="Entertainment"].
+
+[textlink="Фитнес и спорт" link="FitnessAndSports"] · [textlink="Артисты" link="Entertainment"] · [textlink="Рисование" link="Painting"]
+</Document>

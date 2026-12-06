@@ -539,18 +539,19 @@ namespace Content.Server.Mail
 
         public bool TryMatchJobTitleToDepartment(string jobTitle, [NotNullWhen(true)] out string? jobDepartment)
         {
-            foreach (var department in _prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
+            // Reserve: Alternate Job Titles - resolve the job first (title may be an alternate one), then its department
+            if (TryMatchJobTitleToPrototype(jobTitle, out var jobPrototype))
             {
-                foreach (var role in department.Roles)
+                foreach (var department in _prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
                 {
-                    if (_prototypeManager.TryIndex(role, out JobPrototype? jobPrototype)
-                        && jobPrototype.LocalizedName == jobTitle)
+                    if (department.Roles.Contains(jobPrototype.ID))
                     {
                         jobDepartment = department.ID;
                         return true;
                     }
                 }
             }
+            // Reserve: Alternate Job Titles - end
 
             jobDepartment = null;
             return false;
@@ -566,6 +567,17 @@ namespace Content.Server.Mail
                     return true;
                 }
             }
+
+            // Reserve: Alternate Job Titles - exact job names take priority, alternate titles are checked after
+            foreach (var job in _prototypeManager.EnumeratePrototypes<JobPrototype>())
+            {
+                if (job.MatchesJobTitle(jobTitle, _prototypeManager))
+                {
+                    jobPrototype = job;
+                    return true;
+                }
+            }
+            // Reserve: Alternate Job Titles - end
 
             jobPrototype = null;
             return false;

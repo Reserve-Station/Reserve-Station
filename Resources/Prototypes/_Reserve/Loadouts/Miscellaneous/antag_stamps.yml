@@ -1,0 +1,422 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Antag trinket stamps and signet rings.
+# Rubber stamps deliberately do NOT inherit RubberStampBase: that carries StealTarget (stealGroup: Stamp),
+# which would let a thief pick up free progress on the stamp collection objective.
+# Signet rings are the stealthy alternative: they look like ordinary rings (PlasticRing, no StealTarget either)
+# but leave a seal on paper.
+# Both only use the generic stamp mark with their own text - never a real faction's mark,
+# since the real Syndicate stamp is an uplink item.
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseAntagTrinketStamp
+  components:
+  - type: Stamp
+    stampState: "paper_stamp-generic"
+    sound:
+      path: /Audio/Items/Stamp/thick_stamp_sub.ogg
+      params:
+        volume: -2
+        maxDistance: 5
+  - type: Sprite
+    sprite: Objects/Misc/stamps.rsi
+    state: stamp-mime
+  - type: Item
+    size: Tiny
+
+- type: entity
+  abstract: true
+  parent: PlasticRing
+  id: BaseAntagSignetRing
+  components:
+  - type: Stamp
+    stampState: "paper_stamp-generic"
+    sound:
+      path: /Audio/Items/Stamp/thick_stamp_sub.ogg
+      params:
+        volume: -2
+        maxDistance: 5
+
+# region Corporate Agent
+
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampCorporateAgent
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-corporate-agent
+    stampedColor: "#2a4a8a"
+  - type: Sprite
+    color: "#4a6fb5"
+
+- type: loadout
+  id: RubberStampCorporateAgent
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampCorporateAgent
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetCorporateAgent
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#c9c9c9"
+      - state: gem
+        color: "#2a4a8a"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-corporate-agent
+    stampedColor: "#2a4a8a"
+
+- type: loadout
+  id: RingSignetCorporateAgent
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetCorporateAgent
+  groupBy: "stamps"
+
+# endregion
+
+# region Syndicate
+
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampSyndicateTrinket
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-syndicate-trinket
+    stampedColor: "#940000"
+  - type: Sprite
+    color: "#c23030"
+
+- type: loadout
+  id: RubberStampSyndicateTrinket
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampSyndicateTrinket
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetSyndicate
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#2b2b2b"
+      - state: gem
+        color: "#940000"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-syndicate-trinket
+    stampedColor: "#940000"
+
+- type: loadout
+  id: RingSignetSyndicate
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetSyndicate
+  groupBy: "stamps"
+
+# endregion
+
+# region Nuclear Operative
+
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampNukeops
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-nukeops
+    stampedColor: "#5b0000"
+  - type: Sprite
+    color: "#7a1c1c"
+
+- type: loadout
+  id: RubberStampNukeops
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampNukeops
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetNukeops
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#3a3a3a"
+      - state: gem
+        color: "#44aa22"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-nukeops
+    stampedColor: "#5b0000"
+
+- type: loadout
+  id: RingSignetNukeops
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetNukeops
+  groupBy: "stamps"
+
+# endregion
+
+# region Thief
+
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampThief
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-thief
+    stampedColor: "#323232"
+  - type: Sprite
+    color: "#4a4a4a"
+
+- type: loadout
+  id: RubberStampThief
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampThief
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetThief
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#1e1e1e"
+      - state: gem
+        color: "#555555"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-thief
+    stampedColor: "#323232"
+
+- type: loadout
+  id: RingSignetThief
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetThief
+  groupBy: "stamps"
+
+# endregion
+
+# region Devil
+
+# Looks like an ordinary red stamp on purpose.
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampDevil
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-devil
+    stampedColor: "#8b0000"
+  - type: Sprite
+    state: stamp-deny
+
+- type: loadout
+  id: RubberStampDevil
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampDevil
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetDevil
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#5a0000"
+      - state: gem
+        color: "#ff3b1f"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-devil
+    stampedColor: "#8b0000"
+
+- type: loadout
+  id: RingSignetDevil
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetDevil
+  groupBy: "stamps"
+
+# endregion
+
+# region Wizard
+
+# The wizard has no stamp of his own in WizardGear, so offer the existing wizard stamp.
+- type: loadout
+  id: RubberStampWizard
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampWizard
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetWizard
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#304094"
+      - state: gem
+        color: "#881bc1"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-wizard
+    stampedColor: "#881bc1"
+
+- type: loadout
+  id: RingSignetWizard
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetWizard
+  groupBy: "stamps"
+
+# endregion
+
+# region Conspirator
+
+# No rubber stamp on purpose, only the ring.
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingConspirator
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#2b2b2b"
+      - state: gem
+        color: "#c9a227"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-conspirator
+    stampedColor: "#8a6d1d"
+
+- type: loadout
+  id: RingConspirator
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingConspirator
+  groupBy: "stamps"
+
+# endregion
+
+# region Evil stamp box
+
+- type: entityTable
+  id: RandomAntagStampTable
+  table: !type:GroupSelector
+    children:
+    - id: RubberStampCorporateAgent
+    - id: RubberStampSyndicateTrinket
+    - id: RubberStampNukeops
+    - id: RubberStampThief
+    - id: RubberStampDevil
+    - id: RubberStampWizard
+
+- type: entityTable
+  id: RandomAntagSignetRingTable
+  table: !type:GroupSelector
+    children:
+    - id: RingConspirator
+    - id: RingSignetCorporateAgent
+    - id: RingSignetSyndicate
+    - id: RingSignetNukeops
+    - id: RingSignetThief
+    - id: RingSignetDevil
+    - id: RingSignetWizard
+
+# Holds 4 at most: the box has 4 cells, stamps and rings take 1 each.
+- type: entity
+  parent: BoxStamps
+  id: BoxStampsEvilFilled
+  components:
+  - type: Sprite
+    layers:
+    - state: box_of_doom
+    - state: stamp
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:GroupSelector
+        rolls: !type:RangeNumberSelector
+          range: 2, 4
+        children:
+        - !type:NestedSelector
+          tableId: RandomAntagStampTable
+        - !type:NestedSelector
+          tableId: RandomAntagSignetRingTable
+
+# endregion

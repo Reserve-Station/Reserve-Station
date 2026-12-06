@@ -23,8 +23,8 @@ cosmiccult-finale-speedup = Притяжение усиливается! Эне�
 cosmiccult-finale-degen = Вы чувствуете, что распадаетесь на части!
 cosmiccult-finale-location = Сканеры регистрируют огромный всплеск Λ-CDM { $location }!
 cosmiccult-finale-cancel-begin = Сила воли вашего разума начинает разрушать ритуал...
-cosmiccult-finale-beckon-begin = Шепот в глубине твоего сознания усиливается...
-cosmiccult-finale-beckon-success = Ты зовешь на финальный зов.
+cosmiccult-finale-beckon-begin = Шёпот в глубине твоего сознания усиливается...
+cosmiccult-finale-beckon-success = Ты зовёшь на финальный зов.
 cosmiccult-monument-powerdown = В Монументе воцаряется зловещая тишина.
 
 ## ROUNDEND TEXT
@@ -40,7 +40,7 @@ cosmiccult-roundend-monument-stage =
     { $stage ->
         [1] Прискорбно, монумент кажется заброшенным.
         [2] Монумент набирал силу, но его завершение было недостижимо.
-        [3] Монумент был завершен.
+        [3] Монумент был завершён.
        *[other] [color=red]Что-то пошло совсем не так.[/color]
     }
 cosmiccult-roundend-cultcomplete = [color=#4cabb3]Космический культ одержал полную победу![/color]
@@ -53,7 +53,7 @@ cosmiccult-roundend-crewcomplete = [color=green]Полная победа эки
 cosmiccult-summary-cultcomplete = Космические культисты возвестили о конце света!
 cosmiccult-summary-cultmajor = Победа космических культистов будет неизбежна.
 cosmiccult-summary-cultminor = Монумент был достроен, но не в полной мере.
-cosmiccult-summary-neutral = Культ доживет до следующего дня.
+cosmiccult-summary-neutral = Культ доживёт до следующего дня.
 cosmiccult-summary-crewminor = Культ остался без управления.
 cosmiccult-summary-crewmajor = Все космические культисты были уничтожены.
 cosmiccult-summary-crewcomplete = Все до единого космические культисты были обращены в другую веру!
@@ -80,18 +80,18 @@ cosmiccult-role-conversion-fluff =
     Все, что вам нужно сделать, - это возвестить об этом.
 cosmiccult-role-deconverted-fluff =
     Огромная пустота заполняет твой разум. Успокаивающая, но незнакомая пустота...
-    Все мысли и воспоминания о твоем пребывании в культе начинают тускнеть и размываться.
+    Все мысли и воспоминания о твоём пребывании в культе начинают тускнеть и размываться.
 cosmiccult-role-deconverted-briefing =
-    Ты более не обращен!
+    Ты более не обращён!
     Ты больше не космический культист.
 cosmiccult-monument-stage1-briefing =
-    Этот монумент привлек внимание многих людей.
+    Этот монумент привлёк внимание многих людей.
     Он расположен { $location }!
 cosmiccult-monument-stage2-briefing =
-    Мощь монумента растет!
+    Мощь монумента растёт!
     Его влияние повлияет на реальное пространство в { $time } секунд.
 cosmiccult-monument-stage3-briefing =
-    монумент завершен!
+    монумент завершён!
     Его влияние начнёт накладываться на реальное пространство в { $time } секунд.
     Это последний этап! Накопите столько энтропии, сколько сможете.
 
@@ -143,7 +143,7 @@ cosmiccult-radio-tier1-progress = Монумент манит к себе на �
 cosmiccult-announce-tier2-progress = Нервирующее оцепенение пронзает ваши чувства.
 cosmiccult-announce-tier2-warning = Сканеры фиксируют заметное увеличение Λ-CDM! Вскоре в реальном пространстве могут появиться трещины. Пожалуйста, предупредите священника вашей станции, если увидите их.
 cosmiccult-announce-tier3-progress = Дуги ноосферной энергии потрескивают в стонущем здании станции. Конец близок.
-cosmiccult-announce-tier3-warning = Обнаружено критическое увеличение Λ-CDM. Зараженный персонал должен быть обезврежен на месте.
+cosmiccult-announce-tier3-warning = Обнаружено критическое увеличение Λ-CDM. Заражённый персонал должен быть обезврежен на месте.
 cosmiccult-announce-finale-warning = Всему экипажу станции. Аномалия Λ-CDM становится сверхкритической, приборы отказывают; неизбежен переход от ноосферы к реальности. Если вы ещё не соблюдаете контрпротокол, немедленно вылетайте и вмешивайтесь. Повторяю: вмешайтесь немедленно или умрите.
 cosmiccult-announce-victory-summon = ВЫСВОБОЖДАЕТСЯ ЧАСТИЦА КОСМИЧЕСКОЙ ЭНЕРГИИ.
 

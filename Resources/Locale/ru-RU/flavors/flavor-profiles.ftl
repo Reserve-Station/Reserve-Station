@@ -232,7 +232,7 @@ flavor-complex-brepsi = тихо... и стандартно...
 ## Cocktails
 
 flavor-complex-mopwata = как застоявшаяся грязная вода
-flavor-complex-gin = как ферментированное зерно с можжевеловыми ягодами
+flavor-complex-gin = как ферментированное зерно с можжевёловыми ягодами
 flavor-complex-long-island = подозрительно похож на холодный чай
 flavor-complex-three-mile-island = как чай, заваренный в ядерных отходах
 flavor-complex-arnold-palmer = как попадание в лунку с первого удара

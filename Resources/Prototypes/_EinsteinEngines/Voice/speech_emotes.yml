@@ -16,9 +16,16 @@
   id: Boop
   name: chat-emote-name-boop
   category: Vocal
-  chatMessages: [ boops. ]
+  chatMessages: ["chat-emote-msg-boop"]  # Reserve-Localization
   chatTriggers:
   - boops
+  # Reserve-Localization-Start
+  - бупает
+  - бупнул
+  - бупнула
+  - бупнули
+  - бупнуло
+  # Reserve-Localization-End
   whitelist:
     components:
     - Silicon
@@ -28,9 +35,18 @@
   id: Whirr
   name: chat-emote-name-whirr
   category: Vocal
-  chatMessages: [ whirrs. ]
+  chatMessages: ["chat-emote-msg-whirr"]  # Reserve-Localization
   chatTriggers:
   - whirrs
+  # Reserve-Localization-Start
+  - вжжж
+  - вжух
+  - жужжит приводами
+  - зажужжал приводами
+  - зажужжала приводами
+  - зажужжали приводами
+  - зажужжало приводами
+  # Reserve-Localization-End
   whitelist:
     components:
     - Silicon
@@ -51,6 +67,12 @@
     - mars
     - marsing
     - marsed
+    # Reserve-Localization-Start
+    - марнул
+    - марнула
+    - марнули
+    - марнуло
+    # Reserve-Localization-End
 
 - type: emoteSounds
   id: UnisexPlasmaman

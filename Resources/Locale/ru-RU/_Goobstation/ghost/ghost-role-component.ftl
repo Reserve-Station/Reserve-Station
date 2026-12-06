@@ -11,9 +11,9 @@ ghost-role-information-SyndiRoach-rules = Вы являетесь [color=red][bo
 ghost-role-information-contractor-name = Контрактник Синдиката
 ghost-role-information-contractor-token = Контрактник Синдиката (Токен)
 ghost-role-information-contractor-description = ДОСТАНЬТЕ ЭТОГО... ассистента..?
-contractor-role-greeting = Вы [color=#611b2b]контрактник Синдиката[/color], охотник за головами, перед вами стоит задача вывести цели со станции, живыми или мертвыми.
+contractor-role-greeting = Вы [color=#611b2b]контрактник Синдиката[/color], охотник за головами, перед вами стоит задача вывести цели со станции, живыми или мёртвыми.
 
-ghost-role-information-derelict-cyborg-syndicate-name = Старый киборг Синдиката
+ghost-role-information-derelict-cyborg-syndicate-name = Старый борг Синдиката
 ghost-role-information-derelict-cyborg-syndicate-description = Вы потерялись во время нападения на станцию. После многих лет воздействия ионных бурь вы оказываетесь рядом с космической станцией.
 
 # Нейтральные роли
@@ -29,7 +29,7 @@ ghost-role-information-homunculus-name = Гомункул
 ghost-role-information-homunculus-description = Повинуйся тому, кто создал тебя, и если его нигде не найти, делай, что хочешь.
 
 ghost-role-information-huborg-name = Урист МакБорг
-ghost-role-information-huborg-description = Ты - отвратительный киборг.
+ghost-role-information-huborg-description = Ты - отвратительный борг.
 
 ghost-role-information-c4-name = С-4
 ghost-role-information-c4-description = Помогите пользователю с бомбометанием.
@@ -78,7 +78,7 @@ ghost-role-information-diplomat-name = Дипломат ЦентКом
 ghost-role-information-diplomat-description = Представляет собой интересы Центрального Командования, управляет отношениями с группировками на борту станции. Устраните проблемы, которые, вероятно, были вызваны капитаном.
 
 ghost-role-information-inspector-name = Аудитор ЦентКом
-ghost-role-information-inspector-description = Проведите инспекцию имущества станции и ее экипажа. Возможно, вы погибнете в результате ужасного несчастного случая, и будет вызван эскадрон смерти.
+ghost-role-information-inspector-description = Проведите инспекцию имущества станции и её экипажа. Возможно, вы погибнете в результате ужасного несчастного случая, и будет вызван эскадрон смерти.
 
 ghost-role-intern-name = Интерн ЦентКом
 ghost-role-intern-desc = Вы — стажёр ЦК, плохо оплачиваемый, голодный, с большой студенческой задолженностью, но других вариантов нет, так что лучше слушайтесь!
@@ -146,7 +146,7 @@ ghost-role-information-space-ninja-name-token = Космический нинд�
 ghost-role-information-space-dragon-name-token = Космический дракон (Токен)
 ghost-role-information-revenant-name-token = Ревенант (Токен)
 ghost-role-information-loneop-name-token = Одинокий оперативник (Токен)
-ghost-role-information-derelict-cyborg-syndicate-name-token = Старый киборг Синдиката (Токен)
+ghost-role-information-derelict-cyborg-syndicate-name-token = Старый борг Синдиката (Токен)
 ghost-role-information-bingle-name-token = Бингл (Токен)
 blob-carrier-role-name-token = Переносчик блоба (Токен)
 abductor-lone-ghost-role-name-token = Одинокий абдуктор (Токен)

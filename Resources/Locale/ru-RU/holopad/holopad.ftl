@@ -6,7 +6,7 @@ holopad-window-options = [color=darkgray][font size=10][italic]Пожалуйс�
 holopad-window-no-calls-in-progress = Нет головызовов в процессе
 holopad-window-incoming-call = Входящий голо-вызов от:
 holopad-window-outgoing-call = Попытка установить соединение...
-holopad-window-call-in-progress = Идет голо-вызов
+holopad-window-call-in-progress = Идёт голо-вызов
 holopad-window-call-ending = Разъединение...
 holopad-window-call-rejected = Невозможно установить соединение
 holopad-window-ai-request = Ваше присутствие запрошено:
@@ -20,7 +20,7 @@ holopad-window-request-station-ai = Запросить станцию AI
 holopad-window-activate-projector = Активировать проектор
 holopad-window-emergency-broadcast = Экстренная трансляция
 holopad-window-emergency-broadcast-with-countdown = Экстренная трансляция ({ $countdown })
-holopad-window-access-denied = Доступ запрещен
+holopad-window-access-denied = Доступ запрещён
 # Список контактов
 holopad-window-select-contact-from-list = Выбрать контакт для инициирования головызова
 holopad-window-fetching-contacts-list = В настоящее время нет голопадов, с которыми можно связаться
@@ -114,7 +114,7 @@ holopad-service-chapel = Сервис - Часовня
 holopad-service-library = Сервис - Библиотека
 holopad-service-newsroom = Сервис - Отдел новостей
 holopad-service-zookeeper = Сервис - Зоопарк
-holopad-service-boxer = Сервис - Боксер
+holopad-service-boxer = Сервис - Боксёр
 holopad-service-clown = Сервис - Клоун
 holopad-service-musician = Сервис - Музыкант
 holopad-service-mime = Сервис - Мим

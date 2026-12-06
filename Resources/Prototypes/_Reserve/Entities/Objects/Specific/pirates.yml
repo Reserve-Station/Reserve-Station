@@ -418,6 +418,8 @@
   description: A mischievous and cunning pirate monkey companion.
   suffix: Pirate Pet, Monkey, AI
   components:
+  - type: RandomMetadata
+    nameSegments: null
   - type: GhostRole
     prob: 1
     makeSentient: true
@@ -495,6 +497,8 @@
   description: OH NO IT'S GOT A GUN!!!
   suffix: Pirate Pet, Kobold, AI, Reserve, Qwerty_Asdfg
   components:
+  - type: RandomMetadata
+    nameSegments: null
   - type: GhostRole
     prob: 1
     makeSentient: true

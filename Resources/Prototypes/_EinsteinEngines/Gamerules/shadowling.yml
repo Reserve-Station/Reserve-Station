@@ -8,6 +8,8 @@
   - type: AntagSelection
     definitions:
     - prefRoles: [ Shadowling ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagShadowling
       playerRatio: 30
       chaosScore: 500
       jobBlacklist: [ Chaplain ] # GOOBSTATION

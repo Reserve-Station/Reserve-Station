@@ -105,7 +105,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         scheduler.ChaosChangeVariation = MathHelper.Lerp(1f,
                                                          _random.Prob(0.5f) ? scheduler.ChaosChangeVariationMin : scheduler.ChaosChangeVariationMax,
                                                          roll);
-        LogMessage($"Using chaos change multiplier of {scheduler.ChaosChangeVariation}");
+        LogMessage("secretplus-log-chaos-multiplier", ("multiplier", scheduler.ChaosChangeVariation)); // Reserve edit: localization
 
         TrySpawnRoundstartAntags((uid, scheduler)); // Roundstart antags need to be selected in the lobby
         if(TryComp<SelectedGameRulesComponent>(uid, out var selectedRules))
@@ -199,14 +199,19 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         {
             var time = _minimumTimeUntilFirstEvent / speedup;
             scheduler.TimeNextEvent = _timing.CurTime + TimeSpan.FromSeconds(time);
-            LogMessage($"Started, first event in {time} seconds");
+            LogMessage("secretplus-log-started", ("seconds", (int) MathF.Round(time))); // Reserve edit: localization
             return;
         }
 
         TimeSpan amt = TimeSpan.FromSeconds(_random.NextDouble(scheduler.EventIntervalMin.TotalSeconds, scheduler.EventIntervalMax.TotalSeconds) / ramp / speedup);
         scheduler.TimeNextEvent = currTime + amt;
                                                                           // generally more useful than curTime
-        LogMessage($"Chaos score: {scheduler.ChaosScore}, Next event at: {_ticker.RoundDuration() + amt} (ramping {ramp})");
+        // Reserve edit start: localization
+        LogMessage("secretplus-log-next-event",
+            ("chaos", scheduler.ChaosScore),
+            ("time", (_ticker.RoundDuration() + amt).ToString(@"hh\:mm\:ss")),
+            ("ramp", ramp));
+        // Reserve edit end
 
         if(TryComp<SelectedGameRulesComponent>(uid, out var selectedRules))
             SetupEvents((uid, scheduler), count, selectedRules);
@@ -217,7 +222,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         if (selectedEvent != null)
             StartRule((uid, scheduler), selectedEvent.Proto.ID, false);
         else
-            LogMessage($"No runnable events");
+            LogMessage("secretplus-log-no-events"); // Reserve edit: localization
 
     }
 
@@ -236,7 +241,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
         var count = GetTotalPlayerCount(_playerManager.Sessions);
 
-        LogMessage($"Trying to run roundstart rules, total player count: {count}", false);
+        LogMessage("secretplus-log-roundstart-attempt", false, ("count", count)); // Reserve edit: localization
 
         var weights = weightList.Weights.ToDictionary();
         var primaryWeights = primaryWeightList.Weights.ToDictionary();
@@ -303,7 +308,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
                                                 // pick less antags if we have less chaos left
             var effPlayers = (int)MathF.Round(count * scheduler.Comp.ChaosScore / origChaos);
-            LogMessage($"Roundstart rule chosen: {pick} with score {GetChaosScore(pickProto, ruleComp, effPlayers)}");
+            LogMessage("secretplus-log-roundstart-chosen", ("rule", pick), ("score", GetChaosScore(pickProto, ruleComp, effPlayers) ?? 0f)); // Reserve edit: localization
             StartRule(scheduler, pick, false, effPlayers);
         }
     }
@@ -473,12 +478,16 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         return MathF.Abs(MathF.Log(ratio, logBase));
     }
 
-    private void LogMessage(string message, bool showChat=true)
+    // Reserve edit start: localization
+    private void LogMessage(string locId, params (string, object)[] args)
+        => LogMessage(locId, true, args);
+
+    private void LogMessage(string locId, bool showChat, params (string, object)[] args)
     {
-        // TODO: LogMessage strings all require localization.
+        var message = Loc.GetString(locId, args);
         _adminLogger.Add(LogType.SecretPlus, showChat?LogImpact.Medium:LogImpact.High, $"{message}");
         if (showChat)
-            _chat.SendAdminAnnouncement("SecretPlus " + message);
-
+            _chat.SendAdminAnnouncement(Loc.GetString("secretplus-admin-announcement", ("message", message)));
     }
+    // Reserve edit end
 }

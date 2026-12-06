@@ -9,7 +9,7 @@ guide-entry-rules-r-reserve6 = 6. Командование и Служба Бе�
 guide-entry-rules-r-reserve7 = 7. Амнезия после смерти: вы не знаете, кто вас убил.
 guide-entry-rules-silicon-reserve = Правила Синтетов
 guide-entry-rules-s-reserve1 = 1. Ваши законы - это правила игры
-guide-entry-rules-s-reserve2 = 2. Законы должны быть приоритезированы в порядке очередности
+guide-entry-rules-s-reserve2 = 2. Законы должны быть приоритезированы в порядке очерёдности
 guide-entry-rules-s-reserve3 = 3. Законы могут переопределять термины, используемые в других законах
 guide-entry-rules-s-reserve4 = 4. Вы не можете требовать или разрешать изменение закона
 guide-entry-rules-s-reserve5 = 5. Вы свободный агент, если у вас нет законов.
@@ -56,3 +56,19 @@ guide-entry-syndicate = Синдикат
 guide-entry-tauceti = Тау Кита
 
 guide-entry-reverse-engineering = Обратная инженерия
+
+# Service / jobs
+guide-entry-entertainment = Клоун, мим, музыкант
+guide-entry-mass-media = СМИ: новости и радио
+guide-entry-fitness-and-sports = Фитнес и спорт
+guide-entry-zookeeping = Уход за животными
+guide-entry-games = Игры и досуг
+guide-entry-passenger = Ассистент
+guide-entry-psychologist = Психология
+guide-entry-mood = Настроение
+guide-entry-station-ai = ИИ станции
+guide-entry-modsuits = Скафандры MOD
+guide-entry-cybernetics = Кибернетика и аугментации
+guide-entry-bots = Боты и дроны
+guide-entry-mechs = Мехи
+guide-entry-ipc-repair = Ремонт КПБ

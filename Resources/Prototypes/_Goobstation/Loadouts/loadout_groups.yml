@@ -1001,8 +1001,14 @@
 - type: loadoutGroup
   id: NanotrasenRepresentativeJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieNTR
+  # Reserve edit start: Better trinket loadout
+  - BookJobSOP
+  - TowelColorNTJob
+  - RingSignetNTR
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: NanotrasenRepresentativeGloves
@@ -1097,8 +1103,13 @@
 - type: loadoutGroup
   id: BlueshieldOfficerJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieBSO
+  # Reserve edit start: Better trinket loadout
+  - BookJobSOP
+  - PlushieSamanthaBlueshieldOfficer
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: BlueshieldOfficerEnvirohelm
@@ -1187,8 +1198,10 @@
 - type: loadoutGroup
   id: NanotrasenTrainerJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieCC
+  - BookSpaceEncyclopedia  # Reserve edit: Better trinket loadout
 
 # Reporter
 
@@ -1353,6 +1366,26 @@
   loadouts:
   - RoboticistPDA
 
+# Reserve edit start: Better trinket loadout
+- type: loadoutGroup
+  id: RoboticistJobTrinkets
+  name: loadout-group-jobtrinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - ToyAiRoboticist
+  - BookJobRobotics
+  - CardborgCostume
+  - ToyBorgFigurine
+  - ToyMechFigurines
+  - CdDiskRoboticsRoboticist
+  - PositronicBrainBurnt
+  - PlushieSynthRoboticist
+  - PlushiePenguinRoboticist
+  - TowelColorRoboticistJob
+  - VinylDiskLaw2Roboticist
+# Reserve edit end: Better trinket loadout
+
 # Salvage
 
 - type: loadoutGroup
@@ -1496,9 +1529,14 @@
 - type: loadoutGroup
   id: BrigmedicJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieBrigmedic
   - SecStar
+  # Reserve edit start: Better trinket loadout
+  - BookMedicalReferenceBook
+  - TowelColorBrigmedicJob
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: BrigmedicBackpack
@@ -1550,6 +1588,7 @@
   - BlackGloves
   - RedGloves
   - FingerlessGloves
+  - SecuritySwatGloves # Reserve edit: Security SWAT
 
 # Zookeeper
 
@@ -1667,8 +1706,20 @@
 - type: loadoutGroup
   id: VirologistJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
+  maxLimit: 2  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieVirologist
+  # Reserve edit start: Better trinket loadout
+  - BookJobVirology
+  - ToyMouseLab
+  - VialHarmlessSample
+  - PlushieMicrobe
+  - TowelColorVirologistJob
+  - ClothingHeadHatPlaguedoctorVirologist
+  - ClothingMaskPlagueReplica
+  - PlushieTheHolyCrusaderVirologist
+  # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
   id: VirologyEnvirohelm
@@ -1730,5 +1781,7 @@
 - type: loadoutGroup
   id: ShaftMinerJobTrinkets
   name: loadout-group-jobtrinkets
+  minLimit: 0  # Reserve edit: Better trinket loadout
   loadouts:
   - LizardPlushieShaftMiner
+  - BookHowToRockAndStone  # Reserve edit: Better trinket loadout

@@ -1,0 +1,3474 @@
+# region Base
+
+# Not parented to RubberStampBase on purpose: its StealTarget would give thieves free stamps for their objective.
+# Only the generic stamp mark with its own text is used, never the mark of a real job stamp.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseJobTrinketStamp
+  components:
+  - type: Stamp
+    stampState: "paper_stamp-generic"
+    sound:
+      path: /Audio/Items/Stamp/thick_stamp_sub.ogg
+      params:
+        volume: -2
+        maxDistance: 5
+  - type: Sprite
+    sprite: Objects/Misc/stamps.rsi
+    state: stamp-mime
+  - type: Item
+    size: Tiny
+
+# Parented to RingBase on purpose: no silver or gold to sell every round.
+- type: entity
+  abstract: true
+  parent: RingBase
+  id: BaseJobSignetRing
+  components:
+  - type: Stamp
+    stampState: "paper_stamp-generic"
+    sound:
+      path: /Audio/Items/Stamp/thick_stamp_sub.ogg
+      params:
+        volume: -2
+        maxDistance: 5
+
+# endregion Base
+
+# region Captain
+
+- type: entity
+  parent: BoxFolderBlue
+  id: BoxFolderBlueCaptainsThoughts
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-colormap
+      color: "#3d4379"
+    - state: folder-base
+      color: "#e6e6fa"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PaperCaptainsThoughts
+        - id: PaperCaptainsThoughts
+        - id: PaperCaptainsThoughts
+        - id: PaperCaptainsThoughts
+        - id: PaperCaptainsThoughts
+        - id: PaperCaptainsThoughts
+
+- type: loadout
+  id: BoxFolderBlueCaptainsThoughts
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 10h
+  storage:
+    back:
+    - BoxFolderBlueCaptainsThoughts
+
+- type: loadout
+  id: PlushieHampterCaptain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 15h
+  storage:
+    back:
+    - PlushieHampter
+
+- type: loadout
+  id: CdDiskCapTrainingCaptain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 15h
+  storage:
+    back:
+    - CdDiskCapTraining
+
+- type: loadout
+  id: PlushieNazrinNyaCaptain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 80h
+  storage:
+    back:
+    - PlushieNazrinNya
+
+- type: loadout
+  id: TowelColorCaptainJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 100h
+  storage:
+    back:
+    - TowelColorCaptain
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetGoldenCaptain
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#ffc833"
+    - state: gem
+      color: "#2f86e8"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-golden-captain
+    stampedColor: "#b8860b"
+  - type: PhysicalComposition
+    materialComposition:
+      Gold: 50
+
+- type: loadout
+  id: RingSignetGoldenCaptain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 250h
+  storage:
+    back:
+    - RingSignetGoldenCaptain
+
+# endregion Captain
+
+# region Head of Personnel
+
+- type: entity
+  parent: BoxFolderBlue
+  id: BoxFolderBlueHoP
+  components:
+  - type: Storage
+    grid:
+    - 0,0,4,5
+  - type: Sprite
+    layers:
+    - state: folder-colormap
+      color: "#004787"
+    - state: folder-base
+      color: "#cc2323"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PaperCargoInvoice
+        - id: PaperCargoInvoice
+        - id: PaperCargoInvoice
+        - id: PaperCargoInvoice
+
+- type: loadout
+  id: BoxFolderBlueHoP
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobHeadOfPersonnel
+      time: 10h
+  storage:
+    back:
+    - BoxFolderBlueHoP
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampGoldenHoP
+  components:
+  - type: Sprite
+    color: "#ffc833"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-golden-hop
+    stampedColor: "#b8860b"
+  - type: PhysicalComposition
+    materialComposition:
+      Gold: 50
+
+- type: loadout
+  id: RubberStampGoldenHoP
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobHeadOfPersonnel
+      time: 150h
+  storage:
+    back:
+    - RubberStampGoldenHoP
+
+# endregion Head of Personnel
+
+# region Bartender
+
+- type: entity
+  parent: DrinkBeerBottleFull
+  id: DrinkBeerBottleFullOfHolding
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 200
+        reagents:
+        - ReagentId: Beer
+          Quantity: 200
+  - type: Sprite
+    scale: 1.3, 1.3
+
+- type: loadout
+  id: DrinkBeerBottleFullOfHolding
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBartender
+      time: 50h
+  storage:
+    back:
+    - DrinkBeerBottleFullOfHolding
+
+# endregion Bartender
+
+# region Chef
+
+- type: entity
+  parent: BaseItem
+  id: FoodCheeseSliceOld
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/ingredients.rsi
+    state: cheesewedge
+  - type: Item
+    size: Tiny
+    storedOffset: 0,-3
+    inhandVisuals:
+      left:
+      - state: cheesewedge-inhand-left
+      right:
+      - state: cheesewedge-inhand-right
+  - type: DamageOtherOnHit
+    ignoreResistances: true
+    damage:
+      types:
+        Blunt: 20
+
+- type: loadout
+  id: FoodCheeseSliceOld
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChef
+      time: 10h
+  storage:
+    back:
+    - FoodCheeseSliceOld
+
+- type: loadout
+  id: PlushieLouieChef
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChef
+      time: 15h
+  storage:
+    back:
+    - PlushieLouie
+
+- type: loadout
+  id: VinylDiskPizzaChef
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChef
+      time: 40h
+  storage:
+    back:
+    - VinylDiskPizza
+  groupBy: "vinyls"
+
+- type: loadout
+  id: VinylDiskLunchChef
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChef
+      time: 50h
+  storage:
+    back:
+    - VinylDiskLunch
+  groupBy: "vinyls"
+
+# endregion Chef
+
+# region Librarian
+
+- type: loadout
+  id: QuillLibrarian
+  storage:
+    back:
+    - quill
+
+- type: entity
+  parent: DrinkMug
+  id: DrinkMugLibrarian
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 20
+        reagents:
+        - ReagentId: Tea
+          Quantity: 20
+
+- type: loadout
+  id: DrinkMugLibrarian
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 5h
+  storage:
+    back:
+    - DrinkMugLibrarian
+
+- type: loadout
+  id: PlushieLamp
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 10h
+  storage:
+    back:
+    - PlushieLamp
+
+- type: entity
+  parent: BaseItem
+  id: SignLibraryHandheld
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/signs.rsi
+    state: direction_library
+    scale: 0.6, 0.6
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 10
+
+- type: loadout
+  id: SignLibraryHandheld
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 15h
+  storage:
+    back:
+    - SignLibraryHandheld
+
+- type: entity
+  parent: d6Dice
+  id: d6DiceLeatherboundCrimson
+  components:
+  - type: Sprite
+    color: "#b81c1f"
+
+- type: entity
+  parent: d6Dice
+  id: d6DiceLeatherboundOrange
+  components:
+  - type: Sprite
+    color: "#d66a2c"
+
+- type: entity
+  parent: BaseItem
+  id: d6DiceLeatherboundDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/dice.rsi
+    layers:
+    - state: d6_6
+      color: "#b81c1f"
+      offset: -0.15, 0
+    - state: d6_5
+      color: "#d66a2c"
+      offset: 0.15, 0
+
+- type: loadout
+  id: d6DiceLeatherboundLibrarian
+  dummyEntity: d6DiceLeatherboundDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 20h
+  storage:
+    back:
+    - d6DiceLeatherboundCrimson
+    - d6DiceLeatherboundOrange
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorLibrarian
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#a3191c"
+    - state: iconstripe
+      color: "#ff9a4a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#a3191c"
+      right:
+      - state: inhand-right
+        color: "#a3191c"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#a3191c"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#a3191c"
+      belt:
+      - state: equipped-BELT
+        color: "#a3191c"
+  - type: Fiber
+    fiberColor: fibers-maroon
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorLibrarianJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 20h
+  storage:
+    back:
+    - TowelColorLibrarian
+
+- type: entity
+  parent: BookBase
+  id: BookOverdueNotices
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/books.rsi
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#7a1416"
+      map: [ "cover" ]
+    - state: decor_spine
+      color: "#b65522"
+      map: [ "decor" ]
+    - state: icon_time
+      color: "#e8d9b0"
+      map: [ "icon" ]
+    - state: detail_bookmark
+    - state: overlay_null
+      map: [ "overlay" ]
+  - type: Paper
+    contentSize: 12000
+    content: book-text-overdue-notices
+
+- type: loadout
+  id: BookOverdueNotices
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 25h
+  storage:
+    back:
+    - BookOverdueNotices
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampLibrarian
+  components:
+  - type: Sprite
+    color: "#b81c1f"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-librarian
+    stampedColor: "#911719"
+
+- type: loadout
+  id: RubberStampLibrarian
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 30h
+  storage:
+    back:
+    - RubberStampLibrarian
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetLibrarian
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#d98a3a"
+    - state: gem
+      color: "#ff2a3c"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-librarian-ring
+    stampedColor: "#911719"
+
+- type: loadout
+  id: RingSignetLibrarian
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLibrarian
+      time: 80h
+  storage:
+    back:
+    - RingSignetLibrarian
+
+# endregion Librarian
+
+# region Clown
+
+- type: loadout
+  id: DrinkEggCanClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 10h
+  storage:
+    back:
+    - DrinkEggCan
+
+- type: loadout
+  id: TrashBananaPeelClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 15h
+  storage:
+    back:
+    - TrashBananaPeel
+
+- type: loadout
+  id: WhoopieCushionClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 20h
+  storage:
+    back:
+    - WhoopieCushion
+
+- type: loadout
+  id: PlasticBananaClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 25h
+  storage:
+    back:
+    - PlasticBanana
+
+- type: loadout
+  id: CrazyGlueClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 30h
+  storage:
+    back:
+    - CrazyGlue
+
+- type: loadout
+  id: RubberChickenClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 35h
+  storage:
+    back:
+    - RubberChicken
+
+- type: loadout
+  id: FoodBurgerClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 40h
+  storage:
+    back:
+    - FoodBurgerClown
+
+- type: loadout
+  id: VinylDiskBananaClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 40h
+  storage:
+    back:
+    - VinylDiskBanana
+
+- type: loadout
+  id: FoodFrozenSnowconeClown
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobClown
+      time: 45h
+  storage:
+    back:
+    - FoodFrozenSnowconeClown
+
+# endregion Clown
+
+# region Mime
+
+- type: loadout
+  id: DrinkNothingCanMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 5h
+  storage:
+    back:
+    - DrinkNothingCan
+
+- type: loadout
+  id: TrashMimanaPeelMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 10h
+  storage:
+    back:
+    - TrashMimanaPeel
+
+- type: loadout
+  id: CrayonMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 15h
+  storage:
+    back:
+    - CrayonMime
+
+- type: loadout
+  id: MimeRingMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 20h
+  storage:
+    back:
+    - MimeRing
+
+- type: entity
+  parent: RedTabletopPiece
+  id: ButtonRedBig
+  components:
+  - type: Sprite
+    scale: 0.5, 0.5
+
+- type: loadout
+  id: ButtonRedBigMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 25h
+  storage:
+    back:
+    - ButtonRedBig
+
+- type: entity
+  parent: CrayonMime
+  id: CrayonMimeBig
+  components:
+  - type: Sprite
+    scale: 1.3, 1.3
+  - type: LimitedCharges
+    maxCharges: 50
+
+- type: loadout
+  id: CrayonMimeBig
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 30h
+  storage:
+    back:
+    - CrayonMimeBig
+
+- type: loadout
+  id: FoodBurgerMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 35h
+  storage:
+    back:
+    - FoodBurgerMime
+
+- type: loadout
+  id: FoodFrozenSnowconeMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 40h
+  storage:
+    back:
+    - FoodFrozenSnowconeMime
+
+- type: loadout
+  id: FoodTartMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 45h
+  storage:
+    back:
+    - FoodTartMime
+
+- type: loadout
+  id: TowelColorMimeJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 50h
+  storage:
+    back:
+    - TowelColorMime
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSilence
+  components:
+  - type: Sprite
+    color: "#2b2b2b"
+
+- type: loadout
+  id: CdDiskSilenceMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 55h
+  storage:
+    back:
+    - CdDiskSilence
+
+- type: entity
+  parent: BaseVinylDisk
+  id: VinylDiskSilence
+  components:
+  - type: Sprite
+    state: white-vinyl-disk
+
+- type: loadout
+  id: VinylDiskSilenceMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 60h
+  storage:
+    back:
+    - VinylDiskSilence
+
+- type: loadout
+  id: BoxAdvMimeryMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 65h
+  storage:
+    back:
+    - BoxAdvMimery
+
+- type: loadout
+  id: PlushieCeteraiOrchiDeaMime
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMime
+      time: 70h
+  storage:
+    back:
+    - PlushieCeteraiOrchiDeaMime
+
+# endregion Mime
+
+# region Musician
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorMusician
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#4f4f94"
+    - state: iconstripe
+      color: "#d2ecde"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#4f4f94"
+      right:
+      - state: inhand-right
+        color: "#4f4f94"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#4f4f94"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#4f4f94"
+      belt:
+      - state: equipped-BELT
+        color: "#4f4f94"
+  - type: Fiber
+    fiberColor: fibers-purple
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorMusicianJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMusician
+      time: 20h
+  storage:
+    back:
+    - TowelColorMusician
+
+- type: entity
+  parent: d6Dice
+  id: d6DiceCarpskinNavy
+  components:
+  - type: Sprite
+    color: "#5b5ba6"
+
+- type: entity
+  parent: d6Dice
+  id: d6DiceCarpskinPink
+  components:
+  - type: Sprite
+    color: "#826897"
+
+- type: entity
+  parent: BaseItem
+  id: d6DiceCarpskinDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/dice.rsi
+    layers:
+    - state: d6_6
+      color: "#5b5ba6"
+      offset: -0.15, 0
+    - state: d6_5
+      color: "#826897"
+      offset: 0.15, 0
+
+- type: loadout
+  id: d6DiceCarpskinMusician
+  dummyEntity: d6DiceCarpskinDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMusician
+      time: 30h
+  storage:
+    back:
+    - d6DiceCarpskinNavy
+    - d6DiceCarpskinPink
+
+- type: entity
+  parent: BoxFolderBlack
+  id: BoxFolderBlackMusicNotebook
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-colormap
+      color: "#3f3f74"
+    - state: folder-base
+      color: "#d2ecde"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: VinylDiskBlue
+        - id: VinylDiskBlue
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+        - id: Paper
+  - type: Storage
+    whitelist:
+      tags:
+      - Document
+      - Card
+      - CD
+      - VinylSleeveFit
+
+- type: loadout
+  id: BoxFolderBlackMusicNotebook
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMusician
+      time: 55h
+  storage:
+    back:
+    - BoxFolderBlackMusicNotebook
+
+# endregion Musician
+
+# region CargoTechnician
+
+- type: loadout
+  id: BoxEnvelope
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 20h
+  storage:
+    back:
+    - BoxEnvelope
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampCargoTechnician
+  components:
+  - type: Sprite
+    color: "#c98a3a"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-cargo-technician
+    stampedColor: "#8a5a1f"
+
+- type: loadout
+  id: RubberStampCargoTechnician
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 40h
+  storage:
+    back:
+    - RubberStampCargoTechnician
+
+- type: loadout
+  id: PlushieBoggleCargoTechnician
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 80h
+  storage:
+    back:
+    - PlushieBoggle
+
+- type: loadout
+  id: PlushieThronglerCargoTechnician
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 90h
+  storage:
+    back:
+    - PlushieThrongler
+
+# endregion CargoTechnician
+
+# region Atmospheric Technician
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorAtmosphericTechnician
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#deb63d"
+    - state: iconstripe
+      color: "#1a89ad"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#deb63d"
+      right:
+      - state: inhand-right
+        color: "#deb63d"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#deb63d"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#deb63d"
+      belt:
+      - state: equipped-BELT
+        color: "#deb63d"
+  - type: Fiber
+    fiberColor: fibers-yellow
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorAtmosphericTechnicianJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 25h
+  storage:
+    back:
+    - TowelColorAtmosphericTechnician
+
+- type: loadout
+  id: PlushieAtmosian
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 40h
+  storage:
+    back:
+    - PlushieAtmosian
+
+- type: loadout
+  id: VinylDiskAtmosphereAtmosphericTechnician
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 40h
+  storage:
+    back:
+    - VinylDiskAtmosphere
+
+- type: loadout
+  id: PlushieDurkAtmosphericTechnician
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 80h
+  storage:
+    back:
+    - PlushieDurk
+
+# endregion Atmospheric Technician
+
+# region Psychologist
+
+- type: entity
+  parent: Paper
+  id: PaperPatientIntakeForm
+  components:
+  - type: Paper
+    content: paper-patient-intake-form
+
+- type: entity
+  parent: BoxFolderBaseEmpty
+  id: BoxFolderPinkPatientFiles
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-colormap
+      color: "#e88fb8"
+    - state: folder-base
+      color: "#fff0f6"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PaperPatientIntakeForm
+        - id: PaperPatientIntakeForm
+        - id: PaperPatientIntakeForm
+        - id: PaperPatientIntakeForm
+        - id: Paper
+        - id: Paper
+
+- type: loadout
+  id: BoxFolderPinkPatientFiles
+  storage:
+    back:
+    - BoxFolderPinkPatientFiles
+
+- type: entity
+  parent: BaseItem
+  id: OrganHumanBrainPlastic
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+    state: brain
+  - type: GhostRole
+    prob: 1
+    name: ent-OrganHumanBrainPlastic
+    allowMovement: true
+    description: ent-OrganHumanBrainPlastic.desc
+    rules: ghost-role-information-familiar-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+  - type: Examiner
+  - type: DamageOtherOnHit
+    ignoreResistances: true
+    damage:
+      types:
+        Blunt: 10
+  - type: Tag
+    tags:
+    - VimPilot
+    - DoorBumpOpener
+  - type: Input
+    context: "human"
+  - type: InputMover
+  - type: BlockMovement
+
+- type: loadout
+  id: OrganHumanBrainPlastic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 5h
+  storage:
+    back:
+    - OrganHumanBrainPlastic
+
+- type: loadout
+  id: NewtonCradlePsychologist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 10h
+  storage:
+    back:
+    - NewtonCradle
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorPsychologist
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#f3c6d8"
+    - state: iconstripe
+      color: "#6fa3c4"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#f3c6d8"
+      right:
+      - state: inhand-right
+        color: "#f3c6d8"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#f3c6d8"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#f3c6d8"
+      belt:
+      - state: equipped-BELT
+        color: "#f3c6d8"
+  - type: Fiber
+    fiberColor: fibers-pink
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorPsychologistJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 10h
+  storage:
+    back:
+    - TowelColorPsychologist
+
+- type: loadout
+  id: ToyRubberDuckPsychologist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 15h
+  storage:
+    back:
+    - ToyRubberDuck
+
+- type: entity
+  parent: TennisBall
+  id: TennisBallStress
+  components:
+  - type: Sprite
+    color: "#ff8fc7"
+    scale: 0.8, 0.8
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#ff8fc7"
+      right:
+      - state: inhand-right
+        color: "#ff8fc7"
+
+- type: loadout
+  id: TennisBallStress
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 20h
+  storage:
+    back:
+    - TennisBallStress
+
+- type: entity
+  parent: Pill
+  id: PillPlacebo
+  components:
+  - type: Pill
+    pillType: 0
+  - type: Sprite
+    state: pill1
+  - type: Label
+    currentLabel: pill-label-placebo
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        canReact: false
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 5
+
+- type: entity
+  parent: PillCanister
+  id: PillCanisterPlacebo
+  components:
+  - type: Label
+    currentLabel: pill-label-placebo
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: PillPlacebo
+        amount: 10
+
+- type: entity
+  parent: BaseItem
+  id: PillCanisterPlaceboDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/pills.rsi
+    layers:
+    - state: pill1
+      offset: -0.15, -0.1
+    - state: pill1
+      offset: 0.15, -0.16
+    - state: pill1
+      offset: 0, 0.12
+
+- type: loadout
+  id: PillCanisterPlacebo
+  dummyEntity: PillCanisterPlaceboDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 25h
+  storage:
+    back:
+    - PillCanisterPlacebo
+
+- type: entity
+  parent: DrinkTeapot
+  id: DrinkTeapotTeaSetDummy
+  categories: [ HideSpawnMenu ]
+
+- type: loadout
+  id: DrinkTeapotTeaSet
+  dummyEntity: DrinkTeapotTeaSetDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 30h
+  storage:
+    back:
+    - DrinkTeapot
+    - DrinkTeacupEmpty
+    - DrinkTeacupEmpty
+
+- type: entity
+  parent: BaseItem
+  id: MoodOrb
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/pondering_orb.rsi
+    layers:
+    - state: icon
+      color: "#d9b3ff"
+      shader: unshaded
+    scale: 0.8, 0.8
+  - type: PointLight
+    radius: 1.5
+    energy: 0.8
+    color: "#c9a0ff"
+  - type: Item
+    size: Small
+    sprite: Objects/Fun/pondering_orb.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#d9b3ff"
+        shader: unshaded
+      right:
+      - state: inhand-right
+        color: "#d9b3ff"
+        shader: unshaded
+  - type: StaticPrice
+    price: 20
+
+- type: loadout
+  id: MoodOrb
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 35h
+  storage:
+    back:
+    - MoodOrb
+
+# Parented to BaseItem instead of WristwatchGold on purpose:
+# no gloves slot (it's a pocket watch) and no 500 gold to recycle every round.
+
+- type: entity
+  parent: BaseItem
+  id: PocketWatchHypnotist
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/goldwatch.rsi
+    layers:
+    - state: goldwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand"]
+    - map: [ "enum.ClockVisualLayers.HourHand"]
+  - type: Clock
+  - type: Appearance
+  - type: Item
+    sprite: Objects/Devices/goldwatch.rsi
+    size: Tiny
+  - type: StaticPrice
+    price: 50
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 50
+
+- type: loadout
+  id: PocketWatchHypnotist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 40h
+  storage:
+    back:
+    - PocketWatchHypnotist
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampPsychologistSane
+  components:
+  - type: Sprite
+    color: "#e88fb8"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-psychologist-sane
+    stampedColor: "#c2577f"
+
+- type: loadout
+  id: RubberStampPsychologistSane
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPsychologist
+      time: 15h
+  storage:
+    back:
+    - RubberStampPsychologistSane
+
+# endregion Psychologist
+
+# region Virologist
+
+- type: entity
+  parent: ToyMouse
+  id: ToyMouseLab
+  components:
+  - type: Sprite
+    sprite: Mobs/Animals/mouse.rsi
+    state: icon-1
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: 1-inhand-left
+      right:
+      - state: 1-inhand-right
+  - type: Clothing
+    sprite: Mobs/Animals/mouse.rsi
+    clothingVisuals:
+      head:
+      - state: 1-equipped-HELMET
+
+- type: loadout
+  id: ToyMouseLab
+  storage:
+    back:
+    - ToyMouseLab
+
+- type: entity
+  parent: ChemistryEmptyVialSmall
+  id: VialHarmlessSample
+  components:
+  - type: Label
+    currentLabel: vial-label-harmless-sample
+  - type: SolutionContainerManager
+    solutions:
+      beaker:
+        maxVol: 10
+        reagents:
+        - ReagentId: JuiceLime
+          Quantity: 10
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: loadout
+  id: VialHarmlessSample
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 5h
+  storage:
+    back:
+    - VialHarmlessSample
+
+- type: entity
+  parent: PlushieSlime
+  id: PlushieMicrobe
+  components:
+  - type: Sprite
+    color: "#9be35a"
+    scale: 0.8, 0.8
+
+- type: loadout
+  id: PlushieMicrobe
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 10h
+  storage:
+    back:
+    - PlushieMicrobe
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorVirologist
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#e6eaee"
+    - state: iconstripe
+      color: "#69a463"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#e6eaee"
+      right:
+      - state: inhand-right
+        color: "#e6eaee"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#e6eaee"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#e6eaee"
+      belt:
+      - state: equipped-BELT
+        color: "#e6eaee"
+  - type: Fiber
+    fiberColor: fibers-white
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorVirologistJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 10h
+  storage:
+    back:
+    - TowelColorVirologist
+
+- type: loadout
+  id: ClothingHeadHatPlaguedoctorVirologist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 15h
+  storage:
+    back:
+    - ClothingHeadHatPlaguedoctor
+
+# Parented to ClothingMaskBase instead of ClothingMaskPlague on purpose:
+# purely cosmetic - no strong disease protection, no breath mask, no identity blocking.
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskPlagueReplica
+  components:
+  - type: Sprite
+    sprite: Clothing/Mask/plaguedoctormask.rsi
+  - type: Clothing
+    sprite: Clothing/Mask/plaguedoctormask.rsi
+  - type: HideLayerClothing
+    slots:
+    - Snout
+
+- type: loadout
+  id: ClothingMaskPlagueReplica
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 20h
+  storage:
+    back:
+    - ClothingMaskPlagueReplica
+
+- type: loadout
+  id: PlushieTheHolyCrusaderVirologist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVirologist
+      time: 25h
+  storage:
+    back:
+    - PlushieTheHolyCrusader
+
+# endregion Virologist
+
+# region Roboticist
+
+- type: entity
+  parent: BaseItem
+  id: ClothingOuterCardborgCostumeDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Misc/cardborg.rsi
+    layers:
+    - state: icon
+      offset: 0, -0.15
+    - sprite: Clothing/Head/Hats/cardborg_h.rsi
+      state: icon
+      offset: 0, 0.3
+
+- type: loadout
+  id: CardborgCostume
+  dummyEntity: ClothingOuterCardborgCostumeDummy
+  storage:
+    back:
+    - ClothingHeadHatCardborg
+    - ClothingOuterCardborg
+
+- type: loadout
+  id: ToyAiRoboticist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 5h
+  storage:
+    back:
+    - ToyAi
+
+- type: entity
+  parent: BaseItem
+  id: ToyBorgFigurine
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
+    layers:
+    - state: robo_suit
+    - state: borg_chest+o
+    - state: borg_head+o
+    - state: borg_l_arm+o
+    - state: borg_r_arm+o
+    - state: borg_l_leg+o
+    - state: borg_r_leg+o
+    scale: 0.6, 0.6
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 15
+
+- type: loadout
+  id: ToyBorgFigurine
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 10h
+  storage:
+    back:
+    - ToyBorgFigurine
+
+- type: entity
+  parent: BaseItem
+  id: ToyMechFigurinesDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Fun/mech_figurines.rsi
+    layers:
+    - state: ripley
+      offset: -0.25, 0
+    - state: durand
+      offset: 0.25, 0
+    - state: odysseus
+      offset: 0, -0.2
+
+- type: loadout
+  id: ToyMechFigurines
+  dummyEntity: ToyMechFigurinesDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 15h
+  storage:
+    back:
+    - ToyRipley
+    - ToyDurand
+    - ToyOdysseus
+
+- type: loadout
+  id: CdDiskRoboticsRoboticist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 15h
+  storage:
+    back:
+    - CdDiskRobotics
+
+- type: entity
+  parent: BaseItem
+  id: PositronicBrainBurnt
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/mmi.rsi
+    state: posibrain
+    color: "#7a7a7a"
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 10
+
+- type: loadout
+  id: PositronicBrainBurnt
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 20h
+  storage:
+    back:
+    - PositronicBrainBurnt
+
+- type: loadout
+  id: PlushieSynthRoboticist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 25h
+  storage:
+    back:
+    - PlushieSynth
+
+- type: loadout
+  id: PlushiePenguinRoboticist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 30h
+  storage:
+    back:
+    - PlushiePenguin
+
+- type: loadout
+  id: TowelColorRoboticistJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 35h
+  storage:
+    back:
+    - TowelColorRoboticist
+
+- type: loadout
+  id: VinylDiskLaw2Roboticist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRoboticist
+      time: 40h
+  storage:
+    back:
+    - VinylDiskLaw2
+
+# endregion Roboticist
+
+# region Paramedic
+
+- type: loadout
+  id: WhistleParamedic
+  storage:
+    back:
+    - Whistle
+
+- type: entity
+  parent: BaseItem
+  id: GlowsticksParamedicDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/glowstick.rsi
+    layers:
+    - state: glowstick_base
+      offset: -0.15, 0
+    - state: glowstick_glow
+      color: "#FF0000"
+      shader: unshaded
+      offset: -0.15, 0
+    - state: glowstick_base
+      offset: 0.15, 0
+    - state: glowstick_glow
+      color: "#00FF00"
+      shader: unshaded
+      offset: 0.15, 0
+
+- type: loadout
+  id: GlowsticksParamedic
+  dummyEntity: GlowsticksParamedicDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobParamedic
+      time: 5h
+  storage:
+    back:
+    - GlowstickRed
+    - GlowstickRed
+    - GlowstickGreen
+    - GlowstickGreen
+
+- type: loadout
+  id: DrinkIcedCoffeeCanParamedic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobParamedic
+      time: 10h
+  storage:
+    back:
+    - DrinkIcedCoffeeCan
+
+- type: entity
+  parent: BaseItem
+  id: DefibrillatorTraining
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/defibsmall.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: Objects/Specific/Medical/defibsmall.rsi
+  - type: UseDelay
+    delay: 3
+  - type: EmitSoundOnUse
+    sound:
+      path: /Audio/Items/Defib/defib_zap.ogg
+  - type: StaticPrice
+    price: 20
+
+- type: loadout
+  id: DefibrillatorTraining
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobParamedic
+      time: 15h
+  storage:
+    back:
+    - DefibrillatorTraining
+
+- type: entity
+  parent: BaseStorageItem
+  id: LunchboxParamedic
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/firstaidkits.rsi
+    state: firstaid
+    scale: 0.7, 0.7
+  - type: Item
+    size: Small
+    sprite: Objects/Specific/Medical/firstaidkits.rsi
+    inhandVisuals:
+      left:
+      - state: firstaid-inhand-left
+      right:
+      - state: firstaid-inhand-right
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,3,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodBakedGrilledCheeseSandwich
+        - id: DrinkJuiceOrangeCarton
+  - type: StaticPrice
+    price: 10
+
+- type: loadout
+  id: LunchboxParamedic
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobParamedic
+      time: 20h
+  storage:
+    back:
+    - LunchboxParamedic
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorParamedic
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#35566d"
+    - state: iconstripe
+      color: "#f3f5f1"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#35566d"
+      right:
+      - state: inhand-right
+        color: "#35566d"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#35566d"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#35566d"
+      belt:
+      - state: equipped-BELT
+        color: "#35566d"
+  - type: Fiber
+    fiberColor: fibers-regal-blue
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorParamedicJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobParamedic
+      time: 20h
+  storage:
+    back:
+    - TowelColorParamedic
+
+# endregion Paramedic
+
+# region Chaplain
+
+- type: loadout
+  id: PlushieTheHolyCrusaderChaplain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChaplain
+      time: 10h
+  storage:
+    back:
+    - PlushieTheHolyCrusader
+
+- type: loadout
+  id: VinylDiskGraveyardChaplain
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChaplain
+      time: 40h
+  storage:
+    back:
+    - VinylDiskGraveyard
+
+# endregion Chaplain
+
+# region Scientist
+
+- type: loadout
+  id: PlushieExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 10h
+  storage:
+    back:
+    - PlushieExperiment
+
+- type: loadout
+  id: VinylDiskWantYouGoneScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 40h
+  storage:
+    back:
+    - VinylDiskWantYouGone
+
+- type: loadout
+  id: PlushieHolocarpScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 80h
+  storage:
+    back:
+    - PlushieHolocarp
+
+# endregion Scientist
+
+# region Reporter
+
+- type: entity
+  parent: BoxFolderBaseEmpty
+  id: BoxFolderReporterNotebook
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-colormap
+      color: "#8a6a4a"
+    - state: folder-base
+      color: "#f2ead8"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: Paper
+        amount: 6
+
+- type: loadout
+  id: BoxFolderReporterNotebook
+  storage:
+    back:
+    - BoxFolderReporterNotebook
+
+- type: loadout
+  id: CassetteTapeInterviewReporter
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 5h
+  storage:
+    back:
+    - CassetteTapeInterview
+
+- type: loadout
+  id: ClothingHeadHatFedoraBrownReporter
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 10h
+  storage:
+    back:
+    - ClothingHeadHatFedoraBrown
+
+- type: entity
+  parent: BaseItem
+  id: SignNewsHandheld
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/signs.rsi
+    state: news
+    scale: 0.6, 0.6
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 10
+
+- type: loadout
+  id: SignNewsHandheld
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 15h
+  storage:
+    back:
+    - SignNewsHandheld
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorReporter
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#7d4f42"
+    - state: iconstripe
+      color: "#f2ead8"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#7d4f42"
+      right:
+      - state: inhand-right
+        color: "#7d4f42"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#7d4f42"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#7d4f42"
+      belt:
+      - state: equipped-BELT
+        color: "#7d4f42"
+  - type: Fiber
+    fiberColor: fibers-brown
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorReporterJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 15h
+  storage:
+    back:
+    - TowelColorReporter
+
+- type: entity
+  parent: Paper
+  id: PaperNewspaperYesterday
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: newspaper
+    - state: newspaper
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: paper-yesterdays-newspaper
+
+- type: loadout
+  id: PaperNewspaperYesterday
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 20h
+  storage:
+    back:
+    - PaperNewspaperYesterday
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampReporter
+  components:
+  - type: Sprite
+    color: "#8a6a4a"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-reporter
+    stampedColor: "#5a4030"
+
+- type: loadout
+  id: RubberStampReporter
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobReporter
+      time: 30h
+  storage:
+    back:
+    - RubberStampReporter
+
+# endregion Reporter
+
+# region Radio Host
+
+- type: loadout
+  id: VinylDiskGreenRadioHost
+  storage:
+    back:
+    - VinylDiskGreen
+
+- type: entity
+  parent: BaseItem
+  id: GlowsticksRaveDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/glowstick.rsi
+    layers:
+    - state: glowstick_base
+      offset: -0.25, 0
+    - state: glowstick_glow
+      color: "#FF00FF"
+      shader: unshaded
+      offset: -0.25, 0
+    - state: glowstick_base
+    - state: glowstick_glow
+      color: "#0000FF"
+      shader: unshaded
+    - state: glowstick_base
+      offset: 0.25, 0
+    - state: glowstick_glow
+      color: "#FFFF00"
+      shader: unshaded
+      offset: 0.25, 0
+
+- type: loadout
+  id: GlowsticksRave
+  dummyEntity: GlowsticksRaveDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 5h
+  storage:
+    back:
+    - GlowstickPurple
+    - GlowstickBlue
+    - GlowstickYellow
+
+- type: entity
+  parent: DrinkMug
+  id: DrinkMugDJ
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 20
+        reagents:
+        - ReagentId: Coffee
+          Quantity: 20
+
+- type: loadout
+  id: DrinkMugDJ
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 10h
+  storage:
+    back:
+    - DrinkMugDJ
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorRadioHost
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#2f2f55"
+    - state: iconstripe
+      color: "#ff5fe0"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#2f2f55"
+      right:
+      - state: inhand-right
+        color: "#2f2f55"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#2f2f55"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#2f2f55"
+      belt:
+      - state: equipped-BELT
+        color: "#2f2f55"
+  - type: Fiber
+    fiberColor: fibers-purple
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorRadioHostJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 10h
+  storage:
+    back:
+    - TowelColorRadioHost
+
+- type: loadout
+  id: MegaphoneRadioHost
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 15h
+  storage:
+    back:
+    - Megaphone
+
+- type: loadout
+  id: PlushieJvneRadioHost
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 20h
+  storage:
+    back:
+    - PlushieJvne
+
+- type: loadout
+  id: DiscoBeachBallRadioHost
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 40h
+  storage:
+    back:
+    - DiscoBeachBall
+
+# endregion Radio Host
+
+# region Boxer
+
+- type: entity
+  parent: DeskBell
+  id: DeskBellBoxingRing
+  components:
+  - type: Sprite
+    color: "#e8c14a"
+
+- type: loadout
+  id: DeskBellBoxingRing
+  storage:
+    back:
+    - DeskBellBoxingRing
+
+- type: loadout
+  id: ClothingHeadBandRedBoxer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBoxer
+      time: 5h
+  storage:
+    back:
+    - ClothingHeadBandRed
+
+- type: entity
+  id: TowelColorBoxer
+  parent: BaseTowel
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#b81d1d"
+    - state: iconstripe
+      color: "#f2f2f2"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#b81d1d"
+      right:
+      - state: inhand-right
+        color: "#b81d1d"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#b81d1d"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#b81d1d"
+      belt:
+      - state: equipped-BELT
+        color: "#b81d1d"
+  - type: Fiber
+    fiberColor: fibers-red
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorBoxerJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBoxer
+      time: 10h
+  storage:
+    back:
+    - TowelColorBoxer
+
+# Not parented to ClothingNeckGoldmedal on purpose: it's a steal objective target.
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckBoxingLeagueMedal
+  components:
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Goobstation/Items/handling/accessory_drop.ogg
+  - type: Sprite
+    sprite: Clothing/Neck/Medals/gold.rsi
+    color: "#c9824a"
+  - type: Clothing
+    sprite: Clothing/Neck/Medals/gold.rsi
+    clothingVisuals:
+      neck:
+      - state: equipped-NECK
+        color: "#c9824a"
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: loadout
+  id: ClothingNeckBoxingLeagueMedal
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBoxer
+      time: 15h
+  storage:
+    back:
+    - ClothingNeckBoxingLeagueMedal
+
+- type: loadout
+  id: LizardPlushieBoxer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBoxer
+      time: 20h
+  storage:
+    back:
+    - PlushieLizardJobBoxer
+
+- type: loadout
+  id: PlushieWachtelBoxer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBoxer
+      time: 25h
+  storage:
+    back:
+    - PlushieWachtel
+
+# endregion Boxer
+
+# region Zookeeper
+
+- type: loadout
+  id: ClothingBagPetZookeeper
+  inhand:
+  - ClothingBagPet
+
+- type: loadout
+  id: FoodTinMREZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 5h
+  storage:
+    back:
+    - FoodTinMRE
+
+- type: entity
+  parent: Whistle
+  id: WhistleDog
+  components:
+  - type: Sprite
+    color: "#9fb4c7"
+  - type: EmitSoundOnUse
+    sound:
+      collection: BaseWhistle
+      params:
+        pitch: 1.8
+        volume: -8
+  - type: Whistle
+    distance: 1
+
+- type: loadout
+  id: WhistleDog
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 10h
+  storage:
+    back:
+    - WhistleDog
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorZookeeper
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#e0cca3"
+    - state: iconstripe
+      color: "#12a038"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#e0cca3"
+      right:
+      - state: inhand-right
+        color: "#e0cca3"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#e0cca3"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#e0cca3"
+      belt:
+      - state: equipped-BELT
+        color: "#e0cca3"
+  - type: Fiber
+    fiberColor: fibers-light-brown
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorZookeeperJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 10h
+  storage:
+    back:
+    - TowelColorZookeeper
+
+- type: loadout
+  id: ClothingHeadHatAnimalCatZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 15h
+  storage:
+    back:
+    - ClothingHeadHatAnimalCat
+  groupBy: "ZookeeperCatHats"
+
+- type: loadout
+  id: ClothingHeadHatAnimalCatBrownZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 15h
+  storage:
+    back:
+    - ClothingHeadHatAnimalCatBrown
+  groupBy: "ZookeeperCatHats"
+
+- type: loadout
+  id: ClothingHeadHatAnimalCatBlackZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 15h
+  storage:
+    back:
+    - ClothingHeadHatAnimalCatBlack
+  groupBy: "ZookeeperCatHats"
+
+- type: loadout
+  id: PlushiePenguinZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 20h
+  storage:
+    back:
+    - PlushiePenguin
+
+- type: loadout
+  id: LizardPlushieZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 20h
+  storage:
+    back:
+    - PlushieLizardJobZookeeper
+
+- type: loadout
+  id: PlushieSnakeZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 25h
+  storage:
+    back:
+    - PlushieSnake
+
+- type: loadout
+  id: PlushieCarpZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 30h
+  storage:
+    back:
+    - PlushieCarp
+
+- type: loadout
+  id: PlushieHampterZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 35h
+  storage:
+    back:
+    - PlushieHampter
+
+- type: loadout
+  id: BinocularsZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 40h
+  storage:
+    back:
+    - Binoculars
+
+- type: loadout
+  id: VinylDiskMonkeyRiotZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 40h
+  storage:
+    back:
+    - VinylDiskMonkeyRiot
+
+- type: entity
+  parent: PetCarrier
+  id: PetCarrierCompact
+  components:
+  - type: Sprite
+    color: "#e0cca3"
+    scale: 0.8, 0.8
+  - type: MultiHandedItem
+    handsNeeded: 1
+  - type: Item
+    size: Huge
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#e0cca3"
+      right:
+      - state: inhand-right
+        color: "#e0cca3"
+
+- type: entity
+  parent: PetCarrierCompact
+  id: PetCarrierGolden
+  components:
+  - type: Sprite
+    color: "#f0c850"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#f0c850"
+      right:
+      - state: inhand-right
+        color: "#f0c850"
+
+- type: loadout
+  id: PetCarrierZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 45h
+  inhand:
+  - PetCarrierCompact
+
+- type: loadout
+  id: ClothingMaskMuzzleZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 50h
+  storage:
+    back:
+    - ClothingMaskMuzzle
+
+- type: loadout
+  id: PetCarrierGoldenZookeeper
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobZookeeper
+      time: 55h
+  inhand:
+  - PetCarrierGolden
+
+# endregion Zookeeper
+
+# region Chemist
+
+- type: loadout
+  id: CdDiskChemistryChemist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 15h
+  storage:
+    back:
+    - CdDiskChemistry
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorChemist
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#f3f5f1"
+    - state: iconstripe
+      color: "#ff7a1f"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#f3f5f1"
+      right:
+      - state: inhand-right
+        color: "#f3f5f1"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#f3f5f1"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#f3f5f1"
+      belt:
+      - state: equipped-BELT
+        color: "#f3f5f1"
+  - type: Fiber
+    fiberColor: fibers-white
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorChemistJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 25h
+  storage:
+    back:
+    - TowelColorChemist
+
+- type: loadout
+  id: VinylDiskEphedrineChemist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 40h
+  storage:
+    back:
+    - VinylDiskEphedrine
+
+# endregion Chemist
+
+# region Security Officer
+
+- type: loadout
+  id: CdDiskSecurityPsaSecurityOfficer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSecurityOfficer
+      time: 15h
+  storage:
+    back:
+    - CdDiskSecurityPsa
+
+- type: loadout
+  id: VinylDiskGetThatAntagSecurityOfficer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSecurityOfficer
+      time: 40h
+  storage:
+    back:
+    - VinylDiskGetThatAntag
+
+# endregion Security Officer
+
+# region Lawyer
+
+- type: loadout
+  id: LuxuryPenLawyer
+  storage:
+    back:
+    - LuxuryPen
+
+- type: entity
+  parent: Paper
+  id: PaperLawyerBusinessCard
+  components:
+  - type: Sprite
+    scale: 0.6, 0.6
+  - type: Paper
+    content: paper-lawyer-business-card
+
+- type: entity
+  parent: BaseItem
+  id: PaperLawyerBusinessCardsDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: paper
+      scale: 0.6, 0.6
+      offset: -0.12, -0.08
+    - state: paper
+      scale: 0.6, 0.6
+    - state: paper_words
+      scale: 0.6, 0.6
+      offset: 0.12, 0.08
+    - state: paper
+      scale: 0.6, 0.6
+      offset: 0.12, 0.08
+
+- type: loadout
+  id: PaperLawyerBusinessCards
+  dummyEntity: PaperLawyerBusinessCardsDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 5h
+  storage:
+    back:
+    - PaperLawyerBusinessCard
+    - PaperLawyerBusinessCard
+    - PaperLawyerBusinessCard
+    - PaperLawyerBusinessCard
+    - PaperLawyerBusinessCard
+
+- type: entity
+  parent: BaseItem
+  id: SignLawHandheld
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/signs.rsi
+    state: law
+    scale: 0.6, 0.6
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 10
+
+- type: loadout
+  id: SignLawHandheld
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 10h
+  storage:
+    back:
+    - SignLawHandheld
+
+- type: loadout
+  id: CdDiskHeisenbeeTrialLawyer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 15h
+  storage:
+    back:
+    - CdDiskHeisenbeeTrial
+
+- type: entity
+  parent: BookBase
+  id: BookPrecedentsVolumeFour
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/books.rsi
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1f3a5f"
+      map: [ "cover" ]
+    - state: decor_wingette
+      color: "#c9a34a"
+      map: [ "decor" ]
+    - state: icon_law
+      color: "#f7d61a"
+      map: [ "icon" ]
+    - state: overlay_null
+      map: [ "overlay" ]
+  - type: Paper
+    contentSize: 12000
+    content: book-text-precedents-volume-four
+
+- type: loadout
+  id: BookPrecedentsVolumeFour
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 20h
+  storage:
+    back:
+    - BookPrecedentsVolumeFour
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetLawyer
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#c9c9c9"
+    - state: gem
+      color: "#3f7fbf"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-lawyer-ring
+    stampedColor: "#233D57"
+
+- type: loadout
+  id: RingSignetLawyer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 80h
+  storage:
+    back:
+    - RingSignetLawyer
+
+# endregion Lawyer
+
+# region Medical Doctor
+
+- type: loadout
+  id: CdDiskCloningPsaMedicalDoctor
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMedicalDoctor
+      time: 15h
+  storage:
+    back:
+    - CdDiskCloningPsa
+
+- type: loadout
+  id: PlushieLehminMedicalDoctor
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMedicalDoctor
+      time: 80h
+  storage:
+    back:
+    - PlushieLehmin
+
+# endregion Medical Doctor
+
+# region Botanist
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorBotanist
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#3fbf62"
+    - state: iconstripe
+      color: "#1f5fe0"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3fbf62"
+      right:
+      - state: inhand-right
+        color: "#3fbf62"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#3fbf62"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#3fbf62"
+      belt:
+      - state: equipped-BELT
+        color: "#3fbf62"
+  - type: Fiber
+    fiberColor: fibers-green
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorBotanistJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 25h
+  storage:
+    back:
+    - TowelColorBotanist
+  groupBy: "towels"
+
+- type: loadout
+  id: VinylDiskSpaceGardenerBotanist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 40h
+  storage:
+    back:
+    - VinylDiskSpaceGardener
+  groupBy: "vinyls"
+
+- type: loadout
+  id: VinylDiskFlowerDuetBotanist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 40h
+  storage:
+    back:
+    - VinylDiskFlowerDuet
+  groupBy: "vinyls"
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorBotanistAdvanced
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#ffaa00"
+    - state: iconstripe
+      color: "#00e37a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#ffaa00"
+      right:
+      - state: inhand-right
+        color: "#ffaa00"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#ffaa00"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#ffaa00"
+      belt:
+      - state: equipped-BELT
+        color: "#ffaa00"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 30
+      absorbed:
+        maxVol: 60 # twice the regular towel
+  - type: Fiber
+    fiberColor: fibers-orange
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorBotanistAdvancedJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 50h
+  storage:
+    back:
+    - TowelColorBotanistAdvanced
+  groupBy: "towels"
+
+- type: loadout
+  id: PlushiePumpkinBotanist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 80h
+  storage:
+    back:
+    - PlushiePumpkin
+
+- type: loadout
+  id: PlushieCeteraiOrchiDeaBotanist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBotanist
+      time: 70h
+  storage:
+    back:
+    - PlushieCeteraiOrchiDea
+
+# endregion Botanist
+
+# region Chief Medical Officer
+
+- type: loadout
+  id: PlushieMnwaarChiefMedicalOfficer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChiefMedicalOfficer
+      time: 80h
+  storage:
+    back:
+    - PlushieMnwaar
+
+# endregion Chief Medical Officer
+
+# region Blueshield Officer
+
+- type: loadout
+  id: PlushieSamanthaBlueshieldOfficer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBlueshieldOfficer
+      time: 80h
+  storage:
+    back:
+    - PlushieSamantha
+
+# endregion Blueshield Officer
+
+# region Nanotrasen Representative
+
+- type: loadout
+  id: TowelColorNTJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNanotrasenRepresentative
+      time: 40h
+  storage:
+    back:
+    - TowelColorNT
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetNTR
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#EAE8E8"
+    - state: gem
+      color: "#2f86e8"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-ntr-ring
+    stampedColor: "#1f3a5f"
+
+- type: loadout
+  id: RingSignetNTR
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNanotrasenRepresentative
+      time: 60h
+  storage:
+    back:
+    - RingSignetNTR
+
+# endregion Nanotrasen Representative
+
+# region Brigmedic
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorBrigmedic
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#7a2029"
+    - state: iconstripe
+      color: "#58abcc"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#7a2029"
+      right:
+      - state: inhand-right
+        color: "#7a2029"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#7a2029"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#7a2029"
+      belt:
+      - state: equipped-BELT
+        color: "#7a2029"
+  - type: Fiber
+    fiberColor: fibers-maroon
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorBrigmedicJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBrigmedic
+      time: 15h
+  storage:
+    back:
+    - TowelColorBrigmedic
+
+# endregion Brigmedic
+
+# region Janitor
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorJanitor
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#9a9a9a"
+    - state: iconstripe
+      color: "#a94be0"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#9a9a9a"
+      right:
+      - state: inhand-right
+        color: "#9a9a9a"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#9a9a9a"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#9a9a9a"
+      belt:
+      - state: equipped-BELT
+        color: "#9a9a9a"
+  - type: Fiber
+    fiberColor: fibers-grey
+
+# Job-only version, cheaper than the general trinket one.
+- type: loadout
+  id: TowelColorJanitorJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobJanitor
+      time: 25h
+  storage:
+    back:
+    - TowelColorJanitor
+
+# endregion Janitor
