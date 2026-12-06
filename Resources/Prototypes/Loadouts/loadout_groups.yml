@@ -386,7 +386,7 @@
   minLimit: 0
   loadouts:
   - PassengerGloves
-  - PassengerInsulatedGloves # Reserve edit: Изолированные перчатки ассистента
+  - PassengerInsulatedGloves # Reserve edit
 
 - type: loadoutGroup
   id: CommonBackpack
