@@ -28,6 +28,9 @@
       - id: WeaponPistolMk58
       - id: WeaponPistolMk58
       - id: WeaponPistolMk58 #:troll:
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponPistolMk58Gold
+      # Reserve edit end: Battle Royale enhanced
     # Tier 2 - Rare (20%)
     - !type:GroupSelector
       weight: 20
@@ -63,6 +66,11 @@
       - id: WeaponEnergyRevolver
       - id: WeaponEnergyRevolver
       - id: WeaponEnergyGunMultiphase
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponRevolverPythonAP
+      - id: WeaponSubMachineGunBriefcase
+      - id: WeaponLaserCellRevolver
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -77,6 +85,12 @@
       - id: WeaponSubmachineGunMP5
       - id: WeaponHeadOfSecuritySMG
       - id: WeaponSubMachineSmart
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponRevolverMatebaAP
+      - id: WeaponEnergyMagnum
+      - id: WeaponLaserCellSMG
+      - id: WeaponSubMachineGunM7S
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (2%)
     - !type:GroupSelector
       weight: 2
@@ -85,6 +99,14 @@
       - id: WeaponImprovisedPneumaticCannonGun
       - id: RevolverCapGunFake
       - id: WeaponPistolCentcommAgent #just a .45 gun
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponDislippler
+      - !type:AllSelector
+        children:
+        - id: WeaponPistolCasul
+        - id: WeaponPistolJackal
+      - id: WeaponEnergyCrossbow
+      # Reserve edit end: Battle Royale enhanced
 
 #So, PUBG parity - ammo spawns as few mags + ammo box. I may make another sub-table for it, but IG this is also fine.
 - type: entityTable
@@ -157,6 +179,9 @@
       - id: PowerCellHigh
       - id: PKAUpgradeFireRate
       - id: PKAUpgradeDamage
+      # Reserve edit start: Battle Royale enhanced
+      - id: PowerCellIRRevolver
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
     - !type:GroupSelector
       weight: 10
@@ -195,6 +220,12 @@
       - id: BoxMagazinePistol #4 mags
       - id: EnergySpeedloaderLethal # auto recharges so only one
       - id: PowerCellHyper
+      # Reserve edit start: Battle Royale enhanced
+      - id: PowerCellIRSMG
+      - id: MagazineMagnumUranium
+      - id: SpeedLoaderMagnumUranium
+      - id: MagazinePistolSubMachineGunUranium
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -211,6 +242,13 @@
       - id: EnergySpeedloaderPulse # auto recharges so only one
       - id: MagazineSmart
       - id: PowerCellMicroreactor
+      # Reserve edit start: Battle Royale enhanced
+      - !type:AllSelector
+        children:
+        - id: MagazineLowCaliberM7S
+        - id: MagazineLowCaliberM7S
+      - id: PowerCellOverchargedSMG
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (2%)
     - !type:GroupSelector
       weight: 2
@@ -268,12 +306,18 @@
       children:
       - id: WeaponShotgunImprovisedLoaded
       - id: WeaponFlareGunSecurity
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponShotgunDoubleBarreledRubber
+      # Reserve edit end: Battle Royale enhanced
     # Tier 1 - Common (25%)
     - !type:GroupSelector
       weight: 25
       children:
       - id: WeaponShotgunDoubleBarreled
       - id: WeaponShotgunBlunderbuss
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponShotgunEnforcerRubber
+      # Reserve edit end: Battle Royale enhanced
     # Tier 2 - Rare (20%)
     - !type:GroupSelector
       weight: 20
@@ -286,6 +330,10 @@
       children:
       - id: WeaponShotgunSawn
       - id: WeaponShotgunEnforcer
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponShotgunHushpup
+      - id: WeaponShotgunBlunderbussHighCapacity
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -294,6 +342,9 @@
       - id: WeaponShotgunBulldogLegallyDistinct #worse bulldog
       - id: WeaponEnergyShotgun
       - id: WeaponLeverChester
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponShotgunHeavy
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Extra rare (2%)
     - !type:GroupSelector
       weight: 2
@@ -387,6 +438,10 @@
         - id: MagazineShotgunLeverRifleEmpty
       - id: BoxMagazineShotgun # 4 mags
       - id: BoxShellTranquilizer
+      # Reserve edit start: Battle Royale enhanced
+      - id: MagazineShotgunHeavy
+      - id: MagazineShotgunHeavySlug
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Extra rare (2%)
     - !type:GroupSelector
       weight: 2
@@ -461,6 +516,10 @@
       children:
       - id: WeaponLaserCarbine
       - id: WeaponRifleAk
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponRifleEstoc
+      - id: WeaponEnergyIonRifle
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
     - !type:GroupSelector
       weight: 10
@@ -471,6 +530,9 @@
       - id: WeaponXrayCannon
       - id: WeaponRifleM90
       - id: WeaponHeadOfSecurityRifle
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponRifleLecterXL8
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -482,12 +544,21 @@
       - id: WeaponDecloner
       - id: WeaponPulseCarbine
       - id: WeaponRifleWSPR
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponRifleM90GrenadeLauncher
+      - id: WeaponRifleBurner
+      - id: WeaponLaserCellSniper
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (2%)
     - !type:GroupSelector
       weight: 2
       children:
       - id: WeaponTeslaGun
       - id: WeaponBehonkerLaser
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponPulseCarbineAdvanced
+      - id: WeaponSniperHE1SG8
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entityTable
   id: RoyaleCarbineAmmoTable
@@ -543,6 +614,9 @@
       - id: PowerCellHigh
       - id: PKAUpgradeFireRate
       - id: PKAUpgradeDamage
+      # Reserve edit start: Battle Royale enhanced
+      - id: MagazineLightRifleIncendiary
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
     - !type:GroupSelector
       weight: 10
@@ -564,6 +638,9 @@
       - id: PowerCellHyper
       - id: PKAUpgradeFireRate
       - id: PKAUpgradeDamage
+      # Reserve edit start: Battle Royale enhanced
+      - id: PowerCellIRSniper
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -585,12 +662,25 @@
         - id: EnergyMagRifleOverchargeLethal
       - id: BoxMagazineLightRifle
       - id: PowerCellMicroreactor
+      # Reserve edit start: Battle Royale enhanced
+      - id: MagazineHighCaliber
+      - id: MagazineBoxHighCaliber
+      - id: MagazineLightRifleBox
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Extra rare (2%)
     - !type:GroupSelector
       weight: 2
       children:
       - id: MagazineBoxLightRifleBig
       - id: MagazineBoxRifleBig
+      # Reserve edit start: Battle Royale enhanced
+      - id: MagazineHighCaliberExplosive
+      - !type:AllSelector
+        children:
+        - id: CartridgeG8Demolishing
+        - id: CartridgeG8Demolishing
+        - id: CartridgeG8Demolishing
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   name: BR Carbine Spawner
@@ -646,21 +736,46 @@
       weight: 10
       children:
       - id: WeaponLauncherNonLethal
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponLauncherRocketDisposable
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
     - !type:GroupSelector
       weight: 10
       children:
       - id: WeaponLauncherSingularityBuster
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponLauncherChinaLake
+      - id: WeaponLauncherRocketDisposableThermobaric
+      - id: WeaponLightMachineGunL6
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
       children:
       - id: WeaponLauncherPirateCannon
+      # Reserve edit start: Battle Royale enhanced
+      - !type:AllSelector
+        children:
+        - id: WeaponLauncherRocket
+        - id: CartridgeRocket
+        - id: CartridgeRocket
+      - id: WeaponLauncherHydra
+      - !type:AllSelector
+        children:
+        - id: WeaponLaserLMG
+        - id: MilitaryPowerCellLMG
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (1%)
     - !type:GroupSelector
       weight: 1
       children:
       - id: WeaponMechCombatFlashbangLauncher #troll
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponMinigun
+      - id: WeaponLauncherMultipleRocket
+      - id: WeaponPulseRifle
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   name: BR Heavy Spawner
@@ -733,6 +848,9 @@
       - id: ClusterGrenade
       - id: WhiteholeGrenade
       - id: ClusterBangFull
+      # Reserve edit start: Battle Royale enhanced
+      - id: CartridgeRocket
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
@@ -787,6 +905,10 @@
       - id: Shovel
       - id: ToolboxEmergency
       - id: MeleeHammer
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponCroissant
+      - id: WeaponCudgelWood
+      # Reserve edit end: Battle Royale enhanced
     # Tier 1 - Common (25%)
     - !type:GroupSelector
       weight: 25
@@ -806,6 +928,14 @@
       - id: SpearReinforced
       - id: ToolboxSyndicate
       - id: EldritchBlade
+      # Reserve edit start: Battle Royale enhanced
+      - id: PoliceBaton
+      - id: PolymerBaton
+      - id: WeaponCudgelAshwood
+      - id: DaggerBone
+      - id: SpearBone
+      - id: SpearSharkMinnow
+      # Reserve edit end: Battle Royale enhanced
     # Tier 2 - Rare (20%)
     - !type:GroupSelector
       weight: 20
@@ -832,6 +962,22 @@
       - id: EnergyCutlass
       - id: Pickaxe
       - id: ClothingHandsKnuckleDusters
+      # Reserve edit start: Battle Royale enhanced
+      - id: Stunbaton
+      - id: WeaponBoneAxe
+      - !type:GroupSelector
+        children:
+        - id: EnergyDagger
+        - id: EnergyDaggerLoud
+        - id: EnergyDaggerLoudBlue
+      - !type:GroupSelector
+        children:
+        - id: HereticBladeCosmos
+        - id: HereticBladeFlesh
+        - id: HereticBladeLock
+        - id: HereticBladeRust
+        - id: HereticBladeVoid
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
     - !type:GroupSelector
       weight: 10
@@ -847,14 +993,44 @@
       - id: ClothingHandsGlovesNorthStar
       - id: Truncheon
       - id: Sledgehammer
+      # Reserve edit start: Battle Royale enhanced
+      - id: CaptainSabre
+      - id: NavyOfficerSabre
+      - id: SpearTelescopic
+      - id: SuperStunbaton
+      - id: WeaponCrusherGlaive
+      - id: WeaponCrusherHammer
+      - id: WeaponCrusherHalberd
+      - id: SlasherMachete
+      - id: SpearGreyTide
+      - id: ArrythmicKnife
+      - id: DragonsTail
+      - id: InquisitorChainSword
+      - id: RatvarianSpear
+      - id: CarvingKnife
+      - id: ReverbScythe
+      - id: SwordCosmicCult
+      - id: ScytheCosmicCult
+      - id: SpearCosmicCult
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
       weight: 5
       children:
       - id: ArmBlade
-      - id: EnergySword
+      # Reserve edit start: Battle Royale enhanced
+      - !type:GroupSelector
+        children:
+        - id: EnergySword
+        - id: EnergySwordBlue
+      # Reserve edit end: Battle Royale enhanced
       - id: BetrayalKnife
-      - id: EnergySwordDouble
+      # Reserve edit start: Battle Royale enhanced
+      - !type:GroupSelector
+        children:
+        - id: EnergySwordDouble
+        - id: EnergySwordDoubleRed
+      # Reserve edit end: Battle Royale enhanced
       - id: FireAxeFlaming
       - id: EnergyKatana
       - id: Chainsaw
@@ -864,6 +1040,18 @@
       - id: LollyChop
       - id: ClothingBeltSheathHeadOfSecurityFilled
       - id: EnergySpike
+      # Reserve edit start: Battle Royale enhanced
+      - id: HolyClaymore
+      - id: Justice
+      - id: BlueshieldMace
+      - id: Terminus
+      - id: CutlassSabrePirateCaptainJollyRogerAlabaster
+      - id: SingulothsHammer
+      - id: WeaponAlmanacBlade
+      - id: Spellblade
+      - id: HighFrequencyBlade
+      - id: EchoKatana
+      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (1%)
     - !type:GroupSelector
       weight: 1
@@ -874,6 +1062,13 @@
       - id: Wonderprod
       - id: Mjollnir
       - id: SingularityHammer
+      # Reserve edit start: Battle Royale enhanced
+      - id: Throngler
+      - id: SupermatterHalberd
+      - id: LavalandHierophantClub
+      - id: RealBananiumSword
+      - id: GoheiWizard
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   name: BR Melee Spawner
