@@ -46,7 +46,7 @@
   id: OocIconAbductor
   name: ooc-icon-abductor
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Abductor
   tier: Maecenas5
 
@@ -54,7 +54,7 @@
   id: OocIconBlob
   name: ooc-icon-blob
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Blob
   tier: Maecenas5
 
@@ -62,7 +62,7 @@
   id: OocIconChaplainDark
   name: ooc-icon-chaplain-dark
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: ChaplainDark
   tier: Maecenas5
 
@@ -70,7 +70,7 @@
   id: OocIconClownTunnel
   name: ooc-icon-clown-tunnel
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: ClownTunnel
   tier: Maecenas5
 
@@ -78,7 +78,7 @@
   id: OocIconContractor
   name: ooc-icon-contractor
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Contractor
   tier: Maecenas5
 
@@ -86,7 +86,7 @@
   id: OocIconCorporateAgent
   name: ooc-icon-corporate-agent
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: CorporateAgent
   tier: Maecenas5
 
@@ -94,7 +94,7 @@
   id: OocIconDarkLord
   name: ooc-icon-dark-lord
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: DarkLord
   tier: Maecenas5
 
@@ -102,7 +102,7 @@
   id: OocIconDemonLaughter
   name: ooc-icon-demon-laughter
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: DemonLaughter
   tier: Maecenas5
 
@@ -110,7 +110,7 @@
   id: OocIconDemonSlaughter
   name: ooc-icon-demon-slaughter
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: DemonSlaughter
   tier: Maecenas5
 
@@ -118,7 +118,7 @@
   id: OocIconDevil
   name: ooc-icon-devil
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Devil
   tier: Maecenas5
 
@@ -126,7 +126,7 @@
   id: OocIconHeretic
   name: ooc-icon-heretic
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Heretic
   tier: Maecenas5
 
@@ -134,7 +134,7 @@
   id: OocIconMimeAssassin
   name: ooc-icon-mime-assassin
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: MimeAssassin
   tier: Maecenas5
 
@@ -142,7 +142,7 @@
   id: OocIconNinja
   name: ooc-icon-ninja
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Ninja
   tier: Maecenas5
 
@@ -150,7 +150,7 @@
   id: OocIconNukeOps
   name: ooc-icon-nuke-ops
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: NukeOps
   tier: Maecenas5
 
@@ -158,7 +158,7 @@
   id: OocIconNukeOpsClown
   name: ooc-icon-nuke-ops-clown
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: NukeOpsClown
   tier: Maecenas5
 
@@ -166,7 +166,7 @@
   id: OocIconNukeOpsCommander
   name: ooc-icon-nuke-ops-commander
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: NukeOpsCommander
   tier: Maecenas5
 
@@ -174,7 +174,7 @@
   id: OocIconNukeOpsMedic
   name: ooc-icon-nuke-ops-medic
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: NukeOpsMedic
   tier: Maecenas5
 
@@ -182,7 +182,7 @@
   id: OocIconPirate
   name: ooc-icon-pirate
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Pirate
   tier: Maecenas5
 
@@ -190,7 +190,7 @@
   id: OocIconPirateCaptain
   name: ooc-icon-pirate-captain
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: PirateCaptain
   tier: Maecenas5
 
@@ -198,7 +198,7 @@
   id: OocIconShadowling
   name: ooc-icon-shadowling
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Shadowling
   tier: Maecenas5
 
@@ -206,7 +206,7 @@
   id: OocIconSlasher
   name: ooc-icon-slasher
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Slasher
   tier: Maecenas5
 
@@ -214,7 +214,7 @@
   id: OocIconThief
   name: ooc-icon-thief
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Thief
   tier: Maecenas5
 
@@ -222,7 +222,7 @@
   id: OocIconVampire
   name: ooc-icon-vampire
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: Vampire
   tier: Maecenas5
 
@@ -256,7 +256,7 @@
   id: OocIconAbductorVictim
   name: ooc-icon-abductor-victim
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: AbductorVictim
   tier: Maecenas2
 
@@ -264,7 +264,7 @@
   id: OocIconChosenOne
   name: ooc-icon-chosen-one
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: ChosenOne
   tier: Maecenas2
 
@@ -312,7 +312,7 @@
   id: OocIconSingulothKnight
   name: ooc-icon-singuloth-knight
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_Reserve/Interface/Misc/job_icons.rsi
     state: SingulothKnight
   tier: Maecenas2
 
