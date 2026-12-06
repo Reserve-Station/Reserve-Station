@@ -27,7 +27,7 @@
     volume: 35
     range: 5
     sound:
-      path: /Audio/Weapons/ebladehum.ogg
+      path: /Audio/_Reserve/InteQ/Machines/Energy/energyshield_ambient.ogg
   - type: InteQEnergyDome
   - type: Tag
     tags:

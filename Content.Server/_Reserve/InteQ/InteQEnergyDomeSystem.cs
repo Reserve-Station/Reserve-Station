@@ -45,8 +45,8 @@ public sealed class InteQEnergyDomeSystem : EntitySystem
 
     private static readonly SoundSpecifier OnSound = new SoundPathSpecifier("/Audio/Machines/anomaly_sync_connect.ogg");
     private static readonly SoundSpecifier OffSound = new SoundPathSpecifier("/Audio/Machines/button.ogg");
-    private static readonly SoundSpecifier OutSound = new SoundPathSpecifier("/Audio/Weapons/ebladeoff.ogg");
-    private static readonly SoundSpecifier ParrySound = new SoundPathSpecifier("/Audio/Weapons/Guns/Hits/energy_metal1.ogg");
+    private static readonly SoundSpecifier OutSound = new SoundPathSpecifier("/Audio/_Reserve/InteQ/Machines/Energy/energyshield_down.ogg");
+    private static readonly SoundSpecifier ParrySound = new SoundPathSpecifier("/Audio/_Reserve/InteQ/Machines/Energy/energyshield_parry.ogg");
 
     public override void Initialize()
     {
