@@ -338,7 +338,7 @@ ent-ClothingBeltInteQDropPouch = боевая разгрузка
     .desc = Улучшенная разгрузка, позволяющая хранить различные предметы.
     .suffix = Интек
 ent-ClothingBeltInteQWebbing = боевая РПС
-    .desc = Уникальная РПС, позволяющий хранить оружие и амуницию.
+    .desc = Уникальная РПС, позволяющая хранить оружие и амуницию.
     .suffix = Интек
 
 ent-ClothingHeadsetInteQ = гарнитура Интек
