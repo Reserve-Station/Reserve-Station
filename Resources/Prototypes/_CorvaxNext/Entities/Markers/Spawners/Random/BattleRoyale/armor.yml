@@ -25,6 +25,29 @@
       - id: ClothingOuterCoatDetectiveLoadoutGrey
       - id: ClothingModsuitParamedicPowerCell
       - id: ClothingOuterHardsuitLing
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingOuterHardsuitSecurity
+      - id: ClothingOuterHardsuitSecurityRed
+      - id: ClothingOuterHardsuitDetective
+      - id: ClothingOuterHardsuitContractor
+      - id: ClothingOuterHardsuitBrigmedic
+      - id: ClothingOuterHardsuitSalvage
+      - id: ClothingOuterCoatWarden
+      - id: ClothingOuterCoatHoSTrench
+      - id: ClothingOuterWinterSecArmored
+      - id: ClothingOuterWinterWarden
+      - id: ClothingOuterArmorRU6B2Vest
+      - id: ClothingOuterBioSecurity
+      - id: ClothingOuterBioSwat
+      - id: ClothingOuterChameleonArmor
+      - id: ClothingOuterCoatAMG
+      - id: ClothingOuterCoatAbductor
+      - id: ClothingOuterDavidsJacketValid
+      - id: LavalandEquipmentExplorerSuit
+      - id: ClothingOuterHardsuitCybersunStealth
+      - id: ClothingOuterHardsuitVoxRaiderStealth
+      - id: ClothingOuterSuitSpaceNinja
+      # Reserve edit end: Battle Royale enhanced
     # Tier 2 - Uncommon (35%) (mediocre: 45-55% protection)
     - !type:GroupSelector
       weight: 35
@@ -44,6 +67,20 @@
       - id: ClothingOuterHardsuitHeadOfSecurityExperimental
       - id: ClothingModsuitPraetorian
       - id: ClothingOuterHardsuitBlueshieldLight
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingOuterArmorSecuritySwat
+      - id: ClothingOuterArmorVeteranSecurity
+      - id: ClothingOuterCoatDetectiveLoadout
+      - id: ClothingOuterPonchoClassicRobust
+      - id: ClothingOuterArmorCloakSith
+      - id: ClothingOuterArmourDurathread
+      - id: LavalandEquipmentExplorerSuitReinforced1
+      - id: ClothingOuterHardsuitERTEngineer
+      - id: ClothingOuterHardsuitERTJanitor
+      - id: ClothingOuterHardsuitERTChaplain
+      - id: ClothingOuterHardsuitERTMedical
+      - id: ClothingOuterOblivionEnforcer
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Rare (20%) (good: 55-70% protection)
     - !type:GroupSelector
       weight: 15
@@ -63,6 +100,18 @@
       - id: ClothingOuterHardsuitCBURNLeader
       - id: ClothingOuterHardsuitSyndieElite
       - id: ClothingBlueshieldArmourVest
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingOuterCapJacket
+      - id: ClothingOuterWinterCapArmored
+      - id: ClothingBlueshieldArmoredJacket
+      - id: ClothingOuterArmoredJacketCentralCommand
+      - id: ClothingOuterArmourInvisible
+      - id: ClothingOuterHardsuitERTLeader
+      - id: ClothingOuterHardsuitSyndieCommander
+      - id: LavalandEquipmentExplorerSuitReinforced2
+      - id: ClothingOuterArmorMagusblue
+      - id: ClothingOuterArmorMagusred
+      # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Very Rare (10%) (very good: 60-80% protection)
     - !type:GroupSelector
       weight: 10
@@ -78,6 +127,19 @@
       - id: ClothingOuterArmorRaid
       - id: ClothingOuterHardsuitSyndieMedic
       - id: ClothingOuterArmorHeretic
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingOuterArmorHelldiver
+      - id: ClothingOuterArmorPodWars
+      - id: LavalandEquipmentAncientArmor
+      - id: LavalandEquipmentExplorerSuitReinforced3
+      - id: ClothingOuterHardsuitJuggernaut
+      - id: ClothingOuterArmorHereticAsh
+      - id: ClothingOuterArmorHereticBlade
+      - id: ClothingOuterArmorHereticCosmos
+      - id: ClothingOuterArmorHereticFlesh
+      - id: ClothingOuterArmorHereticVoid
+      - id: ClothingOuterArmorCombineEliteAdmin
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   name: BR Armor Spawner
@@ -138,6 +200,21 @@
       - id: ClothingHeadHelmetSyndicate
       - id: ClothingHeadHelmetJustice
       - id: ClothingHeadHelmetBone
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingHeadHatBeretSecurity
+      - id: ClothingHeadHatBeretWarden
+      - id: ClothingHeadHatBeretHoS
+      - id: ClothingHeadHatWarden
+      - id: ClothingHeadHatHoshat
+      - id: ClothingHeadHatSecsoft
+      - id: ClothingHeadHatSecurityTrooper
+      - id: ClothingHeadHatCapcap
+      - id: ClothingHeadHatCaptain
+      - id: ClothingHeadHatFedoraBrown
+      - id: ClothingHeadHatFedoraGrey
+      - id: ClothingHeadHatCowboyBrownRobust
+      - id: ClothingHeadHatDetGadget
+      # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Rare (20%) (good: 55-70% protection)
     - !type:GroupSelector
       weight: 15
@@ -153,6 +230,13 @@
       - id: ClothingHeadHelmetAbductor
       - id: ClothingHeadHelmetSwatSyndicate
       - id: ClothingHeadHelmetSwat
+      # Reserve edit start: Battle Royale enhanced
+      - id: ClothingHeadHelmetHelldiver
+      - id: ClothingHeadHatBeretBlueshield
+      - id: ClothingHeadHatCowboyBlueshield
+      - id: ClothingHeadHatUshankaBlueshield
+      - id: ClothingHeadHatBeretNavyOfficer
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   name: BR Helmet Spawner
