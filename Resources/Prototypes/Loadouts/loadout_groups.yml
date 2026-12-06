@@ -424,6 +424,7 @@
   minLimit: 0
   loadouts:
   - PassengerGloves
+  - PassengerInsulatedGloves # Reserve edit
 
 - type: loadoutGroup
   id: CommonBackpack

@@ -1,0 +1,10 @@
+- type: loadout
+  id: PassengerInsulatedGloves
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPassenger
+      time: 50h
+  equipment:
+    gloves: ClothingHandsGlovesColorYellow
