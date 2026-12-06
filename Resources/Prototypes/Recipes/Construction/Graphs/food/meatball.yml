@@ -18,6 +18,17 @@
 
   - node: meatball cooked
     entity: FoodMeatMeatballCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
   - node: meat patty
     entity: FoodMeatPatty
