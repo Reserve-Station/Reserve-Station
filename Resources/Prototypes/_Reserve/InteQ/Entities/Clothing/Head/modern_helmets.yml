@@ -1,0 +1,9 @@
+- type: entity
+  parent: ClothingHeadHelmetInteQDarkTemplar
+  id: ClothingHeadHelmetInteQDarkTemplarAlt
+  name: dark crusader helmet
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_alt_dark_templar.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_alt_dark_templar.rsi

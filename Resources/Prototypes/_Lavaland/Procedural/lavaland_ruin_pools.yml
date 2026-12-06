@@ -10,6 +10,7 @@
   maxDistance: 256
   gridRuins:
     SyndicateBase: 1
+    InteQSizo: 1 # Reserve edit: InteQ
     HierophantArena: 1
     RougeAI: 1
     BiodomeBeach: 2

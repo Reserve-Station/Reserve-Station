@@ -1,0 +1,8 @@
+- type: entity
+  parent: ClothingModsuitGauntletsStandard
+  id: ClothingModsuitGauntletsSuspicious
+  name: suspicious hardsuit gauntlets
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Hands/Modsuits/suspicious.rsi

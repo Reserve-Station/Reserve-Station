@@ -1,0 +1,11 @@
+- type: entity
+  parent: [ BaseMindRoleAntag, MindRoleGhostRoleNeutral ]
+  id: MindRoleGhostRoleInteQAntagonist
+  name: Ghost Role (InteQ Antagonist)
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    subtype: global-antagonist-inteq-name
+    antagPrototype: GenericTeamAntagonist
+
+# Кортикальный бурильщик
