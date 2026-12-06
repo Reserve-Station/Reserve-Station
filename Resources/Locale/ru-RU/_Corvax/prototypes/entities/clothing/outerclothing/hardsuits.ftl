@@ -1,3 +1,3 @@
-ent-ClothingOuterHardsuitCBURNLeader = экзокостюм командира отряда РХБЗЗ
+ent-ClothingOuterHardsuitCBURNLeader = экзокостюм лидера отряда РХБЗЗ
     .desc = Легковесный но прочный экзокостюм, который используют специальные подразделения зачистки.
-    .suffix = РХБЗЗ
+    .suffix = ОБР

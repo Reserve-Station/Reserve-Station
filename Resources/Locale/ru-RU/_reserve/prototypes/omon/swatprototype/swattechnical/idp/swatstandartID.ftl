@@ -1,3 +1,3 @@
-ent-SwatStandartIDCard = ID Карта ОКГ
-    .suffix = Резерв
+ent-SwatStandartIDCard = ID карта ОКГ
+    .suffix = Резерв, ОБР
     .desc = { ent-CentcomIDCard.desc }

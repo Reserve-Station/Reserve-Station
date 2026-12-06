@@ -3,7 +3,7 @@ ent-ClothingBeltMilitaryWebbingCMO = медицинская РПС главно�
 
 ent-ClothingBeltDeathsquadWebbing = РПС эскадрона смерти
     .desc = Надёжный и долговечный РПС, содержащий все необходимое для поддержания вас в бою. Скорее всего, он вам не понадобится.
-    .suffix = НЕ МАППИТЬ
+    .suffix = НЕ МАППИТЬ, ОБР
 ent-ClothingBeltSecurityWebbingMedical = РПС медика ОБР
     .desc = Медицинский РПС с различными глубокими карманами для использования членами отрядов ОБР.
 

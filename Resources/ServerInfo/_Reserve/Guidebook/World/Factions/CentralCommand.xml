@@ -1,0 +1,66 @@
+<Document>
+  # Центральное Командование
+  [color=#29722e][bold]Центральное Командование[/bold][/color] (или просто "[color=#29722e][bold]ЦентКом[/bold][/color]") является основной управленческой структурой [color=#004787][bold][textlink="NanoTrasen" link="NanoTrasen"][/bold][/color].
+
+  ЦентКом распределяет задания между станциями, принимает факсы и отчёты, утверждает назначения командования, а также направляет на станции своих представителей: [bold]официальных лиц[/bold], [bold]инспекторов[/bold] и [bold]дипломатов[/bold].
+  <Box>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitCentcomOfficial" Caption="Комбинезон офицера"/>
+    <GuideEntityEmbed Entity="ClothingHeadHatCentcomcap" Caption="Фуражка"/>
+    <GuideEntityEmbed Entity="RubberStampCentcom" Caption="Печать"/>
+  </Box>
+
+  ## Синий Щит
+  Безопасность командного состава станций обеспечивают офицеры [color=#004787][bold][textlink="Синего Щита" link="BlueShield"][/bold][/color] — элитной охранной структуры ЦентКома.
+
+  ## Силы реагирования
+  Когда станция не может справиться с угрозой своими силами, ЦентКом направляет на неё специальные отряды. Какой именно отряд прибудет, зависит от характера угрозы.
+
+  ### ОБР
+  [bold]Отряд быстрого реагирования[/bold] — основная сила реагирования ЦентКома. Его вызывают при большинстве серьёзных проблем: разрушениях, массовых жертвах, атаках антагонистов. В состав отряда входят лидер, офицеры безопасности, инженеры, медики, уборщики и даже священники — в зависимости от того, что именно нужно станции.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitERTLeader" Caption="Лидер ОБР"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitERTSecurity" Caption="Офицер ОБР"/>
+  </Box>
+
+  ### РХБЗЗ
+  Отряд [bold]радиационной, химической и биологической защиты и зачистки[/bold] вызывают при биологических и химических угрозах — эпидемиях, заражениях и утечках опасных веществ.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitCBURN" Caption="Экзокостюм РХБЗЗ"/>
+  </Box>
+
+  ### ОКГ
+  [bold]Оперативная контрреволюционная группа[/bold] — элитный спецназ, который вызывают для подавления революций и мятежей экипажа. Оперативники ОКГ прибывают в самый напряжённый момент с полным боекомплектом и щедрым запасом слезоточивого газа.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitSwat" Caption="Комбинезон"/>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetHeavySwat" Caption="Шлем"/>
+    <GuideEntityEmbed Entity="ClothingOuterHeavyVestSwat" Caption="Бронежилет"/>
+    <GuideEntityEmbed Entity="WeaponSubmachineGunMP5" Caption="NTCA MP5"/>
+  </Box>
+
+  ### HECU
+  [bold]HECU[/bold] — военизированное подразделение, которое ЦентКом отправляет, когда на станции нужно "кое-что сделать" без лишних вопросов: зачистить последствия неудачных экспериментов и аномальных инцидентов, о которых корпорация предпочла бы не распространяться.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetMerc" Caption="Шлем"/>
+    <GuideEntityEmbed Entity="ClothingOuterVestWeb" Caption="Бронежилет"/>
+  </Box>
+
+  ### Эскадрон смерти
+  Лучшие агенты внутренних дел NanoTrasen. [bold]Эскадрон смерти[/bold] вызывают лишь в самых крайних случаях — когда станцию уже не спасти, а всех свидетелей произошедшего необходимо устранить.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitDeathsquad" Caption="Скафандр «Люцифер»"/>
+  </Box>
+
+  ## Флот ЦентКома
+  Связь станций с ЦентКомом обеспечивают офицеры [bold]военно-морского флота[/bold]: они отвечают на факсы и радиосообщения, а также проводят расследования о станции и её экипаже. Возглавляет их [bold]капитан флота[/bold], а [bold]офицер специальных операций[/bold] инструктирует и направляет на станцию отряды реагирования. Иногда офицеры флота прибывают на станцию [bold]под прикрытием[/bold].
+  <Box>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitNavyGold" Caption="Комбинезон офицера флота"/>
+    <GuideEntityEmbed Entity="ClothingHeadHatBeretNavyCaptain" Caption="Берет капитана флота"/>
+    <GuideEntityEmbed Entity="NavyOfficerSabre" Caption="Сабля офицера флота"/>
+  </Box>
+
+  ## Корпоративные агенты
+  Не все задания ЦентКома выполняются открыто. Иногда отдельные члены экипажа получают тайные поручения напрямую от командования — такие сотрудники известны как [textlink="корпоративные агенты" link="CorporateAgents"].
+
+  ## Внешнее Командование
+  Деятельность ЦентКома, в свою очередь, находится под надзором [color=#7B0DC1][bold][textlink="Командования ФТК" link="OuterCommand"][/bold][/color].
+</Document>

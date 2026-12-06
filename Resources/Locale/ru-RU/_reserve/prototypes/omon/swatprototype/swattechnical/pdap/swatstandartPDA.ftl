@@ -1,3 +1,3 @@
 ent-SwatStandartPDA = КПК ОКГ
     .desc = Пахнет пиздюлями.
-    .suffix = Резерв
+    .suffix = Резерв, ОБР
