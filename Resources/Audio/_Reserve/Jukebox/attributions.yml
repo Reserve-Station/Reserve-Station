@@ -67,3 +67,8 @@
   license: "CC-BY-NC-ND-4.0"
   copyright: "Made by Ceterai on GitHub."
   source: "https://www.youtube.com/watch?v=YAItWvKtn_Q"
+
+- files: ["SpaceRangers2-Song.ogg"]
+  license: "Custom"
+  copyright: "Space Rangers 2 soundtrack, artist credited as 1C in the supplied recording. Redistribution permission confirmed by the contributor; converted to mono Ogg Vorbis."
+  source: "NA"
