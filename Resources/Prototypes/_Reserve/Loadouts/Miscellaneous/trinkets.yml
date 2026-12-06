@@ -1047,6 +1047,13 @@
     - MaterialCotton
   groupBy: "species"
 
+- type: loadout
+  id: BrbSign
+  storage:
+    back:
+    - BrbSign
+  groupBy: "misc"
+
 # endregion Miscellaneous
 
 # region Towels
@@ -1847,6 +1854,18 @@
   storage:
     back:
     - FlippoLighter
+  groupBy: "smokeables"
+
+- type: loadout
+  id: Matchbox
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 5h
+  storage:
+    back:
+    - Matchbox
   groupBy: "smokeables"
 
 - type: entity

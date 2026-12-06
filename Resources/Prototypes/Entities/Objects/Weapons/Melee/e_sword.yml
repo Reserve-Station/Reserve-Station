@@ -41,6 +41,8 @@
   - type: ItemToggleHot
   - type: ItemToggleSize
     activatedSize: Huge
+    activatedShape: # Reserve edit
+    - 0,0,1,3
   - type: ItemTogglePointLight
     toggleableVisualsColorModulatesLights: true
   - type: ItemToggleMeleeWeapon

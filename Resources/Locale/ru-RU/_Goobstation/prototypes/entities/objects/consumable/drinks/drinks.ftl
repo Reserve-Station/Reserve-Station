@@ -12,3 +12,4 @@ ent-DrinkFitnessShakerBlue = { ent-DrinkBasePlastic }
     .suffix = { ent-DrinkBasePlastic.suffix }
 ent-DrinkMilkBottleFull = бутылка молока
     .desc = Как плазмамены вообще это пьют?
+    .suffix = { ent-DrinkBottlePlasticBaseFull.suffix }

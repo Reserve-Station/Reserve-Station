@@ -241,6 +241,32 @@
     back:
     - DrinkBeerBottleFullOfHolding
 
+- type: loadout
+  id: RagJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBartender
+      time: 30h
+  storage:
+    back:
+    - RagItem
+  groupBy: "rags"
+
+- type: loadout
+  id: RagGoldJob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobBartender
+      time: 50h
+  storage:
+    back:
+    - RagItemGold
+  groupBy: "rags"
+
 # endregion Bartender
 
 # region Chef
@@ -315,6 +341,21 @@
     back:
     - VinylDiskLunch
   groupBy: "vinyls"
+
+- type: loadout
+  id: UtensilSetGoldJob
+  dummyEntity: KnifeGoldDummy
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChef
+      time: 50h
+  storage:
+    back:
+    - ForkGold
+    - SpoonGold
+    - KnifeGold
 
 # endregion Chef
 
@@ -3282,7 +3323,7 @@
     requirement:
       !type:RoleTimeRequirement
       role: JobBotanist
-      time: 80h
+      time: 85h
   storage:
     back:
     - PlushiePumpkin
@@ -3294,7 +3335,7 @@
     requirement:
       !type:RoleTimeRequirement
       role: JobBotanist
-      time: 70h
+      time: 90h
   storage:
     back:
     - PlushieCeteraiOrchiDea

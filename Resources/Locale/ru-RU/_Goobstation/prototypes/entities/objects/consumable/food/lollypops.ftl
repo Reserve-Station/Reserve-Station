@@ -168,6 +168,7 @@ ent-FoodSnackLollypopWrappedMitotrophin = завёрнутый леденец с
     .desc = Леденец, наполненный митотропином. Всё ещё в обёртке.
 ent-FoodSnackLollypopWrappedCognizine = завёрнутый леденец с когнизином
     .desc = Леденец, наполненный когнизином. Всё ещё в обёртке.
+    .suffix = Когнизин
 
 ent-FoodSnackLollypopWrappedMystery = завёрнутый загадочный леденец
     .desc = Загадочный леденец. Идеален для врачебных нужд.

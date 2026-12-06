@@ -143,7 +143,7 @@ ent-ClothingUniformJumpsuitHosFormal = торжественный костюм �
 # Corvax-HiddenDesc-Start
 ent-ClothingUniformJumpsuitOperative = комбинезон оперативника
     .desc = Униформа элитных агентов Синдиката, выполняющих тактические операции в глубоком космосе.
-ent-ClothingUniformJumpsuitTacticool = тактический комбинезон
+ent-ClothingUniformJumpsuitTacticool = тактиклёвый комбинезон
     .desc = Униформа для оперативных LARPеров, выполняющих тактические кражи изолированных перчаток в глубоком космосе.
 ent-ClothingUniformJumpsuitMercenary = комбинезон наёмника
     .desc = Одежда настоящего наёмника, прошедшего сквозь огонь, воду и джунгли планет, кишащих опасными монстрами или целями, за которые назначена награда.

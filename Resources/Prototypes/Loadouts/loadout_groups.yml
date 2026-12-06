@@ -82,6 +82,7 @@
   - ReserveCan
   - OrchitoCan
   - ReserveRobustCan
+  - BrbSign
   - Rag
   - RagGold
   - UtensilSetGold
@@ -89,9 +90,10 @@
   - ClothingHeadHatPartyWaterCup
   - MaterialCotton
   - CigarGoldCase
+  - Matchbox
+  - FlippoLighter
   - Vape
   - SmokingPipe
-  - FlippoLighter
   - LighterGold
   # Reserve edit end: Better trinket loadout
   # GoobStation Start
@@ -511,8 +513,8 @@
   # Reserve edit start: Better trinket loadout
   - BookBartendersManual
   - DrinkBeerBottleFullOfHolding
-  - Rag
-  - RagGold
+  - RagJob
+  - RagGoldJob
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
@@ -566,7 +568,7 @@
   - PlushieLouieChef
   - VinylDiskPizzaChef
   - VinylDiskLunchChef
-  - UtensilSetGold
+  - UtensilSetGoldJob
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
@@ -1666,6 +1668,7 @@
   - SecuritySatchel
   - SecurityDuffel
   - SecurityMessenger # Frontier
+  - SecuritySwatBackpack # Reserve edit: Security SWAT
 
 - type: loadoutGroup
   id: SecurityBelt
@@ -1673,6 +1676,8 @@
   loadouts:
   - SecurityBelt
   - SecurityWebbing
+  - SecuritySwatWebbing # Reserve edit: Security SWAT
+  - SecuritySwatWebbingPlain # Reserve edit: Security SWAT
   - SecurityJudoBelt # Goobstation - Martial Arts
 
 - type: loadoutGroup
