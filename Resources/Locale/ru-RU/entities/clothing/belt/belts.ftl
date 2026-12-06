@@ -38,6 +38,7 @@ ent-ClothingBeltMilitaryWebbingMed = армейская РПС медика
     .desc = Ременно-плечевая система тактических ремней, которую носят оперативники-медики Мародёров Горлекса.
 ent-ClothingBeltMilitaryWebbingERT = армейская РПС ОБР
     .desc = Ременно-плечевая система тактических ремней, которую носят оперативники отряда быстрого реагирования.
+    .suffix = ЦентКом
 ent-ClothingBeltSuspendersRed = красные подтяжки
     .desc = Для поддержания штанов.
 ent-ClothingBeltSuspendersBlack = чёрные подтяжки

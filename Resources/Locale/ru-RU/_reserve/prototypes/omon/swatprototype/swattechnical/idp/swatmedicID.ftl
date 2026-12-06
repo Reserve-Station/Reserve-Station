@@ -1,3 +1,3 @@
 ent-SwatMedicIDCard = { ent-SwatStandartIDCard }
-    .suffix = Резерв
+    .suffix = Резерв, Медик, ОБР
     .desc = { ent-CentcomIDCard.desc }

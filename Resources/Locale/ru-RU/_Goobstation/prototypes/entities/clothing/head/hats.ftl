@@ -1,7 +1,9 @@
 ent-ClothingHeadHatBeretEliteNavyOfficer = берет элитного офицера флота
     .desc = Синий берет с серебряным щитом силовиков NanoTrasen.
+    .suffix = ЦентКом
 ent-ClothingHeadHatBeretNavyOfficer = берет офицера флота
     .desc = Чёрный берет с серебрянным щитом силовиков NanoTrasen.
+    .suffix = ЦентКом
 ent-ClothingHeadHatBeretNavyCaptain = берет капитана флота
     .desc = Крахмально белый берет.
     .suffix = ЦентКом

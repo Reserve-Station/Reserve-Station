@@ -24,7 +24,7 @@ ent-ClothingUniformMailCarrier = комбинезон почтальона
     .desc = Враг собак - везде.
 ent-ClothingUniformHecu = комбинезон HECU
     .desc = Убить Фримена.
-    .suffix = Адмем, Халф-Лайф, ЦентКом
+    .suffix = Адмем, Халф-Лайф, ОБР
 
 ent-ClothingUniformJumpsuitNavyGold = комбинезон офицера флота
     .desc = Комбинезон, который носят высокопоставленные члены Центрального Командования. Остальное засекречено.
