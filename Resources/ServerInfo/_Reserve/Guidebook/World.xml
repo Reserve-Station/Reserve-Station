@@ -6,4 +6,10 @@
   <Box>
     <GuideEntityEmbed Entity="BannerNanotrasen" Caption="Логотип NanoTrasen"/>
   </Box>
+
+  ## Обитатели
+  Экипажи станций состоят из представителей самых разных разумных видов — от людей и унатхов до дион и КПБ. Подробнее о них можно узнать в разделе [textlink="Расы" link="Species"].
+
+  ## Силы сектора
+  Помимо NanoTrasen, в секторе действует множество государств, корпораций и организаций — от [color=#7B0DC1][bold][textlink="Федерации Тау Кита" link="TauCetiFederation"][/bold][/color] до враждебного NanoTrasen [color=#ff0000][bold][textlink="Синдиката" link="Syndicate"][/bold][/color]. Подробнее о них — в разделе [textlink="Корпорации и фракции" link="Factions"].
 </Document>

@@ -8,7 +8,6 @@
     ru-RU: "/ServerInfo/_Reserve/Guidebook/World.xml"
   children:
   - Factions
-  # - Species
   - TauCeti
 
 - type: guideEntry
@@ -28,10 +27,6 @@
   - NanoTrasen
   - TauCetiFederation
   - Syndicate
-  # - Revolutionaries
-  # - Conspirators
-  # - Heretics
-  # - CosmicCult
 
 - type: guideEntry
   id: NanoTrasen
@@ -41,7 +36,6 @@
     ru-RU: "/ServerInfo/_Reserve/Guidebook/World/Factions/NanoTrasen.xml"
   children:
   - CentralCommand
-  # - Jobs
 
 - type: guideEntry
   id: CentralCommand
@@ -51,7 +45,6 @@
     ru-RU: "/ServerInfo/_Reserve/Guidebook/World/Factions/CentralCommand.xml"
   children:
   - BlueShield
-  # - CorporateAgents
 
 - type: guideEntry
   id: BlueShield
@@ -62,7 +55,7 @@
 
 - type: guideEntry
   id: TauCetiFederation
-  name: guide-entry-tauceti
+  name: guide-entry-tauceti-federation
   text: "/ServerInfo/_Reserve/Guidebook/World/Factions/TauCetiFederation.xml"
   localizedText:
     ru-RU: "/ServerInfo/_Reserve/Guidebook/World/Factions/TauCetiFederation.xml"

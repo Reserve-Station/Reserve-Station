@@ -1,5 +1,6 @@
 ent-ClothingModsuitSyndicate = кроваво-красный контроллер MOD
     .desc = Продвинутый боевой скафандр зловещей багровой расцветки производства Мародёров Горлекса. Его броня запрещена в большей части сектора.
+    .suffix = Мародёры Горлекса
 ent-ClothingModsuitSyndicateFilled = { ent-ClothingModsuitSyndicate }
     .desc = { ent-ClothingModsuitSyndicate.desc }
     .suffix = Заполненный

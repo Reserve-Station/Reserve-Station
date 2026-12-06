@@ -70,6 +70,7 @@ ent-BrigmedicIDCard = ID карта бригмедика
     .desc = { ent-IDCardStandard.desc }
 ent-CentcomIDCard = ID карта старшего офицера
     .desc = { ent-IDCardStandard.desc }
+    .suffix = ЦентКом
 ent-ERTLeaderIDCard = ID карта лидера ОБР
     .desc = { ent-CentcomIDCard.desc }
 ent-ERTChaplainIDCard = ID карта священника ОБР
