@@ -30,6 +30,8 @@
   <Box>
     <GuideEntityEmbed Entity="ClothingUniformJumpsuitNanotrasenRepresentative" Caption="Костюм представителя"/>
     <GuideEntityEmbed Entity="NanotrasenRepresentativeIDCard" Caption="ID карта представителя"/>
+  </Box>
+  <Box>
     <GuideEntityEmbed Entity="ShippingContainerNanotrasen" Caption="Контейнер NanoTrasen"/>
   </Box>
 </Document>

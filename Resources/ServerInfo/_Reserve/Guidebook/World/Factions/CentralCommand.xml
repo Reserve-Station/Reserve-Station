@@ -6,7 +6,6 @@
   <Box>
     <GuideEntityEmbed Entity="ClothingUniformJumpsuitCentcomOfficial" Caption="Комбинезон офицера"/>
     <GuideEntityEmbed Entity="ClothingHeadHatCentcomcap" Caption="Фуражка"/>
-    <GuideEntityEmbed Entity="CentcomIDCard" Caption="ID карта"/>
     <GuideEntityEmbed Entity="RubberStampCentcom" Caption="Печать"/>
   </Box>
 
@@ -16,8 +15,8 @@
   ## Силы реагирования
   Когда станция не может справиться с угрозой своими силами, ЦентКом направляет на неё специальные отряды. Какой именно отряд прибудет, зависит от характера угрозы.
 
-  ### Отряд быстрого реагирования
-  [bold]ОБР[/bold] — основная сила реагирования ЦентКома. Его вызывают при большинстве серьёзных проблем: разрушениях, массовых жертвах, атаках антагонистов. В состав отряда входят лидер, офицеры безопасности, инженеры, медики, уборщики и даже священники — в зависимости от того, что именно нужно станции.
+  ### ОБР
+  [bold]Отряд быстрого реагирования[/bold] — основная сила реагирования ЦентКома. Его вызывают при большинстве серьёзных проблем: разрушениях, массовых жертвах, атаках антагонистов. В состав отряда входят лидер, офицеры безопасности, инженеры, медики, уборщики и даже священники — в зависимости от того, что именно нужно станции.
   <Box>
     <GuideEntityEmbed Entity="ClothingOuterHardsuitERTLeader" Caption="Лидер ОБР"/>
     <GuideEntityEmbed Entity="ClothingOuterHardsuitERTSecurity" Caption="Офицер ОБР"/>
@@ -32,17 +31,17 @@
   ### ОКГ
   [bold]Оперативная контрреволюционная группа[/bold] — элитный спецназ, который вызывают для подавления революций и мятежей экипажа. Оперативники ОКГ прибывают в самый напряжённый момент с полным боекомплектом и щедрым запасом слезоточивого газа.
   <Box>
-    <GuideEntityEmbed Entity="ClothingUniformJumpsuitSwat" Caption="Комбинезон ОКГ"/>
-    <GuideEntityEmbed Entity="ClothingHeadHelmetHeavySwat" Caption="Шлем ОКГ"/>
-    <GuideEntityEmbed Entity="ClothingOuterHeavyVestSwat" Caption="Бронежилет ОКГ"/>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitSwat" Caption="Комбинезон"/>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetHeavySwat" Caption="Шлем"/>
+    <GuideEntityEmbed Entity="ClothingOuterHeavyVestSwat" Caption="Бронежилет"/>
     <GuideEntityEmbed Entity="WeaponSubmachineGunMP5" Caption="NTCA MP5"/>
   </Box>
 
   ### HECU
   [bold]HECU[/bold] — военизированное подразделение, которое ЦентКом отправляет, когда на станции нужно "кое-что сделать" без лишних вопросов: зачистить последствия неудачных экспериментов и аномальных инцидентов, о которых корпорация предпочла бы не распространяться.
   <Box>
-    <GuideEntityEmbed Entity="ClothingUniformHecu" Caption="Комбинезон HECU"/>
-    <GuideEntityEmbed Entity="HecuIDCard" Caption="ID карта HECU"/>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetMerc" Caption="Шлем"/>
+    <GuideEntityEmbed Entity="ClothingOuterVestWeb" Caption="Бронежилет"/>
   </Box>
 
   ### Эскадрон смерти
@@ -56,7 +55,6 @@
   <Box>
     <GuideEntityEmbed Entity="ClothingUniformJumpsuitNavyGold" Caption="Комбинезон офицера флота"/>
     <GuideEntityEmbed Entity="ClothingHeadHatBeretNavyCaptain" Caption="Берет капитана флота"/>
-    <GuideEntityEmbed Entity="CentcomIDCardNavyCaptain" Caption="ID карта капитана флота"/>
     <GuideEntityEmbed Entity="NavyOfficerSabre" Caption="Сабля офицера флота"/>
   </Box>
 

@@ -13,6 +13,5 @@
     <GuideEntityEmbed Entity="ClothingUniformJumpsuitOuterCommand" Caption="Комбинезон"/>
     <GuideEntityEmbed Entity="ClothingHeadHatOuterCommandcap" Caption="Фуражка"/>
     <GuideEntityEmbed Entity="ClothingNeckCloakOuterCommand" Caption="Плащ"/>
-    <GuideEntityEmbed Entity="OuterCommandIDCard" Caption="ID карта"/>
   </Box>
 </Document>
