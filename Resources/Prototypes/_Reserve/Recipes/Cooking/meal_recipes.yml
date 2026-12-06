@@ -59,6 +59,259 @@
     FoodLemoonSlice: 4
     LeavesTea: 1
 
+# Patty burgers, sauces, plant milks & other common variations
+
+- type: microwaveMealRecipe
+  id: RecipePlainBurgerPatty
+  name: plain burger recipe
+  result: FoodBurgerPlain
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    FoodMeatPattyCooked: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCheeseburgerPatty
+  name: cheeseburger recipe
+  result: FoodBurgerCheese
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    FoodMeatPattyCooked: 1
+    FoodCheeseSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBigBiteBurgerPatty
+  name: big bite burger recipe
+  result: FoodBurgerBig
+  time: 15
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    FoodMeatPattyCooked: 2
+    FoodCheeseSlice: 1
+    FoodTomatoSlice: 2
+    FoodOnionSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeColeslawMayo
+  name: coleslaw recipe
+  result: FoodSaladColeslaw
+  time: 5
+  group: Salad
+  reagents:
+    Mayo: 5
+  solids:
+    FoodBowlBig: 1
+    FoodCabbageSlice: 4
+    FoodCarrotSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeKimchiSaladAlt
+  name: kimchi salad recipe
+  result: FoodSaladKimchi
+  time: 5
+  group: Salad
+  reagents:
+    TableSalt: 5
+  solids:
+    FoodBowlBig: 1
+    FoodCabbageSlice: 4
+    FoodChiliPepper: 1
+    FoodGarlicSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeCaesarSaladAlt
+  name: caesar salad recipe
+  result: FoodSaladCaesar
+  time: 5
+  group: Salad
+  reagents:
+    Mayo: 5
+    JuiceLemon: 5
+  solids:
+    FoodBowlBig: 1
+    FoodCabbageSlice: 3
+    FoodBreadPlainSlice: 1
+    FoodCheeseSlice: 1
+    FoodGarlicSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeOatmealMilk
+  name: oatmeal recipe
+  result: FoodOatmeal
+  time: 15
+  group: Savory
+  reagents:
+    Oats: 15
+    Milk: 10
+  solids:
+    FoodBowlBig: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBoiledSpaghettiDough
+  name: boiled spaghetti recipe
+  result: FoodNoodlesBoiled
+  time: 15
+  group: Pasta
+  reagents:
+    Water: 10
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMushroomSoupCream
+  name: mushroom soup recipe
+  result: FoodSoupMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Water: 5
+    Cream: 5
+  solids:
+    FoodBowlBig: 1
+    FoodMushroom: 2
+
+- type: microwaveMealRecipe
+  id: RecipePastaNapolitan
+  name: spaghetti recipe
+  result: FoodNoodles
+  time: 10
+  group: Pasta
+  reagents:
+    Ketchup: 10
+  solids:
+    FoodNoodlesBoiled: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGrilledCheeseSandwichMayo
+  name: grilled cheese sandwich recipe
+  result: FoodBakedGrilledCheeseSandwich
+  time: 10
+  group: Breads
+  reagents:
+    Mayo: 5
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodCheeseSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeGarlicBreadBaguette
+  name: garlic bread recipe
+  result: FoodBreadGarlicSlice
+  time: 5
+  group: Breads
+  solids:
+    FoodBreadBaguetteSlice: 1
+    FoodGarlicSlice: 4
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHawaiianPizzaBacon
+  name: hawaiian pizza recipe
+  result: FoodPizzaPineapple
+  time: 30
+  group: Pizza
+  solids:
+    FoodDoughFlat: 1
+    FoodMeatBacon: 2
+    FoodPineappleSlice: 5
+    FoodCheeseSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeatPizzaPepperoni
+  name: meat pizza recipe
+  result: FoodPizzaMeat
+  time: 30
+  group: Pizza
+  solids:
+    FoodDoughFlat: 1
+    FoodMeatSalamiSlice: 4
+    FoodCheeseSlice: 1
+    FoodTomatoSlice: 5
+
+- type: microwaveMealRecipe
+  id: RecipePancakeSoy
+  name: pancake recipe
+  result: FoodBakedPancake
+  time: 5
+  group: Breakfast
+  reagents:
+    Flour: 5
+    MilkSoy: 5
+    Egg: 6
+
+- type: microwaveMealRecipe
+  id: RecipePancakeOat
+  name: pancake recipe
+  result: FoodBakedPancake
+  time: 5
+  group: Breakfast
+  reagents:
+    Flour: 5
+    MilkOat: 5
+    Egg: 6
+
+- type: microwaveMealRecipe
+  id: RecipeWafflesOat
+  name: waffles recipe
+  result: FoodBakedWaffle
+  time: 10
+  group: Breakfast
+  reagents:
+    Flour: 5
+    MilkOat: 5
+    Egg: 6
+    SodaWater: 5
+
+- type: microwaveMealRecipe
+  id: RecipeOnionRingsRed
+  name: onion rings recipe
+  result: FoodOnionRings
+  time: 15
+  group: Fastfood
+  solids:
+    FoodOnionRedSlice: 6
+
+- type: microwaveMealRecipe
+  id: RecipeEggRiceAlt
+  name: egg-fried rice recipe
+  result: FoodRiceEgg
+  time: 15
+  group: Savory
+  reagents:
+    Egg: 6
+    Soysauce: 5
+  solids:
+    FoodRiceBoiled: 1
+    FoodPeaPod: 1
+    FoodCarrotSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeFriesOil
+  name: space fries recipe
+  result: FoodMealFries
+  time: 15
+  group: Fastfood
+  reagents:
+    Oil: 5
+  solids:
+    FoodPotatoSlice: 5
+
+- type: microwaveMealRecipe
+  id: RecipeCheeseCakeChevre
+  name: cheese cake recipe
+  result: FoodCakeCheese
+  time: 5
+  group: Cake
+  reagents:
+    Cream: 10
+  solids:
+    FoodCakePlain: 1
+    FoodChevreSlice: 3
+
 # endregion
 
 # region Missing recipes for existing food

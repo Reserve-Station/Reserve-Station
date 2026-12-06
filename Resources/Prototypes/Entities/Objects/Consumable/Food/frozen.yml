@@ -285,6 +285,9 @@
   - type: Tag
     tags:
     - Trash
+  - type: Construction # Reserve edit: Orchid's Garden - Overcooking
+    graph: FrozenSnowconeTrash
+    node: cone
 
 - type: entity
   name: popsicle stick
@@ -306,3 +309,6 @@
     tags:
     - Trash
   - type: SpaceGarbage
+  - type: Construction # Reserve edit: Orchid's Garden - Overcooking
+    graph: FrozenPopsicleTrash
+    node: stick
