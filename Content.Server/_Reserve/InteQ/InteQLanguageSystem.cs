@@ -1,4 +1,3 @@
-
 using Content.Server._EinsteinEngines.Language;
 using Content.Shared._EinsteinEngines.Language;
 using Robust.Shared.Map;

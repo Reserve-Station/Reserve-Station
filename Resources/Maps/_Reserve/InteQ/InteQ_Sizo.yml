@@ -1,4 +1,3 @@
-# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
 meta:
   format: 7
   category: Grid
@@ -6,7 +5,7 @@ meta:
   forkId: arcane
   forkVersion: 59b2c39ed106a6a574bf12d027c55a939b9b3785
   time: 10/13/2026 06:06:24
-  entityCount: 5242
+  entityCount: 5236
 maps: []
 grids:
 - 1
@@ -9990,16 +9989,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ClothingHandsInteQTacticalMaidGloves
-  entities:
-  - uid: 1024
-    components:
-    - type: Transform
-      parent: 1023
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 1023
 - proto: ClothingHeadHatInteQSoft
   entities:
   - uid: 1027
@@ -10007,16 +9996,6 @@ entities:
     - type: Transform
       pos: -19.267666,-7.175377
       parent: 1
-- proto: ClothingHeadHatInteQTacticalMaidHeadband
-  entities:
-  - uid: 1025
-    components:
-    - type: Transform
-      parent: 1023
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 1023
 - proto: ClothingHeadHatWeldingMaskFlame
   entities:
   - uid: 1028
@@ -10128,16 +10107,6 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ClothingUniformJumpskirtInteQTacticalMaid
-  entities:
-  - uid: 1026
-    components:
-    - type: Transform
-      parent: 1023
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 1023
 - proto: ClothingUniformJumpskirtPrisoner
   entities:
   - uid: 1038
@@ -10871,10 +10840,7 @@ entities:
         entity_storage: !type:Container
           showEnts: False
           occludes: True
-          ents:
-          - 1024
-          - 1025
-          - 1026
+          ents: []
         paper_label: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -21650,25 +21616,6 @@ entities:
       parent: 1
     - type: Fixtures
       fixtures: {}
-- proto: PosterContrabandInteQJulie
-  entities:
-  - uid: 2752
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -3.5,3.5
-      parent: 1
-    - type: Fixtures
-      fixtures: {}
-- proto: PosterContrabandInteQNoSex
-  entities:
-  - uid: 2753
-    components:
-    - type: Transform
-      pos: -13.5,-6.5
-      parent: 1
-    - type: Fixtures
-      fixtures: {}
 - proto: PosterContrabandInteQRecruitment
   entities:
   - uid: 2754
@@ -21682,15 +21629,6 @@ entities:
     components:
     - type: Transform
       pos: -6.5,-2.5
-      parent: 1
-    - type: Fixtures
-      fixtures: {}
-- proto: PosterContrabandInteQVulp
-  entities:
-  - uid: 2756
-    components:
-    - type: Transform
-      pos: 18.5,3.5
       parent: 1
     - type: Fixtures
       fixtures: {}

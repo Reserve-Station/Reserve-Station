@@ -1,12 +1,9 @@
-# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
-# Источник: Resources/Prototypes/_Arcane/Decals/markings.yml
-
 - type: decal
   id: ADTAstWarnBox
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_box
 
 - type: decal
@@ -14,7 +11,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_ne
 
 - type: decal
@@ -22,7 +19,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_nw
 
 - type: decal
@@ -30,7 +27,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_se
 
 - type: decal
@@ -38,7 +35,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_small_ne
 
 - type: decal
@@ -46,7 +43,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_small_nw
 
 - type: decal
@@ -54,7 +51,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_small_se
 
 - type: decal
@@ -62,7 +59,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_small_sw
 
 - type: decal
@@ -70,7 +67,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_corner_sw
 
 - type: decal
@@ -78,7 +75,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_end
 
 - type: decal
@@ -86,7 +83,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_end_w
 
 - type: decal
@@ -94,7 +91,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_line_e
 
 - type: decal
@@ -102,7 +99,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_line_n
 
 - type: decal
@@ -110,7 +107,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_line_s
 
 - type: decal
@@ -118,7 +115,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: ast_warn_line_w
 
 - type: decal
@@ -126,7 +123,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_box
 
 - type: decal
@@ -134,7 +131,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_ne
 
 - type: decal
@@ -142,7 +139,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_nw
 
 - type: decal
@@ -150,7 +147,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_se
 
 - type: decal
@@ -158,7 +155,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_small_ne
 
 - type: decal
@@ -166,7 +163,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_small_nw
 
 - type: decal
@@ -174,7 +171,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_small_se
 
 - type: decal
@@ -182,7 +179,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_small_sw
 
 - type: decal
@@ -190,7 +187,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_corner_sw
 
 - type: decal
@@ -198,7 +195,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_line_e
 
 - type: decal
@@ -206,7 +203,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_line_n
 
 - type: decal
@@ -214,7 +211,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_line_s
 
 - type: decal
@@ -222,7 +219,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: bamboo_line_w
 
 - type: decal
@@ -230,7 +227,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_box
 
 - type: decal
@@ -238,7 +235,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_ne
 
 - type: decal
@@ -246,7 +243,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_nw
 
 - type: decal
@@ -254,7 +251,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_se
 
 - type: decal
@@ -262,7 +259,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_small_ne
 
 - type: decal
@@ -270,7 +267,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_small_nw
 
 - type: decal
@@ -278,7 +275,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_small_se
 
 - type: decal
@@ -286,7 +283,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_small_sw
 
 - type: decal
@@ -294,7 +291,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_corner_sw
 
 - type: decal
@@ -302,7 +299,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_end
 
 - type: decal
@@ -310,7 +307,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_end_e
 
 - type: decal
@@ -318,7 +315,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_end_n
 
 - type: decal
@@ -326,7 +323,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_end_w
 
 - type: decal
@@ -334,7 +331,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_line_e
 
 - type: decal
@@ -342,7 +339,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_line_n
 
 - type: decal
@@ -350,7 +347,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_line_s
 
 - type: decal
@@ -358,7 +355,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: golden_stripes_line_w
 
 - type: decal
@@ -366,7 +363,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_box
 
 - type: decal
@@ -374,7 +371,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_corner_ne
 
 - type: decal
@@ -382,7 +379,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_corner_nw
 
 - type: decal
@@ -390,7 +387,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_corner_small_se
 
 - type: decal
@@ -398,7 +395,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_corner_small_sw
 
 - type: decal
@@ -406,7 +403,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_end
 
 - type: decal
@@ -414,7 +411,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_end_e
 
 - type: decal
@@ -422,7 +419,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_end_n
 
 - type: decal
@@ -430,7 +427,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_end_w
 
 - type: decal
@@ -438,7 +435,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_line_e
 
 - type: decal
@@ -446,7 +443,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_line_n
 
 - type: decal
@@ -454,7 +451,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_line_s
 
 - type: decal
@@ -462,7 +459,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: serial_strip_line_w
 
 - type: decal
@@ -470,7 +467,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_box
 
 - type: decal
@@ -478,7 +475,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_ne
 
 - type: decal
@@ -486,7 +483,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_nw
 
 - type: decal
@@ -494,7 +491,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_se
 
 - type: decal
@@ -502,7 +499,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_small_nw
 
 - type: decal
@@ -510,7 +507,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_small_se
 
 - type: decal
@@ -518,7 +515,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_small_sw
 
 - type: decal
@@ -526,7 +523,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_corner_sw
 
 - type: decal
@@ -534,7 +531,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_end
 
 - type: decal
@@ -542,7 +539,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_end_e
 
 - type: decal
@@ -550,7 +547,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_end_n
 
 - type: decal
@@ -558,7 +555,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_end_w
 
 - type: decal
@@ -566,7 +563,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_line_e
 
 - type: decal
@@ -574,7 +571,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_line_n
 
 - type: decal
@@ -582,7 +579,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_line_s
 
 - type: decal
@@ -590,7 +587,7 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: siding_thinplating_line_w
 
 - type: decal
@@ -598,5 +595,5 @@
   tags: ["station", "markings"]
   defaultCustomColor: true
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/markings.rsi
+    sprite: _Reserve/InteQ/Decals/markings.rsi
     state: warn_full_whitescale

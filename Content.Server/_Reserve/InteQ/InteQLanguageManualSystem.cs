@@ -1,4 +1,3 @@
-// Адаптировано из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548.
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.DoAfter;
 using Content.Server.Popups;

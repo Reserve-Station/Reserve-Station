@@ -1,58 +1,55 @@
-# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
-# Источник: Resources/Prototypes/_Arcane/Decals/wood_trim_black.yml
-
 - type: decal
   id: WoodTrimThinCornerNeBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_corner_ne
 
 - type: decal
   id: WoodTrimThinCornerSeBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_corner_se
 
 - type: decal
   id: WoodTrimThinCornerSwBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_corner_sw
 
 - type: decal
   id: WoodTrimThinInnerNeBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_inner_ne
 
 - type: decal
   id: WoodTrimThinLineEBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_line_e
 
 - type: decal
   id: WoodTrimThinLineNBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_line_n
 
 - type: decal
   id: WoodTrimThinLineSBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_line_s
 
 - type: decal
   id: WoodTrimThinLineWBlack
   tags: ["station", "markings"]
   sprite:
-    sprite: _Reserve/InteQ/Imported/_ADT/Decals/wood_trim_black.rsi
+    sprite: _Reserve/InteQ/Decals/wood_trim_black.rsi
     state: thin_line_w

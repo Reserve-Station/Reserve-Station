@@ -1,118 +1,382 @@
-# Перенесено из ArcaneSS14/arcane fccc709a1ee41d4471f081014218997f8b7c6548
+advertisement-inteqdrobe-1 = Дингл-Донгл
+ent-APCBasicUnlocked = { ent-BaseAPC }
+    .suffix = Разблокированный, Базовый, 50кДж
+    .desc = { ent-BaseAPC.desc }
+ent-AirAlarmUnlocked = { ent-AirAlarm }
+    .suffix = Разблокированный
+    .desc = { ent-AirAlarm.desc }
+ent-AirlockHatchInteQ = { ent-AirlockHatch }
+    .desc = { ent-AirlockHatch.desc }
+    .suffix = Интек
+ent-AirlockHatchInteQGlass = { ent-AirlockHatch }
+    .desc = { ent-AirlockHatch.desc }
+    .suffix = Интек
+ent-AirlockHatchInteQGlassVanguardLocked = { ent-AirlockHatchInteQGlass }
+    .desc = { ent-AirlockHatchInteQGlass.desc }
+    .suffix = Интек, Авангард, Закрыт
+ent-AirlockHatchInteQVanguardLeaderLocked = { ent-AirlockHatchInteQ }
+    .desc = { ent-AirlockHatchInteQ.desc }
+    .suffix = Интек, Командир Авангарда, Закрыт
+ent-AirlockHatchInteQVanguardLocked = { ent-AirlockHatchInteQ }
+    .desc = { ent-AirlockHatchInteQ.desc }
+    .suffix = Интек, Авангард, Закрыт
+ent-AngleGrinder = УШМ
+    .desc = УШМ с алмазным диском и четырёх тактовым двигателем на жидкой плазме. Что ещё может быть нужно, когда требуется взять штурмом чью то крепость?
+ent-BalloonInteQ = воздушный шарик Интек
+    .desc = Мерч, выглядит круто.
+ent-BannerInteQ = знамя Интек
+    .desc = Знамя показывающее лого Интек.
+ent-BaseCartridgeRifle762 = патрон (7.62мм винтовочный)
+    .desc = { ent-BaseCartridge.desc }
+ent-BaseCase = кейс
+    .desc = Интересно, что там внутри?
+ent-BaseMagazineBoxInteQ = коробка патронов
+    .desc = { ent-BaseItem.desc }
+ent-BaseMagazineHeavyRifle762 = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-BaseMeleeWeaponPlasma = { ent-BaseMajorContraband }
+    .desc = { ent-BaseMajorContraband.desc }
+ent-BedsheetInteQ = одеяло Интек
+    .desc = Одеяло с нашивкой в виде золотой эмблемы.
+ent-BoxFolderSecretInteQ = папка для секретных документов
+    .desc = { ent-BoxFolderBase.desc }
+    .suffix = Интек
+ent-BoxInteQ = коричневая коробка
+    .desc = Коричневая коробка с золотым щитом на крышке.
+    .suffix = Интек, Пустая
+ent-BoxInteQEVA = { ent-BoxInteQ }
+    .suffix = ЕВА Интек, Заполненный
+    .desc = { ent-BoxInteQ.desc }
+ent-BoxInteQPistolCommissar = { ent-BoxInteQ }
+    .suffix = Коммиссар Интек, Заполненный
+    .desc = { ent-BoxInteQ.desc }
+ent-BoxLiberatorLegacy = коробка наследия Освободителя
+    .desc = Содержит всё необходимое для сбора собственной научной аппаратуры.
+    .suffix = Внестанционное РНД
+ent-BulletRifle762 = пуля (7.62мм винтовочный)
+    .desc = { ent-BaseBullet.desc }
+ent-CartridgeRifle762 = патрон (7.62мм винтовочный)
+    .desc = { ent-BaseCartridgeRifle.desc }
+ent-CaseInteQ = коричневый кейс
+    .desc = Коричневый кейс с эмблемой щита, интересно, что же там?
+    .suffix = Интек, Пустой
+ent-CaseInteQLecter = { ent-CaseInteQ }
+    .suffix = Лектер Интек, заполненный
+    .desc = { ent-CaseInteQ.desc }
+ent-CaseInteQBulldog = { ent-CaseInteQ }
+    .suffix = Бульдог Интек, Заполненный
+    .desc = { ent-CaseInteQ.desc }
+ent-CaseInteQInfiltrator = { ent-CaseInteQ }
+    .suffix = Лазутчик Интек, Заполненный
+    .desc = { ent-CaseInteQ.desc }
+ent-CaseInteQIronTombstone = { ent-CaseInteQ }
+    .suffix = Железное Надгробие Интек, Заполненный
+    .desc = { ent-CaseInteQ.desc }
+ent-CaseInteQSMG = { ent-CaseInteQ }
+    .suffix = ПП Интек, Заполненный
+    .desc = { ent-CaseInteQ.desc }
+ent-CigPackInteQ = пачка сигарет Интек
+    .desc = Пачка элитных сигарет. На сигаретах есть кнопки с запахом виски и пороха.
+ent-ClothingBackpackDuffelInteQ = боевой вещмешок
+    .desc = Просторный вещмешок для оружия и припасов.
+ent-ClothingBackpackDuffelInteQMedical = { ent-ClothingBackpackDuffelInteQ }
+    .desc = Просторный вещмешок для оружия и медикаментов.
+ent-ClothingBackpackMessengerInteQ = сумка мессенджер Интек
+    .desc = Прочная сумка, для бомб и прочей взрывной активности.
+ent-ClothingBackpackSatchelInteQ = боевая сумка
+    .desc = Выглядит как сумка для почты с коричнево-жёлтыми вставками.
+ent-ClothingHandsGlovesInteQInfiltrator = перчатки лазутчика
+    .desc = Специализированные боевые перчатки. Передают пользователю знания о тактических приёмах похищения и обезвреживания с помощью наночипов.
+ent-ClothingHeadHatInteQMAA = фуражка мастера по оружию Интек
+    .desc = { ent-ClothingHeadHatSyndieMAA.desc }
+ent-ClothingHeadHatInteQSoft = кепка Интек
+    .desc = Реально ебанутый.
+ent-ClothingHeadHelmetEVAInteQ = шлем ЕВА Интек
+    .desc = Простой и стильный шлем ЕВА, спроектированный с максимальным безумием.
+ent-ClothingHeadHelmetInteQDarkTemplar = шлем тёмного крестоносца
+    .desc = Анти-еритичность.
+ent-ClothingHeadHelmetInteQInfiltrator = шлем лазутчика
+    .desc = Легкий шлем с панорамным забралом. Он покрыт защитной пленкой, которая защищает владельца от ярких вспышек, а усиленное стекло может выдержать более одной пули во время выполнения задания.
+ent-ClothingHeadHelmetInteQIronTombstone = шлем Железное Надробие
+    .desc = Тяжёло...
+ent-ClothingMaskInteQInfiltrator = балаклава лазутчика
+    .desc = Невероятно подозрительная балаклава, сделанная из нановолокон, чтобы слегка смягчать удары и скрывать голос и лицо с помощью искажённого вокодера.
+ent-ClothingOuterArmorInteQDarkTemplar = броня тёмного крестоносца
+    .desc = Анти-еретичная броня.
+    .suffix = Интек
+ent-ClothingOuterArmorInteQInfiltrator = бронированная куртка лазутчика
+    .desc = Высококачественный дождевик с бронированной пластиной из многослойной пластали. Он сочетает в себе легкость и долговечность, имеет амортизирующую подкладку и идеально прилегает к телу, не издавая лишних звуков при ношении.
+ent-ClothingOuterArmorInteQIronTombstone = бронекостюм Железное Надгробие
+    .desc = Древний тяжёлый доспех. Отлично защищает от пуль и осколков, но сильно затрудняет передвижение.
+ent-ClothingOuterCoatInteQBattle = боевая куртка Интек
+    .desc = Бронированная куртка Интек, изготовлена из прочной ткани с позолоченными узорами.
+ent-ClothingOuterEVASuitInteQ = скафандр EVA Интек
+    .desc = Имеет тег на обратной стороне, который гласит: Собственность Интек
+ent-ClothingOuterHardsuitInteQElite = элитный скафандр Интек
+    .desc = { ent-ClothingOuterHardsuitInteQ.desc }
+ent-ClothingOuterHoodieInteQ = худи Интек
+    .desc = Утепленная толстовка с капюшоном, похоже это мерч.
+ent-ClothingOuterWinterInteQ = зимнее пальто Интек
+    .desc = Утепленное зимнее пальто, похоже это мерч.
+ent-ClothingShoesBootsInteQInfiltrator = ботинки лазутчика
+    .desc = Пара коварных ботинок со специальной шумоподавляющей подошвой, которая едва слышно приглушает ваши шаги. Идеально подходят для тайных операций.
+    .suffix = Интек
+ent-ClothingUniformJumpskirtInteQFormalDress = официальное платье Интек
+    .desc = { ent-ClothingUniformJumpsuitInteQFormal.desc }
+ent-ClothingUniformJumpskirtInteQMedical = медицинская юбка Интек
+    .desc = Юбка, которая символизирует нашу жизнь.
+ent-ClothingUniformJumpskirtInteQOperative = юбка-комбинезон оперативника Интек
+    .desc = { ent-ClothingUniformJumpsuitInteQOperative.desc }
+ent-DefaultStationBeaconInteQSizo73 = { ent-DefaultStationBeacon }
+    .desc = { ent-DefaultStationBeacon.desc }
+    .suffix = Интек, Сизо-73
+ent-DoorElectronicsInteQVanguard = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Интек, Авангард, Закрыт
+ent-DoorElectronicsInteQVanguardLeader = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Интек, Командир Авангарда, Закрыт
+ent-EnergyShieldInteQ = энергетический щит Интек
+    .desc = { ent-EnergyShield.desc }
+ent-FlagInteQ = флаг ЧВК Интек
+    .desc = Коричнево-оранжевый флаг со щитом в центре. Флаг пахнет кровью.
+ent-FoodPacketInteQCookiesTrash = пустой пакет печенек Интек
+    .desc = { ent-FoodSnackInteQCookies.desc }
+ent-FoodSnackInteQCookies = печеньки Интек
+    .desc = Печенье с чем-то чёрным.
+ent-GunSafeInteQFilled = { ent-GunSafe }
+    .desc = { ent-GunSafe.desc }
+    .suffix = Сизо, Заполненный
+ent-Hedge = изгородь
+    .desc = Большая густая живая изгородь.
+ent-InteQSecretDocument = секретные документы
+    .desc = Абсолютно секретные документы Интек. Вы слишком слабоумны, чтобы понять, что там написано.
+    .suffix = Интек
+ent-IntercomInteQ = { ent-Intercom }
+    .desc = { ent-Intercom.desc }
+    .suffix = Интек
+ent-ItemFlagMiniInteQ = сложенный флаг Интек
+    .desc = Это выглядит круто, заткнись и возьми мои деньги.
+ent-LockerInteQVanguard = шкафчик Авангарда Интек
+    .desc = { ent-LockerBase.desc }
+ent-LockerInteQVanguardLeader = шкафчик Командира Авангарда Интек
+    .desc = { ent-LockerBase.desc }
+ent-LockerInteQVanguardLeaderSizoFilled = { ent-LockerInteQVanguardLeader }
+    .desc = { ent-LockerInteQVanguardLeader.desc }
+    .suffix = Сизо, Командир, Заполненный
+ent-LockerInteQVanguardMedicSizoFilled = { ent-LockerInteQVanguard }
+    .desc = { ent-LockerInteQVanguard.desc }
+    .suffix = Сизо, Медик, Заполненный
+ent-LockerInteQVanguardSizoFilled = { ent-LockerInteQVanguard }
+    .desc = { ent-LockerInteQVanguard.desc }
+    .suffix = Сизо, Авангард, Заполненный
+ent-MagazineBoxLightRifleInteQ = коробка патронов (5.45мм винтовочные)
+    .desc = { ent-BaseItem.desc }
+ent-MagazineBoxPistolInteQ = коробка патронов (9мм авто)
+    .desc = { ent-BaseItem.desc }
+ent-MagazineBoxShotgunInteQ = коробка патронов (.50 дробь)
+    .desc = { ent-BaseItem.desc }
+ent-MagazineLightMachineGunRPD = барабанный магазин для РПД (7.62мм винтовочный)
+    .desc = { ent-BaseItem.desc }
+ent-OperatingTableFilled = { ent-OperatingTable }
+    .desc = { ent-OperatingTable.desc }
+    .suffix = Заполненный, Баллон Оксида Азота
+ent-PlasmaScythe = плазменная коса
+    .desc = Может уместиться в кармане.
+    .suffix = двойной энергетический меч
+ent-PlasmaSword = плазменный меч
+    .desc = Лезвие изготовлено из чистой плазмы, нагретой до температуры от двух до девяти тысяч градусов по желанию владельца. Модуль питания, выполненный в форме рукоятки, нагревает газ и поддерживает его форму с помощью сильного магнитного поля. Похоже, что такие лезвия не производились с момента изобретения световых мечей.
+    .suffix = энергетический меч
+ent-PlasmaSwordAlt = { ent-PlasmaSword }
+    .desc = { ent-PlasmaSword.desc }
+    .suffix = энергетический меч
+ent-PosterContrabandInteQ = Интек
+    .desc = Интек.
+ent-PosterContrabandInteQRecruitment = Набор в Интек
+    .desc = Набор в Интек.
+ent-PosterContrabandInteQWorkship = Сотрудничество с Интек
+    .desc = Сотрудничество с Интек.
+ent-PosterContrabandInteQWorkship2 = Сотрудничество с Интек
+    .desc = Сотрудничество с Интек.
+ent-ResearchAndDevelopmentServerInteQ = сервер РнД
+    .desc = Содержит коллективные знания учёных Интек. Уничтожение его отправит их обратно в каменный век. Вы же не хотите этого?
+    .suffix = Интек
+ent-RubberStampInteQ = печать Интек
+    .desc = { ent-RubberStampRd.desc }
+ent-SuitStorageInteQEVA = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = EVA Интек
+ent-SuitStorageInteQEliteHardsuit = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Интек Элитный
+ent-SuitStorageInteQHardsuit = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Интек
+ent-Surgerykit = Хирургический набор
+    .desc = Компактный набор, укомплектованный необходимыми хирургическими инструментами для полной операции.
+ent-SurgerykitFilled = { ent-Surgerykit }
+    .desc = { ent-Surgerykit.desc }
+    .suffix = Заполненный
+ent-ToyAres = игрушечный Арес
+    .desc = Фигурка Мини-Мех! На обороте написано 'Интек Меха номер 1/2'.
+ent-ToyHermes = игрушечный Гермес
+    .desc = Фигурка Мини-Мех! На обороте написано 'Интек Меха номер 2/2'.
+ent-VendingMachineInteQDrobe = ИнтекШкаф
+    .desc = Гардеробная машина, закодированная Интек, содержит элитную одежду для различных операций.
+ent-WeaponLauncherM81 = M-81
+    .desc = Аналог GL-06 с отсутствием каких либо ограничений на типы гранат. Осколочный заряжай!!!
+    .suffix = Летальный
+ent-WeaponLightMachineGunRPD = РПД
+    .desc = Дешёвый и надёжный пулемёт, иногда более известный как 'RPD'. Несмотря на отсутствие точек крепления, кроме подствольного, остаётся популярным продуктом на черном рынке благодаря своей низкой стоимости, большой ёмкости и повышенному калибру патронов.
+    .suffix = Пулемёт
+ent-WeaponRifleInteQAKM = АКМ Интек
+    .desc = Культовое военное оружие. Использует патроны калибра 5.45мм винтовочные. Окрашен в фирменный цвет Интек.
+    .suffix = Автомат
+ent-WeaponShotgunInteQBulldog = { ent-WeaponShotgunBulldog }
+    .desc = Это магазинное ружье, предназначенное для ближнего боя. В нем используются патроны 50-го калибра. Оно окрашено в фирменный цвет Интек.
+    .suffix = Дробовик
+ent-WeaponSubMachineGunInteQSMG = пистолет-пулемёт Интек
+    .desc = Огнестрельное оружие, которое часто используется сотрудниками Интека. Использует патроны калибра 9мм авто. Оно окрашено в фирменный цвет данной организации.
+    .suffix = Пистолет-пулемёт
+ent-WeaponTurretInteQ = { ent-BaseWeaponBallisticTurret }
+    .desc = { ent-BaseWeaponBallisticTurret.desc }
+    .suffix = Интек
+stamp-component-stamped-name-InteQ = Интек
 
-# Локализация для совместимости с Резервом
+ent-LockableButtonInteQ = { ent-LockableButton }
+    .desc = { ent-LockableButton.desc }
+    .suffix = Интек
+ent-CrateInteQ = ящик Интек
+    .desc = Коричневый стальной ящик с фирменным оранжевым щитом ЧВК Интек.
+ent-CrateInteQSecure = защищённый ящик Интек
+    .desc = { ent-CrateInteQ.desc }
+ent-ToolboxInteQ = коричневый ящик для инструментов
+    .desc = Зловещего вида ящик с инструментами Интек.
+ent-ToolboxInteQFilled = { ent-ToolboxInteQ }
+    .desc = { ent-ToolboxInteQ.desc }
+    .suffix = Заполненный
+ent-BlastDoorInteQ = { ent-BlastDoor }
+    .desc = { ent-BlastDoor.desc }
+    .suffix = Интек, закрыто
+ent-BlastDoorInteQIndestructible = { ent-BlastDoorInteQ }
+    .desc = { ent-BlastDoorInteQ.desc }
+    .suffix = Интек, закрыто, неразрушимый
+
+ent-WeaponRifleLecterInteQLoaded = { ent-WeaponRifleLecter }
+    .desc = { ent-WeaponRifleLecter.desc }
+    .suffix = Интек, заряженный
+ent-MagazineBoxRifleInteQ = коробка патронов (.20 винтовочные)
+    .desc = Коричневая коробка с винтовочными патронами.
+ent-SpawnPointGhostInteQAgent = точка появления гостроли агента Интек
+
+inteq-energy-dome-access-denied = Недостаточный доступ
+inteq-energy-dome-recharging = Перезарядка...
+inteq-energy-dome-no-power = Низкий уровень заряда
+inteq-energy-dome-no-cell = Требуется батарея
+inteq-energy-dome-on-examine-is-on-message = Энергетический барьер [color=darkgreen]поднят[/color].
+inteq-energy-dome-on-examine-is-off-message = Энергетический барьер [color=darkred]выключен[/color].
+inteq-energy-dome-verb-toggle = Переключить энергетический барьер
+
+ent-ClothingBeltInteQShieldBelt = пояс с энергетическим щитом Интек
+    .desc = Наёмники Интек решили применять энергетические щиты не только в скафандрах.
+ent-ActionToggleInteQEnergyDome = Переключить энергетический купол
+    .desc = Включает или выключает энергетический барьер.
+ent-EnergyDomeSmallOrange = энергетический купол
+    .desc = Энергетический барьер.
+
 ghost-role-information-inteq-agent-description = КРУШИ ЧЕРЕПА, ТЫ ЕБАНУТЫЙ, УБИВАЙ, ЛОМАЙ!!!
 ghost-role-information-inteq-agent-name = Агент Интек
 ghost-role-information-inteq-agent-rules = Нельзя гибнуть. Нельзя гибнуть!!! ДАЖЕ НЕ ПЫТАЙСЯ!!!!!!
 
-# Resources/Locale/ru-RU/_Orion/advertisements/other/inteq_agent.ftl
 inteq-agent-say-1 = АХАХАХАХ БЕГАЮЩИЕ ГВОЗДИ!!!
 inteq-agent-say-2 = АХАХАХАХА!!
 inteq-agent-say-3 = КРУШИТЬ! ЛОМАТЬ!
 inteq-agent-say-4 = ЕБАЛО БИТЬ!
 inteq-agent-say-5 = БЕГАЮЩИЕ ГВОЗДИ!!!
 inteq-agent-say-6 = УААААА!
-inteq-agent-say-7 = БЕГИ ЛЕС! БЕГИ!!
+inteq-agent-say-7 = БЕГИ, ФОРЕСТ! БЕГИ!!
 
-# Resources/Locale/ru-RU/_Orion/chat/managers/chat-language.ftl
 chat-language-OldFastCodes-name = Старый кодовый язык
 
-# Resources/Locale/ru-RU/_Orion/datasets/localizedDataset.ftl
 inteq-agent-prefix-1 = Агент
-inteq-vanguard-leader-prefix-1 = Коммандер Авангарда
+inteq-vanguard-leader-prefix-1 = Командир Авангарда
 inteq-vanguard-prefix-1 = Авангард
 
-# Resources/Locale/ru-RU/_Orion/ghost/roles/ghost-role-component.ftl
-ghost-role-information-inteq-vanguard-description = Следуйте приказам своего Коммандера.
-ghost-role-information-inteq-vanguard-leader = Коммандер Авангарда Интек
+ghost-role-information-inteq-vanguard-description = Следуйте приказам своего Командира.
+ghost-role-information-inteq-vanguard-leader = Командир Авангарда Интек
 ghost-role-information-inteq-vanguard-medic = Медик Авангарда Интек
 ghost-role-information-inteq-vanguard-operative = Оперативник Интек
 ghost-role-information-inteq-vanguard-soldier = Солдат Авангарда Интек
 
-# Resources/Locale/ru-RU/_Orion/job/job-names.ftl
 job-description-inteq-vanguard = Следуйте за целью.
 job-description-inteq-vanguard-leader = Доведите этих ребят до цели.
 job-name-inteq-vanguard = Авангард
-job-name-inteq-vanguard-leader = Коммандер авангарда
+job-name-inteq-vanguard-leader = Командир авангарда
 
-# Resources/Locale/ru-RU/_Orion/language/languages.ftl
 language-OldFastCodes-description =
     Старые военные шифры, использовавшиеся сотни лет назад.
         Сейчас они почти забыты и заменены более продвинутыми системами связи, но кто-то всё ещё их использует.
 language-OldFastCodes-name = Старый кодовый язык
 
-# Resources/Locale/ru-RU/_Orion/radio_channels.ftl
 chat-radio-inteq = Интек
+station-event-inteqagent-start-announcement = Что за металлический хруст в технических туннелях?..
 
-# Resources/Locale/ru-RU/_Orion/station-events/events/events.ftl
-station-event-inteqagent-start-announcement = Что за металлический хруст в технических туннелях?...
-
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/GameRules/events.ftl
 ent-InteQAgentInvasion = Появление агента Интек
     .desc = { ent-BaseGameRule.desc }
+id-card-access-level-inteq-vanguard = Авангард Интек
+id-card-access-level-inteq-vanguard-leader = Командир Авангарда Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/access/accesses.ftl
-id-card-access-level-inteq-vanguard = Авангард
-id-card-access-level-inteq-vanguard-leader = Коммандер Авангарда
-
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/catalog/fills/items/Belts/belts.ftl
 ent-ClothingBeltInteQDropPouchMedicFilled = { ent-ClothingBeltInteQDropPouch }
     .desc = { ent-ClothingBeltInteQDropPouch.desc }
+    .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/back/backpacks.ftl
 ent-ClothingBackpackInteQ = боевой рюкзак
     .desc = Комфортный и стильный рюкзак.
+    .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/belt/belts.ftl
 ent-ClothingBeltInteQDropPouch = боевая разгрузка
     .desc = Улучшенная разгрузка, позволяющая хранить различные предметы.
+    .suffix = Интек
 ent-ClothingBeltInteQWebbing = боевая РПС
-    .desc = Уникальный РПС, позволяющий хранить оружие и аммуницию.
+    .desc = Уникальная РПС, позволяющий хранить оружие и амуницию.
+    .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/ears/headsets.ftl
 ent-ClothingHeadsetInteQ = гарнитура Интек
-    .desc = Гарнитура использующаяся силами Интек.
+    .desc = Гарнитура, используемая силами Интек.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/ears/headsets_alt.ftl
 ent-ClothingHeadsetAltInteQ = полноразмерная гарнитура Интек
     .desc = { ent-ClothingHeadsetInteQ.desc }
+    .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/eyes/goggles.ftl
 ent-ClothingEyesGogglessInteQ = жёлтый визор
     .desc = Используется для защиты глаз. Улучшенное покрытие блокирует множество вспышек.
+    .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/head/hardsuit-helmets.ftl
 ent-ClothingHeadHelmetHardsuitInteQ = шлем скафандра Интек
     .desc = { ent-ClothingHeadHelmetHardsuitInteQElite.desc }
 ent-ClothingHeadHelmetHardsuitInteQElite = шлем элитного скафандра Интек
     .desc = Вариант шлема Синдиката с дизайном от Интек. Устойчив к огню и высокому давлению.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/head/hats.ftl
 ent-ClothingHeadInteQBeret = берет Интек
     .desc = Коричневый берет с золотой эмблемой.
 ent-ClothingHeadInteQHonorableBeret = почётный берет Интек
     .desc = Белый берет с эмблемой.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/head/helmets.ftl
 ent-ClothingHeadHelmetSwatInteQ = { ent-ClothingHeadHelmetSwat }
     .desc = Очень прочный шлем, широко используемый военизированными организациями. Его украшает ужасный узор из оранжевых и чёрных полос.
     .suffix = Интек
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/neck/cloaks.ftl
 ent-ClothingNeckCloakInteQ = плащ Интек
     .desc = Плащ оперативников Интек с золотой окантовкой и стильным золотым щитом сзади.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/outerclothing/coat.ftl
 ent-ClothingOuterCoatInteQHonorableBattle = почётная куртка Интек
     .desc = Бронированная почётная куртка Интек, изготовлена из прочной ткани с позолоченными узорами.
 ent-ClothingOuterCoatInteQMedical = медицинская куртка Интек
     .desc = Вариант медицинского халата с элементами пуленепробиваемого жилета, ваше сердце защищено.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/outerclothing/hardsuits.ftl
 ent-ClothingOuterHardsuitInteQ = скафандр Интек
     .desc = Модернизированная версия боевого скафандра Синдиката, отличающаяся повышенной огнестойкостью, устойчивостью к давлению и превосходной броней.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/clothing/uniforms/jumpsuits.ftl
 ent-ClothingUniformJumpsuitInteQFormal = официальный костюм Интек
     .desc = Униформа Интек выполнена в элегантном стиле, в ней даже жалко выделывать крутые трюки.
 ent-ClothingUniformJumpsuitInteQHonorable = почётный костюм Интек
@@ -122,7 +386,6 @@ ent-ClothingUniformJumpsuitInteQMedical = медицинский костюм И
 ent-ClothingUniformJumpsuitInteQOperative = комбинезон оперативника Интек
     .desc = Униформа для сотрудников разведки, выполняющих тактические операции в глубоком космосе.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/markers/spawners/inteq.ftl
 ent-SpawnMobCarpBrownInteQ = спавнер карп Интек
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMobInteQAgent = спавнер агент Интек
@@ -130,46 +393,127 @@ ent-SpawnMobInteQAgent = спавнер агент Интек
 ent-SpawnMobInteQAgentRandom = { ent-SpawnMobInteQAgent }
     .desc = { ent-MarkerBase.desc }
     .suffix = 20%
-ent-SpawnMobInteQVanguardLeader = спавнер Интек Коммандер Авангарда
+ent-SpawnMobInteQVanguardLeader = спавнер - командир Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobInteQVanguardMedic = спавнер Интек Авангард Медик
+ent-SpawnMobInteQVanguardMedic = спавнер - медик Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobInteQVanguardOperative = спавнер Интек Авангард Оперативник
+ent-SpawnMobInteQVanguardOperative = спавнер - оперативник Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobInteQVanguardSoldier = спавнер Интек Авангард Солдат
+ent-SpawnMobInteQVanguardSoldier = спавнер - солдат Авангарда Интек
     .desc = { ent-MarkerBase.desc }
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/mobs/NPCs/inteq.ftl
 ent-MobCarpBrownInteQ = карп Интек
     .desc = Серьёзно, коричневый карп в куртке и берете?!
 ent-MobInteQAgent = агент Интек
     .desc = УА!! ААА!! КРУШИТЬ!!!
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/mobs/player/other/inteq.ftl
-ent-RandomHumanoidSpawnerInteQVanguardLeader = Интек Коммандер Авангарда
+ent-RandomHumanoidSpawnerInteQVanguardLeader = командир Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-RandomHumanoidSpawnerInteQVanguardMedic = Интек Авангард Медик
+ent-RandomHumanoidSpawnerInteQVanguardMedic = медик Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-RandomHumanoidSpawnerInteQVanguardOperative = Интек Авангард Оперативник
+ent-RandomHumanoidSpawnerInteQVanguardOperative = оперативник Авангарда Интек
     .desc = { ent-MarkerBase.desc }
-ent-RandomHumanoidSpawnerInteQVanguardSoldier = Интек Авангард Солдат
+ent-RandomHumanoidSpawnerInteQVanguardSoldier = солдат Авангарда Интек
     .desc = { ent-MarkerBase.desc }
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/objects/devices/encryption_keys.ftl
 ent-EncryptionKeyInteQ = ключ шифрования Интек
     .desc = Ключ шифрования, используемый Интек.
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/objects/misc/identification_cards.ftl
 ent-InteQVanguardIDCard = ID карта Авангард Интек
     .desc = { ent-IDCardStandard.desc }
-ent-InteQVanguardLeaderIDCard = ID карта Коммандер Авангарда Интек
+ent-InteQVanguardLeaderIDCard = ID карта Командир Авангарда Интек
     .desc = { ent-IDCardStandard.desc }
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/entities/objects/weapons/guns/Pistol/Pistol.ftl
 ent-WeaponPistolInteQCommissar = Комиссар
     .desc = Небольшой, легко скрываемый, но несколько маломощный пистолет. Оснащен полностью автоматической ствольной коробкой. Использует патроны калибра 9мм авто. Окрашен в фирменный цвет Интек.
     .suffix = Пистолет
 
-# Resources/Locale/ru-RU/ss14-ru/prototypes/_orion/roles/MindRoles/mind_roles.ftl
-ent-MindRoleGhostRoleInteQAntagonist = Роль антагониста Интек
+ent-MindRoleGhostRoleInteQAntagonist = роль антагониста Интек
     .desc = { ent-BaseMindRoleAntag.desc }
+
+ent-ClothingBackpackDuffelInteQAmmo = боевой вещмешок
+    .desc = Большой вещмешок для оружия и боеприпасов.
+    .suffix = Интек
+ent-ClothingHeadHelmetHardsuitSyndicateInteQ = шлем скафандра Интек
+    .desc = Вариант шлема Синдиката, разработанный Интек для защиты от огня и перепадов давления.
+ent-ClothingOuterHardsuitSyndicateInteQ = скафандр Интек
+    .desc = Усовершенствованный скафандр Синдиката с повышенной огнестойкостью, защитой от давления и бронёй.
+ent-ClothingHeadHelmetInteQDarkTemplarAlt = шлем тёмного крестоносца
+    .desc = { ent-ClothingHeadHelmetInteQDarkTemplar.desc }
+    .suffix = Интек
+ent-ClothingOuterArmorInteQDarkTemplarAlt = коричневая броня крестоносца
+    .desc = { ent-ClothingOuterArmorInteQDarkTemplar.desc }
+    .suffix = Интек
+ent-MagazineBoxRifle762InteQ = коробка патронов (7.62мм винтовочный)
+    .desc = { ent-BaseMagazineBoxInteQ.desc }
+    .suffix = Интек
+ent-RadioImplantInteQ = радиоимплант Интек
+    .desc = Имплант позволяет пользоваться радиоканалом Интек без гарнитуры.
+ent-SuitStorageInteQSyndicateHardsuit = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Интек (Синдикат)
+ent-AirlockHatchInteQGlassVanguardLeaderLocked = { ent-AirlockHatchInteQGlass }
+    .desc = { ent-AirlockHatchInteQGlass.desc }
+    .suffix = Интек, Командир Авангарда, Закрыт
+ent-HandledBoomBox = бумбокс
+    .desc = Переносной музыкальный проигрыватель.
+    .suffix = Интек
+ent-ManualOldFastCodes = пособие по старым быстрым кодам
+    .desc = Пособие, обучающее языку старых быстрых кодов.
+    .suffix = Интек, 2 использования
+
+inteq-manual-empty = В пособии не осталось доступных использований.
+inteq-manual-known = Вы уже знаете этот язык.
+inteq-manual-uses = Осталось использований: { $uses }.
+
+ent-BlueprintInteQ = чертёж Интек
+    .desc = Чертёж со схемами контрабанды Интек. Его можно поместить в автолат.
+
+lavaland-inteq-sizo = СИЗО-73
+ghost-role-information-inteq-sizo-leader-description = Вы командир отряда на объекте СИЗО-73. Поддерживайте работу объекта и моральный дух отряда.
+ghost-role-information-inteq-sizo-description = Ваш отряд назначен на объект СИЗО-73. Поддерживайте его работу и обеспечивайте безопасность.
+ghost-role-information-inteq-sizo-rules = Оставайтесь на Лаваленде, защищайте объект и не раздавайте его снаряжение. Соблюдайте правила сервера.
+ent-DeathRattleImplantInteQ = Предсмертный имплант Интек
+    .desc = Сообщает о критическом состоянии или смерти владельца по радиоканалу Интек.
+
+station-beacon-sizo-73 = { lavaland-inteq-sizo }
+ent-SpawnPointInteQSizoBase = криокапсула Интек
+    .desc = Криокапсула для личного состава Интек.
+ent-MobHumanInteQSizoLeader = командир Авангарда Интек
+    .desc = Боец Авангарда Интек.
+ent-SpawnPointInteQVanguardLeaderSizo37 = { ent-SpawnPointInteQSizoBase }
+    .desc = { ent-SpawnPointInteQSizoBase.desc }
+    .suffix = СИЗО-73, Командир, Гостроль
+ent-MobHumanInteQSizoSoldier = солдат Авангарда Интек
+    .desc = Боец Авангарда Интек.
+ent-SpawnPointInteQVanguardSoldierSizo37 = { ent-SpawnPointInteQSizoBase }
+    .desc = { ent-SpawnPointInteQSizoBase.desc }
+    .suffix = СИЗО-73, Солдат, Гостроль
+ent-MobHumanInteQSizoMedic = медик Авангарда Интек
+    .desc = Боец Авангарда Интек.
+ent-SpawnPointInteQVanguardMedicSizo37 = { ent-SpawnPointInteQSizoBase }
+    .desc = { ent-SpawnPointInteQSizoBase.desc }
+    .suffix = СИЗО-73, Медик, Гостроль
+ent-MobHumanInteQSizoOperative = оперативник Интек
+    .desc = Боец Авангарда Интек.
+ent-SpawnPointInteQVanguardOperativeSizo37 = { ent-SpawnPointInteQSizoBase }
+    .desc = { ent-SpawnPointInteQSizoBase.desc }
+    .suffix = СИЗО-73, Оперативник, Гостроль
+ent-ClothingBackpackInteQSizoLeaderFilled = { ent-ClothingBackpackInteQ }
+    .desc = { ent-ClothingBackpackInteQ.desc }
+ent-ClothingBackpackInteQSizoFilled = { ent-ClothingBackpackInteQ }
+    .desc = { ent-ClothingBackpackInteQ.desc }
+
+ent-ClothingModsuitSuspicious = подозрительный блок управления модсьютом
+    .desc = { ent-ClothingModsuitStandard.desc }
+ent-ClothingModsuitGauntletsSuspicious = подозрительные перчатки модсьюта
+    .desc = { ent-ClothingModsuitGauntletsStandard.desc }
+ent-ClothingModsuitHelmetSuspicious = подозрительный шлем модсьюта
+    .desc = { ent-ClothingModsuitHelmetStandard.desc }
+ent-ClothingModsuitChestplateSuspicious = подозрительный нагрудник модсьюта
+    .desc = { ent-ClothingModsuitChestplateStandard.desc }
+ent-ClothingModsuitBootsSuspicious = подозрительные ботинки модсьюта
+    .desc = { ent-ClothingModsuitBootsStandard.desc }
+ent-ClothingModsuitSuspiciousPowerCell = { ent-ClothingModsuitSuspicious }
+    .desc = { ent-ClothingModsuitSuspicious.desc }
+    .suffix = Батарея высокой ёмкости
