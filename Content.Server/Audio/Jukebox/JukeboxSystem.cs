@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Power.Components;
+using Content.Shared._Reserve.Audio; // Reserve edit: локальная громкость музыки
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Audio.Jukebox;
 using Content.Shared.Power;
@@ -57,7 +58,12 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
                 return;
             }
 
-            component.AudioStream = Audio.PlayPvs(jukeboxProto.Path, uid, AudioParams.Default.WithMaxDistance(10f).WithVolume(-6f))?.Entity; // Goobstation - the jukebox doesn't break your ears anymore
+            // Reserve edit: отмечаем поток, чтобы каждый клиент мог регулировать его громкость.
+            var stream = Audio.PlayPvs(jukeboxProto.Path, uid,
+                AudioParams.Default.WithMaxDistance(10f).WithVolume(ReserveJukeboxAudioComponent.PlaybackVolume));
+            component.AudioStream = stream?.Entity;
+            if (stream is { } playing)
+                EnsureComp<ReserveJukeboxAudioComponent>(playing.Entity);
             Dirty(uid, component);
         }
     }
