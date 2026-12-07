@@ -1,5 +1,5 @@
 ent-BaseTranslatorImplanter = имплантер
-    .suffix = Переводчик Tau-Ceti
+    .suffix = Переводчик Тау Кита
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-BasicGalaticCommonTranslatorImplanter = { ent-BaseTranslatorImplanter }
     .suffix = Переводчик { chat-language-Universal-name }

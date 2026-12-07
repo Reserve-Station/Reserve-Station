@@ -1,6 +1,6 @@
 ent-ClothingBackpackSatchelLeatherFilledNavyOfficer = { ent-ClothingBackpackSatchelLeather }
     .desc = { ent-ClothingBackpackSatchelLeather.desc }
-    .suffix = Заполненный, Офицер флота
+    .suffix = Заполненный, Офицер флота, ЦентКом
 ent-ClothingBackpackSatchelLeatherFilledSpecOps = { ent-ClothingBackpackSatchelLeather }
     .desc = { ent-ClothingBackpackSatchelLeather.desc }
     .suffix = Заполненный, Спецназ

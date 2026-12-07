@@ -10,6 +10,7 @@ ent-ClothingShoesBootsMagEmergencyResponseTeam = магнитные сапоги
     .desc = Смотри! ОБР, мы спасены!
 ent-ClothingShoesBootsMagDeathsquad = магнитные сапоги эскадрона смерти
     .desc = Звук, издаваемый этими ботинками, является культовым; это звук ужаса.
+    .suffix = ОБР
 ent-ClothingShoesRealJordans = эйр джорданы
     .desc = Ультрасовременные, официальные, без складок кроссовки Джорданы, которые защищают вас от скольжения при включении.
     .suffix = Магнитные ботинки

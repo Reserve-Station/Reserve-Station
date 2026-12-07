@@ -1,3 +1,3 @@
-ent-SwatLeaderPDA = КПК Лидера ОКГ
+ent-SwatLeaderPDA = КПК лидера ОКГ
     .desc = Пахнет властью.
-    .suffix = Резерв
+    .suffix = Резерв, ОБР
