@@ -10,73 +10,73 @@ ent-WeaponSubmachineGunMP5 = NTCA MP5
 
 # Clothing
 
-ent-ClothingUniformJumpsuitSwat = OCG jumpsuit
+ent-ClothingUniformJumpsuitOCG = OCG jumpsuit
     .desc = Blue markings identify the wearer as OCG. These people arrive at the tensest moment with a full combat load.
     .suffix = OCG
-ent-ClothingUniformJumpskirtSwat = OCG jumpskirt
-    .desc = { ent-ClothingUniformJumpsuitSwat.desc }
+ent-ClothingUniformJumpskirtOCG = OCG jumpskirt
+    .desc = { ent-ClothingUniformJumpsuitOCG.desc }
     .suffix = OCG
-ent-ClothingUniformJumpsuitMedicSwat = OCG medic jumpsuit
+ent-ClothingUniformJumpsuitOCGMedic = OCG medic jumpsuit
     .desc = Blue and light blue. Looks like you've met an OCG medic!
     .suffix = OCG
-ent-ClothingUniformJumpskirtMedicSwat = OCG medic jumpskirt
+ent-ClothingUniformJumpskirtOCGMedic = OCG medic jumpskirt
     .desc = Blue and light blue. Looks like you've met an OCG medic, or is it a nurse after all?
     .suffix = OCG
-ent-ClothingHeadHatBeretLeaderSwat = OCG leader beret
+ent-ClothingHeadHatBeretOCGLeader = OCG leader beret
     .desc = An elite special forces beret that marks veterancy, professionalism and command.
     .suffix = OCG
-ent-ClothingHeadHatBeretMedicSwat = OCG medic beret
+ent-ClothingHeadHatBeretOCGMedic = OCG medic beret
     .desc = A specialized beret that marks an OCG medic.
     .suffix = OCG
-ent-ClothingHeadHelmetHeavySwat = OCG riot helmet
+ent-ClothingHeadHelmetOCG = OCG riot helmet
     .desc = A sturdy, heavy helmet designed specifically for the OCG and used in assault operations. Protects well against blows.
     .suffix = OCG
-ent-ClothingHeadHatHoodBioSwat = OCG bio hood
+ent-ClothingHeadHatHoodBioOCG = OCG bio hood
     .desc = An OCG biohazard hood. So what?
     .suffix = OCG
-ent-ClothingSwatGasMask = OCG gas mask
+ent-ClothingMaskGasOCG = OCG gas mask
     .desc = An elite OCG gas mask, used in special operations that call for huge amounts of tear gas.
     .suffix = OCG
-ent-ClothingHandsGlovesCombatSwat = OCG combat gloves
+ent-ClothingHandsGlovesCombatOCG = OCG combat gloves
     .desc = Upgraded tactical gloves with kevlar inserts. Lets you break faces even better, and keeps your fingers safe from sharp objects.
     .suffix = OCG
-ent-ClothingOuterLightVestSwat = OCG light vest
+ent-ClothingOuterArmorOCGLight = OCG light vest
     .desc = A lightweight tactical vest for the OCG, mostly worn by squad leaders.
     .suffix = OCG, Class 2
-ent-ClothingOuterMediumVestSwat = OCG vest
+ent-ClothingOuterArmorOCG = OCG vest
     .desc = The armored vest worn by almost every OCG operative.
     .suffix = OCG, Class 3
-ent-ClothingOuterHeavyVestSwat = OCG heavy vest
+ent-ClothingOuterArmorOCGHeavy = OCG heavy vest
     .desc = A truly heavy OCG vest that gives significant protection together with head armor. Rated class 4, worn by shield bearers.
     .suffix = OCG, Class 4
-ent-ClothingOuterBioSwat = OCG bio suit
+ent-ClothingOuterBioOCG = OCG bio suit
     .desc = A general-purpose biohazard suit, this one with OCG markings.
     .suffix = OCG
-ent-ClothingShoesSwatBoots = OCG light boots
+ent-ClothingShoesBootsOCG = OCG light boots
     .desc = Light and comfy OCG boots that let you move freely... on the surface, at least. Judging by the blood smears, they often step on someone's face.
     .suffix = OCG
-ent-ClothingBeltSwatWedding = OCG chest rig
+ent-ClothingBeltWebbingOCG = OCG chest rig
     .desc = A one-of-a-kind chest rig made specifically for elite OCG operatives, nicely painted blue.
     .suffix = OCG
-ent-ClothingBeltSwatMedicWedding = OCG medic chest rig
+ent-ClothingBeltWebbingOCGMedic = OCG medic chest rig
     .desc = An enlarged load-bearing belt system for OCG medics.
     .suffix = OCG
-ent-ClothingBackpackSwatSatchel = OCG satchel
+ent-ClothingBackpackSatchelOCG = OCG satchel
     .desc = An OCG operative's satchel, used to carry ammo and personal belongings.
     .suffix = OCG
-ent-ClothingBackpackSwatMedicSatchel = OCG medic satchel
+ent-ClothingBackpackSatchelOCGMedic = OCG medic satchel
     .desc = A handy, ultra-compact OCG medic satchel that fits a sea of medical supplies.
     .suffix = OCG
-ent-ClothingBackpackSwatDuffel = OCG duffel bag
+ent-ClothingBackpackDuffelOCG = OCG duffel bag
     .desc = A very large duffel bag the OCG uses to carry ammo, weapons and gear.
     .suffix = OCG
 
 # Medical
 
-ent-MedkitCombatSwat = OCG combat medkit
+ent-MedkitCombatOCG = OCG combat medkit
     .desc = For combat missions and our lives. Very heavy.
     .suffix = OCG
-ent-MedipenSwat = OCG medipen
+ent-MedipenOCG = OCG medipen
     .desc = A special OCG medipen with omnizine. Heals everything.
     .suffix = OCG
 ent-MedipenBicaridine = bicaridine medipen
@@ -121,70 +121,70 @@ ent-MedipenTricordrazine = tricordrazine medipen
 
 # Filled
 
-ent-ClothingBeltSwatWeddingStandartFilled = { ent-ClothingBeltSwatWedding }
-    .desc = { ent-ClothingBeltSwatWedding.desc }
+ent-ClothingBeltWebbingOCGOperativeFilled = { ent-ClothingBeltWebbingOCG }
+    .desc = { ent-ClothingBeltWebbingOCG.desc }
     .suffix = OCG, Filled, Operative
-ent-ClothingBeltSwatLeaderWeddingFilled = { ent-ClothingBeltSwatWedding }
-    .desc = { ent-ClothingBeltSwatWedding.desc }
+ent-ClothingBeltWebbingOCGLeaderFilled = { ent-ClothingBeltWebbingOCG }
+    .desc = { ent-ClothingBeltWebbingOCG.desc }
     .suffix = OCG, Filled, Leader
-ent-ClothingBeltSwatMedicWeddingFilled = { ent-ClothingBeltSwatMedicWedding }
-    .desc = { ent-ClothingBeltSwatMedicWedding.desc }
+ent-ClothingBeltWebbingOCGMedicFilled = { ent-ClothingBeltWebbingOCGMedic }
+    .desc = { ent-ClothingBeltWebbingOCGMedic.desc }
     .suffix = OCG, Filled, Medic
-ent-ClothingBackpackSwatSatchelStandartFilled = { ent-ClothingBackpackSwatSatchel }
-    .desc = { ent-ClothingBackpackSwatSatchel.desc }
+ent-ClothingBackpackSatchelOCGOperativeFilled = { ent-ClothingBackpackSatchelOCG }
+    .desc = { ent-ClothingBackpackSatchelOCG.desc }
     .suffix = OCG, Filled, Operative
-ent-ClothingBackpackSwatLeaderSatchelFilled = { ent-ClothingBackpackSwatSatchel }
-    .desc = { ent-ClothingBackpackSwatSatchel.desc }
+ent-ClothingBackpackSatchelOCGLeaderFilled = { ent-ClothingBackpackSatchelOCG }
+    .desc = { ent-ClothingBackpackSatchelOCG.desc }
     .suffix = OCG, Filled, Leader
-ent-ClothingBackpackSwatMedicSatchelFilled = { ent-ClothingBackpackSwatMedicSatchel }
-    .desc = { ent-ClothingBackpackSwatMedicSatchel.desc }
+ent-ClothingBackpackSatchelOCGMedicFilled = { ent-ClothingBackpackSatchelOCGMedic }
+    .desc = { ent-ClothingBackpackSatchelOCGMedic.desc }
     .suffix = OCG, Filled, Medic
-ent-ClothingBackpackSwatDuffelStandartFilled = { ent-ClothingBackpackSwatDuffel }
-    .desc = { ent-ClothingBackpackSwatDuffel.desc }
+ent-ClothingBackpackDuffelOCGOperativeFilled = { ent-ClothingBackpackDuffelOCG }
+    .desc = { ent-ClothingBackpackDuffelOCG.desc }
     .suffix = OCG, Filled, Operative
-ent-ClothingBackpackSwatLeaderDuffelFilled = { ent-ClothingBackpackSwatDuffel }
-    .desc = { ent-ClothingBackpackSwatDuffel.desc }
+ent-ClothingBackpackDuffelOCGLeaderFilled = { ent-ClothingBackpackDuffelOCG }
+    .desc = { ent-ClothingBackpackDuffelOCG.desc }
     .suffix = OCG, Filled, Leader
-ent-ClothingBackpackSwatMedicDuffelFilled = { ent-ClothingBackpackSwatDuffel }
-    .desc = { ent-ClothingBackpackSwatDuffel.desc }
+ent-ClothingBackpackDuffelOCGMedicFilled = { ent-ClothingBackpackDuffelOCG }
+    .desc = { ent-ClothingBackpackDuffelOCG.desc }
     .suffix = OCG, Filled, Medic
-ent-MedkitCombatSwatFilled = { ent-MedkitCombatSwat }
-    .desc = { ent-MedkitCombatSwat.desc }
+ent-MedkitCombatOCGFilled = { ent-MedkitCombatOCG }
+    .desc = { ent-MedkitCombatOCG.desc }
     .suffix = OCG, Filled
 
 # ID cards
 
-ent-SwatStandartIDCard = OCG ID card
+ent-OCGOperativeIDCard = OCG ID card
     .desc = { ent-CentcomIDCard.desc }
     .suffix = OCG, Operative
-ent-SwatLeaderIDCard = OCG leader ID card
+ent-OCGLeaderIDCard = OCG leader ID card
     .desc = { ent-CentcomIDCard.desc }
     .suffix = OCG, Leader
-ent-SwatMedicIDCard = OCG medic ID card
+ent-OCGMedicIDCard = OCG medic ID card
     .desc = { ent-CentcomIDCard.desc }
     .suffix = OCG, Medic
 
 # PDAs
 
-ent-SwatStandartPDA = OCG PDA
+ent-OCGOperativePDA = OCG PDA
     .desc = Smells like beatings.
     .suffix = OCG, Operative
-ent-SwatLeaderPDA = OCG leader PDA
+ent-OCGLeaderPDA = OCG leader PDA
     .desc = Smells like power.
     .suffix = OCG, Leader
-ent-SwatMedicPDA = OCG medic PDA
+ent-OCGMedicPDA = OCG medic PDA
     .desc = Smells like a hospital.
     .suffix = OCG, Medic
 
 # Ghost roles
 
-ent-RandomHumanoidSpawnerSwatStandart = OCG operative
+ent-RandomHumanoidSpawnerOCGOperative = OCG operative
     .desc = Spawns a random humanoid OCG operative.
     .suffix = OCG, Ghost Role, Admeme
-ent-RandomHumanoidSpawnerSwatLeader = OCG leader
+ent-RandomHumanoidSpawnerOCGLeader = OCG leader
     .desc = Spawns a random humanoid OCG leader.
     .suffix = OCG, Ghost Role, Admeme
-ent-RandomHumanoidSpawnerSwatMedic = OCG medic
+ent-RandomHumanoidSpawnerOCGMedic = OCG medic
     .desc = Spawns a random humanoid OCG medic.
     .suffix = OCG, Ghost Role, Admeme
 
