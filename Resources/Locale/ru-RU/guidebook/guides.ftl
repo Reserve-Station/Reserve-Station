@@ -125,6 +125,7 @@ guide-entry-breakfast-recipes = Завтраки
 guide-entry-moth-recipes = Еда для нианов
 guide-entry-pasta-recipes = Паста & Лапша
 guide-entry-dessert-recipes = Выпечка & Десерты
+guide-entry-donut-recipes = Пончики
 guide-entry-soup-recipes = Супы & Рагу
 guide-entry-pie-recipes = Пироги & Тарты
 guide-entry-barsandcookies-recipes = Батончики & Печенье
