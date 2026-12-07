@@ -1,0 +1,142 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Foods ruined by the microwave
+
+# Frozen desserts melt
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSandwich
+  name: melted ice-cream sandwich recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSandwich: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSandwichStrawberry
+  name: melted strawberry ice-cream sandwich recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSandwichStrawberry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedFreezy
+  name: melted space freezy recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenFreezy: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSundae
+  name: melted ice-cream sundae recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSundae: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedCornuto
+  name: melted cornuto recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenCornuto: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedPopsicleOrange
+  name: melted orange creamsicle recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenPopsicleOrange: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedPopsicleBerry
+  name: melted berry creamsicle recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenPopsicleBerry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedPopsicleJumbo
+  name: melted jumbo ice-cream recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenPopsicleJumbo: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeBase
+  name: melted sweet snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeBase: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowcone
+  name: melted flavorless snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowcone: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeBerry
+  name: melted berry snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeBerry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeFruit
+  name: melted fruit salad snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeFruit: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeClown
+  name: melted clowncone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeClown: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeMime
+  name: melted mime snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeMime: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeltedSnowconeRainbow
+  name: melted rainbow snowcone recipe
+  result: FoodBadRecipe
+  time: 5
+  group: Secret
+  solids:
+    FoodFrozenSnowconeRainbow: 1
+
+# endregion

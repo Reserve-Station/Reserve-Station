@@ -1,0 +1,988 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Recipes for existing food that had no way to be made
+
+# Donuts
+
+- type: microwaveMealRecipe
+  id: RecipeDonutPlain
+  name: plain donut recipe
+  result: FoodDonutPlain
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutChocolate
+  name: chocolate donut recipe
+  result: FoodDonutChocolate
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    CocoaPowder: 5
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutMatcha
+  name: matcha donut recipe
+  result: FoodDonut
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    TeaPowder: 5
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutPink
+  name: pink donut recipe
+  result: FoodDonutPink
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    JuiceBerry: 5
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutApple
+  name: apple donut recipe
+  result: FoodDonutApple
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodAppleSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeDonutBluePumpkin
+  name: blue pumpkin donut recipe
+  result: FoodDonutBluePumpkin
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodBluePumpkinSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeDonutBungo
+  name: bungo donut recipe
+  result: FoodDonutBungo
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodBungo: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutCaramel
+  name: caramel donut recipe
+  result: FoodDonutCaramel
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 10
+    Cream: 5
+  solids:
+    FoodDoughRope: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutSpaceman
+  name: spaceman's donut recipe
+  result: FoodDonutSpaceman
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodSpacemansTrumpet: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutSweetpea
+  name: sweet pea donut recipe
+  result: FoodDonutSweetpea
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodPeaPod: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutHomer
+  name: donut recipe
+  result: FoodDonutHomer
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    JuiceBerry: 5
+  solids:
+    FoodDoughRope: 1
+    FoodSnackCnDs: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutChaos
+  name: chaos donut recipe
+  result: FoodDonutChaos
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodAnomalyBerry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutPoison
+  name: pink donut recipe
+  result: FoodDonutPoison
+  time: 10
+  group: Secret
+  reagents:
+    Oil: 5
+    Sugar: 5
+    JuiceBerry: 5
+  solids:
+    FoodDoughRope: 1
+    FoodFlyAmanita: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutMeat
+  name: meat donut recipe
+  result: FoodDonutMeat
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughRope: 1
+    FoodMeat: 1
+
+# Jelly donuts
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyPlain
+  name: plain jelly-donut recipe
+  result: FoodDonutJellyPlain
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBerries: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyPink
+  name: pink jelly-donut recipe
+  result: FoodDonutJellyPink
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    JuiceBerry: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBerries: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyHomer
+  name: jelly-donut recipe
+  result: FoodDonutJellyHomer
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    JuiceBerry: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBerries: 1
+    FoodSnackCnDs: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyMatcha
+  name: matcha jelly-donut recipe
+  result: FoodDonutJelly
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    TeaPowder: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBerries: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyChocolate
+  name: chocolate jelly-donut recipe
+  result: FoodDonutJellyChocolate
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+    CocoaPowder: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodSnackChocolateBar: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyCaramel
+  name: caramel jelly-donut recipe
+  result: FoodDonutJellyCaramel
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 10
+    Cream: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellySpaceman
+  name: spaceman's jelly-donut recipe
+  result: FoodDonutJellySpaceman
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodSpacemansTrumpet: 1
+    FoodBerries: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellySweetpea
+  name: sweet pea jelly-donut recipe
+  result: FoodDonutJellySweetpea
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodPeaPod: 1
+    FoodBerries: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyScurret
+  name: scurret jelly-donut recipe
+  result: FoodDonutJellyScurret
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodCherry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyApple
+  name: apple jelly-donut recipe
+  result: FoodDonutJellyApple
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodAppleSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyBluePumpkin
+  name: blue pumpkin jelly-donut recipe
+  result: FoodDonutJellyBluePumpkin
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBluePumpkinSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeDonutJellyBungo
+  name: bungo jelly-donut recipe
+  result: FoodDonutJellyBungo
+  time: 10
+  group: Donut
+  reagents:
+    Oil: 5
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodBungo: 1
+
+# Cakes
+
+- type: microwaveMealRecipe
+  id: RecipeVanillaCake
+  name: vanilla cake recipe
+  result: FoodCakeVanilla
+  time: 5
+  group: Cake
+  reagents:
+    Cream: 5
+    Sugar: 15
+  solids:
+    FoodCakePlain: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSpacemanCake
+  name: spaceman's cake recipe
+  result: FoodCakeSpaceman
+  time: 5
+  group: Cake
+  solids:
+    FoodCakePlain: 1
+    FoodSpacemansTrumpet: 2
+
+- type: microwaveMealRecipe
+  id: RecipeChristmasCake
+  name: christmas cake recipe
+  result: FoodCakeChristmas
+  time: 5
+  group: Cake
+  reagents:
+    Rum: 5
+  solids:
+    FoodCakePlain: 1
+    FoodSnackRaisins: 1
+    FoodCherry: 2
+
+# Breads & buns
+
+- type: microwaveMealRecipe
+  id: RecipeVolcanicBread
+  name: volcanic loaf recipe
+  result: FoodBreadVolcanic
+  time: 15
+  group: Breads
+  reagents:
+    Charcoal: 10
+  solids:
+    FoodDough: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHoneyBun
+  name: honey bun recipe
+  result: FoodBakedBunHoney
+  time: 10
+  group: Breads
+  reagents:
+    Syrup: 5
+  solids:
+    FoodDoughSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHotCrossBun
+  name: hotcross bun recipe
+  result: FoodBakedBunHotX
+  time: 10
+  group: Breads
+  reagents:
+    Sugar: 5
+    Milk: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodSnackRaisins: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeatBun
+  name: meat bun recipe
+  result: FoodBakedBunMeat
+  time: 10
+  group: Breads
+  reagents:
+    Water: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatCutlet: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMuffinBluecherry
+  name: bluecherry muffin recipe
+  result: FoodBakedMuffinBluecherry
+  time: 15
+  group: Dessert
+  reagents:
+    Sugar: 10
+  solids:
+    FoodPlateMuffinTin: 1
+    FoodDoughSlice: 1
+    FoodBerries: 1
+    FoodCherry: 1
+
+- type: microwaveMealRecipe
+  id: RecipePoppyPretzel
+  name: poppy pretzel recipe
+  result: FoodBakedPretzel
+  time: 10
+  group: Breads
+  reagents:
+    TableSalt: 5
+  solids:
+    FoodDoughRope: 1
+    PoppySeeds: 1
+
+- type: microwaveMealRecipe
+  id: RecipeRoffleWaffles
+  name: roffle waffles recipe
+  result: FoodBakedWaffleRoffle
+  time: 10
+  group: Breakfast
+  reagents:
+    Flour: 5
+    Milk: 5
+    Egg: 6
+    SodaWater: 5
+  solids:
+    FoodLaughinPeaPod: 1
+
+# Pizza & pastry
+
+- type: microwaveMealRecipe
+  id: RecipeMoldyPizzaSlice
+  name: slice of moldy pizza recipe
+  result: FoodPizzaMoldySlice
+  time: 5
+  group: Secret
+  solids:
+    FoodPizzaMargheritaSlice: 1
+    FoodFlyAmanita: 1
+
+- type: microwaveMealRecipe
+  id: RecipePlainPizza
+  name: plain pizza recipe
+  result: FoodDoughPizzaBaked
+  time: 30
+  group: Pizza
+  solids:
+    FoodDoughFlat: 1
+
+- type: microwaveMealRecipe
+  id: RecipePastryBase
+  name: pastry base recipe
+  result: FoodDoughPastryBase
+  time: 10
+  group: Ingredients
+  solids:
+    FoodDoughPastryBaseRaw: 1
+
+# Raw pastry base is mixed in a beaker, like dough
+
+- type: reaction
+  id: CreatePastryBaseRaw
+  impact: Low
+  quantized: true
+  conserveEnergy: false
+  reactants:
+    Flour:
+      amount: 10
+    Butter:
+      amount: 5
+    Sugar:
+      amount: 5
+  effects:
+    - !type:SpawnEntity
+      entity: FoodDoughPastryBaseRaw
+
+# Eggs & meals
+
+- type: microwaveMealRecipe
+  id: RecipeBoiledEgg
+  name: boiled egg recipe
+  result: FoodEggBoiled
+  time: 10
+  group: Breakfast
+  reagents:
+    Water: 10
+  solids:
+    FoodEgg: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFriedEgg
+  name: fried egg recipe
+  result: FoodMealFriedegg
+  time: 5
+  group: Breakfast
+  reagents:
+    Egg: 6
+    Oil: 5
+    TableSalt: 1
+    Blackpepper: 1
+
+- type: microwaveMealRecipe
+  id: RecipeOmelette
+  name: cheese omelette recipe
+  result: FoodMealOmelette
+  time: 10
+  group: Breakfast
+  reagents:
+    Egg: 12
+    Milk: 5
+  solids:
+    FoodCheeseSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeEggsBenedict
+  name: eggs benedict recipe
+  result: FoodMealEggsbenedict
+  time: 10
+  group: Breakfast
+  reagents:
+    Egg: 6
+    JuiceLemon: 2
+  solids:
+    FoodBreadPlainSlice: 1
+    FoodMeatBaconCooked: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFiletMigrawr
+  name: filet migrawr recipe
+  result: FoodMealBearsteak
+  time: 10
+  group: Savory
+  reagents:
+    Absinthe: 5
+  solids:
+    FoodMeatBearCooked: 1
+
+- type: microwaveMealRecipe
+  id: RecipeEggplantParm
+  name: eggplant parmigiana recipe
+  result: FoodMealEggplantParm
+  time: 15
+  group: Savory
+  solids:
+    FoodEggplantSlice: 4
+    FoodCheeseSlice: 2
+    FoodTomatoSlice: 3
+
+- type: microwaveMealRecipe
+  id: RecipeMemoryLeek
+  name: memory leek recipe
+  result: FoodMealMemoryleek
+  time: 10
+  group: Savory
+  solids:
+    FoodOnion: 1
+    FoodGarlic: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMint
+  name: mint recipe
+  result: FoodMealMint
+  time: 5
+  group: Dessert
+  reagents:
+    Sugar: 5
+    FrostOil: 2
+
+- type: microwaveMealRecipe
+  id: RecipePotatoYaki
+  name: yaki imo recipe
+  result: FoodMealPotatoYaki
+  time: 15
+  group: Savory
+  reagents:
+    Sugar: 5
+  solids:
+    FoodPotato: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSoftTaco
+  name: soft taco recipe
+  result: FoodMealSoftTaco
+  time: 10
+  group: Fastfood
+  solids:
+    FoodDoughTortillaFlat: 1
+    FoodMeatCutlet: 1
+    FoodCheeseSlice: 1
+    FoodTomatoSlice: 1
+
+# Meat
+
+- type: microwaveMealRecipe
+  id: RecipeFriedChicken
+  name: fried chicken recipe
+  result: FoodMeatChickenFried
+  time: 10
+  group: Savory
+  reagents:
+    Flour: 5
+    Oil: 5
+  solids:
+    FoodMeatChicken: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMysteryFriedChicken
+  name: mystery fried chicken recipe
+  result: FoodMeatChickenFriedVox
+  time: 10
+  group: Secret
+  reagents:
+    Flour: 5
+    Oil: 5
+  solids:
+    FoodMeatRat: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSalami
+  name: salami recipe
+  result: FoodMeatSalami
+  time: 10
+  group: Ingredients
+  reagents:
+    TableSalt: 5
+    Enzyme: 5
+  solids:
+    FoodMeatSausage: 2
+
+- type: microwaveMealRecipe
+  id: RecipeBoiledSpiderLeg
+  name: boiled spider leg recipe
+  result: FoodMeatSpiderlegCooked
+  time: 5
+  group: Savory
+  reagents:
+    Water: 10
+  solids:
+    FoodMeatSpiderLeg: 1
+
+# Noodles & soups
+
+- type: microwaveMealRecipe
+  id: RecipeSpesslaw
+  name: spesslaw recipe
+  result: FoodNoodlesSpesslaw
+  time: 10
+  group: Pasta
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodMeatMeatballCooked: 2
+
+- type: microwaveMealRecipe
+  id: RecipeLibertyDuff
+  name: space liberty duff recipe
+  result: FoodJellyDuff
+  time: 10
+  group: Dessert
+  reagents:
+    Water: 5
+    Vodka: 5
+  solids:
+    FoodBowlBig: 1
+    FoodLingzhi: 2
+
+- type: microwaveMealRecipe
+  id: RecipeBeetSoup
+  name: beet soup recipe
+  result: FoodSoupBeet
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodCabbageSlice: 2
+    FoodPotatoSlice: 2
+    FoodCarrotSlice: 2
+    FoodOnionSlice: 2
+
+- type: microwaveMealRecipe
+  id: RecipeRedBeetSoup
+  name: red beet soup recipe
+  result: FoodSoupBeetRed
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodCabbageSlice: 2
+    FoodPotatoSlice: 2
+    FoodCarrotSlice: 2
+    FoodOnionSlice: 2
+    FoodBloodTomatoSlice: 3
+
+- type: microwaveMealRecipe
+  id: RecipeSlimeSoup
+  name: slime soup recipe
+  result: FoodSoupSlime
+  time: 10
+  group: Soup
+  reagents:
+    Slime: 10
+    Water: 5
+  solids:
+    FoodBowlBig: 1
+
+# Frozen desserts
+# Snowcones need a paper cone and popsicles need a stick - see _Reserve/Recipes/Crafting/frozen_dessert_trash.yml
+
+- type: microwaveMealRecipe
+  id: RecipeIceCreamSandwich
+  name: ice-cream sandwich recipe
+  result: FoodFrozenSandwich
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+  solids:
+    FoodBakedCookie: 2
+
+- type: microwaveMealRecipe
+  id: RecipeIceCreamSandwichStrawberry
+  name: strawberry ice-cream sandwich recipe
+  result: FoodFrozenSandwichStrawberry
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+    JuiceBerry: 5
+  solids:
+    FoodBakedCookie: 2
+
+- type: microwaveMealRecipe
+  id: RecipeSpaceFreezy
+  name: space freezy recipe
+  result: FoodFrozenFreezy
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+    Sugar: 5
+    Nitrogen: 5
+
+- type: microwaveMealRecipe
+  id: RecipeSundae
+  name: ice-cream sundae recipe
+  result: FoodFrozenSundae
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+    Cream: 5
+  solids:
+    FoodCherry: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCornuto
+  name: cornuto recipe
+  result: FoodFrozenCornuto
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+    CocoaPowder: 5
+  solids:
+    FoodSnackPistachios: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCreamsicleOrange
+  name: orange creamsicle recipe
+  result: FoodFrozenPopsicleOrange
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 5
+    JuiceOrange: 10
+  solids:
+    FoodFrozenPopsicleTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCreamsicleBerry
+  name: berry creamsicle recipe
+  result: FoodFrozenPopsicleBerry
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 5
+    JuiceBerry: 10
+  solids:
+    FoodFrozenPopsicleTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeJumboIceCream
+  name: jumbo ice-cream recipe
+  result: FoodFrozenPopsicleJumbo
+  time: 5
+  group: Dessert
+  reagents:
+    IceCream: 10
+  solids:
+    FoodSnackChocolateBar: 1
+    FoodFrozenPopsicleTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowcone
+  name: flavorless snowcone recipe
+  result: FoodFrozenSnowcone
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeSweet
+  name: sweet snowcone recipe
+  result: FoodFrozenSnowconeBase
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    Sugar: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeBerry
+  name: berry snowcone recipe
+  result: FoodFrozenSnowconeBerry
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    JuiceBerry: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeFruit
+  name: fruit salad snowcone recipe
+  result: FoodFrozenSnowconeFruit
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    TripleCitrus: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeClown
+  name: clowncone recipe
+  result: FoodFrozenSnowconeClown
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    Laughter: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeMime
+  name: mime snowcone recipe
+  result: FoodFrozenSnowconeMime
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    Nothing: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSnowconeRainbow
+  name: rainbow snowcone recipe
+  result: FoodFrozenSnowconeRainbow
+  time: 5
+  group: Dessert
+  reagents:
+    Ice: 10
+    JuiceBerry: 5
+    JuiceOrange: 5
+    JuiceLime: 5
+  solids:
+    FoodFrozenSnowconeTrash: 1
+
+# Mothroach burgers
+
+- type: microwaveMealRecipe
+  id: RecipeMothroachBurgerMustard
+  name: mothroachburger recipe
+  result: FoodBurgerMustard
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    MobMothroachMustard: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMothroachBurgerLeopard
+  name: mothroachburger recipe
+  result: FoodBurgerleopard
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    MobMothroachLeopard: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMothroachBurgerLunar
+  name: mothroachburger recipe
+  result: FoodBurgerlunar
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    MobMothroachLunar: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMothroachBurgerCecropia
+  name: mothroachburger recipe
+  result: FoodBurgerCecropia
+  time: 10
+  group: Burger
+  solids:
+    FoodBreadBun: 1
+    MobMothroachCecropia: 1
+
+# endregion
