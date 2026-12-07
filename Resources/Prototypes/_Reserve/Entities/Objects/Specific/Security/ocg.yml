@@ -13,14 +13,14 @@
   id: WeaponSubmachineGunMP5
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/mp5.rsi
+    sprite: _Reserve/OCG/mp5.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
-    sprite: _Reserve/OMON/mp5.rsi
+    sprite: _Reserve/OCG/mp5.rsi
   - type: Gun
     minAngle: 2
     maxAngle: 6
@@ -66,9 +66,9 @@
   id: ClothingUniformJumpsuitSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swat.rsi
+    sprite: _Reserve/OCG/swat.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swat.rsi
+    sprite: _Reserve/OCG/swat.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -82,9 +82,9 @@
   id: ClothingUniformJumpskirtSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatj.rsi
+    sprite: _Reserve/OCG/swatj.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatj.rsi
+    sprite: _Reserve/OCG/swatj.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -98,9 +98,9 @@
   id: ClothingUniformJumpsuitMedicSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatmedicjumpsuit.rsi
+    sprite: _Reserve/OCG/swatmedicjumpsuit.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatmedicjumpsuit.rsi
+    sprite: _Reserve/OCG/swatmedicjumpsuit.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -114,9 +114,9 @@
   id: ClothingUniformJumpskirtMedicSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatmedicjumpskirt.rsi
+    sprite: _Reserve/OCG/swatmedicjumpskirt.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatmedicjumpskirt.rsi
+    sprite: _Reserve/OCG/swatmedicjumpskirt.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -132,27 +132,27 @@
   id: ClothingHeadHatBeretLeaderSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatleaderberet.rsi
+    sprite: _Reserve/OCG/swatleaderberet.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatleaderberet.rsi
+    sprite: _Reserve/OCG/swatleaderberet.rsi
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretMedicSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatmedicberet.rsi
+    sprite: _Reserve/OCG/swatmedicberet.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatmedicberet.rsi
+    sprite: _Reserve/OCG/swatmedicberet.rsi
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHelmetHeavySwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swathelmet.rsi
+    sprite: _Reserve/OCG/swathelmet.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swathelmet.rsi
+    sprite: _Reserve/OCG/swathelmet.rsi
   - type: IngestionBlocker
   - type: ExplosionResistance
     damageCoefficient: 0.8
@@ -169,9 +169,9 @@
   id: ClothingHeadHatHoodBioSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatbiohood.rsi
+    sprite: _Reserve/OCG/swatbiohood.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatbiohood.rsi
+    sprite: _Reserve/OCG/swatbiohood.rsi
   - type: Tag
     tags:
     - HidesHair
@@ -191,9 +191,9 @@
   id: ClothingSwatGasMask
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatgasmask.rsi
+    sprite: _Reserve/OCG/swatgasmask.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatgasmask.rsi
+    sprite: _Reserve/OCG/swatgasmask.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -214,9 +214,9 @@
   id: ClothingHandsGlovesCombatSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatcombatgloves.rsi
+    sprite: _Reserve/OCG/swatcombatgloves.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatcombatgloves.rsi
+    sprite: _Reserve/OCG/swatcombatgloves.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -246,9 +246,9 @@
   id: ClothingOuterLightVestSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Vests/swatlightvest.rsi
+    sprite: _Reserve/OCG/Vests/swatlightvest.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/Vests/swatlightvest.rsi
+    sprite: _Reserve/OCG/Vests/swatlightvest.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -264,9 +264,9 @@
   id: ClothingOuterMediumVestSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Vests/swatmediumvest.rsi
+    sprite: _Reserve/OCG/Vests/swatmediumvest.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/Vests/swatmediumvest.rsi
+    sprite: _Reserve/OCG/Vests/swatmediumvest.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -285,9 +285,9 @@
   id: ClothingOuterHeavyVestSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Vests/swatheavyvest.rsi
+    sprite: _Reserve/OCG/Vests/swatheavyvest.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/Vests/swatheavyvest.rsi
+    sprite: _Reserve/OCG/Vests/swatheavyvest.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -305,9 +305,9 @@
   id: ClothingOuterBioSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatbio.rsi
+    sprite: _Reserve/OCG/swatbio.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatbio.rsi
+    sprite: _Reserve/OCG/swatbio.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -326,9 +326,9 @@
   id: ClothingShoesSwatBoots
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatboots.rsi
+    sprite: _Reserve/OCG/swatboots.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatboots.rsi
+    sprite: _Reserve/OCG/swatboots.rsi
   - type: ClothingSpeedModifier
     walkModifier: 1.05
     sprintModifier: 1.05
@@ -340,9 +340,9 @@
   id: ClothingBeltSwatWedding
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatwedding.rsi
+    sprite: _Reserve/OCG/swatwedding.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatwedding.rsi
+    sprite: _Reserve/OCG/swatwedding.rsi
   - type: Storage
     maxItemSize: Huge
     grid:
@@ -353,9 +353,9 @@
   id: ClothingBeltSwatMedicWedding
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatmedicwedding.rsi
+    sprite: _Reserve/OCG/swatmedicwedding.rsi
   - type: Clothing
-    sprite: _Reserve/OMON/swatmedicwedding.rsi
+    sprite: _Reserve/OCG/swatmedicwedding.rsi
   - type: Storage
     maxItemSize: Huge
     grid:
@@ -368,7 +368,7 @@
   id: ClothingBackpackSwatSatchel
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatsatchelbag.rsi
+    sprite: _Reserve/OCG/swatsatchelbag.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -380,7 +380,7 @@
   id: ClothingBackpackSwatMedicSatchel
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatmedicsatchelbag.rsi
+    sprite: _Reserve/OCG/swatmedicsatchelbag.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -392,7 +392,7 @@
   id: ClothingBackpackSwatDuffel
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/swatduffelbag.rsi
+    sprite: _Reserve/OCG/swatduffelbag.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -424,7 +424,7 @@
   id: MedipenSwat
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenSpecial
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -447,7 +447,7 @@
   id: MedipenBicaridine
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenBicaridine
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -470,7 +470,7 @@
   id: MedipenDermaline
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenDermaline
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -493,7 +493,7 @@
   id: MedipenDexalinePlus
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenDexalinPlus
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -516,7 +516,7 @@
   id: MedipenDifengidramin
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenDifengidramin
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -539,7 +539,7 @@
   id: MedipenDylovene
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenDylovene
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -562,7 +562,7 @@
   id: MedipenEphedrine
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenEphedrine
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -585,7 +585,7 @@
   id: MedipenEpinephrine
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenEpinephrine
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -608,7 +608,7 @@
   id: MedipenInaprovaline
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenInaprovaline
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -631,7 +631,7 @@
   id: MedipenKelotane
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenKelotane
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -654,7 +654,7 @@
   id: MedipenStimulants
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenLightStimpack
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -677,7 +677,7 @@
   id: MedipenSigynate
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenSigynate
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -700,7 +700,7 @@
   id: MedipenTranexamicAcid
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenTranexamicAcid
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -723,7 +723,7 @@
   id: MedipenTricordrazine
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/medipen.rsi
+    sprite: _Reserve/OCG/medipen.rsi
     layers:
     - state: medipenTricordrazine
       map: ["enum.SolutionContainerLayers.Fill"]
@@ -1137,7 +1137,7 @@
   id: RandomHumanoidSpawnerSwatStandart
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Markers/jobs.rsi
+    sprite: _Reserve/OCG/Markers/jobs.rsi
     state: SwatStandart
   - type: RandomMetadata
     nameSegments:
@@ -1177,7 +1177,7 @@
   id: RandomHumanoidSpawnerSwatLeader
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Markers/jobs.rsi
+    sprite: _Reserve/OCG/Markers/jobs.rsi
     state: SwatLeader
   - type: RandomMetadata
     nameSegments:
@@ -1226,7 +1226,7 @@
   id: RandomHumanoidSpawnerSwatMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OMON/Markers/jobs.rsi
+    sprite: _Reserve/OCG/Markers/jobs.rsi
     state: SwatMedic
   - type: RandomMetadata
     nameSegments:
