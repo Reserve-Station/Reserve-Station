@@ -1154,6 +1154,8 @@
   - Diona
   - Dwarf
   - SlimePerson
+  - Vox
+  - Plasmaman
   components:
   - type: GhostRole
     name: ghost-role-information-ocg-operative-name
@@ -1195,6 +1197,7 @@
   - Dwarf
   - SlimePerson
   - Vox
+  - Plasmaman
   - Arachnid
   - Tajaran
   - Oni
@@ -1243,6 +1246,8 @@
   - Diona
   - Dwarf
   - SlimePerson
+  - Vox
+  - Plasmaman
   components:
   - type: GhostRole
     name: ghost-role-information-ocg-medic-name
