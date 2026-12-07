@@ -46,6 +46,8 @@ guide-entry-rules-reserve9 = ERP
 guide-entry-rules-reserve10 = Нечестная игра
 guide-entry-reverse-engineering = Обратная инженерия
 
+guide-entry-orchid-garden = Сад Орхидей
+
 # Service / jobs
 guide-entry-entertainment = Клоун, мим, музыкант
 guide-entry-mass-media = СМИ: новости и радио
