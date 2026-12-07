@@ -1,0 +1,801 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Vox Raiders
+#
+# A team of vox thieves that raid the station to extract valuables. Ported from Corvax Next.
+# The antag itself is disabled: its roles, objectives and gear are kept commented out below.
+# Code: Content.Server/_Reserve/VoxRaiders.
+
+# region Antag
+
+#- type: antag
+#  id: VoxRaidersCommander
+#  name: roles-antag-vox-raiders-commander-name
+#  antagonist: true
+#  setPreference: true
+#  objective: roles-antag-vox-raiders-commander-objective
+#  requirements:
+#  - !type:OverallPlaytimeRequirement
+#    time: 108000
+#  - !type:DepartmentTimeRequirement
+#    department: Security
+#    time: 54000
+#
+#- type: antag
+#  id: VoxRaiders
+#  name: roles-antag-vox-raiders-operative-name
+#  antagonist: true
+#  setPreference: true
+#  objective: roles-antag-vox-raiders-operative-objective
+#  requirements:
+#  - !type:OverallPlaytimeRequirement
+#    time: 54000
+#  - !type:DepartmentTimeRequirement
+#    department: Security
+#    time: 18000
+#
+#- type: startingGear
+#  id: VoxRaidersOperativeGear
+#  equipment:
+#    jumpsuit: ClothingUniformJumpsuitTacticool
+#    back: ClothingBackpackSyndicate #Reserve edit
+#    shoes: ClothingShoesBootsMagSyndie
+#    belt: ClothingBeltMilitaryWebbing
+#    ears: ClothingHeadsetAltVoxRaiders
+#    gloves: ClothingHandsGlovesCombat
+#    id: AgentIDCard
+#    mask: ClothingMaskGasVoxRaiders
+#    pocket1: DoubleEmergencyNitrogenTankFilled
+#    pocket2: EnergySpike
+#
+#- type: startingGear
+#  parent: VoxRaidersOperativeGear
+#  id: VoxRaidersCommanderGear
+#  equipment:
+#    pocket2: EnergySwordDouble
+
+#- type: entity
+#  parent: BaseMindRoleAntag
+#  id: MindRoleVoxRaiders
+#  name: Vox Raider Role
+#  components:
+#  - type: MindRole
+#    roleType: TeamAntagonist
+#    exclusiveAntag: true
+#    antagPrototype: VoxRaiders
+#  - type: VoxRaidersRole
+#
+#- type: entity
+#  parent: MindRoleVoxRaiders
+#  id: MindRoleVoxRaidersCommander
+#  name: Vox Raiders Commander Role
+#  components:
+#  - type: MindRole
+#    antagPrototype: VoxRaidersCommander
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointVoxRaidersCommander
+  components:
+  - type: GhostRole
+    name: roles-antag-vox-raiders-commander-name
+    description: roles-antag-vox-raiders-commander-objective
+    rules: ghost-role-information-rules-default-team-antagonist
+    mindRoles: [ MindRoleGhostRoleTeamAntagonist ]
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Structures/Wallmounts/signs.rsi
+      state: radiation
+
+- type: entity
+  categories: [ HideSpawnMenu, Spawner ]
+  parent: BaseAntagSpawner
+  id: SpawnPointVoxRaidersOperative
+  components:
+  - type: GhostRole
+    name: roles-antag-vox-raiders-operative-name
+    description: roles-antag-vox-raiders-operative-objective
+    rules: ghost-role-information-rules-default-team-antagonist
+    mindRoles: [ MindRoleGhostRoleTeamAntagonist ]
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Structures/Wallmounts/signs.rsi
+      state: radiation
+
+# endregion Antag
+
+# region Objectives
+
+#- type: entity
+#  abstract: true
+#  parent: BaseObjective
+#  id: BaseVoxRaidersObjective
+#  components:
+#  - type: Objective
+#    issuer: objective-issuer-unknown
+#    difficulty: 1
+#  - type: RoleRequirement
+#    roles:
+#    - VoxRaidersRole
+#
+#- type: entity
+#  parent: [ BaseVoxRaidersObjective, BaseSurviveObjective ]
+#  id: VoxRaidersSurviveObjective
+#  name: Survive.
+#  description: All of you must survive.
+#  components:
+#  - type: Objective
+#    icon:
+#      sprite: Structures/Furniture/chairs.rsi
+#      state: shuttle
+#
+#- type: entity
+#  parent: BaseVoxRaidersObjective
+#  id: CaptainGunExtractObjective
+#  components:
+#  - type: ExtractCondition
+#    stealGroup: WeaponAntiqueLaser
+#
+#- type: entity
+#  parent: BaseVoxRaidersObjective
+#  id: HandTeleporterExtractObjective
+#  components:
+#  - type: ExtractCondition
+#    stealGroup: HandTeleporter
+
+- type: weightedRandom
+  id: VoxRaidersObjectiveGroups
+  weights:
+    CaptainGunExtractObjective: 1
+    HandTeleporterExtractObjective: 1
+
+# endregion Objectives
+
+# region Radio
+
+- type: radioChannel
+  id: VoxRaiders
+  name: chat-radio-vox-raiders
+  keycode: 'в'
+  frequency: 1219
+  color: "#6900d8"
+  longRange: true
+
+- type: entity
+  parent: BaseItem
+  id: EncryptionKeyVoxRaiders
+  name: raider encryption key
+  description: An encryption key used by raiders.
+  components:
+  - type: EncryptionKey
+    channels:
+    - VoxRaiders
+    defaultChannel: VoxRaiders
+  - type: Item
+    sprite: _Reserve/VoxRaiders/Objects/Devices/encryption_keys.rsi
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Objects/Devices/encryption_keys.rsi
+    layers:
+    - state: crypt_vox
+    - state: label
+
+#- type: entity
+#  parent: ClothingHeadsetAlt
+#  id: ClothingHeadsetAltVoxRaiders
+#  name: raider headset
+#  components:
+#  - type: EncryptionKeyHolder
+#    keySlots: 7
+#  - type: ContainerFill
+#    containers:
+#      key_slots:
+#      - EncryptionKeyVoxRaiders
+#      - EncryptionKeyCommon
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Ears/Headsets/vox_raiders.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Ears/Headsets/vox_raiders.rsi
+
+# endregion Radio
+
+# region Clothing
+
+#- type: entity
+#  parent: ClothingMaskGas
+#  id: ClothingMaskGasVoxRaiders
+#  name: raider mask
+#  description: Comfortable black mask... for vox beaks.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Mask/vox.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Mask/vox.rsi
+#  - type: FlashImmunity
+#  - type: EyeProtection
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.95
+#        Slash: 0.95
+#        Piercing: 0.95
+#        Heat: 0.95
+
+# Hardsuits
+
+# Reserve edit - Vox hueta no more
+#- type: entity
+#  parent: ClothingOuterHardsuitBase
+#  id: ClothingOuterHardsuitVoxRaidersCombat
+#  name: combat raider hardsuit
+#  description: Strange blue clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_combat.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_combat.rsi
+#  - type: Item
+#    size: Huge
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: ExplosionResistance
+#    damageCoefficient: 0.5
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.3
+#        Slash: 0.3
+#        Piercing: 0.3
+#        Heat: 0.2
+#  - type: ClothingSpeedModifier
+#    walkModifier: 1.2
+#    sprintModifier: 1.2
+#  - type: ToggleableClothing
+#    clothingPrototypes:
+#      head: ClothingHeadHelmetHardsuitVoxRaidersCombat
+#  - type: Tag
+#    tags:
+#    - Hardsuit
+#
+#- type: entity
+#  parent: ClothingOuterHardsuitBase
+#  id: ClothingOuterHardsuitVoxRaidersEngineer
+#  name: engineer raider hardsuit
+#  description: Strange orange clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_engineer.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_engineer.rsi
+#  - type: Item
+#    size: Huge
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: ExplosionResistance
+#    damageCoefficient: 0.5
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.4
+#        Slash: 0.4
+#        Piercing: 0.4
+#        Heat: 0.5
+#        Radiation: 0.5
+#        Caustic: 0.5
+#  - type: ClothingSpeedModifier
+#    walkModifier: 1.2
+#    sprintModifier: 1.2
+#  - type: ToggleableClothing
+#    clothingPrototypes:
+#      head: ClothingHeadHelmetHardsuitVoxRaidersEngineer
+#  - type: Tag
+#    tags:
+#    - Hardsuit
+#
+#- type: entity
+#  parent: ClothingOuterHardsuitBase
+#  id: ClothingOuterHardsuitVoxRaidersMedical
+#  name: medical raider hardsuit
+#  description: Strange green clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_medical.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_medical.rsi
+#  - type: Item
+#    size: Huge
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: ExplosionResistance
+#    damageCoefficient: 0.5
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.8
+#        Slash: 0.8
+#        Piercing: 0.8
+#        Heat: 0.7
+#  - type: ClothingSpeedModifier
+#    walkModifier: 1.2
+#    sprintModifier: 1.2
+#  - type: ToggleableClothing
+#    clothingPrototypes:
+#      head: ClothingHeadHelmetHardsuitVoxRaidersMedical
+#  - type: Tag
+#    tags:
+#    - Hardsuit
+#
+#- type: entity
+#  parent: [ ClothingOuterHardsuitBase, BaseToggleClothing ]
+#  id: ClothingOuterHardsuitVoxRaidersStealth
+#  name: stealth raider hardsuit
+#  description: Strange gray clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_stealth.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_stealth.rsi
+#  - type: Item
+#    size: Huge
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: ExplosionResistance
+#    damageCoefficient: 0.5
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.9
+#        Slash: 0.9
+#  - type: ClothingSpeedModifier
+#    walkModifier: 1.2
+#    sprintModifier: 1.2
+#  - type: ToggleableClothing
+#    clothingPrototypes:
+#      head: ClothingHeadHelmetHardsuitVoxRaidersStealth
+#  - type: ToggleClothing
+#    action: ActionToggleStealthHardsuit
+#    disableOnUnequip: true
+#  - type: ComponentToggler
+#    parent: true
+#    components:
+#    - type: Stealth
+#      minVisibility: -1
+#      lastVisibility: -1
+#  - type: BatteryToggle
+#  - type: Tag
+#    tags:
+#    - Hardsuit
+
+# Hardsuit helmets
+
+# Reserve edit
+#- type: entity
+#  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
+#  id: ClothingHeadHelmetHardsuitVoxRaidersCombat
+#  categories: [ HideSpawnMenu ]
+#  name: combat raider helmet
+#  description: Strange blue clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_combat.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_combat.rsi
+#  - type: PointLight
+#    color: "#7F00FF"
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.9
+#        Slash: 0.9
+#        Piercing: 0.9
+#        Heat: 0.9
+#  - type: HideLayerClothing
+#    slots:
+#    - Snout
+#    - HeadTop
+#    - HeadSide
+#
+#- type: entity
+#  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
+#  id: ClothingHeadHelmetHardsuitVoxRaidersEngineer
+#  categories: [ HideSpawnMenu ]
+#  name: engineer raider helmet
+#  description: Strange orange clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_engineer.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_engineer.rsi
+#  - type: PointLight
+#    color: "#7F00FF"
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.9
+#        Slash: 0.9
+#        Piercing: 0.9
+#        Heat: 0.9
+#  - type: HideLayerClothing
+#    slots:
+#    - Snout
+#    - HeadTop
+#    - HeadSide
+#
+#- type: entity
+#  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
+#  id: ClothingHeadHelmetHardsuitVoxRaidersMedical
+#  categories: [ HideSpawnMenu ]
+#  name: medical raider helmet
+#  description: Strange green clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_medical.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_medical.rsi
+#  - type: PointLight
+#    color: "#7F00FF"
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.9
+#        Slash: 0.9
+#        Piercing: 0.9
+#        Heat: 0.9
+#  - type: HideLayerClothing
+#    slots:
+#    - Snout
+#    - HeadTop
+#    - HeadSide
+#
+#- type: entity
+#  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
+#  id: ClothingHeadHelmetHardsuitVoxRaidersStealth
+#  categories: [ HideSpawnMenu ]
+#  name: stealth raider helmet
+#  description: Strange gray clothing.
+#  components:
+#  - type: Sprite
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_stealth.rsi
+#  - type: Clothing
+#    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_stealth.rsi
+#  - type: PointLight
+#    color: "#7F00FF"
+#  - type: PressureProtection
+#    highPressureMultiplier: 0.1
+#    lowPressureMultiplier: 1000
+#  - type: Armor
+#    modifiers:
+#      coefficients:
+#        Blunt: 0.9
+#        Slash: 0.9
+#        Piercing: 0.9
+#        Heat: 0.9
+#  - type: HideLayerClothing
+#    slots:
+#    - Snout
+#    - HeadTop
+#    - HeadSide
+
+#- type: entity
+#  id: ActionToggleStealthHardsuit
+#  name: Stealth hardsuit
+#  description: Toggles your stealth hardsuit.
+#  components:
+#  - type: InstantAction
+#    event: !type:ToggleActionEvent
+
+# endregion Clothing
+
+# region Weapons
+
+- type: entity
+  parent: [ BaseItem, BaseGunWieldable ]
+  id: WeaponSpike
+  name: spike
+  description: Light raider vox rifle. Silent and effective.
+  components:
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Objects/Weapons/Guns/Battery/spike.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: _Reserve/VoxRaiders/Objects/Weapons/Guns/Battery/spike.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Item
+    size: Huge
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 4
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -20
+  - type: Battery
+    maxCharge: 1400
+    startingCharge: 1400
+  - type: Appearance
+  - type: StaticPrice
+    price: 500
+  - type: BatterySelfRecharger
+    autoRechargeRate: 50
+  - type: BatteryAmmoProvider
+    proto: BulletSpike
+    fireCost: 100
+
+- type: entity
+  parent: BaseBullet
+  id: BulletSpike
+  categories: [ HideSpawnMenu ]
+  name: spike
+  components:
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Objects/Weapons/Guns/Battery/spike.rsi
+    layers:
+    - state: Puh
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 16
+
+- type: entity
+  parent: BaseMeleeWeaponEnergy
+  id: EnergySpike
+  name: energy spike
+  description: Strange thing.
+  components:
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Objects/Weapons/Melee/e_spike.rsi
+    layers:
+      - state: e_sword
+      - state: e_sword_blade
+        color: "#7F00FF"
+        visible: false
+        shader: unshaded
+        map: [ "blade" ]
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Weapons/ebladeon.ogg
+      params:
+        volume: -5
+    soundDeactivate:
+      path: /Audio/Weapons/ebladeoff.ogg
+      params:
+        volume: -5
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnSwing:
+      path: /Audio/Weapons/eblademiss.ogg
+      params:
+        volume: -5
+        variation: 0.250
+    activatedDamage:
+        types:
+            Slash: 8
+            Heat: 8
+    deactivatedSecret: true
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/Weapons/ebladehum.ogg
+      params:
+        volume: -5
+  - type: MeleeWeapon
+    wideAnimationRotation: 135
+    attackRate: 1.5
+    hidden: true
+    damage:
+      types:
+        Blunt: 1
+  - type: Item
+    size: Tiny
+    sprite: _Reserve/VoxRaiders/Objects/Weapons/Melee/e_spike.rsi
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 1.5
+    color: "#7500ff"
+    netsync: false
+  - type: ToggleableVisuals
+    spriteLayer: blade
+    inhandVisuals:
+      left:
+      - state: inhand-left-blade
+        shader: unshaded
+      right:
+      - state: inhand-right-blade
+        shader: unshaded
+  - type: Tag
+    tags:
+    - Write
+  - type: MultiHandedItem
+  - type: Reflect
+    reflectProb: 0.5
+
+# endregion Weapons
+
+# region Devices
+
+- type: entity
+  parent: PinpointerBase
+  id: VoxRaidersPinpointer
+  name: raider pinpointer
+  components:
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Objects/Devices/vox_raiders_pinpointer.rsi
+    layers:
+    - state: pinpointer_vox
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonnull
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: ControlPinpointer
+  - type: VoxRaidersPinpointer
+  - type: Pinpointer
+    canTargetMultiple: false
+    canRetarget: true
+
+# endregion Devices
+
+# region Shuttle
+
+- type: entity
+  parent: BaseWall
+  id: WallShuttleVox
+  name: shuttle wall
+  suffix: Vox, Exterior
+  components:
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+  - type: RadiationBlocker
+    resistance: 5
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle.rsi
+  - type: Icon
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle.rsi
+    state: full
+  - type: IconSmooth
+    key: walls
+    base: state
+  - type: Appearance
+  - type: Reflect
+    reflectProb: 1
+
+- type: entity
+  parent: BaseWall
+  id: WallShuttleVoxInterior
+  name: shuttle wall
+  suffix: Vox, Interior
+  components:
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+  - type: RadiationBlocker
+    resistance: 5
+  - type: Sprite
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle_interior.rsi
+  - type: Icon
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle_interior.rsi
+    state: full
+  - type: IconSmooth
+    key: walls
+    base: state
+  - type: Appearance
+  - type: Reflect
+    reflectProb: 1
+
+- type: entity
+  id: WallShuttleVoxDiagonal
+  name: shuttle wall
+  suffix: Vox, Diagonal
+  description: Keeps the air in and the greytide out.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Tag
+    tags:
+    - Wall
+  - type: Sprite
+    drawdepth: Walls
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle_diagonal.rsi
+    state: state0
+  - type: IconSmooth
+    mode: Diagonal
+    key: walls
+    base: state
+  - type: Icon
+    sprite: _Reserve/VoxRaiders/Structures/Walls/vox_shuttle_diagonal.rsi
+    state: state0
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Physics
+    bodyType: Static
+  - type: Reflect
+    reflectProb: 1
+  - type: Pullable
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection:
+    - South
+    - East
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PolygonShape
+            vertices:
+            - "-0.5,-0.5"
+            - "0.5,0.5"
+            - "0.5,-0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalSlam
+
+# endregion Shuttle

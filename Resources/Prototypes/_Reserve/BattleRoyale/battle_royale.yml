@@ -1,0 +1,218 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Battle Royale
+#
+# Last-one-standing game mode on its own map: a shrinking zone, loot spawners and supply drops.
+# Ported from Corvax Next. Loot tables are in loot.yml and loot_weapons.yml, medicine in medicine.yml.
+# Code: Content.*/_Reserve/BattleRoyale. Map: Maps/_Reserve/BattleRoyale.
+
+# region Game Mode
+
+- type: gamePreset
+  id: BattleRoyale
+  alias:
+  - battleroyale
+  - royale
+  name: Battle Royale
+  description: Load your gun and watch them run.
+  showInVote: false # secret
+  supportedMaps: BattleRoyaleMapPool
+  rules:
+  - BattleRoyale
+
+- type: gameMapPool
+  id: BattleRoyaleMapPool
+  maps:
+   - BattleRoyale
+  #- Empty
+
+- type: entity
+  id: BattleRoyale
+  name: Battle Royale
+  parent: BaseGameRule
+  components:
+  - type: BattleRoyaleRule
+    roundEndDelay: 10
+  - type: PointManager
+  - type: GameRule
+    minPlayers: 1
+  #- type: AntagLoadProfileRule
+  #  speciesOverride: Human
+  #  speciesOverrideBlacklist:
+  #  - Yowie
+  #  - Oni
+  #- type: AntagSelection
+  #  selectionTime: PrePlayerSpawn
+  #  definitions:
+  #  - prefRoles: [ BattleRoyaleMember ]
+  #    spawnerPrototype: SpawnPointBattleRoyale
+  #    startingGear: BattleRoyaleGear
+  #    roleLoadout:
+  #    - RoleSurvivalNukie
+  #    briefing:
+  #      text: battleroyale-briefing
+  #      sound: "/Audio/_Reserve/VoxRaiders/vox_raiders_greeting.ogg"
+  #    mindRoles:
+  #    - MindRoleBattleRoyaleMember
+  #    components:
+  #      - type: KillTracker
+
+# Original Corvax Next preset, disabled.
+#- type: gamePreset
+#  id: BattleRoyale
+#  alias:
+#    - br
+#  name: battle-royale-title
+#  description: battle-royale-description
+#  showInVote: false
+#  supportedMaps: BattleRoyaleMapPool
+#  maxPlayers: 100
+#  rules:
+#    - BattleRoyale
+    #- MeteorSwarmScheduler #Goob
+    #- SpaceTrafficControlEventScheduler #Reserve - why
+#    - BasicRoundstartVariation
+# Reserve edit - СЛОМАНО НАХУЙ!!! НЕ ПРИКАСАЙТЕСЬ ДАЖЕ
+
+# endregion Game Mode
+
+# region Map
+
+- type: gameMap
+  id: BattleRoyale
+  mapName: 'Battle Royale'
+  mapPath: /Maps/_Reserve/BattleRoyale/battleroyale.yml
+  maxRandomOffset: 0
+  randomRotation: false
+  #isGrid: true
+  minPlayers: 0
+  stations:
+    Battleroyale:
+      stationProto: StandardStationArena #Reserve edit
+      components:
+        #- type: StationBiome
+        #  biome: JustWater
+        - type: StationNameSetup
+          mapNameTemplate: "Королевская Битва"
+        - type: StationJobs
+          availableJobs:
+            Passenger: [ -1, -1 ]
+        - type: BattleRoyaleMap
+          clearImplicitRoofComponent: true
+
+# endregion Map
+
+# region Roles
+
+- type: entity
+  parent: BaseMindRole
+  id: BattleRoyaleFighter
+  name: Battle Royale Fighter Role
+  components:
+  - type: MindRole
+    roleType: SoloAntagonist
+  - type: BattleRoyaleFighterRole
+
+- type: startingGear
+  id: BattleRoyaleGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackDuffelSyndicateBattleRoyalBundle
+    gloves: ClothingHandsGlovesFingerless
+    pocket1: HandheldGPSBasic
+    pocket2: RoyalPinpointer
+  inhand:
+    - SyndicateBusinessCard
+
+- type: entity
+  id: SpawnPointMarkerBattleRoyale
+  parent: MarkerBase
+  name: Battle Royale Spawn
+  components:
+  - type: SpawnPoint
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Skeleton/parts.rsi
+      state: skull_icon
+
+- type: Tag
+  id: BattleRoyaleSpawn
+
+# endregion Roles
+
+# region Gear
+
+- type: entity
+  parent: ClothingBackpackDuffelSyndicateBundle
+  id: ClothingBackpackDuffelSyndicateBattleRoyalBundle
+  name: syndicate royal survive bundle
+  description: Contains everything you need to survive here.
+  suffix: DO NOT MAP, Battle Royale
+  components:
+  - type: StorageFill
+    contents:
+      - id: RoyalOmnihealT1Medipen
+      - id: RoyalHyperphaseT1Medipen
+      - id: BoxFlare
+      - id: FoodBoxDonut
+      - id: DrinkWaterBottleFull
+      - id: DrinkWaterBottleFull
+      - id: DrinkWaterBottleFull
+      - id: DoubleEmergencyNitrogenTankFilled
+      - id: ClothingMaskBreath
+      - id: FlashlightSeclite
+
+- type: entity
+  name: safepointer
+  description: A portable device that directs you toward salvation or death
+  suffix: DO NOT MAP, Battle Royale
+  parent: BaseItem
+  id: RoyalPinpointer
+  components:
+  - type: Transform
+    noRot: True
+  - type: Sprite
+    noRot: True
+    sprite: Objects/Devices/pinpointer.rsi
+    layers:
+    - state: pinpointer
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonnull
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: Objects/Devices/pinpointer.rsi
+    state: pinpointer
+  - type: Item
+    sprite: Objects/Devices/pinpointer.rsi
+  - type: RangeFinder
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PinpointerVisuals.IsActive:
+        enum.PinpointerLayers.Screen:
+          True: { visible: True }
+          False: { visible: False }
+      enum.PinpointerVisuals.TargetDistance:
+        enum.PinpointerLayers.Screen:
+          Unknown: { state: pinonnull }
+          Reached: { state: pinondirect }
+          Close: { state: pinonclose }
+          Medium: { state: pinonmedium }
+          Far: { state: pinonfar }
+  - type: AnimationPlayer
+
+# endregion Gear
+
+# region Music
+
+- type: soundCollection
+  id: BattleRoyale
+  files:
+  - /Audio/_Reserve/BattleRoyale/paycheck.ogg
+
+# endregion Music
