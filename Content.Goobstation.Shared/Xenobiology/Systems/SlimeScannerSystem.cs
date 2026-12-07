@@ -60,7 +60,7 @@ public sealed partial class SlimeScannerSystem : EntitySystem
 
         var sb = new StringBuilder();
 
-        sb.AppendLine(Loc.GetString("slime-scanner-examine-slime-description", ("color", ent.Comp.SlimeColor.ToHex()), ("name", _proto.Index(ent.Comp.Breed).BreedName)));
+        sb.AppendLine(Loc.GetString("slime-scanner-examine-slime-description", ("color", ent.Comp.SlimeColor.ToHex()), ("name", Loc.GetString(_proto.Index(ent.Comp.Breed).BreedName)))); // Reserve edit: localization-fix
 
         // all this shit for a good looking examine text. imagine.
         sb.Append($"{Loc.GetString("slime-scanner-examine-slime-mutations", ("chance", mutationChancePercent))} ");
@@ -73,7 +73,7 @@ public sealed partial class SlimeScannerSystem : EntitySystem
             if (info.Components.TryGetComponent<SlimeComponent>(Factory, out var sc))
                 color = sc.SlimeColor.ToHex();
 
-            sb.Append($"[color={color}]{info.BreedName}[/color]");
+            sb.Append($"[color={color}]{Loc.GetString(info.BreedName)}[/color]"); // Reserve edit: localization-fix
 
             if (i == mutations.Count - 1)
                 sb.AppendLine(".");

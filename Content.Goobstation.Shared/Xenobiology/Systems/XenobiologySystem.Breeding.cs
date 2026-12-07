@@ -185,7 +185,7 @@ public partial class XenobiologySystem
             _appearance.SetData(newEntityUid, XenoSlimeVisuals.Shader, newSlime.Shader);
 
         _appearance.SetData(newEntityUid, XenoSlimeVisuals.Color, newSlime.SlimeColor);
-        _meta.SetEntityName(newEntityUid, newBreed.BreedName);
+        _meta.SetEntityName(newEntityUid, Loc.GetString(newBreed.BreedName)); // Reserve edit: localization-fix
 
         return (newEntityUid, newSlime);
     }
