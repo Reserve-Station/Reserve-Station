@@ -23,8 +23,10 @@ ent-RMCTrafficLight = { ent-RMCTrafficLightBase }
     .desc = { ent-RMCTrafficLightBase.desc }
 ent-RMCTrafficLightAlt = { ent-RMCTrafficLight }
     .desc = { ent-RMCTrafficLight.desc }
+    .suffix = Альт.
 
 ent-RMCTrafficLightBroken = сломанный { ent-RMCTrafficLight }
     .desc = { ent-RMCStreetlightBroken.desc }
 ent-RMCTrafficLightBrokenAlt = { ent-RMCTrafficLightBroken }
     .desc = { ent-RMCTrafficLightBroken.desc }
+    .suffix = Альт.

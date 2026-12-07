@@ -48,6 +48,7 @@ ent-ClothingOuterHardsuitJuggernaut = костюм джаггернаута Cybe
     .desc = Костюм, созданный отделом передовых исследований и разработок компании Cybersun, обладает повышенной устойчивостью к внешнему воздействию.
 ent-ClothingOuterHardsuitWizard = скафандр волшебника
     .desc = Причудливый скафандр, инкрустированный драгоценными камнями, излучающий магическую энергию.
+    .suffix = { ent-ClothingOuterWizardBaseArmor.suffix }
 ent-ClothingOuterHardsuitLing = органический космический скафандр
     .desc = Устойчивая к космическому давлению и температуре биомасса.
 ent-ClothingOuterHardsuitSpatio = лёгкий скафандр утилизатора

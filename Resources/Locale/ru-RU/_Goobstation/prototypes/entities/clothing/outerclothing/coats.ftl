@@ -12,6 +12,7 @@ ent-ClothingOuterCoatRDPurple = экспериментальная куртка 
     .desc = Соткан по экспериментальной технологии... этот лабораторный халат защищает не больше, чем ваш обычный. По крайней мере, он выглядит красиво.
 ent-ClothingOuterCoatRDPurpleOpened = { ent-ClothingOuterCoatRDPurple }
     .desc = { ent-ClothingOuterCoatRDPurple.desc }
+    .suffix = { ent-ClothingOuterStorageFoldableBaseOpened.suffix }
 ent-ClothingOuterCoatHoPLong = длинное пальто главы персонала
     .desc = Элегантное длинное пальто для главы персонала.
 ent-ClothingOuterArmoredJacketOuterCommand = куртка внешнего командования

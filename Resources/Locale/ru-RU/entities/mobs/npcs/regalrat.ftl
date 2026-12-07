@@ -1,5 +1,6 @@
 ent-MobRatKing = крысиный король
     .desc = Он крысюк и он тут босс.
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobRatKingBuff = { ent-MobRatKing }
     .desc = { ent-MobRatKing.desc }
     .suffix = Качок, AI

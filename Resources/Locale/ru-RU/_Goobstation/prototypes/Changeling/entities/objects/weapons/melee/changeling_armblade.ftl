@@ -3,3 +3,4 @@ ent-ArmBladeChangeling = { ent-ArmBlade }
     .desc = { ent-ArmBlade.desc }
 ent-FakeArmBladeChangeling = { ent-ArmBladeChangeling }
     .desc = { ent-ArmBladeChangeling.desc }
+    .suffix = { ent-ArmBladeChangeling.suffix }

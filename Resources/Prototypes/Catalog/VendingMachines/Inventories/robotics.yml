@@ -21,6 +21,7 @@
     Welder: 1
     Screwdriver: 2
     Crowbar: 2
+    BookJobRobotics: 1  # Reserve edit
   contrabandInventory:
     FoodBurgerRobot: 1
   emaggedInventory: # goob

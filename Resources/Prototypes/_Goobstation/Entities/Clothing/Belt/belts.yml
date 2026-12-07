@@ -464,6 +464,24 @@
       - Screwdriver
       - Wrench
       - HolofanProjector
+      # Reserve edit start
+      - Flashlight
+      - GeigerCounter
+      - Flare
+      - CigPack
+      - Lighter
+      - Radio
+      - Multitool
+      - JawsOfLife
+      - GPS
+      - WeldingMask
+      - Inflatable
+      - FireExtinguisher
+      - AirAlarmElectronics
+      - FireAlarmElectronics
+      - FirelockElectronics
+      - EmergencyOxygenTank
+      # Reserve edit end
       components:
       - NetworkConfigurator
       - RCD
@@ -471,6 +489,18 @@
       - Welder
       - TrayScanner
       - GasAnalyzer
+      # Reserve edit start
+      - StationMap
+      - SprayPainter
+      - SprayPainterAmmo
+      - PowerCell
+      - Geiger
+      - HandLabeler
+      - Matchbox
+      - DoorRemote # Firefighting door remote
+      - ReleaseGasOnTrigger # Air grenades
+      - SmokeOnTrigger # Metal foam grenades
+      # Reserve edit end
   - type: ItemMapper
     sprite: &BeltOverlay Clothing/Belt/belt_overlay.rsi
     mapLayers:
