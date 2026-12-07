@@ -1,3 +1,3 @@
-ent-SwatMedicPDA = КПК Медика ОКГ
+ent-SwatMedicPDA = КПК медика ОКГ
     .desc = Пахнет больницей.
-    .suffix = ОКГ
+    .suffix = Резерв, ОБР

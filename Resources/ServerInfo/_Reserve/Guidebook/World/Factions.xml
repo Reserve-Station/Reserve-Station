@@ -1,0 +1,72 @@
+<Document>
+  # Корпорации и фракции
+  Сектор [color=#F7C430][bold][textlink="Тау Кита" link="TauCeti"][/bold][/color] населен множеством различных стран, корпораций и фракций, каждая из которых имеет свои цели, интересы и методы работы. В этом разделе вы найдете информацию о наиболее значимых из них.
+
+  ## Основные силы
+  - [color=#004787][bold][textlink="NanoTrasen" link="NanoTrasen"][/bold][/color] — мегакорпорация, владеющая станциями, на которых работает экипаж.
+  - [color=#7B0DC1][bold][textlink="Федерация Тау Кита" link="TauCetiFederation"][/bold][/color] — главное государство сектора, надзирающее за деятельностью корпораций.
+  - [color=#ff0000][bold][textlink="Синдикат" link="Syndicate"][/bold][/color] — коалиция враждебных NanoTrasen корпораций и преступных группировок.
+
+  ## Прочие угрозы
+  Не все враги NanoTrasen работают на Синдикат. На станциях также можно встретить:
+  - [textlink="Революционеров" link="Revolutionaries"], стремящихся свергнуть командование станции и захватить её изнутри.
+  - [textlink="Заговорщиков" link="Conspirators"], плетущих свои интриги в тени.
+  - [textlink="Еретиков" link="Heretics"], ищущих запретные знания и силу Мансуса.
+  - [textlink="Космический культ" link="CosmicCult"], приверженцы которого стремятся приблизить конец всего сущего.
+
+  ## Другие корпорации
+  В секторе действует и множество более мелких компаний, чьи грузы и продукцию можно встретить на станциях: [bold]Конарекс Аэронавтикс[/bold], [bold]ДеФорест Медикал Корп.[/bold], [bold]Кахраман Хеви Индастриз[/bold], [bold]Накамура Инжиниринг[/bold], логистическая компания [bold]Космологистика[/bold] и оружейный производитель [bold]Vítězství Arms[/bold].
+  <Box>
+    <GuideEntityEmbed Entity="ShippingContainerConarex" Caption="Конарекс"/>
+    <GuideEntityEmbed Entity="ShippingContainerDeforest" Caption="ДеФорест"/>
+    <GuideEntityEmbed Entity="ShippingContainerKahraman" Caption="Кахраман"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ShippingContainerNakamura" Caption="Накамура"/>
+    <GuideEntityEmbed Entity="ShippingContainerKosmologistika" Caption="Космологистика"/>
+    <GuideEntityEmbed Entity="ShippingContainerVitezstvi" Caption="Vítězství Arms"/>
+  </Box>
+
+  ### Потребительские товары
+  Продукцию многих нейтральных компаний экипаж видит каждый день — в торговых автоматах, барах и комнатах отдыха:
+  - [bold]Robust Industries, LLC[/bold] — поставщик торговых автоматов с прохладительными напитками и пончиками.
+  - [bold]Getmore Chocolate Corp.[/bold] — базирующаяся на Марсе корпорация, снабжающая станции закусками.
+  - [bold]Дискаунтер Дена[/bold] — печально известная франшиза дешёвых закусок, утилизирующая избыток химикатов совместно с химическим подразделением NanoTrasen.
+  - [bold]Mr. Chang[/bold] — сеть автоматов с китайской едой.
+  - [bold]DromedaryCo[/bold] — самая популярная марка космических сигарет и спонсор космической Олимпиады. Ей на рынке составляют конкуренцию [bold]AcmeCo[/bold], [bold]Spessman's Smokes[/bold] и [bold]Nomads[/bold].
+  - Напитки [bold]Космическая кола[/bold], [bold]Спейс-Ап[/bold] и [bold]Доктор Гибб[/bold] — газировки, которые можно найти практически на любой станции сектора.
+  - [bold]Бармания Орхидеи[/bold] — линейка безалкогольных напитков, известная своим фирменным [textlink="орхито" link="OrchidGarden"], чайным напитком "[textlink="Солнце В Бокале" link="OrchidGarden"]" и полезными соками.
+  - [bold]Reserve Energy[/bold] — энергетики для настоящих профессионалов, включая "Секрет Резерва" и самую ядерную энергосмесь "Резерв Робаст".
+  - [bold]Ягодный Взрыв[/bold] — линейка негазированных напитков "Бум" с самыми разными вкусами — от вишнёвого до картофельного.
+  - [bold]Холодная Звезда[/bold] — автоматы с мороженым.
+  - [bold]Плохие Напитки co.[/bold] — производитель подозрительно дешёвых подделок известных брендов: колы "Пепис", "Супер Воды", "Респавна" и многих других.
+  <Box>
+    <GuideEntityEmbed Entity="VendingMachineCola" Caption="Robust Industries"/>
+    <GuideEntityEmbed Entity="VendingMachineSnack" Caption="Getmore Chocolate"/>
+    <GuideEntityEmbed Entity="VendingMachineDiscount" Caption="Дискаунтер Дена"/>
+    <GuideEntityEmbed Entity="VendingMachineChang" Caption="Mr. Chang"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="CigPackRed" Caption="DromedaryCo"/>
+    <GuideEntityEmbed Entity="CigPackBlue" Caption="AcmeCo"/>
+    <GuideEntityEmbed Entity="CigPackGreen" Caption="Spessman's Smokes"/>
+    <GuideEntityEmbed Entity="CigPackBlack" Caption="Nomads"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="DrinkColaCan" Caption="Космическая кола"/>
+    <GuideEntityEmbed Entity="DrinkSpaceUpCan" Caption="Спейс-Ап"/>
+    <GuideEntityEmbed Entity="DrinkDrGibbCan" Caption="Доктор Гибб"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="VendingMachineBottles" Caption="Бармания Орхидеи"/>
+    <GuideEntityEmbed Entity="DrinkOrchitoCan" Caption="Солнце В Бокале"/>
+    <GuideEntityEmbed Entity="VendingMachineEnergyDrinks" Caption="Reserve Energy"/>
+    <GuideEntityEmbed Entity="DrinkEnergyReserveCan" Caption="Секрет Резерва"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="VendingMachineBoom" Caption="Ягодный Взрыв"/>
+    <GuideEntityEmbed Entity="VendingMachineIceCream" Caption="Холодная Звезда"/>
+    <GuideEntityEmbed Entity="VendingMachineBadDrinks" Caption="Плохие Напитки co."/>
+    <GuideEntityEmbed Entity="DrinkAltColaCan" Caption="Кола Пепис"/>
+  </Box>
+</Document>

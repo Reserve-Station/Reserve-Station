@@ -1,3 +1,3 @@
 ent-ClothingBackpackSwatLeaderDuffelFilled = { ent-ClothingBackpackSwatDuffel }
-    .suffix = Резерв, Заполненный, Лидер
+    .suffix = Резерв, Заполненный, Лидер, ОБР
     .desc = { ent-ClothingBackpackSwatDuffel.desc }

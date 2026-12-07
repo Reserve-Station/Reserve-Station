@@ -123,6 +123,7 @@ ent-PosterContrabandDonk = { ent-PosterBase } "ФИРМЕННЫЕ МИКРОВО
     .desc = ФИРМЕННЫЕ МИКРОВОЛНОВЫЕ ПРОДУКТЫ DONK CO.: СДЕЛАНО ГОЛОДНЫМИ СТУДЕНТАМИ, ДЛЯ ГОЛОДНЫХ СТУДЕНТОВ.
 ent-PosterContrabandEnlistGorlex = { ent-PosterBase } "Идёт набор"
     .desc = Вступайте в ряды Мародёров Горлекса уже сегодня! Путешествуйте по галактике, убивайте корпоратов, получайте деньги!
+    .suffix = Мародёры Горлекса
 ent-PosterContrabandInterdyne = { ent-PosterBase } "Interdyne Pharmaceutics: Во имя здоровья человечества"
     .desc = Реклама генных клиник GeneClean корпорации Interdyne Pharmaceutics. 'Станьте хозяином своего тела!'
 ent-PosterContrabandExoAcid = { ent-PosterBase } "Внимание, ксеноморфы!: Кислотный плевок!"

@@ -121,8 +121,8 @@ ent-TowelColorCaptain = полотенце капитана
     .desc = { ent-BaseTowel.desc }
     .suffix = Лодаут, Безделушки
 ent-TowelColorOuterCommand = полотенце внешнего командования
-    .desc = { ent-BaseTowel.desc }
-    .suffix = Лодаут, Безделушки
+    .desc = { ent-BaseTowel.desc } Расшито эмблемой Федерации Тау Кита.
+    .suffix = Лодаут, Безделушки, ФТК
 
 ent-CardScAceOfSpadesBlackFlippedDummy = туз пик
     .desc = { ent-CardScAceOfSpadesBlack.desc }
