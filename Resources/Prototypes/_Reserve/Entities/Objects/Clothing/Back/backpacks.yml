@@ -12,3 +12,15 @@
     grid:
     - 0,0,13,7
     maxItemSize: Huge
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingMilitaryBackpack
+  name: army backpack
+  description: A spacious backpack with lots of pockets, worn by military structures.
+  components:
+  - type: Sprite
+    sprite: _Reserve/Clothing/Back/Backpacks/military.rsi
+  - type: Storage
+    grid:
+    - 0,0,8,3

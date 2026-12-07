@@ -33,7 +33,7 @@ public sealed partial class SendShuttlePrototype : IPrototype
     public bool IsPlayAudio = true;
 
     [DataField]
-    public string AudioPath = "/Audio/_Reserve/announcement/ertyes.ogg";
+    public string AudioPath = "/Audio/_Reserve/Adminbuse/yesert.ogg";
 
     [DataField]
     public int Volume;
