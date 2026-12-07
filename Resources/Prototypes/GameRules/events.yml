@@ -41,6 +41,7 @@
     children:
     - id: ClosetSkeleton
     - id: KingRatMigration
+    - id: InteQAgentInvasion # Reserve edit: InteQ
     - id: RevenantSpawn # Happy Halloween!
     - !type:NestedSelector
       tableId: DerelictBorgEventTable

@@ -1,0 +1,37 @@
+- type: entity
+  parent: [BaseCase, BaseMinorContraband]
+  id: CaseInteQ
+  name: brown case
+  suffix: InteQ, Empty
+  description: Brown briefcase with a gold logo, I wonder what's in there?
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Storage/inteq_case.rsi
+    state: icon
+
+- type: entity
+  parent: [ BaseStorageItem, ContentsExplosionResistanceBase ]
+  id: BaseCase
+  abstract: true
+  name: case
+  description: I wonder what's in it?
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,5,4
+  - type: ExplosionResistance
+    damageCoefficient: 0.1
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 220
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
