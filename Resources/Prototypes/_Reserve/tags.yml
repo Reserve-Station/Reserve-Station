@@ -20,3 +20,9 @@
 
 - type: Tag
   id: CassettePlayer  # Janitor belt whitelist
+
+- type: Tag
+  id: VeteranSecurityMantle
+
+- type: Tag
+  id: SecurityBodycam
