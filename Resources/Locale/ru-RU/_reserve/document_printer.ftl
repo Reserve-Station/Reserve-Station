@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Title: Document Printer
-#
-# Document templates are in document_printer_texts.ftl.
 
 # Machine
 
@@ -33,7 +31,7 @@ ent-SheetPrinter = { ent-Paper }
 ent-SheetPrinter1 = { ent-Paper }
     .desc = { ent-Paper.desc }
 ent-PrintedDocument = { ent-Paper }
-    .desc = Боюрократическая единица. Документ, распечатанный на принтере.
+    .desc = Бюрократическая единица. Документ, распечатанный на принтере.
 
 ent-PrintedDocumentReportStation = отчёт о ситуации на станции
     .desc = { ent-PrintedDocument.desc }

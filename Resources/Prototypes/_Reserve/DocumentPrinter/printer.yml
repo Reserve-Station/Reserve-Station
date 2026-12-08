@@ -2,16 +2,13 @@
 #
 # Title: Document Printer
 #
-# A lathe that prints official Nanotrasen documents on printer paper. Ported from Corvax.
-# Printable documents are in documents.yml, their lathe recipes in recipes.yml.
+# A lathe that prints official Nanotrasen documents on printer paper.
 
 # region Machine
 
 - type: entity
   parent: BaseLathe
   id: PrinterDoc
-  name: document printer
-  description: Bureaucratic perfection. Stores a database of all Nanotrasen documents, and lets you print them as long as you have paper.
   components:
   - type: Sprite
     sprite: _Reserve/DocumentPrinter/printer.rsi
@@ -60,8 +57,6 @@
 - type: entity
   id: PrinterDocMachineCircuitboard
   parent: BaseMachineCircuitboard
-  name: document printer machine board
-  description: A machine printed circuit board for a document printer
   components:
     - type: MachineBoard
       prototype: PrinterDoc
@@ -77,8 +72,6 @@
 - type: entity
   parent: BaseFlatpack
   id: PrinterDocFlatpack
-  name: document printer flatpack
-  description: A flatpack used for constructing a document printer.
   components:
   - type: Flatpack
     entity: PrinterDoc

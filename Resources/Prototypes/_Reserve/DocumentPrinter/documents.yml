@@ -2,14 +2,12 @@
   parent: Paper
   id: PrintedDocument
   abstract: true
-  description: Bureaucratic unit. A document printed on a printer.
   components:
     - type: Paper
 
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportStation
-  name: Report on the situation at the station
   components:
     - type: Paper
       content: doc-text-printer-report-station
@@ -17,7 +15,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportOnEliminationOfViolations
-  name: Report on elimination of violations
   components:
     - type: Paper
       content: doc-text-printer-report-on-elimination-of-violations
@@ -25,7 +22,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReporDepartment
-  name: Report on the work of the department
   components:
     - type: Paper
       content: doc-text-printer-report-department
@@ -33,7 +29,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportEmployeePerformance
-  name: Report on employee performance
   components:
     - type: Paper
       content: doc-text-printer-report-employee-performance
@@ -41,7 +36,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportOnTheChaptersMeeting
-  name: Report on chapter meeting
   components:
     - type: Paper
       content: doc-text-printer-report-on-the-chapters-meeting
@@ -49,7 +43,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentInternalAffairsAgentsReport
-  name: Internal Investigation Report
   components:
     - type: Paper
       content: doc-text-printer-internal-affairs-agents-report
@@ -57,7 +50,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentConditionReport
-  name: Report on technical condition
   components:
     - type: Paper
       content: doc-text-printer-condition-report
@@ -66,7 +58,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportStudyObject
-  name: Report on object Investigation
   components:
     - type: Paper
       content: doc-text-printer-Report-study-object
@@ -74,7 +65,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentExperimentReport
-  name: Experiment report
   components:
     - type: Paper
       content: doc-text-printer-experiment-report
@@ -82,7 +72,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentDisposalReport
-  name: Disposal report
   components:
     - type: Paper
       content: doc-text-printer-disposal-report
@@ -90,7 +79,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentApplicationAppointmentInterim
-  name: Statement of Appointment to the Temporary Acting Authority
   components:
     - type: Paper
       content: doc-text-printer-application-appointment-interim
@@ -98,7 +86,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentApplicationEmployment
-  name: Statement of Employment
   components:
     - type: Paper
       content: doc-text-printer-application-employment
@@ -106,7 +93,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentLetterResignation
-  name: Statement of Dismissal
   components:
     - type: Paper
       content: doc-text-printer-letter-resignation
@@ -114,7 +100,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentApplicationAccess
-  name: Statement of access
   components:
     - type: Paper
       content: doc-text-printer-application-access
@@ -122,7 +107,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentApplicationEquipment
-  name: Statement for equipment
   components:
     - type: Paper
       content: doc-text-printer-application-equipment
@@ -130,7 +114,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentAppeal
-  name: Appeal
   components:
     - type: Paper
       content: doc-text-printer-appeal
@@ -138,7 +121,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentEvacuationShuttleRequest
-  name: Evacuation Shuttle Request
   components:
     - type: Paper
       content: doc-text-printer-evacuation-shuttle-request
@@ -146,7 +128,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentShuttleRegistrationRequest
-  name: Shuttle registration request
   components:
     - type: Paper
       content: doc-text-printer-shuttle-registration-request
@@ -154,7 +135,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestCallMembersCentralCommitteeDSO
-  name: Request to call members of CC, DSO
   components:
     - type: Paper
       content: doc-text-printer-request-call-members-central-committee-dso
@@ -162,7 +142,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestRequestToEstablishThreatLevel
-  name: Request to establish threat level
   components:
     - type: Paper
       content: doc-text-printer-request-to-establish-threat-level
@@ -170,7 +149,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestChangeSalary
-  name: Request for salary change
   components:
     - type: Paper
       content: doc-text-printer-request-change-salary
@@ -178,7 +156,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestForNonlistedEmployment
-  name: Request for non-listed employment
   components:
     - type: Paper
       content: doc-text-printer-request-for-non-listed-employment
@@ -186,7 +163,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestForPromotion
-  name: Request for promotion
   components:
     - type: Paper
       content: doc-text-printer-request-for-promotion
@@ -194,7 +170,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestDocuments
-  name: Request for the provision of documents
   components:
     - type: Paper
       content: doc-text-printer-request-documents
@@ -202,7 +177,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestEuthanasia
-  name: Request for euthanasia
   components:
     - type: Paper
       content: doc-text-printer-request-euthanasia
@@ -210,7 +184,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestConstructionWork
-  name: Request for construction works
   components:
     - type: Paper
       content: doc-text-printer-request-construction-work
@@ -218,7 +191,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestModernization
-  name: Request for modernization
   components:
     - type: Paper
       content: doc-text-printer-request-modernization
@@ -226,7 +198,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentComplaintViolationLaborRules
-  name: Complaint for violation of labor order
   components:
     - type: Paper
       content: doc-text-printer-complaint-violation-labor-rules
@@ -234,7 +205,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentComplaintOffense
-  name: Complaint about an offense
   components:
     - type: Paper
       content: doc-text-printer-complaint-offense
@@ -242,7 +212,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPermissionEquipment
-  name: Authorization to use equipment
   components:
     - type: Paper
       content: doc-text-printer-permission-equipment
@@ -250,7 +219,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPermissionToTravelInCaseOfThreat
-  name: Permission to travel in case of threat
   components:
     - type: Paper
       content: doc-text-printer-permission-to-travel-in-case-of-threat
@@ -258,7 +226,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentSearchPermission
-  name: Authorization to search
   components:
     - type: Paper
       content: doc-text-printer-search-permission
@@ -266,7 +233,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPermissionToCarryWeapons
-  name: Permission to carry weapons
   components:
     - type: Paper
       content: doc-text-printer-permission-to-carry-weapons
@@ -274,7 +240,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPrescriptionDrugAuthorization
-  name: Prescription Drug Authorization
   components:
     - type: Paper
       content: doc-text-printer-prescription-drug-authorization
@@ -282,7 +247,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPermissionDisposeBody
-  name: Authorization to dispose of the body
   components:
     - type: Paper
       content: doc-text-printer-permission-dispose-body
@@ -290,7 +254,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentConstructionPermit
-  name: Building permit
   components:
     - type: Paper
       content: doc-text-printer-construction-permit
@@ -298,7 +261,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentPermissionToExtendMarriage
-  name: Permission to extend marriage
   components:
     - type: Paper
       content: doc-text-printer-permission-to-extend-marriage
@@ -306,7 +268,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderDismissal
-  name: Dismissal order
   components:
     - type: Paper
       content: doc-text-printer-order-dismissal
@@ -314,7 +275,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderDeprivationAccess
-  name: Denial of access order
   components:
     - type: Paper
       content: doc-text-printer-order-deprivation-access
@@ -322,7 +282,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderEncouragement
-  name: Incentive order
   components:
     - type: Paper
       content: doc-text-printer-order-encouragement
@@ -330,7 +289,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderParolePrisoner
-  name: Prisoner parole order
   components:
     - type: Paper
       content: doc-text-printer-order-parole-prisoner
@@ -338,7 +296,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderRecognizingSentienceCreature
-  name: An order recognizing the reasonableness of the substance
   components:
     - type: Paper
       content: doc-text-printer-order-recognizing-rentience-creature
@@ -346,7 +303,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderMedicalIntervention
-  name: Order for medical intervention
   components:
     - type: Paper
       content: doc-text-printer-order-medical-intervention
@@ -354,7 +310,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentProductManufacturingOrder
-  name: Order for the production of a product
   components:
     - type: Paper
       content: doc-text-printer-product-manufacturing-order
@@ -362,7 +317,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderPurchaseResourcesEquipment
-  name: Purchase order for resources, equipment
   components:
     - type: Paper
       content: doc-text-printer-order-purchase-resources-equipment
@@ -370,7 +324,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderingSpecialEquipment
-  name: Ordering special equipment
   components:
     - type: Paper
       content: doc-text-printer-ordering-special-equipment
@@ -378,7 +331,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentOrderPurchaseWeapons
-  name: Purchase order for armaments
   components:
     - type: Paper
       content: doc-text-printer-order-purchase-weapons
@@ -386,7 +338,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentCertificate
-  name: Certificate
   components:
     - type: Paper
       content: doc-text-printer-certificate
@@ -394,7 +345,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentCertificateAdvancedTraining
-  name: Certificate of advanced training
   components:
     - type: Paper
       content: doc-text-printer-certificate-advanced-training
@@ -402,7 +352,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentCertificateOffense
-  name: Certificate of Offense
   components:
     - type: Paper
       content: doc-text-printer-certificate-offense
@@ -410,7 +359,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentDeathCertificate
-  name: Death certificate
   components:
     - type: Paper
       content: doc-text-printer-death-certificate
@@ -418,7 +366,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentMarriageCertificate
-  name: Marriage certificate
   components:
     - type: Paper
       content: doc-text-printer-marriage-certificate
@@ -426,7 +373,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentDivorceCertificate
-  name: Certificate of divorce
   components:
     - type: Paper
       content: doc-text-printer-divorce-certificate
@@ -434,7 +380,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentClosingIndictment
-  name: Indictment
   components:
     - type: Paper
       content: doc-text-printer-closing-indictment
@@ -442,7 +387,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentSentence
-  name: Sentence
   components:
     - type: Paper
       content: doc-text-printer-sentence
@@ -450,7 +394,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentJudgment
-  name: Judgment
   components:
     - type: Paper
       content: doc-text-printer-judgment
@@ -458,7 +401,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentStatementHealth
-  name: Health report
   components:
     - type: Paper
       content: doc-text-printer-statement-health
@@ -466,7 +408,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentDecisionToStartTrial
-  name: Decision to start a trial
   components:
     - type: Paper
       content: doc-text-printer-decision-to-start-trial
@@ -474,7 +415,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentErrorLoadingFormHeader
-  name: ERROR loading form header
   components:
     - type: Paper
       content: doc-text-printer-error-loading-form-header
@@ -482,7 +422,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentNoticeOfLiquidation
-  name: NOTICE OF LIQUIDIZATION
   components:
     - type: Paper
       content: doc-text-printer-notice-of-liquidation
@@ -490,7 +429,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentBusinessDeal
-  name: BUSINESS DEAL
   components:
     - type: Paper
       content: doc-text-printer-business-deal
@@ -498,7 +436,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentNoteBeginningMilitaryActions
-  name: NOTE BEGINNING MILITARY ACTIONS
   components:
     - type: Paper
       content: doc-text-printer-note-beginning-military-actions
@@ -506,7 +443,6 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentReportAccomplishmentGoals
-  name: REPORT ACCOMPLISHMENT GOALS
   components:
     - type: Paper
       content: doc-text-printer-report-accomplishment-goals
