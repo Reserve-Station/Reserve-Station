@@ -1,185 +1,149 @@
-// SPDX-FileCopyrightText: 2025 Space Station 14 Contributors
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
+using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Reserve.ChatTrigger;
 using Content.Shared._Reserve.ServerProtection.Chat;
 using Content.Shared.Administration.Managers;
 using Content.Shared.CCVar;
-using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Reserve.ServerProtection.Chat;
 
-//
-// License-Identifier: AGPL-3.0-or-later
-//
-
+/// <summary>
+/// Punishes players for banned words in OOC, LOOC and dead chat
+/// (see <c>Prototypes/_Reserve/ServerProtection/chat_protection.yml</c>).
+/// IC is not checked here: chat sanitization and the brainrot triggers cover it.
+/// Words use the brainrot trigger syntax: plain whole words, <c>[a; b]</c> variants or <c>regex:</c> patterns.
+/// </summary>
 public sealed class ChatProtectionSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
     [Dependency] private readonly ISharedAdminManager _admin = default!;
     [Dependency] private readonly ServerProtectionPunishmentSystem _punishment = default!;
 
-    private ISawmill _log = default!;
-    private readonly List<ChatProtectionListPrototype> _index = new();
-    private readonly HashSet<string> _icWords = new();
-    private readonly HashSet<string> _oocWords = new();
+    private const string Channel = "OOC";
+    private static readonly ProtoId<ChatProtectionListPrototype> WordList = "OOC_BannedWords";
 
-    private bool _protectionEnabled;
-    private bool _eraseEnabled;
+    private readonly List<string> _words = new();
+    private bool _cached;
+
+    private bool _enabled;
     private bool _banEnabled;
     private bool _kickEnabled;
     private bool _deleteMessagesEnabled;
     private int _banDuration;
-    private bool _cacheDone;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        _log = Logger.GetSawmill("serverprotection.chat_protection");
-        _proto.PrototypesReloaded += OnPrototypesReloaded;
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
 
-        _cfg.OnValueChanged(CCVars.ChatProtectionEnabled, value => _protectionEnabled = value, true);
-        _cfg.OnValueChanged(CCVars.ChatProtectionBanEnabled, value => _banEnabled = value, true);
-        _cfg.OnValueChanged(CCVars.ChatProtectionKickEnabled, value => _kickEnabled = value, true);
-        _cfg.OnValueChanged(CCVars.ChatProtectionEraseEnabled, value => _eraseEnabled = value, true);
-        _cfg.OnValueChanged(CCVars.ChatProtectionDeleteMessages, value => _deleteMessagesEnabled = value, true);
-        _cfg.OnValueChanged(CCVars.ChatProtectionBanDuration, value => _banDuration = value, true);
-    }
-
-    private void CachePrototypes()
-    {
-        _index.Clear();
-        _icWords.Clear();
-        _oocWords.Clear();
-
-        foreach (var proto in _proto.EnumeratePrototypes<ChatProtectionListPrototype>())
-        {
-            _index.Add(proto);
-
-            switch (proto.ID) // Handled by "Prototypes/_Reserve/ServerProtection/chat_protection.yml"
-            {
-                case "IC_BannedWords":
-                    foreach (var word in proto.Words)
-                    {
-                        _icWords.Add(word);
-                    }
-
-                    break;
-
-                case "OOC_BannedWords":
-                    foreach (var word in proto.Words)
-                    {
-                        _oocWords.Add(word);
-                    }
-
-                    break;
-            }
-        }
-
-        _log.Info($"Кэшировано {_icWords.Count} IC и {_oocWords.Count} OOC запрещённых слов.");
+        Subs.CVar(_cfg, CCVars.ChatOocProtectionEnabled, value => _enabled = value, true);
+        Subs.CVar(_cfg, CCVars.ChatOocProtectionBanEnabled, value => _banEnabled = value, true);
+        Subs.CVar(_cfg, CCVars.ChatOocProtectionKickEnabled, value => _kickEnabled = value, true);
+        Subs.CVar(_cfg, CCVars.ChatOocProtectionDeleteMessagesEnabled, value => _deleteMessagesEnabled = value, true);
+        Subs.CVar(_cfg, CCVars.ChatOocProtectionBanDuration, value => _banDuration = value, true);
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
-        CachePrototypes();
+        if (args.WasModified<ChatProtectionListPrototype>())
+            _cached = false;
     }
 
-    public bool CheckICMessage(string message, EntityUid player)
+    private void EnsureCache()
     {
-        if (!_protectionEnabled || string.IsNullOrEmpty(message))
-            return false;
+        if (_cached)
+            return;
 
-        if (!TryGetSession(player, out var session))
-            return false;
+        _words.Clear();
+        _cached = true;
 
-        if (session == null)
-            return false;
+        if (!_proto.TryIndex(WordList, out var list))
+            return;
 
-        if (_admin.IsAdmin(player, true))
-           return false;
-
-        if (!_cacheDone)
-            CachePrototypes();
-
-        foreach (var word in _icWords)
+        foreach (var word in list.Words)
         {
-            if (!message.Contains(word, StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            HandleViolation(session, word, "IC");
-            return true;
+            foreach (var variant in ChatTriggerHelper.ParseTriggerVariants(word))
+            {
+                ChatTriggerHelper.Precompile(variant);
+                _words.Add(variant);
+            }
         }
 
-        _cacheDone = true;
+        Log.Info($"Cached {_words.Count} OOC banned word variants.");
+    }
 
+    /// <summary>
+    /// Checks an out-of-character message: OOC, LOOC or dead chat.
+    /// </summary>
+    /// <returns>True if the message was blocked and the sender punished.</returns>
+    public bool CheckOOCMessage(string message, ICommonSession? session)
+    {
+        if (!_enabled || session == null || string.IsNullOrWhiteSpace(message))
+            return false;
+
+        EnsureCache();
+
+        if (!TryFindWord(message, out var word))
+            return false;
+
+        HandleViolation(session, word);
+        return true;
+    }
+
+    private bool TryFindWord(string message, [NotNullWhen(true)] out string? found)
+    {
+        foreach (var variant in _words)
+        {
+            if (ChatTriggerHelper.MatchesTrigger(message, variant, out found))
+                return true;
+        }
+
+        found = null;
         return false;
     }
 
-    public bool CheckOOCMessage(string message, ICommonSession session)
+    private void HandleViolation(ICommonSession player, string word)
     {
-        if (!_protectionEnabled || string.IsNullOrEmpty(message))
-            return false;
-
-        if (_admin.IsAdmin(session, true))
-            return false;
-
-        if (!_cacheDone)
-            CachePrototypes();
-
-        foreach (var word in _oocWords)
-        {
-            if (!message.Contains(word, StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            HandleViolation(session, word, "OOC");
-            return true;
-        }
-
-        _cacheDone = true;
-
-        return false;
-    }
-
-    private bool TryGetSession(EntityUid player, out ICommonSession? session)
-    {
-        session = null;
-        return _playerManager.TryGetSessionByEntity(player, out session);
-    }
-
-    private void HandleViolation(ICommonSession player, string word, string channel)
-    {
-        var banReason = Loc.GetString("chat-protection-ban-reason", ("word", word), ("channel", channel));
-        var kickReason = Loc.GetString("chat-protection-kick-reason", ("word", word), ("channel", channel));
-        _log.Info($"{player.Name} ({player.UserId}) использовал запрещённое слово: '{word}' в {channel}");
+        Log.Info($"{player.Name} ({player.UserId}) used a banned word in {Channel}: '{word}'");
 
         if (_deleteMessagesEnabled)
             _punishment.DeleteMessages(player);
 
-        if (channel == "IC" && _eraseEnabled)
-            _punishment.EraseCharacter(player);
+        // Admins are checked too, in case an account gets compromised, but they are kicked instead of banned.
+        var isAdmin = _admin.IsAdmin(player, true);
 
-        if (_banEnabled)
+        if (_banEnabled && !isAdmin)
         {
             _punishment.SendAdminAlert(Loc.GetString("chat-protection-admin-announcement-ban-reason",
                 ("player", player.Name),
                 ("word", word),
-                ("channel", channel)));
-            _punishment.ApplyBan(player, banReason, _banDuration);
+                ("channel", Channel)));
+            _punishment.ApplyBan(player,
+                Loc.GetString("chat-protection-ban-reason", ("word", word), ("channel", Channel)),
+                _banDuration);
         }
-        else if (_kickEnabled)
+        else if (_kickEnabled || _banEnabled)
         {
             _punishment.SendAdminAlert(Loc.GetString("chat-protection-admin-announcement-kick-reason",
                 ("player", player.Name),
                 ("word", word),
-                ("channel", channel)));
-            _punishment.KickPlayer(player, kickReason);
+                ("channel", Channel)));
+            _punishment.KickPlayer(player,
+                Loc.GetString("chat-protection-kick-reason", ("word", word), ("channel", Channel)));
+        }
+        else
+        {
+            // No punishment configured: the message is still blocked, so let the admins know.
+            _punishment.SendAdminAlert(Loc.GetString("chat-protection-admin-announcement-blocked",
+                ("player", player.Name),
+                ("word", word),
+                ("channel", Channel)));
         }
     }
 }
