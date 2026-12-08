@@ -30,7 +30,7 @@
           operator: !type:JumpInSlotsOperator
             ignoreFail: true
         
-        - !type:PrimitiveTask
+        - !type:HTNPrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition
               key: Target
