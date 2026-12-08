@@ -23,6 +23,8 @@ ent-BattleRoyale = Battle Royale
 
 # Roles
 
+ent-BattleRoyaleFighter = Battle Royale fighter role
+    .desc = { ent-BaseMindRole.desc }
 ent-SpawnPointMarkerBattleRoyale = Battle Royale spawn
     .desc = { ent-MarkerBase.desc }
     .suffix = Battle Royale

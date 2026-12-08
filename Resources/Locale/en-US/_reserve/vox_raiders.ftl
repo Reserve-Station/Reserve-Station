@@ -24,10 +24,10 @@ ent-MindRoleVoxRaidersCommander = Vox Raiders Commander Role
     .desc = { ent-MindRoleVoxRaiders.desc }
 ent-SpawnPointVoxRaidersCommander = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
-    .suffix = Vox raider commander
+    .suffix = Vox Raiders, Commander
 ent-SpawnPointVoxRaidersOperative = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
-    .suffix = Vox raider
+    .suffix = Vox Raiders, Operative
 
 # Objectives
 
@@ -45,69 +45,70 @@ ent-HandTeleporterExtractObjective = { ent-BaseVoxRaidersObjective }
 chat-radio-vox-raiders = Raider
 ent-EncryptionKeyVoxRaiders = raider encryption key
     .desc = An encryption key used by raiders.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingHeadsetAltVoxRaiders = raider over-ear headset
     .desc = { ent-ClothingHeadsetAlt.desc }
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 
 # Clothing
 
 ent-ClothingMaskGasVoxRaiders = raider mask
     .desc = A comfortable black mask... for vox beaks.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingOuterHardsuitVoxRaidersCombat = combat raider hardsuit
     .desc = Strange blue clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingOuterHardsuitVoxRaidersEngineer = engineer raider hardsuit
     .desc = Strange orange clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingOuterHardsuitVoxRaidersMedical = medical raider hardsuit
     .desc = Strange green clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingOuterHardsuitVoxRaidersStealth = stealth raider hardsuit
     .desc = Strange gray clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingHeadHelmetHardsuitVoxRaidersCombat = combat raider helmet
     .desc = Strange blue clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingHeadHelmetHardsuitVoxRaidersEngineer = engineer raider helmet
     .desc = Strange orange clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingHeadHelmetHardsuitVoxRaidersMedical = medical raider helmet
     .desc = Strange green clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ClothingHeadHelmetHardsuitVoxRaidersStealth = stealth raider helmet
     .desc = Strange gray clothing.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 ent-ActionToggleStealthHardsuit = Stealth hardsuit
     .desc = Toggles your stealth hardsuit. Keep an eye on its charge.
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 
 # Weapons
 
 ent-WeaponSpike = spike
     .desc = A light vox raider rifle. Silent and effective.
-    .suffix = Weapon, Rifle, Vox raider
+    .suffix = Weapon, Rifle, Vox Raiders
 ent-BulletSpike = spike
     .desc = { ent-BaseBullet.desc }
 ent-EnergySpike = energy spike
     .desc = A strange thing.
+    .suffix = Weapon, Melee, Vox Raiders
 
 # Devices
 
 ent-VoxRaidersPinpointer = raider pinpointer
     .desc = { ent-PinpointerBase.desc }
-    .suffix = Vox raider
+    .suffix = Vox Raiders
 verb-categories-pinpointer-target = Set target
 
 # Shuttle
 
 ent-WallShuttleVox = shuttle wall
     .desc = { ent-BaseWall.desc }
-    .suffix = Vox, Exterior
+    .suffix = Vox Raiders, Exterior
 ent-WallShuttleVoxInterior = shuttle wall
     .desc = { ent-BaseWall.desc }
-    .suffix = Vox, Interior
+    .suffix = Vox Raiders, Interior
 ent-WallShuttleVoxDiagonal = shuttle wall
     .desc = Keeps the air in and the greytide out.
-    .suffix = Vox, Diagonal
+    .suffix = Vox Raiders, Diagonal

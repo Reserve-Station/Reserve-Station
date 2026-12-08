@@ -268,9 +268,6 @@
         - id: BoxMagazinePistol
 
 - type: entity
-  name: BR Pistol Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalPistolTableSpawner
   parent: MarkerBase
   components:
@@ -285,9 +282,6 @@
       prob: 0.9
 
 - type: entity
-  name: BR Pistol Ammo Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalPistolAmmoTableSpawner
   parent: MarkerBase
   components:
@@ -465,9 +459,6 @@
         - id: MagazineShotgunLeverRifleEmpty
 
 - type: entity
-  name: BR Shotguns Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalShotgunTableSpawner
   parent: MarkerBase
   components:
@@ -482,9 +473,6 @@
       prob: 0.8
 
 - type: entity
-  name: BR Shotgun Ammo Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalShotgunAmmoTableSpawner
   parent: MarkerBase
   components:
@@ -689,9 +677,6 @@
       # Reserve edit end: Battle Royale enhanced
 
 - type: entity
-  name: BR Carbine Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalCarbineTableSpawner
   parent: MarkerBase
   components:
@@ -706,9 +691,6 @@
       prob: 0.7
 
 - type: entity
-  name: BR Rifle Ammo Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalCarbineAmmoTableSpawner
   parent: MarkerBase
   components:
@@ -784,9 +766,6 @@
       # Reserve edit end: Battle Royale enhanced
 
 - type: entity
-  name: BR Heavy Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalHeavyTableSpawner
   parent: MarkerBase
   components:
@@ -877,9 +856,6 @@
       - id: BeeGrenade
 
 - type: entity
-  name: BR Grenade Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalGrenadeTableSpawner
   parent: MarkerBase
   components:
@@ -1077,9 +1053,6 @@
       # Reserve edit end: Battle Royale enhanced
 
 - type: entity
-  name: BR Melee Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalMeleeTableSpawner
   parent: MarkerBase
   components:

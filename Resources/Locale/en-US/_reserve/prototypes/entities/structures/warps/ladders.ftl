@@ -1,5 +1,5 @@
 ent-BaseLadder = ladder
-    .desc = { "" }
+    .desc = Basic ladder.
 ent-LadderTop = { ent-BaseLadder }
     .desc = The top of a ladder. Use it to go down.
     .suffix = top

@@ -1,0 +1,546 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Death Squad
+#
+# Department of Special Operations death squad: a radio channel, gear, medicine, supplies and armored shuttle parts.
+
+# region Radio
+
+- type: radioChannel
+  id: DS
+  name: chat-radio-death-squad
+  keycode: 'у'
+  frequency: 2213
+  color: "DarkViolet"
+  longRange: true
+
+- type: entity
+  parent: EncryptionKey
+  id: EncryptionKeyDS
+  components:
+  - type: EncryptionKey
+    channels:
+    - DS
+    defaultChannel: DS
+  - type: Sprite
+    layers:
+    - state: crypt_blue
+    - state: cap_label
+
+- type: entity
+  parent: [ClothingHeadsetAlt, BaseCentcommContraband]
+  id: ClothingHeadsetDS
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyDS
+      - EncryptionKeyCentCom
+      - EncryptionKeyStationMaster
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Ears/Headsets/deathsquad.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Ears/Headsets/deathsquad.rsi
+
+# endregion Radio
+
+# region Gear
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingDeathSquadronBackpack
+  components:
+  - type: Sprite
+    sprite: _Reserve/DeathSquad/Clothing/Back/Backpacks/deathsquad-backpack.rsi
+  - type: Storage
+    grid:
+    - 0,0,13,7
+    maxItemSize: Huge
+
+- type: entity
+  parent: [DoorRemoteDefault, BaseCentcommContraband]
+  id: DoorRemoteAllCC
+  components:
+  - type: Sprite
+    layers:
+    - state: door_remotebase
+    - state: door_remotelightscolour
+      color: "#800000"
+    - state: door_remotescreencolour
+      color: "#9400D3"
+  - type: Access
+    tags:
+    - CentralCommand
+    groups:
+    - AllAccess
+
+- type: entity
+  id: CommunicationsConsolePortative
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/tablets.rsi
+    scale: 0.65, 0.65
+    color: "#7FFFD4"
+    layers:
+      - state: tablet
+      - state: generic
+        shader: unshaded
+  - type: CommunicationsConsole
+    title: comms-console-announcement-title-dso
+    global: true
+    color: "DarkViolet"
+    sound:
+      path: /Audio/Misc/delta_alt.ogg
+      params:
+        volume: -4
+  - type: ActivatableUI
+    inHandsOnly: true
+    singleUser: true
+    key: enum.CommunicationsConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CommunicationsConsoleUiKey.Key:
+        type: CommunicationsConsoleBoundUserInterface
+  - type: Prayable
+    sentMessage: prayer-popup-notify-centcom-sent
+    notificationPrefix: prayer-chat-notify-centcom
+    verb: prayer-verbs-call
+    verbImage: null
+  - type: CrewMonitoringServer
+  - type: SingletonDeviceNetServer
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    transmitFrequencyId: CrewMonitor
+    receiveFrequencyId: SuitSensor
+    autoConnect: true
+  - type: WirelessNetworkConnection
+    range: 500
+  - type: StationLimitedNetwork
+
+- type: entity
+  parent: PinpointerBase
+  id: PinpointerNuclearBomb
+  components:
+  - type: Pinpointer
+    whitelist: # Goob edit: pinpointer whitelist
+      components:
+      - Nuke
+    targetName: nuclear warhead
+
+# endregion Gear
+
+# region Medicine
+
+- type: entity
+  parent: Hypospray
+  id: HyposprayDS
+  components:
+  - type: Sprite
+    state: combat_hypo
+  - type: Injector
+    currentTransferAmount: 10
+  - type: UseDelay
+    delay: 1
+  - type: SolutionContainerManager
+    solutions:
+      hypospray:
+        maxVol: 50
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 50
+  - type: SolutionRegeneration
+    solution: hypospray
+    generated:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 0.5
+
+- type: entity
+  parent: MedkitCombat
+  id: MedkitCombatFilledDS
+  components:
+  - type: Item
+    size: Normal
+  - type: Storage
+    grid:
+    - 0,0,4,2
+  - type: ExplosionResistance
+    damageCoefficient: 0.1
+  - type: StorageFill
+    contents:
+      - id: HyposprayDS
+      - id: MedicatedSuture
+      - id: MedicatedSuture
+      - id: RegenerativeMesh
+      - id: RegenerativeMesh
+      - id: BruteAutoInjector
+      - id: BurnAutoInjector
+      - id: AntiPoisonMedipen
+      - id: EmergencyMedipen
+
+- type: reagent
+  id: Omniplus
+  name: reagent-name-omniplus
+  group: Medicine
+  desc: reagent-desc-omniplus
+  physicalDesc: reagent-physical-desc-gelatinous
+  flavor: medicine
+  color: "#F08080"
+  metabolisms:
+    Medicine:
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Burn: -4
+            Toxin: -12
+            Airloss: -8
+            Brute: -3
+      - !type:ModifyBleed
+        amount: -1
+      - !type:ModifyBloodLevel
+        amount: 2
+      - !type:GenericStatusEffect
+        key: Stun
+        time: 3.0
+        type: Remove
+      - !type:GenericStatusEffect
+        key: KnockedDown
+        time: 3.0
+        type: Remove
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThresholdCondition
+          reagent: ChloralHydrate
+          min: 1
+        reagent: ChloralHydrate
+        amount: -20
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThresholdCondition
+          reagent: Nocturine
+          min: 1
+        reagent: Nocturine
+        amount: -20
+      - !type:AdjustTemperature
+        conditions:
+        - !type:TemperatureCondition
+          max: 293.15
+        amount: 1000
+      - !type:AdjustTemperature
+        conditions:
+        - !type:TemperatureCondition
+          min: 293.15
+        amount: -1000
+
+# endregion Medicine
+
+# region Supplies
+
+- type: entity
+  parent: CrateCommandSecure
+  id: CrateServiceDSOExp
+  components:
+  - type: AccessReader
+    access: [[ "CentralCommand" ]]
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: EntityStorage
+    capacity: 100
+  - type: StorageFill
+    contents:
+      - id: C4
+        amount: 20
+      - id: ExGrenade
+        amount: 20
+      - id: EmpGrenade
+        amount: 15
+      - id: GrenadeShrapnel
+        amount: 15
+      - id: GrenadeIncendiary
+        amount: 15
+      - id: GrenadeStinger
+        amount: 15
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: BoxMRE
+  id: BoxMREDS
+  components:
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,2,3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodSnackNutribrick
+        - id: FoodSnackMREBrownie
+        - id: FoodTinMRE
+        - id: FoodSnackEnergy
+        - id: DrinkMREFlask
+        - id: DrinkIcedTeaCan
+        - id: DrinkEnergyDrinkCan
+
+- type: entity
+  parent: Paper
+  id: PaperDS
+  components:
+  - type: Paper
+    stampState: paper_stamp-syndicate
+    stampedBy:
+    - stampedName: stamp-component-stamped-name-deathsquad
+      stampedColor: "#800000"
+    content: doc-text-deathsquad
+
+- type: entity
+  parent: NukeCodePaperStation
+  id: NukeCodePaperDS
+  components:
+  - type: Paper
+    stampState: paper_stamp-syndicate
+    stampedBy:
+    - stampedName: stamp-component-stamped-name-deathsquad
+      stampedColor: "#800000"
+
+# endregion Supplies
+
+# region Shuttle
+
+- type: entity
+  parent: CentcommComputerComms
+  id: DSOComputerComms
+  components:
+    - type: AccessReader
+      access: [[ "CentralCommand" ]]
+    - type: CommunicationsConsole
+      title: comms-console-announcement-title-dso
+      global: true
+      color: "DarkViolet"
+      sound:
+        path: /Audio/Misc/delta_alt.ogg
+        params:
+          volume: -1
+
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsDSO
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AccessReader
+    access: [[ "CentralCommand" ]]
+
+- type: entity
+  parent: BaseWall
+  id: WallShuttleArm
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Sprite
+    sprite: Structures/Walls/shuttle.rsi
+    color: "#505050"
+  - type: Icon
+    sprite: Structures/Walls/shuttle.rsi
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Reflect
+    reflectProb: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: IconSmooth
+    key: walls
+    base: state
+
+- type: entity
+  parent: WallShuttleDiagonal
+  id: WallShuttleDiagonalArm
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Sprite
+    color: "#505050"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Reflect
+    reflectProb: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ShuttleWindowArm
+  parent: ShuttleWindow
+  components:
+  - type: Sprite
+    color: "#505050"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+
+- type: entity
+  parent: ShuttersNormalOpen
+  id: ShuttersArmOpen
+  components:
+  - type: Sprite
+    color: "#505050"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+
+- type: entity
+  parent: AirlockShuttle
+  id: AirlockShuttleArm
+  components:
+  - type: Sprite
+    color: "#505050"
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsDSO ]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Reflect
+    reflectProb: 1
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  parent: Emitter
+  id: EmitterCannon
+  components:
+  - type: AccessReader
+    access: [[ "CentralCommand" ]]
+  - type: Sprite
+    color: "#696969"
+    sprite: Objects/Weapons/Guns/Shuttles/laser.rsi
+    layers:
+    - state: lse-1200c
+    - state: lse-1200c
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: mag-unshaded-9
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Emitter
+    boltType: BulletPlasma
+    fireBurstSize: 99
+    fireInterval: 4
+    fireBurstDelayMin: 0
+    fireBurstDelayMax: 0
+  - type: Gun
+    minAngle: 2
+    maxAngle: 5
+    projectileSpeed: 50
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+      params:
+        volume: 7
+
+- type: entity
+  parent: BulletRocket
+  id: BulletPlasma
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 500
+        Heat: 500
+    ignoreResistances: true
+  - type: Explosive
+    explosionType: HardBomb
+    maxIntensity: 30
+    intensitySlope: 10
+    totalIntensity: 300
+    maxTileBreak: 15
+  - type: EmpOnTrigger
+    range: 5
+    energyConsumption: 1000000
+  - type: FlashOnTrigger
+    range: 10
+    duration: 5
+  - type: Ammo
+    muzzleFlash: null
+  - type: TimedDespawn
+    lifetime: 5.6
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    color: "#800080"
+    scale: 1.4, 1.4
+    layers:
+    - state: omnilaser
+      shader: unshaded
+  - type: PointLight
+    radius: 2.5
+    color: "#800080"
+    energy: 2
+
+- type: entity
+  parent: Thruster
+  id: ThrusterMillitary
+  components:
+  - type: Sprite
+    color: "#808080"
+  - type: Thruster
+    baseThrust: 350
+    thrust: 350
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+
+# endregion Shuttle

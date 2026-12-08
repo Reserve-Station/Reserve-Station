@@ -24,10 +24,10 @@ ent-MindRoleVoxRaidersCommander = Роль командира воксов-ре�
     .desc = { ent-MindRoleVoxRaiders.desc }
 ent-SpawnPointVoxRaidersCommander = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
-    .suffix = Командир воксов-рейдеров
+    .suffix = Воксы-рейдеры, Командир
 ent-SpawnPointVoxRaidersOperative = { ent-BaseAntagSpawner }
     .desc = { ent-BaseAntagSpawner.desc }
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры, Оперативник
 
 # Objectives
 
@@ -45,69 +45,70 @@ ent-HandTeleporterExtractObjective = { ent-BaseVoxRaidersObjective }
 chat-radio-vox-raiders = Рейдерский
 ent-EncryptionKeyVoxRaiders = рейдерский ключ шифрования
     .desc = Ключ шифрования, используемый рейдерами.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingHeadsetAltVoxRaiders = полноразмерная рейдерская гарнитура
     .desc = { ent-ClothingHeadsetAlt.desc }
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 
 # Clothing
 
 ent-ClothingMaskGasVoxRaiders = рейдерская маска
     .desc = Удобная чёрная маска... для клювов воксов.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingOuterHardsuitVoxRaidersCombat = боевой рейдерский скафандр
     .desc = Странная голубая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingOuterHardsuitVoxRaidersEngineer = инженерный рейдерский скафандр
     .desc = Странная оранжевая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingOuterHardsuitVoxRaidersMedical = медицинский рейдерский скафандр
     .desc = Странная зелёная одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingOuterHardsuitVoxRaidersStealth = рейдерский стелс-скафандр
     .desc = Странная серая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingHeadHelmetHardsuitVoxRaidersCombat = боевой рейдерский шлем
     .desc = Странная голубая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingHeadHelmetHardsuitVoxRaidersEngineer = инженерный рейдерский шлем
     .desc = Странная оранжевая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingHeadHelmetHardsuitVoxRaidersMedical = медицинский рейдерский шлем
     .desc = Странная зелёная одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ClothingHeadHelmetHardsuitVoxRaidersStealth = рейдерский стелс-шлем
     .desc = Странная серая одёжка.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 ent-ActionToggleStealthHardsuit = стелс-скафандр
     .desc = Включает и выключает ваш стелс-скафандр. Следите, чтобы он не разрядился.
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 
 # Weapons
 
 ent-WeaponSpike = спайк
     .desc = Лёгкая рейдерская винтовка воксов. Тихая и эффективная.
-    .suffix = Оружие, Винтовка, Вокс-рейдер
+    .suffix = Оружие, Винтовка, Воксы-рейдеры
 ent-BulletSpike = спайк
     .desc = { ent-BaseBullet.desc }
 ent-EnergySpike = энергоспайк
     .desc = Странная штука.
+    .suffix = Оружие, Ближний бой, Воксы-рейдеры
 
 # Devices
 
 ent-VoxRaidersPinpointer = рейдерский пинпоинтер
     .desc = { ent-PinpointerBase.desc }
-    .suffix = Вокс-рейдер
+    .suffix = Воксы-рейдеры
 verb-categories-pinpointer-target = Задать цель
 
 # Shuttle
 
 ent-WallShuttleVox = { ent-WallShuttle }
     .desc = { ent-WallShuttle.desc }
-    .suffix = Вокс, Экстерьер
+    .suffix = Воксы-рейдеры, Экстерьер
 ent-WallShuttleVoxInterior = { ent-WallShuttleInterior }
     .desc = { ent-WallShuttleInterior.desc }
-    .suffix = Вокс, Интерьер
+    .suffix = Воксы-рейдеры, Интерьер
 ent-WallShuttleVoxDiagonal = { ent-WallShuttleDiagonal }
     .desc = { ent-WallShuttleDiagonal.desc }
-    .suffix = Вокс, Диагональная
+    .suffix = Воксы-рейдеры, Диагональная

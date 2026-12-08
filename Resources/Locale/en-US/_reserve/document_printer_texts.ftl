@@ -1251,24 +1251,3 @@ doc-text-printer-report-accomplishment-goals =
 
     =============================================
                                 ⠀[italic]Place for stamps[/italic]
-doc-text-deathsquad =
-    ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
-    ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]     Document form[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]    NanoTrasen[/head]
-    ⠀[color=#1b487e]░░░░██░░██░██░██░[/color]              [bold]    DSO-DS TF-832[/bold]
-    ⠀[color=#1b487e]░░░░██░░░████░███[/color][bold][color=#A52A2A]           TOP SECRET[/color][/bold]
-    ====================================================
-                                ⠀[head=3]MISSION PROTOCOL[/head]
-    ====================================================
-    ⠀[head=3]Primary objective[/head]
-    Protect the reputation of NanoTrasen at any cost. Complete destruction of the facility.
-    ⠀[bold]Interaction with the crew[/bold]
-    Total liquidation. No exceptions.
-    ⠀[bold]Verbal contact with the crew[/bold]
-    Forbidden.
-    ⠀[bold]Use of ship artillery[/bold]
-    Unrestricted.
-    ⠀[bold]BSA request[/bold]
-    As needed.
-    ⠀[bold]Destruction of the station[/bold]
-    Mandatory.

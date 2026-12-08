@@ -57,7 +57,6 @@
 #- type: entity
 #  parent: BaseMindRoleAntag
 #  id: MindRoleVoxRaiders
-#  name: Vox Raider Role
 #  components:
 #  - type: MindRole
 #    roleType: TeamAntagonist
@@ -68,7 +67,6 @@
 #- type: entity
 #  parent: MindRoleVoxRaiders
 #  id: MindRoleVoxRaidersCommander
-#  name: Vox Raiders Commander Role
 #  components:
 #  - type: MindRole
 #    antagPrototype: VoxRaidersCommander
@@ -126,8 +124,6 @@
 #- type: entity
 #  parent: [ BaseVoxRaidersObjective, BaseSurviveObjective ]
 #  id: VoxRaidersSurviveObjective
-#  name: Survive.
-#  description: All of you must survive.
 #  components:
 #  - type: Objective
 #    icon:
@@ -169,8 +165,6 @@
 - type: entity
   parent: BaseItem
   id: EncryptionKeyVoxRaiders
-  name: raider encryption key
-  description: An encryption key used by raiders.
   components:
   - type: EncryptionKey
     channels:
@@ -187,7 +181,6 @@
 #- type: entity
 #  parent: ClothingHeadsetAlt
 #  id: ClothingHeadsetAltVoxRaiders
-#  name: raider headset
 #  components:
 #  - type: EncryptionKeyHolder
 #    keySlots: 7
@@ -208,8 +201,6 @@
 #- type: entity
 #  parent: ClothingMaskGas
 #  id: ClothingMaskGasVoxRaiders
-#  name: raider mask
-#  description: Comfortable black mask... for vox beaks.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/Mask/vox.rsi
@@ -231,8 +222,6 @@
 #- type: entity
 #  parent: ClothingOuterHardsuitBase
 #  id: ClothingOuterHardsuitVoxRaidersCombat
-#  name: combat raider hardsuit
-#  description: Strange blue clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_combat.rsi
@@ -265,8 +254,6 @@
 #- type: entity
 #  parent: ClothingOuterHardsuitBase
 #  id: ClothingOuterHardsuitVoxRaidersEngineer
-#  name: engineer raider hardsuit
-#  description: Strange orange clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_engineer.rsi
@@ -301,8 +288,6 @@
 #- type: entity
 #  parent: ClothingOuterHardsuitBase
 #  id: ClothingOuterHardsuitVoxRaidersMedical
-#  name: medical raider hardsuit
-#  description: Strange green clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_medical.rsi
@@ -335,8 +320,6 @@
 #- type: entity
 #  parent: [ ClothingOuterHardsuitBase, BaseToggleClothing ]
 #  id: ClothingOuterHardsuitVoxRaidersStealth
-#  name: stealth raider hardsuit
-#  description: Strange gray clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/OuterClothing/Hardsuits/vox_raiders_stealth.rsi
@@ -381,8 +364,6 @@
 #  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
 #  id: ClothingHeadHelmetHardsuitVoxRaidersCombat
 #  categories: [ HideSpawnMenu ]
-#  name: combat raider helmet
-#  description: Strange blue clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_combat.rsi
@@ -410,8 +391,6 @@
 #  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
 #  id: ClothingHeadHelmetHardsuitVoxRaidersEngineer
 #  categories: [ HideSpawnMenu ]
-#  name: engineer raider helmet
-#  description: Strange orange clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_engineer.rsi
@@ -439,8 +418,6 @@
 #  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
 #  id: ClothingHeadHelmetHardsuitVoxRaidersMedical
 #  categories: [ HideSpawnMenu ]
-#  name: medical raider helmet
-#  description: Strange green clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_medical.rsi
@@ -468,8 +445,6 @@
 #  parent: [ ClothingHeadHardsuitWithLightBase, ShowMedicalIcons ]
 #  id: ClothingHeadHelmetHardsuitVoxRaidersStealth
 #  categories: [ HideSpawnMenu ]
-#  name: stealth raider helmet
-#  description: Strange gray clothing.
 #  components:
 #  - type: Sprite
 #    sprite: _Reserve/VoxRaiders/Clothing/Head/Hardsuits/vox_raiders_stealth.rsi
@@ -495,8 +470,6 @@
 
 #- type: entity
 #  id: ActionToggleStealthHardsuit
-#  name: Stealth hardsuit
-#  description: Toggles your stealth hardsuit.
 #  components:
 #  - type: InstantAction
 #    event: !type:ToggleActionEvent
@@ -508,8 +481,6 @@
 - type: entity
   parent: [ BaseItem, BaseGunWieldable ]
   id: WeaponSpike
-  name: spike
-  description: Light raider vox rifle. Silent and effective.
   components:
   - type: Sprite
     sprite: _Reserve/VoxRaiders/Objects/Weapons/Guns/Battery/spike.rsi
@@ -550,7 +521,6 @@
   parent: BaseBullet
   id: BulletSpike
   categories: [ HideSpawnMenu ]
-  name: spike
   components:
   - type: Sprite
     sprite: _Reserve/VoxRaiders/Objects/Weapons/Guns/Battery/spike.rsi
@@ -564,8 +534,6 @@
 - type: entity
   parent: BaseMeleeWeaponEnergy
   id: EnergySpike
-  name: energy spike
-  description: Strange thing.
   components:
   - type: Sprite
     sprite: _Reserve/VoxRaiders/Objects/Weapons/Melee/e_spike.rsi
@@ -640,7 +608,6 @@
 - type: entity
   parent: PinpointerBase
   id: VoxRaidersPinpointer
-  name: raider pinpointer
   components:
   - type: Sprite
     sprite: _Reserve/VoxRaiders/Objects/Devices/vox_raiders_pinpointer.rsi
@@ -664,8 +631,6 @@
 - type: entity
   parent: BaseWall
   id: WallShuttleVox
-  name: shuttle wall
-  suffix: Vox, Exterior
   components:
   - type: Damageable
     damageContainer: StructuralInorganic
@@ -698,8 +663,6 @@
 - type: entity
   parent: BaseWall
   id: WallShuttleVoxInterior
-  name: shuttle wall
-  suffix: Vox, Interior
   components:
   - type: RCDDeconstructable
     cost: 6
@@ -735,9 +698,6 @@
 
 - type: entity
   id: WallShuttleVoxDiagonal
-  name: shuttle wall
-  suffix: Vox, Diagonal
-  description: Keeps the air in and the greytide out.
   placement:
     mode: SnapgridCenter
     snap:

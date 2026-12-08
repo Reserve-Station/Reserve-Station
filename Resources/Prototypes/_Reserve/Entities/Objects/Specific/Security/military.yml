@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Military
+#
+# Army bag set: a backpack, a duffel bag and a satchel with extra storage.
+
+# region Bags
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingMilitaryBackpack
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Backpacks/military.rsi
+  - type: Storage
+    grid:
+    - 0,0,8,3
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelMilitary
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Duffels/military.rsi
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,8,4
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackMilitarySatchel
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Satchels/military.rsi
+  - type: Storage
+    grid:
+    - 0,0,8,3
+
+# endregion Bags

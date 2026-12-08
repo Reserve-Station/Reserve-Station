@@ -23,6 +23,8 @@ ent-BattleRoyale = Королевская битва
 
 # Roles
 
+ent-BattleRoyaleFighter = Роль бойца королевской битвы
+    .desc = { ent-BaseMindRole.desc }
 ent-SpawnPointMarkerBattleRoyale = спавн королевской битвы
     .desc = { ent-MarkerBase.desc }
     .suffix = Королевская битва, Battle Royale
@@ -31,7 +33,7 @@ ent-SpawnPointMarkerBattleRoyale = спавн королевской битвы
 
 ent-ClothingBackpackDuffelSyndicateBattleRoyalBundle = королевская связка выживания Синдиката
     .desc = Здесь есть всё, что вам нужно, чтобы выжить.
-    .suffix = НЕ МАППИТЬ, Королевская битва
+    .suffix = НЕ МАППИТЬ, Королевская битва, Battle Royale
 ent-RoyalPinpointer = сэйфпоинтер
     .desc = Портативное устройство, указывающее путь к вашему спасению или смерти.
     .suffix = НЕ МАППИТЬ, Королевская битва, Battle Royale, Пинпоинтер

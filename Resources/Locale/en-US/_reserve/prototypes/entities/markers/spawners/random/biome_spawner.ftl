@@ -1,5 +1,5 @@
 ent-BaseBiomeSpawner = biome spawner
-    .desc = { "" }
+    .desc = Spawns decorations of a specific biome on the selected tile.
 ent-BiomeSpawnerCaves = { ent-BaseBiomeSpawner }
     .suffix = Caves
     .desc = { ent-BaseBiomeSpawner.desc }

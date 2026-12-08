@@ -8,9 +8,6 @@
 
 - type: entity
   id: RoyalCrateSupplyDrop
-  name: supply drop
-  description: Airdropped crate containing valuable battle equipment.
-  suffix: DO NOT MAP, Battle Royale
   parent: CratePirate
   components:
   - type: AmbientSound
@@ -96,9 +93,6 @@
         range: 0, 1
 
 - type: entity
-  name: supply drop spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalCrateSupplyDropSpawner
   parent: MarkerBase
   components:
@@ -259,9 +253,6 @@
       # Reserve edit end: Battle Royale enhanced
 
 - type: entity
-  name: BR Armor Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalArmorTableSpawner
   parent: MarkerBase
   components:
@@ -356,9 +347,6 @@
       # Reserve edit end: Battle Royale enhanced
 
 - type: entity
-  name: BR Helmet Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalHelmetTableSpawner
   parent: MarkerBase
   components:
@@ -406,9 +394,6 @@
       - id: RoyalHyperphaseT4Medipen
 
 - type: entity
-  name: BR Medical Spawner
-  description: BR issue
-  suffix: DO NOT MAP, Battle Royale
   id: RoyalMedicalTableSpawner
   parent: MarkerBase
   components:
