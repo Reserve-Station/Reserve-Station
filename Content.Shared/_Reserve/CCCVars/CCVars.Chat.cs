@@ -5,12 +5,28 @@ using Robust.Shared.Configuration;
 namespace Content.Shared.CCVar;
 
 /// <summary>
-/// Reserve chat moderation. Chat sanitization lives upstream in CCVars.Chat.cs:
-/// chat.chat_sanitizer_enabled (emote shorthands like ":)" to emotes) and
-/// chat.chat_sanitizer_word_replacements_enabled (slang to proper words), both IC only.
+/// Reserve chat moderation: chat sanitization, brainrot and grammar triggers, OOC protection.
 /// </summary>
 public sealed partial class CCVars
 {
+    #region Chat sanitization
+    // Server-side, IC only. Applied to the message before it is sent.
+
+    /// <summary>
+    /// Turn emote shorthands (":)", "лол", "хд" and so on) into emotes. Also required for word replacements.
+    /// Upstream CVar, moved here from CCVars.Chat.cs.
+    /// </summary>
+    public static readonly CVarDef<bool> ChatSanitizerEnabled =
+        CVarDef.Create("chat.chat_sanitizer_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Replace slang with proper words (the chatsanitize replacement accent).
+    /// </summary>
+    public static readonly CVarDef<bool> ChatSanitizerWordReplacementsEnabled =
+        CVarDef.Create("chat.chat_sanitizer_word_replacements_enabled", true, CVar.SERVERONLY);
+
+    #endregion
+
     #region Brainrot and grammar triggers
     // Client-side soft warnings before an IC message is sent (Prototypes/_Reserve/ChatTrigger).
 
