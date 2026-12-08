@@ -29,7 +29,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 
-namespace Content.Server._Orion.ServerProtection;
+namespace Content.Server._Reserve.ServerProtection;
 
 //
 // License-Identifier: AGPL-3.0-or-later

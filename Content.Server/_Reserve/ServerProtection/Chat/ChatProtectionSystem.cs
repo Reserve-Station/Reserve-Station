@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using Content.Shared._Orion.ServerProtection.Chat;
+using Content.Shared._Reserve.ServerProtection.Chat;
 using Content.Shared.Administration.Managers;
 using Content.Shared.CCVar;
 using Robust.Server.Player;
@@ -11,7 +11,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Orion.ServerProtection.Chat;
+namespace Content.Server._Reserve.ServerProtection.Chat;
 
 //
 // License-Identifier: AGPL-3.0-or-later
@@ -63,7 +63,7 @@ public sealed class ChatProtectionSystem : EntitySystem
         {
             _index.Add(proto);
 
-            switch (proto.ID) // Handled by "Prototypes/_Orion/chat_protection.yml"
+            switch (proto.ID) // Handled by "Prototypes/_Reserve/ServerProtection/chat_protection.yml"
             {
                 case "IC_BannedWords":
                     foreach (var word in proto.Words)

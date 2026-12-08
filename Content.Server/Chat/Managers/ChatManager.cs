@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-// using Content.Server._Orion.ServerProtection.Chat; // Reserve edit
+// using Content.Server._Reserve.ServerProtection.Chat; // Reserve edit
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;

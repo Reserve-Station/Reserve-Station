@@ -9,7 +9,7 @@ using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Random;
 
-namespace Content.Server._Orion.ServerProtection.Emoting;
+namespace Content.Server._Reserve.ServerProtection.Emoting;
 
 //
 // License-Identifier: AGPL-3.0-or-later
