@@ -66,9 +66,9 @@
   id: ClothingUniformJumpsuitOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swat.rsi
+    sprite: _Reserve/OCG/jumpsuit.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swat.rsi
+    sprite: _Reserve/OCG/jumpsuit.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -82,9 +82,9 @@
   id: ClothingUniformJumpskirtOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatj.rsi
+    sprite: _Reserve/OCG/jumpskirt.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatj.rsi
+    sprite: _Reserve/OCG/jumpskirt.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -98,9 +98,9 @@
   id: ClothingUniformJumpsuitOCGMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatmedicjumpsuit.rsi
+    sprite: _Reserve/OCG/Medic/jumpsuit.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatmedicjumpsuit.rsi
+    sprite: _Reserve/OCG/Medic/jumpsuit.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -114,9 +114,9 @@
   id: ClothingUniformJumpskirtOCGMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatmedicjumpskirt.rsi
+    sprite: _Reserve/OCG/Medic/jumpskirt.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatmedicjumpskirt.rsi
+    sprite: _Reserve/OCG/Medic/jumpskirt.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -132,27 +132,27 @@
   id: ClothingHeadHatBeretOCGLeader
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatleaderberet.rsi
+    sprite: _Reserve/OCG/beret.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatleaderberet.rsi
+    sprite: _Reserve/OCG/beret.rsi
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretOCGMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatmedicberet.rsi
+    sprite: _Reserve/OCG/Medic/beret.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatmedicberet.rsi
+    sprite: _Reserve/OCG/Medic/beret.rsi
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHelmetOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swathelmet.rsi
+    sprite: _Reserve/OCG/helmet.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swathelmet.rsi
+    sprite: _Reserve/OCG/helmet.rsi
   - type: IngestionBlocker
   - type: ExplosionResistance
     damageCoefficient: 0.8
@@ -163,18 +163,32 @@
         Slash: 0.85
         Piercing: 0.85
   - type: IdentityBlocker
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      Snout: HEAD
+      HeadTop: HEAD
+      HeadSide: HEAD
+      Face: HEAD
 
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatHoodBioOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatbiohood.rsi
+    sprite: _Reserve/OCG/Bio/hood.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatbiohood.rsi
+    sprite: _Reserve/OCG/Bio/hood.rsi
   - type: Tag
     tags:
     - HidesHair
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      Snout: HEAD
+      HeadTop: HEAD
+      HeadSide: HEAD
+      Face: HEAD
   - type: Armor
     modifiers:
       coefficients:
@@ -191,9 +205,9 @@
   id: ClothingMaskGasOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatgasmask.rsi
+    sprite: _Reserve/OCG/gasmask.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatgasmask.rsi
+    sprite: _Reserve/OCG/gasmask.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -214,9 +228,9 @@
   id: ClothingHandsGlovesCombatOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatcombatgloves.rsi
+    sprite: _Reserve/OCG/gloves.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatcombatgloves.rsi
+    sprite: _Reserve/OCG/gloves.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -246,9 +260,9 @@
   id: ClothingOuterArmorOCGLight
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/Vests/swatlightvest.rsi
+    sprite: _Reserve/OCG/Vests/light.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/Vests/swatlightvest.rsi
+    sprite: _Reserve/OCG/Vests/light.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -264,9 +278,9 @@
   id: ClothingOuterArmorOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/Vests/swatmediumvest.rsi
+    sprite: _Reserve/OCG/Vests/medium.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/Vests/swatmediumvest.rsi
+    sprite: _Reserve/OCG/Vests/medium.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -285,9 +299,9 @@
   id: ClothingOuterArmorOCGHeavy
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/Vests/swatheavyvest.rsi
+    sprite: _Reserve/OCG/Vests/heavy.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/Vests/swatheavyvest.rsi
+    sprite: _Reserve/OCG/Vests/heavy.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -305,9 +319,9 @@
   id: ClothingOuterBioOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatbio.rsi
+    sprite: _Reserve/OCG/Bio/suit.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatbio.rsi
+    sprite: _Reserve/OCG/Bio/suit.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -326,9 +340,9 @@
   id: ClothingShoesBootsOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatboots.rsi
+    sprite: _Reserve/OCG/boots.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatboots.rsi
+    sprite: _Reserve/OCG/boots.rsi
   - type: ClothingSpeedModifier
     walkModifier: 1.05
     sprintModifier: 1.05
@@ -340,9 +354,9 @@
   id: ClothingBeltWebbingOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatwedding.rsi
+    sprite: _Reserve/OCG/webbing.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatwedding.rsi
+    sprite: _Reserve/OCG/webbing.rsi
   - type: Storage
     maxItemSize: Huge
     grid:
@@ -353,9 +367,9 @@
   id: ClothingBeltWebbingOCGMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatmedicwedding.rsi
+    sprite: _Reserve/OCG/Medic/webbing.rsi
   - type: Clothing
-    sprite: _Reserve/OCG/swatmedicwedding.rsi
+    sprite: _Reserve/OCG/Medic/webbing.rsi
   - type: Storage
     maxItemSize: Huge
     grid:
@@ -368,7 +382,7 @@
   id: ClothingBackpackSatchelOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatsatchelbag.rsi
+    sprite: _Reserve/OCG/satchel.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -380,7 +394,7 @@
   id: ClothingBackpackSatchelOCGMedic
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatmedicsatchelbag.rsi
+    sprite: _Reserve/OCG/Medic/satchel.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -392,7 +406,7 @@
   id: ClothingBackpackDuffelOCG
   components:
   - type: Sprite
-    sprite: _Reserve/OCG/swatduffelbag.rsi
+    sprite: _Reserve/OCG/duffelbag.rsi
     state: icon
   - type: Storage
     maxItemSize: Huge
@@ -513,12 +527,12 @@
 
 - type: entity
   parent: ChemicalMedipen
-  id: MedipenDifengidramin
+  id: MedipenDiphenhydramine
   components:
   - type: Sprite
     sprite: _Reserve/OCG/medipen.rsi
     layers:
-    - state: medipenDifengidramin
+    - state: medipenDiphenhydramine
       map: ["enum.SolutionContainerLayers.Fill"]
   - type: SolutionContainerManager
     solutions:
@@ -530,7 +544,7 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     changeColor: false
-    emptySpriteName: medipenDifengidramin_empty
+    emptySpriteName: medipenDiphenhydramine_empty
   - type: Tag
     tags: []
 
@@ -811,6 +825,7 @@
     - id: WeaponDisabler
     - id: Crowbar
     - id: BoxHandcuff
+    - id: MedkitFilled
     - id: Flare
     - id: Flare
     - id: Flare
@@ -847,6 +862,12 @@
     contents:
     - id: Truncheon
     - id: Defibrillator
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: EmergencyMedipen
+    - id: EmergencyMedipen
     - id: WeaponDisabler
     - id: Crowbar
     - id: MedkitCombatOCGFilled
@@ -935,7 +956,7 @@
     - id: MedipenDermaline
     - id: MedipenDermaline
     - id: MedipenDexalinePlus
-    - id: MedipenDifengidramin
+    - id: MedipenDiphenhydramine
     - id: MedipenDylovene
     - id: MedipenEphedrine
     - id: MedipenEpinephrine
@@ -967,7 +988,7 @@
   - type: Sprite
     sprite: _Reserve/Objects/Misc/id_cards.rsi
     layers:
-    - state: swat_standartID
+    - state: ocg_operativeID
   - type: Item
     heldPrefix: gold
   - type: IdCard
@@ -986,7 +1007,7 @@
     sprite: _Reserve/Objects/Misc/id_cards.rsi
     layers:
     - state: gold
-    - state: swat_leaderID
+    - state: ocg_leaderID
   - type: Item
     heldPrefix: gold
   - type: IdCard
@@ -1003,7 +1024,7 @@
     sprite: _Reserve/Objects/Misc/id_cards.rsi
     layers:
     - state: gold
-    - state: swat_medicID
+    - state: ocg_medicID
   - type: Item
     heldPrefix: gold
   - type: IdCard
@@ -1026,12 +1047,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-swatstandart
+        pda-ocgoperative
   - type: Pda
     id: OCGOperativeIDCard
   - type: Icon
     sprite: _Reserve/Objects/Devices/pda.rsi
-    state: pda-swatstandart
+    state: pda-ocgoperative
 
 - type: entity
   parent: BasePDA
@@ -1043,12 +1064,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-swatleader
+        pda-ocgleader
   - type: Pda
     id: OCGLeaderIDCard
   - type: Icon
     sprite: _Reserve/Objects/Devices/pda.rsi
-    state: pda-swatleader
+    state: pda-ocgleader
 
 - type: entity
   parent: BasePDA
@@ -1060,12 +1081,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-swatmedic
+        pda-ocgmedic
   - type: Pda
     id: OCGMedicIDCard
   - type: Icon
     sprite: _Reserve/Objects/Devices/pda.rsi
-    state: pda-swatmedic
+    state: pda-ocgmedic
   - type: HealthAnalyzer
     scanDelay: 0.7
     scanningEndSound:
@@ -1092,6 +1113,12 @@
     pocket2: WeaponFlareGun
 
 - type: startingGear
+  parent: OCGOperativeGear
+  id: OCGOperativeGearSatchel
+  equipment:
+    back: ClothingBackpackSatchelOCGOperativeFilled
+
+- type: startingGear
   id: OCGLeaderGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitOCG
@@ -1107,6 +1134,12 @@
     belt: ClothingBeltWebbingOCGLeaderFilled
     pocket1: ClothingHeadHelmetOCG
     pocket2: WeaponFlareGun
+
+- type: startingGear
+  parent: OCGLeaderGear
+  id: OCGLeaderGearDuffel
+  equipment:
+    back: ClothingBackpackDuffelOCGLeaderFilled
 
 - type: startingGear
   id: OCGMedicGear
@@ -1127,6 +1160,12 @@
   inhand:
   - MedkitCombatOCGFilled
 
+- type: startingGear
+  parent: OCGMedicGear
+  id: OCGMedicGearDuffel
+  equipment:
+    back: ClothingBackpackDuffelOCGMedicFilled
+
 # endregion Starting Gear
 
 # region Ghost Roles
@@ -1138,7 +1177,7 @@
   components:
   - type: Sprite
     sprite: _Reserve/OCG/Markers/jobs.rsi
-    state: SwatStandart
+    state: Operative
   - type: RandomMetadata
     nameSegments:
     - OCGNamesFirst
@@ -1162,7 +1201,7 @@
     description: ghost-role-information-ocg-operative-description
   - type: GhostTakeoverAvailable
   - type: Loadout
-    prototypes: [ OCGOperativeGear ]
+    prototypes: [ OCGOperativeGear, OCGOperativeGearSatchel ]
   - type: RandomMetadata
     nameSegments:
     - OCGNamesFirst
@@ -1180,7 +1219,7 @@
   components:
   - type: Sprite
     sprite: _Reserve/OCG/Markers/jobs.rsi
-    state: SwatLeader
+    state: Leader
   - type: RandomMetadata
     nameSegments:
     - OCGLeaderNamesFirst
@@ -1212,7 +1251,7 @@
     description: ghost-role-information-ocg-leader-description
   - type: GhostTakeoverAvailable
   - type: Loadout
-    prototypes: [ OCGLeaderGear ]
+    prototypes: [ OCGLeaderGear, OCGLeaderGearDuffel ]
   - type: RandomMetadata
     nameSegments:
     - OCGLeaderNamesFirst
@@ -1230,7 +1269,7 @@
   components:
   - type: Sprite
     sprite: _Reserve/OCG/Markers/jobs.rsi
-    state: SwatMedic
+    state: Medic
   - type: RandomMetadata
     nameSegments:
     - OCGLeaderNamesFirst
@@ -1254,7 +1293,7 @@
     description: ghost-role-information-ocg-medic-description
   - type: GhostTakeoverAvailable
   - type: Loadout
-    prototypes: [ OCGMedicGear ]
+    prototypes: [ OCGMedicGear, OCGMedicGearDuffel ]
   - type: RandomMetadata
     nameSegments:
     - OCGNamesFirst

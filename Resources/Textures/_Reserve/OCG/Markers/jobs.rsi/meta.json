@@ -11,13 +11,13 @@
       "name": "green"
     },
     {
-      "name": "SwatLeader"
+      "name": "Leader"
     },
     {
-      "name": "SwatMedic"
+      "name": "Medic"
     },
     {
-      "name": "SwatStandart"
+      "name": "Operative"
     }
   ]
 }
