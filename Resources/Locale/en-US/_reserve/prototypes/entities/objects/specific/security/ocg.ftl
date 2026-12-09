@@ -137,10 +137,14 @@ ent-RubberStampOCGLeader = OCG leader stamp
 stamp-component-stamped-name-ocg-leader = MUTINY SUPPRESSED
 
 ent-RingSignetOCGLeader = OCG signet ring
-    .desc = A plain silver-colored ring with a blue stone. The face of the stone is cut like a seal, for signing orders on the move.
+    .desc = A plain gold-colored ring with a blue stone. The face of the stone is cut like a seal, for signing orders on the move.
     .suffix = OCG, Leader
 
 stamp-component-stamped-name-ocg-leader-ring = OCG Command
+
+ent-LighterOCG = OCG lighter
+    .desc = A plain lighter in the squad's blue. It works, which is more than can be said for most things after a riot.
+    .suffix = OCG
 
 # Filled
 

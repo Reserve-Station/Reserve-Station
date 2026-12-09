@@ -883,6 +883,32 @@
     stampedName: stamp-component-stamped-name-ocg-leader-ring
     stampedColor: "#1e3a8a"
 
+# Lighters
+
+- type: entity
+  parent: Lighter
+  id: LighterOCG
+  components:
+  - type: Sprite
+    layers:
+    - state: icon_map
+    - state: cheap_icon_base
+      color: "#2a4fa8"
+    - state: basic_icon_top
+    - state: lighter_flame
+      visible: false
+      shader: unshaded
+      map: [ "flame" ]
+  - type: RandomSprite
+    available: []
+  - type: SolutionContainerManager
+    solutions:
+      Welder:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 16
+        maxVol: 16
+
 # endregion Trinkets
 
 # region Filled
@@ -1227,6 +1253,7 @@
 - type: startingGear
   id: OCGOperativeGear
   equipment:
+    neck: ClothingNeckDogTag
     jumpsuit: ClothingUniformJumpsuitOCG
     back: ClothingBackpackDuffelOCGOperativeFilled
     shoes: ClothingShoesBootsOCG
@@ -1242,6 +1269,7 @@
   storage:
     back:
     - TowelColorOCG
+    - LighterOCG
 
 - type: startingGear
   parent: OCGOperativeGear
@@ -1252,6 +1280,7 @@
 - type: startingGear
   id: OCGLeaderGear
   equipment:
+    neck: ClothingNeckDogTagGold
     jumpsuit: ClothingUniformJumpsuitOCG
     back: ClothingBackpackSatchelOCGLeaderFilled
     shoes: ClothingShoesBootsOCG
@@ -1270,6 +1299,7 @@
     - TowelColorOCGLeader
     - RingSignetOCGLeader
     - RubberStampOCGLeader
+    - LighterGold
 
 - type: startingGear
   parent: OCGLeaderGear
@@ -1280,6 +1310,7 @@
 - type: startingGear
   id: OCGMedicGear
   equipment:
+    neck: ClothingNeckDogTag
     jumpsuit: ClothingUniformJumpsuitOCGMedic
     back: ClothingBackpackSatchelOCGMedicFilled
     shoes: ClothingShoesBootsOCG
@@ -1298,6 +1329,7 @@
   storage:
     back:
     - TowelColorOCGMedic
+    - LighterOCG
 
 - type: startingGear
   parent: OCGMedicGear
