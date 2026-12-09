@@ -119,6 +119,29 @@ ent-MedipenTricordrazine = tricordrazine medipen
     .desc = A special OCG medipen with tricordrazine. A broad-spectrum stimulant.
     .suffix = OCG
 
+# Trinkets
+
+ent-TowelColorOCG = OCG towel
+    .desc = A black towel with a blue stripe. Packed right after the tear gas.
+    .suffix = OCG, Operative
+ent-TowelColorOCGLeader = OCG leader towel
+    .desc = A black towel with a gold stripe. Even the towel outranks you.
+    .suffix = OCG, Leader
+ent-TowelColorOCGMedic = OCG medic towel
+    .desc = A blue towel with a light blue stripe. For wiping off blood, mostly other people's.
+    .suffix = OCG, Medic
+ent-RubberStampOCGLeader = OCG leader stamp
+    .desc = A blue rubber stamp the OCG leader uses to close the paperwork on a riot.
+    .suffix = OCG, Leader
+
+stamp-component-stamped-name-ocg-leader = MUTINY SUPPRESSED
+
+ent-RingSignetOCGLeader = OCG signet ring
+    .desc = A plain silver-colored ring with a blue stone. The face of the stone is cut like a seal, for signing orders on the move.
+    .suffix = OCG, Leader
+
+stamp-component-stamped-name-ocg-leader-ring = OCG Command
+
 # Filled
 
 ent-ClothingBeltWebbingOCGOperativeFilled = { ent-ClothingBeltWebbingOCG }

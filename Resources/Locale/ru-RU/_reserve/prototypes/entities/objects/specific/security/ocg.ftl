@@ -119,6 +119,29 @@ ent-MedipenTricordrazine = медипен трикордразина
     .desc = Специальный медипен для ОКГ, содержит трикордразин, стимулятор широкого действия.
     .suffix = ОКГ
 
+# Trinkets
+
+ent-TowelColorOCG = полотенце ОКГ
+    .desc = Чёрное полотенце с синей полосой. Кладётся в сумку сразу после слезоточивого газа.
+    .suffix = ОКГ, Оперативник
+ent-TowelColorOCGLeader = полотенце лидера ОКГ
+    .desc = Чёрное полотенце с золотой полосой. Даже полотенце старше вас по званию.
+    .suffix = ОКГ, Лидер
+ent-TowelColorOCGMedic = полотенце медика ОКГ
+    .desc = Синее полотенце с голубой полосой. Чтобы вытирать кровь, в основном чужую.
+    .suffix = ОКГ, Медик
+ent-RubberStampOCGLeader = печать лидера ОКГ
+    .desc = Синяя резиновая печать, которой лидер ОКГ закрывает документы по подавленному мятежу.
+    .suffix = ОКГ, Лидер
+
+stamp-component-stamped-name-ocg-leader = МЯТЕЖ ПОДАВЛЕН
+
+ent-RingSignetOCGLeader = перстень-печатка ОКГ
+    .desc = Простое кольцо серебристого цвета с синим камнем. Лицевая сторона камня огранена как печать, чтобы подписывать приказы на ходу.
+    .suffix = ОКГ, Лидер
+
+stamp-component-stamped-name-ocg-leader-ring = Командование ОКГ
+
 # Filled
 
 ent-ClothingBeltWebbingOCGOperativeFilled = { ent-ClothingBeltWebbingOCG }

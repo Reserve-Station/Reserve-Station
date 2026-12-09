@@ -757,6 +757,134 @@
 
 # endregion Medical
 
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCG
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#2a4fa8"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCGLeader
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#c9a43a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCGMedic
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#3fc4f0"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# Leader stamps
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampOCGLeader
+  components:
+  - type: Sprite
+    color: "#2a4fa8"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-ocg-leader
+    stampedColor: "#1e3a8a"
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetOCGLeader
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#c9a43a"
+    - state: gem
+      color: "#3d7bff"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-ocg-leader-ring
+    stampedColor: "#1e3a8a"
+
+# endregion Trinkets
+
 # region Filled
 
 # Belts
@@ -1111,6 +1239,9 @@
     ears: ClothingHeadsetAltCentCom
     belt: ClothingBeltWebbingOCGOperativeFilled
     pocket2: WeaponFlareGun
+  storage:
+    back:
+    - TowelColorOCG
 
 - type: startingGear
   parent: OCGOperativeGear
@@ -1134,6 +1265,11 @@
     belt: ClothingBeltWebbingOCGLeaderFilled
     pocket1: ClothingHeadHelmetOCG
     pocket2: WeaponFlareGun
+  storage:
+    back:
+    - TowelColorOCGLeader
+    - RingSignetOCGLeader
+    - RubberStampOCGLeader
 
 - type: startingGear
   parent: OCGLeaderGear
@@ -1159,6 +1295,9 @@
     pocket2: WeaponFlareGun
   inhand:
   - MedkitCombatOCGFilled
+  storage:
+    back:
+    - TowelColorOCGMedic
 
 - type: startingGear
   parent: OCGMedicGear
