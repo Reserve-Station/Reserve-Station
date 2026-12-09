@@ -74,7 +74,8 @@
         time: 10
       - !type:EyeDamage
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: RoyalHyperphase
           min: 1
       - !type:CleanBloodstream
         cleanseRate: 5
@@ -171,7 +172,8 @@
         type: Remove
       - !type:ResetNarcolepsy
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: RoyalHyperphase
           min: 1
       - !type:PopupMessage
         type: Local
@@ -180,7 +182,7 @@
         probability: 0.3
       - !type:HealthChange
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           min: 25
         damage:
@@ -190,13 +192,13 @@
             Caustic: 5
       - !type:Vomit
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           min: 25
         probability: 0.25
       - !type:Emote
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           min: 25
         emote: Scream
@@ -204,7 +206,7 @@
         probability: 0.3
       - !type:PopupMessage
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           min: 25
         type: Local
@@ -214,14 +216,14 @@
       - !type:AdjustAlert
         alertType: Walking
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           max: 1
         clear: False
         time: 10
       - !type:MovementSpeedModifier
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: RoyalHyperphase
           max: 1
         walkSpeedModifier: 0.3

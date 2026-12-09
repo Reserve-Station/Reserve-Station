@@ -182,7 +182,7 @@ public sealed partial class ZombieBlobSystem : SharedZombieBlobSystem
         RaiseLocalEvent(uid, ref ev, true);
     }
 
-    private void OnShutdown(EntityUid uid, ZombieBlobComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, ZombieBlobComponent component, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(uid))
             return;

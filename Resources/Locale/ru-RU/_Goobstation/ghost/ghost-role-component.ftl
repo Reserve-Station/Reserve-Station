@@ -48,6 +48,9 @@ ghost-role-information-santa-description = Распространите рожд
 ghost-role-information-fillbot-name = Клешнебот
 ghost-role-information-fillbot-description = Подчиняйтесь создателю. Если его нет — действуйте по своей воле.
 
+ghost-role-information-annoying-duckbot-name = Надоедливая утка
+ghost-role-information-annoying-duckbot-description = Вы — настоящая утка. Вы счастливы. Крякайте на всех. Раздражайте всех.
+
 ghost-role-information-sentientanimal-rules = Вы — [color={ role-type-sentient-animal-color }][bold]{ role-type-sentient-animal-name }[/bold][/color]. Нейтральное животное,
     способное действовать в целях самообороны, но в остальном не должны причинять вред экипажу.
     Вы не помните ничего из своей прошлой жизни, и не помните ничего, что могли увидеть в виде призрака.
