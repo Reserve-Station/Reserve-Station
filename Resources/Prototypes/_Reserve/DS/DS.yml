@@ -246,14 +246,14 @@
         type: Remove
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: ChloralHydrate
           min: 1
         reagent: ChloralHydrate
         amount: -20
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: Nocturine
           min: 1
         reagent: Nocturine

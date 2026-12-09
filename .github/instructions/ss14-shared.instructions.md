@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: LicenseRef-OpenSpace-AgentPrompts-Restricted -->
 
 ---
-applyTo: "Content.Shared/**/*.cs,Content.Goobstation.Shared/**/*.cs,Content.Goobstation.Common/**/*.cs,Content.Goobstation.Maths/**/*.cs"
+applyTo: "Content.Shared/**/*.cs,Content.Goobstation.Shared/**/*.cs,Content.Goobstation.Common/**/*.cs,Content.Common/**/*.cs"
 ---
 
 For shared content code (`Content.Shared` and existing shared Goobstation modules):

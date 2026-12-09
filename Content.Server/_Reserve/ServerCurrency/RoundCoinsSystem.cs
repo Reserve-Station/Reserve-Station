@@ -8,6 +8,7 @@ using Content.Server._Reserve.LenaApi;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
 using Content.Shared.GameTicking;
+using Content.Shared.Mind;
 using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Robust.Server.Player;
@@ -46,7 +47,8 @@ public sealed partial class RoundCoinsSystem : EntitySystem
 
     public void AddShiftPay(NetUserId player, int amount, EntityUid mindId)
     {
-        var job = _jobs.MindTryGetJobName(mindId, out var name) ? name : null;
+        // No mind (or a deleted one): no job name. Checked first, as MindTryGetJobName logs an error without a MindComponent
+        var job = HasComp<MindComponent>(mindId) && _jobs.MindTryGetJobName(mindId, out var name) ? name : null;
         _payouts.Add(player, amount, objective: false, job, SessionName(player));
     }
 
