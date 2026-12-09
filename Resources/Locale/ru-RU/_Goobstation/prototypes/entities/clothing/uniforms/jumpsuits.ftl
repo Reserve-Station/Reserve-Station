@@ -88,6 +88,8 @@ ent-ClothingUniformJumpsuitMonk = брюки монаха
 ent-ClothingUniformJumpsuitHawaiGreen = зелёная гавайская рубашка
     .desc = Зелёный цвет ЦентКом™.
     .suffix = ЦентКом
+ent-ClothingUniformJumpsuitHawaiFire = огненная гавайская рубашка
+    .desc = Сувенир из Города Вкуса.
 
 ent-ClothingUniformJumpsuitLash = наряд Хлыста
     .desc = Заставляет вас чувствовать себя придурком.
@@ -102,5 +104,5 @@ ent-ClothingUniformJumpsuitFrisk = кофта целеустремлённост
     .desc = Ношение этой кофты наполняет вас силой целеустремлённости.
     .suffix = Фриск, Андертейл, Undertale, Косплей
 ent-ClothingUniformJumpsuitGoku = костюм воина дракона
-    .desc = Let me handle this!
+    .desc = Позволь мне разобраться с этим!
     .suffix = Гоку, Dragon Ball, Косплей

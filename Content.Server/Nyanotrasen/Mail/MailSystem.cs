@@ -52,7 +52,7 @@ using Content.Shared.Maps;
 using Content.Shared.Random.Helpers;
 using Timer = Robust.Shared.Timing.Timer;
 using Content.Shared.Chat;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Destructible.Thresholds.Triggers;
 
 namespace Content.Server.Mail

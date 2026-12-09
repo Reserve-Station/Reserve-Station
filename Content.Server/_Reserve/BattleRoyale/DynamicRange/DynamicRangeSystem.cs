@@ -9,7 +9,7 @@ using Content.Server.Station.Systems;
 using Content.Shared.Damage;
 using Content.Shared.Audio;
 using Content.Shared.Damage.Systems;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Map;

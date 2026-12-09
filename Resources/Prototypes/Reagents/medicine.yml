@@ -921,7 +921,8 @@
         - !type:ChemRemoveMoodlet  # Reserve edit: Mood System port
           moodPrototype: RomerolEffect
           conditions:
-          - !type:ReagentThresholdCondition
+          - !type:ReagentCondition
+            reagent: Ambuzol
             min: 10
 
 - type: reagent
