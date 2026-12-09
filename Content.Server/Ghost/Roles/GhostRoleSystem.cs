@@ -37,6 +37,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Collections;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Roles.Components;
+using Content.Shared._Reserve.PersonalizedItem; // Reserve edit
 
 namespace Content.Server.Ghost.Roles;
 
@@ -57,6 +58,7 @@ public sealed class GhostRoleSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly PopupSystem _popupSystem = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private readonly PersonalizedItemSystem _personalizedItem = default!; // Reserve edit
 
     private uint _nextRoleIdentifier;
     private bool _needsUpdateGhostRoleCount = true;
@@ -586,7 +588,10 @@ public sealed class GhostRoleSystem : EntitySystem
             return false;
 
         if (player.AttachedEntity != null)
+        {
             _adminLogger.Add(LogType.GhostRoleTaken, LogImpact.Low, $"{player:player} took the {role.Comp.RoleName:roleName} ghost role {ToPrettyString(player.AttachedEntity.Value):entity}");
+            _personalizedItem.PersonalizeItems(player.AttachedEntity.Value); // Reserve edit: Personalized items
+        }
 
         CloseEui(player);
         return true;

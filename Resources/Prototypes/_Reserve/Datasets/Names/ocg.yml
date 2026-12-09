@@ -1,0 +1,17 @@
+- type: localizedDataset
+  id: OCGLeaderNamesFirst
+  values:
+    prefix: names-ocg-leader-first-
+    count: 5
+
+- type: localizedDataset
+  id: OCGNamesFirst
+  values:
+    prefix: names-ocg-first-
+    count: 5
+
+- type: localizedDataset
+  id: OCGNamesLast
+  values:
+    prefix: names-ocg-last-
+    count: 334

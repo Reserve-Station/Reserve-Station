@@ -13,7 +13,7 @@
       - id: ClothingOuterArmorBasicSlim
       - id: ClothingOuterArmorBasic
       - id: ClothingOuterDogi
-      - id: ClothingOuterLightVestSwat
+      - id: ClothingOuterArmorOCGLight
       - id: ClothingOuterCoatDetective
       - id: ClothingOuterHardsuitLuxury
       - id: ClothingOuterVestDetective
@@ -38,7 +38,7 @@
       - id: ClothingOuterWinterWarden
       - id: ClothingOuterArmorRU6B2Vest
       - id: ClothingOuterBioSecurity
-      - id: ClothingOuterBioSwat
+      - id: ClothingOuterBioOCG
       - id: ClothingOuterChameleonArmor
       - id: ClothingOuterCoatAMG
       - id: ClothingOuterCoatAbductor
@@ -87,7 +87,7 @@
       children:
       - id: ClothingOuterVestWebElite
       - id: ClothingModsuitHeadOfSecurityPowerCell
-      - id: ClothingOuterMediumVestSwat
+      - id: ClothingOuterArmorOCG
       - id: ClothingOuterWinterBlueshield
       - id: ClothingOuterArmorBone
       - id: ClothingOuterArmourInvisibleSyndie
@@ -95,7 +95,7 @@
       - id: ClothingOuterArmorCult
       - id: ClothingOuterHardsuitSyndie
       - id: ClothingOuterHardsuitERTSecurity
-      - id: ClothingOuterHeavyVestSwat
+      - id: ClothingOuterArmorOCGHeavy
       - id: ClothingOuterHardsuitCBURN
       - id: ClothingOuterHardsuitCBURNLeader
       - id: ClothingOuterHardsuitSyndieElite
