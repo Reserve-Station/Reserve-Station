@@ -2,7 +2,7 @@
 
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Orion.ServerProtection.Chat;
+namespace Content.Shared._Reserve.ServerProtection.Chat;
 
 [Prototype]
 public sealed partial class ChatProtectionListPrototype : IPrototype

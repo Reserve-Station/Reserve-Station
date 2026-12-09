@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-// using Content.Server._Orion.ServerProtection.Chat; // Reserve edit
+using Content.Server._Reserve.ServerProtection.Chat; // Reserve edit
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Administration.Systems;
@@ -58,7 +58,6 @@ internal sealed partial class ChatManager : IChatManager
     [Dependency] private readonly ILogManager _logManager = default!;
     [Dependency] private readonly LinkAccountManager _linkAccount = default!; // RMC - Patreon
     [Dependency] private readonly DiscordWebhook _discord = default!; // Reserve edit
-    // [Dependency] private readonly ChatProtectionSystem _chatProtection = default!; // Orion // Reserve edit
     [Dependency] private readonly LenaApiManager _lenaApiManager = default!; // Reserve
 
     private ISawmill _sawmill = default!;
@@ -269,12 +268,10 @@ internal sealed partial class ChatManager : IChatManager
         if (HandleRateLimit(player) != RateLimitStatus.Allowed)
             return;
 
-        /* Reserve edit
-        // Orion-Start
-        if (_chatProtection.CheckOOCMessage(message, player) == true)
+        // Reserve edit start: chat protection, OOC banned words
+        if (_entityManager.System<ChatProtectionSystem>().CheckOOCMessage(message, player))
             return;
-        // Orion-End
-        */
+        // Reserve edit end: chat protection, OOC banned words
 
         // Check if message exceeds the character limit
         if (message.Length > MaxMessageLength)

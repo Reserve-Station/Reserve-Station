@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Chat Protection
+
+- type: chatProtectionList
+  id: OOC_BannedWords
+  words:
+  # region Links
+  - 'regex:(?<![\p{L}\d])(?:https?|www)(?!\p{L})\S*'
+  - 'regex:[\p{L}\d\-]+\.(?:gg|com|ru)(?![\p{L}\d])\S*'
+  - dscrd
+  # endregion
+
+  # region Raid spam
+  - 'regex:(?<!\p{L})опг\s+рыбно[\p{L}]*'
+  - 'regex:(?<!\p{L})nabe[gb][\p{L}]*'
+  # endregion
+
+  # region Hate speech
+  # WW2 symbols, codes and slogans
+  - 'regex:[卍卐]|[ϟᛋᛊ]\s*[ϟᛋᛊ]'
+  - 'regex:(?<![\d/])14\s*[/\\\-]?\s*88(?!\d)'
+  - 'regex:(?<!\p{L})(?:s[i1]e?g\s*h[e3]?[i1]l|з[иі]г\s*ха[йи]?ль|зиг(?:а|у|е|ой|ует|ую[\p{L}]*|ов[\p{L}]*|ан[\p{L}]*|ну[\p{L}]*))(?!\p{L})'
+  - 'regex:(?<!\p{L})(?:h[e3][i1]l\s*h[i1]tl[e3]r|ха[йи]ль\s*г[иі]тлер[\p{L}]*|wh[i1]te\s*p[o0]wer|wpww|rahowa)(?!\p{L})'
+  # Racial slurs, English
+  - 'regex:(?<!\p{L})n[i1!]+(?:gg?|bb)(?:[e3]+r+|[a@4]+h?|uh)[sz]?(?!\p{L})'
+  - 'regex:(?<!\p{L})(?:ch[i1]nks?|sp[i1]cs?|k[i1]kes?|wetbacks?)(?!\p{L})'
+  # Racial and ethnic slurs, Russian
+  # - 'regex:(?<!\p{L})н[иі]+гг?(?:ер(?:ы|а|у|ом|ов|ам|ами|ах|е)?|а|ы|ой|у)(?!\p{L})'
+  # - 'regex:(?<!\p{L})(?:х[оа]х[оа]?л(?:[аыу]|ов|ом|ам|ами|ах)?|хохл(?:ят|яц|уш|ос)[\p{L}]*|м[оа]скал(?:ь|и|я|ю|ей|ем|ям|ями|ях)|к[оа]цап[\p{L}]*|русн(?:я|и|ю|ей|е))(?!\p{L})'
+  # - 'regex:(?<!\p{L})(?:жид(?:[ауыоеё]|ом|ам|ами|ах|ов[\p{L}]*|яр[\p{L}]*)?|чурк(?:а|и|е|у|ой|ам|ами|ах)|чурок|хач(?:и|а|у|ом|ей|ам|ами|ах|ик[\p{L}]*|ьё|ье)?|черножоп[\p{L}]*)(?!\p{L})'
+  # Homophobic and transphobic slurs, English
+  - 'regex:(?<!\p{L})(?:f[a@4]gg?(?:[o0]ts?|s)?|tr[a@4]nn(?:y|ies))(?!\p{L})'
+  # Homophobic and transphobic slurs, Russian (and transliterated)
+  # - 'regex:(?<!\p{L})(?:пид[оа]?р[\p{L}]*|p[i1]d[oa]?r[\p{L}]*|педик(?:[аиуе]|ом|ов|ами|ах)?)(?!\p{L})'
+  # Harassment
+  - 'regex:(?<!\p{L})(?:kys|kill\s*(?:your|ur)\s*self|убей\s*себя|убейся|выпились|выпилитесь)(?!\p{L})'
+  # endregion
