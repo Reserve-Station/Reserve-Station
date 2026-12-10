@@ -75,9 +75,3 @@
   name: Andrew Sega (remixed by Rivgane) - Mechanism 8
   path:
     path: /Audio/_Reserve/Jukebox/mechanismeight.ogg
-
-- type: jukebox
-  id: space_rangers_2_song
-  name: Space Rangers 2 - Song
-  path:
-    path: /Audio/_Reserve/Jukebox/SpaceRangers2-Song.ogg
