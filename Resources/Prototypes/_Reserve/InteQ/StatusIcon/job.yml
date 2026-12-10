@@ -1,0 +1,13 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconInteQ
+  icon:
+    sprite: /Textures/_Reserve/InteQ/Interface/Misc/job_icons.rsi
+    state: InteQ
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconInteQLeader
+  icon:
+    sprite: /Textures/_Reserve/InteQ/Interface/Misc/job_icons.rsi
+    state: InteQ-Leader

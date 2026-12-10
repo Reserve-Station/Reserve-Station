@@ -2,8 +2,10 @@ using Content.Client._Reserve.ChatTrigger.UI;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Shared._Reserve.ChatTrigger;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Robust.Client.UserInterface;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -15,8 +17,12 @@ public sealed class ChatTriggerSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
     [Dependency] private readonly ReserveBrainrotClientSystem _reserveBrainrot = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
 
     private ChatUIController? _chatController;
+
+    private bool _brainrotEnabled;
+    private bool _grammarEnabled;
 
     private GrammarnaziBotWindow? _grammarWindow;
     private BrainrotBotWindow? _brainrotWindow;
@@ -39,6 +45,9 @@ public sealed class ChatTriggerSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+
+        Subs.CVar(_cfg, CCVars.ChatBrainrotEnabled, value => _brainrotEnabled = value, true);
+        Subs.CVar(_cfg, CCVars.ChatGrammarEnabled, value => _grammarEnabled = value, true);
 
         RebuildTriggerCaches();
 
@@ -100,7 +109,7 @@ public sealed class ChatTriggerSystem : EntitySystem
 
     private void OnBeforeMessageSent(object? sender, ChatBeforeMessageSentEventArgs args)
     {
-        if ((args.Channel & IcChannels) == 0)
+        if ((args.Channel & IcChannels) == 0 || !_brainrotEnabled && !_grammarEnabled)
         {
             CloseWarningWindows();
             return;
@@ -111,7 +120,7 @@ public sealed class ChatTriggerSystem : EntitySystem
         var channel = args.Channel;
         var rawText = args.RawText;
 
-        foreach (var trigger in _cachedGrammarTriggers)
+        foreach (var trigger in _grammarEnabled ? _cachedGrammarTriggers : [])
         {
             foreach (var variant in trigger.Variants)
             {
@@ -124,7 +133,7 @@ public sealed class ChatTriggerSystem : EntitySystem
             }
         }
 
-        foreach (var trigger in _cachedBrainrotTriggers)
+        foreach (var trigger in _brainrotEnabled ? _cachedBrainrotTriggers : [])
         {
             foreach (var variant in trigger.Variants)
             {
@@ -137,7 +146,7 @@ public sealed class ChatTriggerSystem : EntitySystem
             }
         }
 
-        foreach (var variants in _reserveBrainrot.ParsedVariants)
+        foreach (var variants in _brainrotEnabled ? _reserveBrainrot.ParsedVariants : [])
         {
             foreach (var variant in variants)
             {

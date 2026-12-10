@@ -34,6 +34,9 @@
 ## Выпечка & Десерты
 <GuideFoodIngredientGroupEmbed Group="Dessert"/>
 
+## Пончики
+<GuideFoodIngredientGroupEmbed Group="Donut"/>
+
 ## Супы & Рагу
 <GuideFoodIngredientGroupEmbed Group="Soup"/>
 

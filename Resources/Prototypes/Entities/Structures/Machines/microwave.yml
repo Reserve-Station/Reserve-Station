@@ -8,6 +8,7 @@
   components:
   - type: Microwave
     capacity: 30  # Reserve edit: Orchid's Garden - Expand Microwave
+    objectHeatMultiplier: 24 # Reserve edit: Orchid's Garden - Overcooking
     canMicrowaveIdsSafely: false # Goobstation
     explosionChance: .25 # Goobstation
   - type: Appearance

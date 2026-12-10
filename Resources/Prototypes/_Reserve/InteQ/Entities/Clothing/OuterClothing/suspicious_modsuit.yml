@@ -1,0 +1,8 @@
+- type: entity
+  parent: ClothingModsuitChestplateStandard
+  id: ClothingModsuitChestplateSuspicious
+  name: suspicious hardsuit chestplate
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Modsuits/suspicious.rsi

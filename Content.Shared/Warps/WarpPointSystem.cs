@@ -8,7 +8,7 @@ namespace Content.Shared.Warps;
 
 public sealed class WarpPointSystem : EntitySystem
 {
-    private Dictionary<string, EntityUid> warpPoints = new Dictionary<string, EntityUid>(); // Corvax-Next-Warper
+    private Dictionary<string, EntityUid> warpPoints = new Dictionary<string, EntityUid>(); // Reserve edit: Warper
 
     public override void Initialize()
     {
@@ -16,9 +16,9 @@ public sealed class WarpPointSystem : EntitySystem
         SubscribeLocalEvent<WarpPointComponent, ExaminedEvent>(OnWarpPointExamine);
     }
 
-    // Corvax-Next-Warper-Start
+    // Reserve edit start: Warper
     public EntityUid? FindWarpPoint(string id) => IoCManager.Resolve<IEntityManager>().EntityQuery<WarpPointComponent>(true).FirstOrDefault(p => p.Location == id)?.Owner;
-    // Corvax-Next-Warper-End
+    // Reserve edit end: Warper
 
     private void OnWarpPointExamine(EntityUid uid, WarpPointComponent component, ExaminedEvent args)
     {

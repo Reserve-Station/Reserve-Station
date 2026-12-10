@@ -1,7 +1,7 @@
 - type: breed
   parent: BaseMutation
   id: OilMutation
-  breedName: oil slime
+  breedName: xenobio-breed-oil # Reserve edit: localization-fix
   producedExtract: OilSlimeExtract
   components:
   - type: Slime
@@ -17,7 +17,7 @@
 - type: breed
   parent: BaseMutation
   id: LightPinkMutation
-  breedName: light pink slime
+  breedName: xenobio-breed-light-pink # Reserve edit: localization-fix
   producedExtract: LightPinkSlimeExtract
   components:
   - type: Slime
@@ -31,7 +31,7 @@
 - type: breed
   parent: BaseMutation
   id: BlackMutation
-  breedName: black slime
+  breedName: xenobio-breed-black # Reserve edit: localization-fix
   producedExtract: BlackSlimeExtract
   components:
   - type: Slime
@@ -45,7 +45,7 @@
 - type: breed
   parent: BaseMutation
   id: AdamantineMutation
-  breedName: adamantine slime
+  breedName: xenobio-breed-adamantine # Reserve edit: localization-fix
   producedExtract: AdamantineSlimeExtract
   components:
   - type: Slime

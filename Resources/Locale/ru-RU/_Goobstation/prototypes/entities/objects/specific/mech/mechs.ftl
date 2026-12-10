@@ -47,6 +47,7 @@ ent-MechSeraphFilled = { ent-MechSeraphBattery }
     .desc = { ent-MechSeraphBattery.desc }
 ent-MechGygaxSyndie = Тёмный Гигакс
     .desc = Модифицированный Гигакс, используемый в гнусных целях. На обратной стороне брони имеется надпись «Cybersun Inc.».
+    .suffix = Cybersun
 ent-MechGygaxSyndieBattery = { ent-MechGygaxSyndie }
     .suffix = Батарея
     .desc = { ent-MechGygaxSyndie.desc }

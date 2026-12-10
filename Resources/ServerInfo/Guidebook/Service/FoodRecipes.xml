@@ -38,6 +38,9 @@ This is the latest published version of NanoTrasen Central Command Kitchen de Cu
 ## Pastries & Desserts
 <GuideFoodIngredientGroupEmbed Group="Dessert"/>
 
+## Donuts
+<GuideFoodIngredientGroupEmbed Group="Donut"/>
+
 ## Soups & Stews
 <GuideFoodIngredientGroupEmbed Group="Soup"/>
 

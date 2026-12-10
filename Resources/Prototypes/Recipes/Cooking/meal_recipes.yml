@@ -600,7 +600,7 @@
   name: moldy bread slice recipe
   result: FoodBreadMoldySlice
   time: 5
-  group: Breads
+  group: Secret  # Reserve edit: Orchid's Garden - Overcooking
   solids:
     FoodBreadPlainSlice: 1
     FoodFlyAmanita: 1
@@ -1251,13 +1251,13 @@
   id: RecipeCocoTart
   name: chocolate lava tart recipe
   result: FoodTartCoco
-  time: 15
+  time: 10 # Reserve edit: Orchid's Garden - Overcooking
   group: Pie
   reagents:
     Sugar: 5
     Milk: 5
   solids:
-    FoodDoughPie: 1
+    FoodDoughPastryBase: 1 # Reserve edit: Orchid's Garden - Overcooking
     FoodSnackChocolateBar: 3
     FoodPlateTin: 1
 
@@ -1265,14 +1265,14 @@
   id: RecipeGappleTart
   name: golden apple streusel tart recipe
   result: FoodTartGapple
-  time: 15
+  time: 10 # Reserve edit: Orchid's Garden - Overcooking
   group: Pie
   reagents:
     # Gold: 10  # Reserve edit start: Orchid's Garden - Tidy Kitchen
     Sugar: 5
     Milk: 5
   solids:
-    FoodDoughPie: 1
+    FoodDoughPastryBase: 1 # Reserve edit: Orchid's Garden - Overcooking
     FoodGoldenAppleSlice: 8  # Reserve edit start: Orchid's Garden - Tidy Kitchen
     FoodPlateTin: 1
 
@@ -1280,13 +1280,13 @@
   id: RecipeGrapeTart
   name: grape tart recipe
   result: FoodTartGrape
-  time: 15
+  time: 10 # Reserve edit: Orchid's Garden - Overcooking
   group: Pie
   reagents:
     Sugar: 5
     Milk: 5
   solids:
-    FoodDoughPie: 1
+    FoodDoughPastryBase: 1 # Reserve edit: Orchid's Garden - Overcooking
     FoodGrape: 3
     FoodPlateTin: 1
 
@@ -1294,13 +1294,13 @@
   id: RecipeMimeTart
   name: mime tart recipe
   result: FoodTartMime
-  time: 15
+  time: 10 # Reserve edit: Orchid's Garden - Overcooking
   group: Pie
   reagents:
     Sugar: 5
     Milk: 5
   solids:
-    FoodDoughPie: 1
+    FoodDoughPastryBase: 1 # Reserve edit: Orchid's Garden - Overcooking
     FoodMimanaSlice: 12  # Reserve edit: Orchid's Garden - Tidy Kitchen
     FoodPlateTin: 1
 

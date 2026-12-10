@@ -1,0 +1,28 @@
+- type: job
+  id: InteQVanguard
+  name: job-name-inteq-vanguard
+  description: job-description-inteq-vanguard
+  playTimeTracker: InteQVanguard
+  setPreference: false
+  icon: "JobIconInteQ"
+  supervisors: job-supervisors-hire
+  canBeAntag: false
+  goobcoins: 20 #Контент Goobstation
+  access:
+  - InteQVanguard
+  - Maintenance
+
+- type: job
+  id: InteQVanguardLeader
+  name: job-name-inteq-vanguard-leader
+  description: job-description-inteq-vanguard-leader
+  playTimeTracker: InteQVanguardLeader
+  setPreference: false
+  icon: "JobIconInteQLeader"
+  supervisors: job-supervisors-hire
+  canBeAntag: false
+  goobcoins: 20 #Контент Goobstation
+  access:
+  - InteQVanguard
+  - InteQVanguardLeader
+  - Maintenance

@@ -1569,7 +1569,7 @@
   - type: Seed
     seedId: pumpkinKiller
   - type: Sprite
-    sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+    sprite: _Reserve/Objects/Specific/Hydroponics/pumpkin_killer.rsi
     state: seed
 
 - type: seed
@@ -1577,7 +1577,7 @@
   name: seeds-pumpkin-killer-name
   noun: seeds-noun-seeds
   displayName: seeds-pumpkin-killer-display-name
-  plantRsi: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  plantRsi: _Reserve/Objects/Specific/Hydroponics/pumpkin_killer.rsi
   plantLogImpact: High
   harvestLogImpact: High
   packetPrototype: PumpkinKillerSeeds
