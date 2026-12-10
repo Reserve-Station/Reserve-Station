@@ -366,7 +366,7 @@ ent-HugeBeakerPersonal = огромная персональная мензур�
     .desc = { ent-HugeBeaker.desc }
     .suffix = Лодаут, Рабочие безделушки, Химик
 
-beaker-examine-owner = Мензурка с нанесенной лазерной гравировкой: [color=white]{ $name }[/color].
+beaker-examine-owner = Мензурка с нанесённой лазерной гравировкой: [color=white]{ $name }[/color].
 
 # Lawyer
 
