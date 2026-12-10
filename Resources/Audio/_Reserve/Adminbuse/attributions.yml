@@ -1,0 +1,4 @@
+- files: ["ai_malf_1.ogg", "ai_malf_2.ogg", "ai_malf_3.ogg", "ai_malf_4.ogg", "aimalf.ogg", "artillery.ogg", "i-storm1.ogg", "irod.ogg", "noert.ogg", "outbreak5.ogg", "portal.ogg", "vox_arrival.ogg", "vox_returns.ogg", "xeno_crew_win.ogg", "xeno_first_help.ogg", "xeno_first_help_fail.ogg", "xeno_second_help.ogg", "xeno_second_help_fail.ogg", "yesert.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from TauCetiClassic"
+  source: "https://github.com/TauCetiStation/TauCetiClassic/commit/92d2767dbb39f28540f78d5055e7be1eb7acee98"

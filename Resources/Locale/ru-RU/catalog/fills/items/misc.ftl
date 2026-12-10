@@ -1,6 +1,6 @@
 ent-ClothingShoesBootsCombatFilled = { ent-ClothingShoesBootsCombat }
-    .suffix = Заполненный
     .desc = { ent-ClothingShoesBootsCombat.desc }
+    .suffix = Армия, Заполненный
 ent-ClothingShoesBootsJackFilled = { ent-ClothingShoesBootsJack }
     .desc = { ent-ClothingShoesBootsJack.desc }
     .suffix = { ent-ClothingShoesBootsSecFilled.suffix }
@@ -25,5 +25,5 @@ ent-ClothingShoesBootsMercFilled = { ent-ClothingShoesBootsMerc }
     .suffix = Заполненный
     .desc = { ent-ClothingShoesBootsMerc.desc }
 ent-ClothingShoesBootsSyndieFilled = { ent-ClothingShoesBootsCombat }
-    .suffix = Заполненный, Метательный нож
     .desc = { ent-ClothingShoesBootsCombat.desc }
+    .suffix = Армия, Заполненный, Метательный нож

@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: CBURN
+#
+# CBURN (РХБЗЗ): CentComm's chemical, biological, radiological and nuclear cleanup squad.
+# Commander exosuit and squad trinkets.
+
+# region Hardsuit
+
+- type: entity
+  parent: ClothingOuterHardsuitBase
+  id: ClothingOuterHardsuitCBURNLeader
+  components:
+  - type: Sprite
+    sprite: _Reserve/CBURN/Clothing/OuterClothing/Hardsuits/cburncommander.rsi
+  - type: Clothing
+    sprite: _Reserve/CBURN/Clothing/OuterClothing/Hardsuits/cburncommander.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.02
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7
+        Slash: 0.25 # Goobstation - CBURN should protect against zombie attacks
+        Piercing: 0.6
+        Heat: 0.05
+        Cold: 0.1
+        Shock: 0.1
+        Radiation: 0.1
+        Caustic: 0.1
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing # Goobstation - Modsuits change
+    clothingPrototypes:
+      head:  ClothingHeadHelmetCBURNLeader
+  - type: ModifyDelayedKnockdown # Goobstation
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance # Goobstation
+    damageCoefficient: 0.5
+
+- type: entity
+  parent: ClothingHeadHardsuitWithLightBase
+  categories: [ HideSpawnMenu ]
+  id: ClothingHeadHelmetCBURNLeader
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Reserve/CBURN/Clothing/Head/Hardsuits/cburncommander.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+    - state: light-overlay
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-head
+      - state: equipped-head-unshaded
+        shader: unshaded
+  - type: PointLight
+    color: orange
+  - type: PressureProtection
+    highPressureMultiplier: 0.08
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.005
+    coolingCoefficient: 0.005
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.1
+        Shock: 0.1
+        Cold: 0.2
+        Radiation: 0.2
+
+# endregion Hardsuit
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorCBURN
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1f2421"
+    - state: iconstripe
+      color: "#5b7066"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1f2421"
+      right:
+      - state: inhand-right
+        color: "#1f2421"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1f2421"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1f2421"
+      belt:
+      - state: equipped-BELT
+        color: "#1f2421"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# endregion Trinkets
