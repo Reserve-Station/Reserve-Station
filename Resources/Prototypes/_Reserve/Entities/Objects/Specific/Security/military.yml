@@ -442,7 +442,7 @@
     mask: ClothingMaskNeckGaiter
     eyes: ClothingEyesGlassesSunglasses
     jumpsuit: ClothingUniformJumpsuitArmyDesert
-    outerClothing: ClothingOuterArmorBasicSlim
+    outerClothing: ClothingOuterArmorBulletproof
     back: ClothingBackpackMilitarySatchel
     suitstorage: WeaponRifleAk
   storage:
@@ -477,7 +477,7 @@
     mask: ClothingMaskBandBlack
     eyes: ClothingEyesGlassesSunglasses
     jumpsuit: ClothingUniformJumpsuitArmyBlack
-    outerClothing: ClothingOuterArmorBulletproof
+    outerClothing: ClothingOuterArmorBasicSlim
     back: ClothingBackpackDuffelMilitary
     suitstorage: WeaponRifleLecter
   storage:
@@ -494,7 +494,7 @@
     mask: ClothingMaskNeckGaiter
     eyes: ClothingEyesGlassesMercenary
     jumpsuit: ClothingUniformJumpsuitArmyBlack
-    outerClothing: ClothingOuterArmorBasicSlim
+    outerClothing: ClothingOuterArmorBulletproof
     suitstorage: WeaponSubMachineGunDrozd
   storage:
     belt:
