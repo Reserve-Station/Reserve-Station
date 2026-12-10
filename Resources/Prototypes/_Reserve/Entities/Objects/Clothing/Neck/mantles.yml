@@ -1,8 +1,6 @@
 - type: entity
   parent: SurveillanceWirelessCameraBodySecurity
   id: ClothingNeckMantleVeteranSecurityBodycam
-  name: veteran security's mantle with bodycam
-  description: A veteran security mantle with an integrated security bodycam.
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
