@@ -14,7 +14,7 @@
 - type: patronTier
   id: Maecenas1
   databaseId: 1
-  name: maecenas-tier-1
+  name: maecenas
   discordRole: 1367602820106162197
   priority: 50
   icon: OocIconMaecenas
@@ -138,7 +138,7 @@
   databaseId: 8
   name: maecenas-tier-pride
   discordRole: 1325464315909771365
-  priority: 52
+  priority: 53
   icon: OocIconReservePride
   showOnCredits: true
   oocIconTiers:
@@ -149,7 +149,7 @@
   databaseId: 9
   name: maecenas-tier-booster
   discordRole: 1317919938626977874
-  priority: 51
+  priority: 52
   icon: OocIconBooster
   showOnCredits: true
   ghostColor: true
@@ -364,3 +364,19 @@
   showOnCredits: false
   oocIconTiers:
   - SentryCadet
+
+- type: patronTier
+  id: MaecenasCoins
+  databaseId: 73
+  name: maecenas-tier-coins
+  discordRole: 1580260022695370903
+  priority: 51
+  icon: OocIconMaecenas
+  showOnCredits: true
+  ghostColor: false
+  ghostCosmetics: false
+  ghostParticles: false
+  lobbyMessage: false
+  roundEndShoutout: false
+  oocIconTiers:
+  - Maecenas1
