@@ -276,6 +276,7 @@
 - type: startingGear
   id: SecuritySwatGear
   equipment:
+    neck: ClothingNeckDogTag
     head: ClothingHeadHelmetSecuritySwat
     eyes: ClothingEyesGlassesSecurity
     mask: ClothingMaskBalaclavaSecuritySwat

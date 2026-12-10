@@ -2,8 +2,8 @@
 #
 # Title: CBURN
 #
-# CBURN commander exosuit and its helmet: a leader version of the upstream CBURN exosuit.
-# Also dropped as Battle Royale armor loot.
+# CBURN (РХБЗЗ): CentComm's chemical, biological, radiological and nuclear cleanup squad.
+# Commander exosuit and squad trinkets.
 
 # region Hardsuit
 
@@ -89,3 +89,41 @@
         Radiation: 0.2
 
 # endregion Hardsuit
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorCBURN
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1f2421"
+    - state: iconstripe
+      color: "#5b7066"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1f2421"
+      right:
+      - state: inhand-right
+        color: "#1f2421"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1f2421"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1f2421"
+      belt:
+      - state: equipped-BELT
+        color: "#1f2421"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# endregion Trinkets

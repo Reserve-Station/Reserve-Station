@@ -28,6 +28,15 @@ ent-PinpointerNuclearBomb = nuclear warhead pinpointer
     .desc = Portable tracking device. Capable of detecting the nearest nuclear warhead.
     .suffix = Death Squad
 
+# Trinkets
+
+ent-TowelColorDeathSquad = death squad towel
+    .desc = A black towel with a cyan stripe. Nobody has ever seen it used, and nobody has asked.
+    .suffix = Death Squad
+ent-LighterDeathSquad = death squad lighter
+    .desc = A plain lighter in the squad's cyan. It lights the cigarette after the job is done.
+    .suffix = Death Squad
+
 # Medicine
 
 ent-HyposprayDS = combat hypospray

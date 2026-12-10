@@ -2,7 +2,8 @@
 #
 # Title: Death Squad
 #
-# Department of Special Operations death squad: a radio channel, gear, medicine, supplies and armored shuttle parts.
+# Death Squad (Эскадрон смерти): the Department of Special Operations (DSO) strike team, sent when a station can't be saved.
+# Squad radio, gear, trinkets, medicine, supplies and an armored shuttle.
 
 # region Radio
 
@@ -129,6 +130,70 @@
     targetName: nuclear warhead
 
 # endregion Gear
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorDeathSquad
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#241013"
+    - state: iconstripe
+      color: "#38dcda"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#241013"
+      right:
+      - state: inhand-right
+        color: "#241013"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#241013"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#241013"
+      belt:
+      - state: equipped-BELT
+        color: "#241013"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# Lighters
+
+- type: entity
+  parent: Lighter
+  id: LighterDeathSquad
+  components:
+  - type: Sprite
+    layers:
+    - state: icon_map
+    - state: cheap_icon_base
+      color: "#38dcda"
+    - state: basic_icon_top
+    - state: lighter_flame
+      visible: false
+      shader: unshaded
+      map: [ "flame" ]
+  - type: RandomSprite
+    available: []
+  - type: SolutionContainerManager
+    solutions:
+      Welder:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 16
+        maxVol: 16
+
+# endregion Trinkets
 
 # region Medicine
 

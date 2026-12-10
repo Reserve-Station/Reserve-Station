@@ -10,3 +10,9 @@ ent-ClothingOuterHardsuitCBURNLeader = CBURN commander exosuit
 ent-ClothingHeadHelmetCBURNLeader = CBURN commander helmet
     .desc = A pressure resistant and fireproof hood worn by special cleanup units.
     .suffix = ERT
+
+# Trinkets
+
+ent-TowelColorCBURN = CBURN towel
+    .desc = A dark towel with a grey-green stripe. Decontaminated more times than its owner.
+    .suffix = ERT
