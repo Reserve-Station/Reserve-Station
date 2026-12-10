@@ -8,5 +8,5 @@ namespace Content.Shared._Reserve.Audio;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class ReserveJukeboxAudioComponent : Component
 {
-    public const float PlaybackVolume = -6f;
+    public const float PlaybackVolume = 3f;
 }

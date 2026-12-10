@@ -10,41 +10,38 @@ namespace Content.Client._Reserve.Audio;
 public sealed class ReserveJukeboxVolumeSystem : EntitySystem
 {
     [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
 
-    private float _volume = ReserveJukeboxAudioComponent.PlaybackVolume;
+    private float _gain = 1f;
 
     public override void Initialize()
     {
         base.Initialize();
-        UpdatesBefore.Add(typeof(AudioSystem));
+        UpdatesAfter.Add(typeof(AudioSystem));
         Subs.CVar(_cfg, ReserveAudioCVars.JukeboxVolume, OnVolumeChanged, true);
     }
 
     private void OnVolumeChanged(float value)
     {
-        var gain = float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 1f;
-        _volume = ReserveJukeboxAudioComponent.PlaybackVolume + SharedAudioSystem.GainToVolume(gain);
+        _gain = float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 1f;
     }
 
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
 
-        // Применяем настройку только к музыкальным потокам.
-        // Повторная проверка также учитывает новые потоки и обновления состояния с сервера.
         var query = AllEntityQuery<ReserveJukeboxAudioComponent, AudioComponent>();
-        while (query.MoveNext(out var uid, out _, out var audio))
+        while (query.MoveNext(out _, out var audio))
         {
-            if (audio.Params.Volume == _volume)
+            // Не возобновляем звук, заглушённый движком по дистанции или карте.
+            var gain = audio.Gain;
+            if (gain == 0f)
                 continue;
 
-            // Движок сам управляет слышимостью по расстоянию и карте.
-            // Не включаем заглушённый им источник до следующего обновления звука.
-            var silent = audio.Gain == 0f;
-            _audio.SetVolume(uid, _volume, audio);
-            if (silent)
-                audio.Gain = 0f;
+            // Меняем только локальный источник, сохраняя сетевые AudioParams.
+            // Это сохраняет серверную громкость и заглушение при рестарте.
+            var target = SharedAudioSystem.VolumeToGain(audio.Params.Volume) * _gain;
+            if (target == 0f || MathF.Abs(gain - target) > 0.0001f)
+                audio.Gain = target;
         }
     }
 }

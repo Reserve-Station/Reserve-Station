@@ -47,6 +47,7 @@ public sealed partial class AudioTab : Control
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,
             SliderVolumeMidi,
+            max: 2f, // Reserve
             scale: ContentAudioSystem.MidiVolumeMultiplier);
 
         // Reserve edit: индивидуальная громкость музыкальных аппаратов и бумбоксов.

@@ -1,1 +1,1 @@
-ui-options-jukebox-volume = Jukebox and boombox volume:
+ui-options-jukebox-volume = Jukebox, boombox, vinyl player and radio volume:
