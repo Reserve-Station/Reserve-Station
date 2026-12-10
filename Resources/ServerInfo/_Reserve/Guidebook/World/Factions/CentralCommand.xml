@@ -31,9 +31,9 @@
   ### ОКГ
   [bold]Оперативная контрреволюционная группа[/bold] — элитный спецназ, который вызывают для подавления революций и мятежей экипажа. Оперативники ОКГ прибывают в самый напряжённый момент с полным боекомплектом и щедрым запасом слезоточивого газа.
   <Box>
-    <GuideEntityEmbed Entity="ClothingUniformJumpsuitSwat" Caption="Комбинезон"/>
-    <GuideEntityEmbed Entity="ClothingHeadHelmetHeavySwat" Caption="Шлем"/>
-    <GuideEntityEmbed Entity="ClothingOuterHeavyVestSwat" Caption="Бронежилет"/>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitOCG" Caption="Комбинезон"/>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetOCG" Caption="Шлем"/>
+    <GuideEntityEmbed Entity="ClothingOuterArmorOCGHeavy" Caption="Бронежилет"/>
     <GuideEntityEmbed Entity="WeaponSubmachineGunMP5" Caption="NTCA MP5"/>
   </Box>
 

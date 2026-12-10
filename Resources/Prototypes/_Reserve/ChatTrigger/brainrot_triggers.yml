@@ -556,7 +556,7 @@
 
 - type: brainrotBotTrigger
   id: Brainrot115
-  trigger: 'regex:(?<!\p{L})набег(?:ато+р+[а-яё]*)?(?!\p{L})' # набег, набегатор
+  trigger: 'regex:(?<!\p{L})(?:набег(?:ато+р+[а-яё]*)?|nabe[gb][\p{L}]*)(?!\p{L})' # набег, набегатор, nabeg
   description: brainrot-trigger-desc-generic
 
 - type: brainrotBotTrigger
@@ -717,7 +717,7 @@
 
 - type: brainrotBotTrigger
   id: Brainrot147
-  trigger: 'regex:(?<!\p{L})к[оа]+рв[ау]+[кх]+c*[а-яё]*(?!\p{L})' # корвакс
+  trigger: 'regex:(?<!\p{L})(?:к[оа]+рв[ауы]+[кх]+c*[а-яё]*|c[o0]rvax[\p{L}]*)(?!\p{L})' # корвакс, corvax
   description: brainrot-trigger-desc-generic
 
 - type: brainrotBotTrigger
@@ -873,4 +873,54 @@
 - type: brainrotBotTrigger
   id: Brainrot192
   trigger: 'regex:(?<!\p{L})и+нж(?:[ауыеи]|ом|ов|ами|ах|ск[а-яё]*)?(?!\p{L})' # инж
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot193
+  trigger: 'regex:(?<![\p{L}\d])(?:https?|www)(?!\p{L})\S*' # ссылки
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot194
+  trigger: 'regex:[\p{L}\d\-]+\.(?:gg|com|ru)(?![\p{L}\d])\S*' # домены .gg, .com, .ru
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot195
+  trigger: 'regex:(?<!\p{L})(?:d[i1]?sc[o0]?rds?(?!\p{L})|дискорд[\p{L}]*)' # discord, dscrd, дискорд
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot196
+  trigger: 'regex:(?<!\p{L})(?:ахелп|ahelp)[\p{L}]*' # ахелп
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot197
+  trigger: zapret
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot198
+  trigger: 'regex:[卍卐]|[ϟᛋᛊ]\s*[ϟᛋᛊ]'
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot199
+  trigger: "[:clown:; :fish:; :earth_africa:; :fire:; :rotating_light:; :underage:; :alien:]" # эмодзи из дискорда
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot200
+  trigger: 'regex:(?<!\p{L})(?:опг\s+рыбно[\p{L}]*|рыбь[\p{L}]*\s+станци[\p{L}]*)' # опг рыбное, рыбья станция
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot201
+  trigger: 'regex:(?<!\p{L})(?:sunrise|санрайз[\p{L}]*)(?!\p{L})' # sunrise
+  description: brainrot-trigger-desc-generic
+
+- type: brainrotBotTrigger
+  id: Brainrot202
+  trigger: 'regex:[←→█░▒▓☀★☆♥]+' # псевдографика
   description: brainrot-trigger-desc-generic

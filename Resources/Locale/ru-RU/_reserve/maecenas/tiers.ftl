@@ -7,6 +7,7 @@ maecenas-tier-3 = Меценат III
 maecenas-tier-4 = Меценат IV
 maecenas-tier-5 = Меценат V
 maecenas-tier-x = Меценат X
+maecenas-tier-coins = Меценат РК
 
 maecenas-tier-prime = Первый Меценат
 maecenas-tier-pride = Гордость Резерва

@@ -1,0 +1,784 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Military
+#
+# Army (Армия): NanoTrasen ground forces, sent when a station needs soldiers rather than police.
+# Army clothing, bags, trinkets, gear and ghost roles.
+
+# region Clothing
+
+# Field uniforms and soft caps in army colours: grey-green like the bags, olive like the webbing, black and desert.
+# Tinted from white bases. Explicit visuals skip the rolled-down/flipped worn states for now.
+
+# Uniforms
+
+- type: entity
+  parent: [ ClothingUniformBase, ClothingUniformFoldableBase ]
+  id: ClothingUniformJumpsuitArmyGreen
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    color: "#5D6F65"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#5D6F65"
+      right:
+      - state: inhand-right
+        color: "#5D6F65"
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#5D6F65"
+
+- type: entity
+  parent: [ ClothingUniformBase, ClothingUniformFoldableBase ]
+  id: ClothingUniformJumpsuitArmyOlive
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    color: "#79794B"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#79794B"
+      right:
+      - state: inhand-right
+        color: "#79794B"
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#79794B"
+
+- type: entity
+  parent: [ ClothingUniformBase, ClothingUniformFoldableBase ]
+  id: ClothingUniformJumpsuitArmyBlack
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    color: "#3B3C3F"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3B3C3F"
+      right:
+      - state: inhand-right
+        color: "#3B3C3F"
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#3B3C3F"
+
+- type: entity
+  parent: [ ClothingUniformBase, ClothingUniformFoldableBase ]
+  id: ClothingUniformJumpsuitArmyDesert
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    color: "#D1BB84"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#D1BB84"
+      right:
+      - state: inhand-right
+        color: "#D1BB84"
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#D1BB84"
+
+# Caps
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatArmyGreenSoft
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    color: "#607469"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#607469"
+      right:
+      - state: inhand-right
+        color: "#607469"
+  - type: Clothing
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#607469"
+  - type: HideLayerClothing # Regulation haircut: hair stays under the cap
+    layers:
+      Hair: HEAD
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatArmyOliveSoft
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    color: "#7D7D4E"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#7D7D4E"
+      right:
+      - state: inhand-right
+        color: "#7D7D4E"
+  - type: Clothing
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#7D7D4E"
+  - type: HideLayerClothing # Regulation haircut: hair stays under the cap
+    layers:
+      Hair: HEAD
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatArmyBlackSoft
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    color: "#3D3F41"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3D3F41"
+      right:
+      - state: inhand-right
+        color: "#3D3F41"
+  - type: Clothing
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#3D3F41"
+  - type: HideLayerClothing # Regulation haircut: hair stays under the cap
+    layers:
+      Hair: HEAD
+
+- type: entity
+  parent: ClothingHeadHeadHatBaseFlippable
+  id: ClothingHeadHatArmyDesertSoft
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    color: "#D9C289"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#D9C289"
+      right:
+      - state: inhand-right
+        color: "#D9C289"
+  - type: Clothing
+    sprite: Clothing/Head/Soft/mimesoft.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#D9C289"
+  - type: HideLayerClothing # Regulation haircut: hair stays under the cap
+    layers:
+      Hair: HEAD
+
+# endregion Clothing
+
+# region Bags
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingMilitaryBackpack
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Backpacks/military.rsi
+  - type: Storage
+    grid:
+    - 0,0,8,3
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelMilitary
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Duffels/military.rsi
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,8,4
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackMilitarySatchel
+  components:
+  - type: Sprite
+    sprite: _Reserve/Military/Clothing/Back/Satchels/military.rsi
+  - type: Storage
+    grid:
+    - 0,0,8,3
+
+# Black ops: the same bag tinted near-black.
+- type: entity
+  parent: ClothingMilitaryBackpack
+  id: ClothingMilitaryBackpackBlack
+  components:
+  - type: Sprite
+    color: "#8F7A8F" # Cancels out the green and darkens it.
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#8F7A8F"
+      right:
+      - state: inhand-right
+        color: "#8F7A8F"
+  - type: Clothing
+    clothingVisuals:
+      back:
+      - state: equipped-BACKPACK
+        color: "#8F7A8F"
+
+# The grey chest rig, army issue: no longer flagged as Syndicate gear.
+- type: entity
+  parent: ClothingBeltMilitaryWebbing
+  id: ClothingBeltMilitaryWebbingArmy
+  components:
+  - type: Contraband
+    severity: Restricted
+    allowedDepartments: [ Security, Cargo ]
+
+# endregion Bags
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorArmy
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#4b5320"
+    - state: iconstripe
+      color: "#c3b091"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#4b5320"
+      right:
+      - state: inhand-right
+        color: "#4b5320"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#4b5320"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#4b5320"
+      belt:
+      - state: equipped-BELT
+        color: "#4b5320"
+  - type: Fiber
+    fiberColor: fibers-olive
+
+# endregion Trinkets
+
+# region Starting Gear
+
+# Shared by every soldier and officer: dog tags, radio, boots with a knife, webbing and a bag of small comforts.
+- type: startingGear
+  id: ArmyGear
+  equipment:
+    neck: ClothingNeckDogTag
+    ears: ClothingHeadsetCentCom
+    jumpsuit: ClothingUniformJumpsuitArmyGreen
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsCombatFilled
+    belt: ClothingBeltMercWebbing
+    back: ClothingMilitaryBackpack
+    pocket1: Flare
+  storage:
+    back:
+    - TowelColorArmy
+    - DrinkMREFlask
+    - CigPackGreen
+    - Lighter
+
+# Soldiers
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyGearRifleman
+  equipment:
+    head: ClothingHeadHatArmyGreenSoft
+    mask: ClothingMaskBalaclavaSecuritySwat
+    eyes: ClothingEyesGlassesMercenary
+    outerClothing: ClothingOuterArmorBasic
+    suitstorage: WeaponRifleAk
+  storage:
+    belt:
+    - MagazineLightRifle
+    - MagazineLightRifle
+    - MagazineLightRifle
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyGearAssault
+  equipment:
+    head: ClothingHeadHelmetMerc
+    mask: ClothingMaskBandBlack
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyOlive
+    outerClothing: ClothingOuterArmorBulletproof
+    back: ClothingBackpackDuffelMilitary
+    suitstorage: WeaponRifleLecter
+  storage:
+    belt:
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyGearScout
+  equipment:
+    head: ClothingHeadHatArmyOliveSoft
+    mask: ClothingMaskNeckGaiter
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyOlive
+    outerClothing: ClothingOuterArmorBasicSlim
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackMilitarySatchel
+    suitstorage: WeaponSubMachineGunDrozd
+  storage:
+    belt:
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyGearShotgunner
+  equipment:
+    head: ClothingHeadHatArmyOliveSoft
+    mask: ClothingMaskGasMerc
+    eyes: ClothingEyesGlassesMercenary
+    outerClothing: ClothingOuterArmorBasic
+    suitstorage: WeaponShotgunKammerer
+  storage:
+    belt:
+    - BoxLethalshot
+    - BoxLethalshot
+
+# Black ops
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyBlackOpsGear
+  equipment:
+    head: ClothingHeadHatArmyBlackSoft
+    mask: ClothingMaskBalaclavaSecuritySwat
+    eyes: ClothingEyesGlassesMercenary
+    jumpsuit: ClothingUniformJumpsuitArmyBlack
+    outerClothing: ClothingOuterArmorBasicSlim
+    belt: ClothingBeltMilitaryWebbingArmy
+    back: ClothingMilitaryBackpackBlack
+    suitstorage: WeaponSubMachineGunDrozd
+  storage:
+    belt:
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyBlackOpsGearRifle
+  equipment:
+    head: ClothingHeadHatArmyBlackSoft
+    mask: ClothingMaskBalaclavaSecuritySwat
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyBlack
+    outerClothing: ClothingOuterArmorBasic
+    belt: ClothingBeltMilitaryWebbingArmy
+    back: ClothingMilitaryBackpackBlack
+    suitstorage: WeaponRifleLecter
+  storage:
+    belt:
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+
+# Desert
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyDesertGear
+  equipment:
+    head: ClothingHeadHatArmyDesertSoft
+    mask: ClothingMaskNeckGaiter
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyDesert
+    outerClothing: ClothingOuterArmorBulletproof
+    back: ClothingBackpackMilitarySatchel
+    suitstorage: WeaponRifleAk
+  storage:
+    belt:
+    - MagazineLightRifle
+    - MagazineLightRifle
+    - MagazineLightRifle
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyDesertGearMarksman
+  equipment:
+    head: ClothingHeadHatArmyDesertSoft
+    mask: ClothingMaskBandBlack
+    eyes: ClothingEyesGlassesMercenary
+    jumpsuit: ClothingUniformJumpsuitArmyDesert
+    outerClothing: ClothingOuterArmorBasicSlim
+    back: ClothingBackpackMilitarySatchel
+    suitstorage: WeaponSniperMosin
+  storage:
+    belt:
+    - MagazineBoxLightRifle
+    - MagazineBoxLightRifle
+
+# Forest
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyForestGear
+  equipment:
+    head: ClothingHeadHelmetMerc
+    mask: ClothingMaskBandBlack
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyBlack
+    outerClothing: ClothingOuterArmorBasicSlim
+    back: ClothingBackpackDuffelMilitary
+    suitstorage: WeaponRifleLecter
+  storage:
+    belt:
+    - MagazineRifle
+    - MagazineRifle
+    - MagazineRifle
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyForestGearSMG
+  equipment:
+    head: ClothingHeadHatArmyOliveSoft
+    mask: ClothingMaskNeckGaiter
+    eyes: ClothingEyesGlassesMercenary
+    jumpsuit: ClothingUniformJumpsuitArmyBlack
+    outerClothing: ClothingOuterArmorBulletproof
+    suitstorage: WeaponSubMachineGunDrozd
+  storage:
+    belt:
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+    - MagazinePistolSubMachineGun
+
+# Officers
+
+- type: startingGear
+  parent: ArmyGear
+  id: ArmyOfficerGear
+  equipment:
+    neck: ClothingNeckDogTagGold
+    ears: ClothingHeadsetAltCentCom
+    head: ClothingHeadHatBeretMerc
+    eyes: ClothingEyesGlassesSunglasses
+    jumpsuit: ClothingUniformJumpsuitArmyOlive
+    outerClothing: ClothingOuterArmorBulletproof
+    back: ClothingBackpackMilitarySatchel
+    pocket1: WeaponPistolMk58
+    pocket2: Flare
+  storage:
+    belt:
+    - MagazinePistol
+    - MagazinePistol
+    - MagazinePistol
+
+- type: startingGear
+  parent: ArmyOfficerGear
+  id: ArmyOfficerGearRifle
+  equipment:
+    head: ClothingHeadHelmetMerc
+    mask: ClothingMaskBalaclavaSecuritySwat
+    eyes: ClothingEyesGlassesMercenary
+    suitstorage: WeaponRifleLecter
+  storage:
+    belt:
+    - MagazineRifle
+    - MagazineRifle
+
+# endregion Starting Gear
+
+# region Ghost Roles
+
+# Soldier
+
+- type: entity
+  id: RandomHumanoidSpawnerArmySoldier
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#5D6F65"
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/OuterClothing/Armor/security.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Reserve/SecuritySwat/Clothing/Mask/balaclava.rsi
+      state: equipped-MASK
+    - sprite: Clothing/Head/Soft/mimesoft.rsi
+      state: equipped-HELMET
+      color: "#607469"
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ArmySoldier
+
+- type: randomHumanoidSettings
+  parent: EventHumanMindShielded # Humans only
+  id: ArmySoldier
+  randomizeName: false
+  components:
+  - type: GhostRole
+    name: ghost-role-information-army-soldier-name
+    description: ghost-role-information-army-soldier-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+  - type: Loadout
+    prototypes: [ ArmyGearRifleman, ArmyGearAssault, ArmyGearScout, ArmyGearShotgunner ]
+    roleLoadout: [ RoleSurvivalMilitaryDouble ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+
+# Black ops soldier
+
+- type: entity
+  id: RandomHumanoidSpawnerArmyBlackOps
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#3B3C3F"
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/OuterClothing/Armor/security_slim.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Reserve/SecuritySwat/Clothing/Mask/balaclava.rsi
+      state: equipped-MASK
+    - sprite: Clothing/Eyes/Glasses/mercglasses.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Head/Soft/mimesoft.rsi
+      state: equipped-HELMET
+      color: "#3D3F41"
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ArmyBlackOps
+
+- type: randomHumanoidSettings
+  parent: ArmySoldier
+  id: ArmyBlackOps
+  components:
+  - type: GhostRole
+    name: ghost-role-information-army-black-ops-name
+    description: ghost-role-information-army-black-ops-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ArmyBlackOpsGear, ArmyBlackOpsGearRifle ]
+    roleLoadout: [ RoleSurvivalMilitaryDouble ]
+
+# Desert soldier
+
+- type: entity
+  id: RandomHumanoidSpawnerArmyDesert
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#D1BB84"
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/OuterClothing/Armor/security_slim.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: Clothing/Mask/neckgaiter.rsi
+      state: equipped-MASK
+    - sprite: Clothing/Head/Soft/mimesoft.rsi
+      state: equipped-HELMET
+      color: "#D9C289"
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ArmyDesert
+
+- type: randomHumanoidSettings
+  parent: ArmySoldier
+  id: ArmyDesert
+  components:
+  - type: GhostRole
+    name: ghost-role-information-army-desert-name
+    description: ghost-role-information-army-desert-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ArmyDesertGear, ArmyDesertGearMarksman ]
+    roleLoadout: [ RoleSurvivalMilitaryDouble ]
+
+# Forest soldier
+
+- type: entity
+  id: RandomHumanoidSpawnerArmyForest
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#3B3C3F"
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: Clothing/Belt/mercwebbing.rsi
+      state: equipped-BELT
+    - sprite: Clothing/Eyes/Glasses/mercglasses.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Head/Helmets/merc_helmet.rsi
+      state: equipped-HELMET
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ArmyForest
+
+- type: randomHumanoidSettings
+  parent: ArmySoldier
+  id: ArmyForest
+  components:
+  - type: GhostRole
+    name: ghost-role-information-army-forest-name
+    description: ghost-role-information-army-forest-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ArmyForestGear, ArmyForestGearSMG ]
+    roleLoadout: [ RoleSurvivalMilitaryDouble ]
+
+# Officer
+
+- type: entity
+  id: RandomHumanoidSpawnerArmyOfficer
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#79794B"
+    - sprite: Clothing/Shoes/Boots/combatboots.rsi
+      state: equipped-FEET
+    - sprite: Clothing/Hands/Gloves/combat.rsi
+      state: equipped-HAND
+    - sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Reserve/Clothing/Neck/Misc/dog_tag.rsi
+      state: equipped-NECK
+    - sprite: Clothing/Eyes/Glasses/mercglasses.rsi
+      state: equipped-EYES
+    - sprite: Clothing/Head/Hats/beret_merc.rsi
+      state: equipped-HELMET
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+  - type: RandomHumanoidSpawner
+    settings: ArmyOfficer
+
+- type: randomHumanoidSettings
+  parent: ArmySoldier
+  id: ArmyOfficer
+  components:
+  - type: GhostRole
+    name: ghost-role-information-army-officer-name
+    description: ghost-role-information-army-officer-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: Loadout
+    prototypes: [ ArmyOfficerGear, ArmyOfficerGearRifle ]
+    roleLoadout: [ RoleSurvivalMilitaryDouble ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirstLeader
+    - NamesMilitaryLast
+    nameFormat: name-format-standard
+
+# endregion Ghost Roles
