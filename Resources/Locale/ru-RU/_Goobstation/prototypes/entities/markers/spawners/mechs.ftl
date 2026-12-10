@@ -1,31 +1,36 @@
 ent-SpawnMechRipley2 = спавнер - мех - Рипли МК-2
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMechHonkerFilled = спавнер - мех - Х.О.Н.К.
-    .suffix = Заполненный
     .desc = { ent-MarkerBase.desc }
+    .suffix = Заполненный
 ent-SpawnMechClarke = спавнер - мех - Кларк
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMechGygax = спавнер - мех - Гигакс
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMechDurand = спавнер - мех - Дюранд
     .desc = { ent-MarkerBase.desc }
+
 ent-SpawnMechMarauder = спавнер - мех - Мародёр
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMechMarauderFilled = спавнер - мех - Мародёр
-    .suffix = Заполненный
     .desc = { ent-MarkerBase.desc }
+    .suffix = Заполненный
+
 ent-SpawnMechSeraph = спавнер - мех - Серафим
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMechSeraphFilled = спавнер - мех - Серафим
+    .desc = { ent-MarkerBase.desc }
     .suffix = Заполненный
+
+ent-SpawnMechGygaxSyndie = спавнер - мех - { ent-MechGygaxSyndie }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechGygaxSyndie = спавнер - мех - Тёмный Гигакс Синдиката
+    .suffix = Синдикат
+ent-SpawnMechGygaxSyndieFilled = спавнер - мех - { ent-MechGygaxSyndie }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechGygaxSyndieFilled = спавнер - мех - Гигакс Синдиката
-    .suffix = Заполненный
+    .suffix = Синдикат, Заполненный
+ent-SpawnMechMaulerSyndie = спавнер - мех - { ent-MechMaulerSyndie }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechMaulerSyndie = спавнер - мех - Маулер
+    .suffix = Синдикат
+ent-SpawnMechMaulerSyndieFilled = спавнер - мех - { ent-MechMaulerSyndie }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechMaulerSyndieFilled = спавнер - мех - Маулер
-    .suffix = Заполненный
-    .desc = { ent-MarkerBase.desc }
+    .suffix = Синдикат, Заполненный

@@ -1121,6 +1121,19 @@
   - type: Produce
     seedId: killerTomato
 
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTomatoKillerMutant
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/tomatokiller.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTomatoKillerMutant
+
 # endregion Tomato mutant
 
 # region Flying weapons
@@ -1320,6 +1333,114 @@
       task: SimpleRangedHostileCompound
   - type: CombatMode
 
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingCutlass
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingCutlass
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingCutlassHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingCutlassHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingClaymore
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/claymore.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingClaymore
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingClaymoreHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/claymore.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingClaymoreHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingLaserGun
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingLaserGun
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingLaserGunHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingLaserGunHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingWeaponRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobFlyingCutlass
+    - MobFlyingClaymore
+    - MobFlyingLaserGun
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingWeaponRandomHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobFlyingCutlassHostile
+    - MobFlyingClaymoreHostile
+    - MobFlyingLaserGunHostile
+
 # endregion Flying weapons
 
 # region Flying ghost burger
@@ -1394,6 +1515,34 @@
         Brute: 8
     animation: WeaponArcBite
 
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingGhostBurger
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ghost
+      sprite: Objects/Consumable/Food/burger.rsi
+      color: "#fff8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingGhostBurger
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingGhostBurgerHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ghost
+      sprite: Objects/Consumable/Food/burger.rsi
+      color: "#fff8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingGhostBurgerHostile
+
 # endregion Flying ghost burger
 
 # region Orchi Dea Mime Plushie
@@ -1464,6 +1613,19 @@
     - DoorBumpOpener
     - Payload
     - ClothMade
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPlushieCeteraiOrchiDeaMimeEvil
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Reserve/Objects/Fun/Plushies/orchi_mime.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPlushieCeteraiOrchiDeaMimeEvil
 
 # endregion Orchi Dea Mime Plushie
 
@@ -1763,6 +1925,45 @@
   - type: Produce
     seedId: pumpkinKillerSurreal
 
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKiller
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKiller
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKillerSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKillerSurreal
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKillerMutant
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKillerMutant
+
 # endregion Killer pumpkin
 
 # region Eye of Cthulhu
@@ -1887,6 +2088,59 @@
   - type: Sprite
     sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu.rsi
     scale: 2, 2
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSmall
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/eye_of_cthulhu_small.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSmall
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEye
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/eye_of_cthulhu.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEye
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSmallSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu_small.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSmallSurreal
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSurreal
 
 # endregion Eye of Cthulhu
 

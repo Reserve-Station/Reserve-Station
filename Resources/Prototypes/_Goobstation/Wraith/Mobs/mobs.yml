@@ -431,6 +431,7 @@
   - type: NpcFactionMember
     factions:
     - Wraith
+    - SimpleHostile # Reserve edit: Better spawners
   - type: Tag
     tags:
     - DoorBumpOpener

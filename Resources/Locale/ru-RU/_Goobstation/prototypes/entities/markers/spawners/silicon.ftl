@@ -1,3 +1,3 @@
-ent-SpawnMobGoidaBot = спавнер ватнобота
+ent-SpawnMobGoidaBot = спавнер - { ent-MobGoidaBot }
     .desc = { ent-MarkerBase.desc }
-    .suffix = Адмем
+    .suffix = Адмем, Минибот
