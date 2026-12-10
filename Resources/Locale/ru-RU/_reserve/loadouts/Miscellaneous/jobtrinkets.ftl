@@ -362,6 +362,12 @@ ent-TowelColorChemist = полотенце на 30 ед.
     .desc = Проверено в лаборатории: вмещает ровно тридцать единиц чего угодно. Выжимать его в мензурку не рекомендуется.
     .suffix = Лодаут, Рабочие безделушки, Химик
 
+ent-HugeBeakerPersonal = огромная персональная мензурка
+    .desc = { ent-HugeBeaker.desc }
+    .suffix = Лодаут, Рабочие безделушки, Химик
+
+beaker-examine-owner = Мензурка с нанесённой лазерной гравировкой: [color=white]{ $name }[/color].
+
 # Lawyer
 
 ent-PaperLawyerBusinessCard = визитная карточка адвоката

@@ -1992,6 +1992,7 @@
   - CdDiskChemistryChemist
   - TowelColorChemistJob
   - VinylDiskEphedrineChemist
+  - HugeBeakerChemist
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup

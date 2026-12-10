@@ -360,6 +360,12 @@ ent-TowelColorChemist = 30u towel
     .desc = Laboratory tested: holds exactly thirty units of anything. Wringing it out into a beaker is not recommended.
     .suffix = Loadout, Job Trinkets, Chemist
 
+ent-HugeBeakerPersonal = huge personal beaker
+    .desc = { ent-HugeBeaker.desc }
+    .suffix = Loadout, Job Trinkets, Chemist
+
+beaker-examine-owner = Beaker with laser engraving: [color=white]{ $name }[/color].
+
 # Lawyer
 
 ent-PaperLawyerBusinessCard = lawyer's business card

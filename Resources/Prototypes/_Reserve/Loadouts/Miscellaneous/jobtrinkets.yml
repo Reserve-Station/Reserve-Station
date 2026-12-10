@@ -2975,6 +2975,25 @@
     back:
     - VinylDiskEphedrine
 
+- type: entity
+  parent: HugeBeaker
+  id: HugeBeakerPersonal
+  components:
+  - type: PersonalizedItem
+    examineText: beaker-examine-owner
+
+- type: loadout
+  id: HugeBeakerChemist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobChemist
+      time: 65h
+  storage:
+    back:
+    - HugeBeakerPersonal
+
 # endregion Chemist
 
 # region Security Officer
