@@ -112,7 +112,7 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
     private void StartDoAfter(EntityUid user, Entity<ToggleableClothingComponent> toggleable, EntityUid wearer)
     {
-        _popupSystem.PopupClient("You begin toggling the suit.", wearer, user);
+        _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-begin-toggle"), wearer, user); // Reserve edit: Localization
         var comp = toggleable.Comp;
 
         if (comp.StripDelay == null)
