@@ -187,6 +187,8 @@
     scale: 0.9, 1.1
   - type: Spider
     webPrototype: SpiderWebBlood
+  - type: EatToGrow # Disables growth, which would reset the scale
+    maxGrowth: 1
 
 - type: entity
   parent:
@@ -219,7 +221,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      115: Dead
+      135: Dead
   - type: MeleeWeapon
     damage:
       types:
@@ -283,7 +285,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      145: Dead
+      155: Dead
   - type: MeleeWeapon
     damage:
       types:
@@ -327,6 +329,147 @@
   id: MobXenorantulaSpiderAngry
 
 # endregion Xenorantula
+
+# region Chamelespider
+
+# Sits still and waits instead of wandering, so stealth isn't broken by idle movement.
+- type: htnCompound
+  id: AmbushHostileCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:RandomOperator
+        targetKey: IdleTime
+        minKey: MinimumIdleTime
+        maxKey: MaximumIdleTime
+    - !type:HTNPrimitiveTask
+      operator: !type:WaitOperator
+        key: IdleTime
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: IdleTime
+
+- type: entity
+  parent: MobGiantSpider
+  id: MobChamelespider
+  components:
+  - type: Sprite
+    color: "#686048"
+    scale: 0.95, 1.15
+  - type: NpcFactionMember
+    factions:
+    - Lavafauna
+    - Xeno # Spiders don't fight each other
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: AmbushHostileCompound
+    blackboard:
+      VisionRadius: !type:Single # Waits for prey to come close
+        4
+      AggroVisionRadius: !type:Single
+        9
+  - type: Stealth
+    minVisibility: -0.5
+    maxVisibility: 1.2
+  - type: StealthOnMove
+    passiveVisibilityRate: -0.25
+    movementVisibilityRate: 0.5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      180: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 12
+  - type: BreathingImmunity # Lavaland air isn't breathable
+  - type: WeatherImmune # Ash storms
+  - type: Fauna
+  - type: EatToGrow # Disables growth, which would reset the scale
+    maxGrowth: 1
+
+# endregion Chamelespider
+
+# region Cocoon victims
+
+# Silk wrapping worn by spider prey. Pulling it off takes as long as uncuffing a web cocoon; once off, it can be butchered into silk.
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterWebCocoon
+  components:
+  - type: Sprite
+    sprite: _NF/Objects/Misc/webcocoon.rsi
+    state: cocoon
+  - type: Clothing
+    clothingVisuals:
+      outerClothing:
+      - sprite: _NF/Objects/Misc/webcocoon.rsi
+        state: body-overlay-2
+    stripDelay: 10 # Same as WebCocoon's uncuffTime
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: MaterialWebSilk1
+      amount: 1
+      maxAmount: 2
+
+- type: startingGear
+  id: CocoonVictimGear
+  equipment:
+    outerClothing: ClothingOuterWebCocoon
+
+- type: startingGear
+  parent: CocoonVictimGear
+  id: CocoonVictimGearRing
+  equipment:
+    gloves: GoldRingDiamond
+
+- type: startingGear
+  parent: CocoonVictimGear
+  id: CocoonVictimGearWatch
+  equipment:
+    gloves: WristwatchGold
+
+- type: startingGear
+  parent: CocoonVictimGear
+  id: CocoonVictimGearCash
+  inhand:
+  - SpaceCash500
+
+- type: startingGear
+  parent: CocoonVictimGear
+  id: CocoonVictimGearDisk
+  inhand:
+  - ResearchDisk
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonCocoonVictim
+  components:
+  - type: SSDIndicator
+    isSSD: false
+  - type: RandomHumanoidAppearance
+  - type: Loadout
+    prototypes:
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGear
+    - CocoonVictimGearRing
+    - CocoonVictimGearWatch
+    - CocoonVictimGearCash
+    - CocoonVictimGearDisk
+
+# endregion Cocoon victims
 
 # region Black Death
 
@@ -478,6 +621,7 @@
   - type: NpcFactionMember
     factions:
     - SimpleHostile
+    - Xeno # Spiders don't fight each other
   - type: HTN
     rootTask:
       task: SimpleHumanoidHostileCompound
@@ -549,9 +693,197 @@
   - type: NpcFactionMember
     factions:
     - SimpleHostile
+    - Xeno # Spiders don't fight each other
   - type: HTN
     rootTask:
       task: SimpleHumanoidHostileCompound
   - type: CombatMode
 
 # endregion Arachnids
+
+# region Spawners
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSmallSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#cca865"
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSmallSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSmallSpiderAngry
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#cca865"
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSmallSpiderAngry
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBloodmotherSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a83232"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBloodmotherSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBloodmotherSpiderAngry
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a83232"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBloodmotherSpiderAngry
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBrutemotherSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2b2f8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBrutemotherSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBrutemotherSpiderAngry
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2b2f8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBrutemotherSpiderAngry
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobXenorantulaSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2f8b2"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobXenorantulaSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobXenorantulaSpiderAngry
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2f8b2"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobXenorantulaSpiderAngry
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobChamelespider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#686048"
+      scale: 0.9, 1.1
+  - type: ConditionalSpawner
+    prototypes:
+    - MobChamelespider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBlackDeathSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#888888"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBlackDeathSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGiantSpiderRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: MobGiantSpiderAngry
+        weight: 1.25
+      - id: MobBloodmotherSpiderAngry
+      - id: MobBrutemotherSpiderAngry
+      - id: MobXenorantulaSpiderAngry
+        weight: 0.4
+      - id: MobChamelespider
+        weight: 0.3
+      - id: MobClownSpider
+        weight: 0.1
+      - id: MobSpiderSpace
+        weight: 0.1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonCocoonVictim
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Skeleton/parts.rsi
+      state: full
+    - sprite: _NF/Objects/Misc/webcocoon.rsi
+      state: body-overlay-2
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCocoonVictim
+
+# endregion Spawners
