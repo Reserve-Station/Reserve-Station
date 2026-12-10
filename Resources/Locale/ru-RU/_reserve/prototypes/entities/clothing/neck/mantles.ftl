@@ -1,3 +1,5 @@
+ent-ClothingNeckMantleVeteranSecurityBodycam = ветеранская мантия службы безопасности с бодикамерой
+    .desc = Ветеранская мантия службы безопасности со встроенной нагрудной камерой.
 ent-ClothingNeckMantleERTLeader = мантия лидера ОБР
     .desc = Необычная декоративная драпировка на плечах.
 ent-ClothingNeckMantleHOSShoulder = наплечная мантия главы службы безопасности

@@ -1,0 +1,43 @@
+- type: entity
+  parent: SurveillanceWirelessCameraBodySecurity
+  id: ClothingNeckMantleVeteranSecurityBodycam
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+    layers:
+    - state: icon
+    - sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+      state: icon
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+    clothingVisuals:
+      neck:
+      - sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+        state: equipped-NECK
+      - sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+        state: equipped-NECK
+      neck-Vox:
+      - sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+        state: equipped-NECK
+      - sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+        state: equipped-NECK-vox
+  - type: Item
+    inhandVisuals:
+      left:
+      - sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+        state: inhand-left
+      - sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+        state: inhand-left
+      right:
+      - sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+        state: inhand-right
+      - sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+        state: inhand-right
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+  - type: Construction
+    graph: VeteranSecurityMantleBodycam
+    node: mantleBodycam
