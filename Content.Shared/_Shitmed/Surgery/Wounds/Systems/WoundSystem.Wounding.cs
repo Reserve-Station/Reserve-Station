@@ -84,7 +84,7 @@ public sealed partial class WoundSystem
 
     private void OnWoundRemoved(EntityUid woundEntity, WoundComponent wound, EntGotRemovedFromContainerMessage args)
     {
-        if (wound.HoldingWoundable == EntityUid.Invalid)
+        if (args.Container.ID != WoundContainerId || wound.HoldingWoundable == EntityUid.Invalid) // Reserve: check container ID
             return;
 
         if (!TryComp(wound.HoldingWoundable, out WoundableComponent? oldParentWoundable) ||
@@ -99,9 +99,13 @@ public sealed partial class WoundSystem
         var ev1 = new WoundRemovedEvent(wound, oldParentWoundable, oldWoundableRoot);
         RaiseLocalEvent(oldHoldingWoundable, ref ev1);
 
+        // Reserve start: dirty wound on removal and guard predicted deletion
         wound.HoldingWoundable = EntityUid.Invalid;
+        Dirty(woundEntity, wound);
 
-        PredictedQueueDel(woundEntity);
+        if (!_timing.ApplyingState)
+            PredictedQueueDel(woundEntity);
+        // Reserve end
     }
 
     private void OnWoundableInserted(EntityUid parentEntity, WoundableComponent parentWoundable, EntInsertedIntoContainerMessage args)

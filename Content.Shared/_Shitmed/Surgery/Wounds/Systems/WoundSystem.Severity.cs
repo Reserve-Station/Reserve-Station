@@ -23,9 +23,13 @@ public sealed partial class WoundSystem
         WoundComponent? wound = null,
         WoundableComponent? woundable = null)
     {
+        // Reserve start: guard invalid or deleted holding woundable
         if (!Resolve(uid, ref wound)
-            || !Resolve(wound.HoldingWoundable, ref woundable))
+            || wound.HoldingWoundable == EntityUid.Invalid
+            || TerminatingOrDeleted(wound.HoldingWoundable)
+            || !Resolve(wound.HoldingWoundable, ref woundable, false))
             return;
+        // Reserve end
 
         var old = wound.WoundSeverityPoint;
         var holdingWoundable = wound.HoldingWoundable;
@@ -61,9 +65,13 @@ public sealed partial class WoundSystem
         WoundComponent? wound = null,
         WoundableComponent? woundable = null)
     {
+        // Reserve start: guard invalid or deleted holding woundable
         if (!Resolve(uid, ref wound)
-            || !Resolve(wound.HoldingWoundable, ref woundable))
+            || wound.HoldingWoundable == EntityUid.Invalid
+            || TerminatingOrDeleted(wound.HoldingWoundable)
+            || !Resolve(wound.HoldingWoundable, ref woundable, false))
             return;
+        // Reserve end
 
         var old = wound.WoundSeverityPoint;
         var holdingWoundable = wound.HoldingWoundable;
