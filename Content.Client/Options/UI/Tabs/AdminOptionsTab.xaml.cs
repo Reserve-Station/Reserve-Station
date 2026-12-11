@@ -69,8 +69,6 @@ public sealed partial class AdminOptionsTab : Control
         Control.AddOptionCheckBox(GoobCVars.AdminOverlayShowCharacterName, EnableOverlayCharacterNameCheckBox);
         // Goobstation - End
 
-        Control.Initialize();
-
         Control.AddOptionPercentSlider(
             CCVars.AdminOverlayMergeDistance,
             OverlayMergeDistanceSlider,
@@ -95,6 +93,8 @@ public sealed partial class AdminOptionsTab : Control
             NotificationsVolumeSlider,
             scale: ContentAudioSystem.AdminNotificationsMultiplier);
         // Goobstation End
+
+        Control.Initialize(); // Reserve: initialize after adding sliders
     }
 }
 

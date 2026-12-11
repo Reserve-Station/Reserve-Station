@@ -20,6 +20,7 @@ public sealed class GuideCVarCheckBox : CheckBox, IDocumentTag
 
     private string _cvarName = string.Empty;
     private string? _enabledByCVar;
+    private bool _invert;
     private bool _subscribed;
     private bool _updatingFromConfig;
 
@@ -68,8 +69,19 @@ public sealed class GuideCVarCheckBox : CheckBox, IDocumentTag
             enabledByCVar = enabledStr;
         }
 
+        var invert = false;
+        if (args.TryGetValue("Invert", out var invertStr) && !string.IsNullOrWhiteSpace(invertStr))
+        {
+            if (!bool.TryParse(invertStr, out invert))
+            {
+                Logger.Error($"GuideCVarCheckBox has invalid Invert value \"{invertStr}\".");
+                return false;
+            }
+        }
+
         _cvarName = cvarName;
         _enabledByCVar = enabledByCVar;
+        _invert = invert;
         Text = text;
 
         OnCVarChanged(_cfg.GetCVar<bool>(_cvarName));
@@ -113,7 +125,8 @@ public sealed class GuideCVarCheckBox : CheckBox, IDocumentTag
         if (_updatingFromConfig || string.IsNullOrEmpty(_cvarName))
             return;
 
-        GuideCVarHelper.SetCVarIfChanged(_cfg, _cvarName, args.Pressed, this);
+        var targetValue = _invert ? !args.Pressed : args.Pressed;
+        GuideCVarHelper.SetCVarIfChanged(_cfg, _cvarName, targetValue, this);
     }
 
     private void OnCVarChanged(bool value)
@@ -121,7 +134,7 @@ public sealed class GuideCVarCheckBox : CheckBox, IDocumentTag
         _updatingFromConfig = true;
         try
         {
-            Pressed = value;
+            Pressed = _invert ? !value : value;
         }
         finally
         {

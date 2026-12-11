@@ -21,6 +21,7 @@ public sealed partial class CustomizationTab : Control
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
+    private readonly OptionRadioChannelColors _radioChannelColors; // Reserve: store option to sync disabled state
     private (bool Enabled, int FontSize, float Outline, bool FancyBubbles, bool NameBackground)? _previewState; // Reserve: (bool, int, float)? -> (bool, int, float, bool, bool)?
 
     public CustomizationTab()
@@ -38,14 +39,27 @@ public sealed partial class CustomizationTab : Control
         Control.AddOptionColorSlider(CCVars.ChatHighlightsColor, HighlightsColorSlider);
 
         Control.AddOptionCheckBox(GoobCVars.UseCustomRadioChannelColors, UseCustomRadioChannelColors);
-        Control.AddOption(new OptionRadioChannelColors(Control, _cfg, _prototype, RadioChannelColorsContainer));
+        _radioChannelColors = Control.AddOption(new OptionRadioChannelColors(Control, _cfg, _prototype, RadioChannelColorsContainer)); // Reserve: store option to sync disabled state
 
         Control.AddOptionCheckBox(GoobCVars.UseCustomInteractionOutlineColors, UseCustomInteractionOutlineColors);
         Control.AddOptionColorSlider(GoobCVars.ValidInteractionOutlineColor, ValidInteractionOutlineColorSlider);
         Control.AddOptionColorSlider(GoobCVars.InvalidInteractionOutlineColor, InvalidInteractionOutlineColorSlider);
 
+        Control.OnStateChanged += UpdateDependentControlStates; // Reserve: sync dependent color sliders
         Control.Initialize();
+        UpdateDependentControlStates(); // Reserve: sync dependent color sliders
     }
+
+    // Reserve start: disable color sliders when their feature toggle is off
+    private void UpdateDependentControlStates()
+    {
+        _radioChannelColors.SetDisabled(!UseCustomRadioChannelColors.Pressed);
+
+        var outlineDisabled = !UseCustomInteractionOutlineColors.Pressed;
+        ValidInteractionOutlineColorSlider.Disabled = outlineDisabled;
+        InvalidInteractionOutlineColorSlider.Disabled = outlineDisabled;
+    }
+    // Reserve end
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
@@ -165,6 +179,16 @@ public sealed class OptionRadioChannelColors : BaseOption
             _sliders.Add((channel, slider));
         }
     }
+
+    // Reserve start: toggle disabled state on all channel color sliders
+    public void SetDisabled(bool disabled)
+    {
+        foreach (var (_, slider) in _sliders)
+        {
+            slider.Disabled = disabled;
+        }
+    }
+    // Reserve end
 
     public override void LoadValue()
     {

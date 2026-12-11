@@ -18,7 +18,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <ui:OptionSlider Name="SliderVolumeAmbience" Title="{Loc 'ui-options-ambience-volume'}" />
                     <ui:OptionSlider Name="SliderVolumeLobby" Title="{Loc 'ui-options-lobby-volume'}" />
                     <ui:OptionSlider Name="SliderVolumeInterface" Title="{Loc 'ui-options-interface-volume'}" />
-                    <ui:OptionSlider Name="SliderVolumeVoiceChat" Title="{Loc 'ui-options-voice-chat-volume'}" />
                     <!--WD EDIT START-->
                     <ui:OptionSlider Name="SliderVolumeBark" Title="{Loc 'ui-options-bark-volume'}" />
                     <ui:OptionSlider Name="SliderLimitBark" Title="{Loc 'ui-options-bark-limit'}" />
@@ -32,6 +31,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <CheckBox Name="EventMusicCheckBox" Text="{Loc 'ui-options-event-music'}" />
                     <CheckBox Name="AdminSoundsCheckBox" Text="{Loc 'ui-options-admin-sounds'}" />
                     <CheckBox Name="BwoinkSoundCheckBox" Text="{Loc 'ui-options-bwoink-sound'}" />
+                    <!-- Reserve start: mute unfocused and hrtf -->
+                    <CheckBox Name="MuteUnfocusedCheckBox"
+                              Text="{Loc 'ui-options-mute-unfocused'}"
+                              ToolTip="{Loc 'ui-options-mute-unfocused-tooltip'}" />
+                    <CheckBox Name="HrtfCheckBox"
+                              Text="{Loc 'ui-options-hrtf'}"
+                              ToolTip="{Loc 'ui-options-hrtf-tooltip'}" />
+                    <!-- Reserve end -->
                     <!--WD EDIT START-->
                     <ui:OptionDropDown Name="DropDownVoiceType" Title="{Loc 'ui-voice-option'}" />
                     <!--WD EDIT END-->
@@ -43,11 +50,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <Label Text="{Loc 'ui-options-acoustics-subtext-2'}" StyleClasses="LabelSubText" />
                     <Label Text="{Loc 'ui-options-acoustics-subtext-3'}" StyleClasses="LabelSubText"
                             Margin="0 0 0 6" />
-                    <CheckBox Name="AcousticEnableCheckBox" Text="{Loc 'ui-options-acoustics-enabled'}" />
+                    <!-- Reserve start: acoustic tooltips -->
+                    <CheckBox Name="AcousticEnableCheckBox"
+                              Text="{Loc 'ui-options-acoustics-enabled'}"
+                              ToolTip="{Loc 'ui-options-acoustics-enabled-tooltip'}" />
                     <CheckBox Name="AcousticHighResolutionCheckBox"
                               Text="{Loc 'ui-options-acoustics-high-resolution'}"
                               ToolTip="{Loc 'ui-options-acoustics-high-resolution-tooltip'}" />
-                    <ui:OptionSlider Name="SliderAcousticReflectionCount" Title="{Loc 'ui-options-acoustics-max-reflections'}" />
+                    <ui:OptionSlider Name="SliderAcousticReflectionCount"
+                                     Title="{Loc 'ui-options-acoustics-max-reflections'}"
+                                     ToolTip="{Loc 'ui-options-acoustics-max-reflections-tooltip'}" />
+                    <!-- Reserve end -->
                     <!-- VDS additions end -->
                 </BoxContainer>
             </BoxContainer>

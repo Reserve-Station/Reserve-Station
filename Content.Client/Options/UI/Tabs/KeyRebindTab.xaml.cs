@@ -99,12 +99,6 @@ namespace Content.Client.Options.UI.Tabs
             _cfg.SaveToFile();
         }
 
-        private void HandleStaticStorageUI(BaseButton.ButtonToggledEventArgs args)
-        {
-            _cfg.SetCVar(CCVars.StaticStorageUI, args.Pressed);
-            _cfg.SaveToFile();
-        }
-
         public KeyRebindTab()
         {
             IoCManager.InjectDependencies(this);
@@ -361,6 +355,7 @@ namespace Content.Client.Options.UI.Tabs
             _inputManager.FirstChanceOnKeyEvent += InputManagerOnFirstChanceOnKeyEvent;
             _inputManager.OnKeyBindingAdded += OnKeyBindAdded;
             _inputManager.OnKeyBindingRemoved += OnKeyBindRemoved;
+            _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, UpdateVoiceChatKeybinds, true); // Reserve: hide voice chat keybinds when disabled
         }
 
         protected override void ExitedTree()
@@ -370,7 +365,19 @@ namespace Content.Client.Options.UI.Tabs
             _inputManager.FirstChanceOnKeyEvent -= InputManagerOnFirstChanceOnKeyEvent;
             _inputManager.OnKeyBindingAdded -= OnKeyBindAdded;
             _inputManager.OnKeyBindingRemoved -= OnKeyBindRemoved;
+            _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, UpdateVoiceChatKeybinds); // Reserve: hide voice chat keybinds when disabled
         }
+
+        // Reserve start: hide voice chat keybinds when disabled
+        private void UpdateVoiceChatKeybinds(bool enabled)
+        {
+            if (_keyControls.TryGetValue(ContentKeyFunctions.VoicePushToTalk, out var ptt))
+                ptt.Visible = enabled;
+
+            if (_keyControls.TryGetValue(ContentKeyFunctions.VoicePushToTalkRadio, out var pttRadio))
+                pttRadio.Visible = enabled;
+        }
+        // Reserve end
 
         private void OnKeyBindRemoved(IKeyBinding obj)
         {

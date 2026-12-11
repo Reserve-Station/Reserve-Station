@@ -1,0 +1,42 @@
+<Document>
+# Оптимизация и FPS
+
+Если на вашем ПК проседает частота кадров или вы хотите заранее настроить игру для максимально плавной работы, здесь собраны основные параметры производительности.
+
+Все эти настройки можно изменить позже в меню «Настройки» (Esc) -> «Графика».
+
+<GuideCard Title="Частицы">
+  <GuideChoiceRow CVar="particles.quality">
+    <GuideChoice Value="1" Title="Низкое" Description="25% частиц: минимум декоративных искр, дыма и частиц. Сильно помогает при пожарах и взрывах."/>
+    <GuideChoice Value="2" Title="Среднее" Description="50% частиц: сбалансированный вариант с заметно меньшей нагрузкой в тяжёлых сценах."/>
+    <GuideChoice Value="3" Title="Высокое" Description="75% частиц: детальные эффекты с небольшим запасом по производительности."/>
+    <GuideChoice Value="4" Title="Ультра" Description="100% частиц без снижения количества. Может снижать FPS при крупных пожарах и взрывах."/>
+  </GuideChoiceRow>
+  <GuideInfoItem Title="Почему это важно" Description="Во время пожаров, разгерметизаций и взрывов на экране появляются сотни частиц. Снижение качества до «Среднего» или «Низкого» заметно уменьшает просадки FPS без потери читаемости важных событий."/>
+</GuideCard>
+
+<GuideCard Title="Освещение и шейдеры">
+  <GuideCVarSlider CVar="light.resolution_scale" Title="Разрешение освещения" Min="0.125" Max="1" Format="Percent" Note="Чем ниже значение, тем выше производительность. При минимальных значениях тени становятся мягче и размытее."/>
+  <GuideCVarCheckBox CVar="light.ambient_occlusion" Text="Затемнение окружения (Ambient Occlusion)"/>
+  <GuideCVarCheckBox CVar="light.enable_lights_glowing" Text="Свечение источников света"/>
+  <GuideCVarCheckBox CVar="light.soft_shadows" Text="Мягкие тени"/>
+  <GuideCVarCheckBox CVar="light.blur" Text="Размытие освещения"/>
+  <GuideCVarCheckBox CVar="graphics.wall_stains" Text="Пятна и подтёки на стенах"/>
+  <GuideCVarCheckBox CVar="graphics.sun_shadows" Text="Тени от солнца (планеты и открытые зоны)"/>
+  <GuideCVarCheckBox CVar="graphics.decals" Text="Декали (следы, трещины, разметка на полу)"/>
+</GuideCard>
+
+<GuideCard Title="Вьюпорт, фон и эффекты">
+  <GuideCVarCheckBox CVar="viewport.scale_render" Invert="true" Text="Снизить разрешение вьюпорта (больше FPS)"/>
+  <GuideCVarCheckBox CVar="parallax.low_quality" EnabledByCVar="parallax.enabled" Text="Упрощённый параллакс космоса"/>
+  <GuideCVarCheckBox CVar="parallax.enabled" Text="Отображать параллакс космоса"/>
+  <GuideCVarCheckBox CVar="ghost.trails_enabled" Text="Шлейф за призраками"/>
+  <GuideCVarCheckBox CVar="hud.fps_counter_visible" Text="Показывать счётчик FPS на экране"/>
+</GuideCard>
+
+<GuideCard Title="Компромиссы и дополнительные советы">
+  <GuideInfoItem Title="Полноэкранные шейдеры на прошлых страницах" Description="Отключение эффектов настроения на 4-й странице («Эффекты настроения») и установка зернистости поля зрения на 0% на 5-й странице («Поле зрения») также убирают тяжёлые полноэкранные шейдеры."/>
+  <GuideInfoItem Title="На что влияют упрощения" Description="Масштаб освещения около 12.5% делает края теней более мягкими и менее чёткими, а низкое качество частиц убирает часть декоративных искр и дыма."/>
+  <GuideInfoItem Title="Ограничение FPS и VSync" Description="Ограничение кадров (Max FPS) и вертикальную синхронизацию (VSync) можно дополнительно настроить в меню «Настройки» (Esc) -> «Графика»."/>
+</GuideCard>
+</Document>

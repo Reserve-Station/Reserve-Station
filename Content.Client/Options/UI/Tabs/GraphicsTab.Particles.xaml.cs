@@ -19,7 +19,7 @@ public sealed partial class GraphicsTab
         private const int QualityMedium = 2;
         private const int QualityHigh = 3;
         private const int QualityUltra = 4;
-        private const int QualityDefault = QualityHigh;
+        private static readonly int QualityDefault = GoobCVars.ParticleQuality.DefaultValue; // Reserve: use CVar default
 
         public OptionParticleQuality(OptionsTabControlRow controller, IConfigurationManager cfg, OptionDropDown dropDown) : base(controller)
         {

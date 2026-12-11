@@ -34,15 +34,6 @@ public sealed partial class AudioTab : Control
             scale: ContentAudioSystem.MasterVolumeMultiplier);
         masterVolume.ImmediateValueChanged += OnMasterVolumeSliderChanged;
 
-        /* Reserve - use the other barks
-        // Goob Station - Barks-start
-        Control.AddOptionPercentSlider(
-            GoobCVars.BarksVolume,
-            SliderVolumeBarks,
-            scale: ContentAudioSystem.BarksMultiplier);
-        // Goob Station - Barks-end
-        */
-
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,
             SliderVolumeMidi,
@@ -67,11 +58,6 @@ public sealed partial class AudioTab : Control
             CCVars.InterfaceVolume,
             SliderVolumeInterface,
             scale: ContentAudioSystem.InterfaceMultiplier);
-
-        Control.AddOptionPercentSlider(
-            GoobCVars.VoiceChatVolume,
-            SliderVolumeVoiceChat,
-            0, 2); // Goobstation - Voice chat
 
         // Reserve Station: WWDP port, Bark settings
         Control.AddOptionPercentSlider(
@@ -103,6 +89,10 @@ public sealed partial class AudioTab : Control
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.AdminSoundsEnabled, AdminSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.BwoinkSoundEnabled, BwoinkSoundCheckBox);
+        // Reserve start: mute unfocused and hrtf
+        Control.AddOptionCheckBox(CVars.AudioMuteUnfocused, MuteUnfocusedCheckBox);
+        Control.AddOptionCheckBox(CVars.AudioHrtf, HrtfCheckBox);
+        // Reserve end
 
         // Reserve Station: WWDP port, Voice type dropdown
         Control.AddOptionDropDown(
@@ -114,8 +104,7 @@ public sealed partial class AudioTab : Control
             ]);
 
         // VDS start
-        var acousticEnable = Control.AddOptionCheckBox(VCCVars.AcousticEnable, AcousticEnableCheckBox);
-        acousticEnable.ImmediateValueChanged += UpdateAcousticButtons;
+        Control.AddOptionCheckBox(VCCVars.AcousticEnable, AcousticEnableCheckBox); // Reserve: sync acoustics via OnStateChanged
         Control.AddOptionCheckBox(VCCVars.AcousticHighResolution, AcousticHighResolutionCheckBox);
         Control.AddOptionSlider(
             VCCVars.AcousticReflectionCount,
@@ -124,6 +113,7 @@ public sealed partial class AudioTab : Control
             _cfg.GetCVar(VCCVars.AcousticReflectionCountMaximum));
         // VDS end
 
+        Control.OnStateChanged += () => UpdateAcousticButtons(AcousticEnableCheckBox.Pressed); // Reserve: sync acoustics visibility on load/reset
         Control.Initialize();
     }
 
@@ -131,15 +121,24 @@ public sealed partial class AudioTab : Control
     {
         base.EnteredTree();
         _admin.AdminStatusUpdated += UpdateAdminButtonsVisibility;
+        _cfg.OnValueChanged(GoobCVars.VoiceChatEnabled, UpdateVoiceChatVisibility, true); // Reserve: hide voice chat options when disabled
         UpdateAdminButtonsVisibility();
-        UpdateAcousticButtons(_cfg.GetCVar(VCCVars.AcousticEnable)); // VDS
+        UpdateAcousticButtons(AcousticEnableCheckBox.Pressed); // Reserve: sync acoustics visibility
     }
 
     protected override void ExitedTree()
     {
         base.ExitedTree();
         _admin.AdminStatusUpdated -= UpdateAdminButtonsVisibility;
+        _cfg.UnsubValueChanged(GoobCVars.VoiceChatEnabled, UpdateVoiceChatVisibility); // Reserve: hide voice chat options when disabled
     }
+
+    // Reserve start: hide voice chat options when disabled
+    private void UpdateVoiceChatVisibility(bool enabled)
+    {
+        HearSelfCheckBox.Visible = enabled;
+    }
+    // Reserve end
 
 
     private void UpdateAdminButtonsVisibility()

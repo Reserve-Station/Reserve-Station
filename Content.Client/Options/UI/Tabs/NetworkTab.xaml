@@ -11,8 +11,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
                 <CheckBox Name="NetPredictCheckbox" Text="{Loc 'ui-options-net-predict'}" />
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-interp-ratio'}" />
+            <!-- Reserve start: name prediction rows and add tooltips to labels -->
+            <BoxContainer Name="NetInterpRatioRow" Orientation="Horizontal" Margin="4 10 4 0">
+                <Label Text="{Loc 'ui-options-net-interp-ratio'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-interp-ratio-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetInterpRatioSlider"
                             ToolTip="{Loc 'ui-options-net-interp-ratio-tooltip'}"
@@ -24,8 +27,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetInterpRatioLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-predict-tick-bias'}" />
+            <BoxContainer Name="NetPredictTickBiasRow" Orientation="Horizontal" Margin="4 10 4 0">
+                <Label Text="{Loc 'ui-options-net-predict-tick-bias'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-predict-tick-bias-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPredictTickBiasSlider"
                             ToolTip="{Loc 'ui-options-net-predict-tick-bias-tooltip'}"
@@ -39,7 +44,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Control MinSize="4 0"/>
             </BoxContainer>
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-pvs-spawn'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-spawn'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-spawn-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsSpawnSlider"
                             ToolTip="{Loc 'ui-options-net-pvs-spawn-tooltip'}"
@@ -53,7 +60,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Control MinSize="4 0"/>
             </BoxContainer>
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-pvs-entry'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-entry'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-entry-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsEntrySlider"
                             ToolTip="{Loc 'ui-options-net-pvs-entry-tooltip'}"
@@ -67,7 +76,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Control MinSize="4 0"/>
             </BoxContainer>
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 10">
-                <Label Text="{Loc 'ui-options-net-pvs-leave'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-leave'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-leave-tooltip'}" />
+                <!-- Reserve end -->
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsLeaveSlider"
                             ToolTip="{Loc 'ui-options-net-pvs-leave-tooltip'}"

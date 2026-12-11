@@ -2,7 +2,7 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<Control xmlns="https://spacestation14.io">
+<Control xmlns="https://spacestation14.io" MouseFilter="Pass"> <!-- Reserve: allow hover tooltips -->
     <BoxContainer Orientation="Horizontal">
         <Label Name="NameLabel" MinWidth="400" />
         <OptionButton Name="Button" Access="Public" />

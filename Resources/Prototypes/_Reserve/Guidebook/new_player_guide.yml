@@ -27,3 +27,8 @@
   id: NewPlayerGuideScreenShake
   order: 6
   document: "/ServerInfo/_Reserve/Guidebook/NewPlayerGuide/ru-RU/06_ScreenShake.xml"
+
+- type: newPlayerGuidePage
+  id: NewPlayerGuideOptimization
+  order: 7
+  document: "/ServerInfo/_Reserve/Guidebook/NewPlayerGuide/ru-RU/07_Optimization.xml"

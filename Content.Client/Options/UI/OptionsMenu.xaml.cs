@@ -40,6 +40,7 @@ namespace Content.Client.Options.UI
             AccessibilityTab.Control.ReloadValues();
             AudioTab.Control.ReloadValues();
             AdminOptionsTab.Control.ReloadValues();
+            NetworkTab.ReloadValues(); // Reserve: reload network tab on open
             CustomizationTab.Control.ReloadValues(); // Goob
         }
     }

@@ -13,17 +13,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <CheckBox Name="ReducedMotionCheckBox" Text="{Loc 'ui-options-reduced-motion'}" />
                 <CheckBox Name="EnableColorNameCheckBox" Text="{Loc 'ui-options-enable-color-name'}" />
                 <CheckBox Name="ColorblindFriendlyCheckBox" Text="{Loc 'ui-options-colorblind-friendly'}" />
-                <ui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
-                <!-- Reserve start: separate explosion and melee screen shake sliders -->
-                <ui:OptionSlider Name="ExplosionScreenShakeIntensitySlider" Title="{Loc 'ui-options-explosion-screen-shake-intensity'}" />
-                <ui:OptionSlider Name="MeleeScreenShakeIntensitySlider" Title="{Loc 'ui-options-melee-screen-shake-intensity'}" />
+                <!-- Reserve start: screen shake tooltips -->
+                <ui:OptionSlider Name="ScreenShakeIntensitySlider"
+                                 Title="{Loc 'ui-options-screen-shake-intensity'}"
+                                 ToolTip="{Loc 'ui-options-screen-shake-intensity-tooltip'}" />
+                <ui:OptionSlider Name="ExplosionScreenShakeIntensitySlider"
+                                 Title="{Loc 'ui-options-explosion-screen-shake-intensity'}"
+                                 ToolTip="{Loc 'ui-options-explosion-screen-shake-intensity-tooltip'}" />
+                <ui:OptionSlider Name="MeleeScreenShakeIntensitySlider"
+                                 Title="{Loc 'ui-options-melee-screen-shake-intensity'}"
+                                 ToolTip="{Loc 'ui-options-melee-screen-shake-intensity-tooltip'}" />
                 <!-- Reserve end -->
                 <ui:OptionSlider Name="ChatWindowOpacitySlider" Title="{Loc 'ui-options-chat-window-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleSpeakerOpacitySlider" Title="{Loc 'ui-options-speech-bubble-speaker-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleBackgroundOpacitySlider" Title="{Loc 'ui-options-speech-bubble-background-opacity'}" />
-                <ui:OptionSlider Name="VisionGrainScaleSlider" Title="{Loc 'ui-options-vision-grain-scale'}" /> <!-- Reserve: vision grain scale -->
-                <ui:OptionSlider Name="VisionDarknessScaleSlider" Title="{Loc 'ui-options-vision-darkness-scale'}" /> <!-- Reserve: vision darkness scale -->
+                <!-- Reserve start: vision tooltips -->
+                <ui:OptionSlider Name="VisionGrainScaleSlider"
+                                 Title="{Loc 'ui-options-vision-grain-scale'}"
+                                 ToolTip="{Loc 'ui-options-vision-grain-scale-tooltip'}" />
+                <ui:OptionSlider Name="VisionDarknessScaleSlider"
+                                 Title="{Loc 'ui-options-vision-darkness-scale'}"
+                                 ToolTip="{Loc 'ui-options-vision-darkness-scale-tooltip'}" />
+                <!-- Reserve end -->
                 <Label Text="{Loc 'ui-options-accessability-header-content'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="CensorNudityCheckBox" Text="{Loc 'ui-options-censor-nudity'}" />

@@ -21,8 +21,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <CheckBox Name="ShowLoocAboveHeadCheckBox" Text="{Loc 'ui-options-show-looc-on-head'}" />
                 <!-- Goob - runechat & speech bubble options moved to CustomizationTab -->
                 <CheckBox Name="LogInChatCheckBox" Text="{Loc 'ui-options-log-in-chat'}" /> <!-- WD EDIT -->
-                <CheckBox Name="CoalesceIdenticalMessagesCheckBox" Text="{Loc 'ui-options-coalesce-identical-messages'}" /> <!-- WD EDIT -->
-                <CheckBox Name="DetailedExamineCheckBox" Text="{Loc 'ui-options-detailed-examine'}" /> <!-- Goobstation Change -->
+                <!-- Reserve start: misc tooltips -->
+                <CheckBox Name="CoalesceIdenticalMessagesCheckBox"
+                          Text="{Loc 'ui-options-coalesce-identical-messages'}"
+                          ToolTip="{Loc 'ui-options-coalesce-identical-messages-tooltip'}" />
+                <CheckBox Name="DetailedExamineCheckBox"
+                          Text="{Loc 'ui-options-detailed-examine'}"
+                          ToolTip="{Loc 'ui-options-detailed-examine-tooltip'}" />
+                <!-- Reserve end -->
                 <Label Text="{Loc 'ui-options-general-cursor'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="ShowHeldItemCheckBox" Text="{Loc 'ui-options-show-held-item'}" />
@@ -35,10 +41,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Text="{Loc 'ui-options-preferences'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="AutoFocusSearchOnBuildMenuCheckBox" Text="{Loc 'ui-options-auto-focus-search-on-build-menu'}" />
-                <CheckBox Name="LockActionBarDragCheckBox" Text="{Loc 'ui-options-lock-action-bar-drag'}" />
-                <ui:OptionSlider Name="InHandInteractionParticleScaleSlider" Title="{Loc 'ui-options-inhand-interaction-particle-scale'}" />
+                <!-- Reserve start: misc tooltips -->
+                <CheckBox Name="LockActionBarDragCheckBox"
+                          Text="{Loc 'ui-options-lock-action-bar-drag'}"
+                          ToolTip="{Loc 'ui-options-lock-action-bar-drag-tooltip'}" />
+                <ui:OptionSlider Name="InHandInteractionParticleScaleSlider"
+                                 Title="{Loc 'ui-options-inhand-interaction-particle-scale'}"
+                                 ToolTip="{Loc 'ui-options-inhand-interaction-particle-scale-tooltip'}" />
+                <!-- Reserve end -->
                 <!-- Goobstation Edit End -->
-                <!-- <CheckBox Name="ToggleWalk" Text="{Loc 'ui-options-hotkey-toggle-walk'}" /> -->
             </BoxContainer>
         </ScrollContainer>
         <ui:OptionsTabControlRow Name="Control" Access="Public" />

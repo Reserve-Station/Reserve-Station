@@ -35,6 +35,17 @@ public sealed partial class AccessibilityTab : Control
 
         Control.AddOptionCheckBox(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox);
 
+        Control.OnStateChanged += UpdateDependentControlStates; // Reserve: sync screenshake sliders with ReducedMotion
         Control.Initialize();
+        UpdateDependentControlStates(); // Reserve: sync screenshake sliders with ReducedMotion
     }
+
+    // Reserve start: disable screenshake sliders ignored by ReducedMotion
+    private void UpdateDependentControlStates()
+    {
+        var reducedMotion = ReducedMotionCheckBox.Pressed;
+        ExplosionScreenShakeIntensitySlider.Disabled = reducedMotion;
+        MeleeScreenShakeIntensitySlider.Disabled = reducedMotion;
+    }
+    // Reserve end
 }

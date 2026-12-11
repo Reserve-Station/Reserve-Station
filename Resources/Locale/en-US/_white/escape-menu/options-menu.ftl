@@ -6,3 +6,10 @@
 ui-options-log-in-chat = Log actions in the chat
 
 ui-options-hud-theme-xenomorph = Xenomorph
+
+ui-options-bark-volume = Bark Volume
+ui-options-bark-limit = Bark Limit
+
+ui-voice-option = Voice Sound System
+char-voice-none = None
+char-voice-bark = Bark
