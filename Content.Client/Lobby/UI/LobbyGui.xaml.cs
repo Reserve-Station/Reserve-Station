@@ -14,6 +14,13 @@ namespace Content.Client.Lobby.UI
     {
         [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
 
+        // Reserve start: auto-collapse right panel
+        private const float MinCharacterSetupWidth = 1180f;
+        private const float LayoutHorizontalOverhead = 30f;
+        private float _lastRightPanelWidth;
+        private bool _manuallyCollapsed;
+        // Reserve end
+
         public LobbyGui()
         {
             RobustXamlLoader.Load(this);
@@ -27,8 +34,18 @@ namespace Content.Client.Lobby.UI
             LeaveButton.OnPressed += _ => _consoleHost.ExecuteCommand("disconnect");
             OptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
 
-            CollapseButton.OnPressed += _ => TogglePanel(false);
-            ExpandButton.OnPressed += _ => TogglePanel(true);
+            // Reserve start: track manual panel toggle
+            CollapseButton.OnPressed += _ =>
+            {
+                _manuallyCollapsed = true;
+                TogglePanel(false);
+            };
+            ExpandButton.OnPressed += _ =>
+            {
+                _manuallyCollapsed = false;
+                TogglePanel(true);
+            };
+            // Reserve end
         }
 
         public void SwitchState(LobbyGuiState state)
@@ -40,24 +57,67 @@ namespace Content.Client.Lobby.UI
             {
                 case LobbyGuiState.Default:
                     DefaultState.Visible = true;
-                    RightSide.Visible = true;
+                    // Reserve start: restore right panel
+                    _manuallyCollapsed = false;
+                    TogglePanel(true);
+                    // Reserve end
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
 
-                    var actualWidth = (float) UserInterfaceManager.RootControl.PixelWidth;
-                    var setupWidth = (float) LeftSide.PixelWidth;
-
-                    if (1 - (setupWidth / actualWidth) > 0.30)
-                    {
-                        RightSide.Visible = false;
-                    }
-
+                    // Reserve start: auto-collapse right panel
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
+                    UpdateRightPanelForSetup();
+                    // Reserve end
 
                     break;
             }
         }
+
+        // Reserve start: auto-collapse on resize
+        protected override void Resized()
+        {
+            base.Resized();
+
+            if (RightSide.Visible && RightSide.Width > 0)
+                _lastRightPanelWidth = RightSide.Width;
+
+            if (CharacterSetupState.Visible)
+                UpdateRightPanelForSetup();
+        }
+
+        private void UpdateRightPanelForSetup()
+        {
+            if (!CanFitRightPanel())
+            {
+                if (RightSide.Visible || !ExpandPanel.Visible)
+                    TogglePanel(false);
+            }
+            else if (!_manuallyCollapsed && (!RightSide.Visible || ExpandPanel.Visible))
+            {
+                TogglePanel(true);
+            }
+        }
+
+        private bool CanFitRightPanel()
+        {
+            var totalWidth = Width > 0 ? Width : UserInterfaceManager.RootControl.Width;
+            if (totalWidth <= 0)
+                return true;
+
+            if (RightSide.Visible && RightSide.Width > 0)
+                _lastRightPanelWidth = RightSide.Width;
+
+            var rightWidth = !float.IsNaN(RightSide.SetWidth)
+                ? RightSide.SetWidth
+                : RightSide.DesiredSize.X > 0
+                    ? RightSide.DesiredSize.X
+                    : _lastRightPanelWidth;
+
+            var requiredSetupWidth = MathF.Max(MinCharacterSetupWidth, CharacterSetupState.DesiredSize.X);
+            return totalWidth - rightWidth - LayoutHorizontalOverhead >= requiredSetupWidth;
+        }
+        // Reserve end
 
         private void TogglePanel(bool value)
         {

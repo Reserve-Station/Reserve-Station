@@ -105,8 +105,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <cc:CommandButton Command="achievements" StyleClasses="ButtonBig" Text="{Loc 'achievements-button'}" /> <!-- Goobstation - Achievements -->
                         <Button Name="OptionsButton" Access="Public" StyleClasses="ButtonBig"
                                 Text="{Loc 'ui-lobby-options-button'}" />
+                        <!-- Reserve start: leave button icon -->
                         <Button Name="LeaveButton" Access="Public" StyleClasses="ButtonBig"
-                                Text="{Loc 'ui-lobby-leave-button'}" />
+                                ToolTip="{Loc 'ui-lobby-leave-button'}" MinSize="40 40">
+                            <TextureRect TexturePath="/Textures/Interface/VerbIcons/open.svg.192dpi.png"
+                                         SetSize="24 24"
+                                         Stretch="KeepAspectCentered"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center" />
+                        </Button>
+                        <!-- Reserve end -->
                     </BoxContainer>
                     <controls:HSpacer Spacing="10" />
                     <!-- Server info -->
