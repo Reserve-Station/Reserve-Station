@@ -16,17 +16,21 @@ namespace Content.Client.SSDIndicator;
 /// </summary>
 public sealed class SSDIndicatorSystem : EntitySystem
 {
+    /* Reserve: disable SSD icons
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    */
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SSDIndicatorComponent, GetStatusIconsEvent>(OnGetStatusIcon);
+        // Reserve: disable SSD icons
+        // SubscribeLocalEvent<SSDIndicatorComponent, GetStatusIconsEvent>(OnGetStatusIcon);
     }
 
+    /* Reserve: disable SSD icons
     private void OnGetStatusIcon(EntityUid uid, SSDIndicatorComponent component, ref GetStatusIconsEvent args)
     {
         if (component.IsSSD &&
@@ -38,4 +42,5 @@ public sealed class SSDIndicatorSystem : EntitySystem
             args.StatusIcons.Add(_prototype.Index(component.Icon));
         }
     }
+    */
 }
