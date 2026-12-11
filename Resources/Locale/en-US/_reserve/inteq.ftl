@@ -311,6 +311,8 @@ ent-EnergyDomeSmallOrange = energy dome
 
 ent-MindRoleGhostRoleInteQAntagonist = Ghost Role (InteQ Antagonist)
     .desc = { ent-BaseMindRoleAntag.desc }
+global-antagonist-inteq-name = InteQ Vanguard
+global-antagonist-inteq-description = These guys won't joke, I'm not joking.
 
 ghost-role-information-inteq-agent-description = SMASH SKULLS! KILL! BREAK THINGS!!!
 ghost-role-information-inteq-agent-name = InteQ agent
