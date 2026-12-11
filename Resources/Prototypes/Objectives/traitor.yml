@@ -94,6 +94,12 @@
     title: objective-condition-maroon-person-title
   - type: PickRandomPerson
     filters:
+    # Reserve start: Exclude non-crew from random targets (#3856)
+    - !type:HasRoleMindFilter
+      whitelist:
+        components:
+        - JobRole
+    # Reserve end
     # Can't have multiple objectives to kill the same person.
     - !type:TargetObjectiveMindFilter
       blacklist:

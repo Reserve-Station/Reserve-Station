@@ -655,7 +655,8 @@
       borg_module:
         # <Trauma>
         - BorgModuleRCD
-        - BorgModuleSyndicateChameleonProjector
+        # Reserve: Saboteur uses innate BorgDisguise instead of module (#3590)
+        # - BorgModuleSyndicateChameleonProjector
         - BorgModuleSyndicateJammer
         - BorgModuleSyndicateDoorControl
         # </Trauma>

@@ -29,6 +29,13 @@
   - type: TargetObjective
     title: objective-condition-teach-lesson-title
   - type: PickRandomPerson
+    # Reserve start: Exclude non-crew from random targets (#3856)
+    filters:
+    - !type:HasRoleMindFilter
+      whitelist:
+        components:
+        - JobRole
+    # Reserve end
 
 
 - type: entity

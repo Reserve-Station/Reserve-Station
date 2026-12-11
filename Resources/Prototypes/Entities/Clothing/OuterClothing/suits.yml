@@ -257,7 +257,7 @@
     components:
     - type: Stealth
       maxVisibility: 0.1
-      hadOutline: true
+      # Reserve: stealth outline handled by StealthSystem
       thermalsImmune: true # Goobstation
     - type: StealthOnMove
       invisibilityPenalty: 3

@@ -68,7 +68,7 @@ public sealed class StealthSystem : SharedStealthSystem
             {
                 GetScreenTexture = true,
                 RaiseShaderEvent = true,
-                Before = ContentPostShaderIds.BeforeOutlines,
+                After = ContentPostShaderIds.BeforeOutlines, // Reserve: run after outlines instead of before
             });
         }
         else

@@ -167,6 +167,12 @@
         collection: FootstepHoverBorg
         params:
           volume: -6
+    # Reserve start: Medical borg surgery buffs (#5223)
+    - type: Sanitized
+    - type: SurgeryIgnoreClothing
+    - type: SurgerySpeedModifier
+      speedModifier: 1.5
+    # Reserve end
 
 - type: entity
   id: BorgChassisSyndicateSaboteur
@@ -174,9 +180,37 @@
   name: syndicate saboteur cyborg
   description: A streamlined engineering cyborg, equipped with covert modules. Its chameleon projector lets it disguise itself as a Nanotrasen cyborg.
   components:
+    # Reserve start: Saboteur borg disguise (#3590)
+    - type: BorgDisguise
+      action: ActionBorgDisguiseToggle
+      disguisedPrototype: BorgChassisEngineer
+      hasMindState: engineer_e
+      noMindState: engineer_e_r
+      disguisedLight: engineer_l
+      realLight: synd_engi_l
+    - type: GenericVisualizer
+      visuals:
+        enum.BorgDisguiseVisuals.IsDisguised:
+          enum.BorgVisualLayers.Body:
+            True: { visible: false }
+            False: { visible: true }
+          enum.BorgDisguiseVisualLayers.Body:
+            True: { visible: true }
+            False: { visible: false }
+    # Reserve end
     - type: Sprite
       layers:
+        # Reserve start: Saboteur borg disguise layers (#3590)
+        - state: engineer_e
+          map: [ "enum.BorgDisguiseVisualLayers.Light" ]
+          shader: unshaded
+          visible: false
         - state: synd_engi
+          map: [ "enum.BorgVisualLayers.Body" ]
+        - state: engineer
+          map: [ "enum.BorgDisguiseVisualLayers.Body" ]
+          visible: false
+        # Reserve end
         - state: synd_engi_e
           map: ["enum.BorgVisualLayers.Light"]
           shader: unshaded

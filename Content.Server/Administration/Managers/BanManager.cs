@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server._Reserve.Discord.BanGuard; // Reserve edit: Reserve Red - BanGuard
+using Content.Server._Reserve.PipelineMetrics;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -43,6 +44,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private readonly ITaskManager _taskManager = default!;
     [Dependency] private readonly UserDbDataManager _userDbData = default!;
     [Dependency] private IBanGuardManager _banGuard = default!; // Reserve edit: Reserve Red - BanGuard
+    [Dependency] private readonly IPipelineMetricsManager _pipelineMetrics = default!; // Reserve edit: pipeline metrics
 
     private ISawmill _sawmill = default!;
 
@@ -176,6 +178,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         KickMatchingConnectedPlayers(banDef, "newly placed ban");
 
         _banGuard.BanCreated(banDef); // Reserve edit: Reserve Red - BanGuard
+        _pipelineMetrics.OnPlayerBanned(banDef); // Reserve edit: pipeline metrics
     }
 
     private NoteSeverity GetSeverityForServerBan(CreateBanInfo banInfo, CVarDef<string> defaultCVar)

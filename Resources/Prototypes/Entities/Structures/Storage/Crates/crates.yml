@@ -930,7 +930,7 @@
   suffix: Stealth
   components:
   - type: Stealth
-    hadOutline: true
+    # Reserve: stealth outline handled by StealthSystem
   - type: StealthOnMove
     passiveVisibilityRate: -0.10
     movementVisibilityRate: 0.10

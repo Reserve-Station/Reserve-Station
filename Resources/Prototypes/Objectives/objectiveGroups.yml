@@ -3,10 +3,12 @@
 - type: weightedRandom
   id: TraitorObjectiveGroups
   weights:
-    TraitorObjectiveGroupSteal: 1
+    # Reserve start: Traitor objective rebalance (#5013)
+    TraitorObjectiveGroupSteal: 0.6
     TraitorObjectiveGroupKill: 1
     TraitorObjectiveGroupState: 1 #As in, something about your character. Alive, dead, arrested, gained an ability...
-    TraitorObjectiveGroupSocial: 1 #Involves helping/harming others without killing them or stealing their stuff
+    TraitorObjectiveGroupSocial: 0.4 #Involves helping/harming others without killing them or stealing their stuff
+    # Reserve end
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSteal
@@ -27,10 +29,11 @@
     HandTeleporterStealObjective: 0.5
     # EnergyMagnumStealObjective: 0.5 # Goobstation - Remove Energy Magnum
     EnergyShotgunStealObjective: 0.5 # Goobstation
-    StealSupermatterSliverObjective: 0.5 # Goobstation - supermatter
-    LawbringerStealObjective: 0.5 # Goobstation
+    # Reserve: Remove larp steal objectives (#5013)
+    # StealSupermatterSliverObjective: 0.5 # Goobstation - supermatter
+    # LawbringerStealObjective: 0.5 # Goobstation
     GeminiProjectorStealObjective: 0.5 # Goobstation
-    JusticeStealObjective: 0.5 # Goobstation
+    # JusticeStealObjective: 0.5 # Goobstation # Reserve: Remove larp steal objective (#5013)
 
 - type: weightedRandom
   id: TraitorObjectiveGroupKill
@@ -46,8 +49,9 @@
   id: TraitorObjectiveGroupState
   weights:
     EscapeShuttleObjective: 1
-    DieObjective: 0.01 # Reserve edit: 0.05 -> 0.01
-    HijackShuttleObjective: 0.01 # Goobstation - reenable hijack; Reserve edit: 0.02 -> 0.01
+    # Reserve: Remove Die and Hijack from traitor objective pool (#5013, #5047)
+    # DieObjective: 0.01 # Reserve edit: 0.05 -> 0.01
+    # HijackShuttleObjective: 0.01 # Goobstation - reenable hijack; Reserve edit: 0.02 -> 0.01
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSocial

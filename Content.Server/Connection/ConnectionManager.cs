@@ -22,6 +22,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Goobstation.Common.CCVar; // Goobstation - Queue
 using Content.Server._Reserve.LenaApi; // Reserve-LenaApi
+using Content.Server._Reserve.PipelineMetrics;
 using Content.Shared._Reserve.LenaApi; // Reserve-LenaApi
 
 /*
@@ -68,6 +69,7 @@ namespace Content.Server.Connection
         [Dependency] private readonly IHttpClientHolder _http = default!;
         [Dependency] private readonly IAdminManager _adminManager = default!;
         [Dependency] private readonly LenaApiManager _lena = default!; // Reserve-LenaApi
+        [Dependency] private readonly IPipelineMetricsManager _pipelineMetrics = default!; // Reserve edit: pipeline metrics
 
         private ISawmill _sawmill = default!;
         private readonly Dictionary<NetUserId, TimeSpan> _temporaryBypasses = [];
@@ -242,6 +244,9 @@ namespace Content.Server.Connection
                 var message = firstBan.FormatBanMessage(_cfg, _loc);
                 return (ConnectionDenyReason.Ban, message, bans);
             }
+
+            if (await _pipelineMetrics.CheckHoldOnConnectAsync(e) is { } holdDeny)
+                return (ConnectionDenyReason.PipelineHold, holdDeny.Message, null);
 
             if (HasTemporaryBypass(userId))
             {

@@ -77,6 +77,7 @@
       borg_brain:
         - PositronicBrain
       borg_module:
+        - BorgModuleSyndicateWeapon # Reserve: Medical borg gets weapon module (#5223)
         - BorgModuleSyndicateDartgun
         - BorgModuleSyndicateTopical
         - BorgModuleSyndicateSurgery
@@ -87,3 +88,19 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHyper
+
+# Reserve start: Syndicate medical borg ghost role (#5223)
+- type: entity
+  parent: PlayerBorgSyndicateMedicalBattery
+  id: PlayerBorgSyndicateMedicalGhostRole
+  suffix: Ghost role
+  components:
+  - type: GhostRole
+    name: ghost-role-information-syndicate-cyborg-medical-name
+    description: ghost-role-information-syndicate-cyborg-description
+    rules: ghost-role-information-silicon-rules
+    raffle:
+      settings: default
+    job: Borg
+  - type: GhostTakeoverAvailable
+# Reserve end
