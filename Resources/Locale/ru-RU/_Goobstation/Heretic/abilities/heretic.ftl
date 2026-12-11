@@ -9,8 +9,17 @@ heretic-ability-fail-tile-occupied = Покрытие занято!
 heretic-ability-fail-rust-stage-low = Вы недостаточно сильны чтобы покрыть ржавчиной данное покрытие!
 heretic-ability-fail-target-ghoul = Цель уже гуль!
 heretic-ability-fail-target-no-mind = У цели нет души!
+heretic-ability-fail-space-phase-not-space = Вы должны находиться в космосе или снаружи при низком давлении!
+heretic-ability-fail-mirror-jaunt-no-mirrors = Поблизости нет отражающих поверхностей!
+heretic-ability-fail-not-enough-space = Недостаточно места для сотворения этого заклинания!
+heretic-ability-fail-arena-nearby = Рядом уже есть другая арена!
+heretic-ability-fail-too-close = Цель слишком близко!
+heretic-ability-fail-cant-see = Точка назначения вне поля зрения!
 
 heretic-ability-lose-focus-shadow-cloak = Когда вы теряете фокус, тени вытягивают вас наружу!
+heretic-ability-lose-focus-pale-cloak = Когда вы теряете фокус, свет вытягивает вас наружу!
+heretic-ability-lose-focus-last-refuge = Без фокуса ваше убежище слабеет и рассеивается!
+heretic-ability-fail-other-minds-nearby = Поблизости есть другие разумы!
 
 heretic-cosmic-rune-fail-star-mark = Заблокировано звёздной меткой!
 heretic-cosmic-rune-fail-unlinked = Руна не присоединена!
@@ -20,16 +29,24 @@ heretic-cosmic-rune-fail-range = Недостаточно близко!
 
 mansus-grasp-trigger-fail = Что-то мешает вам активировать это!
 heretic-blade-examine = [color=yellow]Если использовать его, пока он в руке, то клинок сломается и телепортирует вас подальше от опасности[/color].
+heretic-blade-break-fail-message = Вы больше не можете ломать клинки!
+heretic-blade-break-spell-recharge-message = Вы успешно перезарядили способность «{$spell}»!
+heretic-blade-break-ability-lost-message = Вы обрели слишком большую силу — Мансус больше не позволит вам ломать свои клинки.
 heretic-blade-use = Клинок разлетается на куски, и вы чувствуете, как голоса уводят вас прочь.
 heretic-riposte-used = Ответный удар использован!
 heretic-riposte-available = Доступен ответный удар!
-heretic-cant-shoot = Я не могу использовать { THE($entity) } из-за моего священного обещания следовать по пути клинка.
+
+## aura
+
+heretic-aura-message = Вы больше не можете скрывать свою истинную сущность. Через 1 минуту вокруг вас появится аура, выдающая в вас еретика.
+heretic-aura-message-immediate = Вы больше не можете скрывать свою истинную сущность. Вокруг вас появилась аура, выдающая в вас еретика.
 
 ## paths exclusive
 
 heretic-rust-mark-itembreak = { $name } разбивается в пыль!
-heretic-blade-void-examine = [color=cyan]Пока в непосредственной близости находится хотя бы один отмеченный язычник, телепортируйтесь ему за спину, не сломав клинок[/color].
 mansus-infused-item-examine = [color=purple]От одного только вида этого предмета вас бросает в дрожь. Стоит ли брать его в руки?[/color]
+heretic-lock-unlocked = открыто!
+heretic-last-refuge-examine-message = [color=purple]{CAPITALIZE(SUBJECT($target))} окутан нечестивой дымкой![/color]
 
 ## mansus link
 
@@ -78,6 +95,8 @@ heretic-speech-ash-flame = ПЛ'МЯ!
 heretic-speech-ash-cascade = К'СК'Д!!
 
 heretic-speech-blade-furioussteel = С'ЕРК'ЮЩ'Е СЕР'БРО!
+heretic-speech-blade-sacraments = 'ЛИ'К Б'ССМ'РТ'Я!
+heretic-speech-blade-domain-expansion = Р'СШ'Р'Н'Е Т'РР'Т'Р'И!
 
 heretic-speech-flesh-surgery = ПРИ'И Л'НУ!
 heretic-speech-flesh-worm = РЕ'ЛЬ'О'ТЬ РАЗ'ОР'ЧИВ'ТС'!!
@@ -98,6 +117,8 @@ heretic-speech-star-blast = Р'Т'Т' ЗВ'З'А!!
 heretic-speech-cosmic-expansion = К'СМ'Ч'С'ОЕ Р'СШ'РЕН'Е!
 heretic-speech-stargaze = Ш''П Д' В''П
 
+heretic-speech-bulglar-finesse = Г'П!
+
 heretic-speech-cleave = ОС'РИЁ!
 heretic-speech-bloodsiphon = ГОР'ИЛ'О ВЕЧ'ОС'И!
 heretic-speech-mansuslink = ПРО'З' РА'УМ!
@@ -105,5 +126,3 @@ heretic-speech-realignment = СБ'ОС!
 heretic-speech-fuckoff = ПО'ЁЛ 'Ы!!
 heretic-speech-ice-spear = 'АРА ЛЬ'А!
 heretic-speech-shapeshft = ПР'ОБР'Ж'Н'Е
-
-heretic-blade-break-fail-acended-message = Вы не можете сломать клинок после вознесения!

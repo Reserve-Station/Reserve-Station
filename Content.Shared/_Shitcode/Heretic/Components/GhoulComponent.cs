@@ -5,19 +5,28 @@ using Content.Shared.StatusIcon;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.EntityEffects;
+using Content.Shared.NPC.Prototypes;
 
 namespace Content.Shared.Heretic;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Reserve: Trauma heretic
 public sealed partial class GhoulComponent : Component
 {
     /// <summary>
     ///     Total health for ghouls.
     /// </summary>
-    [DataField] public FixedPoint2 TotalHealth = 50;
+    // Reserve start: Trauma heretic
+    [DataField]
+    public FixedPoint2 TotalHealth = 50;
+    // Reserve end
 
     [DataField]
-    public bool DropOrgansOnDeath = true;
+    public GhoulDeathBehavior DeathBehavior = GhoulDeathBehavior.GibOrgans; // Reserve: Trauma heretic
 
     [DataField]
     public EntProtoId? SpawnOnDeathPrototype;
@@ -29,6 +38,11 @@ public sealed partial class GhoulComponent : Component
     public bool GiveBlade;
 
     [DataField]
+    // Reserve start: Trauma heretic
+    public bool ChangeHumanoidProfile = true;
+
+    [DataField, AutoNetworkedField]
+    // Reserve end
     public LocId? ExamineMessage = "examine-system-cant-see-entity";
 
     [DataField]
@@ -48,4 +62,33 @@ public sealed partial class GhoulComponent : Component
 
     [DataField]
     public LocId GhostRoleRules = "ghostrole-ghoul-rules";
+    // Reserve start: Trauma heretic
+
+    [DataField]
+    public Color? OldSkinColor;
+
+    [DataField]
+    public Color? OldEyeColor;
+
+    [DataField]
+    public HashSet<ProtoId<NpcFactionPrototype>> OldFactions = new();
+
+/* Reserve: no Trauma SkillSystem in Reserve
+    [DataField]
+    public ProtoId<EntityEffectPrototype> SkillEffect = "GhoulSkills";
+
+    [DataField]
+    public ProtoId<EntityEffectPrototype> SkillEffectRemove = "GhoulSkillsRemove";
+*/
+    // Reserve end
 }
+// Reserve start: Trauma heretic
+
+public enum GhoulDeathBehavior : byte
+{
+    GibOrgans, // Gibs into organs
+    Gib, // Gibs without organs
+    NoGib, // Doesn't gib
+    Deconvert, // Doesn't gib, deconverts automatically
+}
+// Reserve end

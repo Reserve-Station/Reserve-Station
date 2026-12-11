@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Grab;
+using Content.Goobstation.Common.Heretic;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._ST.Interaction; // Goob
 using Content.Shared.ActionBlocker;
@@ -123,6 +124,13 @@ public sealed class PullingSystem : EntitySystem
         if (grabItemEv.GrabbingItem != null)
             return;
         // Goob edit end
+
+        // Reserve start: before spawn pulling virtual items event
+        var virtualEv = new BeforeSpawnPullingVirtualItemsEvent(uid, args.PulledUid);
+        RaiseLocalEvent(uid, ref virtualEv);
+        if (virtualEv.Cancelled)
+            return;
+        // Reserve end
 
         if (TryComp(args.PullerUid, out PullerComponent? pullerComp) && !pullerComp.NeedsHands)
             return;

@@ -162,6 +162,11 @@
   - type: Fiber
     fiberMaterial: fibers-latex
   - type: FingerprintMask
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - GlovesLatex
+  # Reserve end
 
 - type: entity
   parent: ClothingHandsButcherable
@@ -176,6 +181,11 @@
   - type: Fiber
     fiberMaterial: fibers-nitrile
   - type: FingerprintMask
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - GlovesNitrile
+  # Reserve end
 ####
 - type: entity
   parent: ClothingHandsButcherable

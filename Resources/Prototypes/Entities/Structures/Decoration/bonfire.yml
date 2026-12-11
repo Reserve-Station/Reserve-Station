@@ -49,6 +49,11 @@
   - type: Construction # Frontier
     graph: FiresGraph # Frontier
     node: BonfireNode # Frontier
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - Bonfire
+  # Reserve end
 
 - type: entity
   parent: BaseBonfire

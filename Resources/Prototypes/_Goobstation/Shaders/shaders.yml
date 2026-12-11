@@ -75,3 +75,14 @@
   id: ModDampenerField
   kind: source
   path: "/Textures/_Goobstation/Shaders/mod_dampener_field.swsl"
+
+# Reserve start: Trauma heretic
+- type: shader
+  id: SecondSkin
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/secondskin.swsl"
+  params:
+    pixelSize: 32.0
+    amount: 0.5
+    color: 1.0, 0.25, 0.0
+# Reserve end

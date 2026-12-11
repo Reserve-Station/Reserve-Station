@@ -178,6 +178,17 @@ public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySys
             _actions.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
 
+    // Reserve start: expose SetEnabled for abyssal mask
+    public void SetEnabled(Entity<TComp?> ent, bool enabled, EntityUid? user = null)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.IsActive == enabled)
+            return;
+
+        Toggle(ent, ent.Comp, enabled);
+        RaiseSwitchableOverlayToggledEvent(ent, user ?? ent.Owner, ent.Comp.IsActive);
+    }
+    // Reserve end
+
     private void OnToggle(EntityUid uid, TComp component, TEvent args)
     {
         Toggle(uid, component, !component.IsActive);

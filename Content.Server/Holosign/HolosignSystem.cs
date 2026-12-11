@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Heretic;
 using Content.Shared.Examine;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.PowerCell;
@@ -55,11 +56,18 @@ public sealed class HolosignSystem : EntitySystem
 
     private void OnBeforeInteract(EntityUid uid, HolosignProjectorComponent component, BeforeRangedInteractEvent args)
     {
+        // Reserve start: before holosign used event
+        var ev = new BeforeHolosignUsedEvent(args.User, args.ClickLocation);
+        RaiseLocalEvent(uid, ref ev);
+        if (ev.Cancelled)
+            return;
+
         // Goob edit start
         if (args.Handled
-            || !args.CanReach // prevent placing out of range
+            || !ev.Handled && !args.CanReach // prevent placing out of range
             || HasComp<StorageComponent>(args.Target)) // if it's a storage component like a bag, we ignore usage so it can be stored
             return;
+        // Reserve end
 
         // places the holographic sign at the click location, snapped to grid.
         var coords = args.ClickLocation.SnapToGrid(EntityManager);

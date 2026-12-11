@@ -1,9 +1,14 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // Reserve: Trauma heretic
 public sealed partial class CosmosPassiveComponent : Component
 {
     public override bool SessionSpecific => true;
@@ -17,4 +22,12 @@ public sealed partial class CosmosPassiveComponent : Component
 
     [DataField]
     public EntProtoId StarGazerId = "MobStarGazer";
+    // Reserve start: Trauma heretic
+
+    [DataField]
+    public TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
+
+    [DataField(customTypeSerializer:typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField]
+    public TimeSpan NextUpdate = TimeSpan.Zero;
+    // Reserve end
 }

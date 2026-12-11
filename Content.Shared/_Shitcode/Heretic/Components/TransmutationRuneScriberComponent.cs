@@ -2,6 +2,10 @@
 
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -9,8 +13,8 @@ namespace Content.Shared._Goobstation.Heretic.Components;
 public sealed partial class TransmutationRuneScriberComponent : Component
 {
     [DataField]
-    public float Time = 5f;
+    public float? Time; // Reserve: Trauma heretic
 
     [DataField]
-    public EntProtoId RuneDrawingEntity = "HereticRuneRitualDrawAnimationCicatrix";
+    public EntProtoId? RuneDrawingEntity; // Reserve: Trauma heretic
 }

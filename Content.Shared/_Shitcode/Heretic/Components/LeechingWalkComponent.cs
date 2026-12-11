@@ -4,6 +4,11 @@ using Content.Shared.Damage;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -16,6 +21,7 @@ public sealed partial class LeechingWalkComponent : Component
     public FixedPoint2 BoneHeal = -5;
 
     [DataField]
+    /* Reserve: removed
     public DamageSpecifier ToHeal = new()
     {
         DamageDict =
@@ -37,13 +43,17 @@ public sealed partial class LeechingWalkComponent : Component
     };
 
     [DataField]
+    */
     public float StaminaHeal = 5f;
 
     [DataField]
     public float ChemPurgeRate = 3f;
 
     [DataField]
-    public ProtoId<ReagentPrototype> ExcludedReagent = "EldritchEssence";
+    // Reserve start: Trauma heretic
+    public ProtoId<ReagentPrototype>[] ExcludedReagents =
+        ["EldritchEssence", "CrucibleSoul", "DuskAndDawn", "WoundedSoldier", "NewbornEther"];
+    // Reserve end
 
     [DataField]
     public FixedPoint2 BloodHeal = 5f;
@@ -53,4 +63,16 @@ public sealed partial class LeechingWalkComponent : Component
 
     [DataField]
     public float TargetTemperature = 310f;
+    // Reserve start: Trauma heretic
+
+    [DataField]
+    public List<EntProtoId> RemovedStatusEffects = new()
+    {
+        "StatusEffectForcedSleeping",
+        "StatusEffectDrowsiness",
+        "StatusEffectSeeingRainbow",
+        "StatusEffectBlurryVision",
+        "StatusEffectBlindness"
+    };
+    // Reserve end
 }

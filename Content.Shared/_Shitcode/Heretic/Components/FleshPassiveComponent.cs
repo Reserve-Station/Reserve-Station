@@ -2,6 +2,12 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Tag;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Body.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -10,32 +16,31 @@ public sealed partial class FleshPassiveComponent : Component
 {
     public override bool SessionSpecific => true;
 
-    [DataField, NonSerialized]
-    public List<EntityUid> FleshMimics = new();
+    // Reserve start: Trauma heretic
+    [DataField]
+    public List<ProtoId<DamageTypePrototype>> HealthChangeImmuneDamageTypes = new()
+        { "Poison", "Radiation", "Asphyxiation", "Bloodloss", "Cellular", "Caustic" };
+    // Reserve end
 
     [DataField]
-    public int MaxMimics = 10;
+    public EntityUid? Stomach; // Reserve: Trauma heretic
 
     [DataField]
-    public float MimicHealMultiplier = 5f;
-
-    [DataField, NonSerialized]
-    public EntityUid? FleshStomach;
+    public float Heal = -1; // Reserve: Trauma heretic
 
     [DataField]
-    public float BaseMoveSpeedPerFlesh = 0.0003f;
+    public float BloodHeal = 3f; // Reserve: Trauma heretic
 
     [DataField]
-    public float BaseAttackRatePerFlesh = 0.002f;
-
-    [DataField]
-    public float BaseHealingPerFlesh = 0.0015f;
+    public float BleedHeal = -0.5f; // Reserve: Trauma heretic
 
     [DataField]
     public float OrganMultiplier = 2f;
+    /* Reserve: removed
 
     [DataField]
     public float MeatMultiplier = 1.1f;
+    */
 
     [DataField]
     public float BodyPartMultiplier = 5f;
@@ -52,33 +57,7 @@ public sealed partial class FleshPassiveComponent : Component
     [DataField]
     public float AscensionMultiplier = 2f;
 
+    // Prevents heretics from vomiting when consuming flesh and other stuff // Reserve: Trauma heretic
     [DataField]
-    public float PainHealMultiplier = 5f;
-
-    [DataField]
-    public float BoneHealMultiplier = 10f;
-
-    [DataField]
-    public float WoundHealMultiplier = 10f;
-
-    [DataField]
-    public float BloodHealMultiplier = 20f;
-
-    [DataField]
-    public float BleedReductionMultiplier = 5f;
-
-    [DataField]
-    public ProtoId<TagPrototype> MeatTag = "Meat";
-
-    [DataField]
-    public float HealInterval = 1f;
-
-    [ViewVariables]
-    public float Accumulator;
-
-    [DataField]
-    public FixedPoint2 TrackedDamage;
-
-    [DataField]
-    public FixedPoint2 MimicDamage = 10;
+    public ProtoId<MetabolizerTypePrototype> FleshMetabolizer = "Vox"; // Reserve: Trauma heretic
 }

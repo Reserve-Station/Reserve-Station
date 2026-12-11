@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: entity
   parent: [ ClothingNeckBase, BaseMagicalContraband ]
@@ -14,10 +15,21 @@
     state: icon
   - type: Clothing
     sprite: _Goobstation/Heretic/amber_focus.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Holy: 1.25
+
+- type: entity
+  parent: ClothingNeckAmberFocus
+  id: ClothingNeckSharpMedal
+  name: sharp medal
+  description: Issued many times to those who have proven their strength, cutting off the fingers of those who have strayed once.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Entities/sharp_medal.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Goobstation/Heretic/Entities/sharp_medal.rsi
+  - type: Tag
+    tags:
+    - SharpMedal
 
 - type: entity
   parent: ClothingNeckAmberFocus
@@ -31,11 +43,10 @@
   - type: Clothing
     sprite: _Goobstation/Heretic/eldritch_medalion.rsi
   - type: ThermalVision
-    thermalShader: null
     isEquipment: true
     isActive: true
     color: white
     drawOverlay: false
     lightRadius: 0
     toggleAction: null
-  - type: HereticClothing
+# Reserve end

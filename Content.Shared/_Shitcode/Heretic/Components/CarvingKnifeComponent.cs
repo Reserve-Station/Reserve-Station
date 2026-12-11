@@ -7,6 +7,9 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -14,7 +17,7 @@ namespace Content.Shared._Goobstation.Heretic.Components;
 public sealed partial class CarvingKnifeComponent : Component
 {
     [DataField]
-    public HashSet<ProtoId<RuneCarvingPrototype>> Carvings = new();
+    public List<EntProtoId> Carvings = new(); // Reserve: Trauma heretic
 
     [DataField(serverOnly: true)]
     public List<EntityUid> DrawnRunes = new();
@@ -23,10 +26,10 @@ public sealed partial class CarvingKnifeComponent : Component
     public int MaxRuneAmount = 3;
 
     [DataField]
-    public TimeSpan RuneDrawTime = TimeSpan.FromSeconds(3f);
+    public TimeSpan RuneDrawTime = TimeSpan.FromSeconds(1f); // Reserve: Trauma heretic
 
     [DataField]
-    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/sheath.ogg");
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Items/sheath.ogg"); // Reserve: Trauma heretic
 
     [DataField]
     public EntProtoId RunebreakAction = "ActionRunebreak";
@@ -36,9 +39,9 @@ public sealed partial class CarvingKnifeComponent : Component
 }
 
 [Serializable, NetSerializable]
-public sealed class RuneCarvingSelectedMessage(ProtoId<RuneCarvingPrototype> protoId) : BoundUserInterfaceMessage
+public sealed class RuneCarvingSelectedMessage(EntProtoId protoId) : BoundUserInterfaceMessage // Reserve: Trauma heretic
 {
-    public ProtoId<RuneCarvingPrototype> ProtoId { get; } = protoId;
+    public EntProtoId ProtoId { get; } = protoId; // Reserve: Trauma heretic
 }
 
 [Serializable, NetSerializable]
@@ -50,16 +53,17 @@ public enum CarvingKnifeUiKey : byte
 [Serializable, NetSerializable]
 public sealed partial class CarveRuneDoAfterEvent : DoAfterEvent
 {
-    public ProtoId<RuneCarvingPrototype> Carving;
+    public EntProtoId Carving; // Reserve: Trauma heretic
 
-    public CarveRuneDoAfterEvent(ProtoId<RuneCarvingPrototype> carving)
+    // Reserve start: Trauma heretic
+    public CarveRuneDoAfterEvent() {}
+    public CarveRuneDoAfterEvent(EntProtoId carving)
+    // Reserve end
     {
         Carving = carving;
     }
 
-    public CarveRuneDoAfterEvent() { }
-
-    public override DoAfterEvent Clone() => this;
+    public override DoAfterEvent Clone() => new CarveRuneDoAfterEvent(Carving); // Reserve: Trauma heretic
 }
 
 public sealed partial class DeleteAllCarvingsEvent : InstantActionEvent;

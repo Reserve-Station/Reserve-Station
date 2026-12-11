@@ -355,6 +355,7 @@
       tags:
         - Mop
         - DroneUsable # Goobstation
+        - Rag # Reserve: Trauma heretic
     - type: FloorCleaner # Goobstation
     - type: Fiber
       fiberColor: fibers-white

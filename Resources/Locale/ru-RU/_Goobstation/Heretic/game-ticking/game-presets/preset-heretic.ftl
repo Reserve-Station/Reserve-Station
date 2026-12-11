@@ -1,8 +1,8 @@
 heretic-roundend-name = еретик
-roundend-prepend-heretic-ascension-success = { $name }, [color=green] вознесся![/color]
-roundend-prepend-heretic-ascension-fail = { $name }, [color=red] не удалось![/color]
-roundend-prepend-heretic-knowledge-named = [color=white]{ $name }[/color] исследовал в общей сложности [color=purple]{ $number }[/color] знаний.
-roundend-prepend-heretic-ascension-fail-owls = { $name }, [color=red] отказался от своего вознесения и, таким образом, потерпел неудачу![/color]
+roundend-prepend-heretic-ascension-success = { $name } [color=green]вознёсся![/color]
+roundend-prepend-heretic-ascension-fail = { $name } [color=red]не удалось вознестись![/color]
+roundend-prepend-heretic-knowledge-named = [color=white]{ $name }[/color] исследовал больше всего знаний — всего [color=purple]{ $number }[/color].
+roundend-prepend-heretic-ascension-fail-owls = { $name } [color=yellow]отказался от вознесения![/color]
 heretic-gamemode-title = Еретики
 heretic-gamemode-description = На станции обнаружена пространственная аномалия. Дополнительных данных нет.
 heretic-role-greeting-fluff =
@@ -30,19 +30,20 @@ heretic-ghoul-greeting-noname =
 ghostrole-ghoul-name = Упырь
 ghostrole-prophet-name = Сырой пророк
 ghostrole-stalker-name = Сталкер
+ghostrole-maid-name = Дева в зеркале
 ghostrole-fire-shark-name = Палящая акула
+ghostrole-ash-spirit-name = Дух пепла
 ghostrole-rustwalker-name = Ржавый ходок
 ghostrole-stargazer-name = Звездный наблюдатель
 ghostrole-ghoul-desc = Помогите своему призывателю в достижении вознесения.
-ghostrole-prophet-desc = Помогите своему призывателю в достижении вознесения. Подключать других верующих к Связи Мансуса.
-ghostrole-stalker-desc = Помогите своему призывателю в достижении вознесения. Охотьтесь на экипаж станции.
-ghostrole-ghoul-rules = Вы являетесь [color=red][bold]командным антагонистом[/bold][/color] с тем, кто вызвал вас и других жутких существ.
-ghostrole-stargazer-desc = Помогите своему призывателю привнести хаос.
-ghostrole-rustwalker-desc = Помогите своему призывателю достичь вознесения. Распространите ржавчину повсюду.
-
-# Спи спокойно, Мансур.
-
+ghostrole-prophet-desc = Помогите своему призывателю в достижении вознесения. Подключайте других верующих к Связи Мансуса. Пассивно исцеляйте еретиков и жутких существ.
+ghostrole-stalker-desc = Помогите своему призывателю в достижении вознесения. Используйте фазовый переход и саботируйте освещение экипажа.
+ghostrole-maid-desc = Помогите своему призывателю в достижении вознесения. Перемещайтесь через отражающие поверхности для разведки или засад на экипаж.
 ghostrole-fire-shark-desc = Помогите вашему призывателю достичь вознесения. Сжигайте своих жертв.
+ghostrole-ash-spirit-desc = Помогите вашему призывателю достичь вознесения. Испепелите своих жертв.
+ghostrole-rustwalker-desc = Помогите своему призывателю достичь вознесения. Распространяйте ржавчину повсюду.
+ghostrole-stargazer-desc = Помогите своему призывателю привнести хаос.
+ghostrole-ghoul-rules = Вы являетесь [color=red][bold]командным антагонистом[/bold][/color] с тем, кто призвал вас и других жутких существ.
 
 ghostrole-flesh-mimic-desc = Помогите вознестись своему призывателю. Помните, что со временем вы умрёте.
 

@@ -539,8 +539,13 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!Resolve(uid, ref door))
             return;
 
-        if (!door.CanCrush)
+        // Reserve start: Trauma ShouldDoorCrushEvent
+        var ev = new Content.Shared._Reserve.Heretic.Events.ShouldDoorCrushEvent(door.CanCrush, door.DoorStunTime);
+        RaiseLocalEvent(uid, ref ev);
+
+        if (!ev.ShouldCrush)
             return;
+        // Reserve end
 
         // Find entities and apply curshing effects
         var stunTime = door.DoorStunTime + door.OpenTimeOne;
@@ -557,7 +562,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
             return;
 
         // queue the door to open so that the player is no longer stunned once it has FINISHED opening.
-        door.NextStateChange = GameTiming.CurTime + door.DoorStunTime;
+        door.NextStateChange = GameTiming.CurTime + ev.CrushDelay; // Reserve: ev.CrushDelay
         door.Partial = false;
     }
 

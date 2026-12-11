@@ -2,6 +2,11 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Damage;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -16,6 +21,8 @@ public sealed partial class HealingAuraComponent : Component
             {"Blunt", -1.5f},
             {"Slash", -1.5f},
             {"Piercing", -1.5f},
+            // Reserve: no Ballistic damage type
+            // {"Ballistic", -1.5f},
             {"Heat", -1.5f},
             {"Cold", -1.5f},
             {"Shock", -1.5f},
@@ -26,6 +33,7 @@ public sealed partial class HealingAuraComponent : Component
             {"Radiation", -1.5f},
             {"Cellular", -1.5f},
             {"Holy", -1.5f},
+            {"Ion", -1.5f}, // Reserve: Trauma heretic
         },
     };
 

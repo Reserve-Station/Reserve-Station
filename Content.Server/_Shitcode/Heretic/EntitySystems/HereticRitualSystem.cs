@@ -1,26 +1,36 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Heretic.Components;
-using Content.Shared.Heretic.Prototypes;
-using Content.Shared.Heretic;
-using Content.Shared.Interaction;
-using Content.Shared.Popups;
-using Content.Shared.Tag;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Prototypes;
 using System.Text;
-using System.Linq;
-using Content.Shared.Examine;
-using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared.Stacks;
-using Robust.Shared.Containers;
-using Robust.Shared.Utility;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.Heretic;
+using Content.Server.Chat.Managers;
+using Content.Server.Polymorph.Systems;
+using Content.Server.Revolutionary.Components;
+using Content.Shared.Chat;
+using Content.Shared.Mind;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Side;
+using Content.Shared._Reserve.Heretic.Rituals;
+using Robust.Server.Player;
+using Robust.Shared.Random;
+
+using Robust.Shared.Prototypes;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
 
 namespace Content.Server.Heretic.EntitySystems;
 
+/* Reserve: removed
 public sealed partial class HereticRitualSystem : EntitySystem
+*/
+public sealed partial class HereticRitualSystem : SharedHereticRitualSystem // Reserve: Trauma heretic
 {
+/* Reserve: removed
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -30,7 +40,16 @@ public sealed partial class HereticRitualSystem : EntitySystem
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedStackSystem _stack = default!;
     [Dependency] private readonly GhoulSystem _ghoul = default!;
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private PolymorphSystem _polymorph = default!;
+    [Dependency] private HereticRuleSystem _rule = default!;
+    [Dependency] private IRobustRandom _rand = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IChatManager _chat = default!;
+    // Reserve end
 
+/* Reserve: removed
     public SoundSpecifier RitualSuccessSound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/castsummon.ogg");
 
     public HereticRitualPrototype GetRitual(ProtoId<HereticRitualPrototype>? id)
@@ -206,41 +225,133 @@ public sealed partial class HereticRitualSystem : EntitySystem
 
         return true;
     }
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private EntityQuery<CommandStaffComponent> _commandQuery = default!;
+    [Dependency] private EntityQuery<SecurityStaffComponent> _secQuery = default!;
+    // Reserve end
 
     public override void Initialize()
     {
         base.Initialize();
 
+/* Reserve: removed
         SubscribeLocalEvent<HereticRitualRuneComponent, InteractHandEvent>(OnInteract);
         SubscribeLocalEvent<HereticRitualRuneComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<HereticRitualRuneComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<HereticRitualRuneComponent, HereticRitualMessage>(OnRitualChosenMessage);
+*/
+        // Reserve start: Trauma heretic
+        SubscribeLocalEvent<HereticRitualComponent, HereticRitualEffectEvent<PolymorphRitualEffect>>(OnPolymorph);
+
+        SubscribeLocalEvent<HereticKnowledgeRitualComponent, MapInitEvent>(OnKnowledgeInit);
+        SubscribeLocalEvent<HereticKnowledgeRitualComponent, HereticRitualOwnerSetEvent>(OnSetOwner);
+        // Reserve end
     }
 
+/* Reserve: removed
     private void OnInteract(Entity<HereticRitualRuneComponent> ent, ref InteractHandEvent args)
+*/
+    // Reserve start: Trauma heretic
+    private void OnPolymorph(Entity<HereticRitualComponent> ent,
+        ref HereticRitualEffectEvent<PolymorphRitualEffect> args)
+    // Reserve end
     {
+/* Reserve: removed
         if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out var mind))
+*/
+        if (args.Effect.ApplyOn == string.Empty) // Reserve: Trauma heretic
             return;
 
+/* Reserve: removed
         if (heretic.KnownRituals.Count == 0)
+*/
+        // Reserve start: Trauma heretic
+        HashSet<EntityUid> result = new();
+        foreach (var uid in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Effect.ApplyOn))
+        // Reserve end
         {
+/* Reserve: removed
             _popup.PopupEntity(Loc.GetString("heretic-ritual-norituals"), args.User, args.User);
             return;
+*/
+            // Reserve start: Trauma heretic
+            if (_polymorph.PolymorphEntity(uid, args.Effect.Polymorph) is { } newUid)
+                result.Add(newUid);
+            // Reserve end
         }
 
+/* Reserve: removed
         _uiSystem.OpenUi(ent.Owner, HereticRitualRuneUiKey.Key, args.User);
+*/
+        // Reserve start: Trauma heretic
+        if (result.Count > 0)
+            args.Ritual.Comp.Blackboard[args.Effect.Result] = result;
+        // Reserve end
     }
 
+/* Reserve: removed
     private void OnRitualChosenMessage(Entity<HereticRitualRuneComponent> ent, ref HereticRitualMessage args)
+*/
+    protected override (bool isCommand, bool isSec) IsCommandOrSec(EntityUid uid) // Reserve: Trauma heretic
     {
+/* Reserve: removed
         var user = args.Actor;
+*/
+        // Reserve start: Trauma heretic
+        return (_commandQuery.HasComp(uid), _secQuery.HasComp(uid));
+    }
+        // Reserve end
 
+/* Reserve: removed
         if (!_heretic.TryGetHereticComponent(user, out var heretic, out _))
+*/
+    // Reserve start: Trauma heretic
+    protected override void SpawnHereticInfluence(int amount = 1)
+    {
+        _rule.SpawnInfluence(amount);
+    }
+
+    private void OnKnowledgeInit(Entity<HereticKnowledgeRitualComponent> ent, ref MapInitEvent args)
+    {
+        SelectKnowledgeIngredients(ent);
+    }
+
+    private bool SelectKnowledgeIngredients(Entity<HereticKnowledgeRitualComponent> ent)
+    {
+        if (ent.Comp.Ingredients.Count > 0)
+            return true;
+
+        foreach (var (id, amount) in ent.Comp.Datasets)
+        {
+            var dataset = ProtoMan.Index(id);
+            for (var i = 0; i < amount; i++)
+            {
+                ent.Comp.Ingredients.Add(_rand.Pick(dataset.Ingredients));
+            }
+
+            Dirty(ent);
+        }
+
+        return ent.Comp.Ingredients.Count > 0;
+    }
+
+    private void OnSetOwner(Entity<HereticKnowledgeRitualComponent> ent, ref HereticRitualOwnerSetEvent args)
+    {
+        if (!SelectKnowledgeIngredients(ent))
+    // Reserve end
             return;
 
+/* Reserve: removed
         if (!heretic.KnownRituals.Contains(args.ProtoId))
+*/
+        // Reserve start: Trauma heretic
+        var userId = CompOrNull<MindComponent>(args.Owner)?.UserId;
+        if (!_player.TryGetSessionById(userId, out var session))
+        // Reserve end
             return;
 
+/* Reserve: removed
         heretic.ChosenRitual = args.ProtoId;
 
         var ritualName = Loc.GetString(GetRitual(heretic.ChosenRitual).LocName);
@@ -256,13 +367,25 @@ public sealed partial class HereticRitualSystem : EntitySystem
             return;
 
         if (heretic.ChosenRitual == null)
+*/
+        // Reserve start: Trauma heretic
+        var sb = new StringBuilder();
+        foreach (var ingredient in ent.Comp.Ingredients)
+        // Reserve end
         {
+/* Reserve: removed
             _popup.PopupEntity(Loc.GetString("heretic-ritual-noritual"), args.User, args.User);
             return;
+*/
+            sb.Append($"{Loc.GetString(ingredient.Name)} x{ingredient.Amount} "); // Reserve: Trauma heretic
         }
 
+/* Reserve: removed
         var successAnimation = _proto.Index(heretic.ChosenRitual.Value).RuneSuccessAnimation;
+*/
+        sb.Remove(sb.Length - 1, 1); // Reserve: Trauma heretic
 
+/* Reserve: removed
         if (!TryDoRitual(args.User, mind, heretic, ent, heretic.ChosenRitual.Value))
             return;
 
@@ -285,5 +408,10 @@ public sealed partial class HereticRitualSystem : EntitySystem
         _audio.PlayPvs(RitualSuccessSound, ent, AudioParams.Default.WithVolume(-3f));
         _popup.PopupEntity(Loc.GetString("heretic-ritual-success"), ent, user);
         Spawn("HereticRuneRitualAnimation", Transform(ent).Coordinates);
+*/
+        // Reserve start: Trauma heretic
+        var str = Loc.GetString("heretic-ritual-knowledge-items", ("itemlist", sb.ToString()));
+        _chat.ChatMessageToOne(ChatChannel.Server, str, str, default, false, session.Channel, Color.Green);
+        // Reserve end
     }
 }

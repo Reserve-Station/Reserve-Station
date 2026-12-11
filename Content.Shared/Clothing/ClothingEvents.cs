@@ -10,6 +10,8 @@ namespace Content.Shared.Clothing;
 /// </summary>
 public sealed class GetEquipmentVisualsEvent : EntityEventArgs
 {
+    public Dictionary<string, float> LayersAnimationTime = new(); // Reserve: layers animation time for clothing toggle visuals
+
     /// <summary>
     ///     Entity that is wearing the item.
     /// </summary>

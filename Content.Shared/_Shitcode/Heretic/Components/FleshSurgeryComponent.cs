@@ -1,23 +1,25 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class FleshSurgeryComponent : Component, ITouchSpell
+public sealed partial class FleshSurgeryComponent : Component // Reserve: Trauma heretic
 {
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(1);
 
     [DataField]
-    public EntityUid? Action { get; set; }
+    public float AreaHealRange = 7f; // Reserve: Trauma heretic
 
     [DataField]
-    public TimeSpan Cooldown { get; set; } = TimeSpan.FromSeconds(20);
+    public EntProtoId KnitFleshEffect = "KnitFleshEffect"; // Reserve: Trauma heretic
 
     [DataField]
-    public LocId Speech { get; set; } = "heretic-speech-flesh-surgery";
-
-    [DataField]
-    public SoundSpecifier? Sound { get; set; } = new SoundPathSpecifier("/Audio/Items/welder.ogg");
+    public TimeSpan MaxAreaCooldown = TimeSpan.FromSeconds(40); // Reserve: Trauma heretic
 }

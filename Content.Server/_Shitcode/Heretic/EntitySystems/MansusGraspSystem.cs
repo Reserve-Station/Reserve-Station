@@ -1,37 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using Content.Goobstation.Common.Religion;
-using Content.Server.Chat.Systems;
-using Content.Server.Heretic.Abilities;
+using Content.Shared.StatusEffectNew.Components;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
 using Content.Server.Heretic.Components;
 using Content.Server.Heretic.Components.PathSpecific;
-using Content.Server.Popups;
-using Content.Server.Speech.EntitySystems;
-using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared._Shitcode.Heretic.Systems;
-using Content.Shared.Actions;
-using Content.Shared.Chat;
-using Content.Shared.Damage.Systems;
-using Content.Shared.DoAfter;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
 using Content.Shared.Heretic;
-using Content.Shared.Interaction;
-using Content.Shared.Maps;
-using Content.Shared.StatusEffect;
-using Content.Shared.Stunnable;
-using Content.Shared.Tag;
-using Content.Shared.Timing;
-using Content.Shared.Trigger;
-using Content.Shared.Weapons.Melee.Events;
-using Content.Shared.Whitelist;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Map;
+using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Components.Side;
+using Content.Shared._Reserve.Heretic.Events;
+using Content.Shared._Shitcode.Heretic.Systems;
+
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Server.Heretic.EntitySystems;
 
 public sealed class MansusGraspSystem : SharedMansusGraspSystem
 {
+/* Reserve: removed
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
@@ -56,28 +46,49 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
 
     public static readonly TimeSpan DefaultCooldown = TimeSpan.FromSeconds(10);
 
+*/
     public override void Initialize()
     {
         base.Initialize();
 
+/* Reserve: removed
         SubscribeLocalEvent<MansusGraspComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<MansusGraspComponent, MeleeHitEvent>(OnMelee);
         SubscribeLocalEvent<TagComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<RustGraspComponent, AfterInteractEvent>(OnRustInteract);
         SubscribeLocalEvent<DrawRitualRuneDoAfterEvent>(OnRitualRuneDoAfter);
         SubscribeLocalEvent<MansusGraspBlockTriggerComponent, AttemptTriggerEvent>(OnTriggerAttempt);
+*/
+        // Reserve start: Trauma heretic
+        SubscribeLocalEvent<StatusEffectContainerComponent, ParentPacketReceiveAttemptEvent>(OnPacket);
+        SubscribeLocalEvent<MansusGraspUpgradeComponent, AfterTouchSpellAbilityUsedEvent>(OnAfterTouchSpell);
+        // Reserve end
     }
 
+/* Reserve: removed
     private void OnTriggerAttempt(Entity<MansusGraspBlockTriggerComponent> ent, ref AttemptTriggerEvent args)
+*/
+    private void OnAfterTouchSpell(Entity<MansusGraspUpgradeComponent> ent, ref AfterTouchSpellAbilityUsedEvent args) // Reserve: Trauma heretic
     {
+/* Reserve: removed
         if (HasComp<MansusGraspAffectedComponent>(args.User))
         {
             args.Cancelled = true;
             _popup.PopupEntity(Loc.GetString("mansus-grasp-trigger-fail"), args.User.Value, args.User.Value);
         }
         else if (HasComp<MansusGraspAffectedComponent>(Transform(ent).ParentUid))
+*/
+        // Reserve start: Trauma heretic
+        EntityManager.AddComponents(args.TouchSpell, ent.Comp.AddedComponents);
+    }
+
+    private void OnPacket(Entity<StatusEffectContainerComponent> ent, ref ParentPacketReceiveAttemptEvent args)
+    {
+        if (Status.HasStatusEffect(ent, GraspAffectedStatus))
+        // Reserve end
             args.Cancelled = true;
     }
+/* Reserve: removed
 
     private void OnRustInteract(EntityUid uid, RustGraspComponent comp, AfterInteractEvent args)
     {
@@ -287,4 +298,5 @@ public sealed class MansusGraspSystem : SharedMansusGraspSystem
         if (!ev.Cancelled)
             _transform.AttachToGridOrMap(Spawn("HereticRuneRitual", ev.Coords));
     }
+*/
 }

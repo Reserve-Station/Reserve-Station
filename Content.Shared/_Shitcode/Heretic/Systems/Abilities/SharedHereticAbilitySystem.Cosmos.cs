@@ -1,33 +1,19 @@
-using Content.Shared._Goobstation.Wizard;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
+using Content.Shared._Goobstation.Wizard;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Heretic;
 using Content.Shared.Projectiles;
-using Content.Shared.StatusEffect;
 using Robust.Shared.Map;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
 
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem
 {
-    protected virtual void SubscribeCosmos()
-    {
-        SubscribeLocalEvent<EventHereticCosmicRune>(OnCosmicRune);
-        SubscribeLocalEvent<EventHereticStarTouch>(OnStarTouch);
-        SubscribeLocalEvent<EventHereticStarBlast>(OnStarBlast);
-        SubscribeLocalEvent<EventHereticCosmicExpansion>(OnExpansion);
-        SubscribeLocalEvent<HereticAscensionCosmosEvent>(OnAscension);
-
-        SubscribeLocalEvent<StarBlastComponent, ProjectileHitEvent>(OnHit);
-        SubscribeLocalEvent<StarBlastComponent, EntityTerminatingEvent>(OnEntityTerminating);
-    }
-
-    private void OnAscension(HereticAscensionCosmosEvent args)
-    {
-        _eye.SetDrawFov(args.Heretic, args.Negative);
-    }
-
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnExpansion(EventHereticCosmicExpansion args)
     {
         if (!TryUseAbility(args))
@@ -38,58 +24,72 @@ public abstract partial class SharedHereticAbilitySystem
         var coords = Transform(ent).Coordinates;
 
         Heretic.TryGetHereticComponent(ent, out var heretic, out _);
-        var strength = heretic is {CurrentPath: "Cosmos"} ? heretic.PathStage : 10;
+        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3; // Reserve: Trauma heretic
 
         _starMark.ApplyStarMarkInRange(coords, ent, args.Range);
-        _starMark.SpawnCosmicFields(coords, 2, strength);
+        _starMark.SpawnCosmicFields(coords, 2, strength, true); // Reserve: Trauma heretic
 
         PredictedSpawnAtPosition(args.Effect, coords);
 
-        if (heretic is null or {Ascended: true, CurrentPath: "Cosmos"})
+        if (heretic is { Ascended: true, CurrentPath: HereticPath.Cosmos }) // Reserve: Trauma heretic
         {
             _starMark.SpawnCosmicFieldLine(coords, DirectionFlag.North, -4, 4, 3, strength);
             _starMark.SpawnCosmicFieldLine(coords, DirectionFlag.East, -4, 4, 3, strength);
         }
     }
 
-    private void OnStarBlast(EventHereticStarBlast args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStarBlast(Entity<StarBlastActionComponent> ent, ref EventHereticStarBlast args)
+    // Reserve end
     {
+        /* Reserve: removed
         if (!TryComp(args.Action, out StarBlastActionComponent? starBlast))
             return;
 
+        */
         if (!TryUseAbility(args, false))
             return;
 
-        var ent = args.Performer;
+        var user = args.Performer; // Reserve: Trauma heretic
 
-        Heretic.TryGetHereticComponent(ent, out var heretic, out _);
-        var strength = heretic is {CurrentPath: "Cosmos"} ? heretic.PathStage : 10;
+        // Reserve start: Trauma heretic
+        Heretic.TryGetHereticComponent(user, out var heretic, out _);
+        var strength = heretic is { CurrentPath: HereticPath.Cosmos } ? heretic.PassiveLevel : 3;
+        // Reserve end
 
-        if (Exists(starBlast.Projectile))
+        if (Exists(ent.Comp.Projectile)) // Reserve: Trauma heretic
         {
-            _actions.SetIfBiggerCooldown(args.Action!, starBlast.Cooldown);
+            // Reserve start: Trauma heretic
+            _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
+            if (!CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
+                return;
+            // Reserve end
 
-            var newCoords = Transform(starBlast.Projectile).Coordinates;
-            var oldCoords = Transform(ent).Coordinates;
+            // Reserve start: Trauma heretic
+            var newCoords = Transform(ent.Comp.Projectile).Coordinates;
+            var oldCoords = Transform(user).Coordinates;
+            // Reserve end
 
-            PredictedSpawnAtPosition(starBlast.Effect, oldCoords);
-            _audio.PlayPredicted(starBlast.Sound, oldCoords, args.Performer);
-            PullVictims(ent, oldCoords, strength);
-            _pulling.StopAllPulls(ent);
-            _transform.SetCoordinates(ent, newCoords);
-            PredictedSpawnAtPosition(starBlast.Effect, newCoords);
-            _audio.PlayPredicted(starBlast.Sound, newCoords, args.Performer);
-            PullVictims(ent, newCoords, strength);
+            // Reserve start: Trauma heretic
+            PredictedSpawnAtPosition(ent.Comp.Effect, oldCoords);
+            PullVictims(user, oldCoords, strength);
+            TeleportEntity(user, newCoords, ent.Comp.Sound, user);
+            PredictedSpawnAtPosition(ent.Comp.Effect, newCoords);
+            PullVictims(user, newCoords, strength);
+            // Reserve end
 
-            PredictedQueueDel(starBlast.Projectile);
+            QueueDel(ent.Comp.Projectile); // Reserve: Trauma heretic
 
-            starBlast.Projectile = EntityUid.Invalid;
-            Dirty(args.Action, starBlast);
+            // Reserve start: Trauma heretic
+            ent.Comp.Projectile = EntityUid.Invalid;
+            Dirty(ent);
+            // Reserve end
 
             // Don't do args.Handled = true because it resets cooldown
 
             if (_net.IsServer)
-                RaiseNetworkEvent(new StopTargetingEvent(), args.Performer);
+                RaiseNetworkEvent(new StopTargetingEvent(), user); // Reserve: Trauma heretic
 
             return;
         }
@@ -99,17 +99,19 @@ public abstract partial class SharedHereticAbilitySystem
 
         args.Handled = true;
 
-        starBlast.Projectile = ShootProjectileSpell(args.Performer,
+        ent.Comp.Projectile = ShootProjectileSpell(args.Performer, // Reserve: Trauma heretic
             args.Target,
             args.Projectile,
             args.ProjectileSpeed,
             args.Entity);
-        EnsureComp<CosmicTrailComponent>(starBlast.Projectile).Strength = strength;
-        EnsureComp<StarBlastComponent>(starBlast.Projectile).Action = args.Action;
-        Dirty(args.Action, starBlast);
+        // Reserve start: Trauma heretic
+        EnsureComp<CosmicTrailComponent>(ent.Comp.Projectile).Strength = strength;
+        EnsureComp<StarBlastComponent>(ent.Comp.Projectile).Action = args.Action;
+        Dirty(ent);
+        // Reserve end
     }
 
-
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnEntityTerminating(Entity<StarBlastComponent> ent, ref EntityTerminatingEvent args)
     {
         if (ent.Comp.Action == EntityUid.Invalid || TerminatingOrDeleted(ent.Comp.Action) ||
@@ -120,18 +122,18 @@ public abstract partial class SharedHereticAbilitySystem
         Dirty(ent.Comp.Action, action);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnHit(Entity<StarBlastComponent> ent, ref ProjectileHitEvent args)
     {
         var coords = Transform(ent).Coordinates;
         _starMark.ApplyStarMarkInRange(coords, args.Shooter, ent.Comp.StarMarkRadius);
 
-        if (TryComp(args.Target, out StatusEffectsComponent? targetStatus))
-            _stun.KnockdownOrStun(args.Target, ent.Comp.KnockdownTime, true);
+        _stun.KnockdownOrStun(args.Target, ent.Comp.KnockdownTime); // Reserve: Trauma heretic
     }
 
     private void PullVictims(EntityUid user, EntityCoordinates coords, int strength)
     {
-        foreach (var mob in GetNearbyPeople(user, 2f, "Cosmos", coords))
+        foreach (var mob in GetNearbyPeople(user, 2f, HereticPath.Cosmos, coords)) // Reserve: Trauma heretic
         {
             if (_starMark.TryApplyStarMark(mob.AsNullable()))
                 _throw.TryThrow(mob, coords);
@@ -139,15 +141,7 @@ public abstract partial class SharedHereticAbilitySystem
         _starMark.SpawnCosmicFields(coords, 1, strength);
     }
 
-    private void OnStarTouch(EventHereticStarTouch args)
-    {
-        var touch = GetTouchSpell<EventHereticStarTouch, StarTouchComponent>(args.Performer, ref args);
-        if (touch == null)
-            return;
-
-        EnsureComp<StarTouchComponent>(touch.Value).Action = args.Action.Owner;
-    }
-
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnCosmicRune(EventHereticCosmicRune args)
     {
         if (!TryComp(args.Action, out HereticCosmicRuneActionComponent? runeAction))
@@ -161,7 +155,7 @@ public abstract partial class SharedHereticAbilitySystem
         // No placing runes on top of runes
         if (Lookup.GetEntitiesInRange<HereticCosmicRuneComponent>(coords, 0.4f).Count > 0)
         {
-            Popup.PopupClient(Loc.GetString("heretic-ability-fail-tile-occupied"), args.Performer, args.Performer);
+            Popup.PopupEntity(Loc.GetString("heretic-ability-fail-tile-occupied"), args.Performer, args.Performer); // Reserve: Trauma heretic
             return;
         }
 
@@ -175,7 +169,12 @@ public abstract partial class SharedHereticAbilitySystem
 
         if (firstRuneResolved && secondRuneResolved)
         {
-            EnsureComp<FadingTimedDespawnComponent>(runeAction.FirstRune!.Value).Lifetime = 0f;
+            // Reserve start: Trauma heretic fade despawn
+            EnsureComp<FadingTimedDespawnComponent>(runeAction.FirstRune!.Value, out var fade);
+            fade.Lifetime = 0f;
+            fade.FadeOutTime = 1f;
+            Dirty(runeAction.FirstRune!.Value, fade);
+            // Reserve end
             var newRune = Spawn(args.Rune, coords);
             _transform.AttachToGridOrMap(newRune);
             var newRuneComp = EnsureComp<HereticCosmicRuneComponent>(newRune);

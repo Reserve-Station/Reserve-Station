@@ -1,21 +1,31 @@
 using System.Linq;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class CosmosComboSystem : EntitySystem
+public sealed partial class CosmosComboSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private INetManager _net = default!; // Reserve: Trauma heretic
 
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    // Reserve end
 
     public override void Initialize()
     {
@@ -48,7 +58,7 @@ public sealed class CosmosComboSystem : EntitySystem
     }
 
     // Hell
-    public void ComboProgress(EntityUid uid, HereticComponent heretic, IReadOnlyList<EntityUid> hitEntities)
+    public void ComboProgress(EntityUid uid, int pathStage, IReadOnlyList<EntityUid> hitEntities) // Reserve: Trauma heretic
     {
         if (_net.IsClient)
             return;
@@ -86,7 +96,7 @@ public sealed class CosmosComboSystem : EntitySystem
             return;
         }
 
-        if (heretic.Ascended)
+        if (pathStage >= 10) // Reserve: Trauma heretic
         {
             combo.ComboIncreaseTime = 3f;
             combo.MaxComboDuration = 30f;
@@ -110,7 +120,7 @@ public sealed class CosmosComboSystem : EntitySystem
             switch (dictHit.Value)
             {
                 case 1:
-                    _damageable.ChangeDamage(dictHit.Key,
+                    _damageable.TryChangeDamage(dictHit.Key, // Reserve: Trauma heretic
                         combo.DamageToSecondTargets,
                         origin: uid,
                         targetPart: TargetBodyPart.Chest,
@@ -119,7 +129,7 @@ public sealed class CosmosComboSystem : EntitySystem
                     Spawn(combo.SecondTargetEffect, Transform(dictHit.Key).Coordinates);
                     break;
                 case 2:
-                    _damageable.ChangeDamage(dictHit.Key,
+                    _damageable.TryChangeDamage(dictHit.Key, // Reserve: Trauma heretic
                         combo.DamageToThirdTargets,
                         origin: uid,
                         targetPart: TargetBodyPart.Chest,
@@ -140,6 +150,6 @@ public sealed class CosmosComboSystem : EntitySystem
         combo.ComboTimer = combo.ComboDuration;
 
         if (combo.ComboCounter >= 3)
-            EnsureComp<CosmicTrailComponent>(uid).Strength = heretic.PathStage;
+            EnsureComp<CosmicTrailComponent>(uid).Strength = pathStage; // Reserve: Trauma heretic
     }
 }

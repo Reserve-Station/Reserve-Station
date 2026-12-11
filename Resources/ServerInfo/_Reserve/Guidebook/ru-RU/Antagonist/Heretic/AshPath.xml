@@ -1,0 +1,95 @@
+<Document>
+  # Пепельный путь
+
+  Сложность: [color=lime]Лёгкий[/color]
+
+  Путь Пепла строится вокруг огня, мобильности и жестокого контроля над одиночными целями.
+  Выбирайте этот путь, если вы новичок за Еретика или любите стиль «ударил и убежал».
+
+  ## Плюсы
+
+  - Очень силён уже с самого начала пути.
+  - Простой доступ к заклинаниям мобильности.
+  - Мощный эффект метки.
+
+  ## Минусы
+
+  - Уступает большинству еретиков после стартовых способностей.
+  - Недостаточно живуч в затяжных боях.
+  - Зависит от умения бить быстро и сильно, пока враги не подготовили контрмеры.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Секрет ночного дозорного</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Спичка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт пепельный клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хватка пепла</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка обжигает глаза жертвам, временно ослепляя их.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Знак пепла</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку пепла: при срабатывании обжигает цель, сокращает перезарядку всех ваших заклинаний и перескакивает на ближайшую цель.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пепельный сдвиг</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Позволяет ненадолго проходить сквозь стены. Имеет очень малую дальность.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Вулканический взрыв</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Выпускает пылающий луч в ближайшую цель, обжигая и поджигая её; если она не потушится, луч перекинется дальше.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Треснувший фонарь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Фонарь, Фальшфейер, Пепел, Зажигалка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт треснувший фонарь, работающий как вспышка с поджогом по области. Призывает Намёк, пока вы держите фонарь в руке.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Огненный клинок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Теперь ваш клинок поджигает цели.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Возрождение Ночного Дозора</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Тушит вас и усиливает пламя на ближайших язычниках, исцеляя вас за каждую жертву.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Ритуал Повелителя Пепла</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три горящих трупа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Дарует полный иммунитет к давлению, температуре и огню, а также 2 заклинания, распространяющих пламя вокруг вас. Усиливает «Вулканический взрыв» и «Возрождение Ночного Дозора».</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к высоким температурам. Наличие 3 и более стаков огня на себе усиливает ваши заклинания пепла.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Опалённая мантия</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к огню. Пассивно добавляет стаки огня, если вы уже горите.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Стаки огня ускоряют вас, пока вы горите.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к временной слепоте и размытию зрения.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Ваша Хватка Мансуса накладывает короткое ослепление и метку, наносящую термический урон и сокращающую перезарядку всех заклинаний на 5 секунд или 20% (меньшее из двух). Метка может перескакивать на ближайших врагов.
+  - Выбор этого пути не даёт иммунитета к огню — помните, вы всё ещё можете гореть! Чтобы защититься от собственного пламени, носите Опалённую мантию или держите при себе бутылку воды.
+  - Все стаки огня от ваших умений и клинков частично пробивают огнезащиту, позволяя справляться даже с защищёнными от огня врагами.
+  - Вулканический взрыв быстро расправляется с врагами, если они держатся слишком близко друг к другу. Сожгите язычников дотла!
+  - Старайтесь поджечь как можно больше врагов: Возрождение Ночного Дозора лечит вас и сокращает свою перезарядку в зависимости от числа поражённых целей.
+  - Вознесение даёт полный иммунитет к опасностям среды, но обычное оружие всё ещё смертельно опасно. Не теряйте бдительность.
+
+</Document>

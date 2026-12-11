@@ -242,6 +242,11 @@
       left hand:
         id: left hand
         type: Hand
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartArm
+  # Reserve end
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LArm
@@ -279,6 +284,11 @@
       right hand:
         id: right hand
         type: Hand
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartArm
+  # Reserve end
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: RArm
@@ -312,6 +322,11 @@
     partType: Hand
     symmetry: Left
     toolName: "surgery-tool-name-left-hand" # Shitmed Change, Reserve edit: localization key
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartHand
+  # Reserve end
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     occupiedLayer: LHand
@@ -345,6 +360,11 @@
     partType: Hand
     symmetry: Right
     toolName: "surgery-tool-name-right-hand" # Shitmed Change, Reserve edit: localization key
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartHand
+  # Reserve end
   - type: Woundable
     integrity: 60
     integrityCap: 60
@@ -382,6 +402,11 @@
       left foot:
         id: left foot
         type: Foot
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartLeg
+  # Reserve end
   - type: MovementBodyPart
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
@@ -420,6 +445,11 @@
       right foot:
         id: right foot
         type: Foot
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - PartLeg
+  # Reserve end
   - type: MovementBodyPart
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]

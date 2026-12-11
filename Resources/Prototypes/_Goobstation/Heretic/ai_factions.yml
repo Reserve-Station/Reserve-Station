@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: npcFaction
   id: Heretic
@@ -10,3 +11,4 @@
   - Changeling
   - Wizard
   - Blob # Goobstation - Blob
+# Reserve end

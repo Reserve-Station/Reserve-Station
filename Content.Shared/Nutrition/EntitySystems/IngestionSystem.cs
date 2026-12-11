@@ -1,4 +1,6 @@
-﻿using Content.Goobstation.Maths.FixedPoint;
+﻿using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Events;
+using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
@@ -378,7 +380,14 @@ public sealed partial class IngestionSystem : EntitySystem
         var afterEv = new IngestedEvent(args.User, entity, split, forceFed);
         RaiseLocalEvent(food, ref afterEv);
 
-        _stomach.TryTransferSolution(stomachToUse.Value.Owner, split, stomachToUse);
+        // Reserve start: raise consuming food event
+        var volume = split.Volume;
+        if (_stomach.TryTransferSolution(stomachToUse.Value.Owner, split, stomachToUse))
+        {
+            var consumingEv = new ConsumingFoodEvent(food, volume);
+            RaiseLocalEvent(entity, ref consumingEv);
+        }
+        // Reserve end
 
         if (!afterEv.Destroy)
         {

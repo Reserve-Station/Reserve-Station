@@ -1,72 +1,53 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Bed.Sleep;
 using System.Linq;
-using Content.Goobstation.Common.Weapons.DelayedKnockdown;
-using Content.Goobstation.Shared.Overlays;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.Heretic;
+using Content.Goobstation.Shared.Teleportation.Components;
+using Content.Goobstation.Shared.Teleportation.Systems;
+using Content.Shared.Teleportation;
+using Content.Server.Actions;
+using Robust.Shared.Map;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Chat.Systems;
-using Content.Server.Flash;
+using Content.Server.Cloning;
 using Content.Server.Hands.Systems;
 using Content.Server.Polymorph.Systems;
-using Content.Server.Store.Systems;
-using Content.Shared.Damage;
+using Content.Shared.Actions;
+using Content.Shared.Body;
 using Content.Shared.Damage.Systems;
-using Content.Shared.DoAfter;
-using Content.Shared.Heretic;
-using Content.Shared.Mind.Components;
+using Content.Shared.Localizations;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
-using Content.Shared.Store.Components;
-using Robust.Shared.Audio.Systems;
 using Content.Shared.Popups;
-using Robust.Shared.Random;
-using Content.Shared.Body.Systems;
-using Robust.Server.GameObjects;
-using Robust.Server.GameStates;
-using Content.Shared.Stunnable;
-using Robust.Shared.Map;
-using Content.Shared.StatusEffect;
-using Content.Shared.Throwing;
 using Content.Server.Station.Systems;
-using Content.Shared.Localizations;
-using Robust.Shared.Audio;
-using Content.Shared.Mobs.Components;
-using Robust.Shared.Prototypes;
+using Content.Shared.Stunnable;
+using Content.Shared.Weather;
 using Content.Server.Heretic.EntitySystems;
-using Content.Server.Actions;
-using Content.Server.Body.Components;
-using Content.Server.Body.Systems;
-using Content.Server.Temperature.Systems;
-using Content.Shared.Chemistry.EntitySystems;
-using Content.Server.Heretic.Components;
-using Content.Server.Temperature.Components;
-using Content.Server.Weapons.Ranged.Systems;
-using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared._Shitcode.Heretic.Components;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
-using Content.Shared.Damage.Components;
-using Content.Goobstation.Maths.FixedPoint;
-using Content.Goobstation.Shared.MartialArts.Components;
-using Content.Server.Cloning;
-using Content.Server.Database.Migrations.Sqlite;
-using Content.Shared.Chat;
-using Content.Shared.Heretic.Components;
-using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Movement.Systems;
-using Content.Shared.Standing;
-using Content.Shared._Starlight.CollectiveMind;
-using Content.Shared.Body.Components;
-using Content.Shared.Hands.Components;
-using Content.Shared.Heretic.Prototypes;
-using Content.Shared.Tag;
-using Content.Shared.Temperature.Components;
-using Robust.Server.Containers;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
+
+using Robust.Shared.Prototypes;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Rust;
+using Content.Server.Body.Systems;
 
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 {
+/* Reserve: removed
     // keeping track of all systems in a single file
     [Dependency] private readonly StoreSystem _store = default!;
     [Dependency] private readonly HandsSystem _hands = default!;
@@ -108,12 +89,44 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
     [Dependency] private readonly PvsOverrideSystem _pvs = default!;
     [Dependency] private readonly CloningSystem _cloning = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
+*/
+    #region Dependencies // Reserve: Trauma heretic
 
+/* Reserve: removed
     private static readonly ProtoId<HereticRitualPrototype> BladeBladeRitual = "BladeBlade";
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private PolymorphSystem _poly = default!;
+    [Dependency] private MobStateSystem _mobstate = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private DamageableSystem _dmg = default!;
+    [Dependency] private SharedStaminaSystem _stam = default!;
+    [Dependency] private SharedAudioSystem _aud = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ActionsSystem _actions = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private CloningSystem _cloning = default!;
+    [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private BladeArenaSystem _arena = default!;
+    [Dependency] private HereticSystem _heretic = default!;
+    [Dependency] private TeleportSystem _teleport = default!;
+    [Dependency] private SharedRandomTeleportSystem _randomTeleport = default!;
+    // Reserve end
 
+/* Reserve: removed
     private const float LeechingWalkUpdateInterval = 1f;
     private float _accumulator;
+*/
+    #endregion // Reserve: Trauma heretic
 
+/* Reserve: removed
     public override void Initialize()
     {
         base.Initialize();
@@ -262,6 +275,8 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         return "TouchSpellMansus";
     }
 
+*/
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnLivingHeart(EventHereticLivingHeart args)
     {
         if (!TryUseAbility(args))
@@ -273,6 +288,7 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
         if (!TryComp<UserInterfaceComponent>(mind, out var uic))
             return;
 
+        _heretic.UpdateHereticTargets((mind, heretic)); // Reserve: Trauma heretic
         var uid = args.Performer;
 
         if (heretic.SacrificeTargets.Count == 0)
@@ -283,12 +299,25 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
 
         _ui.OpenUi((mind, uic), HereticLivingHeartKey.Key, uid);
     }
+
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnLivingHeartActivate(EventHereticLivingHeartActivate args)
     {
         string loc;
 
+/* Reserve: removed
         var target = GetEntity(args.Target);
         if (target == null)
+*/
+        // Reserve start: Trauma heretic
+        if (!Heretic.TryGetHereticComponent(args.Actor, out var heretic, out _))
+            return;
+
+        if (heretic.SacrificeTargets.All(x => x.Entity != args.Target))
+            return;
+
+        if (!TryGetEntity(args.Target, out var target))
+        // Reserve end
             return;
 
         if (!TryComp<MobStateComponent>(target, out var mobstate))
@@ -314,7 +343,10 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             var isOnStation = targetStation != null && targetStation == ownStation;
 
             var ang = Angle.Zero;
+/* Reserve: removed
             if (_mapSystem.TryFindGridAt(_transform.GetMapCoordinates(Transform(uid)), out var grid, out var _))
+*/
+            if (_map.TryFindGridAt(_transform.GetMapCoordinates(Transform(uid)), out var grid, out _)) // Reserve: Trauma heretic
                 ang = Transform(grid).LocalRotation;
 
             var vector = targetMapCoords.Position - ourMapCoords.Position;
@@ -325,14 +357,17 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
             loc = Loc.GetString(isOnStation ? "heretic-livingheart-onstation" : "heretic-livingheart-offstation",
                 ("state", locstate),
                 ("direction", locdir));
+/* Reserve: removed
 
             var distance = vector.Length();
 
             if (isOnStation && distance <= 50f)
                 _aud.PlayGlobal(new SoundPathSpecifier("/Audio/_Goobstation/Heretic/heartbeat.ogg"), target.Value, AudioParams.Default.WithVolume(-distance * 0.5f)); // steep dropoff so it's more impactful when they're close
+*/
         }
 
         Popup.PopupEntity(loc, uid, uid, PopupType.Medium);
+/* Reserve: removed
         _aud.PlayGlobal(new SoundPathSpecifier("/Audio/_Goobstation/Heretic/heartbeat.ogg"), uid, AudioParams.Default.WithVolume(-3f));
     }
 
@@ -559,5 +594,46 @@ public sealed partial class HereticAbilitySystem : SharedHereticAbilitySystem
                 _statusNew.TryRemoveStatusEffect(uid, "StatusEffectSeeingRainbow"); // Reserve edit: rainbow status effect migration
             }
         }
+*/
+        // Reserve start: Trauma heretic
+        _aud.PlayPvs(new SoundPathSpecifier("/Audio/_Goobstation/Heretic/heartbeat.ogg"),
+            uid,
+            AudioParams.Default.WithVolume(-3f));
+        // Reserve end
     }
+
+    // Reserve start: teleport bridges to Goobstation.Shared
+    public override bool CanTeleport(EntityUid user)
+    {
+        return _teleport.CanTeleport(user);
+    }
+
+    public override void TeleportEntity(EntityUid user,
+        EntityCoordinates coords,
+        SoundSpecifier? sound = null,
+        EntityUid? source = null,
+        bool force = false)
+    {
+        if (force)
+        {
+            _teleport.TeleportSingle(user, coords, source, force: true);
+            if (sound != null)
+                _aud.PlayPvs(sound, coords);
+            return;
+        }
+
+        _teleport.Teleport(user, coords, sound, source);
+    }
+
+    public override void RandomTeleportEntity(EntityUid user, EntityUid blade, bool sound = true)
+    {
+        if (TryComp<RandomTeleportComponent>(blade, out var rtp))
+            _randomTeleport.RandomTeleport(user, rtp, sound: sound, user: user);
+    }
+
+    public override bool HasRandomTeleport(EntityUid blade)
+    {
+        return HasComp<RandomTeleportComponent>(blade);
+    }
+    // Reserve end
 }

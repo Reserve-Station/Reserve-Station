@@ -13,40 +13,58 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Damage.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Throwing;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Rituals;
+using System.Linq;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class InfusedItemSystem : EntitySystem
+public sealed partial class InfusedItemSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private INetManager _net = default!; // Reserve: Trauma heretic
 
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedRatvarianLanguageSystem _language = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedMansusGraspSystem _grasp = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
-
+    // Reserve start: Trauma heretic
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedRatvarianLanguageSystem _language = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private SharedMansusGraspSystem _grasp = default!;
+    [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private HereticRitualEffectSystem _effects = default!;
+    // Reserve end
 
     public override void Initialize()
     {
         base.Initialize();
 
+        /* Reserve: removed
         SubscribeLocalEvent<MansusInfusedComponent, ExaminedEvent>(OnInfusedExamine);
         SubscribeLocalEvent<MansusInfusedComponent, InteractHandEvent>(OnInfusedInteract);
+        */
         SubscribeLocalEvent<MansusInfusedComponent, MeleeHitEvent>(OnInfusedMeleeHit,
-            after: new[] { typeof(SharedHereticBladeSystem) });
-        SubscribeLocalEvent<MansusInfusedComponent, ComponentStartup>(OnInfusedStartup);
-        SubscribeLocalEvent<MansusInfusedComponent, ComponentShutdown>(OnInfusedShutdown);
+            after: new[] { typeof(SharedHereticBladeSystem) }); // Reserve: Trauma heretic
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnInfusedExamine(Entity<MansusInfusedComponent> ent, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("mansus-infused-item-examine"));
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnInfusedInteract(Entity<MansusInfusedComponent> ent, ref InteractHandEvent args)
     {
         var target = args.User;
@@ -65,31 +83,58 @@ public sealed class InfusedItemSystem : EntitySystem
         SpendInfusionCharges(ent);
     }
 
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnThrowHit(Entity<MansusInfusedComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (args.Component.Thrower is { } user && HasComp<DamageOtherOnHitComponent>(ent))
+            ApplyInfusionEffects(ent, user, args.Target);
+    }
+
+    // Reserve end
     private void OnInfusedMeleeHit(Entity<MansusInfusedComponent> ent, ref MeleeHitEvent args)
     {
-        if (!args.IsHit || args.HitEntities.Count == 0)
+        if (!args.IsHit || args.HitEntities.Count == 0 || args.Direction != null) // Reserve: Trauma heretic
             return;
 
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
+        // Reserve start: Trauma heretic
+        ApplyInfusionEffects(ent, args.User, args.HitEntities.First());
+    }
+
+    private void ApplyInfusionEffects(Entity<MansusInfusedComponent> ent, EntityUid user, EntityUid target)
+    {
+        if (!_heretic.TryGetHereticComponent(user, out var heretic, out var mind) ||
+            heretic.CurrentPath is not { } path)
+        // Reserve end
             return;
 
-        var success = false;
-        foreach (var target in args.HitEntities)
-        {
-            if (target == args.User)
-                continue;
+        // Reserve start: Trauma heretic
+        if (target == user)
+            return;
+        // Reserve end
 
-            if (!HasComp<StatusEffectsComponent>(target) && !HasComp<MobStateComponent>(target))
-                continue;
+        // Reserve start: Trauma heretic
+        if (!HasComp<StatusEffectsComponent>(target) || !TryComp(target, out MobStateComponent? mobState) ||
+            mobState.CurrentState == MobState.Dead)
+            return;
+        // Reserve end
 
-            if (!_grasp.TryApplyGraspEffectAndMark(args.User, heretic, target, null, out _))
-                continue;
+        // Reserve start: Trauma heretic
+        var raiser = EnsureComp<HereticRitualRaiserComponent>(ent);
+        raiser.Blackboard.Clear();
+        raiser.Blackboard[SharedHereticRitualSystem.Performer] = user;
+        raiser.Blackboard[SharedHereticRitualSystem.Mind] = mind;
+        // Reserve end
 
-            success = true;
-        }
+        // Reserve start: Trauma heretic
+        _effects.TryApplyEffect(target, ent.Comp.InfusedHitEffect, (ent, raiser), user);
+        _grasp.ApplyMark(target, path, heretic.PassiveLevel);
+        // Reserve end
 
-        if (success)
-            SpendInfusionCharges(ent);
+        // Reserve start: Trauma heretic
+        raiser.Blackboard.Clear();
+        SpendInfusionCharges(ent);
+        // Reserve end
     }
 
     private void SpendInfusionCharges(Entity<MansusInfusedComponent> ent)
@@ -102,12 +147,14 @@ public sealed class InfusedItemSystem : EntitySystem
             RemComp(ent.Owner, ent.Comp);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnInfusedStartup(Entity<MansusInfusedComponent> ent, ref ComponentStartup args)
     {
         _appearance.SetData(ent, InfusedBladeVisuals.Infused, true);
         _item.SetHeldPrefix(ent, ent.Comp.HeldPrefix);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnInfusedShutdown(Entity<MansusInfusedComponent> ent, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(ent))

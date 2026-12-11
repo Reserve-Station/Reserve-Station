@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.Json.Serialization.Metadata;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Shared.CCVar;
 using Content.Shared.Inventory;
 using Content.Shared.Movement.Components;
 using Content.Shared.Standing;
 using Robust.Shared.Configuration;
+using Content.Goobstation.Common.Heretic;
 using Content.Goobstation.Common.Movement; // Goobstation
 using Content.Goobstation.Common.CCVar; // Goobstation
 using Robust.Shared.Timing;
@@ -113,13 +115,18 @@ namespace Content.Shared.Movement.Systems
             var ev = new RefreshMovementSpeedModifiersEvent(isImmune);
             RaiseLocalEvent(uid, ev);
 
-            if (MathHelper.CloseTo(ev.WalkSpeedModifier, move.WalkSpeedModifier) &&
-                MathHelper.CloseTo(ev.SprintSpeedModifier, move.SprintSpeedModifier))
+            // Reserve start: before movespeed modifier applied event
+            var ev2 = new BeforeMovespeedModifierAppliedEvent(ev.WalkSpeedModifier, ev.SprintSpeedModifier);
+            RaiseLocalEvent(uid, ref ev2);
+
+            if (MathHelper.CloseTo(ev2.WalkModifier, move.WalkSpeedModifier) &&
+                MathHelper.CloseTo(ev2.SprintModifier, move.SprintSpeedModifier))
                 return;
 
 
-            move.WalkSpeedModifier = Math.Min(ev.WalkSpeedModifier, _maxSpeed); // Goobstation Change
-            move.SprintSpeedModifier = Math.Min(ev.SprintSpeedModifier, _maxSpeed); // Goobstation Change
+            move.WalkSpeedModifier = Math.Min(ev2.WalkModifier, _maxSpeed); // Goobstation Change
+            move.SprintSpeedModifier = Math.Min(ev2.SprintModifier, _maxSpeed); // Goobstation Change
+            // Reserve end
             Dirty(uid, move);
         }
 

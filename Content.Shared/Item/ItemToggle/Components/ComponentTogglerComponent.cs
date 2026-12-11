@@ -25,6 +25,14 @@ public sealed partial class ComponentTogglerComponent : Component
     [DataField]
     public ComponentRegistry? RemoveComponents;
 
+    // Reserve start: Trauma heretic
+    /// <summary>
+    /// Components to add back when deactivated.
+    /// </summary>
+    [DataField]
+    public ComponentRegistry? DeactivateComponents;
+    // Reserve end
+
     /// <summary>
     /// If true, adds components on the entity's parent instead of the entity itself.
     /// </summary>

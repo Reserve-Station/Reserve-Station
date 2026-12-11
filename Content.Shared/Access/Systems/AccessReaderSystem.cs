@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
+using Content.Goobstation.Common.Heretic;
 using Content.Shared.Access.Components;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Emag.Systems;
@@ -207,6 +208,13 @@ public sealed class AccessReaderSystem : EntitySystem
 
         if (!reader.Enabled)
             return true;
+
+        // Reserve start: before access reader check event
+        var ev = new BeforeAccessReaderCheckEvent();
+        RaiseLocalEvent(user, ref ev);
+        if (ev.Cancelled)
+            return false;
+        // Reserve end
 
         var accessSources = FindPotentialAccessItems(user);
         var access = FindAccessTags(user, accessSources);

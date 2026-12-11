@@ -23,3 +23,13 @@
   setPreference: false
   objective: roles-antag-ghoul-description
   guides: [ Heretics ]
+
+# Reserve start: blade arena participant role
+- type: antag
+  id: ArenaParticipant
+  name: roles-antag-arena-participant-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-arena-participant-description
+  guides: [ Heretics ]
+# Reserve end

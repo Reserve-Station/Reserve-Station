@@ -1,0 +1,94 @@
+<Document>
+  # Путь Пустоты
+
+  Сложность: [color=lime]Лёгкий[/color]
+
+  Путь Пустоты сфокусирован на скрытности, лютом холоде, мобильности и разгерметизации.
+  Выбирайте этот путь, если хотите быть высокомобильным убийцей, за которым враги не поспевают.
+
+  ## Плюсы
+
+  - Заклинания накладывают накапливающийся дебафф, охлаждающий и замедляющий цели.
+  - Раннее заклинание мобильности.
+  - Высокая скрытность.
+
+  ## Минусы
+
+  - Сложно сражаться с противниками, невосприимчивыми к холоду.
+  - Трудности в бою против кремниевых форм жизни.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Мерцание зимы</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Холодная среда</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт клинок пустоты.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хват пустоты</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка заглушает и охлаждает жертв.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Знак Пустоты</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку пустоты: при активации замораживает, заставляет замолчать и накладывает холод пустоты.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пустотный проход</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Телепортирует вас в указанную точку, нанося урон и лишая голоса существ рядом.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Тюрьма пустоты</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Запирает цель в ледяной сфере: она не может действовать, говорить и получать урон. После освобождения накладывает холод пустоты.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Притяжение пустоты</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Притягивает ближайших язычников к вам, сбивая с ног, нанося урон и накладывая холод пустоты.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Ищущий клинок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Клинок замораживает и накладывает холод пустоты на врагов, а также позволяет телепортироваться к целям по клику.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Врата пустоты</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает пульсирующий портал пустоты: ломает шлюзы и окна, накладывает холод пустоты на язычников и защищает еретиков от низкого давления. Максимум 1 заряд, перезаряжается сломом клинка.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Вальс в конце времен</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три трупа на холоде</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Обрушивает на станцию снежную бурю: всё вокруг замерзает и поражается холодом пустоты. Перезарядка всех заклинаний сокращается вдвое. Даёт полный иммунитет к давлению и температуре, тепловизор и ночное зрение. Вы парите в воздухе с повышенной скоростью.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к низким температурам.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Полая ткань</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к опасностям космоса. Удар ближнего боя по вам блокируется и временно делает вас невидимым (затем уходит на перезарядку).</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Отсутствие необходимости дышать.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Сопротивление замедлению.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Хватка Мансуса позволяет заглушать цели — идеально для бесшумных убийств. Она также оставляет метку, которая при срабатывании от клинка пустоты накладывает максимум стаков холода пустоты, замедляя цель почти до остановки.
+  - Побочное знание «Плащ пустоты» позволяет прятать один клинок и Кодекс Цикатрикс при опущенном капюшоне и работает как фокус при поднятом.
+  - Холод пустоты — дебафф от ваших заклинаний, хватки, метки и улучшенного клинка. Каждый стак замедляет цель примерно на 5% и постепенно замораживает её (до 5 стаков).
+  - При 5 стаках холод пустоты также мешает жертве согреваться.
+  - Тюрьма пустоты запирает цель в стазисе на 5 секунд — отлично подходит для изоляции одного врага в бою против нескольких.
+  - Врата пустоты — ваша визитная карточка: они разрушают окна и шлюзы вокруг. Используйте их для разгерметизации станции и расширения своей территории.
+
+</Document>

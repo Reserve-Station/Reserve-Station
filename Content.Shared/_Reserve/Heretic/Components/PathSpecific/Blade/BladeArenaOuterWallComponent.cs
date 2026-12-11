@@ -1,0 +1,12 @@
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Map;
+
+namespace Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
+
+[RegisterComponent, NetworkedComponent]
+public sealed partial class BladeArenaOuterWallComponent : Component;

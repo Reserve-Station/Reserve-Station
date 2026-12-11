@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: listing
   id: HereticRustPath1
@@ -10,7 +11,7 @@
     knowledge:
     - BlacksmithTale
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -38,7 +39,7 @@
     knowledge:
     - GraspOfRust
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -53,13 +54,13 @@
   id: HereticRustPath3
   name: knowledge-path-rust-s3-name
   description: knowledge-path-rust-s3-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: aggressive_spread }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - AggressiveSpread
+    - MarkOfRust
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathRust
   conditions:
@@ -74,11 +75,11 @@
   id: HereticRustPath4
   name: knowledge-path-rust-s4-name
   description: knowledge-path-rust-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: aggressive_spread }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - MarkOfRust
+    - AggressiveSpread
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,6 +114,27 @@
     - Rust
 
 - type: listing
+  id: HereticRustArmor
+  name: knowledge-path-rust-armor-name
+  description: knowledge-path-rust-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/rust_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge:
+    - ArmorRust
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Rust
+
+- type: listing
   id: HereticRustPath6
   name: knowledge-path-rust-s6-name
   description: knowledge-path-rust-s6-desc
@@ -122,7 +144,7 @@
     knowledge:
     - EntropicPlume
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:
@@ -164,7 +186,7 @@
     knowledge:
     - RustCharge
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:
@@ -185,7 +207,7 @@
     knowledge:
     - AscensionRust
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathRust
   conditions:
@@ -196,3 +218,4 @@
     stage: 8
     whitelist:
     - Rust
+# Reserve end

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Heretic.Components.PathSpecific;
 
@@ -14,9 +19,11 @@ public sealed partial class RustGraspComponent : Component
     public float MaxUseDelay = 3f;
 
     [DataField]
+    /* Reserve: removed
     public float CatwalkDelayMultiplier = 0.15f;
 
     [DataField]
+    */
     public string Delay = "rust";
 
     [DataField]

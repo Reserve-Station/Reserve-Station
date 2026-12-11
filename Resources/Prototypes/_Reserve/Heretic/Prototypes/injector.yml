@@ -1,0 +1,10 @@
+﻿- type: injectorMode
+  id: PhylacteryDrainMode
+  injectSound: /Audio/Items/hypospray.ogg
+  injectPopupTarget: injector-component-feel-prick-message
+  delayPerVolume: 0
+  behavior: Draw
+  name: injector-component-drain-mode-name
+  transferAmounts:
+  - 5
+  mobTime: 0

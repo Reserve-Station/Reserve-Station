@@ -31,6 +31,16 @@ public static class Identity
         if (meta.EntityLifeStage <= EntityLifeStage.Initializing)
             return FormattedMessage.EscapeText(meta.EntityName); // Goob Sanitize Text
 
+        // Reserve start: Trauma examine name hook
+        if (viewer is { } view)
+        {
+            var ev = new Content.Shared._Reserve.Heretic.Events.GetExamineNameEvent((uid, meta));
+            ent.EventBus.RaiseLocalEvent(view, ref ev);
+            if (ev.Result is { } str)
+                return FormattedMessage.EscapeText(str);
+        }
+        // Reserve end
+
         var uidName = meta.EntityName;
 
         if (!ent.TryGetComponent<IdentityComponent>(uid, out var identity))

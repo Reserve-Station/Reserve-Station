@@ -3,12 +3,10 @@
 using Content.Goobstation.Common.Weapons.DelayedKnockdown;
 using Content.Goobstation.Shared.Clothing;
 using Content.Server.Heretic.Components.PathSpecific;
-using Content.Shared.Heretic.EntitySystems.PathSpecific;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitcode.Weapons.Misc;
 using Content.Shared.Armor;
 using Content.Shared.Damage.Events;
-using Content.Shared.Heretic.Components.PathSpecific;
 using Content.Shared.Inventory;
 using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
@@ -21,7 +19,8 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
     [Dependency] private Content.Shared.StatusEffectNew.StatusEffectsSystem _status = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private UseDelaySystem _delay = default!;
-    [Dependency] private ChampionStanceSystem _champion = default!;
+    // Reserve: ChampionStance moved to Server
+    // [Dependency] private ChampionStanceSystem _champion = default!;
 
     public override void Initialize()
     {
@@ -34,7 +33,8 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
             OnInventoryAttempt);
         SubscribeLocalEvent<ModifyDelayedKnockdownComponent, ArmorExamineEvent>(OnExamine);
 
-        SubscribeLocalEvent<ChampionStanceComponent, DelayedKnockdownAttemptEvent>(OnChampionDelayedKnockdownAttempt);
+        // Reserve: ChampionStance moved to Server
+        // SubscribeLocalEvent<ChampionStanceComponent, DelayedKnockdownAttemptEvent>(OnChampionDelayedKnockdownAttempt);
         SubscribeLocalEvent<SilverMaelstromComponent, DelayedKnockdownAttemptEvent>(OnMaelstromDelayedKnockdownAttempt);
     }
 
@@ -44,6 +44,7 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
         args.Cancel();
     }
 
+    /* Reserve: removed (ChampionStance moved to Server)
     private void OnChampionDelayedKnockdownAttempt(Entity<ChampionStanceComponent> ent,
         ref DelayedKnockdownAttemptEvent args)
     {
@@ -52,6 +53,7 @@ public sealed partial class DelayedKnockdownOnHitSystem : EntitySystem
 
         args.Cancel();
     }
+    */
 
     private void OnExamine(Entity<ModifyDelayedKnockdownComponent> ent, ref ArmorExamineEvent args)
     {

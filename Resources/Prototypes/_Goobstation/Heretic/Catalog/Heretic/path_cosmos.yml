@@ -1,3 +1,6 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
+
 - type: listing
   id: HereticCosmosPath1
   name: knowledge-path-cosmos-s1-name
@@ -8,7 +11,7 @@
     knowledge:
     - EternalGate
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathCosmos
   conditions:
@@ -36,7 +39,7 @@
     knowledge:
     - GraspOfCosmos
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathCosmos
   conditions:
@@ -51,13 +54,13 @@
   id: HereticCosmosPath3
   name: knowledge-path-cosmos-s3-name
   description: knowledge-path-cosmos-s3-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: cosmic_rune }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - CosmicRunes
+    - MarkOfCosmos
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathCosmos
   conditions:
@@ -72,11 +75,11 @@
   id: HereticCosmosPath4
   name: knowledge-path-cosmos-s4-name
   description: knowledge-path-cosmos-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: cosmic_rune }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - MarkOfCosmos
+    - CosmicRunes
   cost:
     KnowledgePoint: 2
   categories:
@@ -93,11 +96,11 @@
   id: HereticCosmosPath5
   name: knowledge-path-cosmos-s5-name
   description: knowledge-path-cosmos-s5-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_touch }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_blast }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - StarTouch
+    - StarBlast
   cost:
     KnowledgePoint: 2
   categories:
@@ -111,16 +114,37 @@
     - Cosmos
 
 - type: listing
-  id: HereticCosmosPath6
-  name: knowledge-path-cosmos-s6-name
-  description: knowledge-path-cosmos-s6-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_blast }
+  id: HereticCosmosArmor
+  name: knowledge-path-cosmos-armor-name
+  description: knowledge-path-cosmos-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/cosmos_armor.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - StarBlast
+    - ArmorCosmos
   cost:
     KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Cosmos
+
+- type: listing
+  id: HereticCosmosPath6
+  name: knowledge-path-cosmos-s6-name
+  description: knowledge-path-cosmos-s6-desc
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: star_touch }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge:
+    - StarTouch
+  cost:
+    KnowledgePoint: 2
   categories:
   - HereticPathCosmos
   conditions:
@@ -162,7 +186,7 @@
     knowledge:
     - CosmicExpansion
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathCosmos
   conditions:
@@ -183,7 +207,7 @@
     knowledge:
     - AscensionCosmos
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathCosmos
   conditions:
@@ -194,3 +218,4 @@
     stage: 8
     whitelist:
     - Cosmos
+# Reserve end

@@ -1,23 +1,35 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.GameTicking.Rules;
-using Content.Server.Heretic.EntitySystems;
-using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Actions.Components;
-using Content.Shared.Chat;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
 using Content.Shared.Heretic;
-using Robust.Shared.Player;
-using Robust.Shared.Timing;
+using Content.Shared._Reserve.Heretic.Events;
+
+using Content.Shared.Heretic.Prototypes;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
 
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
+/* Reserve: removed
     private void SubscribeLock()
+*/
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnDraftsModify(Entity<HereticComponent> ent, ref HereticModifySideKnowledgeDraftsEvent args)
+    // Reserve end
     {
+/* Reserve: removed
         SubscribeLocalEvent<GhoulComponent, EventHereticShapeshift>(OnShapeshift);
 
         SubscribeLocalEvent<ShapeshiftActionComponent, HereticShapeshiftMessage>(OnShapeshiftMessage);
@@ -90,5 +102,15 @@ public sealed partial class HereticAbilitySystem
             return;
 
         _ui.TryOpenUi(args.Action.Owner, HereticShapeshiftUiKey.Key, ent);
+*/
+        // Reserve start: Trauma heretic
+        foreach (var (key, value) in args.SideKnowledgeDrafts)
+        {
+            if (ent.Comp.SideKnowledgeDrafts.TryGetValue(key, out var existing))
+                ent.Comp.SideKnowledgeDrafts[key] = Math.Max(0, existing + value);
+            else
+                ent.Comp.SideKnowledgeDrafts.Add(key, Math.Max(0, value));
+        }
+        // Reserve end
     }
 }

@@ -1,0 +1,29 @@
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
+
+namespace Content.Shared._Reserve.Heretic.Components.PathSpecific;
+
+[RegisterComponent, AutoGenerateComponentPause]
+public sealed partial class HereticFlamesComponent : Component
+{
+    [DataField]
+    public EntProtoId FireProto = "HereticFireAA";
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan UpdateTimer = TimeSpan.Zero;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan LifetimeTimer = TimeSpan.Zero;
+
+    [DataField]
+    public TimeSpan UpdateDuration = TimeSpan.FromMilliseconds(200);
+
+    [DataField]
+    public TimeSpan LifetimeDuration = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public int RangeIncrease;
+
+    [DataField]
+    public int Range = 1;
+}

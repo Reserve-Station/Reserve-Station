@@ -7,8 +7,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 roles-antag-heretic-name = Heretic
-roles-antag-heretic-description = The Gates of [color=green][bold]Mansus[/bold][/color] have opened to your mind. The mundane world no longer matters, only the truths waiting beyond.
-    Seek out influences scattered across the station. Sacrifice to fuel your ascent. Unlock forbidden knowledge and transcend your mortal limits, no matter the cost.
+roles-antag-heretic-description = Find influences, realize they've all been taken. Sacrifice people and become all powerful or die trying.
+roles-antag-hereticmidround-name = Heretic Midround
 
 roles-antag-ghoul-name = Ghoul
 roles-antag-ghoul-description = Aid your master in achieving ascension.
+
+roles-antag-arena-participant-name = Arena Participant
+roles-antag-arena-participant-description = You have been trapped in an arena. The only way out is to slaughter someone else. Kill your captor, or betray your friends - the choice is yours.

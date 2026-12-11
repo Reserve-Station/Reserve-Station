@@ -2,7 +2,9 @@
 
 using System.Numerics;
 using Robust.Shared.GameStates;
+using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Common.Physics;
@@ -54,8 +56,39 @@ public sealed partial class ComplexJointVisualsData(
     [DataField]
     public TimeSpan? CreationTime = creationTime;
 
+    // Reserve start: Trauma beam fields
+    [DataField]
+    public TimeSpan? Duration;
+
     [DataField]
     public Vector2 Scale = Vector2.One;
+
+    [DataField]
+    public float? MaxRange;
+
+    [DataField]
+    public bool ShouldCollide = true;
+
+    [DataField]
+    public bool CollisionIgnoreTarget = true;
+
+    [DataField]
+    public bool CollisionIgnoreParent;
+
+    [DataField]
+    public bool ReturnOnFirstHit;
+
+    [DataField(customTypeSerializer: typeof(FlagSerializer<CollisionMask>))]
+    public int CollisionMask = 1;
+
+    [DataField]
+    public bool ReverseBeam;
+
+    public ComplexJointVisualsData(string id, SpriteSpecifier sprite, float? maxRange) : this(id, sprite, Color.White)
+    {
+        MaxRange = maxRange;
+    }
+    // Reserve end
 
     // TODO: add support for joint offsets
 }

@@ -1,66 +1,82 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 
+using Content.Shared.Heretic.Components;
+using Content.Shared.Heretic.Prototypes;
 using System.Linq;
 using System.Numerics;
-using System.Text;
 using Content.Goobstation.Common.BlockTeleport;
-using Content.Goobstation.Common.Physics;
-using Content.Goobstation.Common.SecondSkin;
 using Content.Goobstation.Common.Weapons;
 using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared._Goobstation.Heretic.Systems;
 using Content.Shared._Goobstation.Wizard.SanguineStrike;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Atmos.Rotting;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
+using Content.Shared._Shitcode.Heretic.Systems.Abilities;
+using Content.Shared.Actions.Components;
+using Content.Shared.Charges.Components;
+using Content.Shared.Charges.Systems;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.EntityEffects;
 using Content.Shared.Examine;
 using Content.Shared.Heretic;
-using Content.Shared.Heretic.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
-using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
-using Content.Shared.Teleportation;
+using Content.Shared.Popups;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
-using Content.Shared.Popups;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Content.Shared.Damage.Components;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedHereticBladeSystem : EntitySystem
+public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma heretic blade
 {
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly SharedHereticCombatMarkSystem _combatMark = default!;
-    [Dependency] private readonly SharedRottingSystem _rotting = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedSanguineStrikeSystem _sanguine = default!;
     [Dependency] private readonly CosmosComboSystem _combo = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
-    [Dependency] private readonly SharedVoidCurseSystem _voidCurse = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    // Reserve start: Trauma heretic dependencies
+    [Dependency] private readonly SharedHereticAbilitySystem _ability = default!;
+    [Dependency] private readonly SharedEntityEffectsSystem _effects = default!;
+    [Dependency] private readonly StatusEffectsSystem _status = default!;
+    [Dependency] private readonly SharedChargesSystem _charges = default!;
+    // Reserve end
 
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
 
+    // Reserve start: Trauma blade break queries and handlers
+    private EntityQuery<HereticActionBladeBreakRechargeComponent> _bladeBreakRechargeQuery;
+    private EntityQuery<LimitedChargesComponent> _limitedQuery;
+
     public override void Initialize()
     {
         base.Initialize();
+
+        _bladeBreakRechargeQuery = GetEntityQuery<HereticActionBladeBreakRechargeComponent>();
+        _limitedQuery = GetEntityQuery<LimitedChargesComponent>();
 
         SubscribeLocalEvent<HereticBladeComponent, UseInHandEvent>(OnInteract);
         SubscribeLocalEvent<HereticBladeComponent, ExaminedEvent>(OnExamine);
@@ -68,6 +84,66 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         SubscribeLocalEvent<HereticBladeComponent, GetLightAttackRangeEvent>(OnGetRange);
         SubscribeLocalEvent<HereticBladeComponent, LightAttackSpecialInteractionEvent>(OnSpecial);
         SubscribeLocalEvent<HereticBladeComponent, AfterInteractEvent>(OnAfterInteract);
+        SubscribeLocalEvent<HereticBladeComponent, BeforeDamageOtherOnHitEvent>(OnBeforeThrowDamage);
+        SubscribeLocalEvent<HereticBladeComponent, ThrowDoHitEvent>(OnThrowHit);
+        SubscribeLocalEvent<HereticBladeComponent, BladeBladeBonusEvent>(OnBladeBlade);
+        SubscribeLocalEvent<HereticBladeComponent, CosmosBladeBonusEvent>(OnCosmosBlade);
+        SubscribeLocalEvent<HereticBladeComponent, HereticBladeBonusWoundingEvent>(OnWoundingBonus);
+        SubscribeLocalEvent<HereticBladeComponent, HereticBladeBonusDamageEvent>(OnDamageBonus);
+        SubscribeLocalEvent<ActionsContainerComponent, HereticBladeBreakFailOverrideEvent>(OnInteract);
+    }
+
+    private void OnBladeBlade(Entity<HereticBladeComponent> ent, ref BladeBladeBonusEvent args)
+    {
+        args.BonusDamage += args.ExtraDamage;
+
+        var user = args.User;
+
+        if (!TryComp(user, out SilverMaelstromComponent? maelstrom))
+            return;
+
+        var aliveMobsCount = args.HitEntities.Count(x => x != user && _mobState.IsAlive(x));
+
+        args.BonusDamage += args.ExtraDamage * maelstrom.ExtraDamageMultiplier;
+        if (aliveMobsCount <= 0 || !TryComp<DamageableComponent>(user, out var dmg))
+            return;
+
+        var heal = args.BaseDamage.GetTotal() * aliveMobsCount * maelstrom.LifestealHealMultiplier;
+
+        _sanguine.LifeSteal(user, heal, dmg);
+    }
+
+    private void OnCosmosBlade(Entity<HereticBladeComponent> ent, ref CosmosBladeBonusEvent args)
+    {
+        args.BonusDamage += args.ExtraDamage;
+
+        var hitEnts = args.HitEntities;
+
+        if (hitEnts.Count == 0)
+            return;
+
+        _combo.ComboProgress(args.User, args.PathStage, hitEnts);
+    }
+
+    private void OnWoundingBonus(Entity<HereticBladeComponent> ent, ref HereticBladeBonusWoundingEvent args)
+    {
+        var stage = args.PathStage;
+        var defaultPair = new KeyValuePair<int, float>(0, 1f);
+        var woundingMultiplier = args.WoundingBonus.LastOrDefault(x => x.Key <= stage, defaultPair).Value;
+        if (woundingMultiplier <= 1f)
+            return;
+        foreach (var dmgType in args.BaseDamage.DamageDict.Keys)
+        {
+            if (!args.BaseDamage.WoundSeverityMultipliers.TryGetValue(dmgType, out var mult))
+                args.BaseDamage.WoundSeverityMultipliers[dmgType] = woundingMultiplier;
+            else
+                args.BaseDamage.WoundSeverityMultipliers[dmgType] = mult * woundingMultiplier;
+        }
+    }
+
+    private void OnDamageBonus(Entity<HereticBladeComponent> ent, ref HereticBladeBonusDamageEvent args)
+    {
+        args.BonusDamage += args.ExtraDamage;
     }
 
     private void OnGetRange(Entity<HereticBladeComponent> ent, ref GetLightAttackRangeEvent args)
@@ -75,14 +151,16 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         if (args.Target == null)
             return;
 
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
+        var user = args.User;
+
+        if (!_heretic.TryGetHereticComponent(user, out var heretic, out _))
             return;
 
-        if (ent.Comp.Path != heretic.CurrentPath || heretic.PathStage < 7)
+        if (ent.Comp.Path != heretic.CurrentPath)
             return;
 
         // Required for seeking blade, client weapon code should send attack event regardless of distance
-        if (heretic.CurrentPath == "Void")
+        if (heretic.CurrentPath == HereticPath.Void && heretic.PathStage >= 7)
         {
             if (_net.IsServer)
                 return;
@@ -92,10 +170,10 @@ public abstract class SharedHereticBladeSystem : EntitySystem
             return;
         }
 
-        if (heretic.CurrentPath != "Cosmos")
+        if (heretic.CurrentPath != HereticPath.Cosmos)
             return;
 
-        if (HasComp<StarMarkComponent>(args.Target.Value))
+        if (HasComp<StarMarkComponent>(args.Target.Value) && heretic.PathStage >= 7)
         {
             if (heretic.Ascended)
             {
@@ -106,11 +184,8 @@ public abstract class SharedHereticBladeSystem : EntitySystem
             args.Range = Math.Max(args.Range, 2.5f);
         }
 
-        var netEnt = GetNetEntity(args.User);
-        var id = SharedStarTouchSystem.StarTouchBeamDataId;
-
-        if (TryComp(args.Target.Value, out ComplexJointVisualsComponent? joint) &&
-            joint.Data.Any(kvp => kvp.Key == netEnt && kvp.Value.Id == id))
+        if (_status.TryEffectsWithComp<StarTouchedStatusEffectComponent>(args.Target.Value, out var effects) &&
+            effects.Any(x => x.Comp1.User == user))
             args.Range = Math.Max(args.Range, 3.5f);
     }
 
@@ -145,10 +220,10 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         if (ev.Cancelled)
             return false;
 
-        if (target == user || ent.Comp.Path != "Void" ||
+        if (target == user || ent.Comp.Path != HereticPath.Void ||
             !_heretic.TryGetHereticComponent(user, out var heretic, out _) ||
             !TryComp(user, out CombatModeComponent? combat) ||
-            heretic is not { CurrentPath: "Void", PathStage: >= 7 } || !HasComp<MobStateComponent>(target) ||
+            heretic is not { CurrentPath: HereticPath.Void, PathStage: >= 7 } || !HasComp<MobStateComponent>(target) ||
             !TryComp(ent, out MeleeWeaponComponent? melee) || melee.NextAttack > _timing.CurTime)
             return false;
 
@@ -189,64 +264,63 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         return true;
     }
 
-    public void ApplySpecialEffect(EntityUid performer, EntityUid target, MeleeHitEvent args)
+    public void ApplySpecialEffect(EntityUid performer, EntityUid target, Entity<HereticBladeComponent> blade)
     {
-        var path = HasComp<HereticBladeUserBonusDamageComponent>(performer) ? "Flesh" : null;
-        if (_heretic.TryGetHereticComponent(performer, out var hereticComp, out _))
-            path = hereticComp.CurrentPath;
-
-        if (path == null)
+        if (!_heretic.TryGetHereticComponent(performer, out var hereticComp, out _))
             return;
 
-        switch (path)
+        var stage = hereticComp.PathStage;
+
+        var defaultPair = new KeyValuePair<int, float>(0, 1f);
+        var prob = blade.Comp.Probabilities.LastOrDefault(x => x.Key <= stage, defaultPair).Value;
+        if (prob <= 0f)
+            return;
+
+        if (blade.Comp.Effects is not { } effects)
+            return;
+
+        foreach (var effect in effects)
         {
-            case "Ash":
-                ApplyAshBladeEffect(target);
-                break;
+            _effects.TryApplyEffect(target, effect, effect.ScaleProbability ? prob : 1f, performer);
+        }
+    }
 
-            case "Blade":
-                // check event handler
-                break;
+    private void OnInteract(Entity<ActionsContainerComponent> ent, ref HereticBladeBreakFailOverrideEvent args)
+    {
+        foreach (var action in ent.Comp.Container.ContainedEntities)
+        {
+            if (!_limitedQuery.TryComp(action, out var limited) || limited.LastCharges >= limited.MaxCharges)
+                continue;
 
-            case "Flesh":
-                // ultra bleed
-                ApplyFleshBladeEffect(target);
-                break;
+            if (!_bladeBreakRechargeQuery.TryComp(action, out var rechargeComp))
+                continue;
 
-            case "Lock":
-                break;
-
-            case "Void":
-                _voidCurse.DoCurse(target);
-                break;
-
-            case "Rust":
-                if (_mobState.IsDead(target))
-                    _rotting.ReduceAccumulator(target, -TimeSpan.FromMinutes(1f));
-                else
-                {
-                    var ev = new ModifyDisgustEvent(20f);
-                    RaiseLocalEvent(target, ref ev);
-                }
-                break;
-
-            default:
-                return;
+            _charges.AddCharges((action, limited), rechargeComp.ChargeGain);
+            _popup.PopupEntity(Loc.GetString("heretic-blade-break-spell-recharge-message", ("spell", action)),
+                args.User,
+                args.User);
+            args.ShouldShatter = true;
+            return;
         }
     }
 
     private void OnInteract(Entity<HereticBladeComponent> ent, ref UseInHandEvent args)
     {
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
+        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out var mind))
             return;
 
-        if (heretic.Ascended)
+        if (!heretic.CanBreakBlade)
         {
-            _popup.PopupClient(Loc.GetString("heretic-blade-break-fail-acended-message"), args.User, args.User);
+            var overrideEv = new HereticBladeBreakFailOverrideEvent(args.User);
+            RaiseLocalEvent(mind, ref overrideEv);
+            if (overrideEv.ShouldShatter)
+                ShatterBlade(ent, args.User);
+            else
+                _popup.PopupEntity(Loc.GetString("heretic-blade-break-fail-message"), args.User, args.User);
             return;
         }
 
-        if (!TryComp<RandomTeleportComponent>(ent, out var rtp))
+        if (!_ability.HasRandomTeleport(ent))
             return;
 
         var ev = new TeleportAttemptEvent();
@@ -254,18 +328,24 @@ public abstract class SharedHereticBladeSystem : EntitySystem
         if (ev.Cancelled)
             return;
 
-        RandomTeleport(args.User, ent, rtp);
-        _audio.PlayPredicted(ent.Comp.ShatterSound, args.User, args.User);
-        _popup.PopupClient(Loc.GetString("heretic-blade-use"), args.User, args.User);
+        _ability.RandomTeleportEntity(args.User, ent, sound: false);
+        ShatterBlade(ent, args.User);
+        _popup.PopupEntity(Loc.GetString("heretic-blade-use"), args.User, args.User);
         args.Handled = true;
+    }
+
+    private void ShatterBlade(Entity<HereticBladeComponent> ent, EntityUid user)
+    {
+        QueueDel(ent);
+        _audio.PlayPredicted(ent.Comp.ShatterSound, user, user);
     }
 
     private void OnExamine(Entity<HereticBladeComponent> ent, ref ExaminedEvent args)
     {
-        if (!HasComp<RandomTeleportComponent>(ent))
+        if (!_ability.HasRandomTeleport(ent))
             return;
 
-        if (!_heretic.TryGetHereticComponent(args.Examiner, out var heretic, out _) || heretic.Ascended)
+        if (!_heretic.TryGetHereticComponent(args.Examiner, out var heretic, out _) || !heretic.CanBreakBlade)
             return;
 
         args.PushMarkup(Loc.GetString("heretic-blade-examine"));
@@ -273,111 +353,69 @@ public abstract class SharedHereticBladeSystem : EntitySystem
 
     private void OnMeleeHit(Entity<HereticBladeComponent> ent, ref MeleeHitEvent args)
     {
-        if (!args.IsHit || string.IsNullOrWhiteSpace(ent.Comp.Path))
+        if (!args.IsHit || !_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
             return;
 
-        _heretic.TryGetHereticComponent(args.User, out var hereticComp, out _);
+        var list = args.HitEntities.ToList();
+        ApplyBladeHitEffects(ent, args.User, list, heretic);
+        ApplyBladeBonuses(ent, args.User, heretic, args.BaseDamage, args.BonusDamage, list);
+    }
 
-        if (TryComp(args.User, out HereticBladeUserBonusDamageComponent? bonus) &&
-            (bonus.Path == null || bonus.Path == ent.Comp.Path))
-        {
-            args.BonusDamage += args.BaseDamage * bonus.BonusMultiplier; // "ghouls can use bloody blades effectively... so real..."
-            if (hereticComp == null)
-            {
-                foreach (var hit in args.HitEntities)
-                {
-                    ApplySpecialEffect(args.User, hit, args);
-                }
-            }
-        }
-
-        if (hereticComp == null)
+    private void OnBeforeThrowDamage(Entity<HereticBladeComponent> ent, ref BeforeDamageOtherOnHitEvent args)
+    {
+        if (args.Cancelled || args.User is not { } user)
             return;
 
-        if (ent.Comp.Path != hereticComp.CurrentPath)
+        if (_heretic.TryGetHereticComponent(user, out var heretic, out _))
+            ApplyBladeBonuses(ent, user, heretic, args.BaseDamage, args.BonusDamage, new() { args.Target });
+    }
+
+    private void OnThrowHit(Entity<HereticBladeComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (args.Component.Thrower is not { } user || !HasComp<DamageOtherOnHitComponent>(ent) ||
+            !_heretic.TryGetHereticComponent(user, out var heretic, out _))
             return;
 
-        if (hereticComp.PathStage >= 7)
+        ApplyBladeHitEffects(ent, user, new List<EntityUid>() { args.Target }, heretic);
+    }
+
+    private void ApplyBladeHitEffects(Entity<HereticBladeComponent> ent,
+        EntityUid user,
+        IReadOnlyList<EntityUid> targets,
+        HereticComponent heretic)
+    {
+        if (ent.Comp.Path is not { } path || path != heretic.CurrentPath)
+            return;
+
+        foreach (var hit in targets)
         {
-            switch (hereticComp.CurrentPath)
-            {
-                case "Rust":
-                    args.BonusDamage += new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Poison", 5f },
-                        },
-                    };
-                    break;
-                case "Blade":
-                    args.BonusDamage += new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Structural", 10f },
-                        },
-                    };
-                    break;
-                case "Cosmos":
-                    args.BonusDamage += new DamageSpecifier
-                    {
-                        DamageDict =
-                        {
-                            { "Heat", 5f },
-                        },
-                    };
-
-                    var hitEnts = args.HitEntities;
-
-                    if (hitEnts.Count == 0)
-                        break;
-
-                    _combo.ComboProgress(args.User, hereticComp, hitEnts);
-
-                    foreach (var uid in hitEnts)
-                    {
-                        _starMark.TryApplyStarMark(uid);
-                    }
-                    break;
-            }
-        }
-
-        var aliveMobsCount = 0;
-
-        foreach (var hit in args.HitEntities)
-        {
-            if (hit == args.User)
+            if (hit == user)
                 continue;
 
-            if (TryComp(hit, out MobStateComponent? mobState) && mobState.CurrentState != MobState.Dead)
-                aliveMobsCount++;
-
             if (TryComp<HereticCombatMarkComponent>(hit, out var mark))
-                _combatMark.ApplyMarkEffect(hit, mark, ent.Comp.Path, args.User, hereticComp);
+                _combatMark.ApplyMarkEffect(hit, mark, user);
 
-            if (hereticComp.PathStage >= 7)
-                ApplySpecialEffect(args.User, hit, args);
-        }
-
-        // blade path exclusive.
-        if (HasComp<SilverMaelstromComponent>(args.User))
-        {
-            args.BonusDamage += args.BaseDamage * 0.5f;
-            if (aliveMobsCount > 0 && TryComp<DamageableComponent>(args.User, out var dmg))
-            {
-                var baseHeal = args.BaseDamage.GetTotal();
-                var bonusHeal = HasComp<MansusInfusedComponent>(ent) ? baseHeal / 2f : baseHeal / 4f;
-                bonusHeal *= aliveMobsCount;
-
-                _sanguine.LifeSteal(args.User, bonusHeal, dmg);
-            }
+            if (heretic.PathStage >= 7)
+                ApplySpecialEffect(user, hit, ent);
         }
     }
 
-    protected virtual void ApplyAshBladeEffect(EntityUid target) { }
-
-    protected virtual void ApplyFleshBladeEffect(EntityUid target) { }
-
-    protected virtual void RandomTeleport(EntityUid user, EntityUid blade, RandomTeleportComponent comp) { }
+    private void ApplyBladeBonuses(Entity<HereticBladeComponent> ent,
+        EntityUid user,
+        HereticComponent heretic,
+        DamageSpecifier baseDamage,
+        DamageSpecifier bonusDamage,
+        List<EntityUid> targets)
+    {
+        if (heretic.PathStage >= 7 && ent.Comp.BonusEvent is { } ev)
+        {
+            ev.User = user;
+            ev.BonusDamage = bonusDamage;
+            ev.BaseDamage = baseDamage;
+            ev.HitEntities = targets;
+            ev.PathStage = heretic.PathStage;
+            RaiseLocalEvent(ent, (object) ev);
+        }
+    }
+    // Reserve end
 }

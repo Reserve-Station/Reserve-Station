@@ -1,0 +1,95 @@
+<Document>
+  # Путь Космоса
+
+  Сложность: [color=red]Сложный[/color]
+
+  Путь Космоса сосредоточен на контроле пространства, телепортации и власти над пустотой.
+  Выбирайте этот путь, если любите подстраиваться под окружение и мыслить нестандартно.
+
+  ## Плюсы
+
+  - Контролируйте перемещение врагов с помощью космических полей.
+  - Мгновенно телепортируйтесь по всей станции.
+  - Сбивайте противников с толку преграда за преградой.
+
+  ## Минусы
+
+  - Требуется распространять звёздную метку, чтобы космические поля блокировали врагов.
+  - Относительно низкий урон.
+  - Невысокая прямая защита, сильная зависимость от грамотного использования заклинаний.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Вечные врата</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Лист стекла</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт космический клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хватка космоса</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает звёздную метку и создаёт космическое поле под вами. Помеченные не могут пересекать космические поля.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Метка космоса</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку космоса: при активации возвращает жертву в точку наложения метки и оглушает её.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Космические руны</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт две космические руны для телепортации еретиков между ними, накладывая звёздную метку на язычников.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Звёздный взрыв</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Выпускает медленный снаряд, поднимающий космические поля на пути; при повторном нажатии телепортирует вас к сфере и создаёт поля.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Касание звёзд</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Накладывает звёздную метку и связывает вас лучом с жертвой, ослепляя её и позволяя бить клинком на расстоянии; усыпляет, если связь не прервана.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Космический клинок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Клинок накладывает звёздную метку и бьёт отмеченных с большего расстояния. Вы можете проводить комбо между несколькими целями, нанося тяжёлый урон.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Космическое расширение</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт область космических полей 5x5 и накладывает звёздную метку на ближайших язычников.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Подарок создателя</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три трупа со звёздной меткой</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает могучего верного Звездочёта. Даёт полный иммунитет к давлению и температуре, а также рентгеновское зрение.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Космические поля ускоряют вас и восстанавливают выносливость.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Звёздотканный плащ</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к опасностям космоса и свободное движение в невесомости. Позволяет совершать рывок, стоя на космическом поле.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваши космические поля обезвреживают бомбы.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваши космические поля замедляют летящие снаряды.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Хватка Мансуса накладывает на противника звёздную метку и метку космоса, которая при срабатывании возвращает жертву в точку наложения и ненадолго парализует.
+  - Космические руны мгновенно переносят вас между двумя точками. Но будьте осторожны — нееретики тоже могут ими пользоваться. Заманите врага прямо в ловушку: на выходе он получит звёздную метку!
+  - Стоя на космической руне, вы можете кликнуть по себе пустой рукой, чтобы активировать её.
+  - Отмеченные звёздной меткой противники не могут добровольно пересечь ваши космические поля, но их можно перетащить силой!
+  - «Звёздный взрыв» — одновременно средство перемещения и контроля. Загоняйте сразу несколько врагов в свои космические поля.
+  - «Касание звёзд» не даст цели телепортироваться прочь; если она не разорвёт луч, то заснёт и перенесётся к вашим ногам.
+  - Всегда полезно держать одну космическую руну рядом с руной трансмутации, чтобы быстро похищать цели для жертвоприношения.
+</Document>

@@ -1,9 +1,13 @@
+heretic-ritual-none = Нет
 heretic-ritual-unknown = Неизвестный ритуал
-heretic-ritual-switch = Выбранный { $name }
+heretic-ritual-switch = Выбран ритуал: { $name }
 heretic-ritual-success = Ритуал прошел успешно
 heretic-ritual-fail-items = Ритуал не удался. Требуемые элементы: { $itemlist }
 heretic-ritual-norituals = Вы не знаете ни одного ритуала!
 heretic-ritual-noritual = Ритуал не выбран!
+
+heretic-ritual-knowledge-items = Требуемые предметы для ритуала знания: { $itemlist }
+
 heretic-ritual-basic-sacrifice = Сердцебиение Мансуса
 heretic-ritual-basic-sacrifice-desc = Принесите одну из целей в критическом или худшем состоянии, чтобы принести ее в жертву Мансусу, при этом вы получите одно очко знаний. Главы дают два очка.
 heretic-ritual-basic-focus = Янтарный фокус
@@ -11,8 +15,14 @@ heretic-ritual-basic-focus-desc = Преобразуйте осколок сте
 heretic-ritual-basic-heart = Беспокойное сердцебиение
 heretic-ritual-basic-heart-desc = Возьмите с собой одно сердце, ручку и бумагу, чтобы получить новые цели. Опасайтесь, что вы можете получить те же цели, что и раньше. Используйте это только в случае крайней необходимости.
 heretic-ritual-basic-codex = Кодекс Цикатрикс
-heretic-ritual-basic-codex-desc = Преобразуйте пару глаз, книгу и ручку в Кодекс Цикатрикс. Он позволяет произносить продвинутые заклинания, пока вы держите его открытым, и получать в два раза больше знаний от разломов реальности. Вы держите один прямо сейчас.
+heretic-ritual-basic-codex-desc =
+    Оккультизм оставляет крупицы знаний и силы повсюду. Кодекс Цикатрикс — один из таких примеров. Среди кожаных лиц и древних страниц открывается путь в Мансус.
+
+    Позволяет преобразовать книгу, любую ручку и орган из плоти или часть тела в Кодекс Цикатрикс.
+    Кодекс Цикатрикс можно использовать для получения большего количества силы от влияний. Им также можно зачаровывать предметы, чертить и стирать руны преобразования, а при необходимости использовать как фокус для заклинаний.
+    Используйте Кодекс Цикатрикс на предмете, чтобы превратить его в жуткую карту. Жуткие карты легко хранить (сам кодекс вмещает до 4), а вернуть предмет можно, сжегши карту.
 heretic-ritual-fail-sacrifice = Нет трупа, который можно было бы принести в жертву.
+heretic-ritual-fail-sacrifice-not-enough = Недостаточно трупов.
 heretic-ritual-basic-reminiscence = Воспоминание
 heretic-ritual-basic-reminiscence-desc = Преобразите стул, чтобы мгновенно вернуть одно из ваших потерянных лезвий.
 heretic-ritual-basic-owls = Праздник сов
@@ -20,20 +30,34 @@ heretic-ritual-basic-owls-desc =
     Под мягким сиянием неразумия скрывается зверь, крадущийся в ночи. Я выведу его на свет и позволю ему предстать передо мной. Он будет наслаждаться моими ощущениями и оставит после себя знания.
 
     Позволяет вам пройти ритуал, который дает вам 5 очков знаний, но не дает возможности совершить вознесение. Это можно сделать только один раз и отменить его нельзя.
+heretic-ritual-basic-phylactery = Филактерия проклятия
+heretic-ritual-basic-phylactery-desc =
+    Настойка, скрученная в форму кровососущей твари.
+    Сама ли она выбрала себе такой облик или это злая шутка больного разума, породившего сей мерзкий инструмент — об этом лучше не размышлять.
+
+    Позволяет преобразовать мензурку и лужу крови в филактерию, способную мгновенно вытягивать кровь даже с большого расстояния.
+    Учтите, жертва всё равно почувствует лёгкий укол.
 heretic-ritual-fail-sacrifice-ineligible = Руна отказывается принимать эту жертву.
-heretic-ritual-fail-reagentpuddle = Здесь нет { $reagentname }.
+heretic-ritual-fail-reagent-blood = Здесь нет крови.
+heretic-ritual-fail-reagent-vomit = Здесь нет рвоты.
 heretic-ritual-fail-temperature-hot = Здесь слишком жарко.
 heretic-ritual-fail-temperature-cold = Здесь недостаточно холодно.
-heretic-ritual-fail-sacrifice-ash = Здесь либо недостаточно мертвых, либо горящих.
-heretic-ritual-fail-sacrifice-blade = У некоторых из них ещё есть голова на плечах.
+heretic-ritual-fail-sacrifice-ash = Недостаточно горящих разумных трупов.
+heretic-ritual-fail-sacrifice-blade = Недостаточно обезглавленных разумных трупов.
 
 ## side quests
 
-heretic-ritual-fail-sacrifice-rust = Недостаточно гниющих или синтетных трупов.
+heretic-ritual-fail-sacrifice-rust = Недостаточно гниющих или синтетических разумных трупов.
+heretic-ritual-fail-sacrifice-lock = Недостаточно разумных трупов без сердца.
+heretic-ritual-fail-sacrifice-soul = Недостаточно разумных трупов.
 heretic-ritual-fail-limit = Вы достигли предела количества предметов, которые предоставляет этот ритуал.
 heretic-ritual-fail-no-lost-blades = Потерянные лезвия не могут быть найдены.
 heretic-ritual-fail-already-ascended = Вы уже вознесены.
 heretic-ritual-fail-cannot-ascend = Вы не можете вознестись.
+heretic-ritual-fail-lookup-empty = На руне ничего нет.
+heretic-ritual-fail-ghoulify = Нет трупа для обращения в упыря.
+heretic-ritual-fail-ghoul-limit = Достигнут предел упырей!
+heretic-ritual-fail-no-id-card = Для ритуала требуется ID-карта.
 heretic-ritual-side-knowledge = Ритуал знания
 heretic-ritual-side-shark = Палящая акула
 heretic-ritual-side-cloak = Плащ Пустоты

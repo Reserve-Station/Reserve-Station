@@ -1,0 +1,104 @@
+﻿- type: Tag
+  id: AnchorHereticStructure
+
+- type: Tag
+  id: HereticBladeLock
+
+- type: Tag
+  id: HereticCostume
+
+- type: Tag
+  id: CodexCicatrix
+
+- type: Tag
+  id: EldritchFlask
+
+- type: Tag
+  id: EmpoweredShatteredWeapon
+
+- type: Tag
+  id: CartridgeLionhunter
+
+- type: Tag
+  id: FleshWormSegment
+
+- type: Tag
+  id: ForceHereticMinion
+
+- type: Tag
+  id: GrenadeIgnoreCosmicField
+
+- type: Tag
+  id: MansusGraspAction
+
+- type: Tag
+  id: RitualAscension
+
+- type: Tag
+  id: RitualBladeBlade
+
+- type: Tag
+  id: RitualFeastOfOwls
+
+- type: Tag
+  id: RitualImperfect
+
+- type: Tag
+  id: RitualKnowledge
+
+- type: Tag
+  id: SharpMedal
+
+- type: Tag
+  id: SpaceWhaleSegment
+
+- type: Tag
+  id: SpellIgnoreForestAdmonitions
+
+- type: Tag
+  id: TraumaFire
+
+- type: Tag
+  id: AllowPortalTraversal
+
+- type: Tag
+  id: PreventPortalCollision
+
+- type: Tag
+  id: PartArm
+
+- type: Tag
+  id: PartLeg
+
+- type: Tag
+  id: PartHand
+
+- type: Tag
+  id: Directional
+
+- type: Tag
+  id: RodMetal
+
+- type: Tag
+  id: GoldBar
+
+- type: Tag
+  id: SilverBar
+
+- type: Tag
+  id: GlovesLatex
+
+- type: Tag
+  id: GlovesNitrile
+
+- type: Tag
+  id: CircularSaw
+
+- type: Tag
+  id: Rag
+
+- type: Tag
+  id: Bonfire
+
+- type: Tag
+  id: AirlockAssembly

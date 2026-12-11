@@ -1,0 +1,27 @@
+using Content.Goobstation.Shared.Religion;
+using Content.Shared.EntityConditions;
+using Robust.Shared.Prototypes;
+
+namespace Content.Goobstation.Shared._Reserve.Religion.Nullrod;
+
+public sealed partial class
+    ProtectedByNullRodEntityConditionSystem : EntityConditionSystem<MetaDataComponent, ProtectedByNullRodCondition>
+{
+    [Dependency] private DivineInterventionSystem _divine = default!;
+
+    protected override void Condition(Entity<MetaDataComponent> entity,
+        ref EntityConditionEvent<ProtectedByNullRodCondition> args)
+    {
+        args.Result = _divine.TouchSpellDenied(entity);
+    }
+}
+
+public sealed partial class ProtectedByNullRodCondition : EntityConditionBase<ProtectedByNullRodCondition>
+{
+    public override string EntityConditionGuidebookText(IPrototypeManager prototype)
+    {
+        return Inverted
+            ? Loc.GetString("entity-condition-guidebook-nullrod-not-protected")
+            : Loc.GetString("entity-condition-guidebook-nullrod-protected");
+    }
+}

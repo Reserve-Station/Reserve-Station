@@ -3,6 +3,9 @@
 namespace Content.Server.Heretic.Components;
 
 [RegisterComponent]
+/* Reserve: removed
 public sealed partial class SecurityStaffComponent : Component
 {
 }
+*/
+public sealed partial class SecurityStaffComponent : Component; // Reserve: Trauma heretic

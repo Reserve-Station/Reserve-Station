@@ -253,6 +253,12 @@
   - type: SurgeryTool
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/bone_saw.ogg
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - SurgeryTool
+    - CircularSaw
+  # Reserve end
 # No melee for regular saw because have you ever seen someone use a band saw as a weapon? It's dumb.
 
 - type: entity

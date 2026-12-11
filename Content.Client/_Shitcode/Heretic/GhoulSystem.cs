@@ -1,16 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Reserve.Heretic.Systems;
 using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Heretic;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.Player;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class GhoulSystem : EntitySystem
+// Reserve start: inherit SharedGhoulSystem and check MinionId
+public sealed partial class GhoulSystem : SharedGhoulSystem
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
 
     public override void Initialize()
@@ -25,9 +24,16 @@ public sealed class GhoulSystem : EntitySystem
         if (_player.LocalEntity is not { } player)
             return;
 
-        if (TryComp(player, out HereticMinionComponent? minion) && minion.BoundHeretic == args.Uid)
-            args.StatusIcons.Add(_prototype.Index(minion.MasterIcon));
-        else if (TryComp(args.Uid, out minion) && minion.BoundHeretic == player)
-            args.StatusIcons.Add(_prototype.Index(minion.GhoulIcon));
+        if (TryComp(player, out HereticMinionComponent? minion))
+        {
+            if (minion.BoundHeretic == args.Uid)
+                args.StatusIcons.Add(ProtoMan.Index(minion.MasterIcon));
+
+            if (TryComp(args.Uid, out HereticMinionComponent? minion2) && minion2.MinionId == minion.MinionId)
+                args.StatusIcons.Add(ProtoMan.Index(minion.GhoulIcon));
+        }
+        else if (TryComp(args.Uid, out HereticMinionComponent? minion2) && minion2.BoundHeretic == player)
+            args.StatusIcons.Add(ProtoMan.Index(minion2.GhoulIcon));
     }
 }
+// Reserve end

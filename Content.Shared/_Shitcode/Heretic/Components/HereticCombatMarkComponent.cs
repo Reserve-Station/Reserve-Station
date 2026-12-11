@@ -1,28 +1,44 @@
+// SPDX-FileCopyrightText: 2026 Space Station 14 Contributors
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Heretic;
 
 using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Heretic;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
+// Reserve start: Trauma heretic
+[RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentState(true), AutoGenerateComponentPause]
+// Reserve end
 public sealed partial class HereticCombatMarkComponent : BaseSpriteOverlayComponent
 {
     [DataField, AutoNetworkedField]
-    public string Path = "Blade";
+    public HereticPath Path = HereticPath.Blade; // Reserve: Trauma heretic
 
     [DataField]
-    public float MaxDisappearTime = 15f;
+    public TimeSpan MaxDisappearTime = TimeSpan.FromSeconds(15); // Reserve: Trauma heretic
 
     [DataField]
-    public float DisappearTime = 15f;
+    public TimeSpan DisappearTime = TimeSpan.FromSeconds(15); // Reserve: Trauma heretic
 
     [DataField]
     public int Repetitions = 1;
 
-    public TimeSpan Timer = TimeSpan.Zero;
+    // Reserve start: Trauma heretic
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [AutoPausedField]
+    public TimeSpan NextDisappear;
+    // Reserve end
 
     [DataField]
     public SoundSpecifier? TriggerSound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/repulse.ogg");

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Heretic;
 using Content.Shared.Whitelist;
 using Robust.Shared.Serialization;
 
@@ -34,5 +35,5 @@ public sealed partial class MultihitUserHereticEvent : BaseMultihitUserCondition
     public int MinPathStage;
 
     [DataField]
-    public string? RequiredPath;
+    public HereticPath? RequiredPath; // Reserve: string? -> HereticPath?
 }

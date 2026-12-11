@@ -1,3 +1,4 @@
+using Content.Goobstation.Common.Weapons;
 using Content.Shared._Reserve.Antags.BloodCult.Construct;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Popups;

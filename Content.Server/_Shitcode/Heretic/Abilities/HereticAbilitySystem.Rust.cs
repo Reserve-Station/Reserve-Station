@@ -1,29 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using System.Numerics;
-using Content.Goobstation.Shared.SecondSkin;
-using Content.Server.Heretic.Components.PathSpecific;
-using Content.Server.Spreader;
-using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared._Goobstation.Wizard;
-using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Flash;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
 using Content.Shared.Heretic;
-using Content.Shared.Maps;
-using Content.Shared.Physics;
-using Content.Shared.Tiles;
-using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
-using Robust.Shared.Physics;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Rust;
+
+using System.Numerics;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
-using Robust.Shared.Timing;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
 
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
+/* Reserve: removed
     public static readonly Dictionary<EntProtoId, EntProtoId> Transformations = new()
     {
         { "WallSolid", "WallSolidRust" },
@@ -53,6 +52,8 @@ public sealed partial class HereticAbilitySystem
         disgust.AccumulationMultiplier = 0f;
     }
 
+*/
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnFlashAttempt(Entity<RustbringerComponent> ent, ref FlashAttemptEvent args)
     {
         if (!IsTileRust(Transform(ent).Coordinates, out _))
@@ -60,6 +61,7 @@ public sealed partial class HereticAbilitySystem
 
         args.Cancelled = true;
     }
+/* Reserve: removed
 
     private void OnEntropicPlume(EventHereticEntropicPlume args)
     {
@@ -210,7 +212,7 @@ public sealed partial class HereticAbilitySystem
             if (surfaceStrength > (rustStrengthOverride ?? ent?.Comp.PathStage ?? -1))
                 return false;
 
-            Del(target);
+            QueueDel(target); // Reserve: deferred delete
             return true;
         }
 
@@ -228,7 +230,7 @@ public sealed partial class HereticAbilitySystem
             var rotation = xform.LocalRotation;
             var coords = xform.Coordinates;
 
-            Del(target);
+            QueueDel(target); // Reserve: deferred delete
 
             targetEntity = SpawnAttachedTo(transformation, coords, rotation: rotation);
         }
@@ -321,4 +323,5 @@ public sealed partial class HereticAbilitySystem
 
         return rune;
     }
+*/
 }

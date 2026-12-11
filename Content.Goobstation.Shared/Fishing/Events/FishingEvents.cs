@@ -27,4 +27,4 @@ public sealed class ActiveFishingSpotComponentState : ComponentState
 }
 
 [ByRefEvent]
-public readonly record struct FishCaughtEvent(EntityUid Fish);
+public readonly record struct FishCaughtEvent(EntityUid Fish, EntityUid? User = null); // Reserve: User

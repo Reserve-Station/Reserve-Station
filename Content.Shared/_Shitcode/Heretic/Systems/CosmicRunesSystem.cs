@@ -1,12 +1,14 @@
-using System.Linq;
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Grab;
-using Content.Goobstation.Common.MartialArts;
 using Content.Goobstation.Common.Religion;
-using Content.Goobstation.Shared.Bible;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
+using Content.Shared._Reserve.Heretic.Systems;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
+using Content.Goobstation.Shared.Bible;
+using Content.Shared.Bible.Components;
 using Content.Shared.Coordinates;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Pulling.Components;
@@ -19,19 +21,27 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class CosmicRunesSystem : EntitySystem
+public sealed partial class CosmicRunesSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    // Reserve end
 
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _heretic = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private PullingSystem _pulling = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedStarMarkSystem _starMark = default!;
+    [Dependency] private SharedHereticAbilitySystem _ability = default!;
+    [Dependency] private TouchSpellSystem _touchSpell = default!;
+    [Dependency] private SharedFadingTimedDespawnSystem _fadeDespawn = default!;
+
+    private HashSet<Entity<StarMarkComponent>> _teleporting = new();
+    // Reserve end
 
     public override void Initialize()
     {
@@ -47,12 +57,24 @@ public sealed class CosmicRunesSystem : EntitySystem
         if (HasComp<FadingTimedDespawnComponent>(ent))
             return;
 
-        if (TryComp(args.Used, out StarTouchComponent? starTouch))
+        if (HasComp<StarTouchComponent>(args.Used)) // Reserve: Trauma heretic
         {
-            _heretic.InvokeTouchSpell<StarTouchComponent>((args.Used, starTouch), args.User);
-            EnsureComp<FadingTimedDespawnComponent>(ent).Lifetime = 0f;
+            // Reserve start: Trauma heretic
+            _touchSpell.InvokeTouchSpell(args.Used, args.User);
+            EnsureComp<FadingTimedDespawnComponent>(ent, out var fade);
+            fade.Lifetime = 0f;
+            fade.FadeOutTime = 1f;
+            Dirty(ent.Owner, fade);
+            // Reserve end
             if (Exists(ent.Comp.LinkedRune))
-                EnsureComp<FadingTimedDespawnComponent>(ent.Comp.LinkedRune.Value).Lifetime = 0f;
+            {
+                // Reserve start: Trauma fade despawn
+                EnsureComp<FadingTimedDespawnComponent>(ent.Comp.LinkedRune.Value, out var linkedFade);
+                linkedFade.Lifetime = 0f;
+                linkedFade.FadeOutTime = 1f;
+                Dirty(ent.Comp.LinkedRune.Value, linkedFade);
+                // Reserve end
+            }
             args.Handled = true;
             return;
         }
@@ -62,9 +84,14 @@ public sealed class CosmicRunesSystem : EntitySystem
             _useDelay.IsDelayed((args.Used, useDelay)))
             return;
 
-        _useDelay.TryResetDelay(args.Used, false, useDelay);
+        _useDelay.TryResetDelay((args.Used, useDelay), false); // Reserve: Trauma heretic
         _audio.PlayPredicted(bible.HealSoundPath, Transform(ent).Coordinates, args.User);
-        EnsureComp<FadingTimedDespawnComponent>(ent).Lifetime = 0f;
+        // Reserve start: Trauma fade despawn
+        EnsureComp<FadingTimedDespawnComponent>(ent, out var bibleFade);
+        bibleFade.Lifetime = 0f;
+        bibleFade.FadeOutTime = 1f;
+        Dirty(ent.Owner, bibleFade);
+        // Reserve end
         args.Handled = true;
     }
 
@@ -101,13 +128,13 @@ public sealed class CosmicRunesSystem : EntitySystem
 
         if (HasComp<StarMarkComponent>(user))
         {
-            _popup.PopupClient(Loc.GetString("heretic-cosmic-rune-fail-star-mark"), user, user);
+            _popup.PopupEntity(Loc.GetString("heretic-cosmic-rune-fail-star-mark"), user, user); // Reserve: Trauma heretic
             return false;
         }
 
         if (!_transform.InRange(ent.Owner, user, ent.Comp.Range))
         {
-            _popup.PopupClient(Loc.GetString("heretic-cosmic-rune-fail-range"), user, user);
+            _popup.PopupEntity(Loc.GetString("heretic-cosmic-rune-fail-range"), user, user); // Reserve: Trauma heretic
             return false;
         }
 
@@ -132,31 +159,37 @@ public sealed class CosmicRunesSystem : EntitySystem
             SpawnAttachedTo(ent.Comp.Effect, ent.Comp.LinkedRune.Value.ToCoordinates());
         }
 
-        var toTeleport = _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Range, LookupFlags.Dynamic)
-            .Where(HasComp<StarMarkComponent>)
-            .ToHashSet();
-        toTeleport.Add(user);
+        // Reserve start: Trauma heretic
+        var coords = Transform(ent).Coordinates;
+        _teleporting.Clear();
+        _lookup.GetEntitiesInRange(coords, ent.Comp.Range, _teleporting, LookupFlags.Dynamic);
+        _teleporting.Add((user, default!)); // also teleport the user
         EntityUid? pulling = null;
-        GrabStage? grabStageOverride = null;
+        // Reserve end
         PullerComponent? puller = null;
 
         var isUserCosmosHeretic = HasComp<StarGazerComponent>(user) || HasComp<CosmosPassiveComponent>(user);
 
-        if (isUserCosmosHeretic && TryComp(user, out puller) && puller.Pulling != null)
+        if (isUserCosmosHeretic && TryComp(user, out puller) && puller.Pulling is { } pulled) // Reserve: Trauma heretic
         {
-            pulling = puller.Pulling.Value;
-            toTeleport.Add(pulling.Value);
+            // Reserve start: Trauma heretic
+            pulling = pulled;
+            _teleporting.Add((pulled, default!));
+            // Reserve end
         }
 
-        foreach (var entity in toTeleport)
+        foreach (var entity in _teleporting) // Reserve: Trauma heretic
         {
-            _pulling.StopAllPulls(entity);
-            _transform.SetCoordinates(entity, xform.Coordinates);
-            _starMark.TryApplyStarMark(entity);
+            // Reserve start: Trauma heretic
+            var uid = entity.Owner;
+            _ability.TeleportEntity(uid, xform.Coordinates, source: user);
+            _starMark.TryApplyStarMark(uid);
+            // Reserve end
         }
 
+        // re-pull if user is cosmos path, teleport breaks pulls // Reserve: Trauma heretic
         if (pulling != null)
-            _pulling.TryStartPull(user, pulling.Value, puller, null, grabStageOverride, force: true);
+            _pulling.TryStartPull(user, pulling.Value, puller, force: true); // Reserve: Trauma heretic
 
         return true;
     }

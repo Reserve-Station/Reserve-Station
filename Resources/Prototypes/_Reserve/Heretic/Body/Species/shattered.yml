@@ -1,0 +1,284 @@
+﻿- type: body
+  id: Shattered
+  name: "shattered"
+  root: chest
+  slots:
+    head:
+      part: HeadShattered
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+    chest:
+      part: ChestShattered
+      connections:
+      - right arm
+      - left arm
+      - head
+      - groin
+    groin:
+      part: GroinShattered
+      connections:
+      - right leg
+      - left leg
+    right arm:
+      part: RightArmShattered
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmShattered
+      connections:
+      - left hand
+    right hand:
+      part: RightHandShattered
+    left hand:
+      part: LeftHandShattered
+    right leg:
+      part: RightLegShattered
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegShattered
+      connections:
+      - left foot
+    right foot:
+      part: RightFootShattered
+    left foot:
+      part: LeftFootShattered
+
+- type: entity
+  abstract: true
+  parent: BasePartInorganic
+  id: PartShatteredBase
+  name: shattered body part
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+  - type: BodyPart
+    species: Shattered
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#000000"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+  - type: Nerve
+  - type: Boneless
+    bonePenalty: 1
+
+- type: entity
+  parent: [ PartShatteredBase, BaseChestInorganic ]
+  id: ChestShattered
+  name: shattered torso
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: torso
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: torso
+  - type: Woundable
+    integrity: 600
+    integrityCap: 600
+    thresholds:
+      Minor: 270
+      Moderate: 180
+      Severe: 90
+      Critical: 45
+      Mangled: 0
+
+- type: entity
+  parent: [ PartShatteredBase, BaseGroinInorganic ]
+  id: GroinShattered
+  name: shattered groin
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: torso
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: torso
+
+- type: entity
+  parent: [ PartShatteredBase, BaseHead ]
+  id: HeadShattered
+  name: shattered head
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: head
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: head
+  - type: Input
+    context: "human"
+  - type: Examiner
+  - type: DoAfter
+  - type: MobState
+    allowedStates:
+    - Alive
+
+- type: entity
+  parent: [ PartShatteredBase, BaseLeftArm ]
+  id: LeftArmShattered
+  name: shattered left arm
+
+- type: entity
+  parent: [ PartShatteredBase, BaseRightArm ]
+  id: RightArmShattered
+  name: shattered right arm
+
+- type: entity
+  parent: [ PartShatteredBase, BaseLeftHand ]
+  id: LeftHandShattered
+  name: shattered left hand
+
+- type: entity
+  parent: [ PartShatteredBase, BaseRightHand ]
+  id: RightHandShattered
+  name: shattered right hand
+
+- type: entity
+  parent: [ PartShatteredBase, BaseLeftLeg ]
+  id: LeftLegShattered
+  name: shattered left leg
+
+- type: entity
+  parent: [ PartShatteredBase, BaseRightLeg ]
+  id: RightLegShattered
+  name: shattered right leg
+
+- type: entity
+  parent: [ PartShatteredBase, BaseLeftFoot ]
+  id: LeftFootShattered
+  name: shattered left foot
+
+- type: entity
+  parent: [ PartShatteredBase, BaseRightFoot ]
+  id: RightFootShattered
+  name: shattered right foot
+
+- type: entity
+  id: AppearanceShattered
+  parent: BaseSpeciesDummy
+  name: Shattered appearance
+  components:
+  - type: HumanoidAppearance
+    species: Shattered
+  - type: Body
+    prototype: Shattered
+
+- type: entity
+  save: false
+  name: Urist McShattered
+  parent:
+  - BaseMobSpecies
+  - MobFlammable
+  id: MobShattered
+  components:
+  - type: HumanoidAppearance
+    species: Shattered
+  - type: Icon
+    sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    state: torso
+  - type: Body
+    prototype: Shattered
+    requiredLegs: 2
+  - type: Damageable
+    damageContainer: Biological
+  - type: PressureImmunity
+  - type: NightVision
+    color: white
+    activateSound: null
+    deactivateSound: null
+    drawOverlay: false
+    toggleAction: null
+  - type: Tag
+    tags:
+    - CanPilot
+    - FootstepSound
+    - DoorBumpOpener
+  - type: MeleeWeapon
+    soundHit:
+      collection: GlassBreak
+    animation: WeaponArcSmash
+    damage:
+      types:
+        Slash: 8
+        Piercing: 7
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      types:
+        Blunt: -2
+        Slash: -2
+        Piercing: -2
+        Heat: -2
+        Cold: -2
+        Shock: -2
+        Asphyxiation: -2
+        Bloodloss: -2
+        Caustic: -2
+        Poison: -2
+        Radiation: -2
+        Cellular: -2
+        Holy: -2
+  - type: Targeting
+  - type: ZombieImmune
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      250: Critical
+      260: Dead
+  - type: ShatteredRisen
+  - type: StatusIcon
+    bounds: -0.5,-0.5,0.5,0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 220
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          GlassBreak
+    soundTypes:
+      Heat:
+        collection:
+          MeatLaserImpact
+  - type: LanguageKnowledge
+    speaks:
+    - TauCetiBasic
+    understands:
+    - TauCetiBasic
+  - type: Stamina
+    baseCritThreshold: 300
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/Effects/glass_step.ogg
+      params:
+        variation: 0.09
+        volume: -8
+  - type: Insulated
+  - type: FlashImmunity
+    showInExamine: false
+  - type: CollectiveMind
+    defaultChannel: MansusLink
+    channels:
+    - MansusLink
+  - type: NpcFactionMember
+    factions:
+    - Heretic
+  - type: NoSlip

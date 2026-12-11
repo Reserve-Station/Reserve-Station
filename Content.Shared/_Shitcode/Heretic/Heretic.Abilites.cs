@@ -1,13 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Inventory;
 using Content.Shared.Polymorph;
 using Content.Shared.StatusEffect;
+using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
@@ -32,26 +37,26 @@ public sealed partial class HereticActionComponent : Component
 [Serializable, NetSerializable] public sealed partial class EldritchInfluenceDoAfterEvent : SimpleDoAfterEvent
 {
 }
-[Serializable, NetSerializable] public sealed partial class DrawRitualRuneDoAfterEvent : SimpleDoAfterEvent
+[Serializable, NetSerializable] public sealed partial class EldritchPaperDoAfterEvent : SimpleDoAfterEvent; // Reserve: eldritch paper
+// Reserve start: updated DrawRitualRuneDoAfterEvent & HereticMansusLinkDoAfter
+[Serializable, NetSerializable]
+public sealed partial class DrawRitualRuneDoAfterEvent : DoAfterEvent
 {
-    [NonSerialized] public EntityCoordinates Coords;
-    [NonSerialized] public EntityUid RitualRune;
+    public NetCoordinates Coords;
+    public NetEntity RitualRune;
 
-    public DrawRitualRuneDoAfterEvent(EntityUid ritualRune, EntityCoordinates coords)
+    public DrawRitualRuneDoAfterEvent(NetEntity ritualRune, NetCoordinates coords)
     {
         RitualRune = ritualRune;
         Coords = coords;
     }
-}
-[Serializable, NetSerializable] public sealed partial class HereticMansusLinkDoAfter : SimpleDoAfterEvent
-{
-    [NonSerialized] public EntityUid Target;
 
-    public HereticMansusLinkDoAfter(EntityUid target)
-    {
-        Target = target;
-    }
+    public override DoAfterEvent Clone() => new DrawRitualRuneDoAfterEvent(RitualRune, Coords);
 }
+
+[Serializable, NetSerializable]
+public sealed partial class HereticMansusLinkDoAfter : SimpleDoAfterEvent;
+// Reserve end
 
 [Serializable, NetSerializable]
 public sealed partial class EventHereticFleshSurgeryDoAfter : SimpleDoAfterEvent;
@@ -85,10 +90,29 @@ public sealed partial class CheckMagicItemEvent : HandledEntityEventArgs, IInven
 [ByRefEvent]
 public readonly record struct HereticLostFocusEvent;
 
+[ByRefEvent] // Reserve: magic cast attempt event
+public record struct HereticMagicCastAttemptEvent(EntityUid User, EntityUid Action, bool Cancelled = false);
+
 // basic
 public sealed partial class HereticStartupEvent : HereticKnowledgeEvent;
 public sealed partial class EventHereticOpenStore : InstantActionEvent { }
 public sealed partial class EventHereticMansusGrasp : InstantActionEvent { }
+// Reserve start: touch spell & state changed events
+public sealed partial class TouchSpellEvent : InstantActionEvent
+{
+    [DataField(required: true)]
+    public EntProtoId<TouchSpellComponent> TouchSpell;
+
+    [DataField, NonSerialized]
+    public TouchSpellSpecialEvent? SpecialEvent;
+
+    [DataField(required: true)]
+    public EntityWhitelist TouchSpellWhitelist;
+}
+
+[ByRefEvent]
+public readonly record struct HereticStateChangedEvent(EntityUid Mind, bool IsDead, bool Temporary);
+// Reserve end
 public sealed partial class EventHereticLivingHeart : InstantActionEvent { } // opens ui
 
 [ByRefEvent]
@@ -104,10 +128,13 @@ public sealed partial class EventHereticCloak : InstantActionEvent
 }
 
 // living heart
-[Serializable, NetSerializable] public sealed class EventHereticLivingHeartActivate : BoundUserInterfaceMessage // triggers the logic
+// Reserve start: Trauma living heart message
+[Serializable, NetSerializable]
+public sealed class EventHereticLivingHeartActivate(NetEntity target) : BoundUserInterfaceMessage // triggers the logic
 {
-    public NetEntity? Target { get; set; }
+    public NetEntity Target = target;
 }
+// Reserve end
 [Serializable, NetSerializable] public enum HereticLivingHeartKey : byte
 {
     Key
@@ -121,25 +148,36 @@ public sealed partial class EventHereticAshenShift : InstantActionEvent
 {
     [DataField]
     public ProtoId<PolymorphPrototype> Jaunt = "AshJaunt";
+
+    // Reserve start: Trauma ash jaunt fields
+    [DataField]
+    public ProtoId<PolymorphPrototype> JauntEmpowered = "AshJauntLong";
+
+    [DataField]
+    public EntProtoId Effect = "PolymorphAshJauntAnimation";
+    // Reserve end
 }
 
 public sealed partial class EventHereticVolcanoBlast : InstantActionEvent
 {
     [DataField]
     public float Radius = 5;
+
+    [DataField] // Reserve: fire blasted status effect
+    public EntProtoId StatusEffect = "StatusEffectFireBlasted";
 }
 
 public sealed partial class EventHereticNightwatcherRebirth : InstantActionEvent
 {
     [DataField]
-    public float Range = 7f;
+    public float Range = 14f; // Reserve: 7f -> 14f
 
     [DataField]
     public DamageSpecifier Damage = new()
     {
         DamageDict =
         {
-            { "Heat", 20 },
+            { "Heat", 30 }, // Reserve: 20 -> 30
         },
     };
 
@@ -151,9 +189,21 @@ public sealed partial class EventHereticNightwatcherRebirth : InstantActionEvent
 
     [DataField]
     public float HealAmount = -10f;
+
+    // Reserve start: nightwatcher effect & empowered multiplier
+    [DataField]
+    public EntProtoId Effect = "NightwatcherEffect";
+
+    [DataField]
+    public float EmpoweredMultiplier = 1.5f;
+    // Reserve end
 }
 public sealed partial class EventHereticFlames : InstantActionEvent { }
-public sealed partial class EventHereticCascade : InstantActionEvent { }
+public sealed partial class EventHereticCascade : InstantActionEvent
+{
+    [DataField] // Reserve: cascade entity proto
+    public EntProtoId CascadeEnt = "HereticCascade";
+}
 
 // flesh
 public sealed partial class EventHereticFleshSurgery : InstantActionEvent, ITouchSpellEvent
@@ -202,10 +252,13 @@ public sealed partial class HereticVoidPullEvent : InstantActionEvent
     };
 
     [DataField]
-    public TimeSpan KnockDownTime = TimeSpan.FromSeconds(3);
+    public bool DropItems; // Reserve: void pull drop items
 
     [DataField]
-    public float Radius = 3f;
+    public TimeSpan KnockDownTime = TimeSpan.FromSeconds(4); // Reserve: 3 -> 4
+
+    [DataField]
+    public float Radius = 2f; // Reserve: 3f -> 2f
 
     [DataField]
     public EntProtoId InEffect = "EffectVoidBlinkIn";
@@ -225,17 +278,68 @@ public sealed partial class HereticVoidConduitEvent : InstantActionEvent
 
 // blade (+ upgrades)
 public sealed partial class HereticDanceOfTheBrandEvent : HereticKnowledgeEvent;
+// Reserve start: Trauma realignment and blade path abilities
 public sealed partial class EventHereticRealignment : InstantActionEvent
 {
     [DataField]
-    public float StaminaRegenRate = -9f; // Same value as default stamina consumption for non humans.
+    public float StaminaRegenRate = -9f;
 
     [DataField]
     public string StaminaRegenKey = "Realignment";
+
+    [DataField]
+    public EntProtoId RealignmentStatus = "RealignmentStatusEffect";
+
+    [DataField]
+    public List<EntProtoId> RemovedEffects = new();
+
+    [DataField]
+    public TimeSpan EffectTime = TimeSpan.FromSeconds(10);
 }
 
+public sealed partial class EventHereticSacraments : InstantActionEvent
+{
+    [DataField]
+    public TimeSpan Time = TimeSpan.FromSeconds(6.7);
+
+    [DataField]
+    public EntProtoId Status = "SacramentsOfPowerStatusEffect";
+}
+
+public sealed partial class EventHereticFuriousSteel : InstantActionEvent
+{
+    [DataField]
+    public EntProtoId StatusEffect = "FuriousSteelStatusEffect";
+
+    [DataField]
+    public TimeSpan StatusDuration = TimeSpan.FromSeconds(2);
+}
+
+public sealed partial class EventHereticDomainExpansion : InstantActionEvent
+{
+    [DataField]
+    public int TileRadius = 9;
+
+    [DataField]
+    public int MinRadius = 3;
+
+    [DataField]
+    public ProtoId<Content.Shared.Maps.ContentTileDefinition> TileReplacement = "PlatingRoseStone";
+
+    [DataField]
+    public EntProtoId<BladeArenaComponent> Arena = "HereticArena";
+}
+
+public sealed partial class HereticBladePassiveRiposteEvent : HereticKnowledgeEvent
+{
+    [DataField(required: true)]
+    public float Cooldown;
+
+    [DataField]
+    public string RiposteDataId = "HereticBlade";
+}
+// Reserve end
 public sealed partial class HereticChampionStanceEvent : HereticKnowledgeEvent;
-public sealed partial class EventHereticFuriousSteel : InstantActionEvent { }
 
 // lock
 public sealed partial class EventHereticBulglarFinesse : InstantActionEvent { }
@@ -373,7 +477,12 @@ public sealed partial class EventHereticCosmosPassive : HereticKnowledgeEvent;
 // side
 public sealed partial class EventHereticIceSpear : InstantActionEvent;
 
-public sealed partial class EventHereticCleave : WorldTargetActionEvent
+// Reserve start: Trauma side abilities
+public sealed partial class ToggleAbyssalMaskEvent : InstantActionEvent;
+
+public sealed partial class RecallItemEvent : InstantActionEvent;
+
+public sealed partial class EventHereticCleave : EntityTargetActionEvent
 {
     [DataField]
     public float Range = 1f;
@@ -383,13 +492,15 @@ public sealed partial class EventHereticCleave : WorldTargetActionEvent
     {
         DamageDict =
         {
-            {"Heat", 20f},
-            {"Bloodloss", 10f},
+            { "Blunt", 5f },
+            { "Slash", 5f },
+            { "Piercing", 5f },
+            { "Bloodloss", 5f },
         },
     };
 
     [DataField]
-    public FixedPoint2 BloodModifyAmount = -50f;
+    public FixedPoint2 BloodModifyAmount = 50f;
 
     [DataField]
     public EntProtoId Effect = "EffectCleave";
@@ -397,6 +508,40 @@ public sealed partial class EventHereticCleave : WorldTargetActionEvent
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Goobstation/Heretic/blood3.ogg");
 }
+
+public sealed partial class EventHereticSpacePhase : InstantActionEvent
+{
+    [DataField]
+    public ProtoId<PolymorphPrototype> Polymorph = "SpaceJaunt";
+
+    [DataField]
+    public EntProtoId Effect = "EffectSpaceExplosion";
+}
+
+public sealed partial class EventMirrorJaunt : InstantActionEvent
+{
+    [DataField]
+    public ProtoId<PolymorphPrototype> Polymorph = "MirrorJaunt";
+
+    [DataField]
+    public EntProtoId ActionProto = "ActionMirrorJaunt";
+
+    [DataField]
+    public float LookupRange = 1f;
+}
+
+public sealed partial class EventEmp : InstantActionEvent
+{
+    [DataField]
+    public float Range = 5f;
+
+    [DataField]
+    public float EnergyConsumption = 50000f;
+
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(20f);
+}
+// Reserve end
 
 public sealed partial class EventHereticRustCharge : WorldTargetActionEvent
 {
@@ -432,16 +577,18 @@ public abstract partial class InstantWorldTargetActionEvent : WorldTargetActionE
 {
 }
 
+// Reserve start: Trauma laser beam endpoint event
 [Serializable, NetSerializable]
-public sealed class LaserBeamEndpointPositionEvent(NetEntity uid, MapCoordinates coords) : EntityEventArgs
+public sealed class LaserBeamEndpointPositionEvent(NetCoordinates coords, bool shouldFire) : EntityEventArgs
 {
-    public NetEntity Uid = uid;
+    public NetCoordinates Coordinates = coords;
 
-    public MapCoordinates Coordinates = coords;
+    public bool ShouldFire = shouldFire;
 }
+// Reserve end
 
-[ImplicitDataDefinitionForInheritors]
-public abstract partial class HereticKnowledgeEvent : EntityEventArgs
+[Virtual, DataDefinition, ImplicitDataDefinitionForInheritors] // Reserve: Trauma heretic
+public partial class HereticKnowledgeEvent : EntityEventArgs
 {
     public EntityUid Heretic;
 
@@ -449,4 +596,7 @@ public abstract partial class HereticKnowledgeEvent : EntityEventArgs
 
     [DataField]
     public ComponentRegistry AddedComponents = new();
+
+    [DataField] // Reserve: status effects on knowledge event
+    public List<EntProtoId> StatusEffects = new();
 }

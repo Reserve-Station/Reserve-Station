@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
 using Content.Shared.CCVar;
@@ -401,6 +402,11 @@ public abstract partial class SharedStaminaSystem : EntitySystem
             else
                 _adminLogger.Add(LogType.Stamina, $"{ToPrettyString(uid):target} took {value} stamina damage");
         }
+
+        // Reserve start: took stamina damage event
+        var tookEv = new TookStaminaDamageEvent(uid, source, value);
+        RaiseLocalEvent(uid, ref tookEv);
+        // Reserve end
 
         if (visual)
         {

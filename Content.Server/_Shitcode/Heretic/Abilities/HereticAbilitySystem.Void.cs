@@ -1,30 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Atmos.Components;
-using Content.Server.Heretic.Components.PathSpecific;
-using Content.Server.Magic;
-using Content.Shared.Heretic;
-using Content.Shared.Movement.Components;
-using Content.Shared.Slippery;
-using Robust.Shared.Physics.Components;
-using Content.Goobstation.Common.Atmos;
-using Content.Goobstation.Common.Temperature.Components;
 using Content.Goobstation.Common.Religion;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.Heretic;
 using Content.Server.Polymorph.Components;
-using Content.Shared._Shitcode.Heretic.Components;
-using Content.Shared.Atmos.Components;
-using Content.Shared.Coordinates;
-using Content.Shared.Movement.Events;
-using Content.Shared.Physics.Controllers;
 using Content.Shared.Polymorph;
-using Content.Shared.Stunnable;
-using Robust.Shared.Physics;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Void;
+using Content.Shared._Reserve.Heretic.Events;
+
 using Robust.Shared.Prototypes;
+using Content.Shared._Shitcode.Heretic.Components;
 
 namespace Content.Server.Heretic.Abilities;
 
 public sealed partial class HereticAbilitySystem
 {
+/* Reserve: removed
     private static readonly EntProtoId<VoidAscensionAuraComponent> VoidAuraId = "VoidAscensionAura";
 
     protected override void SubscribeVoid()
@@ -38,6 +37,8 @@ public sealed partial class HereticAbilitySystem
         SubscribeLocalEvent<VoidPrisonComponent, PolymorphedEvent>(OnPrisonRevert);
     }
 
+*/
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnPrisonRevert(Entity<VoidPrisonComponent> ent, ref PolymorphedEvent args)
     {
         if (!args.IsRevert)
@@ -47,6 +48,7 @@ public sealed partial class HereticAbilitySystem
         Voidcurse.DoCurse(args.NewEntity);
     }
 
+/* Reserve: removed
     private void OnAscensionVoid(HereticAscensionVoidEvent args)
     {
         if (!args.Negative)
@@ -62,6 +64,8 @@ public sealed partial class HereticAbilitySystem
         }
     }
 
+*/
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnVoidPrison(HereticVoidPrisonEvent args)
     {
         var target = args.Target;
@@ -75,7 +79,10 @@ public sealed partial class HereticAbilitySystem
         args.Handled = true;
 
         var ev = new BeforeCastTouchSpellEvent(target);
+/* Reserve: removed
         RaiseLocalEvent(target, ev, true);
+*/
+        RaiseLocalEvent(target, ev, true); // Reserve: Trauma heretic
         if (ev.Cancelled)
             return;
 

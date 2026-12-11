@@ -2,6 +2,12 @@
 
 using Content.Goobstation.Maths.FixedPoint;
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Chemistry.Reagent;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -12,9 +18,9 @@ public sealed partial class EntropicPlumeComponent : Component
     public float Duration = 10f;
 
     [DataField]
-    public Dictionary<string, FixedPoint2> Reagents = new()
+    public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> Reagents = new() // Reserve: Trauma heretic
     {
-        { "Mold", 5f },
+        { "EldritchRust", 5f }, // Reserve: Trauma heretic
     };
 
     [DataField]

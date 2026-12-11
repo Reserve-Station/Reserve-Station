@@ -5,6 +5,10 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -33,7 +37,11 @@ public sealed partial class RiposteData(
     BaseRiposteCheckEvent? canRiposteEvent)
 {
     // Default values for blade heretic
-    public RiposteData() : this(20f,
+    // Reserve start: Trauma heretic
+    public RiposteData() : this(20f) { }
+
+    public RiposteData(float cooldown) : this(cooldown,
+    // Reserve end
         true,
         new() { Tags = new() { "HereticBlade", }, },
         true,

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -14,15 +15,27 @@ using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Physics.Events;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Rust;
+using Content.Shared.Heretic;
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedRustChargeSystem : EntitySystem
+public abstract partial class SharedRustChargeSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private TagSystem _tag = default!;
+    // Reserve end
 
     public override void Initialize()
     {
@@ -34,22 +47,29 @@ public abstract class SharedRustChargeSystem : EntitySystem
         SubscribeLocalEvent<RustChargeComponent, StopThrowEvent>(OnStopThrow);
         SubscribeLocalEvent<RustChargeComponent, DownAttemptEvent>(OnDownAttempt);
         SubscribeLocalEvent<RustChargeComponent, InteractionAttemptEvent>(OnInteractAttempt);
-        SubscribeLocalEvent<RustChargeComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeRustChargeStatusEffect);
+        SubscribeLocalEvent<RustChargeComponent, KnockDownAttemptEvent>(OnKnockDownAttempt); // Reserve: Trauma heretic
         SubscribeLocalEvent<RustChargeComponent, ComponentShutdown>(OnRustChargeShutdown);
+        // Reserve start: Trauma heretic
+        SubscribeLocalEvent<RustChargeComponent, HereticMagicCastAttemptEvent>(OnMagicAttempt);
+    }
+
+    private void OnMagicAttempt(Entity<RustChargeComponent> ent, ref HereticMagicCastAttemptEvent args)
+    {
+        args.Cancelled = true;
+        // Reserve end
     }
 
     private void OnRustChargeShutdown(Entity<RustChargeComponent> ent, ref ComponentShutdown args)
     {
-        if (TerminatingOrDeleted(ent))
+        if (TerminatingOrDeleted(ent) || ent.Comp.HadAoeRust) // Reserve: Trauma heretic
             return;
 
         RemCompDeferred<RustObjectsInRadiusComponent>(ent);
     }
 
-    private void OnBeforeRustChargeStatusEffect(Entity<RustChargeComponent> ent, ref BeforeOldStatusEffectAddedEvent args)
+    private void OnKnockDownAttempt(Entity<RustChargeComponent> ent, ref KnockDownAttemptEvent args) // Reserve: Trauma heretic
     {
-        if (args.EffectKey == "KnockedDown")
-            args.Cancelled = true;
+        args.Cancelled = true; // Reserve: Trauma heretic
     }
 
     private void OnInteractAttempt(Entity<RustChargeComponent> ent, ref InteractionAttemptEvent args)
@@ -104,12 +124,14 @@ public abstract class SharedRustChargeSystem : EntitySystem
         // Damage mobs
         if (HasComp<MobStateComponent>(other))
         {
-            _stun.KnockdownOrStun(other, ent.Comp.KnockdownTime, true);
+            _stun.KnockdownOrStun(other, ent.Comp.KnockdownTime); // Reserve: Trauma heretic
 
-            _damageable.ChangeDamage(other,
+            _damageable.TryChangeDamage((other, damageable), // Reserve: Trauma heretic
                 ent.Comp.Damage,
+                /* Reserve: removed
                 false,
                 true,
+                */
                 targetPart: TargetBodyPart.Chest);
 
             return;

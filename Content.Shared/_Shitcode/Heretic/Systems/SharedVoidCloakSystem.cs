@@ -8,26 +8,32 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Temperature;
 using Robust.Shared.Network;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Events;
+using Content.Shared.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Side;
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Shared._Goobstation.Heretic.Systems;
 
-public abstract class SharedVoidCloakSystem : EntitySystem
+public abstract partial class SharedVoidCloakSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private ClothingSystem _clothing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    // Reserve end
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<VoidCloakHoodComponent, EntParentChangedMessage>(OnEntParentChanged);
-        SubscribeLocalEvent<VoidCloakHoodComponent, EntityTerminatingEvent>(OnTerminating);
-
-        SubscribeLocalEvent<VoidCloakComponent, InventoryRelayedEvent<CheckMagicItemEvent>>(OnCheckMagicItem);
-        SubscribeLocalEvent<VoidCloakComponent, InventoryRelayedEvent<ModifyChangedTemperatureEvent>>(OnTemperatureModify);
-    }
-
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
     private void OnTemperatureModify(Entity<VoidCloakComponent> ent, ref InventoryRelayedEvent<ModifyChangedTemperatureEvent> args)
     {
         if (ent.Comp.Transparent || args.Args.TemperatureDelta > 0f)
@@ -35,13 +41,16 @@ public abstract class SharedVoidCloakSystem : EntitySystem
 
         args.Args.TemperatureDelta = 0f;
     }
+    // Reserve end
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnCheckMagicItem(Entity<VoidCloakComponent> ent, ref InventoryRelayedEvent<CheckMagicItemEvent> args)
     {
         if (!ent.Comp.Transparent)
             args.Args.Handled = true;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnTerminating(Entity<VoidCloakHoodComponent> ent, ref EntityTerminatingEvent args)
     {
         if (!TryComp(ent, out AttachedClothingComponent? attached))
@@ -56,6 +65,7 @@ public abstract class SharedVoidCloakSystem : EntitySystem
         MakeCloakVisible(attached.AttachedUid, comp);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnEntParentChanged(Entity<VoidCloakHoodComponent> ent, ref EntParentChangedMessage args)
     {
         if (!TryComp(ent, out AttachedClothingComponent? attached))
@@ -79,10 +89,16 @@ public abstract class SharedVoidCloakSystem : EntitySystem
         _clothing.SetEquippedPrefix(cloak, "transparent-");
         _appearance.SetData(cloak, VoidCloakVisuals.Transparent, true);
 
+        /* Reserve: removed
         if (_net.IsClient)
             return;
 
+        */
         EnsureComp<StripMenuInvisibleComponent>(cloak);
+        // Reserve start: Trauma heretic
+        UpdateUnholy(cloak, false);
+        RemCompDeferred<HereticMagicItemComponent>(cloak);
+        // Reserve end
         UpdatePressureProtection(cloak, false);
     }
 
@@ -92,14 +108,26 @@ public abstract class SharedVoidCloakSystem : EntitySystem
         _clothing.SetEquippedPrefix(cloak, null);
         _appearance.SetData(cloak, VoidCloakVisuals.Transparent, false);
 
+        /* Reserve: removed
         if (_net.IsClient)
             return;
 
+        */
         RemCompDeferred<StripMenuInvisibleComponent>(cloak);
+        // Reserve start: Trauma heretic
+        UpdateUnholy(cloak, true);
+        EnsureComp<HereticMagicItemComponent>(cloak);
+        // Reserve end
         UpdatePressureProtection(cloak, true);
     }
 
     protected virtual void UpdatePressureProtection(EntityUid cloak, bool enabled)
     {
     }
+
+    // Reserve start: virtual unholy toggle for server UnholyItemComponent
+    protected virtual void UpdateUnholy(EntityUid cloak, bool unholy)
+    {
+    }
+    // Reserve end
 }

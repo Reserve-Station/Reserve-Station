@@ -9,43 +9,69 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Client._Shitcode.Heretic.UI;
+using Content.Client.UserInterface.Controls;
 using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared.Heretic.Prototypes;
+using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Polymorph;
-using Robust.Client.Graphics;
-using Robust.Client.Input;
+using JetBrains.Annotations;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class HereticShapeshiftBoundUserInterface : BoundUserInterface
+// Reserve start: use SimpleRadialMenu
+[UsedImplicitly]
+public sealed partial class HereticShapeshiftBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!;
+    [Dependency] private readonly IPlayerManager _player = default!;
 
-    private HereticShapeshiftRadialMenu? _hereticRitualMenu;
-
-    public HereticShapeshiftBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-        IoCManager.InjectDependencies(this);
-    }
+    private SimpleRadialMenu? _menu;
 
     protected override void Open()
     {
         base.Open();
 
-        _hereticRitualMenu = this.CreateWindow<HereticShapeshiftRadialMenu>();
-        _hereticRitualMenu.SetEntity(Owner);
-        _hereticRitualMenu.SendHereticShapeshiftMessageAction += SendHereticRitualMessage;
+        if (_player.LocalEntity is not { } player)
+            return;
 
-        var vpSize = _displayManager.ScreenSize;
-        _hereticRitualMenu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / vpSize);
+        if (!EntMan.TryGetComponent(Owner, out ShapeshiftActionComponent? shapeshift))
+            return;
+
+        _menu = this.CreateWindow<SimpleRadialMenu>();
+        _menu.Track(player);
+        var buttonModels = ConvertToButtons(shapeshift.Polymorphs);
+        _menu.SetButtons(buttonModels);
+
+        _menu.Open();
     }
 
-    private void SendHereticRitualMessage(ProtoId<PolymorphPrototype> protoId)
+    private IEnumerable<RadialMenuActionOption<ProtoId<PolymorphPrototype>>> ConvertToButtons(
+        IReadOnlyList<ProtoId<PolymorphPrototype>> protos)
+    {
+        var models = new RadialMenuActionOption<ProtoId<PolymorphPrototype>>[protos.Count];
+        for (var i = 0; i < protos.Count; i++)
+        {
+            var protoId = protos[i];
+            var proto = _proto.Index(protoId);
+
+            if (proto.Configuration.Entity is not { } entity)
+                throw new ArgumentException($"Expected {proto.ID} configuration Entity to not be null");
+
+            models[i] = new RadialMenuActionOption<ProtoId<PolymorphPrototype>>(HandleRadialMenuClick, protoId)
+            {
+                IconSpecifier = new RadialMenuEntityPrototypeIconSpecifier(entity),
+                ToolTip = _proto.Index(entity).Name,
+            };
+        }
+
+        return models;
+    }
+
+    private void HandleRadialMenuClick(ProtoId<PolymorphPrototype> protoId)
     {
         SendMessage(new HereticShapeshiftMessage(protoId));
     }
 }
+// Reserve end

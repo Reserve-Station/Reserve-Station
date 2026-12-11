@@ -1,12 +1,14 @@
 using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Heretic;
 using Content.Shared.Mobs.Components;
@@ -23,30 +25,44 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Tag;
+using Content.Shared.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedStarMarkSystem : EntitySystem
+public abstract partial class SharedStarMarkSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedBroadphaseSystem _broadphase = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private SharedStaminaSystem _stam = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedBroadphaseSystem _broadphase = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private TagSystem _tag = default!;
+
+    [Dependency] private EntityQuery<CosmicFieldComponent> _fieldQuery = default!;
+    // Reserve end
 
     public static readonly EntProtoId StarMarkStatusEffect = "StatusEffectStarMark";
     public static readonly EntProtoId CosmicField = "WallFieldCosmic";
 
-    private const float CosmosPassiveStaminaHealInterval = 1f;
-    private float _accumulator;
+    private HashSet<Entity<CosmicFieldComponent>> _fields = new(); // Reserve: Trauma heretic
 
     public override void Initialize()
     {
@@ -98,6 +114,30 @@ public abstract class SharedStarMarkSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // Reserve start: Trauma heretic
+        var curTime = _timing.CurTime;
+
+        var query2 =
+            EntityQueryEnumerator<CosmosPassiveComponent, SpeedModifiedByContactComponent, StaminaComponent,
+                PhysicsComponent>();
+        while (query2.MoveNext(out var uid, out var passive, out _, out var stam, out var phys))
+        {
+            if (curTime < passive.NextUpdate)
+                continue;
+
+            passive.NextUpdate = curTime + passive.UpdateDelay;
+            Dirty(uid, passive);
+
+            if (stam.StaminaDamage <= 0f)
+                continue;
+
+            if (!_physics.GetContactingEntities(uid, phys).Any(_fieldQuery.HasComp))
+                continue;
+
+            _stam.TryTakeStamina(uid, passive.StaminaHeal, stam);
+        }
+
+        // Reserve end
         if (_net.IsClient)
             return;
 
@@ -111,36 +151,18 @@ public abstract class SharedStarMarkSystem : EntitySystem
                 continue;
 
             trail.NextCosmicFieldTime = _timing.CurTime + trail.CosmicFieldPeriod;
-            SpawnCosmicField(xform.Coordinates, trail.Strength, trail.CosmicFieldLifetime);
-        }
-
-        _accumulator += frameTime;
-
-        if (_accumulator < CosmosPassiveStaminaHealInterval)
-            return;
-
-        _accumulator = 0f;
-
-        var cosmicFieldQuery = GetEntityQuery<CosmicFieldComponent>();
-
-        var query2 = EntityQueryEnumerator<CosmosPassiveComponent, SpeedModifiedByContactComponent, StaminaComponent, PhysicsComponent>();
-        while (query2.MoveNext(out var uid, out var passive, out _, out var stam, out var phys))
-        {
-            if (!_physics.GetContactingEntities(uid, phys).Any(cosmicFieldQuery.HasComp))
-                continue;
-
-            _stam.TryTakeStamina(uid, passive.StaminaHeal, stam);
+            SpawnCosmicField(xform.Coordinates, trail.Strength, trail.CosmicFieldLifetime, predicted: false); // Reserve: Trauma heretic
         }
     }
 
     private void OnStartCollide(Entity<CosmicFieldComponent> ent, ref StartCollideEvent args)
     {
-        if (args.OurFixture.Hard || ent.Comp.Strength < 7)
+        if (args.OurFixture.Hard || ent.Comp.Strength < 2) // Reserve: Trauma heretic
             return;
 
         var other = args.OtherEntity;
 
-        if (!TryComp(other, out ActiveTimerTriggerComponent? trigger))
+        if (_tag.HasTag(other, ent.Comp.IgnoredTag) || !TryComp(other, out ActiveTimerTriggerComponent? trigger)) // Reserve: Trauma heretic
             return;
 
         // Defuse bombs
@@ -160,7 +182,7 @@ public abstract class SharedStarMarkSystem : EntitySystem
                                      pullable.Puller is { } puller &&
                                      (HasComp<StarGazerComponent>(puller) ||
                                       _heretic.TryGetHereticComponent(puller, out var heretic, out _) &&
-                                      heretic.CurrentPath == "Cosmos")))
+                                      heretic.CurrentPath == HereticPath.Cosmos))) // Reserve: Trauma heretic
             args.Cancelled = true;
     }
 
@@ -170,8 +192,14 @@ public abstract class SharedStarMarkSystem : EntitySystem
         int end,
         int centerSkipRadius,
         int strength,
-        float lifetime = 30f)
+        // Reserve start: Trauma heretic
+        float lifetime = 30f,
+        bool predicted = true)
     {
+        if (!predicted && _net.IsClient)
+            return;
+
+        // Reserve end
         if (start > end)
             return;
 
@@ -183,12 +211,22 @@ public abstract class SharedStarMarkSystem : EntitySystem
             if (centerSkipRadius > 0 && Math.Abs(i) < centerSkipRadius)
                 continue;
 
-            SpawnCosmicField(coords.Offset(new Vector2i(x * i, y * i)), strength, lifetime);
+            // Reserve start: Trauma heretic
+            SpawnCosmicField(coords.Offset(new Vector2i(x * i, y * i)), strength, lifetime, predicted);
         }
     }
 
-    public void SpawnCosmicFields(EntityCoordinates coords, int range, int strength, float lifetime = 30f)
+    public void SpawnCosmicFields(EntityCoordinates coords,
+        int range,
+        int strength,
+        bool hollow = false,
+        float lifetime = 30f,
+        bool predicted = true)
     {
+        if (!predicted && _net.IsClient)
+            return;
+
+            // Reserve end
         if (range < 0)
             return;
 
@@ -196,22 +234,32 @@ public abstract class SharedStarMarkSystem : EntitySystem
         {
             for (var x = -range; x <= range; x++)
             {
-                SpawnCosmicField(coords.Offset(new Vector2i(x, y)), strength, lifetime);
+                // Reserve start: Trauma heretic
+                if (hollow && Math.Abs(x) != range && Math.Abs(y) != range)
+                    continue;
+
+                SpawnCosmicField(coords.Offset(new Vector2i(x, y)), strength, lifetime, predicted);
+                // Reserve end
             }
         }
     }
 
-    public void SpawnCosmicField(EntityCoordinates coords, int strength, float lifetime = 30f)
+    // Reserve start: Trauma heretic
+    public void SpawnCosmicField(EntityCoordinates coords, int strength, float lifetime = 30f, bool predicted = true)
     {
-        if (_net.IsClient)
+        if (!predicted && _net.IsClient)
+    // Reserve end
             return;
 
         var spawnCoords = coords.SnapToGrid(EntityManager);
 
-        var lookup = _lookup.GetEntitiesInRange<CosmicFieldComponent>(spawnCoords, 0.1f, LookupFlags.Static);
-        if (lookup.Count > 0)
+        // Reserve start: Trauma heretic
+        _fields.Clear();
+        _lookup.GetEntitiesInRange(spawnCoords, 0.1f, _fields, LookupFlags.Static);
+        if (_fields.Count > 0)
         {
-            foreach (var (lookEnt, comp) in lookup)
+            foreach (var (lookEnt, comp) in _fields)
+        // Reserve end
             {
                 if (comp.Strength < strength)
                     InitializeCosmicField((lookEnt, comp), strength);
@@ -223,7 +271,7 @@ public abstract class SharedStarMarkSystem : EntitySystem
             return;
         }
 
-        var ent = Spawn(CosmicField, spawnCoords);
+        var ent = PredictedSpawnAtPosition(CosmicField, spawnCoords); // Reserve: Trauma heretic
         var xform = Transform(ent);
         _transform.AttachToGridOrMap(ent, xform);
         _transform.AnchorEntity((ent, xform));
@@ -243,18 +291,26 @@ public abstract class SharedStarMarkSystem : EntitySystem
         }
     }
 
-    public bool TryApplyStarMark(Entity<MobStateComponent?> entity)
+    public bool TryApplyStarMark(Entity<MobStateComponent?> entity, TimeSpan? delay = null) // Reserve: Trauma heretic
     {
         if (!Resolve(entity, ref entity.Comp, false) ||
-            _heretic.TryGetHereticComponent(entity, out var heretic, out _) && heretic.CurrentPath == "Cosmos" ||
+            // Reserve start: Trauma heretic
+            _heretic.TryGetHereticComponent(entity.Owner, out var heretic, out _) &&
+            heretic.CurrentPath == HereticPath.Cosmos ||
+            // Reserve end
             HasComp<GhoulComponent>(entity))
             return false;
 
         var ev = new BeforeCastTouchSpellEvent(entity, false);
-        RaiseLocalEvent(entity, ev, true);
+        RaiseLocalEvent(entity, ev, true); // Reserve: Trauma heretic
 
         var result = !ev.Cancelled &&
-                     _status.TryUpdateStatusEffectDuration(entity, StarMarkStatusEffect, TimeSpan.FromSeconds(30));
+                     // Reserve start: Trauma heretic
+                     _status.TryUpdateStatusEffectDuration(entity,
+                         StarMarkStatusEffect,
+                         TimeSpan.FromSeconds(30),
+                         delay);
+                     // Reserve end
 
         if (!result)
             return false;
@@ -268,7 +324,7 @@ public abstract class SharedStarMarkSystem : EntitySystem
         field.Comp.Strength = strength;
         Dirty(field);
 
-        if (strength < 10 || !TryComp(field, out VelocityModifierContactsComponent? modifier))
+        if (strength < 3 || !TryComp(field, out VelocityModifierContactsComponent? modifier)) // Reserve: Trauma heretic
             return;
 
         modifier.IsActive = true;

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -8,5 +13,5 @@ namespace Content.Shared._Shitcode.Heretic.Components;
 public sealed partial class RealignmentComponent : Component
 {
     [DataField]
-    public string StaminaRegenKey = "Realignment";
+    public EntProtoId RealignmentStatus = "RealignmentStatusEffect"; // Reserve: Trauma heretic
 }

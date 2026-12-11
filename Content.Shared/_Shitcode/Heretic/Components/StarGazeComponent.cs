@@ -5,10 +5,12 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent] // Reserve: Trauma heretic
 public sealed partial class StarGazeComponent : Component
 {
     [DataField]
@@ -21,10 +23,10 @@ public sealed partial class StarGazeComponent : Component
     public float ScreamProb = 0.05f;
 
     [DataField]
-    public float MaxThrowLength = 0.05f;
+    public float MaxThrowLength = 0.01f; // Reserve: Trauma heretic
 
     [DataField]
-    public float ThrowSpeed = 5f;
+    public float ThrowSpeed = 1f; // Reserve: Trauma heretic
 
     [DataField]
     public SoundSpecifier ObliterateSound = new SoundPathSpecifier("/Audio/_Goobstation/Wizard/supermatter.ogg");
@@ -33,6 +35,7 @@ public sealed partial class StarGazeComponent : Component
     public EntProtoId AshProto = "Ash";
 
     [DataField]
+    /* Reserve: removed
     public DamageSpecifier Damage = new()
     {
         DamageDict =
@@ -48,7 +51,9 @@ public sealed partial class StarGazeComponent : Component
     public float LaserThickness = 0.9f;
 
     [DataField]
+    */
     public float GravityPullSizeModifier = 2f;
+    /* Reserve: removed
 
     [DataField]
     public Vector2 MinMaxLaserRange = new(4f, 14f);
@@ -91,6 +96,7 @@ public sealed partial class StarGazeComponent : Component
 
     [DataField]
     public bool StartedBlasting;
+    */
 
     [DataField]
     public SpriteSpecifier Beam1 =

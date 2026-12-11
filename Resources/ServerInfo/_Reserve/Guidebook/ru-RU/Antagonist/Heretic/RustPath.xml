@@ -1,0 +1,98 @@
+<Document>
+  # Путь Ржавчины
+
+  Сложность: [color=orange]Средний[/color]
+
+  Путь Ржавчины строится вокруг живучести, скверны и грубого пролома любых преград.
+  Выбирайте этот путь, если любите удерживать позицию и заставлять врагов идти в вашу ловушку.
+
+  ## Плюсы
+
+  - На проржавевшей плитке вы крайне живучи: раны заживают, а оглушения снимаются.
+  - Вы легко разрушаете стены, объекты, мехи, конструкции и шлюзы Хваткой Мансуса.
+  - Мгновенно уничтожаете кремниевых и синтетических членов экипажа Хваткой Мансуса.
+  - Множество способностей контроля, дающих огромное преимущество на вашей территории.
+
+  ## Минусы
+
+  - Крайне заметный стиль игры — о скрытности можно забыть.
+  - Вне проржавевшей плитки вы значительно уязвимее.
+  - Привязка к территории облегчает применение разрушительных средств (например, бомб) против вас.
+  - Высокая защита оплачена сниженной прямой атакующей мощью.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Сказка кузнеца</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Мусор</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт ржавый клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хватка Ржавчины</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка разрушает большинство неживых объектов, а также покрывает ржавчиной плитки и стены.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Метка ржавчины</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку ржавчины, вызывающую у жертвы неудержимую рвоту.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Агрессивное распространение</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Распространяет ржавчину на большую область вокруг вас.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Ржавое сооружение</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Поднимает ржавую стену из любой проржавевшей плитки, отбрасывая язычников прочь.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Энтропийный шлейф</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Выпускает волну ржавчины, ослепляющую, отравляющую и заставляющую поражённых атаковать ближайших не-еретиков. Также распространяет ржавчину.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Токсичный клинок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваш клинок наносит токсичный урон и ускоряет гниение трупов. Также ваша хватка теперь способна ломать укреплённые стены.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Ржавый рывок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Рывок с проржавевшей плитки, покрывающий ржавчиной всё на пути, разрушающий стены и ранящий врагов.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Клятва Несущего ржавчину</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три гниющих или кремниевых трупа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ржавчина бесконечно расползается от руны ритуала. Ваше исцеление на ржавчине становится ещё сильнее.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нахождение на ржавчине даёт регенерацию, сопротивление химикатам и оглушению.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Утильсырьё останков</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Гораздо более высокие сопротивления и иммунитет к толчкам, стоя на ржавчине.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ржавчина сращивает ваши кости. Исцеление усилено.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ржавчина восстанавливает утраченные части тела. Исцеление усилено.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Ваша Хватка Мансуса мгновенно уничтожает мехов, синтетиков и андроидов. Удар клинком по отмеченной цели вызывает сильное отвращение и рвоту, ненадолго сбивая с ног.
+  - Хватка Мансуса и заклинания способны покрывать ржавчиной стены и полы, превращая их в вашу территорию. Распространяйте ржавчину как можно шире.
+  - Проржавевшие плитки лечат вас, поддерживают температуру крови, защищают от станбатонов, восстанавливают выносливость и кровь, а позже исцеляют раны и конечности.
+  - Всегда сражайтесь на своей земле — вошедший на неё противник оказывается в огромном невыгодном положении.
+  - Способность крушить объекты и стены растёт по мере развития; в итоге вы сможете проплавлять шлюзы и укреплённые стены.
+  - Поначалу распространять ржавчину довольно медленно — призовите нескольких Ржавых ходоков для расширения ваших владений.
+  - «Ржавое сооружение» позволяет ставить стены для укрытия, побега или перекрытия пути врагам. Пользуйтесь этим для управления полем боя.
+
+</Document>

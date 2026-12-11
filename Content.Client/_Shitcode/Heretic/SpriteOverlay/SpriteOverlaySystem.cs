@@ -35,7 +35,7 @@ public abstract class SpriteOverlaySystem<T> : EntitySystem where T : BaseSprite
     // source is owner of comp (if null it just assumes ent is owner)
     public virtual void AddOverlay(Entity<SpriteComponent?> ent, T comp, EntityUid? source = null)
     {
-        if (comp.Sprite == null)
+        if (comp.Sprite == null || !comp.Active) // Reserve: check Active
         {
             RemoveOverlay(ent, comp);
             return;
@@ -60,6 +60,7 @@ public abstract class SpriteOverlaySystem<T> : EntitySystem where T : BaseSprite
             ent.Comp.LayerSetShader(layer, "unshaded");
         if (comp.Offset != Vector2.Zero)
             Sprite.LayerSetOffset(ent, layer, comp.Offset);
+        Sprite.LayerSetColor(ent, layer, comp.Color); // Reserve: set layer color
         UpdateOverlayLayer((ent.Owner, ent.Comp), comp, layer, source);
         var ev = new SpriteOverlayUpdatedEvent<T>(this, comp, true);
         RaiseLocalEvent(ent, ref ev);

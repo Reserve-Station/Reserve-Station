@@ -89,6 +89,11 @@
   - type: GuideHelp
     guides:
     - ExpandingRepairingStation
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - RodMetal
+  # Reserve end
 
 - type: entity
   parent: PartRodMetal
@@ -100,6 +105,7 @@
     tags:
     - ConstructionMaterial
     - DroneUsable # Goobstation
+    - RodMetal # Reserve: Trauma heretic
   - type: Sprite
     state: rods
   - type: Stack
@@ -115,6 +121,7 @@
     tags:
     - ConstructionMaterial
     - DroneUsable # Goobstation
+    - RodMetal # Reserve: Trauma heretic
   - type: Sprite
     state: rods
   - type: Stack

@@ -1,3 +1,5 @@
+using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
 using Content.Server.Stunnable;
@@ -321,6 +323,11 @@ namespace Content.Server.Atmos.EntitySystems
 
             flammable.FireStacks = MathF.Min(MathF.Max(flammable.MinimumFireStacks, stacks), flammable.MaximumFireStacks);
 
+            // Reserve start: raise firestacks changed event
+            var ev = new FireStacksChangedEvent(uid, flammable.FireStacks);
+            RaiseLocalEvent(uid, ref ev);
+            // Reserve end
+
             if (flammable.FireStacks <= 0)
             {
                 Extinguish(uid, flammable);
@@ -484,6 +491,13 @@ namespace Content.Server.Atmos.EntitySystems
 
                 if (!flammable.OnFire)
                 {
+                    // Reserve start: allow heretic mantle firestack prevention
+                    var noFireEvent = new NoFirestacksUpdateEvent(uid);
+                    RaiseLocalEvent(uid, ref noFireEvent);
+                    if (noFireEvent.Handled)
+                        continue;
+                    // Reserve end
+
                     _alertsSystem.ClearAlert(uid, flammable.FireAlert);
                     RemCompDeferred<OnFireComponent>(uid); // Goob - EE https://github.com/Simple-Station/Einstein-Engines/pull/2462
                     continue;
@@ -501,8 +515,13 @@ namespace Content.Server.Atmos.EntitySystems
                 {
                     var air = _atmosphereSystem.GetContainingMixture(uid);
 
+                    // Reserve start: allow burning in space
+                    var spaceEv = new ShouldExtinguishInSpaceEvent();
+                    RaiseLocalEvent(uid, ref spaceEv);
+
                     // If we're in an oxygenless environment, put the fire out.
-                    if (air == null || air.GetMoles(Gas.Oxygen) < 1f)
+                    if (!spaceEv.Cancelled && (air == null || air.GetMoles(Gas.Oxygen) < 1f))
+                    // Reserve end
                     {
                         Extinguish(uid, flammable);
                         continue;
@@ -529,11 +548,21 @@ namespace Content.Server.Atmos.EntitySystems
                     if (multiplier > 0f && !_spellblade.IsHoldingItemWithComponent<FireSpellbladeEnchantmentComponent>(uid)) // Goob check
                         _damageableSystem.TryChangeDamage(uid, flammable.Damage * flammable.FireStacks * multiplier, interruptsDoAfters: false, targetPart: TargetBodyPart.All, partMultiplier: 2f); // Goob - shitmed targeting, nerf fire delimbing cuz Lavaland
 
-                    AdjustFireStacks(uid, flammable.FirestackFade * (flammable.Resisting ? 10f : 1f), flammable, flammable.OnFire);
+                    // Reserve start: firestack passive modifier event
+                    var fade = flammable.FirestackFade * (flammable.Resisting ? 10f : 1f);
+                    var modifierEv = new GetFirestackPassiveModifierEvent(flammable.OnFire, flammable.Resisting, fade);
+                    RaiseLocalEvent(uid, ref modifierEv);
+                    AdjustFireStacks(uid, modifierEv.Modifier, flammable, flammable.OnFire);
+                    // Reserve end
                 }
                 else
                 {
-                    Extinguish(uid, flammable);
+                    // Reserve start: check no firestacks update before extinguishing
+                    var noFireEvent = new NoFirestacksUpdateEvent(uid);
+                    RaiseLocalEvent(uid, ref noFireEvent);
+                    if (!noFireEvent.Handled)
+                        Extinguish(uid, flammable);
+                    // Reserve end
                 }
             }
         }

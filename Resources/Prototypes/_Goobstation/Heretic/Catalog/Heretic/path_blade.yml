@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: listing
   id: KnowledgePathStartBlade
@@ -10,7 +11,7 @@
     knowledge:
     - CuttingEdge
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathBlade
   conditions:
@@ -38,7 +39,7 @@
     knowledge:
     - GraspOfBlade
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathBlade
   conditions:
@@ -49,18 +50,17 @@
     whitelist:
     - Blade
 
-# side
 - type: listing
   id: HereticBladePath3
   name: knowledge-path-blade-s3-name
   description: knowledge-path-blade-s3-desc
-  icon: { sprite: _Goobstation/Heretic/book.rsi, state: icon-on }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - DanceOfTheBrand
+    - MarkOfBlade
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathBlade
   conditions:
@@ -71,15 +71,16 @@
     whitelist:
     - Blade
 
+# side
 - type: listing
   id: HereticBladePath4
   name: knowledge-path-blade-s4-name
   description: knowledge-path-blade-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: hook_on }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - MarkOfBlade
+    - ChampionHook
   cost:
     KnowledgePoint: 2
   categories:
@@ -96,11 +97,11 @@
   id: HereticBladePath5
   name: knowledge-path-blade-s5-name
   description: knowledge-path-blade-s5-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: realignment }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: sacraments }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - Realignment
+    - SacramentsOfPower
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,18 +114,39 @@
     whitelist:
     - Blade
 
+- type: listing
+  id: HereticBladeArmor
+  name: knowledge-path-blade-armor-name
+  description: knowledge-path-blade-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/blade_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge:
+    - ArmorBlade
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Blade
+
 # side
 - type: listing
   id: HereticBladePath6
   name: knowledge-path-blade-s6-name
   description: knowledge-path-blade-s6-desc
-  icon: { sprite: _Goobstation/Heretic/book.rsi, state: icon-on }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: furious_steel }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - TornChampionStance
+    - FuriousSteel
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathBlade
   conditions:
@@ -139,7 +161,7 @@
   id: HereticBladePath7
   name: knowledge-path-blade-s7-name
   description: knowledge-path-blade-s7-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/Blades/blade_blade.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
@@ -161,13 +183,13 @@
   id: HereticBladePath8
   name: knowledge-path-blade-s8-name
   description: knowledge-path-blade-s8-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: furious_steel }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: among_sheep }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - FuriousSteel
+    - WolvesAmongSheep
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathBlade
   conditions:
@@ -188,7 +210,7 @@
     knowledge:
     - AscensionBlade
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathBlade
   conditions:
@@ -199,3 +221,4 @@
     stage: 8
     whitelist:
     - Blade
+# Reserve end

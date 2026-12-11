@@ -1,0 +1,100 @@
+<Document>
+  # Путь Плоти
+
+  Сложность: [color=yellow]Варьируется[/color]
+
+  Путь Плоти сосредоточен на призыве упырей и чудовищ, исполняющих вашу волю.
+  Выбирайте этот путь, если вам нравится роль некроманта, командующего армией приспешников.
+
+  ## Плюсы
+
+  - Позволяет превращать мёртвых гуманоидов в хрупких, но верных упырей.
+  - Мощный эффект метки.
+  - Широкий выбор призываемых существ.
+  - Ваши приспешники универсальны и способны быстро задавить экипаж при слаженной атаке.
+  - Поедание органов и частей тела даёт различные преимущества (в зависимости от этапа пути).
+
+  ## Минусы
+
+  - Значительная часть прогрессии уходит на открытие новых призываемых монстров.
+  - Мало вспомогательных заклинаний помимо призыва.
+  - Нет встроенных защитных, атакующих или мобильных заклинаний.
+  - Почти вся игра строится вокруг поддержки своих миньонов.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Принцип голода</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Кровь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт кровавый клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хватка плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка способна поднимать мёртвых как верных упырей.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Метка плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку плоти, при срабатывании порождающую имитатора плоти, атакующего жертву.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Несовершенный ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Труп, Намордник</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Поднимает труп в виде Безголосого мертвеца — сильного, но немого миньона.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Сшивание плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Дарует заклинание, работающее как все хирургические инструменты, лечащее миньонов и дающее анализ здоровья и мед-HUD.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Сырой ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Глаза, Желудок, Кровь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает Сырого пророка — существо, способное подключать умы приспешников к Связи Мансуса, отлично ведущее разведку и лечащее еретиков и монстров вокруг.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Кровоточащая сталь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваши кровавые клинки вызывают сильное кровотечение при атаке.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Одинокий ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Сердце, Желудок, Лёгкие, Ручка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает Сталкера — сильного боевого приспешника со сменой облика и Багровым рассеком.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Последний гимн священника</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Четыре трупа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Позволяет превращаться в невероятно могущественное существо. Лимит упырей увеличен. «Сшивание плоти» можно применять в руке для лечения упырей по области.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Вы исцеляетесь от поедания сырого мяса и органов, а также получаете иммунитет к болезням и урону от ядов.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Извивающиеся объятия</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Шанс отделить верного имитатора плоти при получении урона.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Лимит упырей увеличен.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Медицинский визор.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Хватка Мансуса позволяет превращать мёртвых гуманоидов в упырей (даже защищённых имплантом щита разума, вроде офицеров СБ и капитана), а также оставляет метку, порождающую верного имитатора плоти при ударе кровавым клинком.
+  - Для Еретика Плоти органы и трупы — лучшие друзья: их можно использовать для ритуалов, лечения и усилений.
+  - Вы можете отозвать своих упырей и призванных существ, нажав [color=yellow]Alt+ЛКМ[/color] по руне ритуала вашей Хваткой Мансуса.
+  - Заклинание «Сшивание плоти» лечит ваших существ и работает как отличный хирургический инструмент, обходящий этапы операций и одежду.
+  - Сырые пророки могут связать вас и других существ в телепатическую сеть для координации на расстоянии, а также обладают лечащей аурой.
+  - Сталкеры — достойные бойцы, умеющие маскироваться под разных существ и применять «Багровый рассек».
+  - Ваш успех зависит от умелости и живучести миньонов, но сила также и в численности — чем их больше, тем выше шансы.
+  - Ваши миньоны куда менее ценны, чем вы сами. Не бойтесь посылать их в смертельный бой — потом всегда можно призвать новых... наверное.
+
+</Document>

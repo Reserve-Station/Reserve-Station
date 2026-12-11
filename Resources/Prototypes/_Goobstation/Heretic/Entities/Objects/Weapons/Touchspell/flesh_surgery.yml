@@ -1,3 +1,6 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
+
 - type: entity
   id: TouchSpellFleshSurgery
   name: knit flesh
@@ -43,6 +46,20 @@
     speed: 3
   - type: BoneSaw
     speed: 3
+  - type: TouchSpell
+    cooldown: 5
+    speech: heretic-speech-flesh-surgery
+    sound:
+      path: /Audio/Items/welder.ogg
+    bypassNullrod: true
+    targetWhitelist:
+      components:
+      - Ghoul
+  - type: MeleeWeapon
+    resetOnHandSelected: false
+    damage:
+      types:
+        Heat: 0
   - type: FleshSurgery
     delay: 0.8 # Hand picked to not trigger health analyzer UI
   - type: SurgeryIgnoreClothing
@@ -59,3 +76,4 @@
     interfaces:
       enum.HealthAnalyzerUiKey.Key:
         type: HealthAnalyzerBoundUserInterface
+# Reserve end

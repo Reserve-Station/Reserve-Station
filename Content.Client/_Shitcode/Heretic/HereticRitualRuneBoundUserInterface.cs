@@ -1,41 +1,65 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Client._Shitcode.Heretic.UI;
+using Content.Client.UserInterface.Controls;
 using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared.Heretic.Prototypes;
-using Robust.Client.Graphics;
-using Robust.Client.Input;
+using Content.Shared._Reserve.Heretic.Rituals;
+using Content.Shared.Heretic;
+using JetBrains.Annotations;
+using Robust.Client.Player;
 using Robust.Client.UserInterface;
-using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class HereticRitualRuneBoundUserInterface : BoundUserInterface
+// Reserve start: use SimpleRadialMenu and entity-based rituals
+[UsedImplicitly]
+public sealed partial class HereticRitualRuneBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] private readonly IPlayerManager _player = default!;
 
-    private HereticRitualRuneRadialMenu? _hereticRitualMenu;
-
-    public HereticRitualRuneBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-        IoCManager.InjectDependencies(this);
-    }
+    private SimpleRadialMenu? _menu;
 
     protected override void Open()
     {
         base.Open();
 
-        _hereticRitualMenu = this.CreateWindow<HereticRitualRuneRadialMenu>();
-        _hereticRitualMenu.SetEntity(Owner);
-        _hereticRitualMenu.SendHereticRitualRuneMessageAction += SendHereticRitualMessage;
+        if (_player.LocalEntity is not { } player)
+            return;
 
-        var vpSize = _displayManager.ScreenSize;
-        _hereticRitualMenu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / vpSize);
+        if (!EntMan.HasComponent<HereticRitualRuneComponent>(Owner))
+            return;
+
+        if (!EntMan.System<HereticSystem>().TryGetHereticComponent(player, out var heretic, out _))
+            return;
+
+        _menu = this.CreateWindow<SimpleRadialMenu>();
+        _menu.Track(Owner);
+        var buttonModels = ConvertToButtons(heretic.RitualContainer.ContainedEntities);
+        _menu.SetButtons(buttonModels);
+
+        _menu.Open();
     }
 
-    private void SendHereticRitualMessage(ProtoId<HereticRitualPrototype> protoId)
+    private IEnumerable<RadialMenuActionOption<NetEntity>> ConvertToButtons(
+        IReadOnlyList<EntityUid> ents)
     {
-        SendMessage(new HereticRitualMessage(protoId));
+        var models = new RadialMenuActionOption<NetEntity>[ents.Count];
+        for (var i = 0; i < ents.Count; i++)
+        {
+            var ent = ents[i];
+
+            models[i] = new RadialMenuActionOption<NetEntity>(HandleRadialMenuClick, EntMan.GetNetEntity(ent))
+            {
+                IconSpecifier = new RadialMenuEntityIconSpecifier(ent),
+                ToolTip = EntMan.GetComponent<MetaDataComponent>(ent).EntityName,
+            };
+        }
+
+        return models;
+    }
+
+    private void HandleRadialMenuClick(NetEntity ent)
+    {
+        SendPredictedMessage(new HereticRitualMessage(ent));
     }
 }
+// Reserve end

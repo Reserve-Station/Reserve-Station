@@ -1,3 +1,6 @@
+blade-arena-crit-message = Мансус доволен вашими деяниями, теперь вы можете уйти.
+blade-arena-crit-message-heretic = Вы хорошо постарались, теперь можете уйти.
+
 # influence gain and fracture examine messages must have newlimes because otherwise they wouldn't fit
 
 influence-base-message = [textshader="{$text}" font="DefaultBold" size={$size} shader="Eldritch"]

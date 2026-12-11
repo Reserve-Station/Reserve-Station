@@ -1,23 +1,34 @@
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Heretic;
 using Content.Shared.Popups;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class HereticCloakSystem : EntitySystem
+public sealed partial class HereticCloakSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    // Reserve end
 
     public override void Initialize()
     {
         base.Initialize();
+
         SubscribeLocalEvent<HereticCloakedStatusEffectComponent, StatusEffectAppliedEvent>(OnApply);
         SubscribeLocalEvent<HereticCloakedStatusEffectComponent, StatusEffectRemovedEvent>(OnRemove);
         SubscribeLocalEvent<StatusEffectContainerComponent, HereticLostFocusEvent>(OnLoseFocus);
@@ -27,12 +38,13 @@ public sealed class HereticCloakSystem : EntitySystem
     {
         if (!_status.TryEffectsWithComp<HereticCloakedStatusEffectComponent>(ent, out var effects))
             return;
+
         foreach (var effect in effects)
         {
             if (effect.Comp1.LoseFocusMessage is { } message)
-                _popup.PopupPredicted(Loc.GetString(message), ent, ent);
+                _popup.PopupEntity(Loc.GetString(message), ent, ent); // Reserve: Trauma heretic
             if (effect.Comp1.RequiresFocus)
-                PredictedQueueDel(effect.Owner);
+                QueueDel(effect.Owner); // Reserve: Trauma heretic
         }
     }
 

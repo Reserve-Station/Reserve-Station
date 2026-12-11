@@ -1,6 +1,13 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: currency
   id: KnowledgePoint
   displayName: store-currency-display-knowledgepoint
   canWithdraw: false
+
+- type: currency
+  id: SideKnowledgePoint
+  displayName: store-currency-display-sideknowledgepoint
+  canWithdraw: false
+# Reserve end

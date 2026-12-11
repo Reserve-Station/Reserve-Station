@@ -2,7 +2,8 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Examine; // Goobstation Change
-using Content.Shared._Reserve.Examine; // Reserve edit
+using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Examine;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Interaction;
@@ -160,7 +161,11 @@ namespace Content.Shared.Examine
                 if (TryComp<BlurryVisionComponent>(examiner, out var blurry))
                     return Math.Clamp(ExamineRange - blurry.Magnitude * ExamineBlurrinessMult, 2, ExamineRange);
             }
-            return ExamineRange;
+            // Reserve start: get examine range event
+            var ev = new GetExamineRangeEvent(ExamineRange);
+            RaiseLocalEvent(examiner, ref ev);
+            return ev.Range;
+            // Reserve end
         }
 
         /// <summary>
@@ -293,6 +298,11 @@ namespace Content.Shared.Examine
             // Goobstation Change: I dont seem to have a way to get the event of examination to happen after EVERYTHING else, so fuck it.
             var examineCompletedEvent = new ExamineCompletedEvent(newMessage, entity, examiner.Value);
             RaiseLocalEvent(entity, examineCompletedEvent);
+            // Reserve start: Trauma UserExaminedEvent
+            var userEv = new Content.Shared._Reserve.Heretic.Events.UserExaminedEvent(newMessage, entity);
+            RaiseLocalEvent(examiner.Value, ref userEv);
+            newMessage = userEv.Message;
+            // Reserve end
             // pop color tag
             newMessage.Pop();
 

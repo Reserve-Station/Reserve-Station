@@ -3,22 +3,34 @@
 using Content.Goobstation.Common.Stunnable;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Damage;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Slippery;
 using Content.Shared.Standing;
 using Content.Shared.StatusEffect;
 using Content.Shared.Weapons.Melee.Events;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
+using Content.Shared.Heretic;
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem
 {
-    [Dependency] private readonly SharedStaminaSystem _stam = default!;
+    [Dependency] private SharedStaminaSystem _stam = default!; // Reserve: Trauma heretic
 
-    protected virtual void SubscribeBlade()
+    private void SubscribeBlade() // Reserve: Trauma heretic
     {
+        /* Reserve: removed
         // Protective blades prevent that
         // SubscribeLocalEvent<SilverMaelstromComponent, BeforeStaminaDamageEvent>(OnBeforeBladeStaminaDamage);
         // Still knocked down by a flashbang or something - it's fine
@@ -26,17 +38,63 @@ public abstract partial class SharedHereticAbilitySystem
         // Remove this after adding noslip heretic magboots side knowledge
         SubscribeLocalEvent<SilverMaelstromComponent, SlipAttemptEvent>(OnBladeSlipAttempt);
         SubscribeLocalEvent<SilverMaelstromComponent, GetClothingStunModifierEvent>(OnBladeStunModify);
+        */
         SubscribeLocalEvent<SilverMaelstromComponent, DropHandItemsEvent>(OnBladeDropItems,
-            before: new[] { typeof(SharedHandsSystem) });
-        // Protective blades do that
-        // SubscribeLocalEvent<SilverMaelstromComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
+            before: [ typeof(SharedHandsSystem) ]); // Reserve: Trauma heretic
+    }
 
-        SubscribeLocalEvent<RealignmentComponent, BeforeStaminaDamageEvent>(OnBeforeBladeStaminaDamage);
-        SubscribeLocalEvent<RealignmentComponent, BeforeOldStatusEffectAddedEvent>(OnBeforeBladeStatusEffect);
-        SubscribeLocalEvent<RealignmentComponent, SlipAttemptEvent>(OnBladeSlipAttempt);
-        SubscribeLocalEvent<RealignmentComponent, BeforeHarmfulActionEvent>(OnBladeHarmfulAction);
-        SubscribeLocalEvent<RealignmentComponent, StatusEffectEndedEvent>(OnStatusEnded);
-        SubscribeLocalEvent<RealignmentComponent, ComponentRemove>(OnComponentRemove);
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnRiposte(HereticBladePassiveRiposteEvent args)
+    {
+        TryComp(args.Heretic, out RiposteeComponent? riposte);
+        if (args.Negative)
+        {
+            if (riposte == null)
+                return;
+
+            riposte.Data.Remove(args.RiposteDataId);
+            if (riposte.Data.Count == 0)
+                RemCompDeferred(args.Heretic, riposte);
+
+            return;
+        }
+
+        if (riposte?.Data.GetValueOrDefault(args.RiposteDataId) is { } data)
+        {
+            data.Cooldown = MathF.Min(data.Cooldown, args.Cooldown);
+            return;
+        }
+
+        EnsureComp<RiposteeComponent>(args.Heretic).Data = new()
+        {
+            { args.RiposteDataId, new(args.Cooldown) }
+        };
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMaelstromShutdown(Entity<SilverMaelstromComponent> ent, ref ComponentShutdown args)
+    {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        StatusNew.TryRemoveStatusEffect(ent, ent.Comp.Status);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnMaelstromStartup(Entity<SilverMaelstromComponent> ent, ref ComponentStartup args)
+    {
+        StatusNew.TryUpdateStatusEffectDuration(ent, ent.Comp.Status, out _);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSacraments(EventHereticSacraments args)
+    {
+        if (!TryUseAbility(args))
+            return;
+
+        StatusNew.TryUpdateStatusEffectDuration(args.Performer, args.Status, args.Time);
+    // Reserve end
     }
 
     private void OnBladeDropItems(Entity<SilverMaelstromComponent> ent, ref DropHandItemsEvent args)
@@ -44,30 +102,12 @@ public abstract partial class SharedHereticAbilitySystem
         args.Handled = true;
     }
 
-    private void OnComponentRemove(Entity<RealignmentComponent> ent, ref ComponentRemove args) =>
-        _stam.ToggleStaminaDrain(ent, 0, false, true, ent.Comp.StaminaRegenKey);
-
-    private void OnStatusEnded(Entity<RealignmentComponent> ent, ref StatusEffectEndedEvent args)
-    {
-        if (args.Key != "Pacified")
-            return;
-
-        if (!Status.TryRemoveStatusEffect(ent, "Realignment"))
-            RemCompDeferred(ent.Owner, ent.Comp);
-    }
-
-    private void OnBladeHarmfulAction(EntityUid uid, Component component, BeforeHarmfulActionEvent args)
-    {
-        if (args.Cancelled || args.Type == HarmfulActionType.Harm)
-            return;
-
-        args.Cancel();
-    }
-
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnBladeStunModify(Entity<SilverMaelstromComponent> ent, ref GetClothingStunModifierEvent args)
     {
         args.Modifier *= 0.5f;
     }
+    /* Reserve: removed
 
     private void OnBladeSlipAttempt(EntityUid uid, Component component, SlipAttemptEvent args)
     {
@@ -90,4 +130,5 @@ public abstract partial class SharedHereticAbilitySystem
 
         args.Cancelled = true;
     }
+    */
 }

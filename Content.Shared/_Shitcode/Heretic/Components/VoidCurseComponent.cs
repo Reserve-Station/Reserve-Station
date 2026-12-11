@@ -4,6 +4,10 @@ using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using Robust.Shared.Utility;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -11,22 +15,27 @@ namespace Content.Shared._Goobstation.Heretic.Components;
 public sealed partial class VoidCurseComponent : BaseSpriteOverlayComponent
 {
     [DataField]
-    public float Lifetime = 5f; // 8s on 1 stack, 20s on max stack
+    public float Lifetime = 5f; // 6s on 1 stack, 12s on max stack // Reserve: Trauma heretic
 
     [DataField]
     public float MaxLifetime = 5f;
 
     [DataField]
-    public float LifetimeIncreasePerLevel = 3f;
+    public float LifetimeIncreasePerLevel = 1f; // Reserve: Trauma heretic
 
     [DataField, AutoNetworkedField]
     public float Stacks;
 
     [DataField]
-    public float MaxStacks = 5f;
+    public float MinStacksToMute = 4f; // Reserve: Trauma heretic
 
     [DataField]
-    public float Timer = 1f;
+    // Reserve start: Trauma heretic
+    public float MaxStacks = 7f;
+
+    [DataField]
+    public TimeSpan Timer = TimeSpan.FromSeconds(1);
+    // Reserve end
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextUpdate = TimeSpan.Zero;

@@ -3,6 +3,10 @@ using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -40,9 +44,9 @@ public sealed partial class ShadowCloakEntityComponent : Component
     public FixedPoint2 DamageBeforeReveal = 25;
 
     [DataField]
-    public float RevealDamageMultiplier = 1f;
+    public float RevealChanceMultiplier = 0.01f; // Reserve: Trauma heretic
 
-    [DataField]
+    [DataField, AutoNetworkedField] // Reserve: Trauma heretic
     public FixedPoint2 SustainedDamage = 0f;
 
     [DataField]
@@ -53,4 +57,13 @@ public sealed partial class ShadowCloakEntityComponent : Component
 
     [DataField]
     public FixedPoint2 SustainedDamageReductionRate = 1;
+    // Reserve start: Trauma heretic
+
+    [DataField]
+    public List<string> ShadersToCopy = new()
+    {
+        "SecondSkin",
+        "Aura",
+    };
+    // Reserve end
 }

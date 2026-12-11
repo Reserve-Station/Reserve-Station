@@ -34,6 +34,9 @@ public abstract partial class EntityEffect
     [DataField]
     public float Probability = 1.0f;
 
+    [DataField] // Reserve: Trauma scaled probability
+    public bool ScaleProbability;
+
     public virtual string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => null;
 
     /// <summary>

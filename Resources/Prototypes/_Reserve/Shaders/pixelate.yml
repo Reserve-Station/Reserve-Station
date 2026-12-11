@@ -1,0 +1,6 @@
+- type: shader
+  id: Pixelate
+  kind: source
+  path: "/Textures/_Reserve/Shaders/pixelate.swsl"
+  params:
+    pixelSize: 6.0

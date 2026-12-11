@@ -1,9 +1,35 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: flavor
   id: eldritch
   flavorType: Complex
   description: flavor-complex-eldritch
+
+- type: flavor
+  id: crucibleSoul
+  flavorType: Complex
+  description: flavor-complex-crucible-soul
+
+- type: flavor
+  id: clarity
+  flavorType: Complex
+  description: flavor-complex-clarity
+
+- type: flavor
+  id: marshal
+  flavorType: Complex
+  description: flavor-complex-marshal
+
+- type: flavor
+  id: ether
+  flavorType: Complex
+  description: flavor-complex-ether
+
+- type: flavor
+  id: rust
+  flavorType: Complex
+  description: flavor-complex-rust
 
 - type: reagent
   id: EldritchEssence
@@ -12,99 +38,357 @@
   name: reagent-name-eldritch
   desc: reagent-desc-eldritch
   physicalDesc: reagent-physical-desc-eldritch
+  contrabandSeverity: Magical
   flavor: eldritch
   color: "#1f8016"
   metabolisms:
-    Medicine:
+    Drink:
       effects:
       - !type:ModifyBloodLevel
+        conditions: &hereticOrGhoul
+        - !type:WhitelistCondition
+          checkMind: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-heretic-or-ghoul
         amount: 2
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-      - !type:HealthChange
+      - !type:EvenHealthChange
+        conditions: *hereticOrGhoul
         damage:
-          groups:
-            Burn: -3
-            Toxin: -3
-            Airloss: -3
-            Brute: -3
-            Genetic: -3
-            Metaphysical: -5
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-      - !type:ModifyBleed
-        amount: -1
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-      - !type:CleanBloodstream
-        excluded: EldritchEssence
-        cleanseRate: 3
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-      - !type:ModifyStatusEffect
-        effectProto: StatusEffectSeeingRainbow # Reserve edit: Fix overlay narcotics
-        time: 50.0
-        type: Remove
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-      - !type:TakeStaminaDamage
-        amount: -10
-        immediate: true
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-    Poison:
-      effects:
-      - !type:Electrocute
-        conditions:
-        - !type:HasComponentCondition
-          checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
-          inverted: true
-        probability: 0.5
+          Burn: -3
+          Toxin: -3
+          Airloss: -3
+          Brute: -3
+          Genetic: -3
       - !type:HealthChange
+        conditions: *hereticOrGhoul
         damage:
           types:
-            Poison: 5
-        conditions:
-        - !type:HasComponentCondition
+            Holy: -5
+      - !type:ModifyBleed
+        conditions: *hereticOrGhoul
+        amount: -1
+      - !type:CleanBloodstream
+        conditions: *hereticOrGhoul
+        cleanseRate: 3
+        excludedMultiple: # Reserve: excluded -> excludedMultiple
+        - EldritchEssence
+        - CrucibleSoul
+        - DuskAndDawn
+        - WoundedSoldier
+        - NewbornEther
+      - !type:ModifyStatusEffect
+        conditions: *hereticOrGhoul
+        effectProto: StatusEffectSeeingRainbow
+        time: 50
+        type: Remove
+      - !type:TakeStaminaDamage
+        conditions: *hereticOrGhoul
+        amount: -10
+        immediate: true
+      - !type:ModifyStatusEffect
+        conditions: *hereticOrGhoul
+        effectProto: StatusEffectDrowsiness
+        time: 50
+        type: Remove
+    Poison:
+      effects:
+      - !type:TakeStaminaDamage
+        conditions: &notHereticOrGhoul
+        - !type:WhitelistCondition
           checkMind: true
-          components:
-          - type: Heretic
-          - type: Ghoul
-          guidebookComponentName: reagent-comp-condition-heretic-or-ghoul
           inverted: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
+        amount: 10
+        immediate: false
+      - !type:HealthChange
+        conditions: *notHereticOrGhoul
+        damage:
+          types:
+            Poison: 3
   tileReactions:
   - !type:ChangeTileReaction # Rusts tile
+
+- type: reagent
+  id: CrucibleSoul
+  parent: BaseDrink
+  group: Unknown
+  name: reagent-name-crucible-soul
+  desc: reagent-desc-crucible-soul
+  physicalDesc: reagent-physical-desc-crucible-soul
+  contrabandSeverity: Magical
+  flavor: crucibleSoul
+  color: "#fb793a"
+  metabolisms:
+    Drink:
+      effects:
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-heretic-or-ghoul
+        - !type:HasStatusEffectCondition
+          effectProto: StatusEffectCrucibleSoul
+          inverted: true
+        - !type:HasStatusEffectCondition
+          effectProto: StatusEffectCrucibleSoulCooldown
+          inverted: true
+        - !type:ReagentCondition
+          reagent: CrucibleSoul
+          min: 5
+        effectProto: StatusEffectCrucibleSoul
+        time: 40
+        type: Set
+    Poison:
+      effects:
+      - !type:MovementSpeedModifier
+        conditions: *notHereticOrGhoul
+        walkSpeedModifier: 0.3
+        sprintSpeedModifier: 0.3
+
+- type: reagent
+  id: DuskAndDawn
+  parent: BaseDrink
+  group: Unknown
+  name: reagent-name-clarity
+  desc: reagent-desc-clarity
+  physicalDesc: reagent-physical-desc-clarity
+  contrabandSeverity: Magical
+  flavor: clarity
+  color: "#d5dc1d"
+  metabolisms:
+    Drink:
+      effects:
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-heretic-or-ghoul
+        - !type:ReagentCondition
+          reagent: DuskAndDawn
+          min: 5
+        effectProto: StatusEffectDuskAndDawn
+        time: 90
+        type: Set
+    Poison:
+      effects:
+      - !type:ModifyStatusEffect
+        conditions: *notHereticOrGhoul
+        effectProto: StatusEffectBlindness
+        type: Add
+        time: 3
+
+- type: reagent
+  id: WoundedSoldier
+  parent: BaseDrink
+  group: Unknown
+  name: reagent-name-marshal
+  desc: reagent-desc-marshal
+  physicalDesc: reagent-physical-desc-marshal
+  contrabandSeverity: Magical
+  flavor: marshal
+  color: "#5e718e"
+  metabolisms:
+    Drink:
+      effects:
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-heretic-or-ghoul
+        - !type:HasStatusEffectCondition
+          effectProto: StatusEffectWoundedSoldier
+          inverted: true
+        - !type:HasStatusEffectCondition
+          effectProto: StatusEffectWoundedSoldierCooldown
+          inverted: true
+        - !type:ReagentCondition
+          reagent: WoundedSoldier
+          min: 5
+        effectProto: StatusEffectWoundedSoldier
+        time: 60
+        type: Set
+    Poison:
+      # Slash damage is split into all parts, which means vital damage is gonna be less, compensate high damage by high metabolism rate
+      metabolismRate : 2.0
+      effects:
+      - !type:HealthChange
+        conditions: *notHereticOrGhoul
+        splitDamage: Split
+        damage:
+          types:
+            Slash: 32
+          woundSeverityMultipliers:
+            Slash: 3
+          partDamageVariation: 2
+      - !type:Emote
+        conditions: *notHereticOrGhoul
+        emote: Scream
+        probability: 0.8
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          inverted: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
+        splitDamage: Split
+        ignoreResistances: false
+        damage:
+          types:
+            Slash: 10
+          woundSeverityMultipliers:
+            Slash: 3
+          partDamageVariation: 2
+      - !type:Emote
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          inverted: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
+        emote: Scream
+        probability: 0.8
+
+- type: reagent
+  id: NewbornEther
+  parent: BaseDrink
+  group: Unknown
+  name: reagent-name-ether
+  desc: reagent-desc-ether
+  physicalDesc: reagent-physical-desc-ether
+  contrabandSeverity: Magical
+  flavor: ether
+  color: "#92ca35"
+  metabolisms:
+    Drink:
+      effects:
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-heretic-or-ghoul
+        - !type:HasStatusEffectCondition
+          effectProto: StatusEffectNewbornEther
+          inverted: true
+        - !type:ReagentCondition
+          reagent: NewbornEther
+          min: 5
+        effectProto: StatusEffectNewbornEther
+        time: 60
+        type: Set
+    Poison:
+      effects:
+      # Heretic nocturine
+      - !type:MovementSpeedModifier
+        conditions: *notHereticOrGhoul
+        walkSpeedModifier: 0.65
+        sprintSpeedModifier: 0.65
+      - !type:ModifyStatusEffect
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          inverted: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
+        - !type:ReagentCondition
+          reagent: NewbornEther
+          min: 8
+        effectProto: StatusEffectForcedSleeping
+        time: 9
+        delay: 5
+
+- type: reagent
+  id: EldritchRust
+  group: Unknown
+  name: reagent-name-eldritch-rust
+  desc: reagent-desc-eldritch-rust
+  physicalDesc: reagent-physical-desc-rusty
+  contrabandSeverity: Magical
+  flavor: rust
+  color: "#b18644"
+  metabolisms:
+    Poison:
+      effects:
+      - !type:PopupMessage
+        conditions: *notHereticOrGhoul
+        type: Local
+        visualType: Large
+        messages: [ "generic-reagent-effect-burning-insides" ]
+        probability: 0.33
+      - !type:Emote
+        conditions: *notHereticOrGhoul
+        emote: Scream
+        probability: 0.3
+      - !type:ModifyStatusEffect
+        conditions: *notHereticOrGhoul
+        effectProto: StatusEffectBlindness
+        time: 3.5
+      - !type:Jitter
+        conditions: *notHereticOrGhoul
+      - !type:ModifyStatusEffect
+        conditions: *notHereticOrGhoul
+        effectProto: EldritchRustStatusEffect
+# Reserve start: no VisualTearsStatusEffect in Reserve
+#      - !type:ModifyStatusEffect
+#        effectProto: VisualTearsStatusEffect
+#        type: Update
+#        time: 5.2
+# Reserve end
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:WhitelistCondition
+          checkMind: true
+          inverted: true
+          whitelist:
+            components:
+            - Heretic
+            - Ghoul
+          guidebookText: entity-condition-guidebook-not-heretic-or-ghoul
+        ignoreResistances: false
+        splitDamage: Split
+        damage:
+          types:
+            Ion: 30
+  tileReactions:
+  - !type:ChangeTileReaction # Rusts tile
+# Reserve end

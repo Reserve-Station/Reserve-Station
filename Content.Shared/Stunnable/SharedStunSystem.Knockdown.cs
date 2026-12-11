@@ -1,3 +1,4 @@
+using Content.Goobstation.Common.Heretic;
 using Content.Shared.Alert;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle.Components;
@@ -330,6 +331,13 @@ public abstract partial class SharedStunSystem
     {
         if (entity.Comp.NextUpdate > GameTiming.CurTime)
             return false;
+
+        // Reserve start: can stand while immobile event
+        var ev = new CanStandWhileImmobileEvent();
+        RaiseLocalEvent(entity, ref ev);
+        if (ev.CanStand)
+            return true;
+        // Reserve end
 
         return Blocker.CanMove(entity);
     }

@@ -1,40 +1,61 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.UserInterface.Controls;
 using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared.Heretic.Prototypes;
 using JetBrains.Annotations;
-using Robust.Client.Graphics;
-using Robust.Client.Input;
+using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Shitcode.Heretic.UI;
 
+// Reserve start: use SimpleRadialMenu and entity prototype carvings
 [UsedImplicitly]
-public sealed class CarvingKnifeBoundUserInterface : BoundUserInterface
+public sealed partial class CarvingKnifeBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
-    [Dependency] private readonly IClyde _displayManager = default!;
-    [Dependency] private readonly IInputManager _inputManager = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!;
 
-    [NonSerialized] private CarvingKnifeMenu? _menu;
-
-    public CarvingKnifeBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-        IoCManager.InjectDependencies(this);
-    }
+    private SimpleRadialMenu? _menu;
 
     protected override void Open()
     {
         base.Open();
 
-        _menu = this.CreateWindow<CarvingKnifeMenu>();
-        _menu.SetEntity(Owner);
-        _menu.SendCarvingKnifeSystemMessageAction += SendMessage;
-        _menu.OpenCenteredAt(_inputManager.MouseScreenPosition.Position / _displayManager.ScreenSize);
+        if (!EntMan.TryGetComponent(Owner, out CarvingKnifeComponent? knife))
+            return;
+
+        _menu = this.CreateWindow<SimpleRadialMenu>();
+        _menu.Track(Owner);
+        var buttonModels = ConvertToButtons(knife.Carvings);
+        _menu.SetButtons(buttonModels);
+
+        _menu.Open();
     }
 
-    private void SendMessage(ProtoId<RuneCarvingPrototype> protoId)
+    private IEnumerable<RadialMenuActionOption<EntProtoId>> ConvertToButtons(
+        IReadOnlyList<EntProtoId> protos)
+    {
+        var models = new RadialMenuActionOption<EntProtoId>[protos.Count];
+        for (var i = 0; i < protos.Count; i++)
+        {
+            var protoId = protos[i];
+            var proto = _proto.Index(protoId);
+
+            models[i] = new RadialMenuActionOption<EntProtoId>(HandleRadialMenuClick, protoId)
+            {
+                IconSpecifier = proto.TryComp(out IconComponent? icon, EntMan.ComponentFactory)
+                    ? new RadialMenuTextureIconSpecifier(icon.Icon)
+                    : new RadialMenuEntityPrototypeIconSpecifier(proto),
+                ToolTip = Loc.GetString("carving-knife-ui-tooltip", ("name", proto.Name), ("desc", proto.Description)),
+            };
+        }
+
+        return models;
+    }
+
+    private void HandleRadialMenuClick(EntProtoId protoId)
     {
         SendMessage(new RuneCarvingSelectedMessage(protoId));
     }
 }
+// Reserve end

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Goobstation.Common.Grab;
+using Content.Goobstation.Common.Heretic;
 using Content.Goobstation.Common.MartialArts;
 using Content.Shared._White.Grab;
 using Content.Shared.Alert;
@@ -111,7 +112,12 @@ public sealed partial class GrabIntentSystem
         }
 
         multiplier = Math.Clamp(multiplier, 0f, max);
-        args.ModifySpeed(multiplier, multiplier);
+
+        // Reserve start: get grab movespeed event
+        var ev = new GetGrabMovespeedEvent(multiplier);
+        RaiseLocalEvent(uid, ref ev);
+        args.ModifySpeed(ev.Speed, ev.Speed);
+        // Reserve end
     }
 
     #endregion

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
@@ -9,9 +14,16 @@ public sealed partial class SilverMaelstromComponent : Component
 {
     public override bool SessionSpecific => true;
 
-    [DataField] public float RespawnCooldown = 7.5f;
-    [ViewVariables(VVAccess.ReadWrite)] public float RespawnTimer = 0f;
+    // Reserve start: Trauma heretic
+    [DataField]
+    public EntProtoId Status = "SilverMaelstromStatusEffect";
+    // Reserve end
 
-    [ViewVariables(VVAccess.ReadOnly)] public int ActiveBlades = 0;
-    [DataField] public int MaxBlades = 5;
+    // Reserve start: Trauma heretic
+    [DataField]
+    public float ExtraDamageMultiplier = 0.5f;
+
+    [DataField]
+    public float LifestealHealMultiplier = 0.25f;
+    // Reserve end
 }

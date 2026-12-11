@@ -1,7 +1,12 @@
 using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Goobstation.Common.Identity;
 using Content.Goobstation.Common.Speech;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Side;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
 using Content.Shared._Shitmed.DoAfter;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Actions;
@@ -20,77 +25,63 @@ using Content.Shared.Tag;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.DoAfter;
+using Content.Shared.Random.Helpers;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedShadowCloakSystem : EntitySystem
+public abstract partial class SharedShadowCloakSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedStunSystem _stun = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _modifier = default!;
-    [Dependency] private readonly DamageableSystem _dmg = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
-
-    private EntityQuery<ShadowCloakEntityComponent> _cloakQuery;
+    // Reserve start: Trauma heretic
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private MovementSpeedModifierSystem _modifier = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private EntityQuery<ShadowCloakEntityComponent> _cloakQuery = default!;
+    // Reserve end
 
     private static readonly ProtoId<TagPrototype> ActionTag = "ShadowCloakAction";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<ShadowCloakedComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<ShadowCloakedComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetDoAfterDelayMultiplierEvent>(OnGetDoAfterSpeed);
-        SubscribeLocalEvent<ShadowCloakedComponent, DamageChangedEvent>(OnDamageChanged);
-        SubscribeLocalEvent<ShadowCloakedComponent, TransformSpeakerNameEvent>(OnTransformName);
-        SubscribeLocalEvent<ShadowCloakedComponent, TryGetIdentityShortInfoEvent>(OnGetIdentity);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetIdentityRepresentationEntityEvent>(OnGetIdentityEntity);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetSpeechSoundEvent>(OnGetSpeechSound);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetEmoteSoundsEvent>(OnGetEmoteSound);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetBarkSourceEntityEvent>(OnGetBark);
-        SubscribeLocalEvent<ShadowCloakedComponent, GetVirtualItemBlockingEntityEvent>(OnGetBlockingEntity);
-        SubscribeLocalEvent<ShadowCloakedComponent, DownedEvent>(OnDowned);
-        SubscribeLocalEvent<ShadowCloakedComponent, StoodEvent>(OnStand);
-
-        SubscribeLocalEvent<ShadowCloakEntityComponent, EntParentChangedMessage>(OnEntParentChanged);
-        SubscribeLocalEvent<ShadowCloakEntityComponent, ComponentShutdown>(OnCloakShutdown);
-        SubscribeLocalEvent<ShadowCloakEntityComponent, DamageChangedEvent>(OnDamage);
-
-        _cloakQuery = GetEntityQuery<ShadowCloakEntityComponent>();
-    }
-
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStand(Entity<ShadowCloakedComponent> ent, ref StoodEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             _appearance.SetData(cloak, RotationVisuals.RotationState, RotationState.Vertical);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnDowned(Entity<ShadowCloakedComponent> ent, ref DownedEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             _appearance.SetData(cloak, RotationVisuals.RotationState, RotationState.Horizontal);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetBlockingEntity(Entity<ShadowCloakedComponent> ent, ref GetVirtualItemBlockingEntityEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             args.Uid = cloak;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetBark(Entity<ShadowCloakedComponent> ent, ref GetBarkSourceEntityEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             args.Ent = cloak;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetEmoteSound(Entity<ShadowCloakedComponent> ent, ref GetEmoteSoundsEvent args)
     {
         if (args.Handled || GetShadowCloakEntity(ent) is not { } cloak)
@@ -100,6 +91,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         args.EmoteSoundProtoId = cloak.Comp.EmoteSounds;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetSpeechSound(Entity<ShadowCloakedComponent> ent, ref GetSpeechSoundEvent args)
     {
         if (args.Handled || GetShadowCloakEntity(ent) is not { } cloak)
@@ -109,18 +101,21 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         args.SpeechSoundProtoId = cloak.Comp.SpeechSounds;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetIdentityEntity(Entity<ShadowCloakedComponent> ent, ref GetIdentityRepresentationEntityEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             args.Uid = cloak;
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGetIdentity(Entity<ShadowCloakedComponent> ent, ref TryGetIdentityShortInfoEvent args)
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             args.Title = Name(cloak);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnTransformName(Entity<ShadowCloakedComponent> ent, ref TransformSpeakerNameEvent args)
     {
         if (GetShadowCloakEntity(ent) is not { } cloak)
@@ -130,41 +125,29 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         args.VoiceName = Name(cloak);
     }
 
-    private void OnDamage(Entity<ShadowCloakEntityComponent> ent, ref DamageChangedEvent args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnDamageDealt(Entity<ShadowCloakedComponent> ent, ref DamageChangedEvent args)
     {
-        if (ent.Comp.User is not {} user)
-            return;
-
-        if ((args.UncappedDamage ?? args.DamageDelta) is not { } dmg)
-            return;
-
-        _dmg.ChangeDamage(user,
-            dmg,
-            origin: args.Origin,
-            interruptsDoAfters: args.InterruptsDoAfters,
-            ignoreBlockers: args.IgnoreBlockers,
-            targetPart: TargetBodyPart.Vital,
-            canMiss: false);
-    }
-
-    private void OnDamageChanged(Entity<ShadowCloakedComponent> ent, ref DamageChangedEvent args)
-    {
-        if (_net.IsClient)
-            return;
-
-        if (!args.DamageIncreased || args.DamageDelta == null)
+        if (!args.DamageIncreased || args.DamageDelta is not { } delta)
+    // Reserve end
             return;
 
         if (GetShadowCloakEntity(ent) is not { } cloak)
             return;
 
-        cloak.Comp.SustainedDamage += args.DamageDelta.GetTotal();
+        // Reserve start: Trauma heretic
+        cloak.Comp.SustainedDamage += delta.GetTotal();
+        Dirty(cloak);
+        // Reserve end
 
         if (cloak.Comp.SustainedDamage < cloak.Comp.DamageBeforeReveal)
             return;
 
-        var chance = Math.Clamp(cloak.Comp.SustainedDamage.Float() * cloak.Comp.RevealDamageMultiplier / 100f, 0f, 1f);
-        if (!_random.Prob(chance))
+        // Reserve start: Trauma heretic
+        var chance = Math.Clamp(cloak.Comp.SustainedDamage.Float() * cloak.Comp.RevealChanceMultiplier, 0f, 1f);
+        if (!SharedRandomExtensions.PredictedProb(Timing, chance, GetNetEntity(ent), GetNetEntity(cloak)))
+        // Reserve end
             return;
 
         if (cloak.Comp.DebuffOnEarlyReveal)
@@ -177,33 +160,21 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         RemoveShadowCloak(ent);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnCloakShutdown(Entity<ShadowCloakEntityComponent> ent, ref ComponentShutdown args)
     {
         var parent = ent.Comp.User ?? Transform(ent).ParentUid;
 
-        RestoreVirtualItemBlockers(ent.Owner, parent);
-
+        // Reserve: removed
+        // RestoreVirtualItemBlockers(ent.Owner, parent);
         if (!RemoveShadowCloak(parent))
-            PredictedQueueDel(ent.Owner);
+            // Reserve start: Trauma heretic
+            QueueDel(ent.Owner);
     }
 
-    private void RestoreVirtualItemBlockers(EntityUid cloak, EntityUid user)
-    {
-        if (!Exists(user) || TerminatingOrDeleted(user))
-            return;
-
-        var query = EntityQueryEnumerator<VirtualItemComponent>();
-        while (query.MoveNext(out var uid, out var virt))
-        {
-            if (virt.BlockingEntity != cloak)
-                continue;
-
-            virt.BlockingEntity = user;
-            Dirty(uid, virt);
-        }
-    }
-
+    [SubscribeLocalEvent]
     private void OnGetDoAfterSpeed(Entity<ShadowCloakedComponent> ent, ref GetDoAfterDelayMultiplierEvent args)
+            // Reserve end
     {
         if (GetShadowCloakEntity(ent) is { } cloak)
             args.Multiplier *= cloak.Comp.DoAfterSlowdown;
@@ -212,6 +183,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
     /// <summary>
     /// Failsafe method in case shadow cloak entity unparents from heretic
     /// </summary>
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnEntParentChanged(Entity<ShadowCloakEntityComponent> ent, ref EntParentChangedMessage args)
     {
         var userIsOldParent = ent.Comp.User == args.OldParent;
@@ -233,7 +205,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         // If old parent isn't shadow cloaked either or it is being deleted - delete us
         if (TerminatingOrDeleted(args.OldParent) || !HasComp<ShadowCloakedComponent>(args.OldParent))
         {
-            PredictedQueueDel(ent.Owner);
+            QueueDel(ent.Owner); // Reserve: Trauma heretic
             return;
         }
 
@@ -243,6 +215,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         _transform.SetParent(ent, args.Transform, ent.Comp.User.Value);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnShutdown(Entity<ShadowCloakedComponent> ent, ref ComponentShutdown args)
     {
         if (TerminatingOrDeleted(ent))
@@ -260,19 +233,22 @@ public abstract class SharedShadowCloakSystem : EntitySystem
                 continue;
 
             revealCooldown = cloak.RevealCooldown;
-            PredictedQueueDel(child);
+            // Reserve start: Trauma heretic
+            QueueDel(child);
         }
 
-        _modifier.RefreshMovementSpeedModifiers(ent);
+        _modifier.RefreshMovementSpeedModifiers(ent.Owner);
+            // Reserve end
 
         ResetAbilityCooldown(ent, revealCooldown);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStartup(Entity<ShadowCloakedComponent> ent, ref ComponentStartup args)
     {
         Startup(ent);
 
-        _modifier.RefreshMovementSpeedModifiers(ent);
+        _modifier.RefreshMovementSpeedModifiers(ent.Owner); // Reserve: Trauma heretic
 
         if (_net.IsClient)
             return;
@@ -347,7 +323,7 @@ public abstract class SharedShadowCloakSystem : EntitySystem
         foreach (var effect in effects)
         {
             result = true;
-            PredictedQueueDel(effect.Owner);
+            QueueDel(effect.Owner); // Reserve: Trauma heretic
         }
 
         return result;

@@ -1,45 +1,36 @@
-// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
-// SPDX-FileCopyrightText: 2025 Kirill <kirill@example.com>
-// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
-using System.Numerics;
-using Content.Goobstation.Common.Physics;
-using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Popups;
+using Content.Shared.Mind.Components;
+using Content.Shared.Popups;
+using Content.Server._Goobstation.Wizard.Systems;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
+using Content.Shared._Reserve.Heretic.Events;
+using Content.Shared._Reserve.Heretic.Systems.PathSpecific.Cosmos;
+using Content.Goobstation.Shared.Teleportation;
 using Content.Shared._Goobstation.Wizard.FadingTimedDespawn;
+using Robust.Shared.Player;
+
+using System.Numerics;
+using Content.Shared.Heretic;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
-using Content.Shared._Shitmed.Damage;
-using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Administration.Logs;
-using Content.Shared.Body.Systems;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
-using Content.Shared.Database;
-using Content.Shared.Heretic;
-using Content.Shared.Mind.Components;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Popups;
-using Content.Shared.Throwing;
-using Robust.Server.Audio;
-using Robust.Server.GameStates;
-using Robust.Shared.Map;
-using Robust.Shared.Player;
-using Robust.Shared.Random;
+using Content.Goobstation.Common.Physics;
+using Content.Goobstation.Shared.Teleportation.Systems;
+using Content.Server.Body.Systems;
 
 namespace Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
 
+/* Reserve: removed
 public sealed class StarGazerSystem : SharedStarGazerSystem
+*/
+public sealed partial class StarGazerSystem : SharedStarGazerSystem // Reserve: Trauma heretic
 {
+/* Reserve: removed
     [Dependency] private readonly PvsOverrideSystem _pvs = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly DamageableSystem _dmg = default!;
@@ -52,13 +43,27 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
     [Dependency] private readonly GhostRoleSystem _ghostRole = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private GhostRoleSystem _ghostRole = default!;
+    [Dependency] private TeleportSystem _teleport = default!;
+    [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private FadingTimedDespawnSystem _fadeDespawn = default!;
+    // Reserve end
 
+/* Reserve: removed
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ISharedAdminLogManager _admin = default!;
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private EntityQuery<GhostRoleComponent> _ghostRoleQuery = default!;
+    [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
+    // Reserve end
 
     public override void Initialize()
     {
         base.Initialize();
+/* Reserve: removed
 
         SubscribeLocalEvent<LaserBeamEndpointComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<LaserBeamEndpointComponent, ComponentShutdown>(OnShutdown);
@@ -68,57 +73,120 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
 
         SubscribeLocalEvent<StarGazerComponent, HereticMindDetachedEvent>(OnMindDetached);
         SubscribeLocalEvent<StarGazerComponent, StarGazerSeekMasterEvent>(OnSeekMaster);
+*/
         SubscribeLocalEvent<StarGazerComponent, TakeGhostRoleEvent>(OnTakeGhostRole,
             after: [typeof(GhostRoleSystem)]);
+/* Reserve: removed
 
         SubscribeLocalEvent<GhostAttemptHandleEvent>(OnGhost);
+*/
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnGhost(GhostAttemptHandleEvent args)
     {
         if (HasComp<StarGazerComponent>(args.Mind.CurrentEntity))
+/* Reserve: removed
         {
             args.Handled = true;
             args.Result = false;
         }
+*/
+            args.CanReturnGlobal = false; // Reserve: Trauma heretic
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnSeekMaster(Entity<StarGazerComponent> ent, ref StarGazerSeekMasterEvent args)
     {
+/* Reserve: removed
         if (!TryComp(ent, out HereticMinionComponent? minion) || !Exists(minion.BoundHeretic))
+*/
+        // Reserve start: Trauma heretic
+        if (!TryComp(ent, out HereticMinionComponent? minion) ||
+            !Exists(minion.BoundHeretic))
+        // Reserve end
             return;
 
+/* Reserve: removed
         args.Handled = true;
 
         TeleportStarGazer(ent, minion.BoundHeretic.Value);
+*/
+        args.Handled = TeleportStarGazer(ent, minion.BoundHeretic.Value); // Reserve: Trauma heretic
     }
 
+/* Reserve: removed
     private void TeleportStarGazer(Entity<StarGazerComponent> ent, EntityUid target)
+*/
+    private bool TeleportStarGazer(Entity<StarGazerComponent> ent, EntityUid target) // Reserve: Trauma heretic
     {
+/* Reserve: removed
         var xform = Transform(ent);
+*/
+        // Reserve start: Trauma heretic
+        if (IsPaused(target))
+            return false;
+        // Reserve end
 
+/* Reserve: removed
         _audio.PlayPvs(ent.Comp.TeleportSound, xform.Coordinates);
         Spawn(ent.Comp.TeleportEffect, xform.Coordinates);
         _pulling.StopAllPulls(ent);
         Xform.SetMapCoordinates((ent.Owner, xform), Xform.GetMapCoordinates(target));
         Spawn(ent.Comp.TeleportEffect, xform.Coordinates);
         _audio.PlayPvs(ent.Comp.TeleportSound, xform.Coordinates);
+*/
+        // Reserve start: Trauma heretic
+        var oldCoords = Transform(ent).Coordinates;
+        var newCoords = Transform(target).Coordinates;
+        if (!_teleport.Teleport(ent.Owner, newCoords, ent.Comp.TeleportSound, user: ent, predicted: false))
+            return false;
+
+        Spawn(ent.Comp.TeleportEffect, oldCoords);
+        Spawn(ent.Comp.TeleportEffect, newCoords);
+        return true;
+        // Reserve end
     }
 
+/* Reserve: removed
     private void OnMobStateChanged(Entity<CosmosPassiveComponent> ent, ref MobStateChangedEvent args)
+*/
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStateChanged(Entity<StarGazerComponent> ent, ref HereticStateChangedEvent args)
+    // Reserve end
     {
+/* Reserve: removed
         if (args.NewMobState == MobState.Dead)
+*/
+        if (!args.IsDead) // Reserve: Trauma heretic
         {
+/* Reserve: removed
             if (!Exists(ent.Comp.StarGazer) || TerminatingOrDeleted(ent.Comp.StarGazer.Value))
                 return;
 
             KillStarGazer(ent.Comp.StarGazer.Value);
+*/
+            // Reserve start: Trauma heretic
+            RemCompDeferred<FadingTimedDespawnComponent>(ent);
+            Status.TryRemoveStatusEffect(ent, ent.Comp.InactiveStatus);
+            // Reserve end
             return;
         }
 
+/* Reserve: removed
         if (args.NewMobState != MobState.Alive)
+*/
+        // Reserve start: Trauma heretic
+        if (args.Temporary)
+        {
+            if (!Status.HasStatusEffect(ent, ent.Comp.InactiveStatus))
+                Status.TryAddStatusEffect(ent, ent.Comp.InactiveStatus, out _);
+        // Reserve end
             return;
+        } // Reserve: Trauma heretic
 
+/* Reserve: removed
         var starGazer = ResolveStarGazer(ent.AsNullable(), out _);
         if (starGazer == null)
             return;
@@ -129,14 +197,17 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
 
     private void OnMindDetached(Entity<StarGazerComponent> ent, ref HereticMindDetachedEvent args)
     {
+*/
         KillStarGazer(ent);
     }
 
     private void KillStarGazer(EntityUid starGazer)
     {
-        var fading = EnsureComp<FadingTimedDespawnComponent>(starGazer);
+        // Reserve start: FadingTimedDespawnComponent
+        var fading = EnsureComp<Content.Shared._Goobstation.Wizard.FadingTimedDespawn.FadingTimedDespawnComponent>(starGazer);
         fading.FadeOutTime = 5f;
         fading.Lifetime = 0f;
+        // Reserve end
     }
 
     private void OnTakeGhostRole(Entity<StarGazerComponent> ent, ref TakeGhostRoleEvent args)
@@ -160,26 +231,51 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
             PopupType.Large);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnReset(Entity<CosmosPassiveComponent> ent, ref ResetStarGazerConsciousnessEvent args)
     {
         args.Handled = true;
 
+/* Reserve: removed
         var starGazer = ResolveStarGazer(ent.Owner, out var spawned);
         if (starGazer == null || spawned)
+*/
+        if (ResolveStarGazer(ent.Owner, out var spawned) is not { } starGazer || spawned) // Reserve: Trauma heretic
             return;
 
+/* Reserve: removed
         if (TryComp(starGazer.Value, out ActorComponent? actor))
             starGazer.Value.Comp.ResettingMindSession = actor.PlayerSession;
+*/
+        // Reserve start: Trauma heretic
+        if (TryComp(starGazer, out ActorComponent? actor))
+            starGazer.Comp.ResettingMindSession = actor.PlayerSession;
+        // Reserve end
 
+/* Reserve: removed
         EnsureComp<GhostTakeoverAvailableComponent>(starGazer.Value).IgnoreMindCheck = true;
         var role = EnsureComp<GhostRoleComponent>(starGazer.Value);
+*/
+        // Reserve start: Trauma heretic
+        EnsureComp<GhostTakeoverAvailableComponent>(starGazer).IgnoreMindCheck = true;
+        var role = EnsureComp<GhostRoleComponent>(starGazer);
+        // Reserve end
         _ghostRole.SetTaken(role, false);
+/* Reserve: removed
         _ghostRole.RegisterGhostRole((starGazer.Value, role));
+*/
+        // Reserve start: Trauma heretic
+        _ghostRole.RegisterGhostRole((starGazer, role));
+
+        starGazer.Comp.GhostRoleTimer = Timing.CurTime + starGazer.Comp.GhostRoleTime;
+        // Reserve end
     }
 
     private void RemoveGhostRole(Entity<StarGazerComponent, GhostRoleComponent?> ent, bool hasMind, bool resettingMind)
     {
+/* Reserve: removed
         ent.Comp1.GhostRoleAccumulator = 0f;
+*/
         ent.Comp1.ResettingMindSession = null;
 
         if (!hasMind || resettingMind || !Resolve(ent, ref ent.Comp2, false) || ent.Comp2.Taken)
@@ -193,6 +289,7 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
     {
         base.Update(frameTime);
 
+/* Reserve: removed
         var xformQuery = GetEntityQuery<TransformComponent>();
         var jointQuery = GetEntityQuery<ComplexJointVisualsComponent>();
         var mobStateQuery = GetEntityQuery<MobStateComponent>();
@@ -200,17 +297,44 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
         var ghostRoleQuery = GetEntityQuery<GhostRoleComponent>();
         var actorQuery = GetEntityQuery<ActorComponent>();
         var minionQuery = GetEntityQuery<HereticMinionComponent>();
+*/
+        var now = Timing.CurTime; // Reserve: Trauma heretic
 
+/* Reserve: removed
         var query = EntityQueryEnumerator<StarGazerComponent, MindContainerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var starGazer, out var mindContainer, out var xform))
+*/
+        // Reserve start: Trauma heretic
+        var query = EntityQueryEnumerator<StarGazerComponent, HereticMinionComponent, MindContainerComponent,
+            TransformComponent>();
+        while (query.MoveNext(out var uid, out var starGazer, out var minion, out var mindContainer, out var xform))
+        // Reserve end
         {
             var hasMind = mindContainer.HasMind;
             var resettingMind = starGazer.ResettingMindSession != null;
+/* Reserve: removed
             var changedSession = resettingMind && (!actorQuery.TryComp(uid, out var actor) ||
                 actor.PlayerSession != starGazer.ResettingMindSession);
+*/
+            // Reserve start: Trauma heretic
+            var changedSession = resettingMind && (!_actorQuery.TryComp(uid, out var actor) ||
+                                                   actor.PlayerSession != starGazer.ResettingMindSession);
+            // Reserve end
 
+/* Reserve: removed
             var minion = minionQuery.CompOrNull(uid);
+*/
+            // Reserve start: Trauma heretic
+            if (changedSession)
+                RemoveGhostRole((uid, starGazer), hasMind, resettingMind);
+            else if (hasMind && resettingMind && _ghostRoleQuery.TryComp(uid, out var ghostRole))
+            {
+                if (now > starGazer.GhostRoleTimer)
+                {
+                    starGazer.GhostRoleTimer = now + starGazer.GhostRoleTime;
+            // Reserve end
 
+/* Reserve: removed
             if (minion != null && Exists(minion.BoundHeretic))
             {
                 if (changedSession)
@@ -218,7 +342,10 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                 else if (hasMind && resettingMind &&  ghostRoleQuery.TryComp(uid, out var ghostRole))
                 {
                     starGazer.GhostRoleAccumulator += frameTime;
+*/
+                    RemoveGhostRole((uid, starGazer, ghostRole), hasMind, resettingMind); // Reserve: Trauma heretic
 
+/* Reserve: removed
                     if (starGazer.GhostRoleAccumulator > starGazer.GhostRoleTimer)
                     {
                         RemoveGhostRole((uid, starGazer, ghostRole), hasMind, resettingMind);
@@ -230,7 +357,13 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                 }
                 else
                     RemoveGhostRole((uid, starGazer), hasMind, resettingMind);
+*/
+                    // Reserve start: Trauma heretic
+                    if (!Exists(minion.BoundHeretic))
+                        continue;
+                    // Reserve end
 
+/* Reserve: removed
                 starGazer.ResetDistanceAccumulator += frameTime;
 
                 if (starGazer.ResetDistanceAccumulator > starGazer.ResetDistanceTimer)
@@ -239,15 +372,37 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
 
                     if (!Xform.InRange((uid, xform), minion.BoundHeretic.Value, starGazer.MaxDistance))
                         TeleportStarGazer((uid, starGazer), minion.BoundHeretic.Value);
+*/
+                    // Reserve start: Trauma heretic
+                    _popup.PopupEntity(Loc.GetString("heretic-stargazer-consciousness-reset-fail"),
+                        minion.BoundHeretic.Value,
+                        minion.BoundHeretic.Value,
+                        PopupType.Large);
+                    // Reserve end
                 }
             }
+            // Reserve start: Trauma heretic
+            else
+                RemoveGhostRole((uid, starGazer), hasMind, resettingMind);
+            // Reserve end
 
+/* Reserve: removed
             if (!starGazeQuery.TryComp(uid, out var starGaze))
+*/
+            if (now < starGazer.ResetDistanceTimer) // Reserve: Trauma heretic
                 continue;
 
+/* Reserve: removed
             if (!starGaze.StartedBlasting)
+*/
+            // Reserve start: Trauma heretic
+            starGazer.ResetDistanceTimer = now + starGazer.ResetDistanceTime;
+
+            if (!Exists(minion.BoundHeretic))
+            // Reserve end
                 continue;
 
+/* Reserve: removed
             if (!jointQuery.TryComp(uid, out var joint))
             {
                 QueueDel(starGaze.Endpoint);
@@ -387,13 +542,13 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                     _admin.Add(LogType.Gib,
                         LogImpact.Medium,
                         $"{ToPrettyString(uid):user} ashed {ToPrettyString(noob):target} using star gazer laser beam");
-                    /* Annoying popup spam
+                    / * Annoying popup spam
                     _popup.PopupCoordinates(Loc.GetString("heretic-stargaze-obliterate-other",
                             ("uid", Identity.Entity(noob, EntityManager))),
                         coords,
                         Filter.PvsExcept(noob),
                         true,
-                        PopupType.LargeCaution);*/
+                        PopupType.LargeCaution);* /
                     _popup.PopupCoordinates(Loc.GetString("heretic-stargaze-obliterate-user"),
                         coords,
                         noob,
@@ -473,8 +628,14 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
                     playSound: false,
                     predicted: false); // Trauma
             }
+*/
+            // Reserve start: Trauma heretic
+            if (!Xform.InRange((uid, xform), minion.BoundHeretic.Value, starGazer.MaxDistance))
+                TeleportStarGazer((uid, starGazer), minion.BoundHeretic.Value);
+            // Reserve end
         }
     }
+/* Reserve: removed
 
     private static Dictionary<NetEntity, ComplexJointVisualsData> GetJointData(ComplexJointVisualsComponent joint)
     {
@@ -574,4 +735,5 @@ public sealed class StarGazerSystem : SharedStarGazerSystem
 
         _pvs.RemoveGlobalOverride(ent);
     }
+*/
 }

@@ -4,12 +4,27 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+// Reserve start: Trauma heretic
+[RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentPause, AutoGenerateComponentState]
+// Reserve end
 public sealed partial class FireBlastedComponent : BaseSpriteOverlayComponent
 {
+    // Reserve start: Trauma heretic
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextUpdate;
+
+    [DataField]
+    public TimeSpan UpdateDelay = TimeSpan.FromMilliseconds(200);
+
+    // Reserve end
     [DataField]
     public SoundSpecifier? Sound = new SoundPathSpecifier("/Audio/Magic/fireball.ogg");
 
@@ -17,13 +32,17 @@ public sealed partial class FireBlastedComponent : BaseSpriteOverlayComponent
     public int BouncesForBonusEffect = 4;
 
     [DataField]
+    /* Reserve: removed
     public float TickInterval = 0.2f;
 
     [DataField]
+    */
     public bool ShouldBounce = true;
+    /* Reserve: removed
 
     [ViewVariables(VVAccess.ReadWrite)]
     public float Accumulator;
+    */
 
     [DataField]
     public int MaxBounces = 4;
@@ -62,7 +81,7 @@ public sealed partial class FireBlastedComponent : BaseSpriteOverlayComponent
     public float CollisionFireStacks = 0.5f;
 
     [DataField]
-    public float FireProtectionPenetration = 0.5f;
+    public float FireProtectionPenetration = 0.35f; // Reserve: Trauma heretic
 
     [DataField]
     public DamageSpecifier FireBlastDamage = new()
@@ -78,7 +97,7 @@ public sealed partial class FireBlastedComponent : BaseSpriteOverlayComponent
     {
         DamageDict =
         {
-            { "Heat", 15f },
+            { "Heat", 25f }, // Reserve: Trauma heretic
         },
     };
 
@@ -93,7 +112,7 @@ public sealed partial class FireBlastedComponent : BaseSpriteOverlayComponent
 
 
     [DataField]
-    public EntProtoId FireBlastBeamDataId = "fireblast";
+    public string FireBlastBeamDataId = "fireblast"; // Reserve: Trauma heretic
 
     [DataField]
     public SpriteSpecifier FireBlastBeamSprite =

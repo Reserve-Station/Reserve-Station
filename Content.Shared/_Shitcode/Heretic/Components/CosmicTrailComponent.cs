@@ -1,4 +1,10 @@
 using Robust.Shared.GameStates;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -14,7 +20,7 @@ public sealed partial class CosmicTrailComponent : Component
     [DataField]
     public int Strength;
 
-    [DataField, AutoPausedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField] // Reserve: Trauma heretic
     public TimeSpan NextCosmicFieldTime = TimeSpan.Zero;
 
     [DataField]

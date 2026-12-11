@@ -150,6 +150,7 @@ public sealed partial class BloodstreamComponent : Component
     /// Slime-people might use slime as their blood or something like that.
     /// </remarks>
     [DataField, AutoNetworkedField]
+    [Access(typeof(SharedBloodstreamSystem), Other = AccessPermissions.ReadExecute)] // Reserve: allow GetColor
     public Solution BloodReferenceSolution = new([new("Blood", 300)]);
 
     /// <summary>

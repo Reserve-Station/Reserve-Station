@@ -31,6 +31,7 @@ using Content.Shared.IoC;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 using Content.Client._Starlight.Shaders;
+using Content.Client._Reserve.PipelineMetrics;
 
 namespace Content.Client.IoC
 {
@@ -71,6 +72,7 @@ namespace Content.Client.IoC
             collection.Register<GuidebookLocalizationManager>(); // Reserve localized guidebook
             collection.Register<IStarlightShaderManager, StarlightShaderManager>(); // Starlight
             collection.Register<RunechatFontCache>(); // Goob
+            collection.Register<PipelineMetricsClientManager>(); // Reserve edit: pipeline metrics
         }
     }
 }

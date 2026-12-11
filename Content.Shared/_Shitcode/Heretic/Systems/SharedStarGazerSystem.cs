@@ -1,6 +1,8 @@
+using Content.Shared._Reserve.Physics;
 using System.Numerics;
 using Content.Goobstation.Common.Physics;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
@@ -15,40 +17,62 @@ using Robust.Shared.Player;
 using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Content.Shared.Mind;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
+using Content.Shared.Heretic.Prototypes;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public abstract class SharedStarGazerSystem : EntitySystem
+public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] protected readonly IGameTiming Timing = default!;
-    [Dependency] protected readonly SharedTransformSystem Xform = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] protected StatusEffectsSystem Status = default!;
+    [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] protected SharedTransformSystem Xform = default!;
+    // Reserve end
 
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _hereticAbility = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private SharedHereticAbilitySystem _hereticAbility = default!;
+    [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedStarMarkSystem _starMark = default!;
+    [Dependency] private SharedContinuousBeamSystem _beam = default!;
+    // Reserve end
 
-    protected const string JointId = "stargaze";
+    public const string JointId = "stargaze"; // Reserve: Trauma heretic
 
-    public override void Initialize()
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStarGazerAttackAttempt(Entity<StarGazerComponent> ent, ref AttackAttemptEvent args)
+    // Reserve end
     {
-        base.Initialize();
-
-        SubscribeLocalEvent<StarGazerComponent, StarGazeEvent>(OnStarGaze);
-        SubscribeLocalEvent<StarGazerComponent, MeleeHitEvent>(OnStarGazerHit);
-
-        SubscribeLocalEvent<StarGazeComponent, StarGazeDoAfterEvent>(OnStarGazeDoAfter);
-        SubscribeLocalEvent<StarGazeComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovespeed);
-        SubscribeLocalEvent<StarGazeComponent, ComponentStartup>(OnStarGazeStartup);
-        SubscribeLocalEvent<StarGazeComponent, ComponentShutdown>(OnStarGazeShutdown);
-        SubscribeLocalEvent<StarGazeComponent, AttackAttemptEvent>(OnStarGazeAttackAttempt);
-
-        SubscribeAllEvent<LaserBeamEndpointPositionEvent>(OnGetPosition);
+        // Reserve start: Trauma heretic
+        if (Status.HasStatusEffect(ent, ent.Comp.InactiveStatus))
+            args.Cancel();
+        // Reserve end
     }
 
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnResolveStarGazer(Entity<HereticComponent> ent, ref EventHereticResolveStarGazer args)
+    {
+        if (!TryComp(ent, out MindComponent? mind) || mind.OwnedEntity is not { } uid)
+            return;
+
+        ResolveStarGazer(uid, out _, false);
+    }
+
+    [SubscribeLocalEvent]
+    // Reserve end
     private void OnStarGazerHit(Entity<StarGazerComponent> ent, ref MeleeHitEvent args)
     {
         foreach (var uid in args.HitEntities)
@@ -57,78 +81,65 @@ public abstract class SharedStarGazerSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStarGazeAttackAttempt(Entity<StarGazeComponent> ent, ref AttackAttemptEvent args)
     {
         args.Cancel();
     }
 
-    private void OnGetPosition(LaserBeamEndpointPositionEvent ev)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStarGazeShutdown(Entity<StarGazeComponent> ent, ref ComponentShutdown args)
+    // Reserve end
     {
-        if (!TryGetEntity(ev.Uid, out var uid))
-            return;
-
-        if (!TryComp(uid.Value, out StarGazeComponent? starGaze) || !TryComp(uid.Value, out TransformComponent? xform))
-            return;
-
-        if (xform.MapID != ev.Coordinates.MapId)
-            return;
-
-        var pos = ev.Coordinates;
-        var ourPos = Xform.GetWorldPosition(xform);
-
-        var dir = pos.Position - ourPos;
-        var len = dir.Length();
-        var newLen = Math.Clamp(len, starGaze.MinMaxLaserRange.X, starGaze.MinMaxLaserRange.Y);
-        if (Math.Abs(len - newLen) > 0.01f)
-            pos = new MapCoordinates(ourPos + dir * newLen / len, xform.MapID);
-
-        if (starGaze.CursorPosition == pos)
-            return;
-
-        starGaze.CursorPosition = pos;
-        Dirty(uid.Value, starGaze);
-    }
-
-    protected virtual void OnStarGazeShutdown(Entity<StarGazeComponent> ent, ref ComponentShutdown args)
-    {
+        // Reserve start: Trauma heretic
         if (!TerminatingOrDeleted(ent))
-            _movement.RefreshMovementSpeedModifiers(ent);
-
-        if (Exists(ent.Comp.BeamSoundEnt))
-            PredictedQueueDel(ent.Comp.BeamSoundEnt);
+            _movement.RefreshMovementSpeedModifiers(ent.Owner);
+        // Reserve end
     }
 
-    protected virtual void OnStarGazeStartup(Entity<StarGazeComponent> ent, ref ComponentStartup args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStarGazeStartup(Entity<StarGazeComponent> ent, ref ComponentStartup args)
+    // Reserve end
     {
-        _movement.RefreshMovementSpeedModifiers(ent);
+        _movement.RefreshMovementSpeedModifiers(ent.Owner); // Reserve: Trauma heretic
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnRefreshMovespeed(Entity<StarGazeComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
         if (ent.Comp.LifeStage < ComponentLifeStage.Stopping)
             args.ModifySpeed(ent.Comp.Slowdown.X, ent.Comp.Slowdown.Y, true);
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStarGazeDoAfter(Entity<StarGazeComponent> ent, ref StarGazeDoAfterEvent args)
     {
         var (uid, comp) = ent;
 
-        if (args.Cancelled || args.Handled || comp.CursorPosition == null)
+        // Reserve start: Trauma heretic
+        if (!TryComp(uid, out ReserveContinuousBeamGunComponent? gun))
+            return;
+
+        if (args.Cancelled || args.Handled || gun.ShootCoordinates is not { } coords || !coords.IsValid(EntityManager))
+        // Reserve end
         {
             if (TryGetEntity(args.OrbEffect, out var orb) && Exists(orb.Value))
-                PredictedQueueDel(orb.Value);
+                QueueDel(orb.Value); // Reserve: Trauma heretic
 
             RemCompDeferred(uid, comp);
             return;
         }
 
-        if (comp.CursorPosition.Value.MapId != Transform(uid).MapID)
+        if (_beam.ShootLaser(uid, uid) == null) // Reserve: Trauma heretic
         {
             RemCompDeferred(uid, comp);
             return;
         }
 
         args.Handled = true;
+        /* Reserve: removed
 
         if (_net.IsServer)
         {
@@ -152,8 +163,10 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         comp.StartedBlasting = true;
         Dirty(ent);
+        */
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStarGaze(Entity<StarGazerComponent> ent, ref StarGazeEvent args)
     {
         if (!_hereticAbility.TryUseAbility(args, false))
@@ -174,7 +187,7 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         if (!_doAfter.TryStartDoAfter(doArgs))
         {
-            PredictedQueueDel(orbEffect);
+            QueueDel(orbEffect); // Reserve: Trauma heretic
             return;
         }
 
@@ -192,12 +205,14 @@ public abstract class SharedStarGazerSystem : EntitySystem
         spawned = false;
 
         if (!Resolve(summoner, ref summoner.Comp, false) ||
-            !_heretic.TryGetHereticComponent(summoner, out var heretic, out var mind) ||
-            heretic.CurrentPath != "Cosmos" || checkAscend && !heretic.Ascended)
+            // Reserve start: Trauma heretic
+            !_heretic.TryGetHereticComponent(summoner.Owner, out var heretic, out var mind) ||
+            heretic.CurrentPath != HereticPath.Cosmos || checkAscend && !heretic.Ascended)
+            // Reserve end
             return null;
 
         StarGazerComponent? comp;
-        HereticMinionComponent? minion;
+        HereticMinionComponent? minion; // Reserve: Trauma heretic
 
         var starGazer = summoner.Comp.StarGazer;
         if (!Exists(starGazer))
@@ -209,7 +224,10 @@ public abstract class SharedStarGazerSystem : EntitySystem
                 spawnCoords ?? Transform(summoner).Coordinates);
             Xform.AttachToGridOrMap(starGazer.Value);
             comp = EnsureComp<StarGazerComponent>(starGazer.Value);
+            // Reserve start: Trauma heretic
             minion = EnsureComp<HereticMinionComponent>(starGazer.Value);
+            minion.MinionId = GetNetEntity(mind).Id;
+            // Reserve end
             minion.BoundHeretic = summoner;
             summoner.Comp.StarGazer = starGazer.Value;
             heretic.Minions.Add(starGazer.Value);
@@ -225,10 +243,11 @@ public abstract class SharedStarGazerSystem : EntitySystem
 
         comp = EnsureComp<StarGazerComponent>(starGazer.Value);
 
-        if (EnsureComp<HereticMinionComponent>(starGazer.Value, out minion) &&
+        if (EnsureComp<HereticMinionComponent>(starGazer.Value, out minion) && // Reserve: Trauma heretic
             minion.BoundHeretic == summoner.Owner)
             return (starGazer.Value, comp);
 
+        minion.MinionId = GetNetEntity(mind).Id; // Reserve: Trauma heretic
         minion.BoundHeretic = summoner.Owner;
         Dirty(starGazer.Value, minion);
 

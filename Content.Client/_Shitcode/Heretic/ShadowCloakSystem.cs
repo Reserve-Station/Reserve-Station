@@ -4,6 +4,10 @@ using Content.Client._Reserve.Viewcone;
 using Content.Client._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Goobstation.Wizard.Traps;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Rust;
+using Content.Shared._Reserve.Heretic.Components.Side;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitcode.Heretic.Systems;
@@ -16,6 +20,14 @@ public sealed class ShadowCloakSystem : SharedShadowCloakSystem
 {
     [Dependency] private readonly SpriteVisibilitySystem _spriteVis = default!; // Reserve: SpriteSystem -> SpriteVisibilitySystem
     [Dependency] private readonly AppearanceSystem _appearance = default!;
+    // Reserve start
+    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private readonly EntityQuery<SpriteComponent> _spriteQuery = default!;
+
+    private TimeSpan _nextUpdate;
+
+    private static readonly TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
+    // Reserve end
 
     public override void Initialize()
     {
@@ -27,9 +39,59 @@ public sealed class ShadowCloakSystem : SharedShadowCloakSystem
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<IceCubeComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<StarMarkComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<VoidCurseComponent>>(UpdateOverlay);
+        // Reserve start
+        SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<HereticEyeOverlayComponent>>(UpdateOverlay);
+        SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<SacramentsOfPowerComponent>>(UpdateOverlay);
+        SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<HereticArenaParticipantComponent>>(UpdateOverlay);
+        SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<AimedRifleMarkerComponent>>(UpdateOverlay);
+        SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<UnfathomableCurioShieldComponent>>(UpdateOverlay);
+        // Reserve end
 
         SubscribeLocalEvent<ShadowCloakEntityComponent, ComponentStartup>(OnEntityStartup);
+
+        UpdatesOutsidePrediction = true; // Reserve
     }
+
+    // Reserve start: sync post shaders user -> cloak
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = Timing.CurTime;
+
+        if (now < _nextUpdate)
+            return;
+
+        _nextUpdate = now + UpdateDelay;
+
+        var query = EntityQueryEnumerator<ShadowCloakEntityComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out var cloak, out var sprite))
+        {
+            if (cloak.User is not { } user || !Exists(user) || !_spriteQuery.TryComp(user, out var userSprite))
+                continue;
+
+            foreach (var shader in cloak.ShadersToCopy)
+            {
+                if (!_sprite.TryGetPostShader((user, userSprite), shader, out var entry))
+                {
+                    _sprite.RemovePostShader((uid, sprite), shader);
+                    continue;
+                }
+
+                if (_sprite.HasPostShader((uid, sprite), shader))
+                    continue;
+
+                var args = new SpriteComponent.PostShaderArgs(shader, entry.Shader)
+                {
+                    Before = entry.Before,
+                    After = entry.After,
+                };
+
+                _sprite.SetPostShader((uid, sprite), args);
+            }
+        }
+    }
+    // Reserve end
 
     private void OnEntityStartup(Entity<ShadowCloakEntityComponent> ent, ref ComponentStartup args)
     {

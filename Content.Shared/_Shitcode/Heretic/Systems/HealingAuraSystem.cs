@@ -1,20 +1,35 @@
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Timing;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Heretic;
+using Content.Shared.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class HealingAuraSystem : EntitySystem
+public sealed partial class HealingAuraSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly IComponentFactory _compFact = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IComponentFactory _compFact = default!;
+    // Reserve end
 
-    [Dependency] private readonly SharedHereticAbilitySystem _heretic = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private SharedHereticAbilitySystem _heretic = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    // Reserve end
 
     public override void Update(float frameTime)
     {
@@ -40,13 +55,18 @@ public sealed class HealingAuraSystem : EntitySystem
                 if (multiplier == 0f)
                     continue;
 
-                _heretic.IHateWoundMed((ent, damageable, null, null),
+                _heretic.IHateWoundMed((ent, damageable, null), // Reserve: Trauma heretic
                     aura.ToHeal * multiplier,
+                    /* Reserve: removed
                     aura.BoneHeal * multiplier,
                     aura.PainHeal * multiplier,
                     aura.WoundHeal * multiplier,
+                    */
                     aura.BloodHeal * multiplier,
-                    aura.BleedHeal * multiplier);
+                    // Reserve start: Trauma heretic
+                    aura.BleedHeal * multiplier,
+                    aura.BoneHeal * multiplier);
+                    // Reserve end
             }
         }
     }

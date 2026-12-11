@@ -1,0 +1,97 @@
+<Document>
+  # Путь Замка
+
+  Сложность: [color=orange]Средний[/color]
+
+  Путь Замка строится вокруг доступов, контроля зон, краж и гаджетов.
+  Выбирайте этот путь, если предпочитаете менее лобовой стиль игры и хотите быть скользкой крысой.
+
+  ## Плюсы
+
+  - Хватка Мансуса открывает любые замки, взламывает любые терминалы и обходит любые ограничения доступа.
+  - Еретики Замка получают по одному бесплатному побочному знанию на каждом уровне — идеально для экспериментов с диковинами из лавки.
+  - Еретики Замка не получают видимую ауру после потери способности ломать клинки, оставаясь скрытными даже на поздних этапах.
+
+  ## Минусы
+
+  - Самый слабый путь еретика в прямом бою.
+  - Крайне ограниченные прямые боевые бонусы.
+  - Нет встроенных защитных бонусов и иммунитетов.
+  - Нет мобильности или дополнительной прямой телепортации.
+  - Сильно зависит от добычи ресурсов в других отделах, у игроков и в игровом мире.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Секрет стюарда</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, Лом</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт Клинок Ключа.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Захват замка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка способна открыть что угодно.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Знак замка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку замка, временно лишая жертву всех доступов.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Бремя хранителя ключей</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Дверь, ID-карта, Железный стержень</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт Жуткую ID-карту, позволяющую связывать две двери в порталы для еретиков и случайно телепортировать язычников. Также поглощает доступы других ID-карт.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Неверный ключ</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Отвёртка, (дешёвые) изол. перчатки, кусачки</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Инструмент для минирования дверей: при попытке пройти щупальце притянет и сожмёт язычника.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Ловкость взломщика</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Alt+ЛКМ по цели клинком в боевом режиме крадёт предмет из её руки.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Открывающий клинок</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Клинок наносит более тяжёлые раны и может вызвать рваное кровоточащее расслоение при атаке.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Обряд консьержа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Мелок, Деревянная доска, Мультитул</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт Справочник Лабиринта — магический предмет, материализующий непроходимые баррикады.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Отпереть лабиринт</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три трупа без сердца</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Открывает портал Лабиринта, быстро призывающий верных существ Мансуса. Даёт иммунитет к давлению и температуре. Клинки становятся смертоноснее. Вы можете превращаться в усиленных существ Мансуса.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Даёт одно бесплатное побочное знание на каждом уровне.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Скользящий облик</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Скрывает от камер и людей на расстоянии, глушит шаги и скрывает голос.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка больше не уходит на перезарядку при открытии замков.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Рентгеновское зрение.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Хватка Мансуса открывает всё — шлюзы, консоли и даже экзокостюмы, но не даёт прямых боевых эффектов против игроков. Зато она накладывает метку, которая при срабатывании не даст жертве покинуть помещение.
+  - Ваш клинок работает как лом! Его можно носить на поясе инструментов и в нужный момент вскрывать им шлюзы.
+  - Рваное кровоточащее расслоение, вызванное вашим клинком, нельзя вылечить мазями и химией — требуется хирургия.
+  - Вызов такого расслоения на изувеченном торсе силой вскрывает грудную клетку, позволяя легче извлечь сердце хирургически ради вознесения.
+  - Жуткая ID-карта связывает порталом 2 разных шлюза — удобно для создания тайного убежища.
+  - Используйте Справочник Лабиринта, чтобы отрываться от преследователей: он создаёт стены, непроходимые ни для кого.
+
+</Document>

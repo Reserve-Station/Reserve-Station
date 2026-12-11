@@ -1,15 +1,28 @@
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Content.Shared.Heretic;
+using Content.Shared.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class VelocityModifierContactsSystem : EntitySystem
+public sealed partial class VelocityModifierContactsSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    // Reserve end
 
     private readonly HashSet<EntityUid> _toUpdate = new();
     private readonly HashSet<EntityUid> _toRemove = new();
@@ -17,10 +30,12 @@ public sealed class VelocityModifierContactsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        /* Reserve: removed
         SubscribeLocalEvent<VelocityModifierContactsComponent, StartCollideEvent>(OnEntityEnter);
         SubscribeLocalEvent<VelocityModifierContactsComponent, EndCollideEvent>(OnEntityExit);
         SubscribeLocalEvent<VelocityModifierContactsComponent, ComponentShutdown>(OnShutdown);
 
+        */
         UpdatesAfter.Add(typeof(SharedPhysicsSystem));
     }
 
@@ -43,12 +58,15 @@ public sealed class VelocityModifierContactsSystem : EntitySystem
         _toUpdate.Clear();
     }
 
-    private void OnShutdown(EntityUid uid, VelocityModifierContactsComponent component, ComponentShutdown args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnShutdown(Entity<VelocityModifierContactsComponent> ent, ref ComponentShutdown args)
+    // Reserve end
     {
-        if (!TryComp(uid, out PhysicsComponent? phys))
+        if (!TryComp(ent, out PhysicsComponent? phys)) // Reserve: Trauma heretic
             return;
 
-        _toUpdate.UnionWith(_physics.GetContactingEntities(uid, phys));
+        _toUpdate.UnionWith(_physics.GetContactingEntities(ent, phys)); // Reserve: Trauma heretic
     }
 
     private void RefreshVelocity(EntityUid uid)
@@ -93,25 +111,31 @@ public sealed class VelocityModifierContactsSystem : EntitySystem
         }
     }
 
-    private void OnEntityExit(EntityUid uid, VelocityModifierContactsComponent component, ref EndCollideEvent args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnEndCollide(Entity<VelocityModifierContactsComponent> ent, ref EndCollideEvent args)
+    // Reserve end
     {
-        if (!component.IsActive)
+        if (!ent.Comp.IsActive || ent.Comp.CollisionFixture != args.OurFixtureId) // Reserve: Trauma heretic
             return;
 
         var otherUid = args.OtherEntity;
 
-        if (!CheckWhitelist(otherUid, component))
+        if (!CheckWhitelist(otherUid, ent.Comp)) // Reserve: Trauma heretic
             return;
 
         _toUpdate.Add(otherUid);
     }
 
-    private void OnEntityEnter(EntityUid uid, VelocityModifierContactsComponent component, ref StartCollideEvent args)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnStartCollide(Entity<VelocityModifierContactsComponent> ent, ref StartCollideEvent args)
+    // Reserve end
     {
-        if (!component.IsActive)
+        if (!ent.Comp.IsActive || ent.Comp.CollisionFixture != args.OurFixtureId) // Reserve: Trauma heretic
             return;
 
-        if (!CheckWhitelist(args.OtherEntity, component))
+        if (!CheckWhitelist(args.OtherEntity, ent.Comp)) // Reserve: Trauma heretic
             return;
 
         AddModifiedEntity(args.OtherEntity);

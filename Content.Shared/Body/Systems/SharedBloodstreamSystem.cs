@@ -446,6 +446,15 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// Solution of removed chemicals or null if none were removed.
     /// </returns>
     public Solution? FlushChemicals(Entity<BloodstreamComponent?> ent, FixedPoint2 quantity, ProtoId<ReagentPrototype>? excludedReagent = null)
+        => FlushChemicals(ent, quantity, excludedReagent, null); // Reserve: support multiple excluded reagents
+
+    // Reserve start: support multiple excluded reagents
+    public Solution? FlushChemicals(
+        Entity<BloodstreamComponent?> ent,
+        FixedPoint2 quantity,
+        ProtoId<ReagentPrototype>? excludedReagent,
+        IReadOnlyCollection<ProtoId<ReagentPrototype>>? excludedReagents)
+    // Reserve end
     {
         if (!Resolve(ent, ref ent.Comp, logMissing: false)
             || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var bloodSolution))
@@ -456,7 +465,9 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         for (var i = bloodSolution.Contents.Count - 1; i >= 0; i--)
         {
             var (reagentId, _) = bloodSolution.Contents[i];
-            if (ent.Comp.BloodReferenceSolution.ContainsPrototype(reagentId.Prototype) || reagentId.Prototype == excludedReagent)
+            if (ent.Comp.BloodReferenceSolution.ContainsPrototype(reagentId.Prototype)
+                || reagentId.Prototype == excludedReagent
+                || (excludedReagents?.Contains(reagentId.Prototype) ?? false)) // Reserve: support multiple excluded reagents
                 continue;
 
             var reagentFlushAmount = SolutionContainer.RemoveReagent(ent.Comp.BloodSolution.Value, reagentId, quantity);

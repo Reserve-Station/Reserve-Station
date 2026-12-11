@@ -4,3 +4,8 @@
   id: Mutations
   name: entity-category-name-mutations
   hideSpawnMenu: true
+
+- type: entityCategory
+  id: HereticRituals
+  name: entity-category-name-heretic-rituals
+  hideSpawnMenu: true

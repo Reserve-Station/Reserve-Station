@@ -1,0 +1,20 @@
+﻿- type: componentRegistry
+  id: ComponentsToRemoveOnGhoulify
+  components:
+  - type: Respirator
+    damage: {}
+    damageRecovery: {}
+  - type: Barotrauma
+    damage: {}
+  - type: Temperature
+  - type: Pacified
+  - type: Dragon
+    carpRiftHealing: {}
+
+- type: componentRegistry
+  id: ComponentsToRemoveOnUnGhoulify
+  components:
+  - type: Ghoul
+  - type: HereticMinion
+  - type: WeakToHoly
+  - type: GhostTakeoverAvailable

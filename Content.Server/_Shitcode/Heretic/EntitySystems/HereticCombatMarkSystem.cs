@@ -1,31 +1,25 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server.Body.Systems;
-using Content.Shared.Doors.Components;
-using Content.Shared.Doors.Systems;
-using Content.Shared.Heretic;
-using Robust.Shared.Audio;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Random;
-using Robust.Shared.Timing;
-using System.Linq;
-using Content.Shared.Humanoid;
-using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
-using Content.Server._Shitcode.Heretic.EntitySystems.PathSpecific;
-using Content.Server.Heretic.Abilities;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.Heretic;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
 using Content.Shared._Shitcode.Heretic.Systems;
-using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
-using Content.Shared.Medical;
-using Content.Shared.Movement.Pulling.Systems;
-using Content.Shared.Stunnable;
+
+using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 
 namespace Content.Server.Heretic.EntitySystems;
 
 public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
 {
+/* Reserve: removed
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedDoorSystem _door = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -44,14 +38,19 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     [Dependency] private readonly HereticAbilitySystem _ability = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
 
+*/
     public override void Initialize()
     {
         base.Initialize();
 
+/* Reserve: removed
         SubscribeLocalEvent<HereticCombatMarkComponent, ComponentStartup>(OnStart);
+*/
+        SubscribeLocalEvent<HereticCombatMarkComponent, MapInitEvent>(OnMapInit); // Reserve: Trauma heretic
         SubscribeLocalEvent<HereticCombatMarkComponent, ComponentRemove>(OnRemove);
 
         SubscribeLocalEvent<HereticCosmicMarkComponent, ComponentRemove>(OnCosmicRemove);
+/* Reserve: removed
     }
 
     public override bool ApplyMarkEffect(EntityUid target,
@@ -154,26 +153,48 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
         markComp.Repetitions = repetitions;
         Dirty(lookent, markComp);
         return true;
+*/
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
+/* Reserve: removed
         if (!_timing.IsFirstTimePredicted)
             return;
+*/
+        var now = Timing.CurTime; // Reserve: Trauma heretic
 
+/* Reserve: removed
         foreach (var comp in EntityQuery<HereticCombatMarkComponent>())
+*/
+        // Reserve start: Trauma heretic
+        var query = EntityQueryEnumerator<HereticCombatMarkComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        // Reserve end
         {
+/* Reserve: removed
             if (_timing.CurTime > comp.Timer)
                 RemComp(comp.Owner, comp);
+*/
+            // Reserve start: Trauma heretic
+            if (now > comp.NextDisappear)
+                RemComp(uid, comp);
+            // Reserve end
         }
     }
 
+/* Reserve: removed
     private void OnStart(Entity<HereticCombatMarkComponent> ent, ref ComponentStartup args)
+*/
+    private void OnMapInit(Entity<HereticCombatMarkComponent> ent, ref MapInitEvent args) // Reserve: Trauma heretic
     {
+/* Reserve: removed
         if (ent.Comp.Timer == TimeSpan.Zero)
             ent.Comp.Timer = _timing.CurTime + TimeSpan.FromSeconds(ent.Comp.DisappearTime);
+*/
+        ent.Comp.NextDisappear = Timing.CurTime + ent.Comp.DisappearTime; // Reserve: Trauma heretic
     }
 
     private void OnRemove(Entity<HereticCombatMarkComponent> ent, ref ComponentRemove args)

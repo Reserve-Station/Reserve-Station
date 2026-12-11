@@ -1,54 +1,53 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
+using System.Linq;
 using Content.Server.Atmos.EntitySystems;
-using Content.Shared.Atmos.Components;
 using Content.Server.Audio;
-using Content.Server.Light.Components;
-using Content.Server.Light.EntitySystems;
-using Content.Server.Heretic.Components.PathSpecific;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Audio;
 using Content.Shared.Coordinates.Helpers;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Doors.Components;
+using Content.Shared.Effects;
+using Content.Shared.Gravity;
+using Content.Shared.Light.Components;
+using Content.Shared.Light.EntitySystems;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Tag;
 using Content.Shared.Weather;
+using Content.Goobstation.Common.Atmos;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Void;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
-using System.Linq;
+using Robust.Shared.Timing;
+
 using System.Numerics;
-using Content.Shared._Goobstation.Wizard.Projectiles;
-using Content.Shared._Shitcode.Heretic.Components;
-// using Content.Shared.Atmos.Components; // Reserve edit: Fix warnings
-using Content.Shared.Doors.Components;
-using Content.Shared.Effects;
+using Robust.Shared.Prototypes;
 using Content.Shared.Heretic;
-using Content.Shared.Light.Components;
-using Content.Shared.Movement.Components;
-using Content.Shared.Projectiles;
-using Content.Shared.Standing;
-using Content.Shared.StatusEffect;
-using Content.Shared.Weapons.Ranged.Events;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Events;
-using Robust.Shared.Physics.Systems;
-using Content.Server.Atmos.Components;
-using Content.Shared.Damage.Systems;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
+using Content.Server.Heretic.EntitySystems;
+using Content.Server._Goobstation.Heretic.EntitySystems.PathSpecific;
 
 namespace Content.Server.Heretic.EntitySystems.PathSpecific;
 
 // void path heretic exclusive
+/* Reserve: removed
 public sealed class AristocratSystem : EntitySystem
+*/
+public sealed partial class AristocratSystem : EntitySystem // Reserve: Trauma heretic
 {
+/* Reserve: removed
     [Dependency] private readonly TileSystem _tile = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
     [Dependency] private readonly IPrototypeManager _prot = default!;
@@ -71,15 +70,67 @@ public sealed class AristocratSystem : EntitySystem
     [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _rand = default!;
+    [Dependency] private IPrototypeManager _prot = default!;
+    [Dependency] private AtmosphereSystem _atmos = default!;
+    [Dependency] private TileSystem _tile = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private VoidCurseSystem _voidcurse = default!;
+    [Dependency] private ServerGlobalSoundSystem _globalSound = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private SharedPoweredLightSystem _light = default!;
+    [Dependency] private FlammableSystem _flammable = default!;
+    [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedColorFlashEffectSystem _color = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private HereticSystem _heretic = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private EntityQuery<AirlockComponent> _airlockQuery = default!;
+    // Reserve end
 
     private static readonly EntProtoId IceTilePrototype = "IceCrust";
-    private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
+    // Reserve start: Trauma heretic
     private static readonly EntProtoId IceWallPrototype = "WallIce";
+    private static readonly EntProtoId PressureImmunity = "StatusEffectPressureImmunity";
+    // Reserve: no WeatherSnowfallMagic in Reserve
+    // private static readonly EntProtoId SnowfallMagic = "WeatherSnowfallMagic";
+    // Reserve end
+    private static readonly ProtoId<ContentTileDefinition> SnowTilePrototype = "FloorAstroSnow";
+/* Reserve: removed
+    private static readonly EntProtoId IceWallPrototype = "WallIce";
+*/
+    // Reserve start: Trauma heretic
+    private static readonly ProtoId<TagPrototype> Window = "Window";
+    private static readonly ProtoId<TagPrototype> AirlockAssembly = "AirlockAssembly";
+    // Reserve end
 
+/* Reserve: removed
     private const float ConduitDelay = 2f;
+*/
+    // Reserve start: Trauma heretic
+    private static readonly TimeSpan ConduitDelay = TimeSpan.FromSeconds(2);
+    private TimeSpan _nextUpdate = TimeSpan.Zero;
+    // Reserve end
 
+/* Reserve: removed
     private float _accumulator;
+*/
+    // Reserve start: Trauma heretic
+    private readonly HashSet<Entity<DamageableComponent>> _targets = new();
+    private readonly HashSet<Entity<FreezableWallComponent>> _walls = new();
+    private readonly HashSet<Entity<OnFireComponent>> _fires = new();
+    // Reserve end
 
+/* Reserve: removed
     public override void Initialize()
     {
         base.Initialize();
@@ -161,10 +212,21 @@ public sealed class AristocratSystem : EntitySystem
         args.Reflected = true;
     }
 
+*/
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStartup(Entity<AristocratComponent> ent, ref ComponentStartup args)
     {
+        // Reserve start: Trauma heretic
+        if (!HasComp<MobStateComponent>(ent))
+            return; // fuck off tests
+
+        // Reserve end
         BeginWaltz(ent);
         DoVoidAnnounce(ent, "begin");
+        // Reserve start: Trauma heretic
+        _movement.RefreshWeightlessModifiers(ent.Owner);
+        _gravity.RefreshWeightless(ent.Owner, true);
+        // Reserve end
     }
 
     private bool CheckOtherAristocrats(Entity<AristocratComponent> ent)
@@ -217,8 +279,8 @@ public sealed class AristocratSystem : EntitySystem
 
         // the fog (snow) is coming
         var xform = Transform(ent);
-        var snowfallMagic = "SnowfallMagic";  // Reserve edit: Fix warnings
-        _weather.SetWeather(xform.MapID, _prot.Index<WeatherPrototype>(snowfallMagic), null);  // Reserve edit: Fix warnings
+        var snowfallMagic = "SnowfallMagic"; // Reserve: use Reserve SnowfallMagic weather
+        _weather.SetWeather(xform.MapID, _prot.Index<WeatherPrototype>(snowfallMagic), null); // Reserve: Trauma heretic
     }
 
     private void EndWaltz(Entity<AristocratComponent> ent)
@@ -228,10 +290,10 @@ public sealed class AristocratSystem : EntitySystem
 
         _globalSound.StopStationEventMusic(ent, StationEventMusicType.VoidAscended);
 
-        var xform = Transform(ent);
-        _weather.SetWeather(xform.MapID, null, null);
+        _weather.SetWeather(Transform(ent).MapID, null, null); // Reserve: Trauma heretic
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnMobStateChange(Entity<AristocratComponent> ent, ref MobStateChangedEvent args)
     {
         var stateComp = args.Component;
@@ -253,10 +315,21 @@ public sealed class AristocratSystem : EntitySystem
     }
 
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnShutdown(Entity<AristocratComponent> ent, ref ComponentShutdown args)
     {
         EndWaltz(ent); // its over bros
         DoVoidAnnounce(ent, "end");
+
+// Reserve start: Trauma heretic
+
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        _movement.RefreshWeightlessModifiers(ent.Owner);
+        _gravity.RefreshWeightless(ent.Owner, false);
+
+// Reserve end
     }
 
     private List<EntityCoordinates> GetTiles(EntityCoordinates coords, int range)
@@ -281,23 +354,34 @@ public sealed class AristocratSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        var now = _timing.CurTime; // Reserve: Trauma heretic
         var query = EntityQueryEnumerator<AristocratComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var aristocrat, out var xform))
         {
+/* Reserve: removed
             aristocrat.UpdateTimer += frameTime;
 
             if (aristocrat.UpdateTimer < aristocrat.UpdateDelay)
+*/
+            if (aristocrat.NextUpdate > now) // Reserve: Trauma heretic
                 continue;
 
+            aristocrat.NextUpdate = now + aristocrat.UpdateDelay; // Reserve: Trauma heretic
             Cycle((uid, aristocrat, xform));
+/* Reserve: removed
             aristocrat.UpdateTimer = 0;
+*/
         }
 
+/* Reserve: removed
         _accumulator += frameTime;
 
         if (_accumulator < ConduitDelay)
+*/
+        if (_nextUpdate > now) // Reserve: Trauma heretic
             return;
 
+/* Reserve: removed
         _accumulator = 0f;
 
         var airlockQuery = GetEntityQuery<AirlockComponent>();
@@ -305,6 +389,8 @@ public sealed class AristocratSystem : EntitySystem
         var hereticQuery = GetEntityQuery<HereticComponent>();
         var ghoulQuery = GetEntityQuery<GhoulComponent>();
         var statusQuery = GetEntityQuery<StatusEffectsComponent>();
+*/
+        _nextUpdate = now + ConduitDelay; // Reserve: Trauma heretic
 
         HashSet<EntityUid> ignored = new();
         var conduitQuery = EntityQueryEnumerator<VoidConduitComponent, TransformComponent>();
@@ -318,14 +404,24 @@ public sealed class AristocratSystem : EntitySystem
 
             FreezeAtmos((uid, xform));
 
+/* Reserve: removed
             var (pos, rot) = _xform.GetWorldPositionRotation(xform, xformQuery);
+*/
+            var (pos, rot) = _xform.GetWorldPositionRotation(xform); // Reserve: Trauma heretic
 
             var box = Box2.CenteredAround(pos, Vector2.One * (1f + conduit.Range * 2f));
             var rotated = new Box2Rotated(box, rot, pos);
 
             List<EntityUid> affected = new();
+/* Reserve: removed
             var result = _lookup.GetEntitiesIntersecting(xform.MapID, rotated);
             foreach (var ent in result)
+*/
+            // Reserve start: Trauma heretic
+            _targets.Clear();
+            _lookup.GetEntitiesIntersecting(xform.MapID, rotated, _targets);
+            foreach (var ent in _targets)
+            // Reserve end
             {
                 if (ignored.Contains(ent))
                     continue;
@@ -333,6 +429,7 @@ public sealed class AristocratSystem : EntitySystem
                 if (_heretic.IsHereticOrGhoul(ent))
                 {
                     ignored.Add(ent);
+/* Reserve: removed
                     if (statusQuery.TryComp(ent, out var status))
                     {
                         _status.TryAddStatusEffect<PressureImmunityComponent>(ent,
@@ -341,6 +438,8 @@ public sealed class AristocratSystem : EntitySystem
                             true,
                             status);
                     }
+*/
+                    _status.TryUpdateStatusEffectDuration(ent.Owner, PressureImmunity, TimeSpan.FromSeconds(2)); // Reserve: Trauma heretic
                     continue;
                 }
 
@@ -353,23 +452,35 @@ public sealed class AristocratSystem : EntitySystem
 
                 var dmg = conduit.StructureDamage;
 
+/* Reserve: removed
                 var windowTag = "Window";  // Reserve edit: Fix warnings
                 if (airlockQuery.HasComp(ent))
+*/
+                if (_airlockQuery.HasComp(ent) || _tag.HasTag(ent, AirlockAssembly)) // Reserve: Trauma heretic
                 {
                     _audio.PlayPvs(conduit.AirlockDamageSound, Transform(ent).Coordinates);
                     ignored.Add(ent);
                     affected.Add(ent);
+/* Reserve: removed
                     _damage.TryChangeDamage(ent,
+*/
+                    _damage.ChangeDamage(ent.AsNullable(), // Reserve: Trauma heretic
                         dmg * _rand.NextFloat(conduit.MinMaxAirlockDamageMultiplier.X,
                             conduit.MinMaxAirlockDamageMultiplier.Y),
                         origin: ent);
                 }
+/* Reserve: removed
                 else if (_tag.HasTag(ent, windowTag))  // Reserve edit: Fix warnings
+*/
+                else if (_tag.HasTag(ent, Window)) // Reserve: Trauma heretic
                 {
                     _audio.PlayPvs(conduit.WindowDamageSound, Transform(ent).Coordinates);
                     ignored.Add(ent);
                     affected.Add(ent);
+/* Reserve: removed
                     _damage.TryChangeDamage(ent,
+*/
+                    _damage.ChangeDamage(ent.AsNullable(), // Reserve: Trauma heretic
                         dmg * _rand.NextFloat(conduit.MinMaxWindowDamageMultiplier.X,
                             conduit.MinMaxWindowDamageMultiplier.Y),
                         origin: ent);
@@ -389,9 +500,11 @@ public sealed class AristocratSystem : EntitySystem
 
     private void Cycle(Entity<AristocratComponent, TransformComponent> ent)
     {
+/* Reserve: removed
         if (TryComp(ent, out PhysicsComponent? physics))
             _physics.SetBodyStatus(ent.Owner, physics, BodyStatus.InAir);
 
+*/
         if (ent.Comp1.HasDied) // powers will only take effect for as long as we're alive
             return;
 
@@ -422,6 +535,7 @@ public sealed class AristocratSystem : EntitySystem
         }
 
         ent.Comp1.UpdateStep++;
+/* Reserve: removed
     }
 
     private void FreezeBullet(Entity<AristocratComponent, TransformComponent?, PhysicsComponent?> ent,
@@ -476,6 +590,7 @@ public sealed class AristocratSystem : EntitySystem
             return;
 
         _physics.SetLinearVelocity(uid, physics.LinearVelocity / curVelocity * targetVelocity, body: physics);
+*/
     }
 
     // makes shit cold
@@ -517,12 +632,25 @@ public sealed class AristocratSystem : EntitySystem
     private void ExtinguishFires(Entity<AristocratComponent, TransformComponent> ent)
     {
         var coords = ent.Comp2.Coordinates;
+/* Reserve: removed
         var fires = _lookup.GetEntitiesInRange<FlammableComponent>(coords, ent.Comp1.Range);
+*/
+        // Reserve start: Trauma heretic
+        _fires.Clear();
+        _lookup.GetEntitiesInRange(coords, ent.Comp1.Range, _fires);
+        // Reserve end
 
+/* Reserve: removed
         foreach (var (uid, flam) in fires)
+*/
+        foreach (var target in _fires) // Reserve: Trauma heretic
         {
+/* Reserve: removed
             if (flam.OnFire)
                 _flammable.Extinguish(uid, flam);
+*/
+            if (TryComp<FlammableComponent>(target.Owner, out var flam))
+                _flammable.Extinguish(target.Owner, flam); // Reserve: Trauma heretic
         }
 
         ExtinguishFiresTiles(ent);
@@ -535,14 +663,26 @@ public sealed class AristocratSystem : EntitySystem
 
         var coords = ent.Comp2.Coordinates;
 
+/* Reserve: removed
         var tags = _lookup.GetEntitiesInRange<TagComponent>(coords, ent.Comp1.Range, LookupFlags.Static);
+*/
+        // Reserve start: Trauma heretic
+        _walls.Clear();
+        _lookup.GetEntitiesInRange(coords, ent.Comp1.Range, _walls, LookupFlags.Static);
+        // Reserve end
 
+/* Reserve: removed
         foreach (var (uid, tag) in tags)
+*/
+        foreach (var uid in _walls) // Reserve: Trauma heretic
         {
+/* Reserve: removed
             // walls
             var wallTag = "Wall";  // Reserve edit: Fix warnings
             if (!_tag.HasTag(tag, wallTag) || !_rand.Prob(.45f) ||  // Reserve edit: Fix warnings
                 (Prototype(uid)?.ID ?? string.Empty) == IceWallPrototype)
+*/
+            if (!_rand.Prob(.45f)) // Reserve: Trauma heretic
                 continue;
 
             Spawn(IceWallPrototype, Transform(uid).Coordinates);
@@ -570,14 +710,23 @@ public sealed class AristocratSystem : EntitySystem
 
         foreach (var noob in noobs)
         {
+/* Reserve: removed
             // Apply up to 3 void chill stacks
             _voidcurse.DoCurse(noob, 1, 3);
+*/
+            // Reserve start: Trauma heretic
+            // Apply up to 4 void chill stacks
+            _voidcurse.DoCurse(noob, 1, 4);
+            // Reserve end
         }
     }
 
     private void SpawnTiles(Entity<AristocratComponent, TransformComponent> ent)
     {
+/* Reserve: removed
         if (!TryComp<MapGridComponent>(ent.Comp2.GridUid, out var grid))
+*/
+        if (!Exists(ent.Comp2.GridUid)) // Reserve: Trauma heretic
             return;
 
         var tiles = GetTiles(ent.Comp2.Coordinates, (int) ent.Comp1.Range);
@@ -596,9 +745,13 @@ public sealed class AristocratSystem : EntitySystem
             if (tile == null)
                 continue;
 
+/* Reserve: removed
             var newTile = _prot.Index(SnowTilePrototype);
+*/
+            var newTile = ProtoMan.Index(SnowTilePrototype); // Reserve: Trauma heretic
             _tile.ReplaceTile(tile.Value, newTile);
 
+            // TODO: turf or something bruh // Reserve: Trauma heretic
             var condition = _lookup.GetEntitiesInRange(pos, .1f, LookupFlags.Static | LookupFlags.Sensors)
                 .All(e => Prototype(e)?.ID != IceTilePrototype.Id);
             if (condition)

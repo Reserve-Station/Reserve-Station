@@ -3,10 +3,15 @@
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentPause] // Reserve: Trauma heretic
 public sealed partial class RustbringerComponent : Component
 {
     [DataField]
@@ -22,14 +27,13 @@ public sealed partial class RustbringerComponent : Component
     };
 
     [DataField]
-    public EntityUid RustSpreader;
-
-    [DataField]
+    // Reserve start: Trauma heretic
     public EntProtoId Effect = "TileHereticRustRune";
 
-    [ViewVariables(VVAccess.ReadWrite)]
-    public float Accumulator;
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan NextUpdate = TimeSpan.Zero;
+    // Reserve end
 
     [DataField]
-    public float Delay = 0.2f;
+    public TimeSpan Delay = TimeSpan.FromMilliseconds(200); // Reserve: Trauma heretic
 }

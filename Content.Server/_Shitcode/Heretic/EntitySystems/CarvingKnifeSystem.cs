@@ -1,39 +1,58 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
-using Content.Goobstation.Common.Heretic;
+using Content.Server.GameTicking.Rules;
+using Content.Server._Reserve.Heretic.Components;
+using Content.Server._Reserve.Heretic.Components.PathSpecific;
+using Content.Server._Reserve.Heretic.Systems;
+using Content.Server._Reserve.Heretic.Systems.PathSpecific;
+using Content.Server.Heretic.Components;
+using Content.Server.Heretic.Components.PathSpecific;
+using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.Heretic;
 using Content.Server.Chat.Managers;
-using Content.Server.DoAfter;
 using Content.Server.Gravity;
 using Content.Server.Mind;
 using Content.Server.Pinpointer;
-using Content.Server.Popups;
-using Content.Shared._Goobstation.Heretic.Components;
-using Content.Shared._Goobstation.Wizard.Traps;
-using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
-using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinding.Systems;
+using Robust.Shared.Utility;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
-using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Popups;
 using Content.Shared.Speech.Muting;
-using Content.Shared.StatusEffect;
-using Content.Shared.Tag;
-using Robust.Server.Audio;
-using Robust.Server.GameObjects;
+using Content.Shared.StatusEffectNew;
+using Content.Goobstation.Common.Heretic;
+using Content.Shared._Reserve.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
+using Content.Goobstation.Shared.Teleportation;
+using Content.Shared._Goobstation.Wizard.Traps;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.Ghoul;
+using Content.Goobstation.Shared.Teleportation.Systems;
 
 namespace Content.Server.Heretic.EntitySystems;
 
+/* Reserve: removed
 public sealed class CarvingKnifeSystem : EntitySystem
+*/
+// Reserve start: Trauma heretic
+// TODO: most of this shit can be moved to shared
+public sealed partial class CarvingKnifeSystem : EntitySystem
+// Reserve end
 {
+/* Reserve: removed
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly DoAfterSystem _doAfter = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
@@ -50,12 +69,37 @@ public sealed class CarvingKnifeSystem : EntitySystem
     [Dependency] private readonly SharedActionsSystem _actions = default!;
     [Dependency] private readonly PullingSystem _pulling = default!;
     [Dependency] private readonly HereticSystem _heretic = default!;
+*/
+    // Reserve start: Trauma heretic
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private GravitySystem _gravity = default!;
+    [Dependency] private NavMapSystem _navMap = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private HereticSystem _heretic = default!;
+    [Dependency] private TeleportSystem _teleport = default!;
+    // Reserve end
 
+/* Reserve: removed
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly IChatManager _chatManager = default!;
 
     private static readonly ProtoId<TagPrototype> CarvingTag = "HereticCarving";
+*/
     private static readonly EntProtoId AlertEffect = "CarvingAlertedStatusEffect";
+    // Reserve start: Trauma heretic
+    private static readonly EntProtoId MutedEffect = "StatusEffectMuted";
+    private static readonly EntProtoId BlindnessEffect = "StatusEffectBlindness"; // Reserve: StatusEffectTemporaryBlindness -> StatusEffectBlindness
+    private HashSet<Entity<HereticCarvingComponent>> _carvings = new();
+    // Reserve end
 
     public override void Initialize()
     {
@@ -84,7 +128,13 @@ public sealed class CarvingKnifeSystem : EntitySystem
         if (!TryGetEntity(ev.User, out var ent))
             return;
 
+/* Reserve: removed
         if (!_statusNew.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(ent.Value, out var effects) ||
+*/
+        // Reserve start: Trauma heretic
+        var user = ent.Value;
+        if (!_status.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(user, out var effects) ||
+        // Reserve end
             effects.Count == 0)
             return;
 
@@ -94,10 +144,17 @@ public sealed class CarvingKnifeSystem : EntitySystem
             return;
 
         var coords = GetCoordinates(ev.Coords);
+/* Reserve: removed
         _pulling.StopAllPulls(ent.Value);
         _transform.SetCoordinates(ent.Value, coords);
         _audio.PlayPvs(effect.Comp1.TeleportSound, coords);
         _statusNew.TryRemoveStatusEffect(ent.Value, AlertEffect);
+*/
+        // Reserve start: Trauma heretic
+        var sound = effect.Comp1.TeleportSound;
+        _teleport.Teleport(user, coords, sound, user);
+        _status.TryRemoveStatusEffect(user, AlertEffect);
+        // Reserve end
         QueueDel(carving);
     }
 
@@ -120,6 +177,7 @@ public sealed class CarvingKnifeSystem : EntitySystem
     private void OnMadTriggered(Entity<MadCarvingComponent> ent, ref TrapTriggeredEvent args)
     {
         _stamina.TakeStaminaDamage(args.Victim, ent.Comp.StaminaDamage);
+/* Reserve: removed
 
         if (!TryComp(args.Victim, out StatusEffectsComponent? status))
             return;
@@ -135,6 +193,11 @@ public sealed class CarvingKnifeSystem : EntitySystem
             ent.Comp.MuteTime,
             true,
             status);
+*/
+        // Reserve start: Trauma heretic
+        _status.TryUpdateStatusEffectDuration(args.Victim, BlindnessEffect, ent.Comp.BlindnessTime);
+        _status.TryUpdateStatusEffectDuration(args.Victim, MutedEffect, ent.Comp.MuteTime);
+        // Reserve end
     }
 
     private void OnAlertTriggered(Entity<AlertCarvingComponent> ent, ref TrapTriggeredEvent args)
@@ -154,14 +217,17 @@ public sealed class CarvingKnifeSystem : EntitySystem
 
         var location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString(ent.Owner));
         var message = Loc.GetString("alert-carving-trigger-message",
-            ("victim", args.Victim),
+            ("victim", (object) args.Victim),
             ("location", location),
             ("timer", ent.Comp.TeleportDelay),
             ("id", CarvingAlertedStatusEffectComponent.Id),
             ("uid", netUser.Id),
             ("coords", coordsLoc));
         var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+/* Reserve: removed
         _chatManager.ChatMessageToOne(ChatChannel.Server,
+*/
+        _chat.ChatMessageToOne(ChatChannel.Server, // Reserve: Trauma heretic
             message,
             wrappedMessage,
             default,
@@ -170,7 +236,10 @@ public sealed class CarvingKnifeSystem : EntitySystem
             Color.DarkGreen,
             canCoalesce: false);
         _audio.PlayGlobal(ent.Comp.AlertSound, actor.PlayerSession);
+/* Reserve: removed
         if (_statusNew.TryUpdateStatusEffectDuration(ent.Comp.User.Value,
+*/
+        if (_status.TryUpdateStatusEffectDuration(ent.Comp.User.Value, // Reserve: Trauma heretic
                 AlertEffect,
                 out var effect,
                 TimeSpan.FromMilliseconds(ent.Comp.TeleportDelay + 100)))
@@ -209,13 +278,22 @@ public sealed class CarvingKnifeSystem : EntitySystem
 
     private void OnAfterInteract(Entity<CarvingKnifeComponent> ent, ref AfterInteractEvent args)
     {
+/* Reserve: removed
         if (args.Target == null || !_tag.HasTag(args.Target.Value, CarvingTag))
+*/
+        if (args.Target is not {} target || !HasComp<HereticCarvingComponent>(target)) // Reserve: Trauma heretic
             return;
 
         if (!_heretic.IsHereticOrGhoul(args.User))
             return;
 
+/* Reserve: removed
         QueueDel(args.Target.Value);
+*/
+        // Reserve start: Trauma heretic
+        // TODO: move this shit to share it can be fully predicted
+        QueueDel(target);
+        // Reserve end
         _audio.PlayPvs(ent.Comp.Sound, ent);
 
         args.Handled = true;
@@ -234,12 +312,17 @@ public sealed class CarvingKnifeSystem : EntitySystem
         if (CheckOtherCarvingsNearby(coords))
             return;
 
+/* Reserve: removed
         if (!_prototype.TryIndex(args.Carving, out var index))
             return;
 
+*/
         args.Handled = true;
 
+/* Reserve: removed
         var rune = Spawn(index.ProtoId, coords);
+*/
+        var rune = Spawn(args.Carving, coords); // Reserve: Trauma heretic
         var ev = new RuneCarvedEvent(args.User);
         RaiseLocalEvent(rune, ref ev);
         ent.Comp.DrawnRunes.Add(rune);
@@ -249,7 +332,10 @@ public sealed class CarvingKnifeSystem : EntitySystem
 
         trap.IgnoredMinds.Add(mind);
 
+/* Reserve: removed
         if (TryComp(args.User, out HereticMinionComponent? minion) && Exists(minion.BoundHeretic) &&
+*/
+        if (TryComp(args.User, out HereticMinionComponent? minion) && Exists(minion.BoundHeretic) && // Reserve: Trauma heretic
             _mind.TryGetMind(minion.BoundHeretic.Value, out var masterMind, out _))
             trap.IgnoredMinds.Add(masterMind);
 
@@ -275,6 +361,7 @@ public sealed class CarvingKnifeSystem : EntitySystem
     private bool CheckOtherCarvingsNearby(MapCoordinates coords)
     {
         var flags = LookupFlags.Static | LookupFlags.Sundries | LookupFlags.Sensors;
+/* Reserve: removed
         var lookup = _lookup.GetEntitiesInRange(coords, 0.5f, flags);
         foreach (var ent in lookup)
         {
@@ -283,6 +370,12 @@ public sealed class CarvingKnifeSystem : EntitySystem
         }
 
         return false;
+*/
+        // Reserve start: Trauma heretic
+        _carvings.Clear();
+        _lookup.GetEntitiesInRange(coords, 0.5f, _carvings, flags);
+        return _carvings.Count > 0;
+        // Reserve end
     }
 
     private void OnCarvingSelected(Entity<CarvingKnifeComponent> ent, ref RuneCarvingSelectedMessage args)
@@ -340,6 +433,8 @@ public sealed class CarvingKnifeSystem : EntitySystem
     }
 }
 
+/* Reserve: removed
 
+*/
 [ByRefEvent]
 public readonly record struct RuneCarvedEvent(EntityUid User);

@@ -8,7 +8,7 @@ namespace Content.Goobstation.Server.Achievements.Conditions;
 public sealed partial class HereticAscensionCondition : AchievementCondition
 {
     [DataField]
-    public string? Path;
+    public HereticPath? Path; // Reserve: string? -> HereticPath?
 }
 
 public sealed class HereticAscensionConditionSystem : AchievementConditionSystem<HereticAscensionCondition>

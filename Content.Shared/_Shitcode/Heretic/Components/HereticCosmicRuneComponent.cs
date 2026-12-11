@@ -1,6 +1,11 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -19,7 +24,7 @@ public sealed partial class HereticCosmicRuneComponent : Component
     [DataField]
     public EntProtoId Effect = "HereticRuneCosmosLight";
 
-    [DataField, AutoPausedField, AutoNetworkedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField, AutoNetworkedField] // Reserve: Trauma heretic
     public TimeSpan NextUse = TimeSpan.Zero;
 
     [DataField]

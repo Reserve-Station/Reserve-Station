@@ -1,118 +1,59 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Numerics;
-using Content.Client.IconSmoothing;
+using Content.Client._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.Tag;
 using Robust.Client.GameObjects;
-using Robust.Shared.Graphics.RSI;
-using Robust.Shared.Utility;
+using Robust.Shared.Random;
 
 namespace Content.Client._Shitcode.Heretic;
 
-public sealed class RustRuneSystem : EntitySystem
+// Reserve start: Trauma heretic rust rune sprite overlay
+public sealed partial class RustRuneSystem : SpriteOverlaySystem<RustRuneComponent>
 {
-    [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly SpriteSystem _spriteSystem = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RustRuneComponent, ComponentStartup>(OnStartup, after: new[] { typeof(IconSmoothSystem) });
-        SubscribeLocalEvent<RustRuneComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<RustRuneComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         SubscribeLocalEvent<RustRuneComponent, IconSmoothCornersInitializedEvent>(OnIconSmoothInit);
 
-        SubscribeLocalEvent<SpriteRandomOffsetComponent, AppearanceChangeEvent>(OnAppearanceChange);
+        SubscribeLocalEvent<SpriteRandomOffsetComponent, ComponentStartup>(OnStartup);
     }
 
-    private void OnAppearanceChange(Entity<SpriteRandomOffsetComponent> ent, ref AppearanceChangeEvent args)
+    private void OnStartup(Entity<SpriteRandomOffsetComponent> ent, ref ComponentStartup args)
     {
-        if (args.Sprite == null || !args.AppearanceData.TryGetValue(OffsetVisuals.Offset, out var offset))
-            return;
+        var (uid, comp) = ent;
 
-        args.Sprite.Offset = (Vector2) offset;
+        Sprite.SetOffset(uid, _random.NextVector2Box(comp.MinX, comp.MinY, comp.MaxX, comp.MaxY));
     }
 
     private void OnIconSmoothInit(Entity<RustRuneComponent> ent, ref IconSmoothCornersInitializedEvent args)
     {
-        var (uid, comp) = ent;
-
-        if (!TryComp<SpriteComponent>(uid, out var sprite))
-            return;
-
-        RemoveLayers(sprite);
-        AddLayers(uid, comp, sprite);
+        RemoveOverlay(ent.Owner, ent.Comp);
+        AddOverlay(ent.Owner, ent.Comp);
     }
 
-    private void OnAfterAutoHandleState(Entity<RustRuneComponent> ent, ref AfterAutoHandleStateEvent args)
+    protected override void UpdateOverlayLayer(Entity<SpriteComponent> ent,
+        RustRuneComponent comp,
+        int layer,
+        EntityUid? source = null)
     {
-        var (uid, comp) = ent;
+        base.UpdateOverlayLayer(ent, comp, layer, source);
 
-        if (!TryComp<SpriteComponent>(uid, out var sprite))
-            return;
+        var rune = comp.SelectedRune ?? _random.Pick(comp.RuneStates);
+        comp.SelectedRune = rune;
+        var diagonal = _tag.HasTag(ent, comp.DiagonalTag);
+        var offset = comp.SelectedOffset ?? (diagonal ? comp.DiagonalOffset : _random.NextVector2Box(0.25f, 0.25f));
+        comp.SelectedOffset = offset;
 
-        AddLayers(uid, comp, sprite);
-    }
+        Sprite.LayerSetRsiState(ent.AsNullable(), layer, rune);
+        Sprite.LayerSetOffset(ent.AsNullable(), layer, offset);
 
-    private void OnShutdown(Entity<RustRuneComponent> ent, ref ComponentShutdown args)
-    {
-        var (uid, _) = ent;
-
-        if (!TryComp<SpriteComponent>(uid, out var sprite))
-            return;
-
-        RemoveLayers(sprite);
-    }
-
-    private void OnStartup(Entity<RustRuneComponent> ent, ref ComponentStartup args)
-    {
-        var (uid, comp) = ent;
-
-        if (!TryComp<SpriteComponent>(uid, out var sprite))
-            return;
-
-        AddLayers(uid, comp, sprite);
-    }
-
-    private void RemoveLayers(SpriteComponent sprite)
-    {
-        if (sprite.LayerMapTryGet(RustRuneKey.Rune, out var rune))
-            sprite.RemoveLayer(rune);
-
-        if (sprite.LayerMapTryGet(RustRuneKey.Overlay, out var overlay))
-            sprite.RemoveLayer(overlay);
-    }
-
-    private void AddLayers(EntityUid uid, RustRuneComponent comp, SpriteComponent sprite)
-    {
-        var diagonal = _tag.HasTag(uid, comp.DiagonalTag);
-
-        if (comp.RustOverlay && !sprite.LayerMapTryGet(RustRuneKey.Overlay, out _))
-        {
-            var layer = sprite.AddLayer(diagonal ? comp.DiagonalSprite : comp.OverlaySprite);
-            sprite.LayerMapSet(RustRuneKey.Overlay, layer);
-        }
-
-        if (comp.RuneIndex >= 0 && comp.RuneIndex < comp.RuneSprites.Count)
-        {
-            if (!sprite.LayerMapTryGet(RustRuneKey.Rune, out var layer))
-            {
-                layer = sprite.AddLayer(comp.RuneSprites[comp.RuneIndex]);
-                sprite.LayerMapSet(RustRuneKey.Rune, layer);
-                sprite.LayerSetShader(RustRuneKey.Rune, "unshaded");
-            }
-
-            if (comp.AnimationEnded)
-            {
-                sprite.LayerSetTexture(layer,
-                    _spriteSystem.RsiStateLike(comp.RuneSprites[comp.RuneIndex])
-                        .GetFrame(RsiDirection.South, comp.LastFrame));
-            }
-
-            var offset = diagonal ? comp.DiagonalOffset : comp.RuneOffset;
-            sprite.LayerSetOffset(layer, offset);
-        }
+        if (Sprite.TryGetLayer(ent.AsNullable(), layer, out var spriteLayer, true))
+            spriteLayer.Loop = false;
     }
 }
+// Reserve end

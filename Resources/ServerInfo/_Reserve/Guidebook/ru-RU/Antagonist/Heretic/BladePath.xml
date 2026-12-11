@@ -1,0 +1,98 @@
+<Document>
+  # Путь Клинка
+
+  Сложность: [color=orange]Средний[/color]
+
+  Путь Клинка говорит сам за себя.
+  Вы — виртуозный мастер, превращающий противников в кровавое месиво.
+  Выбирайте этот путь, если хотите сражаться и быть лучшим в бою.
+
+  ## Плюсы
+
+  - Способен блокировать входящие атаки и отвечать контрударом.
+  - Мгновенно наносит огромный урон парными клинками и усиленными ударами.
+  - Высокая защита от оглушений и сбивания с ног.
+  - Чрезвычайно смертоносен в прямом бою против одиночной цели.
+
+  ## Минусы
+
+  - Требует высокого уровня личного мастерства.
+  - Без клинков путь теряет большую часть боевой мощи.
+  - Недостаток заклинаний мобильности.
+  - Недостаток защиты от опасностей среды.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты / Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Режущая грань</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Два ножа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт Расколотый клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хват клинка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка оглушает цели, лежащие на полу или стоящие к вам спиной.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Знак клинка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка накладывает метку клинка: при срабатывании призывает летающий нож, защищающий от атак; бросьте с пустой рукой для дальнобойной атаки.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Крюк чемпиона</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Alt+ЛКМ по цели клинком в боевом режиме наносит дополнительный урон, сбивает с ног и цепляет жертву крюком.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Таинства силы</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Дарует заклинание полной неуязвимости с частичным отражением урона на 5 секунд (активация 1 секунду). Атакованные вами цели игнорируют защиту.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Яростная сталь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает три вращающихся клинка для вашей защиты.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Усиленные клинки</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Позволяет бить двумя клинками сразу и усиливать клинки вашей Хваткой.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Волки среди овец</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает огромную арену, заставляя всех запертых внутри сражаться друг с другом за выход.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Серебряный шторм</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Три обезглавленных трупа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Вы получаете регенерирующее кольцо клинков. Перезарядка «Яростной стали» сокращена вдвое. Клинки наносят больше урона и лечат при ударе. Время оглушения и сбивания сокращено вдвое, иммунитет к разоружению.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Эффект</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Каждые 20 секунд вы можете нанести ответный удар, держа клинок в руке.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Расколотая паноплия</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к ударам током и сбиванию от станбатона.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Иммунитет к отрыванию конечностей и повышенная устойчивость к ранам при HP ниже 50%.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивка Ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Перезарядка ответного удара снижена до 10 секунд.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Ваша Хватка Мансуса оглушает противника при ударе со спины или по лежачему. Активация метки дарует вращающийся нож, блокирующий одну ближнюю или дальнюю атаку.
+  - Вы сильно зависите от сближения с врагами в ближнем бою: скользкие полы и бола — ваш злейший враг. Решите проблему скольжения с помощью Поножей пророка или снимите оковы «Выравниванием».
+  - «Таинства силы» делают вас неуязвимыми, нанося урон атакующим вас. Но помните, что те, кого вы сами атакуете во время действия эффекта, смогут его пробивать.
+  - С «Усиленными клинками» ваша атакующая мощь резко возрастает: вы бьёте двумя клинками разом и можете заряжать их Хваткой Мансуса. Удар ЛКМ заряженным клинком по живому существу активирует эффект хватки и накладывает метку клинка. Клинки также наносят больше урона конструкциям.
+  - Хорошее нападение создаёт и хорошую защиту: вращающиеся клинки блокируют входящие атаки. И не забывайте, что с пустой рукой их можно метнуть кнопкой броска, нанося тяжёлый урон и круша конструкции.
+  - Осторожно применяйте «Волки среди овец»: помимо долгой перезарядки, арена вооружает клинками всех запертых внутри. Используйте её как последний рубеж или когда уверены в своём превосходстве — и не пытайтесь сбежать, пока не выведете кого-нибудь из строя.
+
+</Document>

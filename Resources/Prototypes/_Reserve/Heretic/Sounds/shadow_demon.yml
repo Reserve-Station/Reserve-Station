@@ -1,0 +1,7 @@
+- type: soundCollection
+  id: ShadowDemonPunch
+  files:
+  - /Audio/_Reserve/Heretic/ShadowDemon/shadowattack1.ogg
+  - /Audio/_Reserve/Heretic/ShadowDemon/shadowattack2.ogg
+  - /Audio/_Reserve/Heretic/ShadowDemon/shadowattack3.ogg
+  - /Audio/_Reserve/Heretic/ShadowDemon/shadowattack4.ogg

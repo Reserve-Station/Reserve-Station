@@ -135,6 +135,11 @@ namespace Content.Client.ContextMenu.UI
                 args.Function == ContentKeyFunctions.TryPullObject ||
                 args.Function == ContentKeyFunctions.MovePulledObject)
             {
+                // Reserve start: allow items to block context menu clicks
+                if (!ShouldContextMenuClick(args.Function, entity.Value))
+                    return;
+                // Reserve end
+
                 var inputSys = _systemManager.GetEntitySystem<InputSystem>();
 
                 var func = args.Function;

@@ -3,6 +3,10 @@ using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -29,4 +33,9 @@ public sealed partial class RustChargeComponent : Component
 
     [DataField]
     public TimeSpan KnockdownTime = TimeSpan.FromSeconds(2);
+    // Reserve start: Trauma heretic
+
+    [DataField]
+    public bool HadAoeRust;
+    // Reserve end
 }

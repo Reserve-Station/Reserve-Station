@@ -141,7 +141,7 @@ public sealed partial class FishingSystem : SharedFishingSystem
     {
         var position = Transform(fishSpot).Coordinates;
         var fish = Spawn(fishId, position);
-        var caughtEv = new FishCaughtEvent(fish);
+        var caughtEv = new FishCaughtEvent(fish, target); // Reserve: pass user
         RaiseLocalEvent(target, ref caughtEv);
         // Throw da fish back to the player because it looks funny
         var direction = Xform.GetWorldPosition(target) - Xform.GetWorldPosition(fish);

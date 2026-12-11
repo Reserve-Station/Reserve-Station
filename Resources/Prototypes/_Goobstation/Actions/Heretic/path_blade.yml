@@ -1,41 +1,41 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-# actions
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
+
 - type: entity
   parent: BaseAction
-  id: ActionHereticRealignment
-  name: Realignment
-  description: Recover from all stuns and knockdowns, gaining short term pacifism.
-  categories: [ HideSpawnMenu ]
+  id: ActionHereticSacraments
+  name: Sacraments of Power
+  description: Become immune to all damage temporarily, sending it back to attackers.
   components:
   - type: Action
     checkCanInteract: false
-    checkConsciousness: false
-    useDelay: 15
+    useDelay: 30
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: realignment
+  - type: Sprite
+    sprite: _Goobstation/Heretic/abilities_heretic.rsi
+    layers:
+    - state: sacraments
   - type: InstantAction
-    event: !type:EventHereticRealignment
+    event: !type:EventHereticSacraments
   - type: HereticAction
     requireMagicItem: true
   - type: SpeakOnAction
-    sentence: heretic-speech-realignment
+    sentence: heretic-speech-blade-sacraments
 
 - type: entity
   parent: BaseAction
   id: ActionHereticFuriousSteel
-  name: Furious steel
+  name: Furious Steel
   description: Summon three orbiting protecting blades around you.
-  categories: [ HideSpawnMenu ]
   components:
   - type: Action
     checkCanInteract: false
     useDelay: 60
     itemIconStyle: NoItem
-    icon:
-      sprite: _Goobstation/Heretic/abilities_heretic.rsi
-      state: furious_steel
+  - type: Sprite
+    sprite: _Goobstation/Heretic/abilities_heretic.rsi
+    layers:
+    - state: furious_steel
   - type: InstantAction
     event: !type:EventHereticFuriousSteel
   - type: HereticAction
@@ -45,3 +45,25 @@
   - type: ChangeUseDelayOnAscension
     newUseDelay: 30
     requiredPath: Blade
+
+- type: entity
+  parent: BaseAction
+  id: ActionHereticDomainExpansion
+  name: Wolves among Sheep
+  description: Alters the fabric of reality, conjuring a magical arena unpassable to outsiders, all participants are trapped and immune to any form of crowd control or enviromental hazards; trapped participants are granted a Blade and are unable to leave or jaunt until they score a critical hit.
+  components:
+  - type: Action
+    checkCanInteract: false
+    useDelay: 300
+    itemIconStyle: NoItem
+  - type: Sprite
+    sprite: _Goobstation/Heretic/abilities_heretic.rsi
+    layers:
+    - state: among_sheep
+  - type: InstantAction
+    event: !type:EventHereticDomainExpansion
+  - type: HereticAction
+    requireMagicItem: true
+  - type: SpeakOnAction
+    sentence: heretic-speech-blade-domain-expansion
+# Reserve end

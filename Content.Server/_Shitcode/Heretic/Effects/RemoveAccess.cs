@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Reserve.Heretic.EntityEffects;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -22,8 +23,10 @@ public sealed partial class RemoveAccessSystem : EntityEffectSystem<AccessReader
     }
 }
 
+/* Reserve: moved RemoveAccess to Shared
 public sealed partial class RemoveAccess : EntityEffectBase<RemoveAccess>
 {
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => "Removes all target access.";
 }
+*/

@@ -1,26 +1,23 @@
+using Content.Shared.Heretic;
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Goobstation.Wizard.TimeStop;
-using Content.Shared._Goobstation.Wizard.Traps;
-using Content.Shared._Shitcode.Heretic.Systems;
+using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared.Administration;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.CombatMode;
 using Content.Shared.Examine;
-using Content.Shared.Eye.Blinding.Components;
-using Content.Shared.Heretic;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.StatusEffect;
+using Content.Shared.Projectiles;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Systems;
-using Content.Shared.Inventory;
-using Content.Shared.Projectiles;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -31,13 +28,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._Goobstation.Heretic.Systems;
 
-public abstract class SharedEntropicPlumeSystem : EntitySystem
+public sealed class SharedEntropicPlumeSystem : EntitySystem // Reserve: Trauma entropic plume
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
-
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly SharedGunSystem _gun = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _weapon = default!;
@@ -46,7 +41,6 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    // [Dependency] private readonly SharedHereticSystem _heretic = default!; // Reserve edit: Fix warnings
 
     public override void Initialize()
     {
@@ -65,6 +59,7 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
         if (!HasComp<MobStateComponent>(args.OtherEntity) || HasComp<GhoulComponent>(args.OtherEntity))
             return;
 
+        // Reserve start: Trauma BeforeCastTouchSpellEvent and nullable Duration
         var ev = new BeforeCastTouchSpellEvent(args.OtherEntity, false);
         RaiseLocalEvent(args.OtherEntity, ev, true);
         if (ev.Cancelled)
@@ -72,14 +67,10 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
 
         ent.Comp.AffectedEntities.Add(args.OtherEntity);
 
-        _status.TryAddStatusEffect<TemporaryBlindnessComponent>(args.OtherEntity,
-            "TemporaryBlindness",
-            TimeSpan.FromSeconds(ent.Comp.Duration),
-            true);
-
         var affected = EnsureComp<EntropicPlumeAffectedComponent>(args.OtherEntity);
         affected.ExcludedEntity = CompOrNull<ProjectileComponent>(ent)?.Shooter ?? EntityUid.Invalid;
-        affected.Duration = MathF.Max(affected.Duration, ent.Comp.Duration);
+        affected.Duration = affected.Duration is { } duration ? MathF.Max(duration, ent.Comp.Duration) : null;
+        // Reserve end
 
         var solution = new Solution();
         foreach (var reagent in ent.Comp.Reagents)
@@ -97,13 +88,17 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var rand = new System.Random((int) _timing.CurTick.Value);
+        // Reserve start: Trauma EntropicPlume Update
         var query = EntityQueryEnumerator<EntropicPlumeAffectedComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var affected, out var mobState, out var xform))
         {
+            var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(uid));
             Amok();
 
             if (_net.IsClient)
+                continue;
+
+            if (affected.Duration == null)
                 continue;
 
             affected.Duration -= frameTime;
@@ -132,7 +127,7 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
                     return;
 
                 if (HasComp<StunnedComponent>(uid) || HasComp<FrozenComponent>(uid) ||
-                    HasComp<AdminFrozenComponent>(uid) || HasComp<Wizard.Traps.IceCubeComponent>(uid))
+                    HasComp<AdminFrozenComponent>(uid) || HasComp<_Goobstation.Wizard.Traps.IceCubeComponent>(uid)) // Reserve: Trauma heretic
                     return;
 
                 var hasGun = _gun.TryGetGun(uid, out var gun);
@@ -181,6 +176,7 @@ public abstract class SharedEntropicPlumeSystem : EntitySystem
                     _weapon.AttemptLightAttack(uid, weapon, meleeComp, target);
             }
         }
+        // Reserve end
 
         if (!_timing.IsFirstTimePredicted)
             return;

@@ -1,0 +1,10 @@
+﻿- type: damageModifierSet
+  id: MirrorMaid
+  coefficients:
+    Blunt: 1.5
+    Slash: 0.75
+    Piercing: 1
+    Heat: 1.5
+    Cold: 0
+    Shock: 0
+  ignoreArmorPierceFlags: All

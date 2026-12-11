@@ -1,5 +1,10 @@
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using System.Numerics;
+using Robust.Shared.Network;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Shitcode.Heretic.Components;
 
@@ -18,7 +23,7 @@ public sealed partial class RustObjectsInRadiusComponent : Component
     [DataField]
     public EntProtoId TileRune = "TileHereticRustRune";
 
-    [DataField, AutoPausedField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField] // Reserve: Trauma heretic
     public TimeSpan NextRustTime = TimeSpan.Zero;
 
     [DataField]

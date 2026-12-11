@@ -1,4 +1,5 @@
 using Content.Shared._ES.Camera;
+using Content.Shared._Reserve.Heretic.Events;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.Coordinates;
@@ -50,7 +51,15 @@ public abstract partial class SharedDamageOtherOnHitSystem
         if (args.Target == args.Component.Thrower) // Goobstation - Mjolnir
             return;
 
-        var dmg = _damageable.ChangeDamage(args.Target, component.Damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower);
+        // Reserve start: before damage other on hit event
+        var baseDmg = component.Damage * _damageable.UniversalThrownDamageModifier;
+        var beforeEv = new BeforeDamageOtherOnHitEvent(args.Component.Thrower, args.Target, baseDmg, new DamageSpecifier());
+        RaiseLocalEvent(uid, ref beforeEv);
+        if (beforeEv.Cancelled)
+            return;
+
+        var dmg = _damageable.ChangeDamage(args.Target, beforeEv.BaseDamage + beforeEv.BonusDamage, component.IgnoreResistances, origin: args.Component.Thrower);
+        // Reserve end
 
         // For stuff that cares about it being attacked. GOOBSTATION!!!
         var attackedEvent = new AttackedEvent(args.Thrown, uid, args.Target.ToCoordinates());

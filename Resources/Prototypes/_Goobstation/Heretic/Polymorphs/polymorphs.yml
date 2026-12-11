@@ -1,31 +1,78 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: polymorph
   id: AshJaunt
   configuration:
     entity: PolymorphAshJaunt
     forced: true
-    duration: 3
+    duration: 4 # 3 seconds + 1 for out animation
     attachToGridOrMap: true
     showPopup: false
+    allowRepeatedMorphs: true
 
 - type: polymorph
   id: AshJauntLong
   configuration:
     entity: PolymorphAshJaunt
     forced: true
-    duration: 7
+    duration: 6
     attachToGridOrMap: true
+    showPopup: false
+    allowRepeatedMorphs: true
 
 - type: polymorph
-  id: EldritchHorror
+  id: SpaceJaunt
   configuration:
-    entity: MobHereticFleshAscend
+    entity: PolymorphSpaceJaunt
+    forced: true
+    attachToGridOrMap: true
+    showPopup: false
+    allowRepeatedMorphs: true
+    polymorphSound:
+      path: /Audio/_Goobstation/Heretic/cosmic_energy.ogg
+    exitPolymorphSound:
+      path: /Audio/_Goobstation/Heretic/cosmic_energy.ogg
+
+- type: polymorph
+  id: MirrorJaunt
+  configuration:
+    entity: PolymorphMirrorJaunt
+    forced: true
+    attachToGridOrMap: true
+    showPopup: false
+    allowRepeatedMorphs: true
+    polymorphSound:
+      path: /Audio/_Goobstation/Heretic/glass_reverse.ogg
+    exitPolymorphSound:
+      path: /Audio/_Goobstation/Heretic/glass_reverse.ogg
+
+- type: polymorph
+  id: ShatteredRisen
+  configuration:
+    entity: MobShattered
     forced: true
     transferName: true
     transferDamage: false
     revertOnCrit: false
     revertOnDeath: false
+    transferHumanoidAppearance: false
+    inventory: Drop
+    allowRepeatedMorphs: true
+
+- type: polymorph
+  id: EldritchHorror
+  configuration:
+    entity: MobHereticFleshAscend
+    transferDamage: false
+    revertOnCrit: false
+    revertOnDeath: false
+    allowRepeatedMorphs: false
+    skipRevertConfirmation: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
 
 - type: polymorph
   id: VoidPrison
@@ -51,11 +98,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftHonkBot
@@ -65,11 +114,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftAdultSlimesBlue
@@ -79,11 +130,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftBat
@@ -93,11 +146,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftMothroach
@@ -107,11 +162,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftCrab
@@ -121,11 +178,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftGoose
@@ -135,11 +194,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftLizard
@@ -149,11 +210,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftParrot
@@ -163,11 +226,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftGiantSpider
@@ -177,11 +242,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftFox
@@ -191,11 +258,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftCorgi
@@ -205,11 +274,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftCat
@@ -219,11 +290,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftHamster
@@ -233,11 +306,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftCarp
@@ -247,11 +322,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftBingle
@@ -261,11 +338,13 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
 
 - type: polymorph
   id: ShapeshiftLaserRaptor
@@ -275,8 +354,116 @@
     revertOnCrit: true
     revertOnDeath: true
     skipRevertConfirmation: true
+    allowRepeatedMorphs: true
     componentsToTransfer:
     - component: LanguageKnowledge
-    - component: LanguageSpeaker
+    - component: LanguageKnowledge
     - component: Grammar
     - component: Ghoul
+    - component: HereticMinion
+
+- type: polymorph
+  id: ShapeshiftStalkerLock
+  configuration:
+    entity: MobGhoulStalkerLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftProphetLock
+  configuration:
+    entity: MobGhoulProphetLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftMaidLock
+  configuration:
+    entity: MobGhoulMirrorMaidLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftFireSharkLock
+  configuration:
+    entity: MobGhoulFireSharkLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftAshSpiritLock
+  configuration:
+    entity: MobGhoulAshSpiritLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftRustWalkerLock
+  configuration:
+    entity: MobGhoulRustWalkerLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+
+- type: polymorph
+  id: ShapeshiftShatteredLock
+  configuration:
+    entity: MobShatteredLock
+    transferName: true
+    transferDamage: true
+    revertOnCrit: true
+    revertOnDeath: true
+    skipRevertConfirmation: true
+    allowRepeatedMorphs: true
+    componentsToTransfer:
+    - component: LanguageKnowledge
+    - component: LanguageKnowledge
+    - component: Grammar
+# Reserve end

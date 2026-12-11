@@ -28,6 +28,11 @@
   - type: Transform
     anchored: true
     noRot: true
+  # Reserve start: Trauma heretic
+  - type: Tag
+    tags:
+    - AirlockAssembly
+  # Reserve end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic #Goob edit, was StructuralMetallicStrong

@@ -1,68 +1,79 @@
-using System.Linq;
+using Content.Shared.Heretic.Prototypes;
+using Content.Shared._Reserve.Heretic.Systems;
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Goobstation.Common.Physics;
+using Content.Shared._Goobstation.Heretic.Components;
+using Content.Shared._Reserve.Heretic.Components.PathSpecific.Cosmos;
+using Content.Shared._Reserve.Heretic.Components.StatusEffects;
+using Content.Shared._Reserve.Physics;
 using Content.Shared._Shitcode.Heretic.Components;
+using Content.Shared._Shitcode.Heretic.SpriteOverlay;
 using Content.Shared._Shitcode.Heretic.Systems.Abilities;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Heretic;
-using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
-using Content.Shared.Magic;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
-using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Shitcode.Heretic.Systems;
 
-public sealed class SharedStarTouchSystem : EntitySystem
+public sealed partial class SharedStarTouchSystem : EntitySystem // Reserve: Trauma heretic
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!; // Reserve: Trauma heretic
 
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedMagicSystem _magic = default!;
-    [Dependency] private readonly SharedStarMarkSystem _starMark = default!;
-    [Dependency] private readonly StatusEffectsSystem _status = default!;
-    [Dependency] private readonly PullingSystem _pulling = default!;
-    [Dependency] private readonly SharedStarGazerSystem _starGazer = default!;
-    [Dependency] private readonly SharedHereticAbilitySystem _hereticAbility = default!;
-    [Dependency] private readonly SharedHereticSystem _heretic = default!;
+    // Reserve start: Trauma heretic
+    [Dependency] private SharedComplexJointVisualsSystem _joint = default!;
+    [Dependency] private SharedStarMarkSystem _starMark = default!;
+    [Dependency] private StatusEffectsSystem _status = default!;
+    [Dependency] private SharedStarGazerSystem _starGazer = default!;
+    [Dependency] private SharedHereticSystem _heretic = default!;
+    [Dependency] private SharedHereticAbilitySystem _ability = default!;
+    [Dependency] private _Reserve.Heretic.Systems.TouchSpellSystem _touchSpell = default!;
+    // Reserve end
 
     public static readonly EntProtoId StarTouchStatusEffect = "StatusEffectStarTouched";
     public static readonly EntProtoId DrowsinessStatusEffect = "StatusEffectDrowsiness";
     public const string StarTouchBeamDataId = "startouch";
 
-    public override void Initialize()
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void UpdateBeams(Entity<StarTouchedComponent> ent, ref ComplexJointUpdateEvent args)
+    // Reserve end
     {
-        base.Initialize();
+        // Reserve start: Trauma heretic
+        if (args.UpdatedIds.ContainsKey(StarTouchBeamDataId))
+            return;
+        // Reserve end
 
-        SubscribeLocalEvent<StarTouchComponent, AfterInteractEvent>(OnAfterInteract);
-        SubscribeLocalEvent<StarTouchComponent, UseInHandEvent>(OnUseInHand);
-
-        SubscribeLocalEvent<StarTouchedStatusEffectComponent, StatusEffectAppliedEvent>(OnApply);
-        SubscribeLocalEvent<StarTouchedStatusEffectComponent, StatusEffectRemovedEvent>(OnRemove);
+        _status.TryRemoveStatusEffect(ent, StarTouchStatusEffect); // Reserve: Trauma heretic
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnUseInHand(Entity<StarTouchComponent> ent, ref UseInHandEvent args)
     {
-        var starGazer = _starGazer.ResolveStarGazer(args.User, out var spawned);
-        if (starGazer == null)
+        // Reserve start: Trauma heretic
+        var user = args.User;
+        if (_starGazer.ResolveStarGazer(user, out var spawned) is not { } starGazer)
+        // Reserve end
             return;
 
         args.Handled = true;
 
-        _hereticAbility.InvokeTouchSpell(ent, args.User);
+        _touchSpell.InvokeTouchSpell(ent.Owner, user); // Reserve: Trauma heretic
 
-        if (spawned)
+        if (spawned || TerminatingOrDeleted(starGazer)) // Reserve: Trauma heretic
             return;
 
-        _pulling.StopAllPulls(args.User);
-        _transform.SetMapCoordinates(args.User, _transform.GetMapCoordinates(starGazer.Value.Owner));
+        // Reserve start: Trauma heretic
+        var coords = Transform(starGazer).Coordinates;
+        _ability.TeleportEntity(user, coords, source: user);
+        // Reserve end
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnRemove(Entity<StarTouchedStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
         if (_timing.ApplyingState)
@@ -111,25 +122,25 @@ public sealed class SharedStarTouchSystem : EntitySystem
             status.EndEffectTime > _timing.CurTime)
             return;
 
-        _pulling.StopAllPulls(target);
-
+        // Reserve: removed
+        // _pulling.StopAllPulls(target);
         var targetXform = Transform(target);
         var newCoords = Transform(heretic.Value).Coordinates;
         PredictedSpawnAtPosition(ent.Comp.CosmicCloud, targetXform.Coordinates);
-        _transform.SetCoordinates((target, targetXform, MetaData(target)), newCoords);
+        _ability.TeleportEntity(target, newCoords, force: true); // Reserve: Trauma heretic
         PredictedSpawnAtPosition(ent.Comp.CosmicCloud, newCoords);
 
-        // Applying status effects next tick, otherwise status effects system shits itself
-        Timer.Spawn(0,
-            () =>
-            {
-                _status.TryUpdateStatusEffectDuration(target,
-                    SleepingSystem.StatusEffectForcedSleeping,
-                    ent.Comp.SleepTime);
-                _starMark.TryApplyStarMark(target);
-            });
+        // Reserve start: Trauma heretic
+        var delay = TimeSpan.FromMilliseconds(100);
+        _status.TryUpdateStatusEffectDuration(target,
+            SleepingSystem.StatusEffectForcedSleeping,
+            ent.Comp.SleepTime,
+            delay);
+        _starMark.TryApplyStarMark(target, delay);
+        // Reserve end
     }
 
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnApply(Entity<StarTouchedStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
         if (_timing.ApplyingState)
@@ -138,76 +149,25 @@ public sealed class SharedStarTouchSystem : EntitySystem
         EnsureComp<StarTouchedComponent>(args.Target);
     }
 
-    public override void Update(float frameTime)
+    // Reserve start: Trauma heretic
+    [SubscribeLocalEvent]
+    private void OnTouchSpell(Entity<StarTouchComponent> ent, ref TouchSpellUsedEvent args)
+    // Reserve end
     {
-        base.Update(frameTime);
-
-        if (!_timing.IsFirstTimePredicted)
-            return;
-
-        var query = EntityQueryEnumerator<StarTouchedComponent>();
-        while (query.MoveNext(out var uid, out var touch))
-        {
-            touch.Accumulator += frameTime;
-
-            if (touch.Accumulator < touch.TickInterval)
-                continue;
-
-            touch.Accumulator = 0f;
-
-            UpdateBeams((uid, touch));
-        }
-    }
-
-    private void UpdateBeams(Entity<StarTouchedComponent, ComplexJointVisualsComponent?> ent)
-    {
-        if (!Resolve(ent, ref ent.Comp2, false))
-            return;
-
-        var hasStarBeams = false;
-
-        foreach (var (netEnt, _) in ent.Comp2.Data.Where(x => x.Value.Id == StarTouchBeamDataId).ToList())
-        {
-            if (!TryGetEntity(netEnt, out var target) || TerminatingOrDeleted(target) ||
-                !_transform.InRange(target.Value, ent.Owner, ent.Comp1.Range))
-            {
-                ent.Comp2.Data.Remove(netEnt);
-                continue;
-            }
-
-            hasStarBeams = true;
-        }
-
-        Dirty(ent.Owner, ent.Comp2);
-
-        if (hasStarBeams)
-            return;
-
-        _status.TryRemoveStatusEffect(ent, StarTouchStatusEffect);
-    }
-
-    private void OnAfterInteract(Entity<StarTouchComponent> ent, ref AfterInteractEvent args)
-    {
-        if (!args.CanReach)
-            return;
-
-        if (args.Target == null || args.Target == args.User)
-            return;
-
-        var (uid, comp) = ent;
-
-        var target = args.Target.Value;
+        // Reserve start: Trauma heretic
+        var target = args.Target;
+        var comp = ent.Comp;
+        // Reserve end
 
         if (!TryComp(target, out MobStateComponent? mobState))
             return;
 
-        args.Handled = true;
+        args.Invoke = true; // Reserve: Trauma heretic
 
         if (!_heretic.TryGetHereticComponent(args.User, out var hereticComp, out _) ||
-            _heretic.TryGetHereticComponent(args.Target.Value, out var th, out _) && th.CurrentPath == "Cosmos")
-        {
-            PredictedQueueDel(uid);
+            _heretic.TryGetHereticComponent(target, out var th, out _) && th.CurrentPath == HereticPath.Cosmos) // Reserve: Trauma heretic
             return;
+        /* Reserve: removed
         }
 
         if (_magic.IsTouchSpellDenied(target))
@@ -215,6 +175,7 @@ public sealed class SharedStarTouchSystem : EntitySystem
             _hereticAbility.InvokeTouchSpell(ent, args.User);
             return;
         }
+        */
 
         var range = hereticComp.Ascended ? 2 : 1;
         var xform = Transform(args.User);
@@ -223,29 +184,39 @@ public sealed class SharedStarTouchSystem : EntitySystem
             -range,
             range,
             0,
-            hereticComp.PathStage);
+            hereticComp.PassiveLevel); // Reserve: Trauma heretic
 
         if (!HasComp<StarMarkComponent>(target))
         {
             _starMark.TryApplyStarMark((target, mobState));
-            _hereticAbility.InvokeTouchSpell(ent, args.User);
+            // Reserve: removed
+            // _hereticAbility.InvokeTouchSpell(ent, args.User);
             return;
         }
 
         _status.TryRemoveStatusEffect(target, SharedStarMarkSystem.StarMarkStatusEffect);
         _status.TryUpdateStatusEffectDuration(target, DrowsinessStatusEffect, comp.DrowsinessTime);
 
-        if (_status.TryUpdateStatusEffectDuration(target, StarTouchStatusEffect, comp.Duration))
-        {
-            EnsureComp<BlockTeleportComponent>(target);
-            var beam = EnsureComp<ComplexJointVisualsComponent>(target);
-            beam.Data[GetNetEntity(args.User)] = new ComplexJointVisualsData(StarTouchBeamDataId, comp.BeamSprite);
-            Dirty(target, beam);
-            var trail = EnsureComp<CosmicTrailComponent>(target);
-            trail.CosmicFieldLifetime = comp.CosmicFieldLifetime;
-            trail.Strength = hereticComp.PathStage;
-        }
+        // Reserve start: Trauma heretic
+        if (!_status.TryUpdateStatusEffectDuration(target, StarTouchStatusEffect, out var effect, comp.Duration))
+            return;
 
-        _hereticAbility.InvokeTouchSpell(ent, args.User);
+        var effectComp = EnsureComp<StarTouchedStatusEffectComponent>(effect.Value);
+        effectComp.User = args.User;
+        Dirty(effect.Value, effectComp);
+
+        EnsureComp<BlockTeleportComponent>(target);
+        var data = new ComplexJointVisualsData(StarTouchBeamDataId, comp.BeamSprite)
+        // Reserve end
+        {
+            // Reserve start: Trauma heretic
+            ShouldCollide = false,
+            ReverseBeam = true,
+        };
+        _joint.CreateJoint(args.User, target, data);
+        var trail = EnsureComp<CosmicTrailComponent>(target);
+        trail.CosmicFieldLifetime = comp.CosmicFieldLifetime;
+        trail.Strength = hereticComp.PassiveLevel;
+            // Reserve end
     }
 }

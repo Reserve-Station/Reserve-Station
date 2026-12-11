@@ -2,6 +2,7 @@
 
 using Content.Client.Administration.Managers;
 using Content.Client.Audio;
+using Content.Shared._Reserve.CCCVars;
 using Content.Shared._White.Bark;
 using Content.Shared._White.CCVar;
 using Content.Shared.CCVar;
@@ -58,6 +59,13 @@ public sealed partial class AudioTab : Control
             CCVars.InterfaceVolume,
             SliderVolumeInterface,
             scale: ContentAudioSystem.InterfaceMultiplier);
+
+        // Reserve start: special audio volume
+        Control.AddOptionPercentSlider(
+            CCCVars.SpecialAudioVolume,
+            SliderVolumeSpecial,
+            scale: 1f);
+        // Reserve end
 
         // Reserve Station: WWDP port, Bark settings
         Control.AddOptionPercentSlider(

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Common.Heretic;
 using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
@@ -31,6 +32,16 @@ public sealed class DeviceNetworkJammerSystem : SharedDeviceNetworkJammerSystem
             ev.Cancel();
             return;
         }
+
+        // Reserve start: parent packet receive attempt event
+        var attemptEv = new ParentPacketReceiveAttemptEvent();
+        RaiseLocalEvent(xform.Comp.ParentUid, ref attemptEv);
+        if (attemptEv.Cancelled)
+        {
+            ev.Cancel();
+            return;
+        }
+        // Reserve end
 
         var query = EntityQueryEnumerator<DeviceNetworkJammerComponent, TransformComponent>();
 

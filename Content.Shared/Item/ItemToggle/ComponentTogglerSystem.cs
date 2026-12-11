@@ -48,6 +48,11 @@ public sealed class ComponentTogglerSystem : EntitySystem
                 return;
 
             EntityManager.RemoveComponents(component.Target.Value, component.RemoveComponents ?? component.Components);
+
+            // Reserve start: Trauma heretic
+            if (component.DeactivateComponents != null)
+                EntityManager.AddComponents(component.Target.Value, component.DeactivateComponents);
+            // Reserve end
         }
     }
 }

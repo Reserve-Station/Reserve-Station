@@ -2,10 +2,10 @@
 
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Fluids.EntitySystems;
+using Content.Shared._Reserve.Heretic.EntityEffects;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.EntityEffects;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Heretic.Effects;
 
@@ -23,6 +23,7 @@ public sealed partial class SpillBloodSystem : EntityEffectSystem<BloodstreamCom
     }
 }
 
+/* Reserve: moved SpillBlood to Shared
 public sealed partial class SpillBlood : EntityEffectBase<SpillBlood>
 {
     [DataField(required: true)]
@@ -31,3 +32,4 @@ public sealed partial class SpillBlood : EntityEffectBase<SpillBlood>
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         => "Spills target blood.";
 }
+*/

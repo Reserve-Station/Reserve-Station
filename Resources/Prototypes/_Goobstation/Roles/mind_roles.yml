@@ -35,6 +35,33 @@
     roleType: SoloAntagonist
     subtype: role-subtype-heretic
   - type: HereticRole
+# Reserve start: store on mind role
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+        interactionRange: 0
+        requireInputValidation: false
+  - type: Store
+    name: store-preset-name-heretic
+    categories:
+    - HereticPathAsh
+    - HereticPathLock
+    - HereticPathFlesh
+    - HereticPathBlade
+    - HereticPathVoid
+    - HereticPathRust
+    - HereticPathCosmos
+    - HereticPathSpecial
+    - HereticPathSideT1
+    - HereticPathSideT2
+    - HereticPathSideT3
+    currencyWhitelist:
+    - KnowledgePoint
+    - SideKnowledgePoint
+    balance:
+      SideKnowledgePoint: 2
+# Reserve end
 
 - type: entity
   parent: BaseMindRoleAntag
@@ -47,6 +74,20 @@
     roleType: Familiar
     subtype: role-subtype-ghoul
   - type: GhoulRole
+
+# Reserve start: blade arena participant mind role
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleArenaParticipant
+  name: Arena Participant
+  components:
+  - type: MindRole
+    antagPrototype: ArenaParticipant
+    exclusiveAntag: false
+    roleType: SoloAntagonist
+    subtype: role-subtype-arena-participant
+  - type: HereticArenaParticipantRole
+# Reserve end
 
 - type: entity
   parent: BaseMindRoleAntag

@@ -1,4 +1,5 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Reserve start: Trauma heretic
 
 - type: listing
   id: HereticAshPath1
@@ -10,7 +11,7 @@
     knowledge:
     - NightwatcherSecret
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -38,7 +39,7 @@
     knowledge:
     - GraspOfAsh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -49,18 +50,17 @@
     whitelist:
     - Ash
 
-# side
 - type: listing
   id: HereticAshPath3
   name: knowledge-path-ash-s3-name
   description: knowledge-path-ash-s3-desc
-  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ashen_shift }
+  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - AshenShift
+    - MarkOfAsh
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 0
   categories:
   - HereticPathAsh
   conditions:
@@ -71,15 +71,16 @@
     whitelist:
     - Ash
 
+# side
 - type: listing
   id: HereticAshPath4
   name: knowledge-path-ash-s4-name
   description: knowledge-path-ash-s4-desc
-  icon: { sprite: _Goobstation/Heretic/mansus_grasp.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/abilities_heretic.rsi, state: ashen_shift }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - MarkOfAsh
+    - AshenShift
   cost:
     KnowledgePoint: 2
   categories:
@@ -113,18 +114,39 @@
     whitelist:
     - Ash
 
+- type: listing
+  id: HereticAshArmor
+  name: knowledge-path-ash-armor-name
+  description: knowledge-path-ash-armor-desc
+  icon: { sprite: _Goobstation/Heretic/Clothing/OuterClothing/ashen_armor.rsi, state: icon }
+  raiseProductEventOnMind: true
+  productEvent: !type:EventHereticAddKnowledge
+    knowledge:
+    - ArmorAsh
+  cost:
+    KnowledgePoint: 1
+  categories:
+  - HereticPathSpecial
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:HereticPathCondition
+    stage: 5
+    whitelist:
+    - Ash
+
 # side
 - type: listing
   id: HereticAshPath6
   name: knowledge-path-ash-s6-name
   description: knowledge-path-ash-s6-desc
-  icon: { sprite: _Goobstation/Heretic/mad_mask.rsi, state: icon }
+  icon: { sprite: _Goobstation/Heretic/Entities/lantern.rsi, state: icon }
   raiseProductEventOnMind: true
   productEvent: !type:EventHereticAddKnowledge
     knowledge:
-    - MaskOfMadness
+    - CrackedLantern
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:
@@ -167,7 +189,7 @@
     knowledge:
     - NightwatcherRebirth
   cost:
-    KnowledgePoint: 1
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:
@@ -188,7 +210,7 @@
     knowledge:
     - AscensionAsh
   cost:
-    KnowledgePoint: 3
+    KnowledgePoint: 2
   categories:
   - HereticPathAsh
   conditions:
@@ -199,3 +221,4 @@
     stage: 8
     whitelist:
     - Ash
+# Reserve end
