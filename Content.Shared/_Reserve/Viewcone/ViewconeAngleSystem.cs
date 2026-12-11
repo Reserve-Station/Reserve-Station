@@ -1,5 +1,7 @@
 using Content.Shared._Reserve.Viewcone.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Events;
+using Content.Shared.Body.Organ;
 using Content.Shared.Body.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.Examine;
@@ -23,6 +25,11 @@ public sealed partial class ViewconeAngleSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private EntityQuery<ViewconeComponent> _query = default!;
     [Dependency] private EntityQuery<WieldableComponent> _wieldableQuery = default!;
+    [Dependency] private EntityQuery<OrganComponent> _organQuery = default!;
+    [Dependency] private EntityQuery<ViewconeModifierComponent> _modifierQuery = default!;
+
+    private readonly Dictionary<EntityUid, EntityUid[]> _bodyModifierOrgans = new();
+    private readonly List<EntityUid> _scratchOrgans = new();
 
     private bool _disabled;
 
@@ -31,6 +38,12 @@ public sealed partial class ViewconeAngleSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BodyComponent, ModifyViewconeAngleEvent>(OnBodyModifyAngle);
+        SubscribeLocalEvent<BodyComponent, ComponentShutdown>(OnBodyShutdown);
+        SubscribeLocalEvent<OrganComponent, OrganAddedToBodyEvent>(OnOrganAddedToBody);
+        SubscribeLocalEvent<OrganComponent, OrganRemovedFromBodyEvent>(OnOrganRemovedFromBody);
+        SubscribeLocalEvent<OrganComponent, ComponentShutdown>(OnOrganShutdown);
+        SubscribeLocalEvent<ViewconeModifierComponent, ComponentStartup>(OnModifierStartup);
+        SubscribeLocalEvent<ViewconeModifierComponent, ComponentShutdown>(OnModifierShutdown);
         SubscribeLocalEvent<StatusEffectContainerComponent, ModifyViewconeAngleEvent>(_status.RelayEvent);
 
         Subs.SubscribeWithRelay<ViewconeModifierComponent, ModifyViewconeAngleEvent>(OnModifyAngle, held: false);
@@ -40,6 +53,12 @@ public sealed partial class ViewconeAngleSystem : EntitySystem
         SubscribeLocalEvent<CursorOffsetRequiresWieldComponent, HeldRelayedEvent<ModifyViewconeAngleEvent>>(OnScopeModify);
 
         Subs.CVar(_cfg, CCVars.DisableVisionCones, x => _disabled = x, true);
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _bodyModifierOrgans.Clear();
     }
 
     private void OnExamined(Entity<ViewconeModifierComponent> ent, ref ExaminedEvent args)
@@ -69,12 +88,68 @@ public sealed partial class ViewconeAngleSystem : EntitySystem
         args.Args = ev;
     }
 
+    private void OnBodyShutdown(Entity<BodyComponent> ent, ref ComponentShutdown args)
+    {
+        _bodyModifierOrgans.Remove(ent.Owner);
+    }
+
+    private void OnOrganAddedToBody(Entity<OrganComponent> ent, ref OrganAddedToBodyEvent args)
+    {
+        _bodyModifierOrgans.Remove(args.Body);
+    }
+
+    private void OnOrganRemovedFromBody(Entity<OrganComponent> ent, ref OrganRemovedFromBodyEvent args)
+    {
+        _bodyModifierOrgans.Remove(args.OldBody);
+    }
+
+    private void OnOrganShutdown(Entity<OrganComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Comp.Body is { } bodyUid)
+            _bodyModifierOrgans.Remove(bodyUid);
+    }
+
+    private void OnModifierStartup(Entity<ViewconeModifierComponent> ent, ref ComponentStartup args)
+    {
+        if (_organQuery.TryComp(ent.Owner, out var organ) && organ.Body is { } bodyUid)
+            _bodyModifierOrgans.Remove(bodyUid);
+    }
+
+    private void OnModifierShutdown(Entity<ViewconeModifierComponent> ent, ref ComponentShutdown args)
+    {
+        if (_organQuery.TryComp(ent.Owner, out var organ) && organ.Body is { } bodyUid)
+            _bodyModifierOrgans.Remove(bodyUid);
+    }
+
+    private EntityUid[] RebuildBodyModifierOrgans(Entity<BodyComponent> ent)
+    {
+        _scratchOrgans.Clear();
+        foreach (var organ in _body.GetBodyOrgans(ent.Owner, ent.Comp))
+        {
+            if (_modifierQuery.HasComp(organ.Id))
+                _scratchOrgans.Add(organ.Id);
+        }
+
+        return _scratchOrgans.Count == 0 ? Array.Empty<EntityUid>() : _scratchOrgans.ToArray();
+    }
+
     private void OnBodyModifyAngle(Entity<BodyComponent> ent, ref ModifyViewconeAngleEvent args)
     {
-        foreach (var organ in _body.GetBodyOrganEntityComps<ViewconeModifierComponent>(ent.AsNullable()))
+        if (!_bodyModifierOrgans.TryGetValue(ent.Owner, out var organs))
         {
-            if (organ.Comp2.Enabled)
-                args.ModifyAngle(organ.Comp1.AngleModifier);
+            organs = RebuildBodyModifierOrgans(ent);
+            _bodyModifierOrgans[ent.Owner] = organs;
+        }
+
+        foreach (var organUid in organs)
+        {
+            if (_organQuery.TryComp(organUid, out var organ) &&
+                organ.Body == ent.Owner &&
+                organ.Enabled &&
+                _modifierQuery.TryComp(organUid, out var modifier))
+            {
+                args.ModifyAngle(modifier.AngleModifier);
+            }
         }
     }
 

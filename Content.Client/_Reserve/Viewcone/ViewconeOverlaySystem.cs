@@ -44,6 +44,8 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     private bool _active;
     private bool _disabled;
 
+    public bool Active => _active && !_disabled;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -77,6 +79,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        if (_disabled || !_active)
+            return;
 
         var enumerator = AllEntityQuery<LerpingEyeComponent, EyeComponent, ViewconeComponent, TransformComponent>();
         while (enumerator.MoveNext(out var uid, out _, out var eye, out var viewcone, out var xform))
@@ -178,6 +183,37 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
         return angleDist < MathHelper.DegreesToRadians(ent.Comp.CurrentConeAngle) * 0.5f;
     }
 
+    /// <summary>
+    /// Returns true if a world map coordinate is visible to the current viewport's viewcone,
+    /// or if viewcones are disabled/inactive on the current eye.
+    /// </summary>
+    public bool IsWorldPositionVisible(MapCoordinates coords, EntityUid? source = null)
+    {
+        if (!_active || _disabled)
+            return true;
+
+        var currentEye = _eye.CurrentEye;
+        var enumerator = AllEntityQuery<LerpingEyeComponent, EyeComponent, ViewconeComponent, TransformComponent>();
+        while (enumerator.MoveNext(out var uid, out _, out var eye, out var viewcone, out var xform))
+        {
+            if (eye.Eye != currentEye)
+                continue;
+
+            if (viewcone.CurrentConeAngle >= 360f)
+                return true;
+
+            if (source == uid || (source != null && IgnoresViewcone(source.Value)))
+                return true;
+
+            if (xform.MapID != coords.MapId)
+                return false;
+
+            return IsVisible((uid, viewcone), _xform.GetWorldPosition(xform), coords.Position, eye);
+        }
+
+        return true;
+    }
+
     private void OnPullableOverride(Entity<PullableComponent> ent, ref ViewconeOverrideEvent args)
     {
         if (ent.Comp.Puller != _player.LocalEntity)
@@ -212,6 +248,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 
     private void OnShowPopupAttempt(Entity<ViewconeComponent> ent, ref ShowPopupAttemptEvent args)
     {
+        if (_disabled || !_active)
+            return;
+
         args.Cancelled |= !IsVisible(ent, args.ViewerPos, args.WorldPos);
     }
 
@@ -282,6 +321,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 
     public bool IgnoresViewcone(EntityUid uid)
     {
+        if (!Exists(uid))
+            return false;
+
         var ev = new ViewconeOverrideEvent();
         RaiseLocalEvent(uid, ref ev);
         return ev.Override;

@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="All" />
     <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="SpaceWizards.Sodium" /> <!-- Reserve: pipeline digest hashing -->
   </ItemGroup>
 
   <Import Project="..\RobustToolbox\Imports\Lidgren.props" />

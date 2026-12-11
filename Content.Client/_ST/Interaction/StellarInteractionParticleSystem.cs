@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: LicenseRef-Wallening
 
 using System.Numerics;
+using Content.Client._Reserve.Viewcone;
 using Content.Goobstation.Common.CCVar;
 using Content.Shared._ST.Interaction;
 using Content.Shared.Humanoid;
@@ -33,11 +34,13 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IClientNetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ViewconeOverlaySystem _viewcone = default!; // Reserve
 
     private static readonly TimeSpan ConfirmGrace = TimeSpan.FromMilliseconds(400);
     private static readonly TimeSpan PendingLifetime = TimeSpan.FromSeconds(1);
 
     private readonly List<PendingParticle> _pending = new();
+    private readonly List<(EntityUid Particle, EntityUid Source)> _activeParticles = new(); // Reserve
     private readonly HashSet<(EntityUid, EntityUid)> _shownThisTick = new();
     private GameTick _shownTick;
 
@@ -58,7 +61,16 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
 
         SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
         Subs.CVar(_cfg, GoobCVars.InHandInteractionParticleScale, v => _inHandScale = v, true);
+        UpdatesAfter.Add(typeof(ViewconeOverlaySystem)); // Reserve
     }
+
+    // Reserve start
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _activeParticles.Clear();
+    }
+    // Reserve end
 
     public override void FrameUpdate(float frameTime)
     {
@@ -77,6 +89,21 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
             if (now > pending.Expiry)
                 _pending.RemoveAt(i);
         }
+
+        // Reserve start
+        for (var i = _activeParticles.Count - 1; i >= 0; i--)
+        {
+            var (particle, source) = _activeParticles[i];
+            if (TerminatingOrDeleted(particle) || !TryComp<SpriteComponent>(particle, out var sprite))
+            {
+                _activeParticles.RemoveAt(i);
+                continue;
+            }
+
+            var visible = _viewcone.IsWorldPositionVisible(_xform.GetMapCoordinates(particle), Exists(source) ? source : null);
+            _sprite.SetVisible((particle, sprite), visible);
+        }
+        // Reserve end
     }
 
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
@@ -130,6 +157,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (TryComp<StealthComponent>(performer, out var stealth) && stealth.Enabled)
             return null;
 
+        var originalPerformer = performer; // Reserve
         var type = ev.Type;
         if (type == StellarInteractionParticleType.Pull)
         {
@@ -193,6 +221,11 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
             _ => throw new ArgumentOutOfRangeException(nameof(ev), $"Interaction particle event has unknown particle type {type}"),
         };
         _animation.Play(particle, animation, AnimateKey);
+        // Reserve start
+        var visible = _viewcone.IsWorldPositionVisible(_xform.GetMapCoordinates(particle), originalPerformer);
+        _sprite.SetVisible((particle, sprite), visible);
+        _activeParticles.Add((particle, originalPerformer));
+        // Reserve end
         return particle;
     }
 

@@ -48,6 +48,10 @@ public sealed partial class ViewconeConeOverlay : Overlay
             if (args.Viewport.Eye != eye.Eye)
                 continue;
 
+            // Don't copy screen texture when the entity has full vision
+            if (viewcone.CurrentConeAngle >= 360f)
+                return false;
+
             _coneAngle = viewcone.CurrentConeAngle;
             _coneFeather = viewcone.ConeFeather;
             _coneIgnoreRadius = (viewcone.ConeIgnoreRadius - viewcone.ConeIgnoreFeather) * 50f;
