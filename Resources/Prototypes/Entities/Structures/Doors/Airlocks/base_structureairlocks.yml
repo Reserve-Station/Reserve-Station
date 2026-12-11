@@ -89,6 +89,11 @@
     fuel: 5
     time: 3
   - type: Airlock
+  # Reserve start: Blood Cult
+  - type: TwistedConstructionTarget
+    replacementProto: BloodCultDoor
+    doAfterDelay: 10
+  # Reserve end
   - type: NavMapDoor
   - type: DoorBolt
   - type: Appearance

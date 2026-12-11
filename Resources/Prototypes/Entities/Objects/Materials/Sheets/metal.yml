@@ -90,6 +90,10 @@
     - Metal
     - Steel
     - ConstructionMaterial # Goob
+  # Reserve start: Blood Cult
+  - type: TwistedConstructionTarget
+    replacementProto: RunedMetal1
+  # Reserve end
 
 - type: entity
   parent: SheetSteel

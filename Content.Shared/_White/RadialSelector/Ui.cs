@@ -39,6 +39,11 @@ public sealed partial class RadialSelectorEntry
     [DataField]
     public string? Prototype { get; set; }
 
+    // Reserve start: optional display name override
+    [DataField]
+    public string? Name { get; set; }
+    // Reserve end
+
     [DataField]
     public SpriteSpecifier? Icon { get; set; }
 

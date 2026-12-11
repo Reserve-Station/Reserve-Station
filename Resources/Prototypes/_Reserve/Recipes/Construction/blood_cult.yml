@@ -1,0 +1,79 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: construction
+  id: BloodCultPylon
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultPylon
+  startNode: start
+  targetNode: pylon
+  objectType: Structure
+  placementMode: AlignPylonConstruction
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  - !type:NoPylonsNearbyCondition
+
+- type: construction
+  id: BloodCultFactoryAltar
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultFactoryAltar
+  startNode: start
+  targetNode: altar
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: BloodCultFactoryForge
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultFactoryForge
+  startNode: start
+  targetNode: forge
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: BloodCultFactoryArchives
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultFactoryArchives
+  startNode: start
+  targetNode: archives
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: BloodCultDoor
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultDoor
+  startNode: start
+  targetNode: door
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: BloodCultGirder
+  category: construction-category-structures
+  hide: true
+  graph: BloodCultGirder
+  startNode: start
+  targetNode: girder
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

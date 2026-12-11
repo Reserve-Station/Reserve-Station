@@ -1,0 +1,14 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  id: RendingRunePlacementMarker
+  name: rending rune placement marker
+  description: Marker for rending rune placement.
+  parent: MarkerBase
+  components:
+  - type: RendingRunePlacementMarker
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+      state: revive

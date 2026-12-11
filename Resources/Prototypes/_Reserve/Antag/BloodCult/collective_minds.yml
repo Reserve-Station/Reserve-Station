@@ -1,0 +1,6 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: collectiveMind
+  id: BloodCult
+  name: collective-mind-blood-cult
+  keycode: 'c'
+  color: "#990000"

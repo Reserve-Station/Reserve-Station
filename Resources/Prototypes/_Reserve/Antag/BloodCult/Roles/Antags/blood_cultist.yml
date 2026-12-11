@@ -1,0 +1,19 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: antag
+  id: BloodCultist
+  name: roles-antag-blood-cultist-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-blood-cultist-objective
+  guides: [ BloodCult ]
+  category: Team
+  icon:
+    sprite: /Textures/_Reserve/BloodCult/Interface/Actions/blood_cult.rsi
+    state: summon_dagger
+
+- type: startingGear
+  id: BloodCultistGear
+  storage:
+    back:
+    - BloodCultRitualDagger
+    - RunedMetal20

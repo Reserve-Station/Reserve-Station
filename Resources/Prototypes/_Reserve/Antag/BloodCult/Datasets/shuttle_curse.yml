@@ -1,0 +1,6 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: localizedDataset
+  id: ShuttleCurse
+  values:
+    prefix: shuttle-curse-message-
+    count: 11

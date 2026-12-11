@@ -1,0 +1,166 @@
+<!-- Based on wwdpublic (White Dream) Blood Cult -->
+<Document>
+  *This document is based on the /tg/station guide.*
+
+  # The Blood Cult
+
+  Even in the far future, there are things not meant to be understood.
+  In the darkness of space lurk nameless horrors — ancient forces eager to bring ruin upon the universe
+  and reshape it in their own image. From the void they reach into mortal minds,
+  bending them to their side in hopes of one day manifesting in our world once more.
+
+  The Geometer of Blood, Nar'Sie, has sent her faithful followers to the station.
+  You are one of them. You have been granted a variety of dark cult magics suited for any situation.
+  Together with the other chosen, you must bring the avatar of your eldritch goddess into this world.
+
+  ## Objectives
+
+  Your goal is to sacrifice a specific crew member... and summon Nar'Sie.
+
+  Here is the general path the cult and its acolytes should follow:
+
+  - 1. From a secluded spot, contact your fellow followers. Speak in the ancient Eldritch language or use cult telepathy. All cultists will hear you.
+  - 2. Find a suitable place for a secret sanctuary. It should be accessible to several acolytes, yet hidden from security and the rest of the crew.
+  - 3. Scribe a teleportation rune so others can arrive through it.
+  - 4. Create an empower rune and prepare up to four blood spells. Stun spells are your primary weapon, but do not neglect variety: EMP, teleport, and blood rites can save your life.
+  - 5. Convert new acolytes or sacrifice crew members with a MindShield implant using an offering rune. Combining soul-filled shards with construct shells lets you forge powerful cult constructs.
+  - 6. Work with other cultists to hunt down your sacrifice target.
+  - 7. Kill the target and place their body on an offering rune. At least three cultists must be nearby to complete the ritual.
+  - 8. Prepare for the great summoning of Nar'Sie. She can only be summoned in designated locations, and the crew will desperately try to stop you. Make sure you have enough strength, people, and artifacts to survive the final battle.
+  - 9. Gather ten followers at the final rune and tear open the gates between worlds to behold the arrival of Nar'Sie!
+
+  ## Ritual Dagger
+
+  <Box>
+    <GuideEntityEmbed Entity="RitualDagger" Caption="Ritual dagger"/>
+  </Box>
+
+  Your dagger is not merely a weapon — it is a sacred tool of the cult, serving as both quill and brand.
+
+  - With it, you scribe runes, imprinting Nar'Sie's will into the fabric of reality.
+  - Striking an outsider — a non-cultist — delivers a ritual stab that deals damage.
+  - Using it on a rune erases it.
+  - Using it on a cult barrier dispels it like mist at dawn.
+
+  ## Minor Runes
+
+  These are basic sigils that Nar'Sie's servants can carve anywhere on the station.
+
+  <Box Orientation="Vertical" HorizontalAlignment="Center">
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneOffering" Caption="Rune of offering"/>
+    </Box>
+    Used to convert new acolytes or offer a blood sacrifice. Conversion requires two cultists.
+
+    [bold]REMEMBER: sacrificing a dead body requires one cultist, while sacrificing a living victim or the sacrifice target requires three
+    standing near the rune. Each sacrifice or conversion increases the cult's revival charges — essence that
+    can be spent to resurrect fallen brethren through the Rune of Rejuvenation.[/bold]
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneEmpower" Caption="Rune of empower"/>
+    </Box>
+    Grants a blessing: runes are scribed faster, deal less blood damage, and your spell capacity
+    increases to four.
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneTeleport" Caption="Rune of teleportation"/>
+    </Box>
+    Transports everything above it to another teleportation rune. When created, you can assign a label
+    to build a network of paths across reality.
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneRevive" Caption="Rune of rejuvenation"/>
+    </Box>
+    Awakens a fallen cultist when their body is placed upon the sigil and invoked. Spends one charge — use them wisely.
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneBarrier" Caption="Rune of barrier"/>
+    </Box>
+    Raises an invisible wall when invoked, blocking movement and projectiles.
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneSummoning" Caption="Rune of summoning"/>
+    </Box>
+    Instantly pulls any living cultist onto the rune. Fails if the target is handcuffed or being pulled.
+
+    <Box>
+      <GuideEntityEmbed Entity="BloodCultRuneBloodBoil" Caption="Rune of boiling blood"/>
+    </Box>
+    Drains strength from the invokers and hurls searing bolts at all unbelievers who can see the sigil,
+    igniting their flesh.
+  </Box>
+
+  ## Major Runes
+
+  Great sigils available only after meeting specific conditions. Across the entire station there are only three
+  chosen spots (or three shared charges in emergency mode) for scribing them.
+  Exhaust them all and you will no longer be able to summon Nar'Sie — do not waste them lightly on Apocalypse!
+
+  <Box>
+    <GuideEntityEmbed Entity="BloodCultRuneApocalypse" Caption="Rune of apocalypse"/>
+  </Box>
+
+  Harbinger of the end times. Its strength depends on the ratio of crew to cultists.
+  Core effects: massive EMP, power grid failure, solar flare, and if the cultists are few — one of several cataclysms:
+
+  - Three Immovable Rods
+  - Double Meteor Swarm
+  - Four Random Anomalies
+  - Double Kudzu Growth
+  - Two Waves of Mimic Vendors
+  - Three Spider Nests
+
+  <Box>
+    <GuideEntityEmbed Entity="BloodCultRuneDimensionalRending" Caption="Rune of dimensional rending"/>
+  </Box>
+  This sigil tears the veil between worlds, calling forth the Geometer of Blood. Scribing can begin only after
+  the designated sacrifice target has been offered and the cult numbers at least ten followers.
+  Completing the sigil alerts the entire station: to finish the summoning, ten followers — living or constructs —
+  must stand upon the rune and hold the ritual for 40 seconds against all enemies to manifest Nar'Sie in the flesh.
+
+  ## Blood Spells
+
+  Blood spells are single-use fruits of dark magic. They vanish after use, yet in combat against the crew they become
+  your primary weapon. You can prepare them at any time by right-clicking yourself (in the examine menu).
+
+  Without a Rune of Empower, however, you may hold only one spell at a time.
+
+  [italic]Tip:[/italic] always keep at least one stun spell and one teleport ready.
+  They are your insurance if things go wrong. Use the remaining slots wisely.
+
+  ## Constructs
+
+  Shades and constructs obey their master's will without question. Any creation forged by a cultist
+  becomes a cultist itself: it recognizes its own, can invoke runes, and counts toward the final ritual.
+
+  <Box>
+    <GuideEntityEmbed Entity="MobBloodCultShade" Caption="Shade"/>
+  </Box>
+  Fragile, yet obedient. Drawn back into a soul shard, a Shade is fully restored.
+  A great way to activate two-cultist runes alone.
+
+  <Box>
+    <GuideEntityEmbed Entity="MobConstructArtificer" Caption="Artificer"/>
+  </Box>
+  The cult's builder. Raises cult floors, walls, and doors, and can forge new soul shards.
+
+  <Box>
+    <GuideEntityEmbed Entity="MobConstructWraith" Caption="Wraith"/>
+  </Box>
+  Fragile, yet deadly in close combat. Can turn invisible and pass through walls and doors
+  using its Phase Shift ability.
+
+  <Box>
+    <GuideEntityEmbed Entity="MobConstructJuggernaut" Caption="Juggernaut"/>
+  </Box>
+  Slow, yet mighty. Boasts massive durability, shatters walls with its fists, and deals crushing damage.
+  Capable of raising protective force walls and firing a long-range Gauntlet Echo blast.
+
+  ## Tips
+
+  - Only cultists can discern a rune's name and properties upon examination.
+  - Always be ready to summon a brother in trouble. If they are already cuffed, it will be too late.
+  - Keep a Shade stored inside a soul shard.
+  - The EMP spell and the Rune of Apocalypse are potent tools. They open almost any door — just remember to bring a crowbar!
+
+</Document>

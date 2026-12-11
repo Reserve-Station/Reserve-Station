@@ -1,0 +1,7 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: guideEntry
+  id: BloodCult
+  name: guide-entry-blood-cult
+  text: "/ServerInfo/_Reserve/Guidebook/Antagonist/en-US/BloodCult.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult.xml"

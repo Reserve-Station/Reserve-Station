@@ -1,0 +1,19 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: moodEffect
+  id: BloodCultFocused
+  moodChange: 10
+
+- type: moodEffect
+  id: BloodCultConvert
+  moodChange: 15
+  timeout: 180
+
+- type: moodEffect
+  id: BloodCultPurified
+  moodChange: -15
+  timeout: 180
+
+- type: moodEffect
+  id: BloodCultRendingTerror
+  moodChange: -20
+  timeout: 60

@@ -1,0 +1,13 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: tile
+  id: BloodCultFloor
+  name: tiles-blood-cult-floor
+  sprite: /Textures/_Reserve/BloodCult/Tiles/blood_cult.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 10000

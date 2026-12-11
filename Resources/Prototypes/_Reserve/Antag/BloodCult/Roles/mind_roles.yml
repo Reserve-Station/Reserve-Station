@@ -1,0 +1,12 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleBloodCultist
+  name: Blood Cultist Role
+  components:
+  - type: MindRole
+    antagPrototype: BloodCultist
+    subtype: role-subtype-blood-cultist
+    exclusiveAntag: true
+    roleType: TeamAntagonist
+  - type: BloodCultistRole

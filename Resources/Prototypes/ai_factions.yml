@@ -41,6 +41,7 @@
   - Wraith # Goobstation - Wraith
   - Lavafauna # Goob - Lavaland
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: Mouse
@@ -63,6 +64,7 @@
   - Dragon
   - Blob # Goobstation - Blob
   - Lavafauna # Goob - Lavaland
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: SimpleHostile
@@ -83,6 +85,7 @@
   - PirateFaction # goob - pirates
   - Lavafauna # Goob - Lavaland
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
   friendly: # Goobstation
   - Wizard
   - Shadowling # Einstein Engines - Shadowlings
@@ -110,6 +113,7 @@
   - Shadowling # Einstein Engines - Shadowlings
   - Wraith # Goobstation - Wraith
   - Lavafauna # Goob - Lavaland
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: Xeno
@@ -131,6 +135,7 @@
   - Wraith # Goobstation - Wraith
   - Lavafauna # Goob - Lavaland
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
   friendly: # Goobstation
     - Wizard
 
@@ -156,6 +161,7 @@
   - Wraith # Goobstation - Wraith
   - Lavafauna # Goob - Lavaland
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: Revolutionary
@@ -171,6 +177,7 @@
   - PirateFaction # goob - pirates
   - Xenoborg
   - Lavafauna # Goob - Lavaland
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: AllHostile
@@ -195,6 +202,7 @@
   - Wraith # Goobstation - Wraith
   - Lavafauna # Goob - Lavaland
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
 
 # Balloons Factions Edit:
 - type: npcFaction
@@ -225,6 +233,7 @@
   - AllHostile
   - Blob # Goobstation - Blob
   - Shadowling # Einstein Engines - Shadowlings
+  - GeometerOfBlood # Reserve: Blood Cult
 
 - type: npcFaction
   id: Wraith # Goobstation
@@ -246,6 +255,7 @@
   - Blob # Goobstation - Blob
   - PirateFaction # goob - pirates
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
   friendly: # Goobstation
   - Wraith # Goobstation
   - Lavafauna # Lavaland
@@ -271,5 +281,6 @@
   - Wizard # goob edit - wizard
   - PirateFaction # goob - pirates
   - BloodBrother # Harmony
+  - GeometerOfBlood # Reserve: Blood Cult
   friendly:
   - Dragon

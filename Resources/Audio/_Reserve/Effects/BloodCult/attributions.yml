@@ -1,0 +1,22 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- files:
+  - "blood_cultist_start.ogg"
+  - "rending_draw_finished.ogg"
+  - "rending_ritual.ogg"
+  - "narsie_summoned.ogg"
+  - "blood.ogg"
+  - "butcher.ogg"
+  - "curse.ogg"
+  - "magic.ogg"
+  - "resonator_blast.ogg"
+  - "rites.ogg"
+  - "veilin.ogg"
+  - "veilout.ogg"
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from /tg/station via WhiteDream / SimpleStation14"
+  source: "https://github.com/tgstation/tgstation"
+
+- files: ["club.ogg"]
+  license: "Custom"
+  copyright: "GPL-2.0-or-later, from The Battle for Wesnoth via Nyanotrasen"
+  source: "https://github.com/wesnoth/wesnoth"

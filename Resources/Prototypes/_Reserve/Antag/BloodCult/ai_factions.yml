@@ -1,0 +1,24 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: npcFaction
+  id: GeometerOfBlood
+  hostile:
+  - NanoTrasen
+  - Syndicate
+  - SimpleHostile
+  - Xeno
+  - PetsNT
+  - Zombie
+  - Revolutionary
+  - Conspirator
+  - BloodBrother
+  - Heretic
+  - Blob
+  - Changeling
+  - Shadowling
+  - PirateFaction
+  - Xenoborg
+  - Wraith
+  - Lavafauna
+  - AllHostile
+  - Wizard
+  - Dragon

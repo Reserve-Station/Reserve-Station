@@ -1,0 +1,24 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: factionIcon
+  id: BloodCultMember
+  priority: 11
+  locationPreference: Left
+  showTo:
+    components:
+    - ShowAntagIcons
+    - BloodCultist
+  icon:
+    sprite: /Textures/_Reserve/BloodCult/Interface/Misc/faction_icons_10x10.rsi
+    state: blood_cult_member
+
+- type: factionIcon
+  id: BloodCultLeader
+  priority: 11
+  locationPreference: Left
+  showTo:
+    components:
+    - ShowAntagIcons
+    - BloodCultist
+  icon:
+    sprite: /Textures/_Reserve/BloodCult/Interface/Misc/faction_icons_10x10.rsi
+    state: blood_cult_leader

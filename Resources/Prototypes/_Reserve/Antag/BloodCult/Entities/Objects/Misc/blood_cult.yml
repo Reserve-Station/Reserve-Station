@@ -1,0 +1,127 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  parent: BaseItem
+  id: BloodCultWhetstone
+  name: eldritch whetstone
+  description: A block, empowered by dark magic. Sharp weapons will be enhanced when used on the stone.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Misc/Whetstone/blood_cult_whetstone.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GenericCultVisuals.Layer" ]
+  - type: Item
+    size: Small
+  - type: BloodCultWhetstone
+    whitelist:
+      components:
+      - Sharp
+    blacklist:
+      components:
+      - EnergySword
+  - type: CultItem
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.GenericCultVisuals.State:
+        enum.GenericCultVisuals.Layer:
+          True: { state: icon }
+          False: { state: icon_off }
+
+- type: entity
+  parent: BaseItem
+  id: ShadowShackles
+  name: shadow shackles
+  description: Shackles that bind the wrists with sinister magic.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Misc/handcuffs.rsi
+    state: cuff
+  - type: Item
+    size: Small
+    storedRotation: 90
+  - type: Handcuff
+    breakoutTime: 5
+    breakOnRemove: true
+    cuffedRSI: Objects/Misc/cablecuffs.rsi
+    bodyIconState: body-overlay
+    color: black
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    resetOnHandSelected: false
+    damage:
+      types:
+        Blunt: 0
+  - type: UseDelay
+    delay: 6
+  - type: CultItem
+
+- type: entity
+  id: VoidTorch
+  parent: BaseItem
+  name: void torch
+  description: Used by veteran cultists to instantly transport items to their needful brethren.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/torch.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: torch_unlit
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: lit_overlay
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: torch_nocloth
+  - type: Item
+    sprite: Objects/Misc/torch.rsi
+    heldPrefix: unlit
+    size: Small
+  - type: PointLight
+    enabled: false
+    radius: 2
+    color: "#FF0000"
+  - type: LightBehaviour
+    behaviours:
+      - !type:RandomizeBehaviour
+        id: turn_on
+        interpolate: Nearest
+        minDuration: 0.02
+        maxDuration: 0.06
+        startValue: 6.0
+        endValue: 9.0
+        property: Energy
+        isLooped: true
+      - !type:FadeBehaviour
+        id: turn_on
+        maxDuration: 8.0
+        startValue: 1.0
+        endValue: 6.0
+      - !type:RandomizeBehaviour
+        id: fade_out
+        interpolate: Nearest
+        minDuration: 0.02
+        maxDuration: 0.06
+        startValue: 4.0
+        endValue: 8.0
+        property: Energy
+        isLooped: true
+      - !type:FadeBehaviour
+        id: fade_out
+        maxDuration: 4.0
+        startValue: 6.0
+        endValue: 1.0
+  - type: Appearance
+  - type: CultItem
+  - type: VoidTorch
+  - type: UserInterface
+    interfaces:
+      enum.ListViewSelectorUiKey.Key:
+        type: ListViewSelectorBUI
+  - type: GenericVisualizer
+    visuals:
+      enum.GenericCultVisuals.State:
+        enum.ExpendableLightVisualLayers.Glow:
+          True: { visible: true }
+          False: { visible: false }

@@ -12,6 +12,7 @@
     BlobGameMode: 0.05
     Wizard: 0.025
     CosmicCult: 0.05 # make it semi often so we can test it
+    BloodCult: 0.05 # Reserve: Blood Cult
     Honkops: 0.01
     Vampire: 0.06  # Reserve edit: Vampires (0.05 -> 0.06)
     Pirates: 0.04  # Reserve edit: Pirates Enhanced
@@ -36,6 +37,7 @@
   - Revolutionary
   - BlobGameMode
   - CosmicCult
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: Honkops
@@ -46,6 +48,7 @@
   - Revolutionary
   - BlobGameMode
   - CosmicCult
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: Wizard
@@ -57,6 +60,7 @@
   modes:
   - Heretic
   - CosmicCult
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: BlobGameMode
@@ -65,6 +69,7 @@
   - Nukeops
   - CosmicCult
   - Honkops
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: Zombie
@@ -72,6 +77,7 @@
   - Nukeops
   - CosmicCult
   - Honkops
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: Revolutionary
@@ -79,6 +85,7 @@
   - Nukeops
   - CosmicCult
   - Honkops
+  - BloodCult # Reserve: Blood Cult
 
 - type: incompatibleModes
   id: CosmicCult
@@ -90,3 +97,18 @@
   - BlobGameMode
   - CosmicCult
   - Heretic
+  - BloodCult # Reserve: Blood Cult
+
+# Reserve start: Blood Cult
+- type: incompatibleModes
+  id: BloodCult
+  modes:
+  - Nukeops
+  - Honkops
+  - Zombie
+  - Revolutionary
+  - BlobGameMode
+  - CosmicCult
+  - Heretic
+  - BloodCult
+# Reserve end

@@ -439,6 +439,9 @@ public sealed partial class MoodSystem : EntitySystem
 
         if (_roleSystem.MindHasRole<CosmicCultRoleComponent>(args.MindId))
             RaiseLocalEvent(ownedEntity, new MoodEffectEvent("CultFocused"));
+
+        if (_roleSystem.MindHasRole<BloodCultistRoleComponent>(args.MindId))
+            RaiseLocalEvent(ownedEntity, new MoodEffectEvent("BloodCultFocused"));
     }
 
     private void OnRoleRemoved(RoleRemovedEvent args)
@@ -454,6 +457,9 @@ public sealed partial class MoodSystem : EntitySystem
 
         if (!_roleSystem.MindHasRole<CosmicCultRoleComponent>(args.MindId))
             RaiseLocalEvent(ownedEntity, new MoodRemoveEffectEvent("CultFocused"));
+
+        if (!_roleSystem.MindHasRole<BloodCultistRoleComponent>(args.MindId))
+            RaiseLocalEvent(ownedEntity, new MoodRemoveEffectEvent("BloodCultFocused"));
     }
 
     // <summary>

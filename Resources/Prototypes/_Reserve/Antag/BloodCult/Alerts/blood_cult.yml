@@ -1,0 +1,8 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: alert
+  id: BloodCultEmpowered
+  icons:
+  - sprite: /Textures/_Reserve/BloodCult/Interface/Alerts/blood_cult_empowered.rsi
+    state: empowered
+  name: alerts-blood-cult-empowered-name
+  description: alerts-blood-cult-empowered-desc

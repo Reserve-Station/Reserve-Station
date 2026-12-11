@@ -49,14 +49,17 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
         {
             if (entry.Category != null)
             {
-                var button = CreateButton(entry.Category.Name, _spriteSystem.Frame0(entry.Category.Icon));
+                // Reserve start: guard empty/localized radial tooltip
+                var categoryName = string.IsNullOrEmpty(entry.Category.Name) ? string.Empty : Loc.GetString(entry.Category.Name);
+                var button = CreateButton(categoryName, _spriteSystem.Frame0(entry.Category.Icon));
+                // Reserve end
                 button.TargetLayer = container;
                 CreateMenu(entry.Category.Entries, menu, entry.Category.Name);
                 container.AddChild(button);
             }
             else if (entry.Prototype != null)
             {
-                var name = GetName(entry.Prototype);
+                var name = entry.Name ?? GetName(entry.Prototype); // Reserve: allow explicit entry display name
                 var icon = GetTextures(entry);
                 var button = CreateButton(name, icon);
                 button.OnButtonUp += _ =>
@@ -75,8 +78,19 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
         if (ProtoManager.TryIndex(proto, out var prototype))
             return prototype.Name;
 
+        // Reserve start: resolve localized ConstructionPrototype target name
         if (ProtoManager.TryIndex(proto, out ConstructionPrototype? constructionPrototype))
-            return constructionPrototype.Name ?? proto;
+        {
+            if (!string.IsNullOrEmpty(constructionPrototype.Name))
+                return Loc.GetString(constructionPrototype.Name);
+
+            if (_constructionSystem.TryGetRecipePrototype(constructionPrototype.ID, out var targetProtoId)
+                && ProtoManager.TryIndex(targetProtoId, out EntityPrototype? targetProto))
+                return targetProto.Name;
+
+            return proto;
+        }
+        // Reserve end
 
         return proto;
     }
@@ -112,7 +126,7 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
     {
         var button = new RadialMenuButton
         {
-            ToolTip = Loc.GetString(name),
+            ToolTip = string.IsNullOrEmpty(name) ? null : name, // Reserve: name is already localized
             StyleClasses = { "RadialMenuButton" },
             SetSize = ItemSize
         };
@@ -134,10 +148,15 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
     {
         var button = new RadialMenuButton
         {
-            ToolTip = Loc.GetString(name),
+            ToolTip = string.IsNullOrEmpty(name) ? null : name, // Reserve: name is already localized
             StyleClasses = { "RadialMenuButton" },
             SetSize = ItemSize
         };
+
+        // Reserve start: guard empty icon list
+        if (icons.Count == 0)
+            return button;
+        // Reserve end
 
         var iconScale = ItemSize / icons[0].Size;
         var texture = new LayeredTextureRect

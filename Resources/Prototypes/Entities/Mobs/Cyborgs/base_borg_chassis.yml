@@ -327,6 +327,10 @@
   id: BaseBorgChassis
   components:
   - type: IonStormTarget
+  # Reserve start: Blood Cult
+  - type: TwistedConstructionTarget
+    replacementProto: ConstructShell
+  # Reserve end
 
 - type: entity
   abstract: true

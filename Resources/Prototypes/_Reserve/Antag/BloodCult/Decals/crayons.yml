@@ -1,0 +1,70 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: decal
+  id: CultRuneOfferingCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: offering
+
+- type: decal
+  id: CultRuneEmpowerCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: empower
+
+- type: decal
+  id: CultRuneTeleportCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: teleport
+
+- type: decal
+  id: CultRuneReviveCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: revive
+
+- type: decal
+  id: CultRuneBarrierCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: barrier
+
+- type: decal
+  id: CultRuneSummoningCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: summon
+
+- type: decal
+  id: CultRuneBloodBoilCrayon
+  tags: ["crayon", "crayon-5-graffiti"]
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    state: blood_boil

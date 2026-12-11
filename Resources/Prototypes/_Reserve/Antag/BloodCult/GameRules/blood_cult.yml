@@ -1,0 +1,37 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  id: BloodCult
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    minPlayers: 30
+    chaosScore: 1200
+    delay:
+      min: 60
+      max: 120
+  - type: BloodCultRule
+  - type: AntagSelection
+    definitions:
+    - prefRoles: [ BloodCultist ]
+      max: 4
+      min: 2
+      playerRatio: 15
+      jobBlacklist: [ Chaplain ]
+      blacklist:
+        components:
+        - CommandStaff
+        - AntagImmune
+        - BibleUser
+      briefing:
+        text: blood-cult-role-greeting
+        color: Red
+        sound: "/Audio/_Reserve/Effects/BloodCult/blood_cultist_start.ogg"
+      startingGear: BloodCultistGear
+      components:
+      - type: BloodCultist
+      - type: BloodCultSpellsHolder
+      mindRoles:
+      - MindRoleBloodCultist
+  - type: Tag
+    tags:
+    - RoundstartAntag

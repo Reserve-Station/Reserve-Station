@@ -1,0 +1,165 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  parent: RitualDagger
+  id: BloodCultRitualDagger
+  components:
+  - type: CultItem
+  - type: RuneDrawer
+  - type: UserInterface
+    interfaces:
+      enum.RuneDrawerBuiKey.Key:
+        type: RuneDrawerBUI
+
+- type: entity
+  parent: UnholyHalberd
+  id: BloodCultUnholyHalberd
+  components:
+  - type: CultItem
+
+- type: entity
+  parent: BaseItem
+  id: BloodSpear
+  name: blood spear
+  description: A sickening spear composed entirely of crystallized blood.
+  components:
+  - type: Sharp
+  - type: EmbeddableProjectile
+    offset: -0.15,0.0
+  - type: ThrowingAngle
+    angle: 225
+  - type: LandAtCursor
+  - type: Wieldable
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Melee/Spear/blood_cult_spear.rsi
+    state: spear
+  - type: Item
+    storedRotation: 44
+    size: Huge
+    shape:
+    - 0,0,5,0
+  - type: MeleeWeapon
+    canWideSwing: false
+    damage:
+      types:
+        Piercing: 26
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    range: 2
+    attackRate: 1.42
+  - type: ThrowingItemModifier
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 40
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 10
+  - type: DisarmMalus
+    malus: 0.4
+  - type: CultItem
+    knockdownDuration: 3
+  - type: BloodSpear
+
+- type: entity
+  id: EldritchLongsword
+  parent: BaseSword
+  name: eldritch longsword
+  description: A sword humming with unholy energy. It glows with a dim red light.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Melee/Sword/blood_cult_sword.rsi
+    state: icon
+  - type: PointLight
+    color: Red
+    radius: 2
+    softness: 1
+  - type: Item
+    size: Normal
+  - type: Clothing
+    slots:
+    - back
+  - type: MeleeWeapon
+    attackRate: 1.3333
+    range: 1.65
+    damage:
+      types:
+        Slash: 24
+    heavyStaminaCost: 10
+    angle: 90
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: EmbeddableProjectile
+  - type: ThrowingAngle
+    angle: 225
+  - type: DisarmMalus
+    malus: 0.8
+  - type: CultItem
+
+- type: entity
+  id: BloodCultBola
+  parent: BaseBola
+  name: nar'sien bola
+  description: A strong bola, bound with dark magic that allows it to pass harmlessly through Nar'Sien cultists. Throw it to trip and slow your victim.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Throwable/blood_cult_bola.rsi
+    state: icon
+  - type: CultItem
+  - type: Ensnaring
+    freeTime: 2.0
+    breakoutTime: 3.5
+    walkSpeed: 0.7
+    sprintSpeed: 0.7
+    staminaDamage: 55
+    canThrowTrigger: true
+    canMoveBreakout: true
+    destroyOnRemove: true
+
+- type: entity
+  id: ProjectileBloodBoil
+  parent: BaseBullet
+  name: concentrated blood
+  description: Oh no.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: blood_boil
+      shader: unshaded
+  - type: Projectile
+    damage:
+      groups:
+        Burn: 10
+        Brute: 10
+  - type: PointLight
+    enabled: true
+    color: "#ff4300"
+    radius: 2.0
+    energy: 7.0
+  - type: BloodBoilProjectile
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: ProjectileGauntlet
+  name: gauntlet echo
+  description: Oh no.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: gauntlet_echo
+      shader: unshaded
+  - type: Projectile
+    ignoreResistances: true
+    damage:
+      types:
+        Blunt: 50
+  - type: PointLight
+    color: "#FF0000"
+    radius: 2.0
+    energy: 5.0

@@ -186,4 +186,20 @@
   - SpaceTrafficControlEventScheduler
   - BasicRoundstartVariation
 
+- type: gamePreset
+  id: BloodCult
+  alias:
+    - bloodcult
+    - cult
+  name: blood-cult-title
+  description: blood-cult-description
+  showInVote: true
+  rules:
+  - DummyNonAntagChance
+  - BloodCult
+  - BasicStationEventScheduler
+  - MeteorSwarmScheduler
+  - SpaceTrafficControlEventScheduler
+  - BasicRoundstartVariation
+
 # endregion Presets

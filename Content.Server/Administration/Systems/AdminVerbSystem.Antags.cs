@@ -39,6 +39,7 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultThiefRule = "Thief";
     private static readonly EntProtoId DefaultChangelingRule = "Changeling";
     private static readonly EntProtoId DefaultVampireRule = "Vampire";  // Reserve edit: Vampires
+    private static readonly EntProtoId DefaultBloodCultRule = "BloodCult"; // Reserve: Blood Cult
     private static readonly EntProtoId ParadoxCloneRuleId = "ParadoxCloneSpawn";
     private static readonly EntProtoId DefaultWizardRule = "Wizard";
     private static readonly EntProtoId DefaultNinjaRule = "NinjaSpawn";
@@ -291,6 +292,23 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", vampireName, Loc.GetString("admin-verb-make-vampire")),
         };
         args.Verbs.Add(vampire);
+
+        // Reserve start: Blood Cult
+        var bloodCultName = Loc.GetString("admin-verb-text-make-blood-cultist");
+        Verb bloodCult = new()
+        {
+            Text = "072. " + bloodCultName,
+            Category = VerbCategory.Antag,
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/BloodCult/Interface/Misc/faction_icons_10x10.rsi"), "blood_cult_member"),
+            Act = () =>
+            {
+                _antag.ForceMakeAntag<BloodCultRuleComponent>(targetPlayer, DefaultBloodCultRule);
+            },
+            Impact = LogImpact.High,
+            Message = string.Join(": ", bloodCultName, Loc.GetString("admin-verb-make-blood-cultist")),
+        };
+        args.Verbs.Add(bloodCult);
+        // Reserve end
 
         // Begin DeltaV Additions
         var cosmicCultName = Loc.GetString("admin-verb-text-make-cosmiccultist");

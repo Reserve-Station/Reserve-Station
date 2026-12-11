@@ -103,5 +103,7 @@ namespace Content.Shared.Verbs
 
         // Einstein Engines - Interaction Verbs
         public static readonly VerbCategory Interaction = new("verb-categories-interaction", null);
+
+        public static readonly VerbCategory BloodSpells = new("verb-categories-blood-spells", "/Textures/_Reserve/BloodCult/Interface/VerbIcons/blood_spells.png"); // Reserve: Blood Cult spells verb category
     }
 }

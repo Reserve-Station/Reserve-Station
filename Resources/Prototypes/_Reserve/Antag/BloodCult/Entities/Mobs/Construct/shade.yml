@@ -1,0 +1,51 @@
+# Based on wwdpublic (White Dream) Blood Cult
+- type: entity
+  id: BaseMobShade
+  parent: BaseMobConstruct
+  abstract: true
+  name: shade
+  description: A bound spirit.
+  components:
+  - type: ViewconeSilentFootsteps
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Mobs/Construct/shade.rsi
+    layers:
+    - state: shade_cult
+  - type: MeleeWeapon
+    hidden: true
+    angle: 30
+    animation: WeaponArcSmash
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 10
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 5.5
+    baseSprintSpeed: 5.5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Dead
+
+- type: entity
+  id: MobBloodCultShade
+  parent: BaseMobShade
+  components:
+  - type: BloodCultist
+  - type: WeakToHoly
+    alwaysTakeHoly: true
+  - type: NpcFactionMember
+    factions:
+    - GeometerOfBlood
+
+- type: entity
+  id: MobHolyShade
+  parent: BaseMobShade
+  name: purified shade
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: Sprite
+    layers:
+    - state: shade_holy
