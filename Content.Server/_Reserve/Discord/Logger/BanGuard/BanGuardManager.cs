@@ -92,7 +92,7 @@ public sealed partial class BanGuardManager : IBanGuardManager, IPostInjectInit
         });
     }
 
-    public void NoteAdded(SharedAdminNote note, NetUserId createdBy)
+    public void NoteAdded(SharedAdminNote note, NetUserId? createdBy)
     {
         _ = _logger.Guarded(async () =>
         {

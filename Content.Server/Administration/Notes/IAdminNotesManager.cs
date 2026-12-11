@@ -22,6 +22,7 @@ public interface IAdminNotesManager
     Task OpenEui(ICommonSession admin, NetUserId notedPlayer);
     Task OpenUserNotesEui(ICommonSession player);
     Task AddAdminRemark(ICommonSession createdBy, Guid player, NoteType type, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime);
+    Task AddSystemWatchlist(NetUserId player, string message, DateTime? expiryTime = null, string? createdByUsername = null); // Reserve edit: system watchlist support
     Task DeleteAdminRemark(int noteId, NoteType type, ICommonSession deletedBy);
     Task ModifyAdminRemark(int noteId, NoteType type, ICommonSession editedBy, string message, NoteSeverity? severity, bool secret, DateTime? expiryTime);
     /// <summary>

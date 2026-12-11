@@ -18,6 +18,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleSpeakerOpacitySlider" Title="{Loc 'ui-options-speech-bubble-speaker-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleBackgroundOpacitySlider" Title="{Loc 'ui-options-speech-bubble-background-opacity'}" />
+                <ui:OptionSlider Name="VisionGrainScaleSlider" Title="{Loc 'ui-options-vision-grain-scale'}" /> <!-- Reserve: vision grain scale -->
+                <ui:OptionSlider Name="VisionDarknessScaleSlider" Title="{Loc 'ui-options-vision-darkness-scale'}" /> <!-- Reserve: vision darkness scale -->
                 <Label Text="{Loc 'ui-options-accessability-header-content'}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="CensorNudityCheckBox" Text="{Loc 'ui-options-censor-nudity'}" />
