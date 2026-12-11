@@ -165,5 +165,6 @@ public abstract class SharedObjectivesSystem : EntitySystem
             return;
 
         comp.Icon = icon;
+        DirtyField(uid, comp, nameof(ObjectiveComponent.Icon)); // Reserve: network objective icon
     }
 }

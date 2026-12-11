@@ -4,6 +4,7 @@ using Content.Server.StoreDiscount.Systems;
 // </Goob>
 using Content.Goobstation.Common.Traitor;
 using Content.Server.Store.Systems;
+using Content.Shared._Reserve.Traitor;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Implants;
@@ -67,6 +68,11 @@ public sealed class UplinkSystem : EntitySystem
         RaiseLocalEvent(uplinkTarget.Value, ref ev);
         setupEvent = ev;
 
+        // Reserve start: notify job listings of new uplink
+        var createdEv = new UplinkCreatedEvent(user, uplinkTarget.Value, uplinkTarget.Value);
+        RaiseLocalEvent(ref createdEv);
+        // Reserve end
+
         // TODO add BUI. Currently can't be done outside of yaml -_-
         // ^ What does this even mean?
 
@@ -124,6 +130,10 @@ public sealed class UplinkSystem : EntitySystem
         }
 
         SetUplink(user, implant.Value, balance, giveDiscounts);
+        // Reserve start: notify job listings of fallback uplink implant
+        var createdEv = new UplinkCreatedEvent(user, implant.Value, implant.Value);
+        RaiseLocalEvent(ref createdEv);
+        // Reserve end
         return true;
     }
 

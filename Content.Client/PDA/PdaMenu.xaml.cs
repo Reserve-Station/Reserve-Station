@@ -197,6 +197,7 @@ namespace Content.Client.PDA
             EjectPaiButton.IsActive = state.HasPai;
             ActivateMusicButton.Visible = state.CanPlayMusic;
             ShowUplinkButton.Visible = state.HasUplink;
+            ShowJobListingsButton.Visible = state.HasJobBoard; // Reserve: progtot job listings
             LockUplinkButton.Visible = state.HasUplink;
         }
 

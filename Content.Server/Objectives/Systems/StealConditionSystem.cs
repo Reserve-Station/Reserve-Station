@@ -4,6 +4,7 @@ using Content.Server.Objectives.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
+using Content.Shared.Objectives;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives.Systems;
 using Robust.Shared.Containers;
@@ -43,9 +44,21 @@ public sealed class StealConditionSystem : EntitySystem
         SubscribeLocalEvent<StealConditionComponent, ObjectiveGetProgressEvent>(OnGetProgress);
     }
 
+    // Reserve start: allow post-spawn steal group
+    /// <summary>
+    /// Set a steal objective's steal group.
+    /// </summary>
+    public void SetStealGroup(Entity<StealConditionComponent> ent, ProtoId<StealTargetGroupPrototype> group)
+    {
+        ent.Comp.StealGroup = group;
+    }
+    // Reserve end
+
     /// start checks of target acceptability, and generation of start values.
     private void OnAssigned(Entity<StealConditionComponent> condition, ref ObjectiveAssignedEvent args)
     {
+        if (condition.Comp.StealGroup == null) // Reserve: skip if unset at spawn
+            return; // Reserve: skip if unset at spawn
         List<StealTargetComponent?> targetList = new();
 
         var query = AllEntityQuery<StealTargetComponent>();
@@ -78,7 +91,12 @@ public sealed class StealConditionSystem : EntitySystem
     //Set the visual, name, icon for the objective.
     private void OnAfterAssign(Entity<StealConditionComponent> condition, ref ObjectiveAfterAssignEvent args)
     {
-        var group = _proto.Index(condition.Comp.StealGroup);
+        // Reserve start: guard nullable StealGroup
+        if (condition.Comp.StealGroup is not { } stealGroup)
+            return;
+
+        var group = _proto.Index(stealGroup);
+        // Reserve end
         string localizedName = Loc.GetString(group.Name);
 
         var title = condition.Comp.OwnerText == null

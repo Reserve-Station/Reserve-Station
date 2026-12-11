@@ -2,6 +2,7 @@
 
 using Content.Shared.Mind;
 using Content.Shared.Objectives.Systems;
+using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
 using Robust.Shared.Prototypes;
 
@@ -12,12 +13,14 @@ namespace Content.Shared.Objectives.Components;
 /// </summary>
 [RegisterComponent, Access(typeof(SharedObjectivesSystem))]
 [EntityCategory("Objectives")]
+[NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)] // Reserve: network objective icon
 public sealed partial class ObjectiveComponent : Component
 {
     /// <summary>
     /// Difficulty rating used to avoid assigning too many difficult objectives.
     /// </summary>
     [DataField(required: true)]
+    [AutoNetworkedField] // Reserve: network objective field
     public float Difficulty;
 
     /// <summary>
@@ -34,6 +37,7 @@ public sealed partial class ObjectiveComponent : Component
     /// Set this to false if you want multiple objectives of the same prototype.
     /// </summary>
     [DataField]
+    [AutoNetworkedField] // Reserve: network objective field
     public bool Unique = true;
 
     /// <summary>
@@ -41,6 +45,7 @@ public sealed partial class ObjectiveComponent : Component
     /// Can be specified by an <see cref="ObjectiveGetInfoEvent"/> handler but is usually done in the prototype.
     /// </summary>
     [DataField]
+    [AutoNetworkedField] // Reserve: network objective icon
     public SpriteSpecifier? Icon;
 
     //Goobstation -start

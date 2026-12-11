@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: LoneOpsSpawn
+  id: SyndicateBattlecruiserRule
+  components:
+  - type: StationEvent
+    weight: 0 # this CANNOT happen naturally
+    startAnnouncement: station-event-syndicate-battle-cruiser
+    startAnnouncementColor: "#FF0000"
+    startAudio:
+      path: "/Audio/Announcements/war.ogg"
+  - type: LoadMapRule
+    gridPath: /Maps/_Reserve/Shuttles/ShuttleEvent/battlecruiser.yml
+  - type: AntagSelection
+    definitions:
+    - spawnerPrototype: SpawnPointNukeopsOperative
+      min: 20
+      max: 20
+      pickPlayer: false
+      startingGear: SyndicateOperativeGearFull
+      unequipOldGear: true
+      roleLoadout:
+      - RoleSurvivalNukie
+      components:
+      - type: NukeOperative
+      - type: RandomMetadata
+        nameSegments:
+        - NamesSyndicateNormal
+        nameFormat: name-format-nukie-operator
+      - type: NpcFactionMember
+        factions:
+        - Syndicate
+      mindRoles:
+      - MindRoleNukeops

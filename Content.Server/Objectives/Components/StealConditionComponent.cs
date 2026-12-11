@@ -15,8 +15,10 @@ public sealed partial class StealConditionComponent : Component
     /// <summary>
     /// A group of items to be stolen
     /// </summary>
-    [DataField(required: true)]
-    public ProtoId<StealTargetGroupPrototype> StealGroup;
+    // Reserve start: allow post-spawn steal group
+    [DataField]
+    public ProtoId<StealTargetGroupPrototype>? StealGroup;
+    // Reserve end
 
     /// <summary>
     /// When enabled, disables generation of this target if there is no entity on the map (disable for objects that can be created mid-round).

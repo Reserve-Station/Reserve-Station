@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared._Reserve.JobListings;
 using Content.Shared.Mind;
 using Content.Shared.PDA.Ringer;
 using Content.Shared.Popups;
@@ -140,6 +141,7 @@ public abstract class SharedRingerSystem : EntitySystem
 
         ent.Comp.Unlocked = false;
         UI.CloseUi(ent.Owner, StoreUiKey.Key);
+        UI.CloseUi(ent.Owner, JobListingsUiKey.Key); // Reserve: close job listings
     }
 
     /// <summary>

@@ -44,6 +44,10 @@
   text: "/ServerInfo/Guidebook/Antagonist/Traitors.xml"
   localizedText:
     ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/Traitors.xml"
+  # Reserve start: progtot guidebook
+  children:
+  - ProgTot
+  # Reserve end
 
 - type: guideEntry
   id: NuclearOperatives

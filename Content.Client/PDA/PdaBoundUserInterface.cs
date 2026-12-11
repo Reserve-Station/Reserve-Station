@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.CartridgeLoader;
+using Content.Shared._Reserve.JobListings;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PDA;
@@ -68,6 +69,13 @@ namespace Content.Client.PDA
             {
                 SendMessage(new PdaShowUplinkMessage());
             };
+
+            // Reserve start: progtot job listings
+            _menu.ShowJobListingsButton.OnPressed += _ =>
+            {
+                SendPredictedMessage(new PdaShowJobListingsMessage());
+            };
+            // Reserve end
 
             _menu.LockUplinkButton.OnPressed += _ =>
             {

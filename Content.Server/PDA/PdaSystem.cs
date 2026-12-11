@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Access.Systems;
+using Content.Shared._Reserve.JobListings;
 using Content.Server.AlertLevel;
 using Content.Server.CartridgeLoader;
 using Content.Server.Chat.Managers;
@@ -190,6 +191,7 @@ namespace Content.Server.PDA
             var address = GetDeviceNetAddress(uid);
             var hasInstrument = HasComp<InstrumentComponent>(uid);
             var showUplink = HasComp<UplinkComponent>(uid) && IsUnlocked(uid);
+            var showJobBoard = showUplink && HasComp<RemoteJobListingsComponent>(uid); // Reserve: progtot job board
 
             UpdateStationName(uid, pda);
             UpdateAlertLevel(uid, pda);
@@ -218,6 +220,7 @@ namespace Content.Server.PDA
                 },
                 pda.StationName,
                 showUplink,
+                showJobBoard, // Reserve: progtot job board
                 hasInstrument,
                 address);
 

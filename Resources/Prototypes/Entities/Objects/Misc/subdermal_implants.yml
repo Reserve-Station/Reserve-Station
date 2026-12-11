@@ -169,6 +169,10 @@
   description: This implant lets the user access a hidden Syndicate uplink at will.
   categories: [ HideSpawnMenu ]
   components:
+  # Reserve start: progtot job board implant
+  - type: JobListingsImplant
+    action: ActionOpenSideJobsImplant
+  # Reserve end
   - type: SubdermalImplant
     implantAction: ActionOpenUplinkImplant
     whitelist:

@@ -225,6 +225,7 @@
   parent: BaseGameRule
   id: BaseTraitorRuleNoObjectives
   components:
+  - type: RoundEndJobListingsInfo # Reserve: progtot round end summary
   - type: TraitorRule
   # TODO: codewords in yml
   # TODO: uplink in yml

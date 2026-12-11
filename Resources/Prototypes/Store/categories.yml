@@ -53,6 +53,13 @@
   priority: 7
 
 #uplink categoires
+# Reserve start: progtot job board category
+- type: storeCategory
+  id: UplinkContractors
+  name: store-category-contractors
+  priority: -1
+# Reserve end
+
 - type: storeCategory
   id: UplinkWeaponry
   name: store-category-weapons

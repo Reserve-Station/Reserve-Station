@@ -7,6 +7,7 @@
   - type: Store
     name: store-preset-name-uplink
     categories:
+    - UplinkContractors # Reserve: progtot job board
     - UplinkWeaponry
     - UplinkAmmo
     - UplinkExplosives
@@ -64,6 +65,7 @@
   - type: Store
     name: store-preset-name-uplink-ghost
     categories:
+    - UplinkContractors # Reserve: progtot job board
     - UplinkWeaponry
     - UplinkAmmo
     - UplinkExplosives
