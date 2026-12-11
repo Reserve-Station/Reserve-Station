@@ -9,7 +9,7 @@ namespace Content.Shared._Reserve.CCCVars;
 /// </summary>
 [CVarDefs]
 // ReSharper disable once InconsistentNaming
-public sealed class CCCVars
+public sealed partial class CCCVars
 {
     /// <summary>
     /// Making everyone a pacifist at the end of a round.

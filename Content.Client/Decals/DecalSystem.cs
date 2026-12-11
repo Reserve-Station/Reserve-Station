@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Decals.Overlays;
+using Content.Shared._Reserve.CCCVars;
 using Content.Shared.Decals;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
 using static Content.Shared.Decals.DecalGridComponent;
@@ -12,6 +14,7 @@ namespace Content.Client.Decals
 {
     public sealed class DecalSystem : SharedDecalSystem
     {
+        [Dependency] private readonly IConfigurationManager _cfg = default!; // Reserve: inject IConfigurationManager
         [Dependency] private readonly IOverlayManager _overlayManager = default!;
         [Dependency] private readonly SpriteSystem _sprites = default!;
 
@@ -25,25 +28,37 @@ namespace Content.Client.Decals
             base.Initialize();
 
             _overlay = new DecalOverlay(_sprites, EntityManager, PrototypeManager);
-            _overlayManager.AddOverlay(_overlay);
+            Subs.CVar(_cfg, CCCVars.GraphicsDecals, SetOverlayEnabled, true); // Reserve: toggle decals via CVar
 
             SubscribeLocalEvent<DecalGridComponent, ComponentHandleState>(OnHandleState);
             SubscribeNetworkEvent<DecalChunkUpdateEvent>(OnChunkUpdate);
         }
+
+        // Reserve start: decal CVar overlay toggle
+        private void SetOverlayEnabled(bool enabled)
+        {
+            if (_overlay == null)
+                return;
+
+            if (enabled)
+            {
+                if (!_overlayManager.HasOverlay<DecalOverlay>())
+                    _overlayManager.AddOverlay(_overlay);
+            }
+            else
+            {
+                if (_overlayManager.HasOverlay<DecalOverlay>())
+                    _overlayManager.RemoveOverlay(_overlay);
+            }
+        }
+        // Reserve end
 
         public void ToggleOverlay()
         {
             if (_overlay == null)
                 return;
 
-            if (_overlayManager.HasOverlay<DecalOverlay>())
-            {
-                _overlayManager.RemoveOverlay(_overlay);
-            }
-            else
-            {
-                _overlayManager.AddOverlay(_overlay);
-            }
+            SetOverlayEnabled(!_overlayManager.HasOverlay<DecalOverlay>()); // Reserve: toggle via shared helper
         }
 
         public override void Shutdown()

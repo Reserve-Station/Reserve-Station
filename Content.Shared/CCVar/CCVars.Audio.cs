@@ -30,7 +30,7 @@ public sealed partial class CCVars
         ///     The minimum value the user can set for ambience.max_sounds
         /// </summary>
         public static readonly CVarDef<int> MinMaxAmbientSourcesConfigured =
-            CVarDef.Create("ambience.min_max_sounds_configured", 16, CVar.REPLICATED | CVar.SERVER | CVar.CHEAT);
+            CVarDef.Create("ambience.min_max_sounds_configured", 0, CVar.REPLICATED | CVar.SERVER | CVar.CHEAT); // Reserve: allow 0 ambient sounds
 
         /// <summary>
         ///     The maximum value the user can set for ambience.max_sounds

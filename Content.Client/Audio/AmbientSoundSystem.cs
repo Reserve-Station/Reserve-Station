@@ -130,7 +130,14 @@ public sealed class AmbientSoundSystem : SharedAmbientSoundSystem
         }
     }
     private void SetCooldown(float value) => _cooldown = value;
-    private void SetAmbientCount(int value) => _maxAmbientCount = value;
+    // Reserve start: stop active ambience when limit is set to zero
+    private void SetAmbientCount(int value)
+    {
+        _maxAmbientCount = value;
+        if (_maxAmbientCount <= 0)
+            ClearSounds();
+    }
+    // Reserve end
     private void SetAmbientRange(float value) => _maxAmbientRange = value;
 
     public override void Shutdown()

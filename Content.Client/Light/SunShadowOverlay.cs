@@ -2,8 +2,10 @@
 
 using System.Numerics;
 using Content.Client.Graphics;
+using Content.Shared._Reserve.CCCVars;
 using Content.Shared.Light.Components;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -19,6 +21,7 @@ public sealed class SunShadowOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
     [Dependency] private readonly IClyde _clyde = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Reserve: inject IConfigurationManager
     [Dependency] private readonly IEntityManager _entManager = default!;
     private SharedMapSystem _mapSystem => _entManager.System<SharedMapSystem>();
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
@@ -28,6 +31,7 @@ public sealed class SunShadowOverlay : Overlay
     private readonly HashSet<Entity<SunShadowCastComponent>> _shadows = new();
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
+    private bool _sunShadowsEnabled; // Reserve: track graphics.sun_shadows CVar
 
     public SunShadowOverlay()
     {
@@ -35,9 +39,41 @@ public sealed class SunShadowOverlay : Overlay
         _xformSys = _entManager.System<SharedTransformSystem>();
         _lookup = _entManager.System<EntityLookupSystem>();
         ZIndex = AfterLightTargetOverlay.ContentZIndex + 1;
+        _cfg.OnValueChanged(CCCVars.GraphicsSunShadows, OnSunShadowsChanged, true); // Reserve: track graphics.sun_shadows CVar
     }
 
     private List<Entity<MapGridComponent>> _grids = new();
+
+    // Reserve start: skip RT allocation when disabled or no sun shadow grids
+    private void OnSunShadowsChanged(bool enabled)
+    {
+        _sunShadowsEnabled = enabled;
+        if (!enabled)
+            _resources.Dispose();
+    }
+
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        if (!_sunShadowsEnabled || args.Viewport.Eye == null || args.MapId == MapId.Nullspace)
+            return false;
+
+        _grids.Clear();
+        _mapSystem.FindGridsIntersecting(args.MapId,
+            args.WorldBounds.Enlarged(SunShadowComponent.MaxLength),
+            ref _grids);
+
+        foreach (var grid in _grids)
+        {
+            if (!_entManager.TryGetComponent(grid.Owner, out SunShadowComponent? sun))
+                continue;
+
+            if (!sun.Direction.Equals(Vector2.Zero) && Math.Clamp(sun.Alpha, 0f, 1f) > 0f)
+                return true;
+        }
+
+        return false;
+    }
+    // Reserve end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -47,10 +83,12 @@ public sealed class SunShadowOverlay : Overlay
         if (eye == null)
             return;
 
+        /* Reserve: moved to BeforeDraw before RT allocation
         _grids.Clear();
         _mapSystem.FindGridsIntersecting(args.MapId,
             args.WorldBounds.Enlarged(SunShadowComponent.MaxLength),
             ref _grids);
+        */
 
         var worldHandle = args.WorldHandle;
         var mapId = args.MapId;
@@ -166,6 +204,7 @@ public sealed class SunShadowOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
+        _cfg.UnsubValueChanged(CCCVars.GraphicsSunShadows, OnSunShadowsChanged); // Reserve: unsubscribe graphics.sun_shadows CVar
         _resources.Dispose();
 
         base.DisposeBehavior();

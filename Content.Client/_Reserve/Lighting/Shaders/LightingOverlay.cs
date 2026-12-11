@@ -42,11 +42,13 @@ public sealed class LightingOverlay : Overlay
         ZIndex = (int) DrawDepth.Overdoors;
     }
 
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        return _enableGlowing;
+    }
+
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_enableGlowing)
-            return;
-
         if (ScreenTexture == null)
             return;
 

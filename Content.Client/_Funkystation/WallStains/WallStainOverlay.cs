@@ -90,6 +90,16 @@ public sealed partial class WallStainOverlay : Overlay
         ZIndex = AfterLightTargetOverlay.ContentZIndex + 1;
     }
 
+    // Reserve start: release cached overlay resources
+    public void ClearResources()
+    {
+        _resources.Dispose();
+        _splatLayouts.Clear();
+        _stencilCache.Clear();
+        _visibleStains.Clear();
+    }
+    // Reserve end
+
     private SplatLayout GetSplatLayout(Entity<WallStainComponent> stainEntity)
     {
         var stain = stainEntity.Comp;
@@ -330,7 +340,7 @@ public sealed partial class WallStainOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
-        _resources.Dispose();
+        ClearResources(); // Reserve: release cached overlay resources
         base.DisposeBehavior();
     }
 

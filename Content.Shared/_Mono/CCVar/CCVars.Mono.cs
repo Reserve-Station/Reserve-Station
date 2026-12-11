@@ -10,6 +10,7 @@ namespace Content.Shared._Mono.CCVar;
 [CVarDefs]
 public sealed partial class MonoCVars
 {
+    /* Reserve: remove unused AreaEcho CVars
     #region Audio
 
     /// <summary>
@@ -53,5 +54,6 @@ public sealed partial class MonoCVars
         CVarDef.Create("mono.area_echo.recalculation_interval", TimeSpan.FromSeconds(15), CVar.ARCHIVE | CVar.CLIENTONLY);
 
     #endregion
+    */
 
 }

@@ -36,6 +36,11 @@ public sealed class ParallaxOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // Reserve start: check ParallaxEnabled in BeforeDraw
+        if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
+            return false;
+        // Reserve end
+
         if (args.MapId == MapId.Nullspace || _entManager.HasComponent<BiomeComponent>(_mapSystem.GetMapOrInvalid(args.MapId)))
             return false;
 
@@ -45,9 +50,6 @@ public sealed class ParallaxOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         if (args.MapId == MapId.Nullspace)
-            return;
-
-        if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
             return;
 
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;

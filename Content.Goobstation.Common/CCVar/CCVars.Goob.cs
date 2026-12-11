@@ -128,11 +128,13 @@ public sealed partial class GoobCVars
 
     #region Player Listener
 
+    /* Reserve: remove unused ToggleSprint CVar
     /// <summary>
     ///     Is sprint enabled.
     /// </summary>
     public static readonly CVarDef<bool> ToggleSprint =
         CVarDef.Create("control.toggle_sprint", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    */
 
     /// <summary>
     ///     Enable Dorm Notifier
@@ -551,11 +553,13 @@ public sealed partial class GoobCVars
     public static readonly CVarDef<bool> AdminOverlayShowUserName =
         CVarDef.Create("ui.admin_overlay_show_user_name", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /* Reserve: remove unused AdminOverlayShowJob CVar
     /// <summary>
     /// If true, the admin overlay will show their job.
     /// </summary>
     public static readonly CVarDef<bool> AdminOverlayShowJob =
         CVarDef.Create("ui.admin_overlay_show_job", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    */
 
     #endregion
 
@@ -717,7 +721,7 @@ public sealed partial class GoobCVars
     /// Note: Particles with IgnoreQualitySettings = true always render at full quality.
     /// </summary>
     public static readonly CVarDef<int> ParticleQuality =
-        CVarDef.Create("particles.quality", 3, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("particles.quality", 2, CVar.CLIENTONLY | CVar.ARCHIVE); // Reserve: default particle quality to Medium
 
     /// <summary>
     /// Maximum total number of live particles allowed on screen at once across all emitters.
@@ -725,7 +729,7 @@ public sealed partial class GoobCVars
     /// Overridden by ParticleQuality presets but can be set manually when quality is High.
     /// </summary>
     public static readonly CVarDef<int> ParticleGlobalBudget =
-        CVarDef.Create("particles.global_budget", 8000, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("particles.global_budget", 10000, CVar.CLIENTONLY | CVar.ARCHIVE); // Reserve: match HardMaxParticles for Ultra preset
 
     public static readonly CVarDef<bool> InteractionParticlesEnabled =
         CVarDef.Create("particles.interaction_enabled", true, CVar.SERVER | CVar.REPLICATED);

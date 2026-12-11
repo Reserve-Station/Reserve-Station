@@ -89,16 +89,18 @@ public sealed partial class ParticleSystem : EntitySystem
     /// </summary>
     private uint _nextHandle = 1;
 
+    // Reserve start: add Ultra quality multiplier
     /// <summary>
-    /// Emission/count multipliers per quality level: Off, Low, Medium, High.
-    /// So when quality is set to Low, only 25% of the particles spawn, at Medium it's 50%, and at High it's 100%.
+    /// Emission/count multipliers per quality level: Off, Low, Medium, High, Ultra.
+    /// So when quality is set to Low, only 25% of the particles spawn, at Medium it's 50%, at High it's 75%, and at Ultra it's 100%.
     /// </summary>
-    private static readonly float[] QualityMultipliers = { 0f, 0.25f, 0.5f, 1f };
+    private static readonly float[] QualityMultipliers = { 0f, 0.25f, 0.5f, 0.75f, 1f };
+    // Reserve end
 
     /// <summary>
     /// Default global particle budgets per quality level.
     /// </summary>
-    private static readonly int[] QualityBudgets = { 0, 2250, 5500, 10000, 20000 };
+    private static readonly int[] QualityBudgets = { 0, 2000, 4500, 7500, 10000 }; // Reserve: scale budgets with HardMaxParticles
 
     /// <summary>
     /// Absolute ceiling on live particles regardless of quality settings or anything else.

@@ -43,6 +43,11 @@ public sealed partial class MeteorParallaxOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // Reserve start: check ParallaxEnabled in BeforeDraw
+        if (!_cfg.GetCVar(CCVars.ParallaxEnabled))
+            return false;
+        // Reserve end
+
         if (args.MapId == MapId.Nullspace)
             return false;
 
@@ -54,9 +59,6 @@ public sealed partial class MeteorParallaxOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_cfg.GetCVar(CCVars.ParallaxEnabled))
-            return;
-
         if (_meteors.GetField(args.MapId) is not { } field)
             return;
 

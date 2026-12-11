@@ -10,7 +10,7 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client.Parallax.Managers;
 
-public sealed class ParallaxManager : IParallaxManager
+public sealed class ParallaxManager : IParallaxManager, IPostInjectInit // Reserve: implement IPostInjectInit
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IConfigurationManager _configurationManager = default!;
@@ -25,7 +25,30 @@ public sealed class ParallaxManager : IParallaxManager
 
     private readonly Dictionary<string, CancellationTokenSource> _loadingParallaxes = new();
 
-    public bool IsLoaded(string name) => _parallaxesLQ.ContainsKey(name);
+    // Reserve start: reload active quality when ParallaxLowQuality changes
+    void IPostInjectInit.PostInject()
+    {
+        _configurationManager.OnValueChanged(CCVars.ParallaxLowQuality, OnLowQualityChanged);
+    }
+
+    private void OnLowQualityChanged(bool lowQuality)
+    {
+        var loaded = new HashSet<string>(_parallaxesLQ.Keys);
+        loaded.UnionWith(_parallaxesHQ.Keys);
+        loaded.UnionWith(_loadingParallaxes.Keys);
+
+        foreach (var name in loaded)
+        {
+            if (IsLoaded(name))
+                continue;
+
+            UnloadParallax(name);
+            _ = LoadParallaxByName(name);
+        }
+    }
+    // Reserve end
+
+    public bool IsLoaded(string name) => _configurationManager.GetCVar(CCVars.ParallaxLowQuality) ? _parallaxesLQ.ContainsKey(name) : _parallaxesHQ.ContainsKey(name); // Reserve: check active quality only
 
     public ParallaxLayerPrepared[] GetParallaxLayers(string name)
     {
@@ -49,21 +72,24 @@ public sealed class ParallaxManager : IParallaxManager
 
         _sawmill.Debug($"Unloading parallax {name}");
 
-        if (_parallaxesLQ.Remove(name, out var layers))
+        // Reserve start: avoid double-unloading shared LayersLQUseHQ arrays
+        ParallaxLayerPrepared[]? lqLayers = null;
+        if (_parallaxesLQ.Remove(name, out lqLayers))
         {
-            foreach (var layer in layers)
+            foreach (var layer in lqLayers)
             {
                 layer.Config.Texture.Unload(_deps);
             }
         }
 
-        if (_parallaxesHQ.Remove(name, out layers))
+        if (_parallaxesHQ.Remove(name, out var hqLayers) && !ReferenceEquals(lqLayers, hqLayers))
         {
-            foreach (var layer in layers)
+            foreach (var layer in hqLayers)
             {
                 layer.Config.Texture.Unload(_deps);
             }
         }
+        // Reserve end
     }
 
     public async void LoadDefaultParallax()
@@ -74,7 +100,7 @@ public sealed class ParallaxManager : IParallaxManager
 
     public async Task LoadParallaxByName(string name)
     {
-        if (_parallaxesLQ.ContainsKey(name) || _loadingParallaxes.ContainsKey(name)) return;
+        if (IsLoaded(name) || _loadingParallaxes.ContainsKey(name)) return; // Reserve: check active quality via IsLoaded
 
         // Cancel any existing load and setup the new cancellation token
         var token = new CancellationTokenSource();
@@ -91,30 +117,32 @@ public sealed class ParallaxManager : IParallaxManager
         {
             var parallaxPrototype = _prototypeManager.Index<ParallaxPrototype>(name);
 
-            ParallaxLayerPrepared[][] layers;
+            // Reserve start: load only active parallax quality unless LayersLQUseHQ
+            var lowQuality = _configurationManager.GetCVar(CCVars.ParallaxLowQuality);
+            var layersToLoad = parallaxPrototype.LayersLQUseHQ || !lowQuality
+                ? parallaxPrototype.Layers
+                : parallaxPrototype.LayersLQ;
 
-            if (parallaxPrototype.LayersLQUseHQ)
-            {
-                layers = new ParallaxLayerPrepared[2][];
-                layers[0] = layers[1] = await LoadParallaxLayers(parallaxPrototype.Layers, loadedLayers, cancel);
-            }
-            else
-            {
-                // Explicitly allocate params array to avoid sandbox violation since C# 14.
-                var tasks = new[]
-                {
-                    LoadParallaxLayers(parallaxPrototype.Layers, loadedLayers, cancel),
-                    LoadParallaxLayers(parallaxPrototype.LayersLQ, loadedLayers, cancel),
-                };
-                layers = await Task.WhenAll(tasks);
-            }
+            var layers = await LoadParallaxLayers(layersToLoad, loadedLayers, cancel);
 
             cancel.ThrowIfCancellationRequested();
 
             _loadingParallaxes.Remove(name);
 
-            _parallaxesLQ[name] = layers[1];
-            _parallaxesHQ[name] = layers[0];
+            if (parallaxPrototype.LayersLQUseHQ)
+            {
+                _parallaxesLQ[name] = layers;
+                _parallaxesHQ[name] = layers;
+            }
+            else if (lowQuality)
+            {
+                _parallaxesLQ[name] = layers;
+            }
+            else
+            {
+                _parallaxesHQ[name] = layers;
+            }
+            // Reserve end
 
             _sawmill.Verbose($"Loading parallax {name} completed");
         }
@@ -129,6 +157,10 @@ public sealed class ParallaxManager : IParallaxManager
         }
         catch (Exception ex)
         {
+            // Reserve start: only clear our own failed load entry
+            if (_loadingParallaxes.TryGetValue(name, out var current) && ReferenceEquals(current, token))
+                _loadingParallaxes.Remove(name);
+            // Reserve end
             _sawmill.Error($"Failed to loaded parallax {name}: {ex}");
         }
     }

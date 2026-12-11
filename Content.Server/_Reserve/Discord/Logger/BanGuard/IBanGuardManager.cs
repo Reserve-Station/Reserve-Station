@@ -28,7 +28,7 @@ public interface IBanGuardManager
     /// <summary>
     ///     Заметка добавлена. Уходит только в админский канал.
     /// </summary>
-    void NoteAdded(SharedAdminNote note, NetUserId createdBy);
+    void NoteAdded(SharedAdminNote note, NetUserId? createdBy);
 
     /// <summary>
     ///     Заметка изменена (в том числе срок действия). Уходит только в админский канал.

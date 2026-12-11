@@ -7,7 +7,7 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     public static readonly CVarDef<bool> ParallaxEnabled =
-        CVarDef.Create("parallax.enabled", true, CVar.CLIENTONLY);
+        CVarDef.Create("parallax.enabled", true, CVar.ARCHIVE | CVar.CLIENTONLY); // Reserve: add CVar.ARCHIVE
 
     public static readonly CVarDef<bool> ParallaxDebug =
         CVarDef.Create("parallax.debug", false, CVar.CLIENTONLY);

@@ -2,6 +2,8 @@
 
 using Content.Client.Graphics;
 using Robust.Client.Graphics;
+using Robust.Shared;
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 
 namespace Content.Client.Light;
@@ -14,17 +16,34 @@ public sealed class LightBlurOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;
 
     [Dependency] private readonly IClyde _clyde = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Reserve: inject IConfigurationManager
     [Dependency] private readonly IOverlayManager _overlay = default!;
 
     public const int ContentZIndex = TileEmissionOverlay.ContentZIndex + 1;
 
     private readonly OverlayResourceCache<CachedResources> _resources = new();
+    private bool _blurEnabled; // Reserve: track light.blur CVar
 
     public LightBlurOverlay()
     {
         IoCManager.InjectDependencies(this);
         ZIndex = ContentZIndex;
+        _cfg.OnValueChanged(CVars.LightBlur, OnLightBlurChanged, true); // Reserve: track light.blur CVar
     }
+
+    // Reserve start: skip blur pass when light.blur is false
+    private void OnLightBlurChanged(bool enabled)
+    {
+        _blurEnabled = enabled;
+        if (!enabled)
+            _resources.Dispose();
+    }
+
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        return _blurEnabled && args.Viewport.Eye != null;
+    }
+    // Reserve end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -50,6 +69,7 @@ public sealed class LightBlurOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
+        _cfg.UnsubValueChanged(CVars.LightBlur, OnLightBlurChanged); // Reserve: unsubscribe light.blur CVar
         _resources.Dispose();
 
         base.DisposeBehavior();
