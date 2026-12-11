@@ -150,6 +150,7 @@ namespace Content.IntegrationTests.Tests
             "Origin",
             "OriginHighPop",  // Not in pool
             "Packed",
+            "Prison",         // Not in pool
             "Reach",
             "ReserveReach",       // Reserve Station
             "ReserveSillyIsland", // Reserve Station

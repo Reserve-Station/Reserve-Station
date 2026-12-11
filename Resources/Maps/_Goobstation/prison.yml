@@ -49847,14 +49847,14 @@ entities:
     - type: Transform
       pos: 44.636497,-4.061928
       parent: 2
-- proto: DVSmartFridge
+- proto: SmartFridge
   entities:
   - uid: 953
     components:
     - type: Transform
       pos: -46.5,-32.5
       parent: 2
-- proto: DVSmartFridgeMedical
+- proto: SmartFridgeMedical
   entities:
   - uid: 4742
     components:
