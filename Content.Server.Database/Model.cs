@@ -473,7 +473,6 @@ namespace Content.Server.Database
         public Guid UserId { get; set; }
         public int SelectedCharacterSlot { get; set; }
         public string AdminOOCColor { get; set; } = null!;
-        public string GhostId { get; set; } = null!; // WWDP EDIT
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }
@@ -487,13 +486,7 @@ namespace Content.Server.Database
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
         public string? BodyType { get; set; } // WD EDIT
-        public string? Voice { get; set; } // WD EDIT
         public string BarkVoice { get; set; } = "Alto";
-
-        public byte BarkPause { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkVolume { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitch { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitchVariance { get; set; } = byte.MaxValue / 2; // WD EDIT
 
         public string Gender { get; set; } = null!;
         public string Species { get; set; } = null!;

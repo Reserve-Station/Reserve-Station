@@ -1271,11 +1271,6 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text[]")
                         .HasColumnName("construction_favorites");
 
-                    b.Property<string>("GhostId")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("ghost_id");
-
                     b.Property<int>("SelectedCharacterSlot")
                         .HasColumnType("integer")
                         .HasColumnName("selected_character_slot");
@@ -1306,26 +1301,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("age");
 
-                    b.Property<byte>("BarkPause")
-                        .HasColumnType("smallint")
-                        .HasColumnName("bark_pause");
-
-                    b.Property<byte>("BarkPitch")
-                        .HasColumnType("smallint")
-                        .HasColumnName("bark_pitch");
-
-                    b.Property<byte>("BarkPitchVariance")
-                        .HasColumnType("smallint")
-                        .HasColumnName("bark_pitch_variance");
-
                     b.Property<string>("BarkVoice")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("bark_voice");
-
-                    b.Property<byte>("BarkVolume")
-                        .HasColumnType("smallint")
-                        .HasColumnName("bark_volume");
 
                     b.Property<string>("BodyType")
                         .HasColumnType("text")
@@ -1409,10 +1388,6 @@ namespace Content.Server.Database.Migrations.Postgres
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("species");
-
-                    b.Property<string>("Voice")
-                        .HasColumnType("text")
-                        .HasColumnName("voice");
 
                     b.Property<float>("Width")
                         .HasColumnType("real")
