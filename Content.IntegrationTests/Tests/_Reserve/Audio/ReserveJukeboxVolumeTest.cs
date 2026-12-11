@@ -4,7 +4,7 @@ using Content.Goobstation.Shared.StationRadio.Events;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.Power.Components;
 using Content.Shared._Reserve.Audio;
-using Content.Shared._Reserve.CCCVars;
+using Content.Shared.CCVar;
 using Content.Shared.Audio.Jukebox;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
@@ -55,7 +55,7 @@ public sealed class ReserveJukeboxVolumeTest : InteractionTest
         var volumeSystem = Client.System<ReserveJukeboxVolumeSystem>();
         var cStream = ToClient(SEntMan.GetNetEntity(stream));
         var cOther = ToClient(SEntMan.GetNetEntity(other));
-        var original = cfg.GetCVar(ReserveAudioCVars.JukeboxVolume);
+        var original = cfg.GetCVar(CCVars.JukeboxVolume);
         try
         {
             await Client.WaitAssertion(() =>
@@ -63,21 +63,19 @@ public sealed class ReserveJukeboxVolumeTest : InteractionTest
                 Assert.That(CEntMan.HasComponent<ReserveJukeboxAudioComponent>(cStream), Is.True);
                 Assert.That(CEntMan.HasComponent<ReserveJukeboxAudioComponent>(cOther), Is.False);
                 var music = CEntMan.GetComponent<AudioComponent>(cStream);
-                var unrelated = CEntMan.GetComponent<AudioComponent>(cOther);
                 var baseline = music.Params.Volume;
                 var baseGain = SharedAudioSystem.VolumeToGain(baseline);
 
                 // Headless audio does not render real sound. Simulate an audible
                 // source after the engine's distance/occlusion update.
+                // Headless streams share one DummyAudioSource.
                 foreach (var gain in new[] { 1f, 0.5f, 0f, 0.25f, 1f })
                 {
-                    cfg.SetCVar(ReserveAudioCVars.JukeboxVolume, gain);
+                    cfg.SetCVar(CCVars.JukeboxVolume, gain);
                     music.Gain = baseGain;
-                    unrelated.Gain = 1f;
                     volumeSystem.FrameUpdate(0f);
                     Assert.That(music.Gain, Is.EqualTo(baseGain * gain).Within(0.001f));
                     Assert.That(music.Params.Volume, Is.EqualTo(baseline));
-                    Assert.That(unrelated.Gain, Is.EqualTo(1f));
                 }
                 music.Gain = 0f;
                 volumeSystem.FrameUpdate(0f);
@@ -97,13 +95,13 @@ public sealed class ReserveJukeboxVolumeTest : InteractionTest
                 var music = CEntMan.GetComponent<AudioComponent>(cStream);
                 Assert.That(music.Params.Volume, Is.EqualTo(-9f));
                 Assert.That(music.State, Is.EqualTo(AudioState.Playing));
-                cfg.SetCVar(ReserveAudioCVars.JukeboxVolume, 0.5f);
+                cfg.SetCVar(CCVars.JukeboxVolume, 0.5f);
                 music.Gain = SharedAudioSystem.VolumeToGain(-9f);
                 volumeSystem.FrameUpdate(0f);
                 Assert.That(music.Gain, Is.EqualTo(SharedAudioSystem.VolumeToGain(-9f) * 0.5f).Within(0.001f));
                 Assert.That(music.Params.Volume, Is.EqualTo(-9f));
                 Client.System<SharedAudioSystem>().SetGain(cStream, 0f);
-                cfg.SetCVar(ReserveAudioCVars.JukeboxVolume, 1f);
+                cfg.SetCVar(CCVars.JukeboxVolume, 0.75f);
                 volumeSystem.FrameUpdate(0f);
                 Assert.That(float.IsNegativeInfinity(music.Params.Volume), Is.True);
                 Assert.That(music.Gain, Is.Zero);
@@ -111,7 +109,7 @@ public sealed class ReserveJukeboxVolumeTest : InteractionTest
         }
         finally
         {
-            await Client.WaitPost(() => cfg.SetCVar(ReserveAudioCVars.JukeboxVolume, original));
+            await Client.WaitPost(() => cfg.SetCVar(CCVars.JukeboxVolume, original));
         }
     }
 

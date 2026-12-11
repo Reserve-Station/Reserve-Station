@@ -2,7 +2,6 @@
 
 using Content.Client.Administration.Managers;
 using Content.Client.Audio;
-using Content.Shared._Reserve.CCCVars; // Reserve edit: громкость музыкальных аппаратов
 using Content.Shared._White.Bark;
 using Content.Shared._White.CCVar;
 using Content.Shared.CCVar;
@@ -47,13 +46,14 @@ public sealed partial class AudioTab : Control
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,
             SliderVolumeMidi,
-            max: 2f, // Reserve
+            max: 2f, // Reserve edit: Jukebox Volume
             scale: ContentAudioSystem.MidiVolumeMultiplier);
 
-        // Reserve edit: индивидуальная громкость музыкальных аппаратов и бумбоксов.
+        // Reserve edit start: Jukebox Volume
         Control.AddOptionPercentSlider(
-            ReserveAudioCVars.JukeboxVolume,
+            CCVars.JukeboxVolume,
             SliderVolumeJukebox);
+        // Reserve edit end: Jukebox Volume
 
         Control.AddOptionPercentSlider(
             CCVars.AmbientMusicVolume,

@@ -1,5 +1,5 @@
 using Content.Shared._Reserve.Audio;
-using Content.Shared._Reserve.CCCVars;
+using Content.Shared.CCVar;
 using Robust.Client.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
@@ -17,7 +17,7 @@ public sealed class ReserveJukeboxVolumeSystem : EntitySystem
     {
         base.Initialize();
         UpdatesAfter.Add(typeof(AudioSystem));
-        Subs.CVar(_cfg, ReserveAudioCVars.JukeboxVolume, OnVolumeChanged, true);
+        Subs.CVar(_cfg, CCVars.JukeboxVolume, OnVolumeChanged, true);
     }
 
     private void OnVolumeChanged(float value)
@@ -29,16 +29,18 @@ public sealed class ReserveJukeboxVolumeSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
+        if (_gain >= 1f)
+            return;
+
         var query = AllEntityQuery<ReserveJukeboxAudioComponent, AudioComponent>();
         while (query.MoveNext(out _, out var audio))
         {
-            // Не возобновляем звук, заглушённый движком по дистанции или карте.
+            // Preserve distance and map muting.
             var gain = audio.Gain;
             if (gain == 0f)
                 continue;
 
-            // Меняем только локальный источник, сохраняя сетевые AudioParams.
-            // Это сохраняет серверную громкость и заглушение при рестарте.
+            // Preserve server-authored AudioParams.
             var target = SharedAudioSystem.VolumeToGain(audio.Params.Volume) * _gain;
             if (target == 0f || MathF.Abs(gain - target) > 0.0001f)
                 audio.Gain = target;
