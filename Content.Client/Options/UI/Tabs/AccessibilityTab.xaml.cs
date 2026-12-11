@@ -19,6 +19,10 @@ public sealed partial class AccessibilityTab : Control
         Control.AddOptionCheckBox(CCVars.AccessibilityColorblindFriendly, ColorblindFriendlyCheckBox);
         Control.AddOptionCheckBox(CCVars.ReducedMotion, ReducedMotionCheckBox);
         Control.AddOptionPercentSlider(CCVars.ScreenShakeIntensity, ScreenShakeIntensitySlider);
+        // Reserve start: separate explosion and melee screen shake sliders
+        Control.AddOptionPercentSlider(CCVars.ExplosionScreenShakeIntensity, ExplosionScreenShakeIntensitySlider);
+        Control.AddOptionPercentSlider(CCVars.MeleeScreenShakeIntensity, MeleeScreenShakeIntensitySlider);
+        // Reserve end
         Control.AddOptionPercentSlider(CCVars.ChatWindowOpacity, ChatWindowOpacitySlider);
         Control.AddOptionPercentSlider(CCVars.SpeechBubbleTextOpacity, SpeechBubbleTextOpacitySlider);
         Control.AddOptionPercentSlider(CCVars.SpeechBubbleSpeakerOpacity, SpeechBubbleSpeakerOpacitySlider);

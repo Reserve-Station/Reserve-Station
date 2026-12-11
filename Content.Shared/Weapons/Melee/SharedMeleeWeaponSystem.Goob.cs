@@ -1,5 +1,6 @@
 using Content.Goobstation.Common.Weapons;
 using Content.Shared._ES.Camera;
+using Content.Shared._Reserve.Camera;
 using Content.Shared.Damage;
 using Content.Shared.IdentityManagement;
 using Robust.Shared.Audio;
@@ -16,10 +17,10 @@ public abstract partial class SharedMeleeWeaponSystem
 
     private void DoMeleeScreenshake(EntityUid user, List<EntityUid> targets)
     {
-        _shake.Screenshake(user, null, MeleeUserShake);
+        _shake.Screenshake(user, null, MeleeUserShake, ESScreenshakeType.Melee); // Reserve: melee shake CVar
         foreach (var target in targets)
         {
-            _shake.Screenshake(target, MeleeTargetShake, null);
+            _shake.Screenshake(target, MeleeTargetShake, null, ESScreenshakeType.Melee); // Reserve: melee shake CVar
         }
     }
 

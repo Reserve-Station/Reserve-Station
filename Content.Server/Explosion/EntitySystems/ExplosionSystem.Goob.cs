@@ -1,4 +1,5 @@
 using Content.Shared._ES.Camera;
+using Content.Shared._Reserve.Camera;
 using Content.Shared._Funkystation.Explosion;
 using Robust.Shared.Player;
 
@@ -13,7 +14,7 @@ public sealed partial class ExplosionSystem
 
     private void ExplosionScreenshake(Filter filter, bool small)
     {
-        _shake.Screenshake(filter, small ? SmallExplosionShake : LargeExplosionShake, null);
+        _shake.Screenshake(filter, small ? SmallExplosionShake : LargeExplosionShake, null, ESScreenshakeType.Explosion); // Reserve: explosion shake CVar
     }
 
     private void RaiseExplosiveTriggered(EntityUid uid)

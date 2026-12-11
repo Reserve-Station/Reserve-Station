@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Reserve.Camera;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
@@ -23,6 +24,10 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
 
     private bool _reducedMotion;
     private float _intensity = 1f;
+    // Reserve start: separate shake type intensities
+    private float _explosionIntensity = 1f;
+    private float _meleeIntensity = 1f;
+    // Reserve end
 
     #region Internal
 
@@ -39,6 +44,10 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
 
         Subs.CVar(_cfg, CCVars.ReducedMotion, v => _reducedMotion = v, true);
         Subs.CVar(_cfg, CCVars.ScreenShakeIntensity, v => _intensity = v, true);
+        // Reserve start: separate shake type CVars
+        Subs.CVar(_cfg, CCVars.ExplosionScreenShakeIntensity, v => _explosionIntensity = v, true);
+        Subs.CVar(_cfg, CCVars.MeleeScreenShakeIntensity, v => _meleeIntensity = v, true);
+        // Reserve end
     }
 
 
@@ -69,7 +78,7 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
 
     private void OnGetEyeOffset(Entity<ESScreenshakeComponent> ent, ref GetEyeOffsetEvent args)
     {
-        if (_reducedMotion || _intensity <= 0f)
+        if (_reducedMotion) // Reserve: per-command intensity check
             return;
 
         if (!TryComp<EyeComponent>(ent, out var eye))
@@ -85,6 +94,12 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
             if (command.Translational == null)
                 continue;
 
+            // Reserve start: per-command intensity check
+            var intensity = GetIntensity(command.Type);
+            if (intensity <= 0f)
+                continue;
+            // Reserve end
+
             var trauma =
                 CalculateTraumaValueForCurrentTime(command.Translational, command.Start);
             if (trauma <= 0)
@@ -98,15 +113,15 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
             noise.SetSeed(68);
             var offsetY = (maxOffset.Y * trauma) * noise.GetNoise((float)_timing.RealTime.TotalMilliseconds, (float)command.Start.TotalMilliseconds);
             noise.SetSeed(67);
-            accumulatedOffset += new Vector2(offsetX, offsetY);
+            accumulatedOffset += new Vector2(offsetX, offsetY) * intensity; // Reserve: scale per command
         }
 
-        args.Offset += accumulatedOffset * _intensity;
+        args.Offset += accumulatedOffset; // Reserve: scaled per command
     }
 
     private void OnGetEyeRotation(Entity<ESScreenshakeComponent> ent, ref ESGetEyeRotationEvent args)
     {
-        if (_reducedMotion || _intensity <= 0f)
+        if (_reducedMotion) // Reserve: per-command intensity check
             return;
 
         if (!TryComp<EyeComponent>(ent, out var eye))
@@ -123,6 +138,12 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
             if (command.Rotational == null)
                 continue;
 
+            // Reserve start: per-command intensity check
+            var intensity = GetIntensity(command.Type);
+            if (intensity <= 0f)
+                continue;
+            // Reserve end
+
             var trauma =
                 CalculateTraumaValueForCurrentTime(command.Rotational, command.Start);
             if (trauma <= 0)
@@ -131,11 +152,11 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
             noise.SetFrequency(command.Rotational.Frequency);
 
             var angle = (maxAngleDegrees * trauma) * noise.GetNoise((float)_timing.RealTime.TotalMilliseconds, (float)command.Start.TotalMilliseconds);
-            accumulatedAngle += Angle.FromDegrees(angle);
+            accumulatedAngle += Angle.FromDegrees(angle) * intensity; // Reserve: scale per command
         }
 
         // TODO ughhh this shit breaks with something idk
-        args.Rotation += accumulatedAngle * _intensity;
+        args.Rotation += accumulatedAngle; // Reserve: scaled per command
     }
 
     private void OnEntityUnpaused(Entity<ESScreenshakeComponent> ent, ref EntityUnpausedEvent args)
@@ -189,11 +210,23 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
         return -totalSecsSquared * parameters.DecayRate + parameters.Trauma;
     }
 
+    // Reserve start: separate shake type intensities
+    private float GetIntensity(ESScreenshakeType type)
+    {
+        return type switch
+        {
+            ESScreenshakeType.Explosion => _explosionIntensity,
+            ESScreenshakeType.Melee => _meleeIntensity,
+            _ => _intensity,
+        };
+    }
+    // Reserve end
+
     #endregion
 
     #region Public API
 
-    public void Screenshake(EntityUid uid, ESScreenshakeParameters? translation, ESScreenshakeParameters? rotation)
+    public void Screenshake(EntityUid uid, ESScreenshakeParameters? translation, ESScreenshakeParameters? rotation, ESScreenshakeType type = ESScreenshakeType.General) // Reserve: separate shake types
     {
         if (!HasComp<EyeComponent>(uid))
             return;
@@ -201,18 +234,18 @@ public sealed partial class ESScreenshakeSystem : EntitySystem
         var comp = EnsureComp<ESScreenshakeComponent>(uid);
         var time = _timing.CurTime;
         var end = CalculateEndTimeForCommand((uid, comp), translation, rotation, time);
-        var command = new ESScreenshakeCommand(translation, rotation, time, end);
+        var command = new ESScreenshakeCommand(translation, rotation, time, end) { Type = type }; // Reserve: separate shake types
 
         comp.Commands.Add(command);
         Dirty(uid, comp);
     }
 
-    public void Screenshake(Filter filter, ESScreenshakeParameters? translation, ESScreenshakeParameters? rotation)
+    public void Screenshake(Filter filter, ESScreenshakeParameters? translation, ESScreenshakeParameters? rotation, ESScreenshakeType type = ESScreenshakeType.General) // Reserve: separate shake types
     {
         foreach (var player in filter.Recipients)
         {
             if (player.AttachedEntity is {} ent)
-                Screenshake(ent, translation, rotation);
+                Screenshake(ent, translation, rotation, type); // Reserve: separate shake types
         }
     }
 

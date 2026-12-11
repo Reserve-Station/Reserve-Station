@@ -1,3 +1,4 @@
+using Content.Shared._Reserve.Camera;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -35,7 +36,12 @@ public sealed partial class ESScreenshakeComponent : Component
 /// <param name="Start">Time this screenshake command was added.</param>
 /// <param name="CalculatedEnd">The end time for this command, calculated from trauma, decay rate, and start time.</param>
 [DataRecord, Serializable, NetSerializable]
-public partial record ESScreenshakeCommand(ESScreenshakeParameters? Translational, ESScreenshakeParameters? Rotational, TimeSpan Start, TimeSpan CalculatedEnd);
+// Reserve start: separate shake types
+public partial record ESScreenshakeCommand(ESScreenshakeParameters? Translational, ESScreenshakeParameters? Rotational, TimeSpan Start, TimeSpan CalculatedEnd)
+{
+    public ESScreenshakeType Type = ESScreenshakeType.General;
+}
+// Reserve end
 
 /// <summary>
 ///     Represents the parameters of a single instance of screenshake, which may apply to translational or rotational shake.
