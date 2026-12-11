@@ -8,13 +8,13 @@
   },
   "states": [
 	{
-        "name": "pda-swatstandart"
+        "name": "pda-ocgoperative"
     },
     {
-        "name": "pda-swatmedic"
+        "name": "pda-ocgmedic"
     },
     {
-        "name": "pda-swatleader"
+        "name": "pda-ocgleader"
     },
     {
         "name": "id_overlay"

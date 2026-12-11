@@ -1,0 +1,736 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Guidebook books for jobs: using one opens the matching guidebook page.
+# No hour requirements, so one loadout is shared by every job that needs the book.
+
+# region Existing books
+
+- type: loadout
+  id: BookSpaceEncyclopedia
+  storage:
+    back:
+    - BookSpaceEncyclopedia
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookTheBookOfControl
+  storage:
+    back:
+    - BookTheBookOfControl
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookHowToSurvive
+  storage:
+    back:
+    - BookHowToSurvive
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookBartendersManual
+  storage:
+    back:
+    - BookBartendersManual
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookHowToCookForFortySpaceman
+  storage:
+    back:
+    - BookHowToCookForFortySpaceman
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookLeafLoversSecret
+  storage:
+    back:
+    - BookLeafLoversSecret
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookHowToKeepStationClean
+  storage:
+    back:
+    - BookHowToKeepStationClean
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookHowToRockAndStone
+  storage:
+    back:
+    - BookHowToRockAndStone
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookEngineersHandbook
+  storage:
+    back:
+    - BookEngineersHandbook
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookScientistsGuidebook
+  storage:
+    back:
+    - BookScientistsGuidebook
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookAILawCompendium
+  storage:
+    back:
+    - BookAILawCompendium
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookMedicalReferenceBook
+  storage:
+    back:
+    - BookMedicalReferenceBook
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookChemicalCompendium
+  storage:
+    back:
+    - BookChemicalCompendium
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookSecurity
+  storage:
+    back:
+    - BookSecurity
+  groupBy: "guidebooks"
+
+- type: loadout
+  id: BookSpaceLaw
+  storage:
+    back:
+    - BookSpaceLaw
+  groupBy: "guidebooks"
+
+# endregion Existing books
+
+# region New books
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobCommand
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#004787"
+    - state: decor_wingette
+      color: "#F7C430"
+    - state: icon_briefcase
+      color: "#F7C430"
+  - type: GuideHelp
+    guides:
+    - Command
+    - Succession
+
+- type: loadout
+  id: BookJobCommand
+  storage:
+    back:
+    - BookJobCommand
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobSOP
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1f3a5f"
+    - state: decor_spine
+      color: "#EAE8E8"
+    - state: icon_letter_N
+      color: "#EAE8E8"
+  - type: GuideHelp
+    guides:
+    - SOP
+
+- type: loadout
+  id: BookJobSOP
+  storage:
+    back:
+    - BookJobSOP
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobService
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3f7a2f"
+    - state: decor_wingette
+      color: "#6fae5a"
+    - state: icon_text
+      color: "#f2ead8"
+  - type: GuideHelp
+    guides:
+    - Service
+
+- type: loadout
+  id: BookJobService
+  storage:
+    back:
+    - BookJobService
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobPainting
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#e8e8e8"
+    - state: decor_diagonal
+      color: "#2b2b2b"
+    - state: icon_stars
+      color: "#c23030"
+  - type: GuideHelp
+    guides:
+    - Painting
+
+- type: loadout
+  id: BookJobPainting
+  storage:
+    back:
+    - BookJobPainting
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobWriting
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#3a6b7a"
+    - state: decor_bottom
+      color: "#e8d9b0"
+    - state: icon_text2
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Writing
+
+- type: loadout
+  id: BookJobWriting
+  storage:
+    back:
+    - BookJobWriting
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobRadio
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2a2a4a"
+    - state: decor_bottom
+      color: "#FF00FF"
+    - state: icon_lightning
+      color: "#ffff66"
+  - type: GuideHelp
+    guides:
+    - Radio
+
+- type: loadout
+  id: BookJobRadio
+  storage:
+    back:
+    - BookJobRadio
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobMartialArts
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#b81d1d"
+    - state: decor_middle
+      color: "#f2f2f2"
+    - state: icon_fish
+      color: "#f2f2f2"
+  - type: GuideHelp
+    guides:
+    - MartialArts
+
+- type: loadout
+  id: BookJobMartialArts
+  storage:
+    back:
+    - BookJobMartialArts
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobSpecies
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#4b6b3a"
+    - state: decor_wingette_circle
+      color: "#a9c48f"
+    - state: icon_planet
+      color: "#e8d9b0"
+  - type: GuideHelp
+    guides:
+    - Species
+
+- type: loadout
+  id: BookJobSpecies
+  storage:
+    back:
+    - BookJobSpecies
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobCargo
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#8a5a1f"
+    - state: decor_bottom
+      color: "#e0b050"
+    - state: icon_text3
+      color: "#f2ead8"
+  - type: GuideHelp
+    guides:
+    - Cargo
+    - CargoBounties
+
+- type: loadout
+  id: BookJobCargo
+  storage:
+    back:
+    - BookJobCargo
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobAtmospherics
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#1f7a8a"
+    - state: decor_wingette
+      color: "#f0a030"
+    - state: icon_atmos
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Atmospherics
+    - Gasses
+
+- type: loadout
+  id: BookJobAtmospherics
+  storage:
+    back:
+    - BookJobAtmospherics
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobSupermatter
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#3a3a3a"
+    - state: decor_spine
+      color: "#c69b17"
+    - state: icon_glow
+      color: "#ffe94a"
+  - type: GuideHelp
+    guides:
+    - Supermatter
+
+- type: loadout
+  id: BookJobSupermatter
+  storage:
+    back:
+    - BookJobSupermatter
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobRobotics
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#2b2b2b"
+    - state: decor_wingette
+      color: "#8a1c1c"
+    - state: icon_borg
+      color: "#d0d0d0"
+  - type: GuideHelp
+    guides:
+    - Robotics
+    - Cyborgs
+    - Lawsets
+    - SiliconRulesReserve
+
+- type: loadout
+  id: BookJobRobotics
+  storage:
+    back:
+    - BookJobRobotics
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobSurgery
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#d8e6ea"
+    - state: decor_wingette
+      color: "#58abcc"
+    - state: icon_medical_cross
+      color: "#c23030"
+  - type: GuideHelp
+    guides:
+    - Surgery
+    - Cybernetics
+
+- type: loadout
+  id: BookJobSurgery
+  storage:
+    back:
+    - BookJobSurgery
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobVirology
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2f6b2f"
+    - state: decor_diagonal
+      color: "#9be35a"
+    - state: icon_biohazard
+      color: "#e8e14a"
+  - type: GuideHelp
+    guides:
+    - Virology
+
+- type: loadout
+  id: BookJobVirology
+  storage:
+    back:
+    - BookJobVirology
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobForensics
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#5a4030"
+    - state: decor_bottom
+      color: "#8a6a4a"
+    - state: icon_magnifier
+      color: "#e8d9b0"
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: loadout
+  id: BookJobForensics
+  storage:
+    back:
+    - BookJobForensics
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobLegal
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#e6dcc4"
+    - state: decor_spine
+      color: "#b3202a"
+    - state: icon_law
+      color: "#233D57"
+  - type: GuideHelp
+    guides:
+    - LegalSOP
+
+- type: loadout
+  id: BookJobLegal
+  storage:
+    back:
+    - BookJobLegal
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobChaplain
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#2b2b2b"
+    - state: decor_vertical_middle
+      color: "#c9a34a"
+    - state: icon_temple
+      color: "#c9a34a"
+  - type: GuideHelp
+    guides:
+    - Chaplain
+    - Enchanting
+
+- type: loadout
+  id: BookJobChaplain
+  storage:
+    back:
+    - BookJobChaplain
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobEntertainment
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#c2417f"
+    - state: decor_wingette
+      color: "#ffe14a"
+    - state: icon_banana
+      color: "#ffe14a"
+  - type: GuideHelp
+    guides:
+    - Entertainment
+    - ClownSOP
+    - MimeSOP
+
+- type: loadout
+  id: BookJobEntertainment
+  storage:
+    back:
+    - BookJobEntertainment
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobMassMedia
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#7d4f42"
+    - state: decor_bottom
+      color: "#f2ead8"
+    - state: icon_eye
+      color: "#f2ead8"
+  - type: GuideHelp
+    guides:
+    - MassMedia
+    - ReporterSOP
+    - Writing
+
+- type: loadout
+  id: BookJobMassMedia
+  storage:
+    back:
+    - BookJobMassMedia
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobFitnessAndSports
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#2f6fae"
+    - state: decor_middle
+      color: "#f2f2f2"
+    - state: icon_apple
+      color: "#f2f2f2"
+  - type: GuideHelp
+    guides:
+    - FitnessAndSports
+
+- type: loadout
+  id: BookJobFitnessAndSports
+  storage:
+    back:
+    - BookJobFitnessAndSports
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobZookeeping
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#b89a62"
+    - state: decor_spine
+      color: "#12a038"
+    - state: icon_ian
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Zookeeping
+
+- type: loadout
+  id: BookJobZookeeping
+  storage:
+    back:
+    - BookJobZookeeping
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobGames
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#5a2d82"
+    - state: decor_diagonal
+      color: "#ff9a4a"
+    - state: icon_diamond
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Games
+
+- type: loadout
+  id: BookJobGames
+  storage:
+    back:
+    - BookJobGames
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobPassenger
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_old
+      color: "#7a7a7a"
+    - state: decor_bottom
+      color: "#c8c8c8"
+    - state: icon_possum
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - Passenger
+    - Entertainment
+    - FitnessAndSports
+    - Games
+    - Painting
+
+- type: loadout
+  id: BookJobPassenger
+  storage:
+    back:
+    - BookJobPassenger
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobPsychologist
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#e88fb8"
+    - state: decor_wingette_circle
+      color: "#6fa3c4"
+    - state: icon_question
+      color: "#fff0f6"
+  - type: GuideHelp
+    guides:
+    - Psychologist
+
+- type: loadout
+  id: BookJobPsychologist
+  storage:
+    back:
+    - BookJobPsychologist
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseGuidebook
+  id: BookJobStationAI
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#7fb8cc"
+    - state: decor_spine
+      color: "#1a2a3a"
+    - state: icon_hacking
+      color: "#ffffff"
+  - type: GuideHelp
+    guides:
+    - StationAI
+    - Cyborgs
+    - Lawsets
+    - SiliconRulesReserve
+
+- type: loadout
+  id: BookJobStationAI
+  storage:
+    back:
+    - BookJobStationAI
+  groupBy: "guidebooks"
+
+# endregion New books

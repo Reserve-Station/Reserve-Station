@@ -46,6 +46,114 @@
   products:
     Mojito: 4
 
+# Lemon instead of lime, brandy eggnog, lemon-lime soda & oat milk variations
+
+- type: reaction
+  id: MargaritaAlt
+  reactants:
+    Tequila:
+      amount: 2
+    JuiceLemon:
+      amount: 1
+  products:
+    Margarita: 3
+
+- type: reaction
+  id: BloodyMaryAlt
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    JuiceLemon:
+      amount: 1
+    JuiceTomato:
+      amount: 3
+    Vodka:
+      amount: 2
+  products:
+    BloodyMary: 6
+
+- type: reaction
+  id: GinFizzAlt
+  reactants:
+    Gin:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+    SodaWater:
+      amount: 1
+  products:
+    GinFizz: 3
+
+- type: reaction
+  id: CosmopolitanAlt
+  reactants:
+    Vodka:
+      amount: 1
+    JuiceBerry:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+  products:
+    Cosmopolitan: 3
+
+- type: reaction
+  id: EggnogAlt
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Egg:
+      amount: 1
+    Milk:
+      amount: 4
+    Cognac:
+      amount: 5
+  products:
+    Eggnog: 10
+
+- type: reaction
+  id: EggnogAlt2
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Egg:
+      amount: 1
+    Milk:
+      amount: 4
+    Whiskey:
+      amount: 5
+  products:
+    Eggnog: 10
+
+- type: reaction
+  id: RadlerAlt
+  reactants:
+    Beer:
+      amount: 1
+    SpaceUp:
+      amount: 1
+  products:
+    Radler: 2
+
+- type: reaction
+  id: ShirleyTempleAlt
+  reactants:
+    SpaceUp:
+      amount: 2
+    Grenadine:
+      amount: 1
+  products:
+    ShirleyTemple: 3
+
+- type: reaction
+  id: CafeLatteAlt
+  reactants:
+    Coffee:
+      amount: 1
+    MilkOat:
+      amount: 1
+  products:
+    CafeLatte: 2
+
 # endregion
 
 # region Missing recipes for existing drinks

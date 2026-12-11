@@ -1,0 +1,1478 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: OCG
+#
+# Operational Counter-revolutionary Group (OCG, ОКГ): a CentComm riot suppression squad.
+# Leader, medic and operative gear, plus admeme ghost roles.
+
+# region Weapons
+
+# Also used by the Security SWAT, Battle Royale and PMM.
+- type: entity
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubmachineGunMP5
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/mp5.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Reserve/OCG/mp5.rsi
+  - type: Gun
+    minAngle: 2
+    maxAngle: 6
+    fireRate: 6
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/silenced.ogg
+      params:
+        volume: -3
+    availableModes:
+    - SemiAuto
+    - FullAuto
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineCaselessRifle
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineCaselessRifle
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeCaselessRifle
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgeCaselessRifle
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+
+# endregion Weapons
+
+# region Clothing
+
+# Uniforms
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/jumpsuit.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/jumpsuit.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.95
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformJumpskirtOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/jumpskirt.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/jumpskirt.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.95
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Medic/jumpsuit.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Medic/jumpsuit.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.95
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformJumpskirtOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Medic/jumpskirt.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Medic/jumpskirt.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.95
+
+# Head
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretOCGLeader
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/beret.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/beret.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatBeretOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Medic/beret.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Medic/beret.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHelmetOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/helmet.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/helmet.rsi
+  - type: IngestionBlocker
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+  - type: IdentityBlocker
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      Snout: HEAD
+      HeadTop: HEAD
+      HeadSide: HEAD
+      Face: HEAD
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatHoodBioOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Bio/hood.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Bio/hood.rsi
+  - type: Tag
+    tags:
+    - HidesHair
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      Snout: HEAD
+      HeadTop: HEAD
+      HeadSide: HEAD
+      Face: HEAD
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+        Caustic: 0.7
+
+# Mask
+
+- type: entity
+  parent: ClothingMaskGas
+  id: ClothingMaskGasOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/gasmask.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/gasmask.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.9
+  - type: IdentityBlocker
+  - type: FlashImmunity
+  - type: IngestionBlocker
+  - type: EyeProtection
+    protectionTime: 15
+
+# Gloves
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesCombatOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/gloves.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/gloves.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.97
+        Slash: 0.97
+        Piercing: 0.98
+  - type: StaminaDamageOnHit
+    damage: 17
+  - type: MeleeWeapon
+    attackRate: 1.4
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      collection: Punch
+    animation: WeaponArcFist
+  - type: Insulated
+  - type: Fiber
+    fiberMaterial: fibers-insulative
+    fiberColor: fibers-black
+  - type: FingerprintMask
+
+# Outer clothing
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterArmorOCGLight
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Vests/light.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Vests/light.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.7 # Ballistic plates = better protection
+        Slash: 0.7
+        Piercing: 0.65
+        Heat: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterArmorOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Vests/medium.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Vests/medium.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65 # Ballistic plates = better protection
+        Slash: 0.65
+        Piercing: 0.45
+        Heat: 0.65
+  - type: ExplosionResistance
+    damageCoefficient: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterArmorOCGHeavy
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Vests/heavy.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Vests/heavy.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.3
+        Slash: 0.3
+        Piercing: 0.45
+  - type: ExplosionResistance
+    damageCoefficient: 0.45
+  - type: ClothingSpeedModifier
+    walkModifier: 0.75
+    sprintModifier: 0.75
+
+- type: entity
+  parent: ClothingOuterBioGeneral
+  id: ClothingOuterBioOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Bio/suit.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Bio/suit.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.7
+        Heat: 0.75
+        Caustic: 0.3
+  - type: ExplosionResistance
+    damageCoefficient: 0.8
+
+# Shoes
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesBootsOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/boots.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/boots.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 1.05
+    sprintModifier: 1.05
+
+# Belts
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltWebbingOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/webbing.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/webbing.rsi
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,7,4
+
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltWebbingOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Medic/webbing.rsi
+  - type: Clothing
+    sprite: _Reserve/OCG/Medic/webbing.rsi
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,7,4
+
+# Bags
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/satchel.rsi
+    state: icon
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,6,8
+
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: ClothingBackpackSatchelOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Medic/satchel.rsi
+    state: icon
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,6,8
+
+- type: entity
+  parent: ClothingBackpackDuffel
+  id: ClothingBackpackDuffelOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/duffelbag.rsi
+    state: icon
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,8,8
+
+# endregion Clothing
+
+# region Medical
+
+- type: entity
+  parent: MedkitCombat
+  id: MedkitCombatOCG
+  components:
+  - type: Sprite
+    state: blackkit
+  - type: Item
+    size: Large
+    heldPrefix: blackkit
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,7,4
+
+# Medipens
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenOCG
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenSpecial
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 20
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 20
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenSpecial_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenBicaridine
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenBicaridine
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 14
+        reagents:
+        - ReagentId: Bicaridine
+          Quantity: 14
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenBicaridine_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenDermaline
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenDermaline
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 10
+        reagents:
+        - ReagentId: Dermaline
+          Quantity: 10
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenDermaline_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenDexalinePlus
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenDexalinPlus
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 20
+        reagents:
+        - ReagentId: DexalinPlus
+          Quantity: 20
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenDexalinPlus_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenDiphenhydramine
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenDiphenhydramine
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Diphenhydramine
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenDiphenhydramine_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenDylovene
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenDylovene
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Dylovene
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenDylovene_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenEphedrine
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenEphedrine
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 10
+        reagents:
+        - ReagentId: Ephedrine
+          Quantity: 10
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenEphedrine_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenEpinephrine
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenEpinephrine
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Epinephrine
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenEpinephrine_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenInaprovaline
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenInaprovaline
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Inaprovaline
+          Quantity: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenInaprovaline_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenKelotane
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenKelotane
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 20
+        reagents:
+        - ReagentId: Kelotane
+          Quantity: 20
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenKelotane_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenStimulants
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenLightStimpack
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 5
+        reagents:
+        - ReagentId: Stimulants
+          Quantity: 5
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenLightStimpack_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenSigynate
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenSigynate
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 8
+        reagents:
+        - ReagentId: Sigynate
+          Quantity: 8
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenSigynate_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenTranexamicAcid
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenTranexamicAcid
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 7
+        reagents:
+        - ReagentId: TranexamicAcid
+          Quantity: 7
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenTranexamicAcid_empty
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ChemicalMedipen
+  id: MedipenTricordrazine
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/medipen.rsi
+    layers:
+    - state: medipenTricordrazine
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 20
+        reagents:
+        - ReagentId: Tricordrazine
+          Quantity: 20
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipenTricordrazine_empty
+  - type: Tag
+    tags: []
+
+# endregion Medical
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCG
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#2a4fa8"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCGLeader
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#c9a43a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorOCGMedic
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#1c1f26"
+    - state: iconstripe
+      color: "#3fc4f0"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#1c1f26"
+      right:
+      - state: inhand-right
+        color: "#1c1f26"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#1c1f26"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#1c1f26"
+      belt:
+      - state: equipped-BELT
+        color: "#1c1f26"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# Leader stamps
+
+- type: entity
+  parent: BaseJobTrinketStamp
+  id: RubberStampOCGLeader
+  components:
+  - type: Sprite
+    color: "#2a4fa8"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-ocg-leader
+    stampedColor: "#1e3a8a"
+
+- type: entity
+  parent: BaseJobSignetRing
+  id: RingSignetOCGLeader
+  components:
+  - type: Sprite
+    layers:
+    - state: ring
+      color: "#c9a43a"
+    - state: gem
+      color: "#3d7bff"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-ocg-leader-ring
+    stampedColor: "#1e3a8a"
+
+# Lighters
+
+- type: entity
+  parent: Lighter
+  id: LighterOCG
+  components:
+  - type: Sprite
+    layers:
+    - state: icon_map
+    - state: cheap_icon_base
+      color: "#2a4fa8"
+    - state: basic_icon_top
+    - state: lighter_flame
+      visible: false
+      shader: unshaded
+      map: [ "flame" ]
+  - type: RandomSprite
+    available: []
+  - type: SolutionContainerManager
+    solutions:
+      Welder:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 16
+        maxVol: 16
+
+# endregion Trinkets
+
+# region Filled
+
+# Belts
+
+- type: entity
+  parent: ClothingBeltWebbingOCG
+  id: ClothingBeltWebbingOCGOperativeFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponPistolMk58
+    - id: MagazinePistol
+    - id: MagazinePistol
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgun
+    - id: Stunbaton
+    - id: Handcuffs
+
+- type: entity
+  parent: ClothingBeltWebbingOCG
+  id: ClothingBeltWebbingOCGLeaderFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponPistolCobra
+    - id: MagazinePistolCaselessRifle
+    - id: MagazinePistolCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: Stunbaton
+    - id: Handcuffs
+
+- type: entity
+  parent: ClothingBeltWebbingOCGMedic
+  id: ClothingBeltWebbingOCGMedicFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponPistolMk58
+    - id: MagazinePistol
+    - id: MagazinePistol
+    - id: MedicatedSuture
+    - id: RegenerativeMesh
+    - id: ChemistryBottleOmnizine
+    - id: ChemistryBottleEpinephrine
+    - id: Stunbaton
+
+# Satchels
+
+- type: entity
+  parent: ClothingBackpackSatchelOCG
+  id: ClothingBackpackSatchelOCGOperativeFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: Truncheon
+    - id: WeaponShotgunBulldog
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgun
+    - id: BoxMagazineShotgunBeanbag
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: BoxHandcuff
+    - id: MedkitFilled
+    - id: Flare
+    - id: Flare
+    - id: Flare
+    - id: Flash
+    - id: Flash
+
+- type: entity
+  parent: ClothingBackpackSatchelOCG
+  id: ClothingBackpackSatchelOCGLeaderFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponSubmachineGunMP5
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineBoxCaselessRifleBig
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: BoxHandcuff
+    - id: MedkitFilled
+    - id: Flare
+    - id: Flare
+    - id: Flare
+    - id: Flash
+    - id: Flash
+
+- type: entity
+  parent: ClothingBackpackSatchelOCGMedic
+  id: ClothingBackpackSatchelOCGMedicFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: Truncheon
+    - id: Defibrillator
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: EmergencyMedipen
+    - id: EmergencyMedipen
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: MedkitCombatOCGFilled
+    - id: Flare
+    - id: Flash
+
+# Duffel bags
+
+- type: entity
+  parent: ClothingBackpackDuffelOCG
+  id: ClothingBackpackDuffelOCGOperativeFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: Truncheon
+    - id: WeaponShotgunBulldog
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: BoxHandcuff
+    - id: MedkitFilled
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgunBeanbag
+    - id: MagazineShotgun
+    - id: BoxMagazineShotgunBeanbag
+    - id: Flare
+    - id: Flare
+    - id: Flare
+    - id: Flash
+    - id: Flash
+
+- type: entity
+  parent: ClothingBackpackDuffelOCG
+  id: ClothingBackpackDuffelOCGLeaderFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponSubmachineGunMP5
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: BoxHandcuff
+    - id: MedkitFilled
+    - id: MagazineBoxCaselessRifle
+    - id: MagazineBoxCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: MagazineCaselessRifle
+    - id: Flare
+    - id: Flare
+    - id: Flare
+    - id: Flash
+    - id: Flash
+
+- type: entity
+  parent: ClothingBackpackDuffelOCG
+  id: ClothingBackpackDuffelOCGMedicFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: Truncheon
+    - id: Defibrillator
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: CombatMedipen
+    - id: EmergencyMedipen
+    - id: EmergencyMedipen
+    - id: WeaponDisabler
+    - id: Crowbar
+    - id: MedkitCombatOCGFilled
+    - id: Flare
+    - id: Flash
+
+# Medkit
+
+- type: entity
+  parent: MedkitCombatOCG
+  id: MedkitCombatOCGFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: MedipenOCG
+    - id: MedipenOCG
+    - id: MedipenOCG
+    - id: MedipenOCG
+    - id: MedipenBicaridine
+    - id: MedipenBicaridine
+    - id: MedipenDermaline
+    - id: MedipenDermaline
+    - id: MedipenDexalinePlus
+    - id: MedipenDiphenhydramine
+    - id: MedipenDylovene
+    - id: MedipenEphedrine
+    - id: MedipenEpinephrine
+    - id: MedipenInaprovaline
+    - id: MedipenKelotane
+    - id: MedipenStimulants
+    - id: MedipenSigynate
+    - id: MedipenTranexamicAcid
+    - id: MedipenTricordrazine
+    - id: MedipenTricordrazine
+    - id: HandheldHealthAnalyzer
+    - id: MedicatedSuture
+    - id: RegenerativeMesh
+    - id: Bloodpack
+    - id: ChemistryBottleEpinephrine
+    - id: ChemistryBottleEpinephrine
+    - id: Syringe
+    - id: Syringe
+    - id: Syringe
+
+# endregion Filled
+
+# region ID Cards
+
+- type: entity
+  parent: CentcomIDCard
+  id: OCGOperativeIDCard
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Misc/id_cards.rsi
+    layers:
+    - state: ocg_operativeID
+  - type: Item
+    heldPrefix: gold
+  - type: IdCard
+    jobTitle: job-name-ocg-operative
+  - type: Access
+    groups:
+    - AllAccess
+  - type: NanoChatCard # DeltaV
+    listNumber: false
+
+- type: entity
+  parent: CentcomIDCard
+  id: OCGLeaderIDCard
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Misc/id_cards.rsi
+    layers:
+    - state: gold
+    - state: ocg_leaderID
+  - type: Item
+    heldPrefix: gold
+  - type: IdCard
+    jobTitle: job-name-ocg-leader
+  - type: Access
+    groups:
+    - AllAccess
+
+- type: entity
+  parent: CentcomIDCard
+  id: OCGMedicIDCard
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Misc/id_cards.rsi
+    layers:
+    - state: gold
+    - state: ocg_medicID
+  - type: Item
+    heldPrefix: gold
+  - type: IdCard
+    jobTitle: job-name-ocg-medic
+  - type: Access
+    groups:
+    - AllAccess
+
+# endregion ID Cards
+
+# region PDAs
+
+- type: entity
+  parent: BasePDA
+  id: OCGOperativePDA
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Devices/pda.rsi
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-ocgoperative
+  - type: Pda
+    id: OCGOperativeIDCard
+  - type: Icon
+    sprite: _Reserve/Objects/Devices/pda.rsi
+    state: pda-ocgoperative
+
+- type: entity
+  parent: BasePDA
+  id: OCGLeaderPDA
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Devices/pda.rsi
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-ocgleader
+  - type: Pda
+    id: OCGLeaderIDCard
+  - type: Icon
+    sprite: _Reserve/Objects/Devices/pda.rsi
+    state: pda-ocgleader
+
+- type: entity
+  parent: BasePDA
+  id: OCGMedicPDA
+  components:
+  - type: Sprite
+    sprite: _Reserve/Objects/Devices/pda.rsi
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-ocgmedic
+  - type: Pda
+    id: OCGMedicIDCard
+  - type: Icon
+    sprite: _Reserve/Objects/Devices/pda.rsi
+    state: pda-ocgmedic
+  - type: HealthAnalyzer
+    scanDelay: 0.7
+    scanningEndSound:
+      path: "/Audio/Items/Medical/healthscanner.ogg"
+
+# endregion PDAs
+
+# region Starting Gear
+
+- type: startingGear
+  id: OCGOperativeGear
+  equipment:
+    neck: ClothingNeckDogTag
+    jumpsuit: ClothingUniformJumpsuitOCG
+    back: ClothingBackpackDuffelOCGOperativeFilled
+    shoes: ClothingShoesBootsOCG
+    head: ClothingHeadHelmetOCG
+    eyes: ClothingEyesGlassesDeathsquad
+    mask: ClothingMaskGasOCG
+    gloves: ClothingHandsGlovesCombatOCG
+    outerClothing: ClothingOuterArmorOCGLight
+    id: OCGOperativePDA
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltWebbingOCGOperativeFilled
+    pocket2: WeaponFlareGun
+  storage:
+    back:
+    - TowelColorOCG
+    - LighterOCG
+
+- type: startingGear
+  parent: OCGOperativeGear
+  id: OCGOperativeGearSatchel
+  equipment:
+    back: ClothingBackpackSatchelOCGOperativeFilled
+
+- type: startingGear
+  id: OCGLeaderGear
+  equipment:
+    neck: ClothingNeckDogTagGold
+    jumpsuit: ClothingUniformJumpsuitOCG
+    back: ClothingBackpackSatchelOCGLeaderFilled
+    shoes: ClothingShoesBootsOCG
+    head: ClothingHeadHatBeretOCGLeader
+    eyes: ClothingEyesGlassesDeathsquad
+    mask: ClothingMaskGasOCG
+    gloves: ClothingHandsGlovesCombatOCG
+    outerClothing: ClothingOuterArmorOCG
+    id: OCGLeaderPDA
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltWebbingOCGLeaderFilled
+    pocket1: ClothingHeadHelmetOCG
+    pocket2: WeaponFlareGun
+  storage:
+    back:
+    - TowelColorOCGLeader
+    - RingSignetOCGLeader
+    - RubberStampOCGLeader
+    - LighterGold
+
+- type: startingGear
+  parent: OCGLeaderGear
+  id: OCGLeaderGearDuffel
+  equipment:
+    back: ClothingBackpackDuffelOCGLeaderFilled
+
+- type: startingGear
+  id: OCGMedicGear
+  equipment:
+    neck: ClothingNeckDogTag
+    jumpsuit: ClothingUniformJumpsuitOCGMedic
+    back: ClothingBackpackSatchelOCGMedicFilled
+    shoes: ClothingShoesBootsOCG
+    head: ClothingHeadHatBeretOCGMedic
+    eyes: ClothingEyesGlassesDeathsquad
+    mask: ClothingMaskGasOCG
+    gloves: ClothingHandsGlovesCombatOCG
+    outerClothing: ClothingOuterArmorOCGLight
+    id: OCGMedicPDA
+    ears: ClothingHeadsetAltCentCom
+    belt: ClothingBeltWebbingOCGMedicFilled
+    pocket1: ClothingHeadHelmetOCG
+    pocket2: WeaponFlareGun
+  inhand:
+  - MedkitCombatOCGFilled
+  storage:
+    back:
+    - TowelColorOCGMedic
+    - LighterOCG
+
+- type: startingGear
+  parent: OCGMedicGear
+  id: OCGMedicGearDuffel
+  equipment:
+    back: ClothingBackpackDuffelOCGMedicFilled
+
+# endregion Starting Gear
+
+# region Ghost Roles
+
+# Operative
+
+- type: entity
+  id: RandomHumanoidSpawnerOCGOperative
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Markers/jobs.rsi
+    state: Operative
+  - type: RandomMetadata
+    nameSegments:
+    - OCGNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: RandomHumanoidSpawner
+    settings: OCGOperativeSettings
+
+- type: randomHumanoidSettings
+  id: OCGOperativeSettings
+  randomizeName: false
+  speciesBlacklist:
+  - Diona
+  - Dwarf
+  - SlimePerson
+  - Vox
+  - Plasmaman
+  components:
+  - type: GhostRole
+    name: ghost-role-information-ocg-operative-name
+    description: ghost-role-information-ocg-operative-description
+  - type: GhostTakeoverAvailable
+  - type: Loadout
+    prototypes: [ OCGOperativeGear, OCGOperativeGearSatchel ]
+  - type: RandomMetadata
+    nameSegments:
+    - OCGNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: AutoImplant
+    implants:
+    - MindShieldImplant
+    - TrackingImplanter
+
+# Leader
+
+- type: entity
+  id: RandomHumanoidSpawnerOCGLeader
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Markers/jobs.rsi
+    state: Leader
+  - type: RandomMetadata
+    nameSegments:
+    - OCGLeaderNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: RandomHumanoidSpawner
+    settings: OCGLeaderSettings
+
+- type: randomHumanoidSettings
+  id: OCGLeaderSettings
+  randomizeName: false
+  speciesBlacklist:
+  - Diona
+  - Dwarf
+  - SlimePerson
+  - Vox
+  - Plasmaman
+  - Arachnid
+  - Tajaran
+  - Oni
+  - Vulpkanin
+  - IPC
+  - Yowie
+  - Resomi
+  - Gingerbread
+  components:
+  - type: GhostRole
+    name: ghost-role-information-ocg-leader-name
+    description: ghost-role-information-ocg-leader-description
+  - type: GhostTakeoverAvailable
+  - type: Loadout
+    prototypes: [ OCGLeaderGear, OCGLeaderGearDuffel ]
+  - type: RandomMetadata
+    nameSegments:
+    - OCGLeaderNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: AutoImplant
+    implants:
+    - MindShieldImplant
+    - TrackingImplanter
+
+# Medic
+
+- type: entity
+  id: RandomHumanoidSpawnerOCGMedic
+  components:
+  - type: Sprite
+    sprite: _Reserve/OCG/Markers/jobs.rsi
+    state: Medic
+  - type: RandomMetadata
+    nameSegments:
+    - OCGLeaderNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: RandomHumanoidSpawner
+    settings: OCGMedicSettings
+
+- type: randomHumanoidSettings
+  id: OCGMedicSettings
+  randomizeName: false
+  speciesBlacklist:
+  - Diona
+  - Dwarf
+  - SlimePerson
+  - Vox
+  - Plasmaman
+  components:
+  - type: GhostRole
+    name: ghost-role-information-ocg-medic-name
+    description: ghost-role-information-ocg-medic-description
+  - type: GhostTakeoverAvailable
+  - type: Loadout
+    prototypes: [ OCGMedicGear, OCGMedicGearDuffel ]
+  - type: RandomMetadata
+    nameSegments:
+    - OCGNamesFirst
+    - OCGNamesLast
+    nameFormat: name-format-ert
+  - type: AutoImplant
+    implants:
+    - MindShieldImplant
+    - TrackingImplanter
+
+# endregion Ghost Roles

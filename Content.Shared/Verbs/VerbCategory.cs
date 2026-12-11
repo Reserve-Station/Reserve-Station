@@ -97,9 +97,9 @@ namespace Content.Shared.Verbs
         // Shitmed - Starlight Abductors
         public static readonly VerbCategory Switch = new("verb-categories-switch", "/Textures/Interface/VerbIcons/group.svg.192dpi.png");
 
-        public static readonly VerbCategory TurretControlMode = new("verb-categories-turret-control-mode", null); // Corvax-Next-TurretControl
+        public static readonly VerbCategory TurretControlMode = new("verb-categories-turret-control-mode", null); // Reserve edit: Turret Control
 
-        public static readonly VerbCategory PinpointerTarget = new("verb-categories-pinpointer-target", null); // Corvax-Next-VoxRaiders
+        public static readonly VerbCategory PinpointerTarget = new("verb-categories-pinpointer-target", null); // Reserve edit: Vox Raiders
 
         // Einstein Engines - Interaction Verbs
         public static readonly VerbCategory Interaction = new("verb-categories-interaction", null);

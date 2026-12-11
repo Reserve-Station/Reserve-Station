@@ -4,7 +4,7 @@ using Content.Shared.Heretic.Prototypes;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Reserve.Heretic.Components;
 using Content.Shared._Reserve.Heretic.Components.PathSpecific.Blade;
 using Content.Shared._Shitcode.Heretic.Components;

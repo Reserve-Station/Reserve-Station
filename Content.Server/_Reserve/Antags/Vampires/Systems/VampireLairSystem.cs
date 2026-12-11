@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Actions;
 using Content.Server.Ghost;
 using Content.Shared._Reserve.Antags.Vampires;

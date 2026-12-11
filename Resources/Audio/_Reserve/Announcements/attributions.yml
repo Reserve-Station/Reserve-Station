@@ -12,3 +12,8 @@
   license: "CC0-1.0"
   copyright: "basiandia - discord user"
   source: "https://github.com/imperial-space/SS14-public/pull/98"
+
+- files: ["announce.ogg", "blusp_anomalies.ogg", "centcomm.ogg", "comms_blackout.ogg", "crew_s_called.ogg", "flux.ogg", "ionstorm.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from TauCetiClassic"
+  source: "https://github.com/TauCetiStation/TauCetiClassic/commit/92d2767dbb39f28540f78d5055e7be1eb7acee98"

@@ -11,7 +11,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Heretic;
 using Content.Server.Jittering;
 using Content.Shared.Antag;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Mind.Components;
 using Content.Shared.Popups;

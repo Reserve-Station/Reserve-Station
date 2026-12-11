@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: OrchidGarden
+  name: guide-entry-orchid-garden
+  hidden: true
+  text: "/ServerInfo/_Reserve/Guidebook/World/Factions/OrchidGarden.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/World/Factions/OrchidGarden.xml"

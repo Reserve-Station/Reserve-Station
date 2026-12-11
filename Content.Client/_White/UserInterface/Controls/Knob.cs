@@ -51,7 +51,7 @@ public sealed class Knob : Range
 
         for (var i = 0; i <= segments; i++)
         {
-            var angle = i / (float) segments * MathHelper.Pi + MathHelper.PiOver2;
+            var angle = i / (float) segments * MathF.PI + MathHelper.PiOver2;
             var pos = new Vector2(MathF.Sin(angle), MathF.Cos(angle));
 
             handle.DrawLine(center, center + pos*radius, Color.White);

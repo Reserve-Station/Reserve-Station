@@ -1,6 +1,6 @@
 // Based on wwdpublic (White Dream) Blood Cult
 using System.Diagnostics.CodeAnalysis;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Examine;

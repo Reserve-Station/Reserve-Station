@@ -16,7 +16,7 @@ xenomorphs-crewminor = Малая победа экипажа!
 xenomorphs-crewmajor = Разгромная победа экипажа!
 
 xenomorphs-cond-nukeexplodedonstation = Экипаж уничтожил ксеноморфов ядерной боеголовкой.
-xenomorphs-cond-nukeactiveinstation = Экипаж отсавил взведенную ядерную боеголовку на станции.
+xenomorphs-cond-nukeactiveinstation = Экипаж отсавил взведённую ядерную боеголовку на станции.
 xenomorphs-cond-xenotakeoverstation = Ксеноморфам удалось захватить станцию
 xenomorphs-cond-xenoinfiltratedoncentcom = Ксеноморфы пробрались на станцию центрального командывания.
 xenomorphs-cond-allreproducexenodead = Экипаж уничтожил всех ксеноморфов способных размножаться.

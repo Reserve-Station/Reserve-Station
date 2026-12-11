@@ -1,5 +1,5 @@
 using Content.Shared.Heretic.Prototypes;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Reserve.Heretic.Components;
 using Content.Shared._Reserve.Heretic.Components.Ghoul;
 using Content.Shared._Reserve.Heretic.Components.Side;

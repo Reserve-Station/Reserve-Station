@@ -6,7 +6,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 using Content.Shared.Body;
 using Content.Shared.EntityEffects;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Whitelist;
 
 namespace Content.Shared._Reserve.Heretic.Components.Ghoul;

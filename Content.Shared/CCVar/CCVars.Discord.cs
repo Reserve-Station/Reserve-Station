@@ -121,11 +121,10 @@ public sealed partial class CCVars
 
     // Reserve edit start: Reserve Red - AdminGuard
     /// <summary>
-    ///     Discord channel ID (bot) for admin security logs: admin sessions with IPs, host logins, blocked permission changes.
-    ///     No fallback to other channels - keep it restricted.
+    ///     Webhook for the coin log, used when the bot channel is not available. Falls back to the admin logs webhook.
     /// </summary>
-    public static readonly CVarDef<string> AdminSecurityDiscordChannelId =
-        CVarDef.Create("discord.admin_security_channel_id", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    public static readonly CVarDef<string> DiscordAdminCoinWebhook =
+        CVarDef.Create("discord.admin_coin_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     /// <summary>
     ///     Webhook for admin security logs, used when the bot channel is not available. No fallback.
@@ -182,52 +181,18 @@ public sealed partial class CCVars
         CVarDef.Create("discord.profile_privately_default", true, CVar.SERVERONLY);
 
     /// <summary>
-    ///     Discord role ID for the honorary patron tier, shown next to a player's CKey in profile commands.
+    ///     Per-user cooldown, in seconds, between uses of the lengthy Discord profile commands (/profile, /playtime).
+    ///     0 disables it.
     /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleHonorary =
-        CVarDef.Create("discord.patron_role_honorary", string.Empty, CVar.SERVERONLY);
+    public static readonly CVarDef<int> DiscordProfileCooldown =
+        CVarDef.Create("discord.profile_cooldown", 60, CVar.SERVERONLY);
 
     /// <summary>
-    ///     Discord role ID for the highest patron tier.
+    ///     Per-user cooldown, in seconds, between uses of the short Discord profile commands (/balance, /characters, /inventory).
+    ///     0 disables it.
     /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTierX =
-        CVarDef.Create("discord.patron_role_tier_x", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the 5th patron tier.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTier5 =
-        CVarDef.Create("discord.patron_role_tier_5", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the 4th patron tier.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTier4 =
-        CVarDef.Create("discord.patron_role_tier_4", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the 3rd patron tier.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTier3 =
-        CVarDef.Create("discord.patron_role_tier_3", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the 2nd patron tier.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTier2 =
-        CVarDef.Create("discord.patron_role_tier_2", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the 1st patron tier.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordPatronRoleTier1 =
-        CVarDef.Create("discord.patron_role_tier_1", string.Empty, CVar.SERVERONLY);
-
-    /// <summary>
-    ///     Discord role ID for the server booster role.
-    /// </summary>
-    public static readonly CVarDef<string> DiscordBoosterRole =
-        CVarDef.Create("discord.booster_role", string.Empty, CVar.SERVERONLY);
+    public static readonly CVarDef<int> DiscordCommandCooldown =
+        CVarDef.Create("discord.command_cooldown", 5, CVar.SERVERONLY);
 
     /// <summary>
     ///     Embed line color for embedded discord bot responses.

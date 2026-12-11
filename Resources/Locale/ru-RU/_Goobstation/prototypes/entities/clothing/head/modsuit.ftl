@@ -18,3 +18,5 @@ ent-ClothingModsuitHelmetResearchDirector = шлем MOD «Минерва»
     .desc = Тёмный, очень тёмный визор, защищающий твоё драгоценное лицо от осколков и взрывов.
 ent-ClothingModsuitHelmetCaptain = шлем MOD «Магнат»
     .desc = Визор сделан из 10000-летнего аметиста.
+ent-ClothingModsuitHelmetBrigMed = шлем MOD «Травматолог»
+    .desc = Крутой шлем без линз для глаз. Для хирургии глаза не нужны.

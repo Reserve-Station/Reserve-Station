@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: constructionGraph
+  id: FrozenSnowconeTrash
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: cone
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 1
+  - node: cone
+    entity: FoodFrozenSnowconeTrash
+
+- type: construction
+  id: FrozenSnowconeTrash
+  graph: FrozenSnowconeTrash
+  startNode: start
+  targetNode: cone
+  category: construction-category-misc
+  objectType: Item
+
+- type: constructionGraph
+  id: FrozenPopsicleTrash
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: stick
+      steps:
+      - material: WoodPlank
+        amount: 1
+        doAfter: 1
+  - node: stick
+    entity: FoodFrozenPopsicleTrash
+
+- type: construction
+  id: FrozenPopsicleTrash
+  graph: FrozenPopsicleTrash
+  startNode: start
+  targetNode: stick
+  category: construction-category-misc
+  objectType: Item

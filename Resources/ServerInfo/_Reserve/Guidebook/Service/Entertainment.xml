@@ -1,0 +1,174 @@
+<Document>
+# Артисты: клоун, мим, музыкант
+Космос суров, работа тяжела, а до конца смены ещё далеко. Задача артистов - [color=#9fed58]поднимать экипажу настроение[/color]: смешить, удивлять, играть музыку и устраивать представления. Хорошее настроение - это не только приятно, но и полезно: довольные люди быстрее ходят и дольше держатся на ногах.
+
+Артисты подчиняются Главе Персонала и имеют доступ в театр и техтоннели.
+<Box>
+<GuideEntityEmbed Entity="ToyFigurineClown" Caption="Клоун"/>
+<GuideEntityEmbed Entity="ToyFigurineMime" Caption="Мим"/>
+<GuideEntityEmbed Entity="ToyFigurineMusician" Caption="Музыкант"/>
+</Box>
+
+# Клоун
+Клоун - душа (и головная боль) станции. Шутите, разыгрывайте, устраивайте представления, но помните: [bold]розыгрыш должен быть смешным для всех[/bold], а не только для вас. Подробнее о том, что можно и чего нельзя, - в [textlink="СРП клоуна" link="ClownSOP"].
+
+## Снаряжение
+С начала смены у вас есть клоунская маска, велосипедный гудок, клоунская запись, печать клоуна, радужный мелок и [color=#9fed58]ящик шутника[/color] - в нём лежит всякая всячина для розыгрышей.
+<Box>
+<GuideEntityEmbed Entity="ClothingMaskClown"/>
+<GuideEntityEmbed Entity="BikeHorn"/>
+<GuideEntityEmbed Entity="ClownRecorder"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FoolboxFilled"/>
+<GuideEntityEmbed Entity="CrayonRainbow"/>
+</Box>
+
+Банановая кожура - классика: на ней поскользнётся кто угодно. Гудки бывают и получше обычного - золотой и бананиумовый.
+<Box>
+<GuideEntityEmbed Entity="TrashBananaPeel"/>
+<GuideEntityEmbed Entity="GoldenBikeHorn"/>
+<GuideEntityEmbed Entity="BananiumHorn"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="WhoopieCushion"/>
+<GuideEntityEmbed Entity="PlasticBanana"/>
+</Box>
+
+## Хэппи Хонк
+Торгомат [color=#9fed58]Хэппи Хонк[/color] продаёт детские обеды в коробках с игрушкой-сюрпризом внутри (есть и мимская версия), а также клоунские и мимские напитки. Раздавайте их экипажу - отличный способ поднять настроение. Говорят, если его взломать, внутри найдутся совсем другие «сюрпризы».
+<Box>
+<GuideEntityEmbed Entity="VendingMachineHappyHonk"/>
+<GuideEntityEmbed Entity="HappyHonk"/>
+<GuideEntityEmbed Entity="HappyHonkMime"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkEggCan"/>
+<GuideEntityEmbed Entity="DrinkNothingCan"/>
+</Box>
+
+## Особенности
+- [color=#a4885c]Неуклюжесть[/color]: клоун может выстрелить себе в лицо из оружия и не поймать брошенный предмет. Оружие - не ваш инструмент.
+- В клоуна вживлён [color=#a4885c]имплант грустного тромбона[/color] - ваша смерть не пройдёт незамеченной.
+- Даже храпите вы смешно.
+- Чем больше вы играете за клоуна, тем больше забавных безделушек становится доступно в снаряжении.
+
+# Мим
+Мим - молчаливый артист. Вы даёте [color=#9fed58]обет молчания[/color] и общаетесь жестами, пантомимой и эмоциями. Говорить вслух нельзя, но писать записки можно. Подробнее - в [textlink="СРП мима" link="MimeSOP"].
+
+## Обет молчания и способности
+Пока обет соблюдается, мим владеет особыми способностями. Главная из них - [color=#9fed58]невидимая стена[/color]: вы создаёте перед собой преграду, сквозь которую никто не пройдёт. Её можно использовать в представлениях, чтобы задержать нарушителя или не пустить кого-то в опасную зону.
+<Box>
+<GuideEntityEmbed Entity="ClothingMaskMime"/>
+<GuideEntityEmbed Entity="CrayonMime"/>
+</Box>
+
+- Обет можно [color=#a4885c]нарушить[/color], нажав на его значок. После этого способности пропадут.
+- Вернуть обет можно не раньше чем через [bold]5 минут[/bold], снова нажав на значок.
+- Мим говорит с французским акцентом - на случай, если всё-таки придётся заговорить.
+- Опытные мимы могут взять в снаряжение [color=#9fed58]набор продвинутой пантомимы[/color] с книгами, обучающими новым трюкам.
+
+# Музыкант
+Музыкант играет для экипажа - в баре, в коридорах, на праздниках или по радио. В снаряжении можно выбрать до двух инструментов.
+
+## Как играть
+Возьмите инструмент в руку и используйте его - откроется меню инструмента. В нём можно загрузить [bold]MIDI-файл[/bold] со своего компьютера или подключить MIDI-клавиатуру и играть вживую. Крупные инструменты (пианино, орган, арфа) нужно поставить и использовать на месте. Несколько музыкантов могут играть вместе, устроив настоящий концерт.
+
+## Инструменты
+<Box>
+<GuideEntityEmbed Entity="SynthesizerInstrument"/>
+<GuideEntityEmbed Entity="AcousticGuitarInstrument"/>
+<GuideEntityEmbed Entity="ElectricGuitarInstrument"/>
+<GuideEntityEmbed Entity="BassGuitarInstrument"/>
+<GuideEntityEmbed Entity="ViolinInstrument"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="TrumpetInstrument"/>
+<GuideEntityEmbed Entity="TromboneInstrument"/>
+<GuideEntityEmbed Entity="SaxophoneInstrument"/>
+<GuideEntityEmbed Entity="FluteInstrument"/>
+<GuideEntityEmbed Entity="HarmonicaInstrument"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="AccordionInstrument"/>
+<GuideEntityEmbed Entity="BagpipeInstrument"/>
+<GuideEntityEmbed Entity="XylophoneInstrument"/>
+<GuideEntityEmbed Entity="MicrophoneInstrument"/>
+<GuideEntityEmbed Entity="BananaPhoneInstrument"/>
+</Box>
+
+Крупные инструменты:
+<Box>
+<GuideEntityEmbed Entity="PianoInstrument"/>
+<GuideEntityEmbed Entity="ChurchOrganInstrument"/>
+<GuideEntityEmbed Entity="UprightPianoInstrument"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="HarpInstrument"/>
+<GuideEntityEmbed Entity="TubaInstrument"/>
+<GuideEntityEmbed Entity="CelloInstrument"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DawInstrument"/>
+</Box>
+
+Опытные музыканты берут с собой [color=#9fed58]нотную тетрадь[/color] - папку с бумагой и двумя виниловыми пластинками. В ней можно хранить и другие пластинки и диски.
+<Box>
+<GuideEntityEmbed Entity="BoxFolderBlackMusicNotebook"/>
+</Box>
+
+## Где взять ещё
+Синтезатор можно распечатать в сервисном ТехФабе, а отдел снабжения продаёт ящики с инструментами разных видов: духовыми, струнными, клавишными и другими.
+<Box>
+<GuideEntityEmbed Entity="CrateFunInstrumentsVariety"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateFunInstrumentsBrass"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateFunInstrumentsString"/>
+</Box>
+
+# Роботы-артисты
+Из подручных вещей через меню крафта можно собрать маленьких роботов-артистов. В каждого из них может вселиться призрак - и тогда робот станет полноценным участником представления.
+
+## Хонкбот
+[color=#9fed58]Хонкбот[/color] - клоунский робот, который катается по станции и гудит. Нужны: обед Хэппи Хонк, велосипедный гудок, датчик движения и рука борга.
+<Box>
+<GuideEntityEmbed Entity="MobHonkBot"/>
+</Box>
+
+## Мимбот
+[color=#9fed58]Мимбот[/color] - молчаливый робот-мим, который владеет теми же способностями, что и настоящий мим. Нужны: обед Хэппи Хонк в стиле мима, подтяжки, датчик движения, голова и рука борга.
+<Box>
+<GuideEntityEmbed Entity="MobMimeBot"/>
+</Box>
+
+## Кринжбот
+[color=#a4885c]Кринжбот[/color] получается, если собрать хонкбота из проклятых вещей клувеня: обеда «Скорбный клувень» и сломанного велосипедного гудка. Жуткое зрелище. Лучше не надо.
+<Box>
+<GuideEntityEmbed Entity="MobJonkBot"/>
+</Box>
+
+## Модули боргов
+Сервисного борга тоже можно сделать артистом:
+- [bold]клоунский модуль[/bold] - велосипедный гудок, клоунская запись и гудок-инструмент;
+- [bold]продвинутый клоунский модуль[/bold] - клоунский голопроектор, кремовая пирогомётка, толкающий гудок и прочее;
+- [bold]музыкальный модуль[/bold] - синтезатор, электрогитара и саксофон.
+<Box>
+<GuideEntityEmbed Entity="BorgModuleClowning"/>
+<GuideEntityEmbed Entity="BorgModuleAdvancedClowning"/>
+<GuideEntityEmbed Entity="BorgModuleMusique"/>
+</Box>
+
+# Театр и костюмы
+В театре артисты готовят представления. [color=#9fed58]ТеатроШкаф[/color] - театральный торгомат с костюмами на любой вкус: от шутовских нарядов и костюма Санты до курицы, обезьяны, ведьмы и картонного борга. Пригодится для спектаклей, косплея и тематических вечеринок - заглянуть туда может кто угодно, не только артисты.
+<Box>
+<GuideEntityEmbed Entity="VendingMachineTheater"/>
+</Box>
+
+# Работаем вместе
+Артисты особенно сильны в команде: клоун и мим могут разыграть сценку, музыкант - дать к ней саундтрек. Договоритесь с барменом о концерте в баре, с радиоведущим - о прямом эфире, а с репортёром - об афише в новостях. Для больших мероприятий есть [color=#9fed58]консоль сервисных событий[/color].
+
+[textlink="Игры и досуг" link="Games"] · [textlink="СМИ: новости и радио" link="MassMedia"]
+</Document>

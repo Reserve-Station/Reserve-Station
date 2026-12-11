@@ -3,7 +3,7 @@ using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.Conversion;
 using Content.Goobstation.Common.Heretic;
 using Content.Shared._Reserve.Heretic.Events;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.EntityEffects;

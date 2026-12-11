@@ -45,3 +45,18 @@ guide-entry-pirates = Pirates
 guide-entry-genetics = Genetics
 guide-entry-mutations = Mutations list
 
+# Service / jobs
+guide-entry-entertainment = Entertainers: Clown, Mime, Musician
+guide-entry-mass-media = Mass Media: News and Radio
+guide-entry-fitness-and-sports = Fitness and Sports
+guide-entry-zookeeping = Zookeeping
+guide-entry-games = Games and Leisure
+guide-entry-passenger = Passenger
+guide-entry-psychologist = Psychologist
+guide-entry-mood = Mood
+guide-entry-station-ai = Station AI
+guide-entry-modsuits = MODsuits
+guide-entry-cybernetics = Cybernetics and Augments
+guide-entry-bots = Bots and Drones
+guide-entry-mechs = Mechs
+guide-entry-ipc-repair = IPC Repair

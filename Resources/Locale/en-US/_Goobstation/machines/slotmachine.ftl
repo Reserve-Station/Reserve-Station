@@ -3,7 +3,7 @@ slotmachine-message = Pull the lever and test your luck on the slot machine!
 
 slotmachine-no-money = Not enough money!
 
-slotmachine-win-minor = You've won 50 spesos
+slotmachine-win-minor = You've won 10 spesos
 slotmachine-win-small = You've won 100 spesos!
 slotmachine-win-medium = Congrats!, You've won 500 spesos!
 slotmachine-win-large = Congratulations! You've won 5000 spesos!

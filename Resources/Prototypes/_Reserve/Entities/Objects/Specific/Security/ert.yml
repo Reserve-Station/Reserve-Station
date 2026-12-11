@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: ERT
+#
+# Emergency Response Team (ERT, ОБР): CentComm's squad for station emergencies.
+# Role trinkets.
+
+# region Trinkets
+
+# Towels
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTLeader
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#5090b2"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTChaplain
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#f3cd76"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTEngineer
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#d4b579"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTSecurity
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#c12d30"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTMedical
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#eeeeee"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+- type: entity
+  parent: BaseTowel
+  id: TowelColorERTJanitor
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      color: "#252525"
+    - state: iconstripe
+      color: "#8e26db"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#252525"
+      right:
+      - state: inhand-right
+        color: "#252525"
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#252525"
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#252525"
+      belt:
+      - state: equipped-BELT
+        color: "#252525"
+  - type: Fiber
+    fiberColor: fibers-black
+
+# endregion Trinkets

@@ -1,6 +1,6 @@
-ent-BasicTauCetiBasicTranslatorImplant = имплант "переводчик Tau-Ceti"
+ent-BasicTauCetiBasicTranslatorImplant = имплант "переводчик Тау Кита"
     .desc = Даёт твоим неграмотным друзьям возможность понимать общий галактический язык.
-ent-TauCetiBasicTranslatorImplant = имплант "продвинутый переводчик Tau-Ceti"
+ent-TauCetiBasicTranslatorImplant = имплант "продвинутый переводчик Тау Кита"
     .desc = Продвинутая версия импланта переводчика, обучающая твоих неграмотных друзей как говорить, так и понимать галактический язык!
 ent-BubblishTranslatorImplant = имплант "переводчик { chat-language-Bubblish-name }"
     .desc = Имплант, помогающий тебе говорить и понимать язык слаймов! Особые голосовые связки не включены.

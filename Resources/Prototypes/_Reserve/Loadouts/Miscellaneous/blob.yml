@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: roleLoadout
+  id: AntagBlob
+  groups:
+  - TrinketsBlob
+
+- type: loadoutGroup
+  id: TrinketsBlob
+  name: loadout-group-trinkets
+  minLimit: 0
+  maxLimit: 2
+  loadouts:
+  - PaperSuicideNoteBlob
+  - PaperLeafletFungusBlob
+  - FoodBreadSliceMoldyBlob
+  - FoodPizzaSliceMoldyBlob
+  - FoodMeatRottenBlob
+  - DrinkMilkSpoiledGlassBlob
+  - CigaretteMoldBlob
+  - BoxTissuesBlob
+  - BookAntagBlobRemedies
+  - DiskGuideBlob
+
+# region Bones
+
+- type: entity
+  parent: Paper
+  id: PaperSuicideNoteBlob
+  components:
+    - type: Paper
+      content: doc-text-suicide-note-blob
+
+- type: loadout
+  id: PaperSuicideNoteBlob
+  storage:
+    back:
+    - PaperSuicideNoteBlob
+
+# endregion
+
+# region Sickness
+
+- type: entity
+  parent: Paper
+  id: PaperLeafletFungusBlob
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: pamphlet
+    # Kept so PaperVisuals has layers to toggle; the pamphlet sprite has no writing overlay of its own.
+    - state: pamphlet
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: doc-text-leaflet-fungus-blob
+
+- type: loadout
+  id: PaperLeafletFungusBlob
+  storage:
+    back:
+    - PaperLeafletFungusBlob
+  groupBy: "folders"
+
+# Real spoiled food and drink - mildly harmful to whoever actually consumes them.
+- type: loadout
+  id: FoodBreadSliceMoldyBlob
+  storage:
+    back:
+    - FoodBreadMoldySlice
+  groupBy: "moldy"
+
+- type: loadout
+  id: FoodPizzaSliceMoldyBlob
+  storage:
+    back:
+    - FoodPizzaMoldySlice
+  groupBy: "moldy"
+
+- type: loadout
+  id: FoodMeatRottenBlob
+  storage:
+    back:
+    - FoodMeatRotten
+  groupBy: "moldy"
+
+- type: loadout
+  id: DrinkMilkSpoiledGlassBlob
+  storage:
+    back:
+    - DrinkMilkSpoiledGlass
+  groupBy: "moldy"
+
+- type: loadout
+  id: CigaretteMoldBlob
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 45h
+  storage:
+    back:
+    - CigaretteMold
+  groupBy: "moldy"
+
+- type: entity
+  parent: BaseItem
+  id: TissueUsedBlob
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: scrap
+    color: "#e8e8e8"
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Trash
+
+- type: entity
+  parent: BoxBaseSmall
+  id: BoxTissuesBlob
+  components:
+  - type: Sprite
+    layers:
+    - state: box
+    - state: sterile
+  - type: StorageFill
+    contents:
+    - id: TissueUsedBlob
+      amount: 3
+
+- type: loadout
+  id: BoxTissuesBlob
+  storage:
+    back:
+    - BoxTissuesBlob
+  groupBy: "misc"
+
+# endregion

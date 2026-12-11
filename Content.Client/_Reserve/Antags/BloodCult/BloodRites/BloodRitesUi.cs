@@ -2,7 +2,7 @@
 using System.Numerics;
 using Content.Client.Popups;
 using Content.Client.UserInterface.Controls;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Reserve.Antags.BloodCult.BloodRites;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;

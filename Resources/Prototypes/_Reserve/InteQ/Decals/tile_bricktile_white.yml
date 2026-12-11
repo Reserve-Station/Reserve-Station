@@ -1,0 +1,6 @@
+- type: decal
+  id: ADTTileBrickTileWhiteEndW
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/tile_bricktile.rsi
+    state: white_end_w

@@ -207,9 +207,10 @@
       pickPlayer: false
       mindRoles:
       - MindRoleWizard
-      startingGear: WizardGear
+      startingGear: WizardGearLoadout  # Reserve edit: Antag loadouts
       unequipOldGear: true
       roleLoadout:
+      - AntagWizard  # Reserve edit: Antag loadouts
       - RoleSurvivalEVA
       components:
       - type: Wizard
@@ -472,6 +473,7 @@
           - type: SlasherStaggerArea
           - type: SlasherRelentlessGrab
           - type: SlasherRegenerate
+          - type: SlasherPassiveHeal
           - type: SlasherFear
           - type: SlasherIncorporeal
           - type: SlasherSoulSteal
@@ -531,6 +533,7 @@
       startingGear: ContractorGear
       unequipOldGear: true
       roleLoadout:
+      - AntagTraitor  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       components:
       - type: RandomMetadata

@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Store;
 
 namespace Content.Client.Store.Ui;

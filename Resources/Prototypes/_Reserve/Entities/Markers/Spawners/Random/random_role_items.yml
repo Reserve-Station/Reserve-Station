@@ -77,6 +77,31 @@
     - id: ClothingHeadBandBotany
     - id: ClothingHeadHatTrucker
       weight: 0.5
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: PlushiePumpkin
+      - id: PlushieCeteraiOrchiDea
+      - id: PlushieLizardJobBotanist
+    - id: TomatoRing
+      weight: 0.4
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: VinylDiskSpaceGardener
+      - id: VinylDiskFlowerDuet
+    - !type:GroupSelector
+      weight: 0.6
+      children:
+      - id: TowelColorBotanist
+      - id: TowelColorBotanistAdvanced
+        weight: 0.2
+      - id: TowelColorGreen
+        weight: 0.1
+      - id: TowelColorBlue
+        weight: 0.1
+      - id: TowelColorOrange
+        weight: 0.1
     - !type:AllSelector
       children:
       - id: ClothingUniformJumpsuitMilitaryHydroponics
@@ -104,6 +129,20 @@
       children:
       - id: StrangeBerrySeeds
       - id: PumpkinSeeds
+    - id: BoxFolderGreen
+      weight: 0.4
+    # Printer forms
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: PrintedDocumentProductManufacturingOrder
+      - id: PrintedDocumentOrderPurchaseResourcesEquipment
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookLeafLoversSecret
+      - id: BookJobService
+        weight: 0.2
 
 - type: entityTable
   id: JanitorToolTable
@@ -182,6 +221,23 @@
       children:
       - id: ClothingOuterWinterJani
       - id: ClothingHeadHatJanitorCap
+    - id: TowelColorJanitor
+      weight: 0.6
+    - id: BoxFolderGrey
+      weight: 0.4
+    # Printer forms
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: PrintedDocumentDisposalReport
+      - id: PrintedDocumentConditionReport
+      - id: PrintedDocumentReportOnEliminationOfViolations
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookHowToKeepStationClean
+      - id: BookJobService
+        weight: 0.2
 
 - type: entityTable
   id: AtmosToolTable
@@ -212,6 +268,12 @@
     - id: PlushieAtmosian
       weight: 1.2
     - id: ToyFigurineAtmosTech
+    - id: TowelColorAtmosphericTechnician
+      weight: 0.6
+    - id: VinylDiskAtmosphere
+      weight: 0.4
+    - id: PlushieDurk
+      weight: 0.4
     - id: RCDAmmo
       amount: 2
       weight: 1.2
@@ -244,6 +306,28 @@
     - id: RefuelingWelder
     - id: ToolboxMechanicalFilled
     - id: VendingMachineRestockTankDispenser
+    - id: BoxFolderYellow
+      weight: 0.4
+    # Clipboards
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: PrintedDocumentConditionReport
+      - id: PrintedDocumentConstructionPermit
+      - id: PrintedDocumentRequestConstructionWork
+      - id: PrintedDocumentReportOnEliminationOfViolations
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobAtmospherics
+      - id: BookEngineersHandbook
+      - id: BookJobSupermatter
 
 - type: entityTable
   id: ChefToolTable
@@ -275,6 +359,14 @@
     - id: ClothingBeltChefFilled
     - id: ClothingHandsGlovesMitts
     - id: ToyFigurineChef
+    - id: FoodCheeseSliceOld
+    - id: PlushieLouie
+      weight: 0.5
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: VinylDiskPizza
+      - id: VinylDiskLunch
     - id: ClothingOuterWinterChef
       weight: 0.8
     - id: ClothingOuterJacketChef
@@ -286,6 +378,26 @@
       weight: 0.6
     - id: ClothingHeadHatChefBluespace
       weight: 0.6
+    - id: FoodContainerEgg
+    - id: ReagentContainerFlour
+    - id: DrinkMilkCarton
+    - id: FoodBowlBig
+    - id: BoxFolderWhite
+      weight: 0.4
+    - id: TowelColorWhite
+      weight: 0.4
+    # Printer forms
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: PrintedDocumentProductManufacturingOrder
+      - id: PrintedDocumentOrderPurchaseResourcesEquipment
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookHowToCookForFortySpaceman
+      - id: BookJobService
+        weight: 0.2
 
 - type: entityTable
   id: BartenderToolTable
@@ -310,6 +422,8 @@
     - id: RagItem
       amount: 2
     - id: ToyFigurineBartender
+    - id: DrinkBeerBottleFullOfHolding
+      weight: 0.5
     - id: VendingMachineRestockBooze
       weight: 0.8
     - id: DrinkCanPack
@@ -320,6 +434,680 @@
       weight: 0.8
     - id: BluespaceDrinkKettleAdvanced
       weight: 0.4
+    - id: RagItemGold
+      weight: 0.3
+    - id: DrinkShakerGold
+      weight: 0.4
+    - id: BoxBeanbag
+      weight: 0.4
+    # Ice
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: DrinkIceBucket
+      - id: DrinkIceGlass
+        amount: 2
+      - id: FoodSnackLollypopIce
+        amount: 2
+    - id: BoxFolderBlack
+      weight: 0.4
+    - id: TowelColorBlack
+      weight: 0.4
+    # Printer forms
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: PrintedDocumentProductManufacturingOrder
+      - id: PrintedDocumentOrderPurchaseResourcesEquipment
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookBartendersManual
+      - id: BookJobService
+        weight: 0.2
+
+- type: entityTable
+  id: LibrarianToolTable
+  table: !type:GroupSelector
+    children:
+    - id: quill
+    - id: DrinkMugLibrarian
+    - id: PlushieLamp
+    - id: SignLibraryHandheld
+    - !type:AllSelector
+      children:
+      - id: d6DiceLeatherboundCrimson
+      - id: d6DiceLeatherboundOrange
+    - id: TowelColorLibrarian
+    - id: BookOverdueNotices
+    - id: ToyFigurineLibrarian
+    - id: PlushieLizardJobLibrarian
+      weight: 0.5
+    - id: d20Dice
+    - id: HandLabeler
+    - id: BookRandom
+      amount: 2
+    - id: DiceBag
+    - id: MagicDiceBag
+      weight: 0.5
+    - id: BooksBag
+    - id: PaperCNCSheet
+      amount: 2
+    - id: BookEvacPodStandartRules
+    - id: ChessBoard
+    - id: CardBoxBlack
+    - id: ClothingEyesGlassesJamjar
+    - !type:GroupSelector
+      children:
+      - id: ClothingUniformJumpsuitLibrarian
+      - id: ClothingUniformJumpskirtLibrarian
+    - id: BoxFolderBlack
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentRequestDocuments
+      - id: PrintedDocumentCertificate
+      - id: PrintedDocumentCertificateAdvancedTraining
+    # Guidebooks
+    - !type:GroupSelector
+      weight: 1.5
+      children:
+      - id: BookJobWriting
+      - id: BookJobGames
+      - id: BookJobPainting
+      - id: BookJobService
+      - id: BookRandomStory
+        weight: 1.5
+
+- type: entityTable
+  id: ClownToolTable
+  table: !type:GroupSelector
+    children:
+    - id: DrinkEggCan
+    - id: TrashBananaPeel
+    - id: WhoopieCushion
+    - id: PlasticBanana
+    - id: CrazyGlue
+    - id: RubberChicken
+    - id: FoodBurgerClown
+    - id: FoodFrozenSnowconeClown
+    - id: VinylDiskBanana
+    - id: ToyFigurineClown
+    - id: PlushieLizardJobClown
+      weight: 0.5
+    - id: BikeHorn
+    - id: GoldenBikeHorn
+      weight: 0.2
+    - id: BananiumHorn
+      weight: 0.3
+    - id: CrayonRainbow
+    - id: FoodPieBananaCream
+    - id: BananaPhoneInstrument
+    - id: ToyHonk
+    - id: ClownMegaphone
+    - id: ClothingShoesClown
+    - id: ClothingMaskClown
+    - id: ClothingBackpackClown
+    - id: BorgModuleClowning
+      weight: 0.8
+    - id: BorgModuleAdvancedClowning
+      weight: 0.6
+    - id: FoolboxFilled
+      weight: 0.5
+    - id: FoodMealHappyHonkClown
+    # Bananas
+    - !type:GroupSelector
+      weight: 2
+      children:
+      - id: FoodBanana
+        amount: 3
+        weight: 2
+      - id: FoodBreadBanana
+      - id: FoodSnackChocobanana
+      - id: FoodBakedMuffinBanana
+      - id: DrinkBananaJuice
+      - id: DrinkBananaHonkGlass
+      - id: FoodCondimentPacketBananaSauce
+        amount: 2
+    # Laughter
+    - !type:GroupSelector
+      children:
+      - id: FoodLaughinPeaPod
+        amount: 2
+      - id: LaughinPeaSeeds
+      - id: FoodCondimentBottleLaughinSyrup
+      - id: DrinkLaughinSyrupGlass
+      - id: CigaretteLaughter
+      - id: EdibleSoapLaughter
+    - id: SprayFlowerPin
+    - id: OffsetCaneClown
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: BoxFolderRed
+      - id: BoxFolderYellow
+    # Rainbow towels
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: TowelColorRed
+      - id: TowelColorYellow
+      - id: TowelColorPink
+      - id: TowelColorOrange
+      - id: TowelColorPurple
+      - id: TowelColorGreen
+      - id: TowelColorBlue
+    - id: BookJobEntertainment
+    # Clown stories
+    - !type:GroupSelector
+      children:
+      - id: BookSlothClownMMD
+      - id: BookSlothClownPranks
+      - id: BookSlothClownSSS
+
+- type: entityTable
+  id: MimeToolTable
+  table: !type:GroupSelector
+    children:
+    - id: DrinkNothingCan
+    - id: TrashMimanaPeel
+    - id: CrayonMime
+    - id: CrayonMimeBig
+    - id: MimeRing
+    - id: ButtonRedBig
+    - id: FoodBurgerMime
+    - id: FoodFrozenSnowconeMime
+    - id: FoodTartMime
+    - id: TowelColorMime
+    - !type:GroupSelector
+      children:
+      - id: CdDiskSilence
+      - id: VinylDiskSilence
+    - id: ToyFigurineMime
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: PlushieLizardJobMime
+      - id: PlushieCeteraiOrchiDeaMime
+    - id: FoodBreadBaguette
+    - id: ClothingMaskMime
+    - !type:GroupSelector
+      children:
+      - id: ClothingMaskSadMime
+      - id: ClothingMaskScaredMime
+    - id: ClothingHeadHatMimesoft
+    - id: ClothingHeadHatBeret
+    - id: ClothingHandsGlovesColorWhite
+    - id: ClothingBackpackMime
+    - !type:GroupSelector
+      children:
+      - id: ClothingUniformJumpsuitMime
+      - id: ClothingUniformJumpskirtMime
+    - id: HappyHonkMime
+    # Mimanas
+    - !type:GroupSelector
+      weight: 1.5
+      children:
+      - id: FoodMimana
+        amount: 3
+        weight: 2
+      - id: FoodBreadMimana
+    # Nothing
+    - !type:GroupSelector
+      weight: 1.5
+      children:
+      - id: DrinkNothing
+      - id: DrinkBottleOfNothingFull
+      - id: DrinkMimeosa
+      - id: DrinkSilencerGlass
+    - id: OffsetCaneMime
+    - !type:GroupSelector
+      weight: 0.4
+      children:
+      - id: BoxFolderBlack
+      - id: BoxFolderWhite
+    - id: BookJobEntertainment
+
+- type: entityTable
+  id: PsychologistToolTable
+  table: !type:GroupSelector
+    children:
+    - id: BoxFolderPinkPatientFiles
+    - id: OrganHumanBrainPlastic
+    - id: NewtonCradle
+    - id: TowelColorPsychologist
+    - id: ToyRubberDuck
+    - id: TennisBallStress
+    - id: PillCanisterPlacebo
+      amount: 2
+    - !type:AllSelector
+      children:
+      - id: DrinkTeapot
+      - id: DrinkTeacupEmpty
+        amount: 2
+    - id: MoodOrb
+    - id: PocketWatchHypnotist
+    - id: PlushieLizardJobPsychologist
+      weight: 0.5
+    - id: PenCap
+    - id: DrinkHotCoco
+    - id: BookRandomStory
+    - id: ClothingEyesGlasses
+    - !type:GroupSelector
+      children:
+      - id: ClothingUniformJumpsuitPsychologistPink
+      - id: ClothingUniformJumpsuitPsychologistBlack
+    - id: BoxFolderWhite
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentStatementHealth
+      - id: PrintedDocumentPrescriptionDrugAuthorization
+      - id: PrintedDocumentReportEmployeePerformance
+      - id: PrintedDocumentRequestEuthanasia
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobPsychologist
+      - id: BookMedicalReferenceBook
+
+- type: entityTable
+  id: VirologistToolTable
+  table: !type:GroupSelector
+    children:
+    - id: ToyMouseLab
+    - id: VialHarmlessSample
+    - id: PlushieMicrobe
+    - id: TowelColorVirologist
+    - id: ClothingHeadHatPlaguedoctor
+    - id: ClothingMaskPlagueReplica
+    - id: PlushieTheHolyCrusader
+      weight: 0.5
+    - id: PlushieLizardJobVirologist
+      weight: 0.5
+    - id: ClothingEyesHudViro
+    - id: BoxMouthSwab
+    - id: DiseaseSwab
+      amount: 2
+    - id: Vaccine
+    - id: BoxSyringe
+    - id: Dropper
+    - id: Beaker
+      amount: 2
+    - id: BoxSterileMask
+    - id: ClothingHandsGlovesNitrile
+    - id: ClothingOuterCoatLabViro
+    - !type:AllSelector
+      children:
+      - id: ClothingOuterBioVirology
+      - id: ClothingHeadHatHoodBioVirology
+    - id: MouseCube
+      amount: 2
+    - id: DiseaseDiagnoserFlatPack
+      weight: 0.4
+    - id: BoxFolderGreen
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentExperimentReport
+      - id: PrintedDocumentStatementHealth
+      - id: PrintedDocumentReportStudyObject
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobVirology
+      - id: BookMedicalReferenceBook
+      - id: BookChemicalCompendium
+
+- type: entityTable
+  id: RoboticistToolTable
+  table: !type:GroupSelector
+    children:
+    - !type:AllSelector
+      children:
+      - id: ClothingHeadHatCardborg
+      - id: ClothingOuterCardborg
+    - id: ToyAi
+    - id: ToyBorgFigurine
+    - !type:GroupSelector
+      children:
+      - id: ToyRipley
+      - id: ToyDurand
+      - id: ToyOdysseus
+    - id: PositronicBrainBurnt
+    - id: PlushieSynth
+    - id: PlushiePenguin
+    - id: TowelColorRoboticist
+    - !type:GroupSelector
+      children:
+      - id: CdDiskRobotics
+      - id: VinylDiskLaw2
+    - id: ClothingEyesHudDiagnostic
+    - id: ProximitySensor
+      amount: 2
+    - id: PowerCellMedium
+    - id: PowerCellHigh
+      weight: 0.6
+    - id: MMI
+      weight: 0.6
+    - id: CyborgEndoskeleton
+      weight: 0.5
+    - id: BorgModuleTool
+    - id: BorgModuleCable
+    - id: BorgModuleConstruction
+      weight: 0.6
+    - id: ToolboxMechanicalFilled
+    - id: VendingMachineRestockRobotics
+      weight: 0.5
+    - id: ClothingOuterCoatRobo
+    - id: ClothingOuterWinterRobo
+    - id: BoxFolderGrey
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentRequestModernization
+      - id: PrintedDocumentExperimentReport
+      - id: PrintedDocumentOrderRecognizingSentienceCreature
+      - id: PrintedDocumentReportStudyObject
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobRobotics
+      - id: BookJobSurgery
+      - id: BookAILawCompendium
+      - id: BookScientistsGuidebook
+
+- type: entityTable
+  id: ParamedicToolTable
+  table: !type:GroupSelector
+    children:
+    - id: Whistle
+    - !type:AllSelector
+      children:
+      - id: GlowstickRed
+        amount: 2
+      - id: GlowstickGreen
+        amount: 2
+    - id: DrinkIcedCoffeeCan
+    - id: DefibrillatorTraining
+    - id: LunchboxParamedic
+    - id: TowelColorParamedic
+    - id: ToyFigurineParamedic
+    - id: PlushieLizardJobParamedic
+      weight: 0.5
+    - id: Brutepack
+    - id: Ointment
+    - id: Gauze
+    - id: HandheldHealthAnalyzer
+    - id: EmergencyMedipen
+      amount: 2
+    - id: Flare
+      amount: 2
+    - id: BodyBagFolded
+    - id: EmergencyRollerBedSpawnFolded
+    - id: MedkitFilled
+      weight: 0.6
+    - id: ParamedHypo
+      weight: 0.5
+    - id: ClothingBeltMedicalEMTFilled
+      weight: 0.5
+    - id: ClothingHeadHatParamedicsoft
+    - id: ClothingOuterCoatParamedicWB
+    - id: ClothingOuterWinterPara
+    - !type:AllSelector
+      weight: 0.3
+      children:
+      - id: ClothingOuterHardsuitVoidParamed
+      - id: ClothingHeadHelmetVoidParamed
+    - id: OffsetCane
+      weight: 0.5
+    - id: BoxFolderWhite
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentDeathCertificate
+      - id: PrintedDocumentPermissionDisposeBody
+      - id: PrintedDocumentStatementHealth
+      - id: PrintedDocumentOrderMedicalIntervention
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookMedicalReferenceBook
+      - id: BookHowToSurvive
+
+- type: entityTable
+  id: ReporterToolTable
+  table: !type:GroupSelector
+    children:
+    - id: BoxFolderReporterNotebook
+    - id: CassetteTapeInterview
+    - id: ClothingHeadHatFedoraBrown
+    - id: SignNewsHandheld
+    - id: TowelColorReporter
+    - id: PaperNewspaperYesterday
+    - id: PlushieLizardJobReporter
+      weight: 0.5
+    - id: TapeRecorder
+    - id: CassetteTape
+      amount: 2
+    - id: MicrophoneInstrument
+    - id: SurveillanceWirelessCameraBodyEntertainment
+      weight: 0.5
+    - id: PaperBin10
+    - id: ClothingHeadHatFedoraGrey
+    - id: ClothingOuterCoatTrench
+    - !type:GroupSelector
+      children:
+      - id: ClothingUniformJumpsuitReporter
+      - id: ClothingUniformJumpskirtReporter
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderGrey
+      - id: BoxFolderBlack
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentReportStation
+      - id: PrintedDocumentRequestDocuments
+      - id: PrintedDocumentAppeal
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobMassMedia
+      - id: BookJobWriting
+
+- type: entityTable
+  id: RadioHostToolTable
+  table: !type:GroupSelector
+    children:
+    - id: VinylDiskGreen
+    - !type:AllSelector
+      children:
+      - id: GlowstickPurple
+      - id: GlowstickBlue
+      - id: GlowstickYellow
+    - id: DrinkMugDJ
+    - id: TowelColorRadioHost
+    - id: Megaphone
+    - id: DiscoBeachBall
+    - id: PlushieJvne
+      weight: 0.5
+    - id: MicrophoneInstrument
+    - id: ClothingMultipleHeadphones
+    - id: ClothingEyesGlassesSunglasses
+    - id: ClothingBeltStorageWaistbag
+    - id: CassetteTape
+      amount: 2
+    - id: ClothingHeadsetAltRadioHost
+      weight: 0.4
+    - id: BoxFolderBlack
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentReportStation
+      - id: PrintedDocumentAppeal
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobMassMedia
+      - id: BookJobRadio
+
+- type: entityTable
+  id: BoxerToolTable
+  table: !type:GroupSelector
+    children:
+    - id: DeskBellBoxingRing
+    - id: ClothingHeadBandRed
+    - id: TowelColorBoxer
+    - id: ClothingNeckBoxingLeagueMedal
+    - id: ToyFigurineBoxer
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: PlushieLizardJobBoxer
+      - id: PlushieWachtel
+    - !type:GroupSelector
+      weight: 2
+      children:
+      - id: ClothingHandsGlovesBoxingRed
+      - id: ClothingHandsGlovesBoxingBlue
+      - id: ClothingHandsGlovesBoxingGreen
+      - id: ClothingHandsGlovesBoxingYellow
+    - id: FoodSnackProteinbar
+      amount: 2
+    - id: FoodCondimentPacketProtein
+      amount: 2
+    - id: FoodSnackLollypopProtein
+      amount: 2
+    - !type:GroupSelector
+      children:
+      - id: DrinkFitnessShakerBlack
+      - id: DrinkFitnessShakerRed
+      - id: DrinkFitnessShakerBlue
+      - id: DrinkFitnessShakerGold
+      - id: DrinkFitnessShakerPink
+      - id: DrinkFitnessShakerNT
+      - id: DrinkFitnessShakerLarge
+    - id: BoxDrinkFitnessShaker
+      weight: 0.5
+    - id: FloorTileItemBoxing
+      amount: 4
+    - id: FloorTileItemGym
+      amount: 4
+    - !type:AllSelector
+      children:
+      - id: ClothingUniformEnvirosuitBoxing
+      - id: ClothingHeadEnvirohelmBoxing
+    - id: ClothingShoesColorRed
+    - id: BoxFolderRed
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentCertificate
+      - id: PrintedDocumentCertificateAdvancedTraining
+    # Guidebooks
+    - !type:GroupSelector
+      children:
+      - id: BookJobFitnessAndSports
+      - id: BookJobMartialArts
+
+- type: entityTable
+  id: ZookeeperToolTable
+  table: !type:GroupSelector
+    children:
+    - id: ClothingBagPet
+    - id: FoodTinMRE
+    - id: WhistleDog
+    - id: TowelColorZookeeper
+    - !type:GroupSelector
+      children:
+      - id: ClothingHeadHatAnimalCat
+      - id: ClothingHeadHatAnimalCatBrown
+      - id: ClothingHeadHatAnimalCatBlack
+    - !type:GroupSelector
+      weight: 1.5
+      children:
+      - id: PlushiePenguin
+      - id: PlushieSnake
+      - id: PlushieCarp
+      - id: PlushieHampter
+      - id: PlushieLizardJobZookeeper
+        weight: 0.5
+    - id: Binoculars
+    - id: VinylDiskMonkeyRiot
+    - id: ClothingMaskMuzzle
+    - id: PetCarrierCompact
+    - id: PetCarrierGolden
+      weight: 0.3
+    - id: PetCarrier
+    - id: MonkeyCube
+      amount: 2
+    - id: MonkeyCubeBox
+      weight: 0.4
+    - id: FoodBanana
+      amount: 3
+    - !type:AllSelector
+      children:
+      - id: ClothingHeadSafari
+      - id: ClothingUniformJumpsuitSafari
+    - id: ClothingHandsGlovesLeather
+    - id: BoxMousetrap
+    - id: ClothingHeadHatAnimalMonkey
+    - id: TennisBall
+    - id: BoxFolderGreen
+    # Clipboards
+    - !type:GroupSelector
+      children:
+      - id: BoxFolderClipboard
+      - id: BoxFolderPlasticClipboard
+    # Printer forms
+    - !type:GroupSelector
+      children:
+      - id: PrintedDocumentOrderRecognizingSentienceCreature
+      - id: PrintedDocumentReportStudyObject
+    - id: BookJobZookeeping
+    # Animal stories
+    - !type:GroupSelector
+      children:
+      - id: BookIanAntarctica
+      - id: BookIanArctic
+      - id: BookIanCity
+      - id: BookIanDesert
+      - id: BookIanLostWolfPup
+      - id: BookIanMountain
+      - id: BookIanOcean
+      - id: BookIanRanch
+      - id: BookPossum
 
 # endregion Tables
 
@@ -420,6 +1208,215 @@
     table: !type:NestedSelector
       tableId: BartenderToolTable
 
+- type: entity
+  parent: MarkerBase
+  id: RandomLibrarianTool
+  name: random tool
+  suffix: Librarian
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Fun/Plushies/lamp.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: LibrarianToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomClownTool
+  name: random tool
+  suffix: Clown
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Fun/bikehorn.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: ClownToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomMimeTool
+  name: random tool
+  suffix: Mime
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Fun/crayons.rsi
+        state: mime
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: MimeToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomPsychologistTool
+  name: random tool
+  suffix: Psychologist
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Fun/newton_cradle.rsi
+        state: icon-off
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: PsychologistToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomVirologistTool
+  name: random tool
+  suffix: Virologist
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Clothing/Mask/plaguedoctormask.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: VirologistToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomRoboticistTool
+  name: random tool
+  suffix: Roboticist
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Fun/AI.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RoboticistToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomParamedicTool
+  name: random tool
+  suffix: Paramedic
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Specific/Medical/defibsmall.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: ParamedicToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomReporterTool
+  name: random tool
+  suffix: Reporter
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Structures/Wallmounts/signs.rsi
+        state: news
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: ReporterToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomRadioHostTool
+  name: random tool
+  suffix: Radio Host
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Goobstation/Objects/Tools/megaphones/generic.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RadioHostToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomBoxerTool
+  name: random tool
+  suffix: Boxer
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Clothing/Hands/Gloves/Boxing/boxingred.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: BoxerToolTable
+
+- type: entity
+  parent: MarkerBase
+  id: RandomZookeeperTool
+  name: random tool
+  suffix: Zookeeper
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Storage/petcarrier.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: ZookeeperToolTable
+
 # endregion Tools
 
 # region Objects
@@ -517,21 +1514,14 @@
     - id: FoodFrozenSnowconeClown
     - id: FoodFrozenSnowconeMime
 
+# Shared by all filled freezers. Has to fit into wall freezers, which use grid storage (30 cells), not entity storage.
+# The largest possible roll fills the grid completely, so check the sizes before adding anything here.
 - type: entityTable
   id: FillFreezer
   table: !type:AllSelector
     children:
     - !type:NestedSelector
-      tableId: MeatTable
-    - !type:NestedSelector
-      tableId: MeatTable
-    - !type:GroupSelector
-      children:
-      - id: FoodMeatSynth
-        amount: 2
-      - !type:NestedSelector
-        tableId: MeatTable
-      prob: 0.25
+      tableId: MeatTable # up to 16 cells
     - !type:GroupSelector
       children:
       - id: DrinkIceGlass
@@ -540,6 +1530,9 @@
       prob: 0.65
     - !type:GroupSelector
       children:
+      - id: FoodMeatSynth
+        amount: 2
+        weight: 2
       - id: DrinkIcedTeaCan
         amount: 2
       - id: DrinkFrostOilGlass
@@ -547,7 +1540,7 @@
       - id: FoodCondimentPacketColdsauce
         amount: 2
       - id: DrinkIcedTeaJug
-      prob: 0.25
+      prob: 0.375
     - !type:NestedSelector
       tableId: RandomFrozenSnackTable
       prob: 0.80

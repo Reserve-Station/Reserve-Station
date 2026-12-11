@@ -1,0 +1,10 @@
+- type: entity
+  parent: AirlockHatchInteQGlass
+  id: AirlockHatchInteQGlassVanguardLeaderLocked
+  suffix: InteQ, Vanguard Leader, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsInteQVanguardLeader ]
+
+# Объединённое правительство Земли

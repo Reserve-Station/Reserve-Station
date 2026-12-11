@@ -11,3 +11,18 @@
 
 - type: Tag
   id: Disposal  # For mapping editor
+
+- type: Tag
+  id: CondimentBottle  # Chef belt whitelist
+
+- type: Tag
+  id: Towel  # Janitor belt whitelist
+
+- type: Tag
+  id: CassettePlayer  # Janitor belt whitelist
+
+- type: Tag
+  id: VeteranSecurityMantle
+
+- type: Tag
+  id: SecurityBodycam

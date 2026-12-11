@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "license": "CC-BY-SA-3.0",
+  "license": "CC-BY-NC-SA-4.0",
   "copyright": "Created for surreal Halloween content.",
   "size": {
     "x": 32,
@@ -37,7 +37,8 @@
       "name": "mob-dead"
     },
     {
-      "name": "seed"
+      "name": "seed",
+      "_comment": "CC-BY-SA-4.0: made based on the default seed packet from Objects/Specific/Hydroponics/pumpkin.rsi."
     },
     {
       "name": "stage-1"

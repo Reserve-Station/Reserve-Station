@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Service
+
+- type: guideEntry
+  id: Entertainment
+  name: guide-entry-entertainment
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Entertainment.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: MassMedia
+  name: guide-entry-mass-media
+  text: "/ServerInfo/_Reserve/Guidebook/Service/MassMedia.xml"
+
+- type: guideEntry
+  id: FitnessAndSports
+  name: guide-entry-fitness-and-sports
+  text: "/ServerInfo/_Reserve/Guidebook/Service/FitnessAndSports.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Zookeeping
+  name: guide-entry-zookeeping
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Zookeeping.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Games
+  name: guide-entry-games
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Games.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Passenger
+  name: guide-entry-passenger
+  text: "/ServerInfo/_Reserve/Guidebook/Service/Passenger.xml"
+
+# Medical
+
+- type: guideEntry
+  id: Psychologist
+  name: guide-entry-psychologist
+  text: "/ServerInfo/_Reserve/Guidebook/Medical/Psychologist.xml"
+  children:
+  - Mood
+
+- type: guideEntry
+  id: Mood
+  name: guide-entry-mood
+  text: "/ServerInfo/_Reserve/Guidebook/Medical/Mood.xml"
+
+# Science
+
+- type: guideEntry
+  id: StationAI
+  name: guide-entry-station-ai
+  text: "/ServerInfo/_Reserve/Guidebook/Science/StationAI.xml"
+
+- type: guideEntry
+  id: Modsuits
+  name: guide-entry-modsuits
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Modsuits.xml"
+
+- type: guideEntry
+  id: Cybernetics
+  name: guide-entry-cybernetics
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Cybernetics.xml"
+
+- type: guideEntry
+  id: Bots
+  name: guide-entry-bots
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Bots.xml"
+
+- type: guideEntry
+  id: Mechs
+  name: guide-entry-mechs
+  text: "/ServerInfo/_Reserve/Guidebook/Science/Mechs.xml"
+
+- type: guideEntry
+  id: IPCRepair
+  name: guide-entry-ipc-repair
+  text: "/ServerInfo/_Reserve/Guidebook/Science/IPCRepair.xml"

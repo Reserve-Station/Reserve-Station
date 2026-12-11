@@ -1,7 +1,7 @@
 - type: breed
   parent: BaseMutation
   id: RedMutation
-  breedName: red slime
+  breedName: xenobio-breed-red # Reserve edit: localization-fix
   producedExtract: RedSlimeExtract
   components:
   - type: Slime
@@ -16,7 +16,7 @@
 - type: breed
   parent: BaseMutation
   id: GreenMutation
-  breedName: green slime
+  breedName: xenobio-breed-green # Reserve edit: localization-fix
   producedExtract: GreenSlimeExtract
   components:
   - type: Slime
@@ -31,7 +31,7 @@
 - type: breed
   parent: BaseMutation
   id: PinkMutation
-  breedName: pink slime
+  breedName: xenobio-breed-pink # Reserve edit: localization-fix
   producedExtract: PinkSlimeExtract
   components:
   - type: Slime
@@ -46,7 +46,7 @@
 - type: breed
   parent: BaseMutation
   id: GoldMutation
-  breedName: gold slime
+  breedName: xenobio-breed-gold # Reserve edit: localization-fix
   producedExtract: GoldSlimeExtract
   components:
   - type: Slime

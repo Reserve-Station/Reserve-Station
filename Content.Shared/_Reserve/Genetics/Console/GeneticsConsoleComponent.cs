@@ -1,6 +1,6 @@
 ﻿
 using Content.Shared.Damage;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Materials;
 using Content.Shared._Reserve.Genetics.Mutations;
 using Robust.Shared.Audio;

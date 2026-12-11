@@ -26,7 +26,7 @@ using Content.Shared.Actions.Events;
 using Content.Shared.Antag;
 using Content.Shared.Chat;
 using Content.Shared.Eye;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Jaunt;
 using Content.Shared.Mind;

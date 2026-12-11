@@ -2,7 +2,7 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Medical;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.Atmos.Events;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;

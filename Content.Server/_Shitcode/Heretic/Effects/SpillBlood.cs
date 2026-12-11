@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._Reserve.Heretic.EntityEffects;
 using Content.Shared.Body.Components;

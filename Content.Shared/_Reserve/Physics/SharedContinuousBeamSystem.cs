@@ -53,7 +53,6 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
         Entity<ReserveContinuousBeamGunComponent> gunEnt = (uid, gun);
         if (!ValidateGun(player, gunEnt))
             return;
-)
 
         var len = pos.Position.Length();
         if (!float.IsFinite(len))

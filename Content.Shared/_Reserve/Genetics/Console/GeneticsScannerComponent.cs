@@ -1,5 +1,5 @@
 ﻿
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.DeviceLinking;
 using Robust.Shared.Audio;
 using System.Numerics;

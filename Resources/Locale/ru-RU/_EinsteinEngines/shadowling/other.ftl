@@ -25,9 +25,9 @@ reagent-effect-guidebook-heal-sling =
        *[other] исцелить любого
     } тенеморфа и его рабов
 
-marking-LesserShadowlingEyes = Глаза низшего тенеморфа
-marking-AbominationHorns = Рога чудовища
-marking-AbominationTorso = Туловище чудовища
+marking-LesserShadowlingEyes = Тень - глаза (низшего тенеморфа)
+marking-AbominationHorns = Тенеморф - рога (чудовища)
+marking-AbominationTorso = Тенеморф - тело (чудовища)
 
 admin-verb-make-shadowling = Превратить цель в тенеморфа.
 admin-verb-text-make-shadowling = Сделать тенеморфом

@@ -15,6 +15,7 @@
   - MedicalPatches # Fix for Medicine Patches
   - Virology # Goobstation
   - Genetics # Reserve: genetics guidebook
+  - Psychologist # Reserve
 
 - type: guideEntry
   id: MedicalDoctor

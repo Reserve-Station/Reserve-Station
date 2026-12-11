@@ -1,0 +1,5 @@
+- type: localizedDataset
+  id: NamesKobold
+  values:
+    prefix: names-kobold-dataset-
+    count: 100

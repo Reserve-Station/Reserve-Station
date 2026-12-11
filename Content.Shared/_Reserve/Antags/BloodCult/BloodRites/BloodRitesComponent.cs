@@ -1,5 +1,5 @@
 // Based on wwdpublic (White Dream) Blood Cult
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;

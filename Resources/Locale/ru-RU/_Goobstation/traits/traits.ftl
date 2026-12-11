@@ -10,7 +10,7 @@ trait-bogan-desc = Вы научились этому у мифического 
 poor-vision-trait-examined = [color=lightblue]{ CAPITALIZE(POSS-ADJ($target)) } глаза расфокусированы. Не похоже, что { SUBJECT($target) } хорошо видит вас без очков...[/color]
 
 trait-maoist-accent-name = Маоистский акцент
-trait-maoist-accent-desc = ЩЩитк00р до//жен быть уничт00жеN. Смерть КККоманд0ванNю.
+trait-maoist-accent-desc = ЩЩитк00р до//жён быть уничт00жеN. Смерть КККоманд0ванNю.
 
 trait-medieval-accent-name = Средневековый акцент
 trait-medieval-accent-desc = Внемли! Твоё манер говорення, эка дюжая!

@@ -5,6 +5,7 @@ ent-SurveillanceWirelessCameraBodyEntertainment = камера NOPRO
     .desc = Камера, крепящаяся на теле. Оно наблюдает за тобой.
 ent-WhiteRobes = одеяния избранного
     .desc = Такие белые одеяния носят только лучшие сотрудники отдела специальных операций NanoTrasen.
+    .suffix = Избранный
 ent-ClothingOuterSuitHotDog = костюм хот-дога
     .desc = Горячая штучка!
 ent-ClothingOuterSuitPickle = костюм огурчика

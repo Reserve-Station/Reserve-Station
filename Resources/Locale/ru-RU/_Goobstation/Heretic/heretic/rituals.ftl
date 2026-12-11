@@ -1,7 +1,7 @@
 heretic-ritual-none = Нет
 heretic-ritual-unknown = Неизвестный ритуал
 heretic-ritual-switch = Выбран ритуал: { $name }
-heretic-ritual-success = Ритуал прошел успешно
+heretic-ritual-success = Ритуал прошёл успешно
 heretic-ritual-fail-items = Ритуал не удался. Требуемые элементы: { $itemlist }
 heretic-ritual-norituals = Вы не знаете ни одного ритуала!
 heretic-ritual-noritual = Ритуал не выбран!
@@ -9,7 +9,7 @@ heretic-ritual-noritual = Ритуал не выбран!
 heretic-ritual-knowledge-items = Требуемые предметы для ритуала знания: { $itemlist }
 
 heretic-ritual-basic-sacrifice = Сердцебиение Мансуса
-heretic-ritual-basic-sacrifice-desc = Принесите одну из целей в критическом или худшем состоянии, чтобы принести ее в жертву Мансусу, при этом вы получите одно очко знаний. Главы дают два очка.
+heretic-ritual-basic-sacrifice-desc = Принесите одну из целей в критическом или худшем состоянии, чтобы принести её в жертву Мансусу, при этом вы получите одно очко знаний. Главы дают два очка.
 heretic-ritual-basic-focus = Янтарный фокус
 heretic-ritual-basic-focus-desc = Преобразуйте осколок стекла и пару глаз в Янтарный фокус. Небольшое ожерелье, позволяющее произносить сложные заклинания без необходимости держать в руке кодекс.
 heretic-ritual-basic-heart = Беспокойное сердцебиение
@@ -29,7 +29,7 @@ heretic-ritual-basic-owls = Праздник сов
 heretic-ritual-basic-owls-desc =
     Под мягким сиянием неразумия скрывается зверь, крадущийся в ночи. Я выведу его на свет и позволю ему предстать передо мной. Он будет наслаждаться моими ощущениями и оставит после себя знания.
 
-    Позволяет вам пройти ритуал, который дает вам 5 очков знаний, но не дает возможности совершить вознесение. Это можно сделать только один раз и отменить его нельзя.
+    Позволяет вам пройти ритуал, который даёт вам 5 очков знаний, но не даёт возможности совершить вознесение. Это можно сделать только один раз и отменить его нельзя.
 heretic-ritual-basic-phylactery = Филактерия проклятия
 heretic-ritual-basic-phylactery-desc =
     Настойка, скрученная в форму кровососущей твари.
@@ -65,7 +65,7 @@ heretic-ritual-side-ghoul = Ритуал разрушения
 heretic-ritual-side-armor = Ритуал оружейника
 heretic-ritual-side-water = Ритуал священника
 heretic-ritual-side-knife = Нож для резьбы
-heretic-ritual-side-crucible = Размозженный тигель
+heretic-ritual-side-crucible = Размозжённый тигель
 heretic-ritual-side-coin = Жуткая монета
 
 ## ash path
@@ -86,7 +86,7 @@ heretic-ritual-flesh-ascend = Последний гимн священника
 ## void path
 
 heretic-ritual-void-blade = Мерцание зимы
-heretic-ritual-void-ascend = Вальс в конце времен
+heretic-ritual-void-ascend = Вальс в конце времён
 
 heretic-ritual-fail-cannot-ascend-objectives = Вы должны выполнить свои цели для вознесения.
 

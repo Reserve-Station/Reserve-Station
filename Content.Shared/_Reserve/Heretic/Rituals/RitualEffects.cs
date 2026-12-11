@@ -6,7 +6,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 using Content.Shared.EntityConditions;
 using Content.Shared.EntityEffects;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Polymorph;
 using Content.Shared.Store;
 using Content.Shared.Tag;

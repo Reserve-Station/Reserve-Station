@@ -1,7 +1,7 @@
 heretic-ability-fail = Не удалось кастовать
 heretic-ability-fail-magicitem = Вы не можете кастовать это заклинание без фокуса!
 heretic-ability-fail-notarget = Не удалось найти подходящую цель!
-heretic-ability-fail-lowhealth = Это заклинание наносит { $damage } урона, и если вы его произнесете, то окажетесь в критическом состоянии!
+heretic-ability-fail-lowhealth = Это заклинание наносит { $damage } урона, и если вы его произнесёте, то окажетесь в критическом состоянии!
 heretic-magicitem-examine = [color=yellow]Позволяет использовать продвинутые заклинания, находясь в руках или снаряжении[/color].
 heretic-ability-fail-tile-not-rusted = Выбранное покрытие должно быть ржавым, чтобы использовать эту способность!
 heretic-ability-fail-tile-underneath-not-rusted = Плитка, на которой вы стоите, должна быть ржавой, чтобы использовать эту способность!

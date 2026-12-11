@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.GameTicking.Rules;
 using Content.Server._Reserve.Heretic.Components;
 using Content.Server._Reserve.Heretic.Components.PathSpecific;
@@ -14,6 +14,7 @@ using Content.Shared._Reserve.Heretic.Systems.Side;
 
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitcode.Heretic.Systems;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Heretic.EntitySystems;
 

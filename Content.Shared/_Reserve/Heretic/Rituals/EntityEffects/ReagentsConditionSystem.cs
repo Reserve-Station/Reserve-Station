@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityConditions;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 
 namespace Content.Shared._Reserve.Heretic.Rituals.EntityEffects;

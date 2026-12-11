@@ -69,7 +69,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
             Tree.SetSelectedIndex(index);
         }
         else
+        {
+            // Reserve edit start: Guidebook - hidden entries - keep page state bound to the page actually shown
+            SaveCurrentPageState();
+            Tree.SetSelectedIndex(null); // so the previous page can be reselected from the tree
+            _currentGuideEntry = entry;
+            // Reserve edit end: Guidebook - hidden entries
             ShowGuide(entry);
+        }
     }
 
     // Reserve edit start: guide-book #320
@@ -558,6 +565,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
 
         var rulesProto = UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry();
         if (entry.RuleEntry && entry.Id != rulesProto.Id)
+            return null;
+
+        if (entry.Hidden) // Reserve edit: Guidebook - hidden entries
             return null;
 
         var item = Tree.AddItem(parent);

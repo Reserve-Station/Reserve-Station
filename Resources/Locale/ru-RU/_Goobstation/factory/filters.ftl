@@ -5,7 +5,7 @@ combined-filter-examine = Этот фильтр устанавливается �
 pressure-filter-examine = Этот фильтр установлен на значение между [color=green]{ $min }[/color] кПа и [color=green]{ $max }[/color] кПа.
 label-filter-window-title = Редактировать фильтр меток
 label-filter-placeholder = метка для сравнения
-name-filter-window-title = Редактировать фильтр имен
+name-filter-window-title = Редактировать фильтр имён
 name-filter-mode-Contain = Содержит
 name-filter-mode-Start = Начинается с
 name-filter-mode-End = Заканчивается на

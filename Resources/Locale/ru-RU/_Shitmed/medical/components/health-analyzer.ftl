@@ -13,9 +13,9 @@ condition-body-bleeding = - У { $entity } кровотечение.
 condition-body-low-blood = • У { $entity } [color=red]опасно низкий[/color] уровень крови.
 
 condition-organ-damage-Normal = • { $organ } в порядке.
-condition-organ-damage-Damaged = • { $organ } поврежден.
+condition-organ-damage-Damaged = • { $organ } повреждён.
 condition-organ-damage-Destroyed = • { $organ } разрушен...
-condition-organ-rotting = • { $organ } гниет!
+condition-organ-rotting = • { $organ } гниёт!
 condition-none = • Никаких условий не обнаружено.
 
 group-organ-status = { $organ } работоспособен на { $capacity }%

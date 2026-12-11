@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Nutrition.EntitySystems;
 using Content.Shared._Reserve.Weapons.Bombs.Components;

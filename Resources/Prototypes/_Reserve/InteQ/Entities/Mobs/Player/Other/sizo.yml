@@ -1,0 +1,63 @@
+- type: entity
+  parent: MobHuman
+  abstract: true
+  id: MobHumanInteQSizoBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: AntagImmune
+  - type: NpcFactionMember
+    factions: [ InteQ ]
+  - type: InteQLanguage
+  - type: AutoImplant
+    implants: [ DeathRattleImplantInteQ ]
+  - type: GlobalAntagonist
+    antagonistPrototype: globalAntagonistInteQ
+
+- type: entity
+  parent: MobHumanInteQSizoBase
+  id: MobHumanInteQSizoLeader
+  name: InteQ Vanguard leader
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments: [ InteQVanguardLeaderNamesPrefix, NamesMilitaryLast ]
+    nameFormat: name-format-standard
+  - type: Loadout
+    prototypes: [ InteQVanguardLeaderSizoGear ]
+
+- type: entity
+  parent: MobHumanInteQSizoBase
+  id: MobHumanInteQSizoSoldier
+  name: InteQ Vanguard soldier
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments: [ InteQVanguardNamesPrefix, NamesMilitaryLast ]
+    nameFormat: name-format-standard
+  - type: Loadout
+    prototypes: [ InteQVanguardSoldierSizoGear ]
+
+- type: entity
+  parent: MobHumanInteQSizoBase
+  id: MobHumanInteQSizoMedic
+  name: InteQ Vanguard medic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments: [ InteQVanguardNamesPrefix, NamesMilitaryLast ]
+    nameFormat: name-format-standard
+  - type: Loadout
+    prototypes: [ InteQVanguardMedicSizoGear ]
+
+- type: entity
+  parent: MobHumanInteQSizoBase
+  id: MobHumanInteQSizoOperative
+  name: InteQ Vanguard operative
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomMetadata
+    nameSegments: [ InteQVanguardNamesPrefix, NamesMilitaryLast ]
+    nameFormat: name-format-standard
+  - type: Loadout
+    prototypes: [ InteQVanguardOperativeSizoGear ]
