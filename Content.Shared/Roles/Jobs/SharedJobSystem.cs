@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Shared.Players;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles.Components;
+using Content.Shared.StatusIcon;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -56,6 +57,27 @@ public abstract partial class SharedJobSystem : EntitySystem
         DebugTools.Assert(_prototypes.HasIndex<PlayTimeTrackerPrototype>(trackerProto));
         return _inverseTrackerLookup[trackerProto];
     }
+
+    // Reserve start: Job icon reverse lookup (#39769)
+    /// <summary>
+    /// Tries to get the first job prototype using the given job icon.
+    /// </summary>
+    public bool TryGetJobFromIcon(ProtoId<JobIconPrototype> jobIcon, [NotNullWhen(true)] out JobPrototype? jobPrototype)
+    {
+        jobPrototype = null;
+
+        foreach (var prototype in _prototypes.EnumeratePrototypes<JobPrototype>())
+        {
+            if (prototype.Icon != jobIcon)
+                continue;
+
+            jobPrototype = prototype;
+            return true;
+        }
+
+        return false;
+    }
+    // Reserve end
 
     /// <summary>
     /// Tries to get the first corresponding department for this job prototype.

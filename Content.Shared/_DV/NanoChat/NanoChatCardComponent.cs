@@ -7,7 +7,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._DV.NanoChat;
 
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedNanoChatSystem))]
-[AutoGenerateComponentPause, AutoGenerateComponentState]
+[AutoGenerateComponentPause, AutoGenerateComponentState(true)] // Reserve: raiseAfterAutoHandleState for Agent ID UI
 public sealed partial class NanoChatCardComponent : Component
 {
     /// <summary>

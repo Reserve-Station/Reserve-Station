@@ -27,6 +27,7 @@ public abstract class SharedIdCardSystem : EntitySystem
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
     [Dependency] private readonly MetaDataSystem _metaSystem = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly SharedAgentIdCardSystem _agentIdCard = default!; // Reserve: Agent ID UI (#39769)
 
     // CCVar.
     private int _maxNameLength;
@@ -37,6 +38,7 @@ public abstract class SharedIdCardSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<IdCardComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<IdCardComponent, AfterAutoHandleStateEvent>(OnHandleState); // Reserve: Agent ID UI (#39769)
         SubscribeLocalEvent<TryGetIdentityShortInfoEvent>(OnTryGetIdentityShortInfo);
         SubscribeLocalEvent<EntityRenamedEvent>(OnRename);
 
@@ -61,6 +63,13 @@ public abstract class SharedIdCardSystem : EntitySystem
     {
         UpdateEntityName(uid, id);
     }
+
+    // Reserve start: Refresh open Agent ID UI on state change (#39769)
+    private void OnHandleState(Entity<IdCardComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        _agentIdCard.UpdateUi(ent);
+    }
+    // Reserve end
 
     private void OnTryGetIdentityShortInfo(TryGetIdentityShortInfoEvent ev)
     {
@@ -152,7 +161,7 @@ public abstract class SharedIdCardSystem : EntitySystem
         }
 
         if (id.LocalizedJobTitle == jobTitle)
-            return true;
+            return false; // Reserve: Agent ID UI (#39769)
         id.LocalizedJobTitle = jobTitle;
         Dirty(uid, id);
         UpdateEntityName(uid, id);
@@ -174,7 +183,7 @@ public abstract class SharedIdCardSystem : EntitySystem
 
         if (id.JobIcon == jobIcon.ID)
         {
-            return true;
+            return false; // Reserve: Agent ID UI (#39769)
         }
 
         id.JobIcon = jobIcon.ID;
@@ -246,7 +255,7 @@ public abstract class SharedIdCardSystem : EntitySystem
         }
 
         if (id.FullName == fullName)
-            return true;
+            return false; // Reserve: Agent ID UI (#39769)
         id.FullName = fullName;
         Dirty(uid, id);
         UpdateEntityName(uid, id);

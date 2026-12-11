@@ -41,6 +41,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
 using Content.Client._White.ItemSlotRenderer;
+using Content.Client._Reserve.PipelineMetrics;
 
 namespace Content.Client.Entry
 {
@@ -79,6 +80,7 @@ namespace Content.Client.Entry
         [Dependency] private readonly TitleWindowManager _titleWindowManager = default!;
         [Dependency] private readonly IEntitySystemManager _entitySystemManager = default!;
         [Dependency] private readonly ClientsidePlaytimeTrackingManager _clientsidePlaytimeManager = default!;
+        [Dependency] private readonly PipelineMetricsClientManager _pipelineMetrics = default!; // Reserve edit: pipeline metrics
 
         public override void PreInit()
         {
@@ -177,6 +179,7 @@ namespace Content.Client.Entry
             _userInterfaceManager.SetActiveTheme(_configManager.GetCVar(CVars.InterfaceTheme));
             _documentParsingManager.Initialize();
             _titleWindowManager.Initialize();
+            _pipelineMetrics.Initialize(); // Reserve edit: pipeline metrics init
 
             _baseClient.RunLevelChanged += (_, args) =>
             {
@@ -232,6 +235,7 @@ namespace Content.Client.Entry
             if (level == ModUpdateLevel.FramePreEngine)
             {
                 _debugMonitorManager.FrameUpdate();
+                _pipelineMetrics.FrameUpdate(frameEventArgs.DeltaSeconds); // Reserve edit: pipeline metrics update
             }
 
             if (level == ModUpdateLevel.PreEngine)
@@ -242,6 +246,12 @@ namespace Content.Client.Entry
                     updateSystem.RunUpdates();
                 }
             }
+        }
+
+        public override void Shutdown()
+        {
+            _pipelineMetrics.Shutdown();
+            base.Shutdown();
         }
     }
 }

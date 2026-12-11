@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Access.Components; // Reserve: Agent ID UI (#39769)
+using Content.Shared.Roles.Jobs; // Reserve: Agent ID UI (#39769)
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -8,7 +10,56 @@ namespace Content.Shared.Access.Systems
 {
     public abstract class SharedAgentIdCardSystem : EntitySystem
     {
-        // Just for friending for now
+        // Reserve start: Agent ID UI prediction (#39769)
+        [Dependency] private readonly SharedIdCardSystem _card = default!;
+        [Dependency] private readonly SharedJobSystem _job = default!;
+        [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
+
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardNameChangedMessage>(OnNameChanged);
+            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardJobChangedMessage>(OnJobChanged);
+            SubscribeLocalEvent<AgentIDCardComponent, AgentIDCardJobIconChangedMessage>(OnJobIconChanged);
+        }
+
+        private void OnNameChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNameChangedMessage args)
+        {
+            if (!_card.TryChangeFullName(ent, args.Name))
+                return;
+
+            UpdateUi(ent);
+        }
+
+        private void OnJobChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardJobChangedMessage args)
+        {
+            if (!_card.TryChangeJobTitle(ent, args.Job))
+                return;
+
+            UpdateUi(ent);
+        }
+
+        private void OnJobIconChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardJobIconChangedMessage args)
+        {
+            if (!ProtoMan.Resolve(args.JobIconId, out var jobIcon) ||
+                !_card.TryChangeJobIcon(ent, jobIcon))
+                return;
+
+            if (_job.TryGetJobFromIcon(jobIcon.ID, out var job))
+                _card.TryChangeJobDepartment(ent, job);
+
+            UpdateUi(ent);
+        }
+
+        /// <summary>
+        /// Update the agent id UI with new component info.
+        /// </summary>
+        public virtual void UpdateUi(EntityUid entity)
+        {
+            // Overridden on client
+        }
+        // Reserve end
     }
 
     /// <summary>
@@ -21,25 +72,7 @@ namespace Content.Shared.Access.Systems
         Key,
     }
 
-    /// <summary>
-    /// Represents an <see cref="AgentIDCardComponent"/> state that can be sent to the client
-    /// </summary>
-    [Serializable, NetSerializable]
-    public sealed class AgentIDCardBoundUserInterfaceState : BoundUserInterfaceState
-    {
-        public string CurrentName { get; }
-        public string CurrentJob { get; }
-        public string CurrentJobIconId { get; }
-        public uint? CurrentNumber { get; } // DeltaV
-
-        public AgentIDCardBoundUserInterfaceState(string currentName, string currentJob, string currentJobIconId, uint? currentNumber = null) // DeltaV - Added currentNumber
-        {
-            CurrentName = currentName;
-            CurrentJob = currentJob;
-            CurrentJobIconId = currentJobIconId;
-            CurrentNumber = currentNumber; // DeltaV
-        }
-    }
+    // Reserve: AgentIDCardBoundUserInterfaceState removed in favor of component state (#39769)
 
     // DeltaV - Add number change message
     [Serializable, NetSerializable]
