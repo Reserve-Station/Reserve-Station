@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using Content.Client.Humanoid;
+using Content.Client._Reserve.Lobby.UI;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
 using Content.Client.Message;
@@ -179,8 +180,7 @@ namespace Content.Client.Lobby.UI
 
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
-            NameRandomize.OnPressed += args => RandomizeName();
-            RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
+            RandomizeUnlockedButton.OnPressed += _ => { RandomizeProfile(); }; // Reserve: randomizer locks
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
 
             #endregion Name
@@ -1840,20 +1840,19 @@ namespace Content.Client.Lobby.UI
             SpriteView.OverrideDirection = (Direction) ((int) direction % 4 * 2);
         }
 
-        private void RandomizeEverything()
+        // Reserve start: selective randomization
+        /// <summary>
+        /// Randomize values selectively while respecting locked values.
+        /// </summary>
+        private void RandomizeProfile()
         {
-            Profile = HumanoidCharacterProfile.Random();
+            Profile = Profile == null
+                ? HumanoidCharacterProfile.Random()
+                : HumanoidCharacterProfile.Random(RandomizeLockButton.RandomizeCfg, Profile);
             SetProfile(Profile, CharacterSlot);
             SetDirty();
         }
-
-        private void RandomizeName()
-        {
-            if (Profile == null) return;
-            var name = HumanoidCharacterProfile.GetName(Profile.Species, Profile.Gender);
-            SetName(name);
-            UpdateNameEdit();
-        }
+        // Reserve end
 
         private async void ExportImage()
         {

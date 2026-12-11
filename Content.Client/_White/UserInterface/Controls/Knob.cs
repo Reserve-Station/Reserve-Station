@@ -43,9 +43,9 @@ public sealed class Knob : Range
     {
         base.Draw(handle);
 
-        var center = Position + new Vector2(Width / 2, Height / 2);
+        var center = new Vector2(PixelWidth / 2f, PixelHeight / 2f); // Reserve: fix knob centering
 
-        var radius = MathF.Min(Width, Height) / 2;
+        var radius = MathF.Min(PixelWidth, PixelHeight) / 2f; // Reserve: use pixel size
 
         const int segments = 8;
 

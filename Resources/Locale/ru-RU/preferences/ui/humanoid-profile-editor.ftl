@@ -1,3 +1,16 @@
+humanoid-profile-editor-randomize = Случайный выбор
+humanoid-profile-editor-randomize-unlocked-button = Рандомизировать
+humanoid-profile-editor-randomize-name-button = Имя
+humanoid-profile-editor-randomize-species-button = Раса
+humanoid-profile-editor-randomize-age-button = Возраст
+humanoid-profile-editor-randomize-sex-button = Пол
+humanoid-profile-editor-randomize-skin-button = Цвет кожи
+humanoid-profile-editor-randomize-eye-button = Цвет глаз
+humanoid-profile-editor-randomize-hair-button = Причёска
+humanoid-profile-editor-randomize-facial-hair-button = Борода
+humanoid-profile-editor-randomize-markings-button = Внешность
+humanoid-profile-editor-randomize-size-button = Размер
+humanoid-profile-editor-randomizer-lock-tooltip = Не позволяет значению измениться при случайной генерации
 humanoid-profile-editor-randomize-everything-button = Случайный персонаж
 humanoid-profile-editor-name-label = Имя:
 humanoid-profile-editor-name-random-button = Сгенерировать

@@ -25,6 +25,19 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+humanoid-profile-editor-randomize = Randomize
+humanoid-profile-editor-randomize-unlocked-button = Randomize unlocked
+humanoid-profile-editor-randomize-name-button = Name
+humanoid-profile-editor-randomize-species-button = Species
+humanoid-profile-editor-randomize-age-button = Age
+humanoid-profile-editor-randomize-sex-button = Sex
+humanoid-profile-editor-randomize-skin-button = Skin color
+humanoid-profile-editor-randomize-eye-button = Eye color
+humanoid-profile-editor-randomize-hair-button = Hair
+humanoid-profile-editor-randomize-facial-hair-button = Facial hair
+humanoid-profile-editor-randomize-markings-button = Markings
+humanoid-profile-editor-randomize-size-button = Size
+humanoid-profile-editor-randomizer-lock-tooltip = Prevents the value from being randomized
 humanoid-profile-editor-randomize-everything-button = Randomize everything
 humanoid-profile-editor-name-label = Name:
 humanoid-profile-editor-name-random-button = Randomize

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -125,49 +126,111 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         Color.Black
     };
 
-    public static HumanoidCharacterAppearance Random(string species, Sex sex)
+    // Reserve start: selective randomization support
+    public static HumanoidCharacterAppearance Random(
+        string species,
+        Sex sex,
+        HumanoidCharacterProfile.RandomizeCfg? randomizeCfg = null,
+        HumanoidCharacterAppearance? baseAppearance = null)
     {
         var random = IoCManager.Resolve<IRobustRandom>();
         var markingManager = IoCManager.Resolve<MarkingManager>();
-        var hairStyles = markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.Hair, species).Keys.ToList();
-        var facialHairStyles = markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.FacialHair, species).Keys.ToList();
 
-        var newHairStyle = hairStyles.Count > 0
-            ? random.Pick(hairStyles)
-            : HairStyles.DefaultHairStyle.Id;
+        var randomizeHair = (randomizeCfg & HumanoidCharacterProfile.RandomizeCfg.Hair) != 0 || baseAppearance is null;
+        var randomizeFacialHair = (randomizeCfg & HumanoidCharacterProfile.RandomizeCfg.FacialHair) != 0 || baseAppearance is null;
+        var randomizeEyes = (randomizeCfg & HumanoidCharacterProfile.RandomizeCfg.Eyes) != 0 || baseAppearance is null;
+        var randomizeSkin = (randomizeCfg & HumanoidCharacterProfile.RandomizeCfg.Skin) != 0 || baseAppearance is null;
+        var randomizeMarkings = (randomizeCfg & HumanoidCharacterProfile.RandomizeCfg.Markings) != 0 || baseAppearance is null;
 
-        var newFacialHairStyle = facialHairStyles.Count == 0 || sex == Sex.Female
-            ? HairStyles.DefaultFacialHairStyle.Id
-            : random.Pick(facialHairStyles);
+        Color? generatedHairColor = null;
+        if (randomizeHair || randomizeFacialHair)
+        {
+            var baseColor = random.Pick(HairStyles.RealisticHairColors);
+            generatedHairColor = baseColor
+                .WithRed(RandomizeColor(baseColor.R))
+                .WithGreen(RandomizeColor(baseColor.G))
+                .WithBlue(RandomizeColor(baseColor.B));
+        }
 
-        var newHairColor = random.Pick(HairStyles.RealisticHairColors);
-        newHairColor = newHairColor
-            .WithRed(RandomizeColor(newHairColor.R))
-            .WithGreen(RandomizeColor(newHairColor.G))
-            .WithBlue(RandomizeColor(newHairColor.B));
+        string newHairStyle;
+        Color newHairColor;
+        if (randomizeHair)
+        {
+            var hairStyles = markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.Hair, species).Keys.ToList();
+            newHairStyle = hairStyles.Count > 0
+                ? random.Pick(hairStyles)
+                : HairStyles.DefaultHairStyle.Id;
+            newHairColor = generatedHairColor!.Value;
+        }
+        else
+        {
+            newHairStyle = baseAppearance!.HairStyleId;
+            newHairColor = baseAppearance.HairColor;
+        }
+
+        string newFacialHairStyle;
+        Color newFacialHairColor;
+        if (randomizeFacialHair)
+        {
+            var facialHairStyles = markingManager.MarkingsByCategoryAndSpecies(MarkingCategories.FacialHair, species).Keys.ToList();
+            newFacialHairStyle = facialHairStyles.Count == 0 || sex == Sex.Female
+                ? HairStyles.DefaultFacialHairStyle.Id
+                : random.Pick(facialHairStyles);
+            newFacialHairColor = generatedHairColor!.Value;
+        }
+        else
+        {
+            newFacialHairStyle = baseAppearance!.FacialHairStyleId;
+            newFacialHairColor = baseAppearance.FacialHairColor;
+        }
 
         // TODO: Add random markings
+        var newMarkings = randomizeMarkings
+            ? new List<Marking>()
+            : new List<Marking>(baseAppearance!.Markings);
 
-        var newEyeColor = random.Pick(_realisticEyeColors);
+        var newEyeColor = randomizeEyes
+            ? random.Pick(_realisticEyeColors)
+            : baseAppearance!.EyeColor;
 
-        var protoMan = IoCManager.Resolve<IPrototypeManager>();
-        var skinType = protoMan.Index<SpeciesPrototype>(species).SkinColoration;
-        var strategy = protoMan.Index(skinType).Strategy;
-
-        var newSkinColor = strategy.InputType switch
+        Color newSkinColor;
+        if (randomizeSkin)
         {
-            SkinColorationStrategyInput.Unary => strategy.FromUnary(random.NextFloat(0f, 100f)),
-            SkinColorationStrategyInput.Color => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
-            _ => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
-        };
+            var protoMan = IoCManager.Resolve<IPrototypeManager>();
+            var skinType = protoMan.Index<SpeciesPrototype>(species).SkinColoration;
+            var strategy = protoMan.Index(skinType).Strategy;
 
-        return new HumanoidCharacterAppearance(newHairStyle, newHairColor, newFacialHairStyle, newHairColor, newEyeColor, newSkinColor, new());
+            newSkinColor = strategy.InputType switch
+            {
+                SkinColorationStrategyInput.Unary => strategy.FromUnary(random.NextFloat(0f, 100f)),
+                SkinColorationStrategyInput.Color => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
+                _ => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
+            };
+        }
+        else
+        {
+            newSkinColor = baseAppearance!.SkinColor;
+        }
+
+        var appearance = new HumanoidCharacterAppearance(
+            newHairStyle,
+            newHairColor,
+            newFacialHairStyle,
+            newFacialHairColor,
+            newEyeColor,
+            newSkinColor,
+            newMarkings);
+
+        return baseAppearance is null
+            ? appearance
+            : EnsureValid(appearance, species, sex);
 
         float RandomizeColor(float channel)
         {
             return MathHelper.Clamp01(channel + random.Next(-25, 25) / 100f);
         }
     }
+    // Reserve end
 
     public static Color ClampColor(Color color)
     {

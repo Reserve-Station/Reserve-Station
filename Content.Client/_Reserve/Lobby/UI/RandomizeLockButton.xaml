@@ -1,0 +1,18 @@
+<ContainerButton
+    xmlns="https://spacestation14.io"
+    ToggleMode="True"
+    HorizontalExpand="True"
+    ToolTip="{Loc 'humanoid-profile-editor-randomizer-lock-tooltip'}">
+
+    <BoxContainer
+        Orientation="Horizontal"
+        HorizontalExpand="True">
+        <TextureRect
+            Name="LockIcon"
+            StyleIdentifier="RandomizerLockButton"
+            VerticalAlignment="Center"
+            TextureScale="0.3 0.3"/>
+        <Label Name="LockName"/>
+    </BoxContainer>
+
+</ContainerButton>
