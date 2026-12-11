@@ -85,6 +85,26 @@ namespace Content.Server.Database
             modelBuilder.Entity<IPIntelCache>()
                 .HasIndex(p => p.Address)
                 .IsUnique();
+
+            var utcTicksConverter = new ValueConverter<DateTimeOffset, long>(
+                v => v.ToUniversalTime().UtcTicks,
+                v => new DateTimeOffset(v, TimeSpan.Zero));
+
+#if PRIVATE_MODULE
+            modelBuilder.Entity<ClientCacheTag>().Property(t => t.LastIp).HasConversion(ipConverter);
+            modelBuilder.Entity<ClientCacheTag>().Property(t => t.IssuedAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientCacheTag>().Property(t => t.LastSeenAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientCacheTagLink>().Property(u => u.FirstSeenAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientCacheTagLink>().Property(u => u.LastSeenAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientPipelineReport>().Property(t => t.IpAddress).HasConversion(ipConverter);
+            modelBuilder.Entity<ClientPipelineReport>().Property(t => t.RecordedAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientCorrelationEvent>().Property(a => a.CreatedAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.CreatedAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.ExpiresAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.RevokedAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.LastTriggeredAt).HasConversion(utcTicksConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.LastAuditLoggedAt).HasConversion(utcTicksConverter);
+#endif
         }
 
         public override int CountAdminLogs()

@@ -19,7 +19,7 @@
   components:
   - type: ChangelingRule
   - type: GameRule
-    minPlayers: 35 # Reserve edit 15 -> 35
+    minPlayers: 20 # Reserve edit: 15 -> 20
   - type: AntagRandomObjectives
     sets:
     - groups: ChangelingObjectiveGroups
@@ -36,7 +36,7 @@
     definitions:
     - prefRoles: [ Changeling ]
       max: 4
-      playerRatio: 12
+      playerRatio: 20 # Reserve edit: 12 -> 20
       chaosScore: 200
       jobBlacklist: [ Chaplain ] # GOOBSTATION
       blacklist:

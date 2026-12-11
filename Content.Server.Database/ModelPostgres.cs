@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql;
 
 namespace Content.Server.Database
@@ -51,6 +52,32 @@ namespace Content.Server.Database
             modelBuilder.Entity<ConnectionLog>().ToTable(t =>
                 t.HasCheckConstraint("AddressNotIPv6MappedIPv4",
                     "NOT inet '::ffff:0.0.0.0/96' >>= address"));
+
+#if PRIVATE_MODULE
+            modelBuilder.Entity<ClientCacheTag>().ToTable(t =>
+                t.HasCheckConstraint("LastIpNotIPv6MappedIPv4",
+                    "NOT inet '::ffff:0.0.0.0/96' >>= last_ip"));
+
+            modelBuilder.Entity<ClientPipelineReport>().ToTable(t =>
+                t.HasCheckConstraint("IpAddressNotIPv6MappedIPv4",
+                    "NOT inet '::ffff:0.0.0.0/96' >>= ip_address"));
+
+            var utcDateTimeOffsetConverter = new ValueConverter<DateTimeOffset, DateTimeOffset>(
+                v => v.ToUniversalTime(),
+                v => v);
+
+            modelBuilder.Entity<ClientCacheTag>().Property(t => t.IssuedAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientCacheTag>().Property(t => t.LastSeenAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientCacheTagLink>().Property(u => u.FirstSeenAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientCacheTagLink>().Property(u => u.LastSeenAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientPipelineReport>().Property(t => t.RecordedAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientCorrelationEvent>().Property(a => a.CreatedAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.CreatedAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.ExpiresAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.RevokedAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.LastTriggeredAt).HasConversion(utcDateTimeOffsetConverter);
+            modelBuilder.Entity<ClientSessionHold>().Property(b => b.LastAuditLoggedAt).HasConversion(utcDateTimeOffsetConverter);
+#endif
 
             // ReSharper restore StringLiteralTypo
 
