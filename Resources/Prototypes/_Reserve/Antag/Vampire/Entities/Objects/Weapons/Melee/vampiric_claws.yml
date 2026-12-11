@@ -28,7 +28,3 @@
   - type: VampiricClaws
     hitsRemaining: 15
     bloodPerHit: 5
-  - type: Wieldable
-    unwieldOnUse: false
-    freeHandsRequired: 1
-  - type: MeleeRequiresWield

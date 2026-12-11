@@ -11,13 +11,17 @@ using Content.Shared.Actions;
 using Content.Shared.Alert;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Ensnaring.Components;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Humanoid;
+using Content.Shared.Mech.Components;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Events;
 using Content.Shared.Movement.Systems;
@@ -26,6 +30,7 @@ using Content.Shared.Prying.Components;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
+using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Goobstation.Maths.FixedPoint;
@@ -48,12 +53,18 @@ namespace Content.Server._Reserve.Antags.Vampires.Systems;
 public sealed class GargantuaSystem : EntitySystem
 {
     private const string BloodSwellActionId = "ActionVampireBloodSwell";
+    private const string BloodSwellIIActionId = "ActionVampireBloodSwellII";
     private const string BloodRushActionId = "ActionVampireBloodRush";
     private const string OverwhelmingForceActionId = "ActionVampireOverwhelmingForce";
     private const string ChargeActionId = "ActionVampireCharge";
+    private const string GargRejuvActionId = "ActionVampireGargantuaRejuvenate";
+    private const string DesecratedDuelActionId = "ActionVampireDesecratedDuel";
 
     private static readonly ProtoId<DamageGroupPrototype> _bruteGroupId = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> _burnGroupId = "Burn";
+    private static readonly ProtoId<DamageTypePrototype> _oxyLossTypeId = "Asphyxiation";
+    private static readonly ProtoId<DamageTypePrototype> _structuralTypeId = "Structural";
+    private static readonly ProtoId<TagPrototype> _wallTag = "Wall";
 
     [Dependency] private readonly VampireSystem _vampire = default!;
 
@@ -63,7 +74,10 @@ public sealed class GargantuaSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
+    [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly ThrowingSystem _throwing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
@@ -86,7 +100,10 @@ public sealed class GargantuaSystem : EntitySystem
         SubscribeLocalEvent<VampireComponent, VampireOverwhelmingForceActionEvent>(OnOverwhelmingForce);
         SubscribeLocalEvent<VampireComponent, VampireDemonicGraspActionEvent>(OnDemonicGrasp);
         SubscribeLocalEvent<VampireComponent, VampireChargeActionEvent>(OnCharge);
+        SubscribeLocalEvent<VampireComponent, VampireGargantuaRejuvenateActionEvent>(OnGargantuaRejuvenate);
+        SubscribeLocalEvent<VampireComponent, VampireDesecratedDuelActionEvent>(OnDesecratedDuel);
 
+        SubscribeLocalEvent<GargantuaComponent, ComponentShutdown>(OnGargantuaShutdown);
         SubscribeLocalEvent<GargantuaComponent, StartCollideEvent>(OnChargeCollide);
         SubscribeLocalEvent<GargantuaComponent, PullAttemptEvent>(OnPullAttempt);
 
@@ -129,6 +146,9 @@ public sealed class GargantuaSystem : EntitySystem
         {
             if (gargantua.IsCharging)
                 ProcessChargeMovement(uid, gargantua, vampire);
+
+            if (gargantua.DuelEndTime != null)
+                ProcessDuel(uid, gargantua, now);
         }
     }
 
@@ -164,28 +184,38 @@ public sealed class GargantuaSystem : EntitySystem
 
     #region Blood Swell
 
+    private bool TryGetBloodSwellEvent(VampireComponent vampire, out VampireBloodSwellActionEvent ev)
+        => TryGetVampireActionEvent(vampire, BloodSwellIIActionId, out ev)
+           || TryGetVampireActionEvent(vampire, BloodSwellActionId, out ev);
+
     private void OnBloodSwell(EntityUid uid, VampireComponent comp, ref VampireBloodSwellActionEvent args)
     {
         if (args.Handled)
             return;
 
-        if (!comp.ActionEntities.TryGetValue(BloodSwellActionId, out var actionEntity)
+        if ((!comp.ActionEntities.TryGetValue(BloodSwellIIActionId, out var actionEntity)
+             && !comp.ActionEntities.TryGetValue(BloodSwellActionId, out actionEntity))
             || !HasComp<GargantuaComponent>(uid)
             || !_vampire.CheckAndConsumeBloodCost(uid, comp, actionEntity))
             return;
 
         var now = _timing.CurTime;
         var endTime = now + args.Duration;
+        var tier2 = comp.TotalBlood >= args.EnhancedThreshold;
 
         if (TryComp<ActiveBloodSwellComponent>(uid, out var active))
         {
             // Already active, refresh duration
             active.EndTime = endTime;
+            active.Tier2 = tier2;
+            Dirty(uid, active);
         }
         else
         {
             active = AddComp<ActiveBloodSwellComponent>(uid);
             active.EndTime = endTime;
+            active.Tier2 = tier2;
+            Dirty(uid, active);
             _popup.PopupEntity(Loc.GetString("vampire-blood-swell-start"), uid, uid);
         }
 
@@ -202,19 +232,24 @@ public sealed class GargantuaSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("vampire-blood-swell-end"), uid, uid);
     }
 
-    private void OnBloodSwellMeleeDamage(EntityUid uid, ActiveBloodSwellComponent _, ref GetMeleeDamageEvent args)
+    private void OnBloodSwellMeleeDamage(EntityUid uid, ActiveBloodSwellComponent swell, ref GetMeleeDamageEvent args)
     {
         if (!TryComp<VampireComponent>(uid, out var vampire))
             return;
 
-        if (!TryGetVampireActionEvent<VampireBloodSwellActionEvent>(vampire, BloodSwellActionId, out var swellEv))
+        if (!TryGetBloodSwellEvent(vampire, out var swellEv))
             return;
+
+        if (vampire.TotalBlood < swellEv.EnhancedThreshold && !swell.Tier2)
+            return;
+
+        foreach (var key in args.Damage.DamageDict.Keys.ToArray())
+        {
+            if (args.Damage.DamageDict[key] > 0)
+                args.Damage.DamageDict[key] *= 1.1f;
+        }
 
         if (args.Weapon != uid)
-            return;
-
-        // Bonus only for unarmed after 400 total blood
-        if (vampire.TotalBlood < swellEv.EnhancedThreshold)
             return;
 
         args.Damage.DamageDict.TryGetValue("Blunt", out var blunt);
@@ -282,14 +317,15 @@ public sealed class GargantuaSystem : EntitySystem
 
     #region Blood Swell
 
-    private void OnBloodSwellIncomingDamage(EntityUid uid, ActiveBloodSwellComponent _, ref BeforeDamageChangedEvent args)
+    private void OnBloodSwellIncomingDamage(EntityUid uid, ActiveBloodSwellComponent swell, ref BeforeDamageChangedEvent args)
     {
         static bool IsBrute(string id)
-            => id is "Blunt" or "Slash" or "Piercing";
+            => id is "Blunt" or "Slash" or "Piercing" or "Ballistic";
 
         static bool IsBurn(string id)
             => id is "Heat" or "Cold" or "Shock" or "Caustic";
 
+        var bruteFactor = swell.Tier2 ? 0.4f : 0.5f;
         foreach (var entry in args.Damage.DamageDict.ToArray())
         {
             var type = entry.Key;
@@ -297,7 +333,9 @@ public sealed class GargantuaSystem : EntitySystem
             if (value <= 0)
                 continue;
 
-            if (IsBrute(type) || IsBurn(type))
+            if (IsBrute(type))
+                args.Damage.DamageDict[type] = value * bruteFactor;
+            else if (IsBurn(type))
                 args.Damage.DamageDict[type] = value * 0.5f;
         }
     }
@@ -605,13 +643,6 @@ public sealed class GargantuaSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (!comp.FullPower)
-        {
-            _popup.PopupEntity(Loc.GetString("action-vampire-not-enough-power"), uid, uid);
-            args.Handled = true;
-            return;
-        }
-
         if (!TryComp(uid, out GargantuaComponent? gargantua))
             return;
 
@@ -701,17 +732,28 @@ public sealed class GargantuaSystem : EntitySystem
         if (_container.IsEntityInContainer(other))
             return;
 
-        // Mobs
-        if (HasComp<MobStateComponent>(other))
+        if (!TryComp<VampireComponent>(uid, out var vampire)
+            || !TryGetVampireActionEvent<VampireChargeActionEvent>(vampire, ChargeActionId, out var chargeEv))
         {
-            HandleChargeImpact(uid, other, gargantua);
             EndCharge(uid, gargantua);
             return;
         }
 
-        if (!TryComp<VampireComponent>(uid, out var vampire)
-            || !TryGetVampireActionEvent<VampireChargeActionEvent>(vampire, ChargeActionId, out var chargeEv))
+        if (HasComp<MechComponent>(other))
         {
+            var mechDmg = new DamageSpecifier();
+            mechDmg.DamageDict["Blunt"] = chargeEv.MechDamage;
+            _damageableSystem.TryChangeDamage(other, mechDmg, true, origin: uid);
+            _throwing.TryThrow(other, gargantua.ChargeDirectionVector * chargeEv.CreatureThrowDistance, 6f, uid);
+            _audio.PlayPvs(chargeEv.Sound, other, AudioParams.Default.WithVolume(3f));
+            EndCharge(uid, gargantua);
+            return;
+        }
+
+        // Mobs
+        if (HasComp<MobStateComponent>(other))
+        {
+            HandleChargeImpact(uid, other, gargantua);
             EndCharge(uid, gargantua);
             return;
         }
@@ -733,8 +775,15 @@ public sealed class GargantuaSystem : EntitySystem
 
             _audio.PlayPvs(chargeEv.Sound, obstacleCoords, AudioParams.Default.WithVolume(3f));
 
-            if (HasComp<DestructibleComponent>(other))
+            if (_tag.HasTag(other, _wallTag))
+            {
+                var wallDmg = new DamageSpecifier(_proto.Index(_structuralTypeId), chargeEv.WallStructuralDamage);
+                _damageableSystem.TryChangeDamage(other, wallDmg, true, origin: uid);
+            }
+            else if (HasComp<DestructibleComponent>(other))
+            {
                 _destructible.DestroyEntity(other);
+            }
 
             EndCharge(uid, gargantua);
         }
@@ -767,6 +816,188 @@ public sealed class GargantuaSystem : EntitySystem
         if (TryComp<PhysicsComponent>(uid, out var physics))
             _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
         Dirty(uid, gargantua);
+    }
+
+    #endregion
+
+    #region Gargantua Rejuvenate & Desecrated Duel
+
+    private void OnGargantuaShutdown(Entity<GargantuaComponent> ent, ref ComponentShutdown args)
+        => ClearDuelArena(ent.Comp);
+
+    private void OnGargantuaRejuvenate(EntityUid uid, VampireComponent comp, ref VampireGargantuaRejuvenateActionEvent args)
+    {
+        if (args.Handled
+            || !comp.ActionEntities.TryGetValue(GargRejuvActionId, out var actionEntity)
+            || !HasComp<GargantuaComponent>(uid)
+            || !_vampire.CheckAndConsumeBloodCost(uid, comp, actionEntity))
+            return;
+
+        if (TryComp<StaminaComponent>(uid, out var stamina))
+        {
+            _stamina.TakeStaminaDamage(uid, -stamina.StaminaDamage, stamina);
+            _stamina.ExitStamCrit(uid, stamina);
+            RemComp<ActiveStaminaComponent>(uid);
+            _statusEffects.TryRemoveStatusEffect(uid, SharedStaminaSystem.StaminaLow);
+            Dirty(uid, stamina);
+        }
+
+        _statusEffects.TryRemoveStatusEffect(uid, SharedStunSystem.StunId);
+        _stun.TryUnstun(uid);
+        RemComp<KnockedDownComponent>(uid);
+
+        _vampire.PurgePoisonReagents(uid, 10f);
+
+        // Heal proportional to current damage up to 50 total at 100+ damage
+        if (TryComp<DamageableComponent>(uid, out var damageable) && damageable.TotalDamage > FixedPoint2.Zero)
+        {
+            var totalDmg = damageable.TotalDamage.Float();
+            var healBudget = Math.Clamp(totalDmg * 0.5f, 0f, 50f);
+            var healSpec = new DamageSpecifier();
+            foreach (var (type, val) in damageable.Damage.DamageDict)
+            {
+                if (val <= FixedPoint2.Zero)
+                    continue;
+
+                var share = healBudget * (val.Float() / totalDmg);
+                if (share > 0f)
+                    healSpec.DamageDict[type] = -FixedPoint2.New(share);
+            }
+
+            if (healSpec.DamageDict.Count > 0)
+                _damageableSystem.TryChangeDamage(uid, healSpec, true, targetPart: TargetBodyPart.All);
+        }
+
+        _audio.PlayPvs(args.Sound, uid);
+        args.Handled = true;
+    }
+
+    private void OnDesecratedDuel(EntityUid uid, VampireComponent comp, ref VampireDesecratedDuelActionEvent args)
+    {
+        if (args.Handled || !TryComp<GargantuaComponent>(uid, out var gargantua))
+            return;
+
+        if (!comp.FullPower)
+        {
+            _popup.PopupEntity(Loc.GetString("action-vampire-not-enough-power"), uid, uid);
+            args.Handled = true;
+            return;
+        }
+
+        var target = args.Target;
+        if (target == uid || !Exists(target) || !HasComp<HumanoidAppearanceComponent>(target) || !_mobState.IsAlive(target))
+            return;
+
+        if (!comp.ActionEntities.TryGetValue(DesecratedDuelActionId, out var actionEntity)
+            || !_vampire.CheckAndConsumeBloodCost(uid, comp, actionEntity))
+            return;
+
+        if (gargantua.DuelEndTime != null)
+            EndDesecratedDuel(uid, gargantua);
+
+        var startPos = _transform.GetWorldPosition(Transform(uid));
+        var targetPos = _transform.GetWorldPosition(Transform(target));
+        var delta = targetPos - startPos;
+        if (delta.LengthSquared() > 0.01f)
+            _throwing.TryThrow(uid, delta, 30f, uid);
+
+        _audio.PlayPvs(args.StartSound, uid);
+        _popup.PopupEntity(Loc.GetString("vampire-duel-start"), uid, uid, PopupType.LargeCaution);
+        _popup.PopupEntity(Loc.GetString("vampire-duel-target"), target, target, PopupType.LargeCaution);
+
+        gargantua.DuelTarget = target;
+        gargantua.DuelEndTime = _timing.CurTime + args.DuelDuration;
+        gargantua.NextDuelHealTick = _timing.CurTime + TimeSpan.FromSeconds(1);
+        gargantua.DuelEndSound = args.EndSound;
+
+        var arenaSize = args.ArenaSize;
+        var wallProto = args.WallPrototype;
+
+        Timer.Spawn(TimeSpan.FromSeconds(0.5), () =>
+        {
+            if (!Exists(uid) || !TryComp<GargantuaComponent>(uid, out var g2) || g2.DuelEndTime == null)
+                return;
+
+            if (!Exists(target))
+                return;
+
+            SpawnDuelArena(g2, Transform(target).Coordinates, arenaSize, wallProto);
+        });
+
+        args.Handled = true;
+    }
+
+    private void SpawnDuelArena(GargantuaComponent gargantua, EntityCoordinates center, int arenaSize, EntProtoId wallProto)
+    {
+        ClearDuelArena(gargantua);
+
+        var rsq = arenaSize * (arenaSize + 0.5f);
+        var innerSq = rsq - arenaSize;
+
+        for (var x = -arenaSize; x <= arenaSize; x++)
+        {
+            for (var y = -arenaSize; y <= arenaSize; y++)
+            {
+                float distSq = (x * x) + (y * y);
+                if (distSq <= innerSq || distSq > rsq)
+                    continue;
+
+                var spawnCoords = center.Offset(new Vector2(x, y));
+                if (!_vampire.IsValidTile(spawnCoords))
+                    continue;
+
+                var wall = Spawn(wallProto, spawnCoords);
+                gargantua.DuelArenaWalls.Add(wall);
+            }
+        }
+    }
+
+    private void ProcessDuel(EntityUid uid, GargantuaComponent gargantua, TimeSpan now)
+    {
+        if (now >= gargantua.DuelEndTime
+            || gargantua.DuelTarget is not { } target
+            || TerminatingOrDeleted(target)
+            || !_mobState.IsAlive(target)
+            || !_mobState.IsAlive(uid))
+        {
+            EndDesecratedDuel(uid, gargantua);
+            return;
+        }
+
+        if (now < gargantua.NextDuelHealTick)
+            return;
+
+        gargantua.NextDuelHealTick = now + TimeSpan.FromSeconds(1);
+
+        var healSpec = new DamageSpecifier();
+        healSpec += new DamageSpecifier(_proto.Index(_bruteGroupId), -FixedPoint2.New(5));
+        healSpec += new DamageSpecifier(_proto.Index(_burnGroupId), -FixedPoint2.New(5));
+        _damageableSystem.TryChangeDamage(uid, healSpec, true, targetPart: TargetBodyPart.All);
+
+        if (TryComp<StaminaComponent>(uid, out var stamina))
+            _stamina.TakeStaminaDamage(uid, -20f, stamina);
+    }
+
+    private void EndDesecratedDuel(EntityUid uid, GargantuaComponent gargantua)
+    {
+        gargantua.DuelTarget = null;
+        gargantua.DuelEndTime = null;
+        ClearDuelArena(gargantua);
+
+        if (gargantua.DuelEndSound != null && Exists(uid))
+            _audio.PlayPvs(gargantua.DuelEndSound, uid);
+
+        gargantua.DuelEndSound = null;
+    }
+
+    private void ClearDuelArena(GargantuaComponent gargantua)
+    {
+        foreach (var wall in gargantua.DuelArenaWalls)
+        {
+            if (Exists(wall))
+                QueueDel(wall);
+        }
+        gargantua.DuelArenaWalls.Clear();
     }
 
     #endregion

@@ -76,6 +76,7 @@
     - type: Tag
       tags:
         - Wall
+    - type: VampireBloodBarrier
 
 - type: entity
   id: VampireSanguinePoolOut
@@ -250,6 +251,11 @@
       castShadows: false
       autoBrightness: false
       visible: false
+    - type: AmbientSound
+      sound: /Audio/_Reserve/Effects/vampire/eternal_darkness.ogg
+      range: 8
+      volume: -5
+      enabled: true
     - type: Tag
       tags:
         - HideContextMenu
@@ -360,6 +366,8 @@
       damage:
         types:
           Blunt: 20
+    - type: LightDetection
+      onLightLevel: 1.5
     - type: Clickable
 
 # Ensnare entity spawned when shadow snare triggers
@@ -376,3 +384,28 @@
       sprintSpeed: 0.1
       staminaDamage: 0
       canMoveBreakout: true
+
+- type: entity
+  id: VampireLairRune
+  categories: [ HideSpawnMenu ]
+  description: A crimson vampiric rune etched beneath a coffin.
+  components:
+    - type: Sprite
+      sprite: /Textures/_Reserve/Vampire/vampiric_rune.rsi
+      state: vampiric_rune
+      drawdepth: FloorTiles
+    - type: VampiricRuneVisuals
+    - type: Appearance
+
+- type: entity
+  id: VampireBloodBarrierPoint
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Sprite
+      sprite: /Textures/_Reserve/Vampire/Effects.rsi
+      state: blood_barrier_ent
+      color: "#DC143C88"
+      drawdepth: Effects
+    - type: Clickable

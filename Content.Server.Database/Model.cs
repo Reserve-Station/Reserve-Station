@@ -53,6 +53,13 @@ namespace Content.Server.Database
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<DBJobAlternateTitle> DBJobAlternateTitle { get; set; } = null!;  // Reserve: Alternate Job Titles
         public DbSet<BrainrotTrigger> BrainrotTriggers { get; set; } = default!; // Reserve: Brainrot Triggers
+#if PRIVATE_MODULE
+        public DbSet<ClientCacheTag> ClientCacheTags { get; set; } = default!;
+        public DbSet<ClientCacheTagLink> ClientCacheTagLinks { get; set; } = default!;
+        public DbSet<ClientPipelineReport> ClientPipelineReports { get; set; } = default!;
+        public DbSet<ClientCorrelationEvent> ClientCorrelationEvents { get; set; } = default!;
+        public DbSet<ClientSessionHold> ClientSessionHolds { get; set; } = default!;
+#endif
 
         // RMC14
         public DbSet<RMCDiscordAccount> RMCDiscordAccounts { get; set; } = default!;
@@ -345,6 +352,7 @@ namespace Content.Server.Database
 
             ModelBan.OnModelCreating(modelBuilder);
             GoobOnModelCreating(modelBuilder); // Goob
+            PipelineMetricsOnModelCreating(modelBuilder); // Reserve edit: pipeline metrics tables
 
             // RMC14
             modelBuilder.Entity<RMCLinkedAccount>()
@@ -951,6 +959,7 @@ namespace Content.Server.Database
         NoHwid = 6,
 
         AuthRequired = 20, // Reserve-LenaApi-End
+        PipelineHold = 21, // Reserve edit: pipeline metrics hold
     }
 
     public class ServerBanHit

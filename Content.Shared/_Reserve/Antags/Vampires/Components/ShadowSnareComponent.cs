@@ -57,4 +57,10 @@ public sealed partial class ShadowSnareComponent : Component
 
     [DataField]
     public EntProtoId EnsnarePrototype = "VampireShadowSnareEnsnare";
+
+    [DataField]
+    public float LightExposeTimeToDestroy = 5f;
+
+    [ViewVariables]
+    public float ExposedLightDuration = 0f;
 }

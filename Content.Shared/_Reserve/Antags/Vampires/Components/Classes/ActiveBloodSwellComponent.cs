@@ -12,4 +12,7 @@ public sealed partial class ActiveBloodSwellComponent : Component
 {
     [DataField, AutoNetworkedField]
     public TimeSpan EndTime;
+
+    [DataField, AutoNetworkedField]
+    public bool Tier2;
 }

@@ -22,4 +22,10 @@ public sealed partial class VampireActionComponent : Component
 
     [DataField]
     public ProtoId<VampireClassPrototype>? RequiredClass = null;
+
+    [DataField]
+    public bool BlockedByHoly = true;
+
+    [DataField]
+    public bool AllowWhenAnchorPlaced = false;
 }

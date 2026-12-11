@@ -7,6 +7,7 @@ using Content.Server.Polymorph.Systems;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
+using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -29,6 +30,7 @@ using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Physics;
 using Content.Shared.Polymorph;
+using Content.Shared.RetractableItemAction;
 using Content.Shared.Warps;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
@@ -93,7 +95,8 @@ public sealed class HemomancerSystem : EntitySystem
         base.Initialize();
         _sawmill = _log.GetSawmill("Vampire.Hemomancer");
 
-        SubscribeLocalEvent<VampireComponent, VampireHemomancerClawsActionEvent>(OnHemomancerClaws);
+        SubscribeLocalEvent<RetractableItemActionComponent, ActionPerformedEvent>(OnRetractableClawsPerformed);
+        SubscribeLocalEvent<HemomancerComponent, ComponentShutdown>(OnHemomancerShutdown);
         SubscribeLocalEvent<VampireHemomancerTendrilsActionEvent>(OnHemomancerTendrils);
         SubscribeLocalEvent<VampireBloodBarrierActionEvent>(OnBloodBarrier);
         SubscribeLocalEvent<VampireComponent, VampireSanguinePoolActionEvent>(OnSanguinePool);
@@ -129,40 +132,37 @@ public sealed class HemomancerSystem : EntitySystem
         Dirty(uid, vampire);
     }
 
-    private void OnHemomancerClaws(EntityUid uid, VampireComponent comp, ref VampireHemomancerClawsActionEvent args)
+    private void OnHemomancerShutdown(Entity<HemomancerComponent> ent, ref ComponentShutdown args)
     {
-        var action = args.Action.Owner;
-        if (args.Handled || !_vampire.ValidateVampireAbility(uid, out var validatedComp, "Hemomancer", action))
+        if (ent.Comp.BarrierPoint is { } point && Exists(point))
+            QueueDel(point);
+
+        ent.Comp.BarrierPoint = null;
+    }
+
+    private void OnRetractableClawsPerformed(Entity<RetractableItemActionComponent> ent, ref ActionPerformedEvent args)
+    {
+        if (!TryComp<VampireActionComponent>(ent, out var vac) || vac.RequiredClass != "Hemomancer")
             return;
 
-        comp = validatedComp;
+        if (!TryComp<VampireComponent>(args.Performer, out var comp))
+            return;
 
-        if (comp.SpawnedClaws != null && EntityManager.EntityExists(comp.SpawnedClaws.Value))
+        if (ent.Comp.ActionItemUid is { } claws && _hands.IsHolding(args.Performer, claws))
         {
-            var oldClaws = comp.SpawnedClaws.Value;
-            comp.SpawnedClaws = null;
-            EntityManager.DeleteEntity(oldClaws);
+            _vampire.CheckAndConsumeBloodCost(args.Performer, comp, ent.Owner);
+            comp.SpawnedClaws = claws;
+            Dirty(args.Performer, comp);
         }
-
-        if (TryComp<HandsComponent>(uid, out var handsComp))
+        else
         {
-            _wieldable.UnwieldAll((uid, handsComp), force: true);
-            foreach (var handName in handsComp.Hands.Keys.ToArray())
-                _hands.TryDrop((uid, handsComp), handName, checkActionBlocker: false);
+            if (comp.SpawnedClaws == ent.Comp.ActionItemUid)
+            {
+                comp.SpawnedClaws = null;
+                Dirty(args.Performer, comp);
+            }
+            _actions.ClearCooldown(ent.Owner);
         }
-
-        var coords = Transform(uid).Coordinates;
-        var claws = EntityManager.SpawnEntity("VampiricClawsItem", coords);
-        comp.SpawnedClaws = claws;
-
-        _hands.TryPickupAnyHand(uid, claws);
-
-        if (TryComp<WieldableComponent>(claws, out var wieldable) && _hands.IsHolding(uid, claws, out _))
-            _wieldable.TryWield(claws, wieldable, uid);
-
-        _audio.PlayPvs(args.Sound, uid, AudioParams.Default.WithVolume(-2f));
-
-        args.Handled = true;
     }
 
     private void OnHemomancerTendrils(VampireHemomancerTendrilsActionEvent args)
@@ -267,60 +267,91 @@ public sealed class HemomancerSystem : EntitySystem
     {
         if (args.Handled
             || !TryComp<VampireComponent>(args.Performer, out var comp)
-            || !HasComp<HemomancerComponent>(args.Performer))
+            || !TryComp<HemomancerComponent>(args.Performer, out var hemomancer))
             return;
 
         var targetCoords = args.Target;
         var tileCoords = targetCoords.WithPosition(targetCoords.Position.Floored() + new Vector2(0.5f, 0.5f));
 
-        if (_transform.GetGrid(tileCoords) is not { } gridUid ||
-            !TryComp<MapGridComponent>(gridUid, out var gridComp))
+        if (_transform.GetGrid(tileCoords) is not { } gridUid
+            || !TryComp<MapGridComponent>(gridUid, out var gridComp))
         {
             _popup.PopupEntity(Loc.GetString("action-vampire-blood-barrier-wrong-place"), args.Performer, args.Performer);
             return;
         }
 
-        var performerTransform = Transform(args.Performer);
-        var direction = performerTransform.LocalRotation.ToWorldVec();
-
-        var perpendicular = new Vector2(-direction.Y, direction.X);
-
-        var barrierCount = Math.Clamp(args.BarrierCount, 1, 9);
-        var half = barrierCount / 2;
-        var successfulPositions = new List<Vector2>(barrierCount);
-
-        for (var i = -half; i <= half && successfulPositions.Count < barrierCount; i++)
+        if (hemomancer.BarrierPoint is { } existingPoint && Exists(existingPoint))
         {
-            var pos = tileCoords.Position + (perpendicular * i);
-            var barrierCoords = tileCoords.WithPosition(pos.Floored() + new Vector2(0.5f, 0.5f));
+            var pointACoords = Transform(existingPoint).Coordinates;
+            var pointATile = _map.CoordinatesToTile(gridUid, gridComp, pointACoords);
+            var pointBTile = _map.CoordinatesToTile(gridUid, gridComp, tileCoords);
 
-            if (!_vampire.IsValidTile(barrierCoords, gridUid, gridComp))
-                continue;
+            if (Transform(existingPoint).GridUid == gridUid && pointATile == pointBTile)
+            {
+                QueueDel(existingPoint);
+                hemomancer.BarrierPoint = null;
+                return;
+            }
 
-            successfulPositions.Add(barrierCoords.Position);
+            if (Transform(existingPoint).GridUid != gridUid
+                || Vector2.Distance(pointACoords.Position, tileCoords.Position) > args.MaxDistance)
+            {
+                QueueDel(existingPoint);
+                hemomancer.BarrierPoint = null;
+                _popup.PopupEntity(Loc.GetString("action-vampire-blood-barrier-too-far"), args.Performer, args.Performer);
+                return;
+            }
+
+            var successfulPositions = new HashSet<Vector2>();
+            var delta = tileCoords.Position - pointACoords.Position;
+            var stopDist = delta.Length();
+            if (stopDist > 0.01f)
+            {
+                var dirVec = delta / stopDist;
+                for (var dist = 0f; dist <= stopDist; dist += 0.5f)
+                {
+                    var samplePos = pointACoords.Position + (dirVec * dist);
+                    var barrierCoords = tileCoords.WithPosition(samplePos.Floored() + new Vector2(0.5f, 0.5f));
+                    if (_vampire.IsValidTile(barrierCoords, gridUid, gridComp))
+                        successfulPositions.Add(barrierCoords.Position);
+                }
+            }
+
+            if (_vampire.IsValidTile(tileCoords, gridUid, gridComp))
+                successfulPositions.Add(tileCoords.Position);
+
+            QueueDel(existingPoint);
+            hemomancer.BarrierPoint = null;
+
+            if (successfulPositions.Count == 0)
+            {
+                _popup.PopupEntity(Loc.GetString("action-vampire-blood-barrier-wrong-place"), args.Performer, args.Performer);
+                return;
+            }
+
+            if (!_vampire.CheckAndConsumeBloodCost(args.Performer, comp, args.Action.Owner))
+                return;
+
+            args.Handled = true;
+
+            foreach (var pos in successfulPositions)
+            {
+                var barrierCoords = tileCoords.WithPosition(pos);
+                EntityManager.SpawnEntity(args.BarrierPrototype, barrierCoords);
+            }
+
+            _audio.PlayPvs(args.Sound, tileCoords, AudioParams.Default.WithVolume(-2f));
+            return;
         }
 
-        if (successfulPositions.Count == 0)
+        if (!_vampire.IsValidTile(tileCoords, gridUid, gridComp))
         {
             _popup.PopupEntity(Loc.GetString("action-vampire-blood-barrier-wrong-place"), args.Performer, args.Performer);
             return;
         }
 
-        if (!_vampire.CheckAndConsumeBloodCost(args.Performer, comp, args.Action.Owner))
-            return;
-
-        args.Handled = true;
-
-        foreach (var pos in successfulPositions)
-        {
-            var barrierCoords = tileCoords.WithPosition(pos);
-            var barrier = EntityManager.SpawnEntity(args.BarrierPrototype, barrierCoords);
-            var preventComp = EnsureComp<PreventCollideComponent>(barrier);
-            preventComp.Uid = args.Performer;
-            Dirty(barrier, preventComp);
-        }
-
-        _audio.PlayPvs(args.Sound, tileCoords, AudioParams.Default.WithVolume(-2f));
+        hemomancer.BarrierPoint = EntityManager.SpawnEntity(args.PointPrototype, tileCoords);
+        _audio.PlayPvs(args.Sound, tileCoords, AudioParams.Default.WithVolume(-5f));
     }
 
     private void OnSanguinePool(EntityUid uid, VampireComponent comp, ref VampireSanguinePoolActionEvent args)
@@ -530,6 +561,7 @@ public sealed class HemomancerSystem : EntitySystem
             ActivateBloodBringersRite(uid, hemomancer, args.ToggleInterval, args.Cost, args.Range, args.Damage,
                 args.HealBrute, args.HealBurn, args.HealStamina);
             _popup.PopupEntity(Loc.GetString("action-vampire-blood-bringers-rite-start"), uid, uid);
+            _audio.PlayPvs(args.Sound, uid);
         }
 
         if (_actions.GetAction(actionEntity) is { } action)

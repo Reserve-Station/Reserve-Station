@@ -3,6 +3,9 @@
 - type: vampireClass
   id: Hemomancer
   tooltip: vampire-class-hemomancer-tooltip
+  briefingText: vampire-class-hemomancer-briefing
+  briefingColor: "#8b0000"
+  briefingSound: /Audio/_Reserve/Effects/vampire/class_haemomancer.ogg
   icon:
     sprite: _Reserve/Vampire/Haemomancer.rsi
     state: claws
@@ -19,6 +22,9 @@
 - type: vampireClass
   id: Umbrae
   tooltip: vampire-class-umbrae-tooltip
+  briefingText: vampire-class-umbrae-briefing
+  briefingColor: "#9400d3"
+  briefingSound: /Audio/_Reserve/Effects/vampire/class_umbrae.ogg
   icon:
     sprite: _Reserve/Vampire/Umbrae.rsi
     state: cloak_of_darkness
@@ -31,10 +37,14 @@
     - ActionVampireDarkPassage
     - ActionVampireExtinguish
     - ActionVampireEternalDarkness
+    - ActionVampireUmbralSight
 
 - type: vampireClass
   id: Gargantua
   tooltip: vampire-class-gargantua-tooltip
+  briefingText: vampire-class-gargantua-briefing
+  briefingColor: "#b22222"
+  briefingSound: /Audio/_Reserve/Effects/vampire/class_gargantua.ogg
   icon:
     sprite: _Reserve/Vampire/Gargantua.rsi
     state: blood_swell
@@ -46,10 +56,14 @@
     - ActionVampireOverwhelmingForce
     - ActionVampireDemonicGrasp
     - ActionVampireCharge
+    - ActionVampireDesecratedDuel
 
 - type: vampireClass
   id: Dantalion
   tooltip: vampire-class-dantalion-tooltip
+  briefingText: vampire-class-dantalion-briefing
+  briefingColor: "#4b0082"
+  briefingSound: /Audio/_Reserve/Effects/vampire/class_dantalion.ogg
   icon:
     sprite: _Reserve/Vampire/Dantalion.rsi
     state: enthrall

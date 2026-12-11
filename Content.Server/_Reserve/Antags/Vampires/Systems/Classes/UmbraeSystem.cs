@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Linq;
 using System.Numerics;
+using Content.Goobstation.Common.Weapons.Ranged;
+using Content.Goobstation.Shared.LightDetection.Components;
 using Content.Server.Actions;
 using Content.Goobstation.Common.Religion;
 using Content.Server.Light.Components;
@@ -12,25 +15,33 @@ using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
 using Content.Shared._Reserve.Examine;
 using Content.Shared.Alert;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory;
 using Content.Shared.Light.Components;
+using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
+using Content.Shared.Projectiles;
 using Content.Shared.Stealth;
 using Content.Shared.Stealth.Components;
 using Content.Shared.Temperature.Components;
+using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Spawners;
 using Robust.Shared.Timing;
 using Content.Shared.Mobs;
 
@@ -53,6 +64,10 @@ public sealed class UmbraeSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly IRobustRandom _rand = default!;
+    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private readonly HandheldLightSystem _handheldLight = default!;
+    [Dependency] private readonly UnpoweredFlashlightSystem _unpoweredLight = default!;
+    [Dependency] private readonly MovementSpeedModifierSystem _movement = default!;
 
     [Dependency] private readonly PoweredLightSystem _poweredLightSystem = default!;
     [Dependency] private readonly TemperatureSystem _temperatureSystem = default!;
@@ -65,6 +80,7 @@ public sealed class UmbraeSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<VampireComponent, VampireCloakOfDarknessActionEvent>(OnCloakOfDarkness);
+        SubscribeLocalEvent<VampireComponent, VampireUmbralSightActionEvent>(OnUmbralSight);
         SubscribeLocalEvent<VampireComponent, VampireDarkPassageActionEvent>(OnDarkPassage);
         SubscribeLocalEvent<VampireComponent, VampireExtinguishActionEvent>(OnExtinguish);
         SubscribeLocalEvent<VampireComponent, VampireEternalDarknessActionEvent>(OnEternalDarkness);
@@ -76,6 +92,9 @@ public sealed class UmbraeSystem : EntitySystem
         SubscribeLocalEvent<UmbraeComponent, VampireBloodDrankEvent>(OnBloodDrank);
         SubscribeLocalEvent<UmbraeComponent, VampireFullPowerAchievedEvent>(OnFullPower);
         SubscribeLocalEvent<UmbraeComponent, MobStateChangedEvent>(OnUmbraeMobStateChanged);
+        SubscribeLocalEvent<UmbraeComponent, RefreshMovementSpeedModifiersEvent>(OnCloakRefreshMovementSpeed);
+        SubscribeLocalEvent<UmbraeComponent, BeforeDamageChangedEvent>(OnUmbraeDamageChanged);
+        SubscribeLocalEvent<MobStateComponent, AmmoShotUserEvent>(OnAmmoShot);
     }
 
     public override void Update(float frameTime)
@@ -87,6 +106,14 @@ public sealed class UmbraeSystem : EntitySystem
         {
             if (!umbrae.CloakOfDarknessActive)
                 continue;
+
+            if (HasComp<OnFireComponent>(uid))
+            {
+                DeactivateCloakOfDarkness(uid, umbrae);
+                SetCloakActionToggled(uid, false);
+                _popup.PopupEntity(Loc.GetString("action-vampire-cloak-of-darkness-fire"), uid, uid, PopupType.SmallCaution);
+                continue;
+            }
 
             var visibility = GetCloakOfDarknessVisibility(uid, xform, umbrae);
             _stealth.SetVisibility(uid, visibility, stealth);
@@ -106,19 +133,30 @@ public sealed class UmbraeSystem : EntitySystem
 
     private void OnUmbraeMobStateChanged(EntityUid uid, UmbraeComponent umbrae, ref MobStateChangedEvent args)
     {
-        if (args.NewMobState != MobState.Critical)
+        if (args.NewMobState == MobState.Alive)
             return;
 
-        if (!umbrae.CloakOfDarknessActive)
-            return;
+        if (umbrae.CloakOfDarknessActive)
+        {
+            DeactivateCloakOfDarkness(uid, umbrae);
+            SetCloakActionToggled(uid, false);
+        }
 
-        DeactivateCloakOfDarkness(uid, umbrae);
+        if (args.NewMobState == MobState.Dead
+            && umbrae.EternalDarknessActive
+            && TryComp<VampireComponent>(uid, out var vampire))
+        {
+            DeactivateEternalDarkness(uid, vampire, umbrae);
+        }
+    }
 
+    private void SetCloakActionToggled(EntityUid uid, bool toggled)
+    {
         if (TryComp<VampireComponent>(uid, out var vampire)
             && vampire.ActionEntities.TryGetValue("ActionVampireCloakOfDarkness", out var actionEntity)
             && _actions.GetAction(actionEntity) is { } action)
         {
-            _actions.SetToggled(action.AsNullable(), false);
+            _actions.SetToggled(action.AsNullable(), toggled);
         }
     }
 
@@ -154,11 +192,19 @@ public sealed class UmbraeSystem : EntitySystem
         {
             DeactivateCloakOfDarkness(uid, umbrae);
             _popup.PopupEntity(Loc.GetString("action-vampire-cloak-of-darkness-stop"), uid, uid);
+            _audio.PlayPvs(args.Sound, uid);
         }
         else
         {
+            if (HasComp<OnFireComponent>(uid))
+            {
+                _popup.PopupEntity(Loc.GetString("action-vampire-cloak-of-darkness-fire"), uid, uid, PopupType.SmallCaution);
+                return;
+            }
+
             ActivateCloakOfDarkness(uid, umbrae);
             _popup.PopupEntity(Loc.GetString("action-vampire-cloak-of-darkness-start"), uid, uid);
+            _audio.PlayPvs(args.Sound, uid);
         }
 
         if (_actions.GetAction(actionEntity) is { } action)
@@ -169,56 +215,135 @@ public sealed class UmbraeSystem : EntitySystem
 
     private void ActivateCloakOfDarkness(EntityUid uid, UmbraeComponent comp)
     {
+        comp.HadLightDetection = HasComp<LightDetectionComponent>(uid);
+        EnsureComp<LightDetectionComponent>(uid);
+
         comp.CloakOfDarknessActive = true;
         Dirty(uid, comp);
 
         var stealth = EnsureComp<StealthComponent>(uid);
         _stealth.SetEnabled(uid, true, stealth);
-        _stealth.SetVisibility(uid, comp.CloakOfDarknessMinVisibility, stealth);
+        _stealth.SetVisibility(uid, GetCloakOfDarknessVisibility(uid, Transform(uid), comp), stealth);
+        _movement.RefreshMovementSpeedModifiers(uid);
     }
 
     private void DeactivateCloakOfDarkness(EntityUid uid, UmbraeComponent comp)
     {
         comp.CloakOfDarknessActive = false;
+
+        if (!comp.HadLightDetection)
+            RemComp<LightDetectionComponent>(uid);
+
+        comp.HadLightDetection = false;
         Dirty(uid, comp);
 
         RemComp<StealthComponent>(uid);
+        _movement.RefreshMovementSpeedModifiers(uid);
+    }
+
+    private void OnCloakRefreshMovementSpeed(EntityUid uid, UmbraeComponent comp, RefreshMovementSpeedModifiersEvent args)
+    {
+        if (comp.CloakOfDarknessActive)
+            args.ModifySpeed(comp.CloakSpeedMultiplier);
+    }
+
+    private void OnUmbraeDamageChanged(EntityUid uid, UmbraeComponent comp, ref BeforeDamageChangedEvent args)
+    {
+        if (!comp.CloakOfDarknessActive)
+            return;
+
+        foreach (var key in args.Damage.DamageDict.Keys.ToArray())
+        {
+            if (key is not ("Heat" or "Shock"))
+                continue;
+
+            var value = args.Damage.DamageDict[key];
+            if (value > 0)
+                args.Damage.DamageDict[key] = value * comp.CloakBurnVulnerability;
+        }
+    }
+
+    private void OnUmbralSight(EntityUid uid, VampireComponent comp, ref VampireUmbralSightActionEvent args)
+    {
+        if (args.Handled || !TryComp<UmbraeComponent>(uid, out var umbrae))
+            return;
+
+        if (!comp.FullPower)
+        {
+            _popup.PopupEntity(Loc.GetString("action-vampire-not-enough-power"), uid, uid);
+            args.Handled = true;
+            return;
+        }
+
+        umbrae.UmbralSightActive = !umbrae.UmbralSightActive;
+        Dirty(uid, umbrae);
+
+        _eye.SetDrawFov(uid, !umbrae.UmbralSightActive);
+
+        if (umbrae.UmbralSightActive)
+            EnsureComp<ExamineThroughWallsComponent>(uid);
+        else
+            RemComp<ExamineThroughWallsComponent>(uid);
+
+        if (_actions.GetAction(args.Action.Owner) is { } action)
+            _actions.SetToggled(action.AsNullable(), umbrae.UmbralSightActive);
+
+        _popup.PopupEntity(
+            Loc.GetString(umbrae.UmbralSightActive
+                ? "action-vampire-umbral-sight-start"
+                : "action-vampire-umbral-sight-stop"),
+            uid,
+            uid);
+
+        args.Handled = true;
     }
 
     private float GetCloakOfDarknessVisibility(EntityUid uid, TransformComponent xform, UmbraeComponent comp)
     {
         var range = comp.CloakOfDarknessRevealRange;
-        if (range <= 0f)
-            return comp.CloakOfDarknessMinVisibility;
+        var proximityVis = comp.CloakOfDarknessMinVisibility;
 
-        var center = _transform.GetWorldPosition(xform);
-        var closest = range;
-
-        foreach (var ent in _lookup.GetEntitiesInRange(xform.Coordinates, range))
+        if (range > 0f)
         {
-            if (ent == uid)
-                continue;
+            var center = _transform.GetWorldPosition(xform);
+            var closest = range;
 
-            if (!HasComp<HumanoidAppearanceComponent>(ent) || HasComp<VampireComponent>(ent))
-                continue;
+            foreach (var ent in _lookup.GetEntitiesInRange(xform.Coordinates, range))
+            {
+                if (ent == uid)
+                    continue;
 
-            if (TryComp<MobStateComponent>(ent, out var mob)
-                && mob.CurrentState == MobState.Dead)
-                continue;
+                if (!HasComp<HumanoidAppearanceComponent>(ent) || HasComp<VampireComponent>(ent))
+                    continue;
 
-            var targetPos = _transform.GetWorldPosition(Transform(ent));
-            var dist = (targetPos - center).Length();
+                if (TryComp<MobStateComponent>(ent, out var mob)
+                    && mob.CurrentState == MobState.Dead)
+                    continue;
 
-            if (dist < closest)
-                closest = dist;
+                var targetPos = _transform.GetWorldPosition(Transform(ent));
+                var dist = (targetPos - center).Length();
+
+                if (dist < closest)
+                    closest = dist;
+            }
+
+            if (closest < range)
+            {
+                var t = 1f - Math.Clamp(closest / range, 0f, 1f);
+                proximityVis = comp.CloakOfDarknessMinVisibility
+                               + ((comp.CloakOfDarknessMaxVisibility - comp.CloakOfDarknessMinVisibility) * t);
+            }
         }
 
-        if (closest >= range)
-            return comp.CloakOfDarknessMinVisibility;
+        if (TryComp<LightDetectionComponent>(uid, out var lightDetection) && lightDetection.CurrentLightLevel > 0f)
+        {
+            var lightFactor = Math.Clamp(lightDetection.CurrentLightLevel / 1.5f, 0f, 1f);
+            var lightVis = comp.CloakOfDarknessMinVisibility
+                           + ((comp.CloakOfDarknessMaxVisibility - comp.CloakOfDarknessMinVisibility) * lightFactor);
+            return Math.Max(proximityVis, lightVis);
+        }
 
-        var t = 1f - Math.Clamp(closest / range, 0f, 1f);
-        return comp.CloakOfDarknessMinVisibility
-               + ((comp.CloakOfDarknessMaxVisibility - comp.CloakOfDarknessMinVisibility) * t);
+        return proximityVis;
     }
 
     private void OnShadowSnare(EntityUid uid, VampireComponent comp, ref VampireShadowSnareActionEvent args)
@@ -311,20 +436,50 @@ public sealed class UmbraeSystem : EntitySystem
 
         var toProcess = _lookup.GetEntitiesInRange(center, args.Radius);
         var count = 0;
+        var processed = new HashSet<EntityUid>();
         foreach (var ent in toProcess)
         {
             if (ent == uid)
                 continue;
 
-            if (TryComp<PoweredLightComponent>(ent, out var light))
-            {
-                _poweredLightSystem.TryDestroyBulb(ent, light);
+            if (processed.Add(ent) && TryExtinguishLightEntity(ent))
                 count++;
+
+            if (HasComp<HumanoidAppearanceComponent>(ent))
+            {
+                foreach (var item in _inventory.GetHandOrInventoryEntities(ent))
+                {
+                    if (processed.Add(item) && TryExtinguishLightEntity(item))
+                        count++;
+                }
             }
         }
 
         _popup.PopupEntity(Loc.GetString("action-vampire-extinguish-activated", ("count", count)), uid, uid);
         args.Handled = true;
+    }
+
+    private bool TryExtinguishLightEntity(EntityUid ent)
+    {
+        if (TryComp<PoweredLightComponent>(ent, out var light) && light.On)
+        {
+            _poweredLightSystem.TryDestroyBulb(ent, light);
+            return true;
+        }
+
+        if (TryComp<HandheldLightComponent>(ent, out var handheld) && handheld.Activated)
+        {
+            _handheldLight.TurnOff((ent, handheld), makeNoise: false);
+            return true;
+        }
+
+        if (TryComp<UnpoweredFlashlightComponent>(ent, out var unpowered) && unpowered.LightOn)
+        {
+            _unpoweredLight.SetLight((ent, unpowered), false, quiet: true);
+            return true;
+        }
+
+        return false;
     }
 
     private void OnEternalDarkness(EntityUid uid, VampireComponent comp, ref VampireEternalDarknessActionEvent args)
@@ -430,6 +585,12 @@ public sealed class UmbraeSystem : EntitySystem
     private void DeactivateEternalDarkness(EntityUid uid, VampireComponent comp, UmbraeComponent umbrae, string? message = null)
     {
         umbrae.EternalDarknessActive = false;
+        umbrae.EternalDarknessLoopId++;
+
+        if (umbrae.EternalDarknessAuraEntity != null && Exists(umbrae.EternalDarknessAuraEntity))
+            QueueDel(umbrae.EternalDarknessAuraEntity.Value);
+
+        umbrae.EternalDarknessAuraEntity = null;
 
         if (comp.ActionEntities.TryGetValue("ActionVampireEternalDarkness", out var actionEntity) && _actions.GetAction(actionEntity) is { } action)
             _actions.SetToggled(action.AsNullable(), false);
@@ -438,6 +599,46 @@ public sealed class UmbraeSystem : EntitySystem
             _popup.PopupEntity(message, uid, uid);
 
         Dirty(uid, umbrae);
+    }
+
+    private void OnAmmoShot(EntityUid shooter, MobStateComponent mobState, AmmoShotUserEvent args)
+    {
+        if (args.FiredProjectiles == null || args.FiredProjectiles.Count == 0)
+            return;
+
+        var shooterCoords = _transform.GetMapCoordinates(shooter);
+        float? multiplier = null;
+
+        var query = EntityQueryEnumerator<UmbraeComponent, VampireComponent, TransformComponent>();
+        while (query.MoveNext(out EntityUid _, out var umbrae, out var vampire, out var vampXform))
+        {
+            if (!umbrae.EternalDarknessActive || vampXform.MapID != shooterCoords.MapId)
+                continue;
+
+            var radius = 8f;
+            var dmgMult = 0.5f;
+            if (vampire.ActionEntities.TryGetValue("ActionVampireEternalDarkness", out var actionEnt)
+                && _actions.GetEvent(actionEnt) is VampireEternalDarknessActionEvent darknessEv)
+            {
+                radius = darknessEv.LaserSuppressRadius;
+                dmgMult = darknessEv.LaserDamageMultiplier;
+            }
+
+            var vampPos = _transform.GetWorldPosition(vampXform);
+            if ((vampPos - shooterCoords.Position).Length() <= radius)
+                multiplier = multiplier == null ? dmgMult : Math.Min(multiplier.Value, dmgMult);
+        }
+
+        if (multiplier == null)
+            return;
+
+        foreach (var proj in args.FiredProjectiles)
+        {
+            if (!HasComp<ReflectiveComponent>(proj) || !TryComp<ProjectileComponent>(proj, out var projComp))
+                continue;
+
+            projComp.Damage *= multiplier.Value;
+        }
     }
 
     private void ProcessEternalDarknessEffects(EntityUid uid,
@@ -610,7 +811,33 @@ public sealed class UmbraeSystem : EntitySystem
         if (umbrae.SpawnedShadowAnchorBeacon == null || !Exists(umbrae.SpawnedShadowAnchorBeacon))
             return;
 
-        ReturnToShadowAnchor(uid, umbrae);
+        var beacon = umbrae.SpawnedShadowAnchorBeacon.Value;
+        var mapCoords = _transform.GetMapCoordinates(beacon);
+
+        QueueDel(beacon);
+        umbrae.SpawnedShadowAnchorBeacon = null;
+        umbrae.ShadowAnchorLoopId++;
+        Dirty(uid, umbrae);
+
+        if (_vampire.TrySpawnStrippedIllusionClone(uid, mapCoords, out var clone))
+        {
+            EnsureComp<TimedDespawnComponent>(clone).Lifetime = 6f;
+        }
+
+        if (!umbrae.CloakOfDarknessActive)
+        {
+            var stealth = EnsureComp<StealthComponent>(uid);
+            _stealth.SetEnabled(uid, true, stealth);
+            _stealth.SetVisibility(uid, -1f, stealth);
+
+            Timer.Spawn(TimeSpan.FromSeconds(4), () =>
+            {
+                if (Exists(uid) && (!TryComp<UmbraeComponent>(uid, out var u2) || !u2.CloakOfDarknessActive))
+                    RemComp<StealthComponent>(uid);
+            });
+        }
+
+        _popup.PopupEntity(Loc.GetString("action-vampire-shadow-anchor-fake-recall"), uid, uid);
     }
 
     private void ReturnToShadowAnchor(EntityUid uid, UmbraeComponent umbrae)
@@ -764,9 +991,6 @@ public sealed class UmbraeSystem : EntitySystem
     }
     private void OnFullPower(EntityUid uid, UmbraeComponent umbrae, VampireFullPowerAchievedEvent args)
     {
-        _eye.SetDrawFov(uid, false);
-        // Without FOV the vampire sees through walls, so let it examine what it sees
-        EnsureComp<ExamineThroughWallsComponent>(uid);
         _popup.PopupEntity(Loc.GetString("vampire-umbrae-full-power-fov"), uid, uid, PopupType.Large);
     }
 }

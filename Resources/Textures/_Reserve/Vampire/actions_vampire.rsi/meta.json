@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from Paradise Station 13",
+    "copyright": "Taken from Paradise Station 13; lair and lair_tp drawn by @Lumminal (Github)",
     "size": {
         "x": 32,
         "y": 32
@@ -30,6 +30,12 @@
         },
         {
             "name": "survive_icon"
+        },
+        {
+            "name": "lair"
+        },
+        {
+            "name": "lair_tp"
         }
     ]
 }

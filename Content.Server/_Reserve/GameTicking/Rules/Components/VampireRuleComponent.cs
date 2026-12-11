@@ -11,7 +11,8 @@ public sealed partial class VampireRuleComponent : Component
     public readonly List<ProtoId<EntityPrototype>> BaseObjectives = new()
     {
         "VampireKillRandomPersonObjective",
-        "VampireDrainObjective"
+        "VampireDrainObjective",
+        "VampireBloodsuckObjective"
     };
 
     public readonly List<ProtoId<EntityPrototype>> EscapeObjectives = new()

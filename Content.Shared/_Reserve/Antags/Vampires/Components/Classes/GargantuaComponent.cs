@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared._Reserve.Antags.Vampires.Components.Classes;
@@ -32,4 +33,19 @@ public sealed partial class GargantuaComponent : VampireClassComponent
 
     [DataField]
     public EntityUid? BloodSwellShootLastGun;
+
+    [DataField]
+    public EntityUid? DuelTarget;
+
+    [DataField]
+    public TimeSpan? DuelEndTime;
+
+    [DataField]
+    public TimeSpan NextDuelHealTick;
+
+    [DataField]
+    public List<EntityUid> DuelArenaWalls = new();
+
+    [DataField]
+    public SoundSpecifier? DuelEndSound;
 }

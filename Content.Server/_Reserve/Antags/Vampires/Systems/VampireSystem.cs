@@ -1,15 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Actions;
+using Content.Server.Antag;
 using Content.Server._Reserve.Antags.Vampires.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
+using Content.Server.Medical;
+using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Shared.Bible;
 using Content.Goobstation.Shared.Overlays;
+using Content.Goobstation.Shared.Religion;
+using Content.Goobstation.Shared.Religion.Nullrod.Components;
 using Content.Server.Objectives.Components;
 using Content.Server.Objectives.Systems;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
 using Content.Shared._Reserve.Antags.Vampires.Prototypes;
+using Content.Shared._Starlight.CollectiveMind;
+using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Drunk;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared.Alert;
@@ -28,12 +39,16 @@ using Content.Server.Body.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Popups;
+using Content.Shared.Stacks;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared.Prayer;
+using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Zombies;
 using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Player;
@@ -53,11 +68,16 @@ public sealed partial class VampireSystem : EntitySystem
     #endregion
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
+    [Dependency] private readonly AntagSelectionSystem _antag = default!;
     [Dependency] private readonly BloodstreamSystem _blood = default!;
+    [Dependency] private readonly BodySystem _body = default!;
+    [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!;
+    [Dependency] private readonly SharedDrunkSystem _drunk = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedStackSystem _stack = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -77,6 +97,7 @@ public sealed partial class VampireSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly Content.Shared.Mind.SharedMindSystem _mind = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private readonly VomitSystem _vomit = default!;
     private ISawmill? _sawmill;
     private static readonly ProtoId<DamageGroupPrototype> _bruteGroupId = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> _burnGroupId = "Burn";
@@ -84,6 +105,7 @@ public sealed partial class VampireSystem : EntitySystem
     private static readonly ProtoId<DamageTypePrototype> _poisonTypeId = "Poison";
     private static readonly ProtoId<DamageTypePrototype> _oxyLossTypeId = "Asphyxiation";
     private static readonly ProtoId<DamageTypePrototype> _heatTypeId = "Heat";
+    private static readonly ProtoId<ReagentPrototype> _allicinReagentId = "Allicin";
     private static readonly SoundSpecifier _spaceBurnSound = new SoundPathSpecifier("/Audio/Effects/lightburn.ogg");
 
     public override void Initialize()
@@ -94,6 +116,10 @@ public sealed partial class VampireSystem : EntitySystem
         SubscribeLocalEvent<VampireComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<VampireComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<VampireComponent, VampireProgressionChangedEvent>(OnProgressionChanged);
+        SubscribeLocalEvent<VampireComponent, VampireBloodAlertEvent>(OnBloodAlertClick);
+        SubscribeLocalEvent<VampireComponent, BibleSmiteUsed>(OnBibleSmite);
+        SubscribeLocalEvent<VampireComponent, StartCollideEvent>(OnGarlicCollide);
+        SubscribeLocalEvent<NullrodComponent, MeleeHitEvent>(OnNullrodMeleeHit);
         SubscribeLocalEvent<ActionsComponent, ComponentStartup>(OnActionsComponentStartup);
         SubscribeLocalEvent<VampireComponent, ComponentRemove>(OnComponentRemove);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
@@ -125,7 +151,10 @@ public sealed partial class VampireSystem : EntitySystem
 
             // Dead vampires don't get hungry
             if (!_mobState.IsDead(uid))
+            {
                 ProcessBloodDecay(uid, comp);
+                HandleGarlicInBody(uid, comp);
+            }
 
             HandleHolyWater(uid, comp);
             HandleHolyPlace(uid, comp);
@@ -418,9 +447,70 @@ public sealed partial class VampireSystem : EntitySystem
     {
         CleanMissingActions(comp);
         HandleClassSelection(uid, comp);
+        EnsureNightVision(uid, comp);
         EnsureRejuvenateUpgrade(uid, comp);
+        EnsureGargantuaUpgrades(uid, comp);
         TryGrantClassAbilities(uid, comp);
         RefreshAllActions(uid, comp);
+    }
+
+    private void EnsureNightVision(EntityUid uid, VampireComponent comp)
+    {
+        if (comp.NightVisionGranted || comp.TotalBlood < comp.NightVisionBloodThreshold)
+            return;
+
+        comp.NightVisionGranted = true;
+        EnsureComp<NightVisionComponent>(uid);
+        _popup.PopupEntity(Loc.GetString("vampire-night-vision-gained"), uid, uid, PopupType.Large);
+        Dirty(uid, comp);
+    }
+
+    private void EnsureGargantuaUpgrades(EntityUid uid, VampireComponent comp)
+    {
+        if (!HasComp<GargantuaComponent>(uid))
+            return;
+
+        const string gargRejuvId = "ActionVampireGargantuaRejuvenate";
+        if (!comp.ActionEntities.ContainsKey(gargRejuvId))
+        {
+            EntityUid? action = null;
+            _actions.AddAction(uid, ref action, gargRejuvId, uid);
+            if (action != null)
+                comp.ActionEntities[gargRejuvId] = action.Value;
+
+            foreach (var oldRejuv in comp.RejuvenateActions)
+            {
+                if (comp.ActionEntities.TryGetValue(oldRejuv, out var oldAction))
+                {
+                    _actions.RemoveAction(uid, oldAction);
+                    comp.ActionEntities.Remove(oldRejuv);
+                }
+            }
+
+            Dirty(uid, comp);
+        }
+
+        const string swellI = "ActionVampireBloodSwell";
+        const string swellII = "ActionVampireBloodSwellII";
+        var tier2Threshold = GetActionBloodThreshold(swellII);
+        if (comp.TotalBlood >= tier2Threshold)
+        {
+            if (!comp.ActionEntities.ContainsKey(swellII))
+            {
+                EntityUid? swellIIAction = null;
+                _actions.AddAction(uid, ref swellIIAction, swellII, uid);
+                if (swellIIAction != null)
+                    comp.ActionEntities[swellII] = swellIIAction.Value;
+            }
+
+            if (comp.ActionEntities.TryGetValue(swellI, out var swellIAction))
+            {
+                _actions.RemoveAction(uid, swellIAction);
+                comp.ActionEntities.Remove(swellI);
+            }
+
+            Dirty(uid, comp);
+        }
     }
 
     private void CleanMissingActions(VampireComponent comp)
@@ -444,6 +534,11 @@ public sealed partial class VampireSystem : EntitySystem
         _ui.SetUi(uid, VampireLocateUiKey.Key, new InterfaceData("VampireLocateBui", interactionRange: 0f));
 
         EnsureComp<VampireSunlightComponent>(uid);
+        EnsureComp<ZombieImmuneComponent>(uid);
+        var weak = EnsureComp<WeakToHolyComponent>(uid);
+        weak.AlwaysTakeHoly = true;
+        Dirty(uid, weak);
+
         foreach (var actionId in comp.BaseVampireActions)
         {
             EntityUid? action = null;
@@ -470,6 +565,7 @@ public sealed partial class VampireSystem : EntitySystem
     private void OnShutdown(EntityUid uid, VampireComponent comp, ComponentShutdown args)
     {
         RemComp<NightVisionComponent>(uid);
+        RemComp<WeakToHolyComponent>(uid);
         if (TryComp<VampireDrainBeamComponent>(uid, out var drainBeamComp))
         {
             foreach (var connection in drainBeamComp.ActiveBeams.Values)
@@ -581,6 +677,9 @@ public sealed partial class VampireSystem : EntitySystem
     }
     private void EnsureRejuvenateUpgrade(EntityUid uid, VampireComponent comp)
     {
+        if (HasComp<GargantuaComponent>(uid))
+            return;
+
         if (comp.RejuvenateActions.Count < 2)
         {
             _sawmill?.Error($"Vampire {ToPrettyString(uid)} missing rejuvenate action config");
@@ -612,15 +711,119 @@ public sealed partial class VampireSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    public void AdjustNullification(EntityUid uid, VampireComponent comp, int delta)
+    {
+        if (comp.FullPower && delta > 0)
+            return;
+
+        var next = Math.Clamp(comp.Nullification + delta, 0, comp.MaxNullification);
+        if (next == comp.Nullification)
+            return;
+
+        var wasBlocked = comp.Nullification >= comp.NullificationBlockThreshold;
+        comp.Nullification = next;
+        Dirty(uid, comp);
+
+        if (!wasBlocked && next >= comp.NullificationBlockThreshold)
+            _popup.PopupEntity(Loc.GetString("vampire-nullification-maxed"), uid, uid, PopupType.LargeCaution);
+    }
+
+    private void OnNullrodMeleeHit(Entity<NullrodComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit || !HasComp<BibleUserComponent>(args.User))
+            return;
+
+        foreach (var hit in args.HitEntities)
+        {
+            if (!TryComp<VampireComponent>(hit, out var vamp) || vamp.FullPower)
+                continue;
+
+            AdjustNullification(hit, vamp, vamp.NullRodNullification);
+            _popup.PopupEntity(Loc.GetString("vampire-nullified-hit", ("amount", vamp.Nullification)), hit, hit, PopupType.MediumCaution);
+        }
+    }
+
+    private void OnBibleSmite(Entity<VampireComponent> ent, ref BibleSmiteUsed args)
+    {
+        if (ent.Comp.FullPower)
+            return;
+
+        AdjustNullification(ent.Owner, ent.Comp, ent.Comp.NullRodNullification);
+    }
+
+    private void OnBloodAlertClick(Entity<VampireComponent> ent, ref VampireBloodAlertEvent args)
+    {
+        var comp = ent.Comp;
+        var msg = comp.Nullification > 0 && !comp.FullPower
+            ? Loc.GetString("vampire-blood-alert-popup-nullified",
+                ("usable", comp.DrunkBlood),
+                ("total", comp.TotalBlood),
+                ("victims", comp.UniqueHumanoidVictims),
+                ("nullification", comp.Nullification))
+            : Loc.GetString("vampire-blood-alert-popup",
+                ("usable", comp.DrunkBlood),
+                ("total", comp.TotalBlood),
+                ("victims", comp.UniqueHumanoidVictims));
+
+        _popup.PopupEntity(msg, ent.Owner, ent.Owner, PopupType.Large);
+    }
+
+    private FixedPoint2 GetTotalReagentAcrossBody(EntityUid uid, ProtoId<ReagentPrototype> reagentId)
+    {
+        var total = _solution.GetTotalPrototypeQuantity(uid, reagentId);
+        foreach (var stomach in _body.GetBodyOrganEntityComps<StomachComponent>(uid))
+        {
+            if (_solution.ResolveSolution(stomach.Owner, Content.Shared.Body.Systems.StomachSystem.DefaultSolutionName, ref stomach.Comp1.Solution, out var sol))
+                total += sol.GetTotalPrototypeQuantity(reagentId);
+        }
+
+        return total;
+    }
+
+    private void HandleGarlicInBody(EntityUid uid, VampireComponent comp)
+    {
+        if (_timing.CurTime < comp.NextGarlicTime)
+            return;
+
+        if (GetTotalReagentAcrossBody(uid, _allicinReagentId) >= FixedPoint2.New(1))
+            TriggerGarlicReaction(uid, comp);
+    }
+
+    private void OnGarlicCollide(Entity<VampireComponent> ent, ref StartCollideEvent args)
+    {
+        if (_timing.CurTime < ent.Comp.NextGarlicTime)
+            return;
+
+        var other = args.OtherEntity;
+        if (HasComp<MobStateComponent>(other))
+            return;
+
+        var hasGarlic = _solution.GetTotalPrototypeQuantity(other, _allicinReagentId) > FixedPoint2.Zero
+            || (TryComp<FlavorProfileComponent>(other, out var flavor) && flavor.Flavors.Contains("garlic"));
+
+        if (!hasGarlic)
+            return;
+
+        TriggerGarlicReaction(ent.Owner, ent.Comp);
+    }
+
+    private void TriggerGarlicReaction(EntityUid uid, VampireComponent comp)
+    {
+        comp.NextGarlicTime = _timing.CurTime + comp.GarlicCooldown;
+        _popup.PopupEntity(Loc.GetString("vampire-garlic-vomit"), uid, uid, PopupType.MediumCaution);
+        _vomit.Vomit(uid);
+        _drunk.TryApplyDrunkenness(uid, TimeSpan.FromSeconds(60));
+    }
+
     private void HandleHolyWater(EntityUid uid, VampireComponent comp)
     {
-        if (comp.UniqueHumanoidVictims < 1)
+        if (comp.FullPower || comp.UniqueHumanoidVictims < 1)
             return;
 
         if (_timing.CurTime < comp.NextHolyWaterTick)
             return;
 
-        var holywater = _solution.GetTotalPrototypeQuantity(uid, comp.HolyWaterReagentId);
+        var holywater = GetTotalReagentAcrossBody(uid, comp.HolyWaterReagentId);
         if (holywater <= FixedPoint2.Zero)
             return;
 
@@ -628,6 +831,10 @@ public sealed partial class VampireSystem : EntitySystem
             return;
 
         comp.NextHolyWaterTick = _timing.CurTime + comp.HolyTickDelay;
+
+        AdjustNullification(uid, comp, comp.HolyWaterNullification);
+        if (_rand.Prob(0.2f))
+            _vomit.Vomit(uid);
 
         if (comp.DrunkBlood > 0)
         {
@@ -637,7 +844,7 @@ public sealed partial class VampireSystem : EntitySystem
             ApplyGroupDamage(uid, _bruteGroupId, 3f);
 
             if (TryComp(uid, out StaminaComponent? stamina))
-                _stamina.TakeStaminaDamage(uid, 5f, stamina);
+                _stamina.TakeStaminaDamage(uid, 10f, stamina);
 
             return;
         }
@@ -649,16 +856,21 @@ public sealed partial class VampireSystem : EntitySystem
 
     private void HandleHolyPlace(EntityUid uid, VampireComponent comp)
     {
-        if (comp.UniqueHumanoidVictims < 1)
-            return;
-
         if (_timing.CurTime < comp.NextHolyPlaceTick)
             return;
 
-        if (!IsInHolyPlace(uid, comp))
-            return;
+        var inHoly = !comp.FullPower
+            && comp.UniqueHumanoidVictims >= 1
+            && !(TryComp(uid, out MobStateComponent? mobState) && mobState.CurrentState == Shared.Mobs.MobState.Dead)
+            && IsInHolyPlace(uid, comp);
 
-        if (TryComp(uid, out MobStateComponent? mobState) && mobState.CurrentState == Shared.Mobs.MobState.Dead)
+        if (comp.InHolyPlace != inHoly)
+        {
+            comp.InHolyPlace = inHoly;
+            Dirty(uid, comp);
+        }
+
+        if (!inHoly)
             return;
 
         comp.NextHolyPlaceTick = _timing.CurTime + comp.HolyTickDelay;
@@ -757,10 +969,24 @@ public sealed partial class VampireSystem : EntitySystem
         EntityManager.AddComponent(uid, classComp);
 
         if (classProto.ID == "Umbrae")
+        {
+            comp.NightVisionGranted = true;
             EnsureComp<NightVisionComponent>(uid);
+        }
+        else if (classProto.ID == "Dantalion")
+        {
+            var cm = EnsureComp<CollectiveMindComponent>(uid);
+            cm.Channels.Add("Dantalion");
+            cm.DefaultChannel ??= "Dantalion";
+            _collectiveMind.UpdateCollectiveMind(uid, cm);
+            Dirty(uid, cm);
+        }
 
         comp.ChosenClassId = classProto.ID;
         _vampireClasses.WithLabels(classProto.ID).Inc();
+
+        if (classProto.BriefingText != null)
+            _antag.SendBriefing(uid, Loc.GetString(classProto.BriefingText), classProto.BriefingColor, classProto.BriefingSound);
 
         var classSelectAction = comp.ClassSelectActionId;
         if (comp.ActionEntities.TryGetValue(classSelectAction, out var actionEntity))
@@ -786,13 +1012,25 @@ public sealed partial class VampireSystem : EntitySystem
 
     #region Objectives
     private void InitializeObjectives()
-        => SubscribeLocalEvent<BloodDrainConditionComponent, ObjectiveGetProgressEvent>(OnBloodDrainGetProgress);
+    {
+        SubscribeLocalEvent<BloodDrainConditionComponent, ObjectiveGetProgressEvent>(OnBloodDrainGetProgress);
+        SubscribeLocalEvent<VampireSuckConditionComponent, ObjectiveGetProgressEvent>(OnBloodSuckGetProgress);
+    }
 
     private void OnBloodDrainGetProgress(EntityUid uid, BloodDrainConditionComponent comp, ref ObjectiveGetProgressEvent args)
     {
         var target = _number.GetTarget(uid);
         if (args.Mind.OwnedEntity != null && TryComp<VampireComponent>(args.Mind.OwnedEntity.Value, out var vampComp))
             args.Progress = target > 0 ? MathF.Min(vampComp.TotalBlood / target, 1f) : 1f;
+        else
+            args.Progress = 0f;
+    }
+
+    private void OnBloodSuckGetProgress(EntityUid uid, VampireSuckConditionComponent comp, ref ObjectiveGetProgressEvent args)
+    {
+        var target = _number.GetTarget(uid);
+        if (args.Mind.OwnedEntity != null && TryComp<VampireComponent>(args.Mind.OwnedEntity.Value, out var vampComp))
+            args.Progress = target > 0 ? MathF.Min((float) vampComp.ProgressionVictims.Count / target, 1f) : 1f;
         else
             args.Progress = 0f;
     }

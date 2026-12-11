@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Shared.Religion;
+using Content.Server.Atmos.Components;
+using Content.Server.Body.Components;
+using Content.Server.Cloning;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Prototypes;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Charges.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Cloning;
+using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -14,15 +22,21 @@ using Content.Shared.Damage.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.DoAfter;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
+using Content.Shared.Mind.Components;
+using Content.Shared.Nutrition.AnimalHusbandry;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Physics;
 using Content.Shared.Speech.Muting;
+using Content.Shared.Stacks;
 using Content.Shared.Stunnable;
+using Content.Shared.Temperature.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -45,6 +59,23 @@ public sealed partial class VampireSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private readonly CloningSystem _cloning = default!;
+
+    private static readonly ProtoId<CloningSettingsPrototype> _illusionCloningSettings = "Illusion";
+    private static readonly Type[] _cloneComponentsToRemove =
+    [
+        typeof(RespiratorComponent),
+        typeof(BarotraumaComponent),
+        typeof(HungerComponent),
+        typeof(ThirstComponent),
+        typeof(ReproductiveComponent),
+        typeof(ReproductivePartnerComponent),
+        typeof(TemperatureComponent),
+        typeof(ConsciousnessComponent),
+        typeof(PacifiedComponent),
+        typeof(BloodstreamComponent),
+        typeof(MindContainerComponent),
+    ];
     private static readonly SoundSpecifier _biteSound = new SoundPathSpecifier("/Audio/Effects/bite.ogg");
     private static readonly SoundSpecifier _devourSound = new SoundPathSpecifier("/Audio/Effects/demon_consume.ogg");
     private readonly Dictionary<EntityUid, List<EntityUid>> _playerShadowSnares = new();
@@ -135,7 +166,10 @@ public sealed partial class VampireSystem : EntitySystem
         UpdateVampireFedAlert(uid, comp);
 
         _audio.PlayPvs(_devourSound, uid);
-        QueueDel(used);
+        if (TryComp<StackComponent>(used, out var stack))
+            _stack.TryUse((used, stack), 1);
+        else
+            QueueDel(used);
 
         args.Handled = true;
     }
@@ -538,11 +572,30 @@ public sealed partial class VampireSystem : EntitySystem
     private void OnGlare(EntityUid uid, VampireComponent comp, ref VampireGlareActionEvent args)
     {
         if (args.Handled
-            || !comp.ActionEntities.TryGetValue("ActionVampireGlare", out var actionEntity)
-            || !CheckAndConsumeBloodCost(uid, comp, actionEntity))
+            || _mobState.IsIncapacitated(uid)
+            || !comp.ActionEntities.TryGetValue("ActionVampireGlare", out var actionEntity))
             return;
 
-        // Find targets within 1 tile around the vampire
+        var seeEv = new CanSeeAttemptEvent();
+        RaiseLocalEvent(uid, seeEv);
+        if (seeEv.Blind || (TryComp<BlindableComponent>(uid, out var blind) && blind.IsBlind))
+        {
+            _popup.PopupEntity(Loc.GetString("vampire-glare-blind"), uid, uid, PopupType.MediumCaution);
+            return;
+        }
+
+        if (!CheckAndConsumeBloodCost(uid, comp, actionEntity))
+            return;
+
+        var scale = TryComp<LimitedChargesComponent>(actionEntity, out var charges)
+            ? charges.MaxCharges / 4f
+            : 1f;
+
+        var performerStunned = HasComp<StunnedComponent>(uid) || HasComp<KnockedDownComponent>(uid);
+
+        _audio.PlayPvs(args.Sound, uid);
+
+        // Find targets around the vampire
         var targets = _lookup.GetEntitiesInRange(uid, args.Range, LookupFlags.Dynamic | LookupFlags.Sundries);
 
         var ourXform = Transform(uid);
@@ -551,50 +604,56 @@ public sealed partial class VampireSystem : EntitySystem
 
         foreach (var target in targets)
         {
-            if (target == uid)
+            if (target == uid || HasComp<VampireComponent>(target) || HasComp<VampireThrallComponent>(target))
                 continue;
-
-            var targetPosition = Transform(target).LocalPosition;
-            var vectorToTarget = Vector2.Normalize(targetPosition - ourPosition);
-
-            var dot = Vector2.Dot(ourDirection, vectorToTarget);
 
             if (!TryComp<StaminaComponent>(target, out var stam))
                 continue;
+
+            if (performerStunned)
+            {
+                _stun.TryAddParalyzeDuration(target, args.SideKnockdownDuration * scale);
+                _stamina.TakeStaminaDamage(target, args.SideStaminaDamage * scale, stam, source: uid);
+                continue;
+            }
+
+            var targetPosition = Transform(target).LocalPosition;
+            var delta = targetPosition - ourPosition;
+            var dot = delta.LengthSquared() < 0.01f
+                ? 1f
+                : Vector2.Dot(ourDirection, Vector2.Normalize(delta));
 
             var knockedDown = HasComp<KnockedDownComponent>(target);
 
             // If target in front
             if (dot > 0.7f && !knockedDown)
             {
-                _stun.TryAddParalyzeDuration(target, TimeSpan.FromSeconds(2));
+                _stun.TryAddParalyzeDuration(target, args.FrontKnockdownDuration * scale);
+                _stamina.TakeStaminaDamage(target, args.FrontStaminaDamage * scale, stam, source: uid);
 
-                _stamina.TakeStaminaDamage(target, args.FrontStaminaDamage, stam, source: uid);
-
-                // Mute for 8 second
                 EnsureComp<MutedComponent>(target);
-                Timer.Spawn(args.MuteDuration, () =>
+                Timer.Spawn(args.MuteDuration * scale, () =>
                 {
                     if (Exists(target))
                         RemComp<MutedComponent>(target);
                 });
 
-                StartGlareDotEffect(target, uid, args.DotStaminaDamage, 0, true);
-
-                return;
+                StartGlareDotEffect(target, uid, args.DotStaminaDamage * scale, 0, true);
+                continue;
             }
+
             // If target behind
-            else if (dot < -0.7f && !knockedDown)
-                _stamina.TakeStaminaDamage(target, args.BehindStaminaDamage, stam, source: uid);
+            if (dot < -0.7f && !knockedDown)
+            {
+                _stamina.TakeStaminaDamage(target, args.BehindStaminaDamage * scale, stam, source: uid);
+            }
             else
             {
-                _stun.TryAddParalyzeDuration(target, TimeSpan.FromSeconds(4));
-
-                _stamina.TakeStaminaDamage(target, args.SideStaminaDamage, stam, source: uid);
+                _stun.TryAddParalyzeDuration(target, args.SideKnockdownDuration * scale);
+                _stamina.TakeStaminaDamage(target, args.SideStaminaDamage * scale, stam, source: uid);
             }
 
-            // Start DOT effect with limited ticks
-            StartGlareDotEffect(target, uid, args.DotStaminaDamage, 0, false);
+            StartGlareDotEffect(target, uid, args.DotStaminaDamage * scale, 0, false);
         }
 
         args.Handled = true;
@@ -633,6 +692,7 @@ public sealed partial class VampireSystem : EntitySystem
         _stun.TryUnstun(uid);
         RemComp<KnockedDownComponent>(uid);
 
+        _audio.PlayPvs(args.Sound, uid);
         args.Handled = true;
     }
 
@@ -656,20 +716,48 @@ public sealed partial class VampireSystem : EntitySystem
         _stun.TryUnstun(uid);
         RemComp<KnockedDownComponent>(uid);
 
-        // Purge 10u of harmful reagents
-        FixedPoint2 MaxRemove = FixedPoint2.New(10);
+        PurgePoisonReagents(uid, 10f);
+        ApplyBurstHeal(uid);
 
+        _audio.PlayPvs(args.Sound, uid);
+        args.Handled = true;
+    }
+
+    /// <summary>
+    /// Clones a vampire appearance using Illusion settings and removes vital/mind components
+    /// so the copy can serve as a non-breathing decoy or shadow remnant.
+    /// </summary>
+    public bool TrySpawnStrippedIllusionClone(EntityUid source, MapCoordinates coords, out EntityUid clone)
+    {
+        clone = EntityUid.Invalid;
+        if (!_cloning.TryCloning(source, coords, _illusionCloningSettings, out var spawned))
+            return false;
+
+        foreach (var compType in _cloneComponentsToRemove)
+        {
+            RemComp(spawned.Value, compType);
+        }
+
+        clone = spawned.Value;
+        return true;
+    }
+
+    /// <summary>
+    /// Removes up to <paramref name="maxAmount"/> units of poison-metabolizing reagents from <paramref name="uid"/>'s bloodstream.
+    /// </summary>
+    public void PurgePoisonReagents(EntityUid uid, float maxAmount = 10f)
+    {
         if (!TryComp<BloodstreamComponent>(uid, out var blood)
             || !_solution.ResolveSolution(uid, blood.BloodSolutionName, ref blood.BloodSolution, out var bloodstreamSolution))
             return;
 
-        var solEnt = blood.BloodSolution.Value;
-
+        var maxRemove = FixedPoint2.New(maxAmount);
         var toRemove = FixedPoint2.Zero;
+        var solEnt = blood.BloodSolution.Value;
 
         foreach (var quant in bloodstreamSolution.Contents.ToArray())
         {
-            if (toRemove >= MaxRemove)
+            if (toRemove >= maxRemove)
                 break;
 
             if (!_proto.TryIndex<ReagentPrototype>(quant.Reagent.Prototype, out var proto)
@@ -677,37 +765,34 @@ public sealed partial class VampireSystem : EntitySystem
                 || !proto.Metabolisms.Keys.Any(k => k.Id.Equals("Poison", StringComparison.OrdinalIgnoreCase)))
                 continue;
 
-            var remaining = MaxRemove - toRemove;
-            var removeAmt = FixedPoint2.Min(quant.Quantity, remaining);
-
+            var removeAmt = FixedPoint2.Min(quant.Quantity, maxRemove - toRemove);
             _solution.RemoveReagent(solEnt, quant.Reagent, removeAmt);
             toRemove += removeAmt;
         }
+    }
 
-        // Heal over-time in 5 cycles, 3.5s apart: per tick heal Oxy 5, Brute/Burn/Toxin 4
-        const int TotalTicks = 5;
-        var interval = TimeSpan.FromSeconds(3.5);
+    /// <summary>
+    /// Applies an instant burst heal across all body parts matching Rejuvenate II / Rally Thralls.
+    /// </summary>
+    public void ApplyBurstHeal(
+        EntityUid uid,
+        float brute = 10f,
+        float burn = 10f,
+        float poison = 10f,
+        float asphyxiation = 50f)
+    {
+        var burstHeal = new DamageSpecifier();
+        if (brute > 0f)
+            burstHeal += new DamageSpecifier(_proto.Index<DamageGroupPrototype>(_bruteGroupId), -FixedPoint2.New(brute));
+        if (burn > 0f)
+            burstHeal += new DamageSpecifier(_proto.Index<DamageGroupPrototype>(_burnGroupId), -FixedPoint2.New(burn));
+        if (poison > 0f)
+            burstHeal += new DamageSpecifier(_proto.Index<DamageTypePrototype>(_poisonTypeId), -FixedPoint2.New(poison));
+        if (asphyxiation > 0f)
+            burstHeal += new DamageSpecifier(_proto.Index<DamageTypePrototype>(_oxyLossTypeId), -FixedPoint2.New(asphyxiation));
 
-        void DoHealTick(int remaining)
-        {
-            if (!Exists(uid))
-                return;
-
-            var healSpec = new DamageSpecifier();
-            healSpec += new DamageSpecifier(_proto.Index<DamageGroupPrototype>(_bruteGroupId), -FixedPoint2.New(4));
-            healSpec += new DamageSpecifier(_proto.Index<DamageGroupPrototype>(_burnGroupId), -FixedPoint2.New(4));
-            healSpec += new DamageSpecifier(_proto.Index<DamageTypePrototype>(_poisonTypeId), -FixedPoint2.New(4));
-            healSpec += new DamageSpecifier(_proto.Index<DamageTypePrototype>(_oxyLossTypeId), -FixedPoint2.New(5));
-            // Heal all body parts, otherwise Woundmed puts the heal into a single random part
-            _damageableSystem.TryChangeDamage(uid, healSpec, true, targetPart: TargetBodyPart.All);
-
-            if (remaining > 1)
-                Timer.Spawn(interval, () => DoHealTick(remaining - 1));
-        }
-
-        DoHealTick(TotalTicks);
-
-        args.Handled = true;
+        if (burstHeal.DamageDict.Count > 0)
+            _damageableSystem.TryChangeDamage(uid, burstHeal, true, targetPart: TargetBodyPart.All);
     }
 
     private void OnClassSelect(EntityUid uid, VampireComponent comp, ref VampireClassSelectActionEvent args)
@@ -737,10 +822,13 @@ public sealed partial class VampireSystem : EntitySystem
                 uniqueHumanoids++;
         comp.UniqueHumanoidVictims = uniqueHumanoids;
         var prev = comp.FullPower;
-        comp.FullPower = comp.TotalBlood > 1000 && uniqueHumanoids >= 8;
+        comp.FullPower = comp.TotalBlood >= 1000 && uniqueHumanoids >= 8;
         if (!prev && comp.FullPower)
         {
-            _popup.PopupEntity(Loc.GetString("vampire-full-power-achieved"), uid, uid);
+            RemComp<WeakToHolyComponent>(uid);
+            comp.Nullification = 0;
+            comp.InHolyPlace = false;
+            _popup.PopupEntity(Loc.GetString("vampire-full-power-achieved"), uid, uid, PopupType.Large);
             var ev = new VampireFullPowerAchievedEvent();
             RaiseLocalEvent(uid, ev);
         }

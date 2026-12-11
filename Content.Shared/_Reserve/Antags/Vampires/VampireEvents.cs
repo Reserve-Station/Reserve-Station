@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
+using Content.Shared.Alert;
 using Content.Shared.DoAfter;
 using Content.Shared.Polymorph;
 using Robust.Shared.Audio;
@@ -51,11 +52,50 @@ public sealed partial class VampireGlareActionEvent : InstantActionEvent
     /// </summary>
     [DataField]
     public TimeSpan MuteDuration = TimeSpan.FromSeconds(8);
+
+    [DataField]
+    public TimeSpan FrontKnockdownDuration = TimeSpan.FromSeconds(4);
+
+    [DataField]
+    public TimeSpan SideKnockdownDuration = TimeSpan.FromSeconds(2);
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_glare.ogg");
 }
 
-public sealed partial class VampireRejuvenateIActionEvent : InstantActionEvent;
+public sealed partial class VampireBloodAlertEvent : BaseAlertEvent;
 
-public sealed partial class VampireRejuvenateIIActionEvent : InstantActionEvent;
+public sealed partial class VampireRejuvenateIActionEvent : InstantActionEvent
+{
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_rejuv.ogg");
+}
+
+public sealed partial class VampireRejuvenateIIActionEvent : InstantActionEvent
+{
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_rejuv.ogg");
+}
+
+public sealed partial class VampireCreateLairActionEvent : EntityTargetActionEvent
+{
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(10);
+
+    [DataField]
+    public EntProtoId RunePrototype = "VampireLairRune";
+
+    [DataField]
+    public SoundSpecifier BeforeCreationSound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/enter_blood.ogg");
+
+    [DataField]
+    public SoundSpecifier CreationSound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/sound_hallucinations_im_here1.ogg");
+}
+
+[Serializable, NetSerializable]
+public sealed partial class VampireLairDoAfterEvent : SimpleDoAfterEvent;
+
+public sealed partial class VampireTeleportLairActionEvent : InstantActionEvent;
 
 public sealed partial class VampireClassSelectActionEvent : InstantActionEvent;
 
@@ -147,7 +187,13 @@ public sealed partial class VampireBloodBarrierActionEvent : WorldTargetActionEv
     public EntProtoId BarrierPrototype = "VampireBloodBarrier";
 
     [DataField]
+    public EntProtoId PointPrototype = "VampireBloodBarrierPoint";
+
+    [DataField]
     public int BarrierCount = 3;
+
+    [DataField]
+    public float MaxDistance = 3.2f;
 
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/exit_blood.ogg");
@@ -220,6 +266,9 @@ public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionE
 
     [DataField]
     public int Cost = 10;
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/blood_bringer.ogg");
 }
 
 #endregion
@@ -227,7 +276,13 @@ public sealed partial class VampireBloodBringersRiteActionEvent : InstantActionE
 #region Umbrae
 
 // Cloak of Darkness
-public sealed partial class VampireCloakOfDarknessActionEvent : InstantActionEvent;
+public sealed partial class VampireCloakOfDarknessActionEvent : InstantActionEvent
+{
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_cloak.ogg");
+}
+
+public sealed partial class VampireUmbralSightActionEvent : InstantActionEvent;
 
 // Shadow Snare
 public sealed partial class VampireShadowSnareActionEvent : WorldTargetActionEvent
@@ -360,6 +415,15 @@ public sealed partial class VampireEternalDarknessActionEvent : InstantActionEve
 
     [DataField]
     public float TempDropPerInterval = 60f;
+
+    [DataField]
+    public float LaserDamageMultiplier = 0.5f;
+
+    [DataField]
+    public float LaserSuppressRadius = 8f;
+
+    [DataField]
+    public SoundSpecifier? Music = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/eternal_darkness.ogg");
 }
 
 #endregion
@@ -565,6 +629,12 @@ public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent
     [DataField]
     public float StructuralDamage = 150f;
 
+    [DataField]
+    public float MechDamage = 200f;
+
+    [DataField]
+    public float WallStructuralDamage = 500f;
+
     /// <summary>
     ///     Charge movement speed
     /// </summary>
@@ -573,6 +643,30 @@ public sealed partial class VampireChargeActionEvent : WorldTargetActionEvent
 
     [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Effects/Footsteps/largethud.ogg");
+}
+
+public sealed partial class VampireGargantuaRejuvenateActionEvent : InstantActionEvent
+{
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_rejuv.ogg");
+}
+
+public sealed partial class VampireDesecratedDuelActionEvent : EntityTargetActionEvent
+{
+    [DataField]
+    public TimeSpan DuelDuration = TimeSpan.FromSeconds(30);
+
+    [DataField]
+    public int ArenaSize = 4;
+
+    [DataField]
+    public EntProtoId WallPrototype = "WallHierophantArenaTemporary";
+
+    [DataField]
+    public SoundSpecifier StartSound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_duel.ogg");
+
+    [DataField]
+    public SoundSpecifier EndSound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/vampire_duel_end.ogg");
 }
 
 /// <summary>

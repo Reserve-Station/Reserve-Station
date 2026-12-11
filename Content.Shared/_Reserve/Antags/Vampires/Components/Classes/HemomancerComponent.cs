@@ -13,4 +13,7 @@ public sealed partial class HemomancerComponent : VampireClassComponent
     [AutoNetworkedField]
     public bool BloodBringersRiteActive = false;
     public int BloodBringersRiteLoopId = 0;
+
+    [DataField]
+    public EntityUid? BarrierPoint;
 }

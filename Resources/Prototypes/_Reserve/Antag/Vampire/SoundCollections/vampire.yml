@@ -1,0 +1,4 @@
+- type: soundCollection
+  id: VampireExitBlood
+  files:
+    - /Audio/_Reserve/Effects/vampire/exit_blood.ogg

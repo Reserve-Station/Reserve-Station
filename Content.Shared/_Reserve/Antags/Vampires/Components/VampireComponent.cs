@@ -26,7 +26,8 @@ public sealed partial class VampireComponent : Component
     {
         "ActionVampireToggleFangs",
         "ActionVampireGlare",
-        "ActionVampireRejuvenateI"
+        "ActionVampireRejuvenateI",
+        "ActionVampireCreateLair"
     };
 
     /// <summary>
@@ -34,6 +35,15 @@ public sealed partial class VampireComponent : Component
     /// </summary>
     [DataField]
     public EntProtoId ClassSelectActionId = "ActionClassSelectId";
+
+    [DataField]
+    public EntProtoId CreateLairActionId = "ActionVampireCreateLair";
+
+    [DataField]
+    public EntProtoId TeleportLairActionId = "ActionVampireTeleportLair";
+
+    [DataField, AutoNetworkedField]
+    public EntityUid? Lair;
 
     [DataField]
     public List<EntProtoId> RejuvenateActions = new()
@@ -149,6 +159,36 @@ public sealed partial class VampireComponent : Component
 
     [DataField]
     public TimeSpan UpdateDelay = TimeSpan.FromSeconds(1);
+
+    [DataField, AutoNetworkedField]
+    public int Nullification = 0;
+
+    [DataField]
+    public int MaxNullification = 120;
+
+    [DataField]
+    public int NullificationBlockThreshold = 100;
+
+    [DataField]
+    public int NullRodNullification = 20;
+
+    [DataField]
+    public int HolyWaterNullification = 5;
+
+    [DataField, AutoNetworkedField]
+    public bool InHolyPlace = false;
+
+    [DataField]
+    public int NightVisionBloodThreshold = 500;
+
+    [ViewVariables(VVAccess.ReadOnly), DataField]
+    public bool NightVisionGranted = false;
+
+    [DataField]
+    public TimeSpan GarlicCooldown = TimeSpan.FromSeconds(20);
+
+    [AutoPausedField]
+    public TimeSpan NextGarlicTime = TimeSpan.Zero;
 }
 
 [RegisterComponent]

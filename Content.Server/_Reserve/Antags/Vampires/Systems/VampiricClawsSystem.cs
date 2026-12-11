@@ -5,13 +5,11 @@ using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
-using Content.Shared.Interaction.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
-using Content.Shared.Wieldable;
 
 namespace Content.Server._Reserve.Antags.Vampires.Systems;
 
@@ -28,13 +26,9 @@ public sealed class VampiricClawsSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VampiricClawsComponent, MapInitEvent>(OnInit);
         SubscribeLocalEvent<VampiricClawsComponent, UseInHandEvent>(OnUseInHand);
         SubscribeLocalEvent<VampiricClawsComponent, MeleeHitEvent>(OnMeleeHit);
-        SubscribeLocalEvent<VampiricClawsComponent, ItemUnwieldedEvent>(OnUnwielded);
     }
-
-    private void OnInit(Entity<VampiricClawsComponent> ent, ref MapInitEvent args) => EnsureComp<UnremoveableComponent>(ent);
 
     private void OnUseInHand(Entity<VampiricClawsComponent> ent, ref UseInHandEvent args)
     {
@@ -97,17 +91,4 @@ public sealed class VampiricClawsSystem : EntitySystem
 
     private void ClearClawsReference(EntityUid claws, VampireComponent vampire)
         => vampire.SpawnedClaws = vampire.SpawnedClaws == claws ? null : vampire.SpawnedClaws;
-
-    private void OnUnwielded(Entity<VampiricClawsComponent> ent, ref ItemUnwieldedEvent args)
-    {
-        if (TryComp<VampireComponent>(args.User, out var vampire))
-        {
-            if (vampire.SpawnedClaws != ent.Owner)
-                return;
-
-            vampire.SpawnedClaws = null;
-        }
-
-        QueueDel(ent);
-    }
 }

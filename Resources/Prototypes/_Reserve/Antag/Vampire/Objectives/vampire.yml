@@ -185,6 +185,21 @@
     description: objective-condition-drain-description
   - type: BloodDrainCondition
 
+- type: entity
+  parent: BaseVampireObjective
+  id: VampireBloodsuckObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Reserve/Vampire/actions_vampire.rsi
+      state: fangs_extended
+  - type: NumberObjective
+    min: 6
+    max: 12
+    title: objective-condition-bloodsuck-title
+    description: objective-condition-bloodsuck-description
+  - type: VampireSuckCondition
+
 # Thrall
 
 - type: entity

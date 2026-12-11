@@ -244,14 +244,14 @@ ent-ActionClassSelectId = Select Vampire Class
 
 # Hemomancer
 
-ent-ActionVampireHemomancerClaws = Vampiric Claws
-    .desc = Creates non-dispellable blood-forged claws. Each hit grants +5 blood. 15 hits. Use in hand to dispel.
+ent-ActionVampireHemomancerClaws = Vampiric Claws (30)
+    .desc = Manifests single-hand blood-forged claws (each hit grants +5 blood). Activate again to retract for free.
 ent-ActionVampireSanguinePool = Sanguine Pool
     .desc = Transforms you into a pool of blood for 8 seconds, allowing you to pass through doors and windows.
 ent-ActionVampireHemomancerTendrils = Blood Tendrils
     .desc = After a short delay, tendrils erupt in a 3x3 area, poisoning and heavily slowing victims.
 ent-ActionVampireBloodBarrier = Blood Barrier
-    .desc = Creates 3 blood barriers at the selected location. Vampires can pass through them.
+    .desc = Pick two points (up to 3.2 tiles apart) to raise a wall of blood. Vampires and chaplains can pass through.
 ent-ActionVampirePredatorSense = Predator Sense
     .desc = Track your prey; they have nowhere to hide...
 ent-ActionVampireBloodEruption = Blood Eruption (100)
@@ -262,19 +262,19 @@ ent-ActionVampireBloodBringersRite = Bloodbringer's Rite (Toggle)
 # Umbrae
 
 ent-ActionVampireCloakOfDarkness = Cloak of Darkness (Toggle)
-    .desc = Invisibility and a speed bonus depending on lighting. Stronger in the dark, weaker in bright light.
+    .desc = Invisibility and +50% speed depending on lighting. Broken by fire and adds +10% heat and shock vulnerability.
 ent-ActionVampireShadowSnare = Shadow Snare (20)
-    .desc = Places a fragile shadow trap. Deals damage, blinds (20s), and heavily slows non-vampire humanoids.
+    .desc = Places a shadow trap: damages, blinds, slows, disables target lights, and dissolves after 5s in bright light.
 ent-ActionVampireShadowAnchor = Shadow Anchor (20)
-    .desc = The first use places a beacon (2 min). Reusing it instantly returns you to it and consumes the beacon.
+    .desc = Places a beacon (2 min). Reuse to warp back, or let the timer expire to spawn a decoy and cloak for 4 seconds.
 ent-ActionVampireShadowBoxing = Shadow Boxing (50)
     .desc = Command shadow bats to beat the target. You must remain within 4 tiles.
 ent-ActionVampireDarkPassage = Dark Passage (20)
     .desc = Teleports to the selected point through the shadows.
 ent-ActionVampireExtinguish = Extinguish Light (0)
-    .desc = Destroys light sources within a 3-tile radius, granting 5 blood for each.
+    .desc = Breaks lamps and turns off handheld lights within a 4-tile radius, granting 5 blood for each.
 ent-ActionVampireEternalDarkness = Eternal Darkness (Toggle)
-    .desc = Envelops the area around you in darkness and gradually lowers the temperature of nearby bodies.
+    .desc = Envelops the area in cold darkness and halves laser projectile damage within 8 tiles (requires full power).
 
 # Dantalion
 
@@ -285,9 +285,9 @@ ent-ActionVampirePacify = Pacify (30)
 ent-ActionVampireSubspaceSwap = Subspace Swap (30)
     .desc = Select a target within a 7-tile radius, swap places with them, and slow them for 4 seconds.
 ent-ActionVampireDecoy = Decoy (30)
-    .desc = Leaves a fragile copy that blinds attackers when damaged while you hide in invisibility.
+    .desc = Leaves a cloned illusion that flashes attackers when damaged while you hide in invisibility.
 ent-ActionVampireRallyThralls = Rally Thralls (100)
-    .desc = Commands thralls within a 7-tile radius to remove stuns, wake up, and restore stamina.
+    .desc = Commands thralls within 7 tiles to clear stuns, wake up, restore stamina, heal wounds, and purge poison.
 ent-ActionVampireBloodBond = Blood Bond (Toggle)
     .desc = Toggles a blood bond with nearby thralls, redistributing damage at the cost of 2.5 blood per second.
 ent-ActionVampireMassHysteria = Mass Hysteria (70)
@@ -306,7 +306,7 @@ ent-ActionVampireOverwhelmingForce = Overwhelming Force (Toggle)
 ent-ActionVampireDemonicGrasp = Demonic Grasp (20)
     .desc = Launches a demonic hand up to 15 tiles. Immobilizes the target for 5 seconds and can pull in combat mode.
 ent-ActionVampireCharge = Charge (30)
-    .desc = Rushes in a direction until hitting an obstacle. Creatures take 60 crushing damage and are knocked back 5 tiles. Structures take 150 damage.
+    .desc = Rushes until hitting an obstacle: knocks back creatures, dealing 200 brute to mechs and 500 structural damage to walls.
 
 # endregion
 
@@ -331,3 +331,83 @@ ent-VampireShadowSnare = shadow snare
     .desc = A nearly invisible trap made of condensed shadows.
 ent-VampireShadowSnareEnsnare = shadow tendrils
     .desc = Dark tendrils binding your legs.
+
+# region Nullification, garlic & lair
+
+vampire-abilities-blocked-by-holy = Holy power suppresses your abilities!
+vampire-nullification-maxed = Sacred energy overwhelms you — your abilities are temporarily sealed!
+vampire-nullified-hit = The sacred weapon disrupts your powers (Nullification: { $amount }/120)!
+
+vampire-blood-alert-popup = Blood: { $usable } usable | { $total } total | Victims: { $victims }
+vampire-blood-alert-popup-nullified = Blood: { $usable } usable | { $total } total | Victims: { $victims } | Nullification: { $nullification }/120
+
+vampire-garlic-vomit = The stench and taste of garlic violently turns your stomach!
+vampire-night-vision-gained = Your eyes adapt to the pitch dark — you can now see in darkness.
+vampire-glare-blind = You cannot use Glare while blinded!
+
+vampire-lair-only-coffin = You can only consecrate a coffin.
+vampire-lair-already-claimed = This coffin has already been claimed as a lair.
+vampire-lair-already-have = You already have a consecrated coffin lair.
+vampire-lair-creating = You begin the unholy ritual to consecrate the coffin...
+vampire-lair-coffin-desc = A consecrated vampire coffin radiating cold darkness. Heals wounds and clears nullification while inside.
+vampire-lair-created = The coffin is consecrated as your unholy lair!
+vampire-lair-missing = Your lair could not be found or has been destroyed!
+vampire-lair-must-be-incapacitated = You can only teleport to your lair while critically injured or dead.
+vampire-lair-teleported = Shadows drag you back into the sanctuary of your lair!
+vampire-lair-under-attack = Your coffin lair is burning!
+vampire-lair-destroyed = Your coffin lair has been destroyed!
+
+# endregion
+
+# region Class briefings & collective mind
+
+vampire-class-hemomancer-briefing = You have chosen the Hemomancer path. Bend blood to your will, rend foes with claws, and raise crimson barriers.
+vampire-class-umbrae-briefing = You have chosen the Umbrae path. Become one with darkness, shatter every light, and vanish without a trace.
+vampire-class-gargantua-briefing = You have chosen the Gargantua path. Crush walls and enemies alike with unstoppable strength and endurance.
+vampire-class-dantalion-briefing = You have chosen the Dantalion path. Dominate mortal minds, conjure decoys, and command thralls over your psychic link (:v).
+
+collective-mind-dantalion = Dantalion
+
+# endregion
+
+# region New abilities & effects
+
+action-vampire-blood-barrier-too-far = The second barrier point is too far away.
+action-vampire-cloak-of-darkness-fire = Flames burn away your Cloak of Darkness!
+action-vampire-shadow-anchor-fake-recall = Your Shadow Anchor collapses into an illusion decoy, shrouding you in shadow!
+action-vampire-umbral-sight-start = Your gaze pierces walls and darkness.
+action-vampire-umbral-sight-stop = Your vision returns to normal.
+
+vampire-duel-start = A blood arena closes in around your foe!
+vampire-duel-target = Crimson walls erupt around you for an unholy duel!
+vampire-legs-ensnared = Your legs are ensnared — you cannot charge!
+
+ent-ActionVampireCreateLair = Create lair
+    .desc = Consecrate a coffin as your unholy lair for healing and emergency escape.
+ent-ActionVampireTeleportLair = Return to lair
+    .desc = Teleport inside your consecrated coffin and rejuvenate when incapacitated or dead.
+ent-ActionVampireUmbralSight = Umbral sight
+    .desc = Toggle seeing through walls and darkness (requires full power).
+ent-ActionVampireGargantuaRejuvenate = Gargantua rejuvenate
+    .desc = Purge poisons, clear stuns, and heal proportionally up to 50 damage.
+ent-ActionVampireBloodSwellII = Blood swell II (30)
+    .desc = Enhanced form: greater physical resistance and stronger melee strikes.
+ent-ActionVampireDesecratedDuel = Desecrated duel (150)
+    .desc = Leap toward a target and trap both of you inside a temporary blood arena (requires full power).
+
+ent-VampireLairRune = lair blood rune
+    .desc = A pulsing unholy sigil beneath a vampire's coffin.
+ent-VampireBloodBarrierPoint = blood barrier point
+    .desc = A coagulating blood marker anchoring one end of a barrier.
+
+# endregion
+
+# region Objectives & round end
+
+objective-condition-bloodsuck-title = Drink blood from { $count } humanoids.
+objective-condition-bloodsuck-description = Sate your thirst by feeding on at least { $count } unique humanoids.
+
+roundend-vampire-no-class = No specialization
+roundend-vampire-summary = — { $name } ({ $class }): { $blood } blood, victims: { $victims }
+
+# endregion

@@ -4,6 +4,9 @@ using System.Linq;
 using Content.Server._Reserve.Administration;
 using Content.Server._Reserve.Antags.Vampires.Components;
 using Content.Goobstation.Common.Religion;
+using Content.Goobstation.Shared.Religion;
+using Content.Server.NPC.HTN;
+using Content.Server.NPC.Systems;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
@@ -23,6 +26,9 @@ using Content.Shared.Mobs;
 using Content.Shared.Mindshield.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.NPC.Components;
+using Content.Shared.NPC.Prototypes;
+using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
@@ -38,6 +44,7 @@ using Robust.Shared.Timing;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Chemistry.EntitySystems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Spawners;
 
 namespace Content.Server._Reserve.Antags.Vampires.Systems;
 
@@ -45,6 +52,9 @@ public sealed class DantalionSystem : EntitySystem
 {
     private const string ThrallObeyMasterObjectiveId = "VampireThrallObeyMasterObjective";
     private static readonly EntProtoId<MindRoleComponent> _thrallMindRole = "MindRoleVampireThrall";
+    private static readonly ProtoId<CollectiveMindPrototype> _dantalionMindId = "Dantalion";
+    private static readonly ProtoId<HTNCompoundPrototype> _idleCompound = "IdleCompound";
+    private static readonly ProtoId<NpcFactionPrototype> _simpleNeutralFaction = "SimpleNeutral";
 
     private static readonly ProtoId<DamageGroupPrototype> _bruteGroupId = "Brute";
     private static readonly ProtoId<DamageGroupPrototype> _burnGroupId = "Burn";
@@ -74,6 +84,8 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private readonly HTNSystem _htn = default!;
+    [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
 
     public override void Initialize()
     {
@@ -238,8 +250,11 @@ public sealed class DantalionSystem : EntitySystem
         TryAssignThrallObeyObjective(uid, target);
         TryAddThrallMindRole(target);
 
-        if (TryComp<CollectiveMindComponent>(target, out var cmComp))
-            _collectiveMind.UpdateCollectiveMind(target, cmComp);
+        var cmComp = EnsureComp<CollectiveMindComponent>(target);
+        cmComp.Channels.Add(_dantalionMindId);
+        cmComp.DefaultChannel ??= _dantalionMindId;
+        _collectiveMind.UpdateCollectiveMind(target, cmComp);
+        Dirty(target, cmComp);
 
         _popup.PopupEntity(Loc.GetString("vampire-enthrall-success", ("target", Identity.Entity(target, EntityManager))), uid, uid);
         _popup.PopupEntity(Loc.GetString("vampire-enthrall-target"), target, target, PopupType.Medium);
@@ -319,6 +334,16 @@ public sealed class DantalionSystem : EntitySystem
         if (_mind.TryGetMind(uid, out var mindId, out _))
             _role.MindRemoveRole<VampireThrallRoleComponent>(mindId);
 
+        if (!TerminatingOrDeleted(uid) && TryComp<CollectiveMindComponent>(uid, out var cmComp))
+        {
+            cmComp.Channels.Remove(_dantalionMindId);
+            if (cmComp.DefaultChannel == _dantalionMindId)
+                cmComp.DefaultChannel = cmComp.Channels.FirstOrDefault();
+
+            _collectiveMind.UpdateCollectiveMind(uid, cmComp);
+            Dirty(uid, cmComp);
+        }
+
         if (component.Master is not { } master || !TryComp(master, out DantalionComponent? dantalion)
             || !dantalion.Thralls.Remove(uid))
             return;
@@ -350,9 +375,6 @@ public sealed class DantalionSystem : EntitySystem
         }
 
         RemComp<VampireThrallComponent>(thrall);
-
-        if (TryComp<CollectiveMindComponent>(thrall, out var cmComp))
-            _collectiveMind.UpdateCollectiveMind(thrall, cmComp);
     }
 
     private bool TryGetActionBloodCost(EntityUid actionEntity, out int bloodCost)
@@ -574,17 +596,33 @@ public sealed class DantalionSystem : EntitySystem
         var xform = Transform(uid);
         var spawnCoords = _transform.GetMapCoordinates(xform);
 
-        var decoy = EntityManager.SpawnEntity("VampireDecoyEntity", spawnCoords);
-
-        if (TryComp<VampireDecoyAppearanceComponent>(decoy, out var decoyAppearance))
+        EntityUid decoy;
+        if (_vampire.TrySpawnStrippedIllusionClone(uid, spawnCoords, out var cloned))
         {
-            decoyAppearance.Source = uid;
-            Dirty(decoy, decoyAppearance);
+            decoy = cloned;
+
+            var htn = EnsureComp<HTNComponent>(decoy);
+            htn.RootTask = new HTNCompoundTask { Task = _idleCompound };
+            _htn.Replan(htn);
+
+            var factions = EnsureComp<NpcFactionMemberComponent>(decoy);
+            _npcFaction.ClearFactions((decoy, factions), dirty: false);
+            _npcFaction.AddFaction((decoy, factions), _simpleNeutralFaction);
+        }
+        else
+        {
+            decoy = EntityManager.SpawnEntity("VampireDecoyEntity", spawnCoords);
+            if (TryComp<VampireDecoyAppearanceComponent>(decoy, out var decoyAppearance))
+            {
+                decoyAppearance.Source = uid;
+                Dirty(decoy, decoyAppearance);
+            }
         }
 
         if (TryComp(uid, out MetaDataComponent? performerMeta))
             _metaData.SetEntityName(decoy, performerMeta.EntityName);
 
+        EnsureComp<WeakToHolyComponent>(decoy);
         var decoyComp = EnsureComp<VampireDecoyComponent>(decoy);
         decoyComp.Detonated = false;
 
@@ -592,7 +630,7 @@ public sealed class DantalionSystem : EntitySystem
         var life = args.DecoyDuration < TimeSpan.Zero ? TimeSpan.Zero : args.DecoyDuration;
         if (life > TimeSpan.Zero)
         {
-            var timed = EnsureComp<Robust.Shared.Spawners.TimedDespawnComponent>(decoy);
+            var timed = EnsureComp<TimedDespawnComponent>(decoy);
             timed.Lifetime = (float) life.TotalSeconds;
         }
 
@@ -662,6 +700,9 @@ public sealed class DantalionSystem : EntitySystem
                 _statusEffects.TryRemoveStatusEffect(thrall, SharedStaminaSystem.StaminaLow);
                 Dirty(thrall, stamina);
             }
+
+            _vampire.ApplyBurstHeal(thrall);
+            _vampire.PurgePoisonReagents(thrall, 10f);
 
             var rallyEffect = EntityManager.SpawnEntity(dantalion.rallyOverlayEffect, Transform(thrall).Coordinates);
             _transform.SetParent(rallyEffect, thrall);

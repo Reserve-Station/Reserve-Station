@@ -8,6 +8,7 @@
   alertViewEntity: AlertVampireBloodSpriteView
   name: alerts-vampire-blood-name
   description: alerts-vampire-blood-desc
+  onClick: !type:VampireBloodAlertEvent {}
 
 - type: entity
   id: AlertVampireBloodSpriteView

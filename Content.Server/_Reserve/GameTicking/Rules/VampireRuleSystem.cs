@@ -5,6 +5,7 @@ using Content.Goobstation.Common.Religion;
 using Content.Server._Reserve.GameTicking.Rules.Components;
 using Content.Server.Mind;
 using Content.Server.Objectives;
+using Content.Shared.Humanoid;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components;
@@ -40,8 +41,10 @@ public sealed partial class VampireRuleSystem : GameRuleSystem<VampireRuleCompon
         if (!_mind.TryGetMind(target, out var mindId, out var mind))
             return false;
 
-        // Roundstart chaplains shouldnt be vampires.
-        if (HasComp<BibleUserComponent>(target))
+        // Roundstart chaplains and bloodless species shouldn't be vampires.
+        if (HasComp<BibleUserComponent>(target)
+            || (TryComp<HumanoidAppearanceComponent>(target, out var appearance)
+                && appearance.Species.Id is "IPC" or "Plasmaman"))
         {
             _role.MindRemoveRole((mindId, mind), "MindRoleVampire");
             return false;
@@ -117,6 +120,23 @@ public sealed partial class VampireRuleSystem : GameRuleSystem<VampireRuleCompon
         }
 
         sb.AppendLine(Loc.GetString($"roundend-prepend-vampire-drained{(!string.IsNullOrWhiteSpace(mostDrainedName) ? "-named" : "")}", ("name", mostDrainedName), ("number", (int)mostDrained)));
+
+        var vampQuery = EntityQueryEnumerator<VampireComponent>();
+        while (vampQuery.MoveNext(out var vampUid, out var vamp))
+        {
+            if (!_mind.TryGetMind(vampUid, out var mindId, out var mind) || !TryComp(vampUid, out MetaDataComponent? meta))
+                continue;
+
+            var title = _objective.GetTitle((mindId, mind), meta.EntityName);
+            var className = string.IsNullOrWhiteSpace(vamp.ChosenClassId)
+                ? Loc.GetString("roundend-vampire-no-class")
+                : vamp.ChosenClassId;
+            sb.AppendLine(Loc.GetString("roundend-vampire-summary",
+                ("name", title),
+                ("blood", vamp.TotalBlood),
+                ("victims", vamp.ProgressionVictims.Count),
+                ("class", className)));
+        }
 
         args.Text = sb.ToString();
     }

@@ -12,6 +12,18 @@ public sealed partial class UmbraeComponent : VampireClassComponent
     [AutoNetworkedField]
     public bool CloakOfDarknessActive = false;
 
+    [DataField]
+    public bool HadLightDetection = false;
+
+    [DataField]
+    public float CloakSpeedMultiplier = 1.5f;
+
+    [DataField]
+    public float CloakBurnVulnerability = 1.1f;
+
+    [AutoNetworkedField]
+    public bool UmbralSightActive = false;
+
     public int CloakOfDarknessLoopId = 0;
 
     [DataField]

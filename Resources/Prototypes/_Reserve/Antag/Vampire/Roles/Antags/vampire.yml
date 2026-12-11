@@ -9,6 +9,12 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 3h
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - IPC
+    - Plasmaman
+  guides: [ Vampire ]
   category: Solo
   icon:
     sprite: _Reserve/Vampire/actions_vampire.rsi

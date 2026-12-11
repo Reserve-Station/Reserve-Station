@@ -20,6 +20,8 @@
         components:
         - CommandStaff
         - AntagImmune
+        - ZombieImmune
+        - Silicon
       lateJoinAdditional: true
       mindRoles:
       - MindRoleVampire

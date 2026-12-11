@@ -1,0 +1,4 @@
+- type: damageModifierSet
+  id: VampireCoffin
+  coefficients:
+    Heat: 0.1
