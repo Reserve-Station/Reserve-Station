@@ -8,6 +8,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared._Reserve.Genetics.Mutations;
 using Robust.Shared.Network;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Reserve.Genetics.Abilities;
 
@@ -16,6 +17,7 @@ namespace Content.Shared._Reserve.Genetics.Abilities;
 /// </summary>
 public sealed partial class ChemSpikeMutationSystem : EntitySystem
 {
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly MutationSystem _mutation = default!;
     [Dependency] private readonly SharedActionsSystem _actions = default!;
@@ -44,7 +46,8 @@ public sealed partial class ChemSpikeMutationSystem : EntitySystem
 
     private void OnShutdown(Entity<ChemSpikeMutationComponent> ent, ref ComponentShutdown args)
     {
-        QueueDel(ent.Comp.ActionEntity);
+        if (!_timing.ApplyingState)
+            QueueDel(ent.Comp.ActionEntity);
     }
 
     /// <summary>

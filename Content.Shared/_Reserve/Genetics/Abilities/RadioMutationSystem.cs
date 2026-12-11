@@ -5,6 +5,9 @@ namespace Content.Shared._Reserve.Genetics.Abilities;
 
 public sealed partial class RadioMutationSystem : EntitySystem
 {
+    [Dependency] private readonly MutationSystem _mutation = default!;
+    [Dependency] private readonly EntityQuery<RadioMutationComponent> _radioQuery = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -55,10 +58,30 @@ public sealed partial class RadioMutationSystem : EntitySystem
         var hasActive = TryComp<ActiveRadioComponent>(mob, out var active);
         var hasTransmitter = TryComp<IntrinsicRadioTransmitterComponent>(mob, out var transmitter);
 
+        Entity<RadioMutationComponent>? otherRadio = null;
+        var otherChannels = new HashSet<string>();
+        if (_mutation.GetMutatable(mob) is { } mutatable)
+        {
+            foreach (var mutUid in mutatable.Comp.Mutations.Values)
+            {
+                if (mutUid == ent.Owner || !_radioQuery.TryComp(mutUid, out var otherComp))
+                    continue;
+
+                otherRadio ??= (mutUid, otherComp);
+                foreach (var channel in otherComp.Channels)
+                {
+                    otherChannels.Add(channel);
+                }
+            }
+        }
+
         if (hasActive && active != null)
         {
             foreach (var channel in ent.Comp.AddedActiveChannels)
             {
+                if (otherChannels.Contains(channel))
+                    continue;
+
                 active.Channels.Remove(channel);
             }
             Dirty(mob, active);
@@ -68,9 +91,50 @@ public sealed partial class RadioMutationSystem : EntitySystem
         {
             foreach (var channel in ent.Comp.AddedTransmitterChannels)
             {
+                if (otherChannels.Contains(channel))
+                    continue;
+
                 transmitter.Channels.Remove(channel);
             }
             Dirty(mob, transmitter);
+        }
+
+        if (otherRadio is { } fallback)
+        {
+            var dirtyFallback = false;
+            if (ent.Comp.AddedReceiver)
+            {
+                fallback.Comp.AddedReceiver = true;
+                dirtyFallback = true;
+            }
+            if (ent.Comp.AddedActive)
+            {
+                fallback.Comp.AddedActive = true;
+                dirtyFallback = true;
+            }
+            if (ent.Comp.AddedTransmitter)
+            {
+                fallback.Comp.AddedTransmitter = true;
+                dirtyFallback = true;
+            }
+            foreach (var channel in ent.Comp.AddedActiveChannels)
+            {
+                if (otherChannels.Contains(channel) && !fallback.Comp.AddedActiveChannels.Contains(channel))
+                {
+                    fallback.Comp.AddedActiveChannels.Add(channel);
+                    dirtyFallback = true;
+                }
+            }
+            foreach (var channel in ent.Comp.AddedTransmitterChannels)
+            {
+                if (otherChannels.Contains(channel) && !fallback.Comp.AddedTransmitterChannels.Contains(channel))
+                {
+                    fallback.Comp.AddedTransmitterChannels.Add(channel);
+                    dirtyFallback = true;
+                }
+            }
+            if (dirtyFallback)
+                Dirty(fallback);
         }
 
         ent.Comp.AddedActiveChannels.Clear();
@@ -78,19 +142,22 @@ public sealed partial class RadioMutationSystem : EntitySystem
 
         if (ent.Comp.AddedReceiver)
         {
-            RemComp<IntrinsicRadioReceiverComponent>(mob);
+            if (otherRadio == null)
+                RemComp<IntrinsicRadioReceiverComponent>(mob);
             ent.Comp.AddedReceiver = false;
         }
 
-        if (ent.Comp.AddedActive && hasActive && active != null && active.Channels.Count == 0)
+        if (ent.Comp.AddedActive)
         {
-            RemComp(mob, active);
+            if (otherRadio == null && hasActive && active != null && active.Channels.Count == 0)
+                RemComp(mob, active);
             ent.Comp.AddedActive = false;
         }
 
-        if (ent.Comp.AddedTransmitter && hasTransmitter && transmitter != null && transmitter.Channels.Count == 0)
+        if (ent.Comp.AddedTransmitter)
         {
-            RemComp(mob, transmitter);
+            if (otherRadio == null && hasTransmitter && transmitter != null && transmitter.Channels.Count == 0)
+                RemComp(mob, transmitter);
             ent.Comp.AddedTransmitter = false;
         }
 

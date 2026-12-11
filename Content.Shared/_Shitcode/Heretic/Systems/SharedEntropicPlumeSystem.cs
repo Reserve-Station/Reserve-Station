@@ -1,5 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 using Content.Shared.Heretic;
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Religion;
 using Content.Shared._Goobstation.Heretic.Components;
@@ -59,7 +60,6 @@ public sealed class SharedEntropicPlumeSystem : EntitySystem // Reserve: Trauma 
         if (!HasComp<MobStateComponent>(args.OtherEntity) || HasComp<GhoulComponent>(args.OtherEntity))
             return;
 
-        // Reserve start: Trauma BeforeCastTouchSpellEvent and nullable Duration
         var ev = new BeforeCastTouchSpellEvent(args.OtherEntity, false);
         RaiseLocalEvent(args.OtherEntity, ev, true);
         if (ev.Cancelled)
@@ -69,8 +69,7 @@ public sealed class SharedEntropicPlumeSystem : EntitySystem // Reserve: Trauma 
 
         var affected = EnsureComp<EntropicPlumeAffectedComponent>(args.OtherEntity);
         affected.ExcludedEntity = CompOrNull<ProjectileComponent>(ent)?.Shooter ?? EntityUid.Invalid;
-        affected.Duration = affected.Duration is { } duration ? MathF.Max(duration, ent.Comp.Duration) : null;
-        // Reserve end
+        affected.Duration = affected.Duration is { } duration ? MathF.Max(duration, ent.Comp.Duration) : null; // Reserve: Trauma nullable Duration
 
         var solution = new Solution();
         foreach (var reagent in ent.Comp.Reagents)

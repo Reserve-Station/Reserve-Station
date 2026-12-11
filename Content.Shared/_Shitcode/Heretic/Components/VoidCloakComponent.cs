@@ -5,10 +5,10 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Goobstation.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // Reserve: network Transparent
 public sealed partial class VoidCloakComponent : Component
 {
-    [ViewVariables(VVAccess.ReadWrite)]
+    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField] // Reserve: network Transparent
     public bool Transparent;
 }
 

@@ -181,8 +181,10 @@ public sealed partial class StoreSystem
         // var cost = listing.Cost; // Goobstation
         foreach (var (currency, amount) in cost) // Reserve: listing.Cost -> cost
         {
-            if (amount == FixedPoint2.Zero) // Reserve: skip 0 cost check
+            // Reserve start: skip 0 cost check
+            if (amount == FixedPoint2.Zero)
                 continue;
+            // Reserve end
 
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
             {
@@ -206,8 +208,10 @@ public sealed partial class StoreSystem
         //subtract the cash
         foreach (var (currency, value) in cost) // Reserve: listing.Cost -> cost
         {
-            if (value > FixedPoint2.Zero) // Reserve: skip 0 cost
+            // Reserve start: skip 0 cost
+            if (value > FixedPoint2.Zero)
                 component.Balance[currency] -= value;
+            // Reserve end
 
             component.BalanceSpent.TryAdd(currency, FixedPoint2.Zero);
 

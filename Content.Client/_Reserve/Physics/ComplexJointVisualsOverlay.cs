@@ -161,7 +161,7 @@ public sealed class ComplexJointVisualsOverlay : Overlay
             newSize *= new Vector2(x / realX, y / realY);
         }
 
-        var pos = normalized * (newSize.Y * (0.5f + i) + extraLen);
+        var pos = normalized * (size.Y * i + newSize.Y * 0.5f + extraLen);
         return (extraLen + (newSize - size).Y, newSize, pos);
     }
 }

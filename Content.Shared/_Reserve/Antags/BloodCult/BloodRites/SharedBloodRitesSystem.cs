@@ -2,6 +2,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.UserInterface;
@@ -13,6 +14,7 @@ public abstract class SharedBloodRitesSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _netManager = default!;
 
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _userInterface = default!;
@@ -35,7 +37,7 @@ public abstract class SharedBloodRitesSystem : EntitySystem
 
     private void AttemptUiOpen(Entity<BloodRitesComponent> rites, ref ActivatableUIOpenAttemptEvent args)
     {
-        if (!HasComp<BloodCultistComponent>(args.User))
+        if (!HasComp<BloodCultistComponent>(args.User) || HasComp<BloodCultDeconvertComponent>(args.User))
             args.Cancel();
     }
 
@@ -51,6 +53,8 @@ public abstract class SharedBloodRitesSystem : EntitySystem
     private void OnRitesMessage(Entity<BloodRitesComponent> rites, ref BloodRitesMessage args)
     {
         if (!rites.Comp.Crafts.TryGetValue(args.SelectedProto, out var cost)
+            || !_actionBlocker.CanInteract(args.Actor, rites)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
             || !TryComp<BloodCultistComponent>(args.Actor, out var bloodCultist)
             || bloodCultist.StoredBloodAmount < cost)
             return;

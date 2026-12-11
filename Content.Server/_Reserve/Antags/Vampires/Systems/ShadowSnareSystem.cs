@@ -93,7 +93,13 @@ public sealed class ShadowSnareSystem : EntitySystem
             ensnaring.SprintSpeed = component.SprintSpeed;
             ensnaring.FreeTime = component.FreeTime;
             ensnaring.BreakoutTime = component.BreakoutTime;
-            _ensnare.TryEnsnare(target, ensnareEnt, ensnaring);
+            Dirty(ensnareEnt, ensnaring);
+            if (!_ensnare.TryEnsnare(target, ensnareEnt, ensnaring))
+                QueueDel(ensnareEnt);
+        }
+        else
+        {
+            QueueDel(ensnareEnt);
         }
 
         // Play trigger sound

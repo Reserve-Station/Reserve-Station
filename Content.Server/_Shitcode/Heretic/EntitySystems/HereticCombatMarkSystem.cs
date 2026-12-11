@@ -43,10 +43,7 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
     {
         base.Initialize();
 
-/* Reserve: removed
         SubscribeLocalEvent<HereticCombatMarkComponent, ComponentStartup>(OnStart);
-*/
-        SubscribeLocalEvent<HereticCombatMarkComponent, MapInitEvent>(OnMapInit); // Reserve: Trauma heretic
         SubscribeLocalEvent<HereticCombatMarkComponent, ComponentRemove>(OnRemove);
 
         SubscribeLocalEvent<HereticCosmicMarkComponent, ComponentRemove>(OnCosmicRemove);
@@ -185,16 +182,12 @@ public sealed class HereticCombatMarkSystem : SharedHereticCombatMarkSystem
         }
     }
 
-/* Reserve: removed
     private void OnStart(Entity<HereticCombatMarkComponent> ent, ref ComponentStartup args)
-*/
-    private void OnMapInit(Entity<HereticCombatMarkComponent> ent, ref MapInitEvent args) // Reserve: Trauma heretic
     {
-/* Reserve: removed
-        if (ent.Comp.Timer == TimeSpan.Zero)
-            ent.Comp.Timer = _timing.CurTime + TimeSpan.FromSeconds(ent.Comp.DisappearTime);
-*/
-        ent.Comp.NextDisappear = Timing.CurTime + ent.Comp.DisappearTime; // Reserve: Trauma heretic
+        // Reserve start: initialize NextDisappear on component startup
+        if (ent.Comp.NextDisappear == TimeSpan.Zero)
+            ent.Comp.NextDisappear = Timing.CurTime + ent.Comp.DisappearTime;
+        // Reserve end
     }
 
     private void OnRemove(Entity<HereticCombatMarkComponent> ent, ref ComponentRemove args)

@@ -279,12 +279,16 @@ public partial class ListingData : IEquatable<ListingData>
             return false;
 
         // Reserve start: alt cost currency priorities
-        if (listing.AltCostCurrencyPriorities is not { } listingAltPriorities)
-            return AltCostCurrencyPriorities == null;
-
-        if (AltCostCurrencyPriorities?.OrderBy(x => x.Value).ThenBy(x => x.Key.Id).SequenceEqual(
-                listingAltPriorities.OrderBy(x => x.Value).ThenBy(x => x.Key.Id)) is not true)
+        if (AltCostCurrencyPriorities == null || listing.AltCostCurrencyPriorities == null)
+        {
+            if (AltCostCurrencyPriorities != listing.AltCostCurrencyPriorities)
+                return false;
+        }
+        else if (!AltCostCurrencyPriorities.OrderBy(x => x.Value).ThenBy(x => x.Key.Id).SequenceEqual(
+                     listing.AltCostCurrencyPriorities.OrderBy(x => x.Value).ThenBy(x => x.Key.Id)))
+        {
             return false;
+        }
         // Reserve end
         // </Trauma>
 

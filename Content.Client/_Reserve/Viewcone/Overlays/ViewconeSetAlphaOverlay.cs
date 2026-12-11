@@ -38,6 +38,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
 
     // cached from BeforeDraw to use in Draw.
     private Entity<EyeComponent, ViewconeComponent>? _nextEye;
+    private bool _needsReset;
 
     public ViewconeSetAlphaOverlay()
     {
@@ -61,7 +62,10 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
         _nextEye = null;
 
         if (args.Viewport.Eye == null)
+        {
+            ResetIfNeeded();
             return false;
+        }
 
         var enumerator = _ent.AllEntityQueryEnumerator<LerpingEyeComponent, EyeComponent>();
         while (enumerator.MoveNext(out var uid, out _, out var eye))
@@ -70,19 +74,39 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
                 continue;
 
             if (!_query.TryComp(uid, out var viewcone))
+            {
+                ResetIfNeeded();
                 return false;
+            }
 
             _nextEye = (uid, eye, viewcone);
             break;
         }
 
-        return _nextEye != null;
+        if (_nextEye == null)
+        {
+            ResetIfNeeded();
+            return false;
+        }
+
+        return true;
+    }
+
+    private void ResetIfNeeded()
+    {
+        if (!_needsReset)
+            return;
+
+        _needsReset = false;
+        _cone.ResetOccludables();
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
         if (_nextEye is not { } nextEye)
             return;
+
+        _needsReset = true;
 
         var (ent, eye, cone) = nextEye;
 
@@ -120,7 +144,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             if (sprite.ContainerOccluded || _container.IsEntityInContainer(uid))
             {
                 if (comp.Memory is { } containedMemory)
-                    _sprite.SetVisible(containedMemory, false);
+                    _cone.SetAlpha(containedMemory, 0f);
                 continue; // completely ignore anything in a container since it won't be visible anyway
             }
 
@@ -134,8 +158,10 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             var targetAlpha = 1f;
             if (enabled)
             {
-                var angleAlpha = (float) Math.Clamp((angleDist - halfAngle) + (radConeFeather * 0.5f), 0f, radConeFeather) / radConeFeather;
-                var distAlpha = Math.Clamp((distLength - cone.ConeIgnoreRadius) + (cone.ConeIgnoreFeather * 0.5f), 0f, cone.ConeIgnoreFeather) / cone.ConeIgnoreFeather;
+                var feather = MathF.Max(radConeFeather, 0.0001f);
+                var ignoreFeather = MathF.Max(cone.ConeIgnoreFeather, 0.0001f);
+                var angleAlpha = (float) Math.Clamp((angleDist - halfAngle) + (radConeFeather * 0.5f), 0f, radConeFeather) / feather;
+                var distAlpha = Math.Clamp((distLength - cone.ConeIgnoreRadius) + (cone.ConeIgnoreFeather * 0.5f), 0f, cone.ConeIgnoreFeather) / ignoreFeather;
                 targetAlpha = 1f - Math.Min(angleAlpha, distAlpha);
             }
 

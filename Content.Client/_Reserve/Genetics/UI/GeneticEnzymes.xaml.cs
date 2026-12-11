@@ -19,6 +19,7 @@ namespace Content.Client._Reserve.Genetics.UI;
 public sealed partial class GeneticEnzymes : BoxContainer
 {
     [Dependency] private IEntityManager _entMan = default!;
+    private readonly UniqueEnzymesSystem _uniqueEnzymes;
 
     public event Action? OnSave;
     public event Action? OnApply;
@@ -29,6 +30,8 @@ public sealed partial class GeneticEnzymes : BoxContainer
     private bool _scanned;
     private Entity<GeneticsDiskComponent>? _disk;
     private string? _mobName;
+    private UniqueEnzymes? _mobEnzymes;
+    private bool _mobInitialized;
     private UniqueEnzymes? _enzymes;
     private bool _enzymesInitialized;
 
@@ -37,6 +40,7 @@ public sealed partial class GeneticEnzymes : BoxContainer
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
+        _uniqueEnzymes = _entMan.System<UniqueEnzymesSystem>();
         _na = Loc.GetString("generic-not-available-shorthand");
 
         SaveButton.OnPressed += _ => OnSave?.Invoke();
@@ -52,9 +56,16 @@ public sealed partial class GeneticEnzymes : BoxContainer
 
     public void SetMob(EntityUid? mob)
     {
-        _mobName = _entMan.GetComponentOrNull<MetaDataComponent>(mob)?.EntityName;
+        var mobEnzymes = mob != null ? _uniqueEnzymes.GetEnzymes(mob.Value) : (UniqueEnzymes?) null;
+        if (_mobInitialized && Nullable.Equals(_mobEnzymes, mobEnzymes))
+            return;
+
+        _mobInitialized = true;
+        _mobEnzymes = mobEnzymes;
+        _mobName = mobEnzymes?.Name;
         MobNameLabel.Text = _mobName ?? _na;
         UpdateSaveButton();
+        UpdateApplyButton();
     }
 
     public void UpdateCooldown(bool cooldown)
@@ -107,7 +118,7 @@ public sealed partial class GeneticEnzymes : BoxContainer
 
     private void UpdateSaveButton()
     {
-        SaveButton.Disabled = _mobName == null || _busy || _disk == null || _enzymes?.Name == _mobName;
+        SaveButton.Disabled = _mobEnzymes == null || _busy || _disk == null || Nullable.Equals(_enzymes, _mobEnzymes);
     }
 
     private void UpdateApplyButton()

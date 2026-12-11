@@ -90,8 +90,8 @@ public sealed partial class CheckMagicItemEvent : HandledEntityEventArgs, IInven
 [ByRefEvent]
 public readonly record struct HereticLostFocusEvent;
 
-[ByRefEvent] // Reserve: magic cast attempt event
-public record struct HereticMagicCastAttemptEvent(EntityUid User, EntityUid Action, bool Cancelled = false);
+[ByRefEvent]
+public record struct HereticMagicCastAttemptEvent(EntityUid User, EntityUid Action, bool Cancelled = false); // Reserve: magic cast attempt event
 
 // basic
 public sealed partial class HereticStartupEvent : HereticKnowledgeEvent;

@@ -22,7 +22,7 @@ public sealed partial class GeneticStorage : BoxContainer
 
     public event Action<uint>? OnPrint;
 
-    private GeneticsConsoleComponent _comp = default!;
+    private GeneticsConsoleComponent? _comp;
     private CompName _costName;
     private EntProtoId<MutationComponent>? _diskMutation;
     private bool _cooldown;
@@ -56,6 +56,8 @@ public sealed partial class GeneticStorage : BoxContainer
     {
         _buttons.Clear();
         PrintButtons.RemoveAllChildren();
+        if (_comp == null)
+            return;
         var multiplier = GetCostMultiplier();
         var disabled = _cooldown || _diskMutation == null;
         for (var i = 0; i < _comp.Prints.Count; i++)

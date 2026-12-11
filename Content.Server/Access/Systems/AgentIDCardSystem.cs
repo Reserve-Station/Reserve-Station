@@ -37,6 +37,11 @@ namespace Content.Server.Access.Systems
         // DeltaV - Add number change handler
         private void OnNumberChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNumberChangedMessage args)
         {
+            // Reserve start: validate lock and NanoChat number range
+            if (_lock.IsLocked(ent.Owner) || args.Number is < 1 or > 9999)
+                return;
+            // Reserve end
+
             if (!TryComp<NanoChatCardComponent>(ent, out var comp))
                 return;
 

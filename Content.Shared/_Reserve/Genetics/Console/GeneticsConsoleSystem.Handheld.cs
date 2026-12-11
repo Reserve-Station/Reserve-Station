@@ -38,15 +38,20 @@ public sealed partial class GeneticsConsoleSystem
             var xform = Transform(uid);
             var map = xform.MapUid;
             var pos = _transform.GetWorldPosition(xform);
+            var dirty = false;
             comp.Scanners.RemoveAll(scanner =>
             {
                 if (TerminatingOrDeleted(scanner))
+                {
+                    dirty = true;
                     return true;
+                }
 
                 var scannerXform = Transform(scanner);
                 if (scannerXform.MapUid != map)
                 {
                     SetScannedMob(scanner, null);
+                    dirty = true;
                     return true;
                 }
 
@@ -56,11 +61,14 @@ public sealed partial class GeneticsConsoleSystem
                     return false;
 
                 SetScannedMob(scanner, null);
+                dirty = true;
                 return true;
             });
 
             if (comp.Scanners.Count == 0)
                 RemCompDeferred(uid, comp);
+            else if (dirty)
+                Dirty(uid, comp);
         }
     }
 
@@ -160,7 +168,7 @@ public sealed partial class GeneticsConsoleSystem
 
     private void Unlink(Entity<LinkedToGeneticScannerComponent?> ent, EntityUid scanner)
     {
-        if (!Resolve(ent, ref ent.Comp))
+        if (!Resolve(ent, ref ent.Comp, logMissing: false))
             return;
 
         ent.Comp.Scanners.RemoveAll(uid => uid == scanner);

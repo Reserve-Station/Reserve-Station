@@ -52,6 +52,9 @@ public sealed partial class TelepathyActionSystem : EntitySystem
 
     private void OnTelepathyPrompt(Entity<MutationTelepathyActionComponent> ent, ref TelepathyActionEvent args)
     {
+        if (args.Handled || !Exists(args.Target) || TerminatingOrDeleted(args.Target))
+            return;
+
         var user = args.Performer;
         var target = args.Target;
         ent.Comp.Target = target;
@@ -72,6 +75,9 @@ public sealed partial class TelepathyActionSystem : EntitySystem
             return;
 
         ent.Comp.Target = null;
+
+        if (!Exists(target) || TerminatingOrDeleted(target))
+            return;
 
         var mutation = _mutation.GetActionMutation(ent.Owner);
         if (mutation == null || mutation.Value.Comp.Target != user)

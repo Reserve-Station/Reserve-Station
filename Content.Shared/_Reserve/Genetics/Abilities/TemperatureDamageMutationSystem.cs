@@ -45,7 +45,6 @@ public sealed partial class TemperatureDamageMutationSystem : EntitySystem
 
         comp.ColdDamageThreshold = newCold;
         comp.HeatDamageThreshold = newHeat;
-        Dirty(args.Target, comp);
 
         ent.Comp.AppliedColdOffset = appliedCold;
         ent.Comp.AppliedHeatOffset = appliedHeat;
@@ -64,8 +63,6 @@ public sealed partial class TemperatureDamageMutationSystem : EntitySystem
         {
             comp.ColdDamageThreshold = MathF.Max(0f, comp.HeatDamageThreshold - 1f);
         }
-
-        Dirty(args.Target, comp);
 
         ent.Comp.AppliedColdOffset = 0f;
         ent.Comp.AppliedHeatOffset = 0f;

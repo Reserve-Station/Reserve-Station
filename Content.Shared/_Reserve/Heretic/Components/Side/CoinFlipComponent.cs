@@ -51,7 +51,7 @@ public sealed partial class CoinSide
     public string SpriteState;
 
     [DataField, NonSerialized]
-    public EntityEffect[] UserEffects;
+    public EntityEffect[]? UserEffects;
 }
 
 [Serializable, NetSerializable]

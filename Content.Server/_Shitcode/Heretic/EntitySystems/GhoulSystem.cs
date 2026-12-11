@@ -174,12 +174,12 @@ public sealed partial class GhoulSystem : SharedGhoulSystem // Reserve: Trauma h
         var query = EntityQueryEnumerator<HereticComponent>();
         while (query.MoveNext(out var mind, out var heretic))
 */
+        // Reserve start: Trauma heretic
         if (args.User is not { } user)
             return;
 
-        if (_heretic.TryGetHereticComponent(user, out _, out _)) // Reserve: Trauma heretic
+        if (_heretic.TryGetHereticComponent(user, out _, out _))
         {
-            // Reserve start: Trauma heretic
             SetBoundHeretic(ent.Owner, user);
             return;
         }
@@ -221,7 +221,7 @@ public sealed partial class GhoulSystem : SharedGhoulSystem // Reserve: Trauma h
     // This is stinky but idk how to make it more sane. Shattered risen should have its hands always blocked by its 2 types of weapons
     private void RefreshShatteredHands(Entity<ShatteredRisenComponent> ent)
     {
-        if (TerminatingOrDeleted(ent) || Transform(ent).MapID == Robust.Shared.Map.MapId.Nullspace) // Reserve: skip teardown/nullspace
+        if (TerminatingOrDeleted(ent) || Transform(ent).MapID == Robust.Shared.Map.MapId.Nullspace)
             return;
 
         if (!TryComp(ent, out HandsComponent? hands) || hands.Count == 0)

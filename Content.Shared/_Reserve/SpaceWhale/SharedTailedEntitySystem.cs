@@ -6,6 +6,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._Reserve.SpaceWhale;
@@ -17,6 +18,7 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
     [Dependency] protected EntityQuery<TailedEntitySegmentComponent> SegmentQuery = default!;
 
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private EntityLookupSystem _look = default!;
 
@@ -46,12 +48,14 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
             comp.Coords = pos;
             TransformSystem.SetCoordinates(segment.Value, coords);
             TransformSystem.AttachToGridOrMap(segment.Value);
-            Dirty(segment.Value, comp);
+            if (_net.IsServer)
+                Dirty(segment.Value, comp);
 
             data.Coords = pos;
         }
 
-        Dirty(ent);
+        if (_net.IsServer)
+            Dirty(ent);
     }
 
     [SubscribeLocalEvent]
@@ -131,7 +135,8 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
             return;
 
         ent.Comp1.PreventSegmentCollide = false;
-        Dirty(ent, ent.Comp1);
+        if (_net.IsServer)
+            Dirty(ent, ent.Comp1);
     }
 
     protected void UpdateTailPositions(Entity<TailedEntityComponent, TransformComponent> ent)
@@ -142,6 +147,9 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
         var (uid, comp, xform) = ent;
 
         var headPos = xform.Coordinates.Offset(comp.TailOffset);
+        if (!headPos.IsValid(EntityManager))
+            return;
+
         var lastPos = GetCoordinates(ent.Comp1.LastPos);
 
         if (headPos == lastPos)
@@ -156,13 +164,17 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
 
             var segPos = GetCoordinates(data.Coords);
             var nextPos = i <= 0 ? headPos : GetCoordinates(comp.TailSegments[i - 1].Coords) ?? headPos;
+            if (!nextPos.IsValid(EntityManager))
+                nextPos = headPos;
 
             // Compute the desired position: keep `Spacing` units behind the next entity along the line
             // from the segment to the next entity. If the segment is exactly on top of the target, fall back
             // to using the target's forward vector.
-            var toTarget = segPos is not { } pos
-                ? Vector2.Zero
-                : nextPos.Position - TransformSystem.WithEntityId(pos, nextPos.EntityId).Position;
+            var toTarget = segPos is { } pos &&
+                           pos.IsValid(EntityManager) &&
+                           Transform(pos.EntityId).MapID == Transform(nextPos.EntityId).MapID
+                ? nextPos.Position - TransformSystem.WithEntityId(pos, nextPos.EntityId).Position
+                : Vector2.Zero;
             var distance = toTarget.Length();
 
             var nextRot = Angle.FromWorldVec(toTarget);
@@ -190,7 +202,8 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
             segmentComp.Coords = netDesired;
             segmentComp.WorldRotation = nextRot;
 
-            Dirty(segment.Value, segmentComp);
+            if (_net.IsServer)
+                Dirty(segment.Value, segmentComp);
 
             ResetSegmentPosition((segment.Value, segmentComp));
         }
@@ -198,16 +211,24 @@ public abstract partial class SharedTailedEntitySystem : EntitySystem
         if (comp.HeadFollowSegmentRotation && headRot is { } rot)
             TransformSystem.SetWorldRotation(uid, rot);
 
-        Dirty(uid, comp);
+        if (_net.IsServer)
+            Dirty(uid, comp);
     }
 
     protected void ResetSegmentPosition(Entity<TailedEntitySegmentComponent> segment)
     {
-        TransformSystem.SetWorldRotation(segment, segment.Comp.WorldRotation);
-        if (segment.Comp.Coords is not { } coords)
+        if (!Exists(segment) || TerminatingOrDeleted(segment))
             return;
 
-        TransformSystem.SetCoordinates(segment, GetCoordinates(coords));
+        TransformSystem.SetWorldRotation(segment, segment.Comp.WorldRotation);
+        if (segment.Comp.Coords is not { } netCoords)
+            return;
+
+        var coords = GetCoordinates(netCoords);
+        if (!coords.IsValid(EntityManager))
+            return;
+
+        TransformSystem.SetCoordinates(segment, coords);
         TransformSystem.AttachToGridOrMap(segment);
     }
 }

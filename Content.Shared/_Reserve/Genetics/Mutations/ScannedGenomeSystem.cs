@@ -98,6 +98,24 @@ public sealed partial class ScannedGenomeSystem : EntitySystem
             : null;
 
     /// <summary>
+    /// Gets a sequence for a specific mutation prototype, or null if it doesn't exist.
+    /// Does nothing on clients as they have to use BUI state.
+    /// </summary>
+    public Sequence? GetSequence(EntityUid mob, EntProtoId<MutationComponent> mutation)
+    {
+        if (!_query.TryComp(mob, out var scanned))
+            return null;
+
+        foreach (var sequence in scanned.Sequences)
+        {
+            if (sequence.Mutation == mutation)
+                return sequence;
+        }
+
+        return null;
+    }
+
+    /// <summary>
     /// Adds a randomly generated sequence for a given mutation to the given genome.
     /// </summary>
     public void TryAddSequence(Entity<ScannedGenomeComponent?> ent, EntProtoId<MutationComponent> id, MutationComponent? mutation = null)

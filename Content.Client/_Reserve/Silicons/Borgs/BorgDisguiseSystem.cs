@@ -54,14 +54,22 @@ public sealed partial class BorgDisguiseSystem : SharedBorgDisguiseSystem
 
         _appearance.SetData(ent.Owner, BorgDisguiseVisuals.IsDisguised, ent.Comp.Disguised, appearance);
 
-        // Change method in BorgSystem gets automatically called via observer
+        // Update mind states and immediately sync the light layer RSI state
         if (TryPrototype(ent.Owner, out var entityPrototype))
         {
-            if (entityPrototype.TryComp(_chassisName, out BorgChassisComponent? borgPrototype))
+            if (TryComp<BorgChassisComponent>(ent.Owner, out var borgChassis)
+                && entityPrototype.TryComp(_chassisName, out BorgChassisComponent? borgPrototype))
             {
-                _borg.SetMindStates((ent.Owner, Comp<BorgChassisComponent>(ent.Owner)),
-                    ent.Comp.Disguised ? ent.Comp.HasMindState : borgPrototype.HasMindState,
-                    ent.Comp.Disguised ? ent.Comp.NoMindState : borgPrototype.NoMindState);
+                var hasMindState = ent.Comp.Disguised ? ent.Comp.HasMindState : borgPrototype.HasMindState;
+                var noMindState = ent.Comp.Disguised ? ent.Comp.NoMindState : borgPrototype.NoMindState;
+                _borg.SetMindStates((ent.Owner, borgChassis), hasMindState, noMindState);
+
+                if (!_appearance.TryGetData<bool>(ent.Owner, BorgVisuals.HasPlayer, out var hasPlayer, appearance))
+                    hasPlayer = false;
+
+                _borgSprite.LayerSetRsiState((ent.Owner, sprite),
+                    BorgVisualLayers.Light,
+                    hasPlayer ? hasMindState : noMindState);
             }
 
             if (entityPrototype.TryComp(_lightName, out PointLightComponent? lightPrototype))

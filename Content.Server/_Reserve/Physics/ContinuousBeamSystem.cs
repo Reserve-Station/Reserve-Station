@@ -70,23 +70,22 @@ public sealed partial class ContinuousBeamSystem : SharedContinuousBeamSystem
         var len = dir.Length();
 
         var ourPos = Xform.WithEntityId(xform.Coordinates, target.EntityId).Position;
-        var newPos = pos.Position + dir * gun.LaserSpeed / len;
+        var newPos = len <= gun.LaserSpeed || len <= 0.0001f
+            ? target.Position
+            : pos.Position + dir * (gun.LaserSpeed / len);
         var dir2 = newPos - ourPos;
         var len2 = dir2.Length();
 
-        if (len2 < 0.01f)
+        if (!float.IsFinite(len2) || len2 < 0.01f)
             return true;
 
-        if (len <= gun.LaserSpeed)
-            Xform.SetCoordinates(endpoint, endpointXform, target);
-        else
-        {
-            var maxRange = MathF.Min(gun.MaxRangeOverride ?? gun.MinMaxLaserRange.Y, gun.MinMaxLaserRange.Y);
-            var minRange = MathF.Min(gun.MinMaxLaserRange.X, maxRange);
-            var newLen = Math.Clamp(len2, minRange, maxRange);
+        var maxRange = MathF.Min(gun.MaxRangeOverride ?? gun.MinMaxLaserRange.Y, gun.MinMaxLaserRange.Y);
+        var minRange = MathF.Min(gun.MinMaxLaserRange.X, maxRange);
+        var newLen = Math.Clamp(len2, minRange, maxRange);
+        if (Math.Abs(len2 - newLen) > 0.001f)
+            newPos = ourPos + dir2 * (newLen / len2);
 
-            Xform.SetCoordinates(endpoint, endpointXform, new EntityCoordinates(target.EntityId, ourPos + dir2 * newLen / len2));
-        }
+        Xform.SetCoordinates(endpoint, endpointXform, new EntityCoordinates(target.EntityId, newPos));
 
         if (_joint.BeamCollision(uid, endpoint, gun.Data, false) is { } result && result.Count > 0)
         {

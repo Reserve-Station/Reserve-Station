@@ -1,5 +1,6 @@
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Server.Atmos.Components;
 using Content.Server.Chat.Managers;
 using Content.Server.Hands.Systems;
@@ -69,6 +70,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
     [Dependency] private HereticSystem _heretic = default!;
     [Dependency] private DamageableSystem _dmg = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private WoundSystem _wounds = default!;
 
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
@@ -190,7 +192,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
         foreach (var (partUid, _) in _body.GetBodyChildren(origin))
         {
             if (TryComp<WoundableComponent>(partUid, out var woundable))
-                _container.EmptyContainer(woundable.Wounds);
+                _wounds.ForceHealWoundsOnWoundable(partUid, out _, component: woundable);
         }
     }
 
@@ -278,16 +280,29 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
             if (TerminatingOrDeleted(participant))
                 continue;
 
+            if (RemComp<InsideArenaComponent>(participant))
+            {
+                var ev = new ArenaParticipantStatusChangedEvent(ent, false);
+                RaiseLocalEvent(participant, ref ev);
+            }
+
             EntityManager.RemoveComponents(participant, ent.Comp.ComponentsToAdd);
         }
-
-        if (TerminatingOrDeleted(ent.Comp.Grid) || !TryComp(ent.Comp.Grid, out MapGridComponent? grid))
-            return;
 
         foreach (var uid in ent.Comp.SpawnedEntities)
         {
             if (!TerminatingOrDeleted(uid))
                 QueueDel(uid);
+        }
+
+        if (TerminatingOrDeleted(ent.Comp.Grid) || !TryComp(ent.Comp.Grid, out MapGridComponent? grid))
+        {
+            foreach (var uid in ent.Comp.DetachedEntities)
+            {
+                if (!TerminatingOrDeleted(uid))
+                    QueueDel(uid);
+            }
+            return;
         }
 
         foreach (var uid in ent.Comp.DetachedEntities)
@@ -299,6 +314,7 @@ public sealed partial class BladeArenaSystem : SharedBladeArenaSystem
             var meta = MetaData(uid);
             _transform.SetCoordinates((uid, xform, meta), comp.OriginalCoords, rotation: comp.OriginalRotation);
             _transform.AnchorEntity(uid, xform);
+            RemComp<BladeArenaDetachedComponent>(uid);
         }
 
         var tileId = ProtoMan.Index(ent.Comp.Tile).TileId;

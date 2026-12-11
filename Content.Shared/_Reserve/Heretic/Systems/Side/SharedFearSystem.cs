@@ -25,6 +25,7 @@ public abstract partial class SharedFearSystem : EntitySystem
 {
     [Dependency] protected IGameTiming Timing = default!;
 
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedChatSystem _chat = default!;
 
@@ -103,31 +104,34 @@ public abstract partial class SharedFearSystem : EntitySystem
 
             fear.NextUpdate = now + fear.UpdateDelay;
 
-            _toRemove.Clear();
-            var count = fear.FearData.Count;
-            foreach (var (k, v) in fear.FearData)
+            if (_net.IsServer)
             {
-                if (v <= 0 || !Exists(k))
-                    _toRemove.Add(k);
-            }
+                _toRemove.Clear();
+                var count = fear.FearData.Count;
+                foreach (var (k, v) in fear.FearData)
+                {
+                    if (v <= 0 || !Exists(k))
+                        _toRemove.Add(k);
+                }
 
-            if (_toRemove.Count == count)
-            {
-                RemCompDeferred(uid, fear);
-                continue;
-            }
+                if (_toRemove.Count == count)
+                {
+                    RemCompDeferred(uid, fear);
+                    continue;
+                }
 
-            foreach (var k in _toRemove)
-            {
-                fear.FearData.Remove(k);
-            }
+                foreach (var k in _toRemove)
+                {
+                    fear.FearData.Remove(k);
+                }
 
-            if (now > fear.NextReduction)
-                ReduceFear((uid, fear), fear.Modifier, null);
-            else if (_toRemove.Count > 0)
-                ReCalculateTargetFear((uid, fear));
-            else
-                Dirty(uid, fear);
+                if (now > fear.NextReduction)
+                    ReduceFear((uid, fear), fear.Modifier, null);
+                else if (_toRemove.Count > 0)
+                    ReCalculateTargetFear((uid, fear));
+                else
+                    Dirty(uid, fear);
+            }
 
             var modifier = Math.Clamp(fear.TargetFear - fear.TotalFear, -fear.Modifier, fear.Modifier);
             var lastFear = fear.TotalFear;

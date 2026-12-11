@@ -78,11 +78,11 @@ public abstract partial class SharedHereticAbilitySystem
 
         args.Cancel();
     }
+    // Reserve end
 
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnElectrocuteAttempt(Entity<RustbringerComponent> ent, ref ElectrocutionAttemptEvent args)
     {
-        // Reserve end
         if (!IsTileRust(Transform(ent).Coordinates, out _))
             return;
 
@@ -99,7 +99,7 @@ public abstract partial class SharedHereticAbilitySystem
             return;
 
         */
-        args.Cancel();
+        args.Cancel(); // Reserve: Trauma heretic
     }
 
     [SubscribeLocalEvent] // Reserve: Trauma heretic
@@ -130,6 +130,7 @@ public abstract partial class SharedHereticAbilitySystem
         if (args.Effect == StatusEffectStunned)
             args.Cancelled |= IsOnRust(ent);
     }
+    // Reserve end
 
     [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnBeforeStaminaDamage(Entity<RustbringerComponent> ent, ref BeforeStaminaDamageEvent args)

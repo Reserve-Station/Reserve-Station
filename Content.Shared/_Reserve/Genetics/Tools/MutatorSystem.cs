@@ -75,14 +75,14 @@ public sealed partial class MutatorSystem : EntitySystem
     {
         if (ent.Comp.Mutations.Count == 0)
         {
-            _popup.PopupEntity(Loc.GetString("mutator-depleted"), user, user);
+            _popup.PopupClient(Loc.GetString("mutator-depleted"), user, user);
             return;
         }
 
         var targetName = Identity.Name(target, EntityManager);
         if (!_mutation.CanMutate(target))
         {
-            _popup.PopupEntity(Loc.GetString("mutator-cant-mutate", ("target", targetName)), user, user);
+            _popup.PopupClient(Loc.GetString("mutator-cant-mutate", ("target", targetName)), user, user);
             return;
         }
 
@@ -100,7 +100,8 @@ public sealed partial class MutatorSystem : EntitySystem
             used: ent)
         {
             BreakOnMove = true,
-            BreakOnDamage = true
+            BreakOnDamage = true,
+            NeedHand = true
         }))
             return;
 

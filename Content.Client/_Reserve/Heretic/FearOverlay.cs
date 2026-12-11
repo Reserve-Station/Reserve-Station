@@ -27,6 +27,7 @@ public sealed partial class FearOverlay : Overlay
 
     private readonly HashSet<Entity<SpriteComponent, TransformComponent>> _hiddenEntities = new();
     private readonly HashSet<Entity<SpriteComponent>> _visibleFearTargets = new();
+    private readonly RobustRandom _random = new();
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities | OverlaySpace.WorldSpaceEntities |
                                           OverlaySpace.WorldSpace;
@@ -80,11 +81,13 @@ public sealed partial class FearOverlay : Overlay
 
     private void ReplaceSprites(DrawingHandleWorld handle, Angle eyeRot)
     {
+        if (_visibleFearTargets.Count == 0)
+            return;
+
         foreach (var (uid, sprite, xform) in _hiddenEntities)
         {
-            IRobustRandom random = new RobustRandom();
-            random.SetSeed(_entMan.GetNetEntity(uid).Id);
-            var toRender = random.Pick(_visibleFearTargets);
+            _random.SetSeed(_entMan.GetNetEntity(uid).Id);
+            var toRender = _random.Pick(_visibleFearTargets);
             var (pos, rot) = _transform.GetWorldPositionRotation(xform);
             _sprite.RenderSprite(toRender,
                 handle,
@@ -129,7 +132,8 @@ public sealed partial class FearOverlay : Overlay
     {
         foreach (var ent in _hiddenEntities)
         {
-            _spriteVis.UpdateVisibilityModifiers(ent, nameof(FearComponent), 1f);
+            if (_entMan.EntityExists(ent.Owner))
+                _spriteVis.UpdateVisibilityModifiers(ent, nameof(FearComponent), 1f);
         }
 
         _hiddenEntities.Clear();

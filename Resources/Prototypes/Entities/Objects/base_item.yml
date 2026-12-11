@@ -5,9 +5,7 @@
   id: BaseItem
   abstract: true
   components:
-  # Reserve start: item viewcone occlusion
-  - type: ViewconeOccludable
-  # Reserve end
+  - type: ViewconeOccludable # Reserve: item viewcone occlusion
   # Goobstation edit start
   - type: EmitSoundOnPickup
     sound:

@@ -23,6 +23,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Shared._Reserve.Genetics.Mutations;
@@ -30,6 +31,7 @@ namespace Content.Shared._Reserve.Genetics.Mutations;
 public sealed partial class MutationSystem : CommonMutationSystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MobStateSystem _mob = default!;
@@ -312,9 +314,29 @@ public sealed partial class MutationSystem : CommonMutationSystem
         }
         if (data.Mutations is { } mutationList)
         {
+            var pending = new List<EntProtoId<MutationComponent>>(mutationList.Count);
             foreach (var id in mutationList)
             {
-                AddMutation(ent, id.ToString(), automatic: true, predicted: false);
+                pending.Add(id.ToString());
+            }
+
+            // Retry in passes so mutations with Required prerequisites wait for their dependencies.
+            var progress = true;
+            while (pending.Count > 0 && progress)
+            {
+                progress = false;
+                for (var i = 0; i < pending.Count;)
+                {
+                    if (AddMutation(ent, pending[i], automatic: true, predicted: false))
+                    {
+                        pending.RemoveAt(i);
+                        progress = true;
+                    }
+                    else
+                    {
+                        i++;
+                    }
+                }
             }
         }
         if (dna is {} oldDna)
@@ -499,8 +521,9 @@ public sealed partial class MutationSystem : CommonMutationSystem
         Log.Debug($"Added mutation {ToPrettyString(uid)} to {ToPrettyString(ent)}");
         ent.Comp.Mutations[id] = uid;
         DirtyField(ent, ent.Comp, nameof(MutatableComponent.Mutations));
-        MutationAdded((ent, ent.Comp), (uid, _query.Comp(uid)), user, automatic, predicted, difficulty);
-        MutateDna(ent, mutation.Difficulty / 4);
+        var mutComp = _query.Comp(uid);
+        MutationAdded((ent, ent.Comp), (uid, mutComp), user, automatic, predicted, difficulty);
+        MutateDna(mutComp.Target ?? ent.Owner, mutation.Difficulty / 4);
         return true;
     }
 
@@ -598,7 +621,8 @@ public sealed partial class MutationSystem : CommonMutationSystem
         MutationRemoved((ent, ent.Comp), mutation, user, automatic, predicted);
         MutateDna(ent);
 
-        QueueDel(mutation);
+        if (!_timing.ApplyingState)
+            QueueDel(mutation.Owner);
         return true;
     }
 
@@ -638,7 +662,8 @@ public sealed partial class MutationSystem : CommonMutationSystem
         {
             if (_query.TryComp(mutation, out var mutationComp))
                 MutationRemoved((ent, ent.Comp), (mutation, mutationComp), user, automatic, predicted);
-            QueueDel(mutation);
+            if (!_timing.ApplyingState)
+                QueueDel(mutation);
         }
 
         ClearDormant(ent);
@@ -718,18 +743,25 @@ public sealed partial class MutationSystem : CommonMutationSystem
 
         // transfer the mutation entities
         Log.Debug($"Transferring {ent.Comp.Mutations.Count} mutations from {ToPrettyString(ent)} to {ToPrettyString(target)}");
+        var mutations = new List<(EntProtoId<MutationComponent> Id, EntityUid Uid)>(ent.Comp.Mutations.Count);
         foreach (var (id, mutation) in ent.Comp.Mutations)
+        {
+            mutations.Add((id, mutation));
+        }
+
+        ent.Comp.Mutations.Clear();
+        DirtyField(ent, ent.Comp, nameof(MutatableComponent.Mutations));
+
+        foreach (var (id, mutation) in mutations)
         {
             Log.Debug($"- {ToPrettyString(mutation)}");
             var comp = _query.Comp(mutation);
             MutationRemoved(ent, (mutation, comp), user, automatic: true, predicted: predicted);
-            MutationAdded(target, (mutation, comp), user, automatic: true, predicted: predicted);
             target.Comp.Mutations[id] = mutation;
+            MutationAdded(target, (mutation, comp), user, automatic: true, predicted: predicted);
         }
         ClearDormant(ent.AsNullable());
-        ent.Comp.Mutations.Clear();
 
-        DirtyField(ent, ent.Comp, nameof(MutatableComponent.Mutations));
         DirtyField(target, target.Comp, nameof(MutatableComponent.Mutations));
     }
 
@@ -822,7 +854,8 @@ public sealed partial class MutationSystem : CommonMutationSystem
                 if (_query.TryComp(mutation, out var comp))
                     MutationRemoved(ent, (mutation, comp), user: null, automatic: true, predicted: false);
 
-                QueueDel(mutation);
+                if (!_timing.ApplyingState)
+                    QueueDel(mutation);
             }
         }
 

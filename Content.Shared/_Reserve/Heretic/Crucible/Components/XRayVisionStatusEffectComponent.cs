@@ -6,9 +6,9 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 namespace Content.Shared._Reserve.Heretic.Crucible.Components;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class XRayVisionStatusEffectComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool ShouldRemoveFov = true;
 }

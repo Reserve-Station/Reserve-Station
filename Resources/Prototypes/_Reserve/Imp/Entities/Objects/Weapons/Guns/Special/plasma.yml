@@ -58,7 +58,7 @@
     availableModes:
     - SemiAuto
     soundGunshot:
-      path: /Audio/_Reserve/Impstation/Weapons/Guns/Gunshots/akurra.ogg
+      path: /Audio/_Reserve/Impstation/Weapons/Guns/Gunshots/adder.ogg
   - type: SolutionContainerManager
     solutions:
       chamber:
@@ -119,7 +119,7 @@
     angleIncrease: 2
     angleDecay: 18
     soundGunshot:
-      path: /Audio/_Reserve/Impstation/Weapons/Guns/Gunshots/adder.ogg
+      path: /Audio/_Reserve/Impstation/Weapons/Guns/Gunshots/akurra.ogg
   - type: SolutionContainerManager
     solutions:
       chamber:

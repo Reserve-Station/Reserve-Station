@@ -3,6 +3,7 @@ using Content.IntegrationTests.Pair;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server._Reserve.Antags.BloodCult.Constructs.SoulShard;
 using Content.Server._Reserve.Antags.BloodCult.Objectives;
+using Content.Server._Reserve.Antags.BloodCult.Runes.Empower;
 using Content.Server._Reserve.GameTicking.Rules;
 using Content.Server._Reserve.GameTicking.Rules.Components;
 using Content.Server.Actions;
@@ -16,7 +17,9 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._Reserve.Antags.BloodCult.BloodRites;
+using Content.Shared._Reserve.Antags.BloodCult.CombatMark;
 using Content.Shared._Reserve.Antags.BloodCult.Constructs;
+using Content.Shared._Reserve.Antags.BloodCult.Runes;
 using Content.Shared._Reserve.Antags.BloodCult.Runes.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Body.Components;
@@ -33,7 +36,9 @@ using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Speech.Muting;
 using Content.Shared.Station.Components;
+using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -58,6 +63,7 @@ public sealed class BloodCultTest : InteractionTest
     private static readonly EntProtoId ArtificerProto = "MobConstructArtificer";
     private static readonly EntProtoId JuggernautProto = "MobConstructJuggernaut";
     private static readonly EntProtoId StunActionProto = "ActionBloodCultStun";
+    private static readonly EntProtoId StunAuraProto = "StunAura";
 
     protected override string PlayerPrototype => Urist;
     protected override PoolSettings Settings => new() { Connected = true, Dirty = true, DummyTicker = false };
@@ -530,6 +536,224 @@ public sealed class BloodCultTest : InteractionTest
         });
 
         await Server.WaitPost(() => SEntMan.DeleteEntity(cultDummy));
+    }
+
+    [Test]
+    public async Task CultCombatMarkConsumeAndStunTest()
+    {
+        await AddAtmosphere();
+
+        var coords = SEntMan.GetCoordinates(PlayerCoords);
+        var victimCoords = SEntMan.GetCoordinates(TargetCoords);
+        EntityUid attacker = default;
+        EntityUid victim = default;
+        EntityUid stunAura = default;
+        EntityUid dagger = default;
+
+        await Server.WaitPost(() =>
+        {
+            _damageable.ClearAllDamage(SPlayer);
+
+            attacker = SEntMan.SpawnAtPosition(Urist, coords);
+            SEntMan.EnsureComponent<BloodCultistComponent>(attacker);
+
+            victim = SEntMan.SpawnAtPosition(Urist, victimCoords);
+            stunAura = SEntMan.SpawnAtPosition(StunAuraProto, coords);
+            dagger = SEntMan.SpawnAtPosition(Dagger, coords);
+
+            Assert.That(HandSys.TryPickupAnyHand(attacker, stunAura), Is.True);
+            SCombatMode.SetInCombatMode(attacker, true);
+
+            var auraMelee = SEntMan.GetComponent<MeleeWeaponComponent>(stunAura);
+            auraMelee.NextAttack = TimeSpan.Zero;
+            Assert.That(_melee.AttemptLightAttack(attacker, stunAura, auraMelee, victim), Is.True);
+        });
+
+        await RunTicks(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<BloodCultCombatMarkComponent>(victim), Is.True,
+                "StunAura hit should apply BloodCultCombatMarkComponent");
+            Assert.That(SEntMan.HasComponent<MutedComponent>(victim), Is.True,
+                "StunAura hit should mute the target");
+            Assert.That(SEntMan.GetComponent<StaminaComponent>(victim).StaminaDamage, Is.GreaterThanOrEqualTo(35f));
+
+            Assert.That(HandSys.TryPickupAnyHand(attacker, dagger), Is.True);
+            var daggerMelee = SEntMan.GetComponent<MeleeWeaponComponent>(dagger);
+            daggerMelee.NextAttack = TimeSpan.Zero;
+            Assert.That(_melee.AttemptLightAttack(attacker, dagger, daggerMelee, victim), Is.True);
+        });
+
+        await RunTicks(2);
+
+        float stamAfterConsume = 0f;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<BloodCultCombatMarkComponent>(victim), Is.False,
+                "Cult weapon hit must consume BloodCultCombatMarkComponent");
+            Assert.That(SEntMan.HasComponent<StunnedComponent>(victim), Is.True,
+                "Consuming BloodCultCombatMarkComponent at crit threshold must apply hard stun");
+            stamAfterConsume = SEntMan.GetComponent<StaminaComponent>(victim).StaminaDamage;
+
+            // A follow-up hit must NOT re-trigger the mark's stamina burst.
+            var daggerMelee = SEntMan.GetComponent<MeleeWeaponComponent>(dagger);
+            daggerMelee.NextAttack = TimeSpan.Zero;
+            Assert.That(_melee.AttemptLightAttack(attacker, dagger, daggerMelee, victim), Is.True);
+        });
+
+        await RunTicks(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<StaminaComponent>(victim).StaminaDamage, Is.LessThanOrEqualTo(stamAfterConsume + 5f),
+                "Consumed combat mark must not keep adding +60 stamina on subsequent hits");
+
+            SEntMan.DeleteEntity(dagger);
+            SEntMan.DeleteEntity(victim);
+            SEntMan.DeleteEntity(attacker);
+        });
+    }
+
+    [Test]
+    public async Task CultRuneDrawingTest()
+    {
+        await AddAtmosphere();
+        var gridCoords = MapData.GridCoords.Offset(new System.Numerics.Vector2(0.5f, 0.5f));
+        Entity<AntagSelectionComponent> antag = default;
+        EntityUid playerMind = default;
+        EntityUid dagger = default;
+        EntityUid station = default;
+
+        await Server.WaitPost(() =>
+        {
+            station = SEntMan.Spawn(TestStation, MapCoordinates.Nullspace);
+            _station.AddGridToStation(station, MapData.Grid);
+
+            Transform.SetCoordinates(SPlayer, gridCoords);
+            playerMind = AssignMind(ServerSession, SPlayer).Owner;
+            (antag, _) = StartRule();
+            _antag.ForceMakeAntag<BloodCultRuleComponent>(ServerSession, GameRule);
+
+            dagger = SEntMan.SpawnAtPosition(Dagger, gridCoords);
+            Assert.That(HandSys.TryPickupAnyHand(SPlayer, dagger), Is.True);
+            SUiSys.OpenUi(dagger, RuneDrawerBuiKey.Key, SPlayer);
+        });
+
+        await RunTicks(3);
+        await SendBui(RuneDrawerBuiKey.Key, new RuneDrawerSelectedMessage("BloodCultRuneEmpower"), FromServer(dagger));
+        await RunTicks(2);
+
+        double drawSeconds = 0;
+        EntityUid unfinished = default;
+        await Server.WaitAssertion(() =>
+        {
+            var drawing = GetFirst<CultRuneDrawingComponent>();
+            unfinished = drawing.Owner;
+            Assert.That(drawing.Comp.Rune?.Id, Is.EqualTo("BloodCultRuneEmpower"));
+            drawSeconds = drawing.Comp.TimeRemaining.TotalSeconds;
+
+            var interactEv = new InteractUsingEvent(SPlayer, dagger, unfinished, gridCoords);
+            SEntMan.EventBus.RaiseLocalEvent(unfinished, interactEv, true);
+            Assert.That(interactEv.Handled, Is.True, "Using Ritual Dagger on unfinished rune should start drawing DoAfter");
+        });
+
+        await RunSeconds((float) drawSeconds + 0.5f);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.Deleted(unfinished) || SEntMan.IsQueuedForDeletion(unfinished), Is.True,
+                "Unfinished rune should be deleted once completed");
+
+            var finishedRune = GetFirst<CultRuneEmpowerComponent>();
+            Assert.That(SEntMan.EntityExists(finishedRune), Is.True,
+                "Completed Empower rune should be spawned after drawing DoAfter finishes");
+
+            SEntMan.DeleteEntity(finishedRune);
+            SEntMan.DeleteEntity(dagger);
+            SEntMan.DeleteEntity(playerMind);
+            SEntMan.DeleteEntity(antag);
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    [Test]
+    public async Task FullDeconversionAndNetworkingTeardownTest()
+    {
+        await AddAtmosphere();
+
+        var coords = SEntMan.GetCoordinates(TargetCoords);
+        EntityUid cultDummyAfter = default;
+        TimeSpan endWhileAlive = default;
+
+        await Server.WaitPost(() =>
+        {
+            _damageable.ClearAllDamage(SPlayer);
+            SEntMan.EnsureComponent<BloodCultistComponent>(SPlayer);
+            SEntMan.EnsureComponent<BloodCultistLeaderComponent>(SPlayer);
+
+            Assert.That(_bloodstream.TryAddToBloodstream(SPlayer, new Solution("Holywater", 20)), Is.True);
+        });
+
+        await RunSeconds(2.5f);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.TryGetComponent<BloodCultDeconvertComponent>(SPlayer, out var deconvert), Is.True,
+                "Holywater should start BloodCultDeconvertComponent");
+            endWhileAlive = deconvert!.DeconversionEndTime;
+
+            // Kill cultist and verify deconversion timer pauses while dead.
+            _mobState.ChangeMobState(SPlayer, MobState.Dead);
+        });
+
+        await RunSeconds(3f);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.TryGetComponent<BloodCultDeconvertComponent>(SPlayer, out var deconvert), Is.True,
+                "Dead cultist should not complete deconversion while dead");
+            Assert.That(deconvert!.DeconversionEndTime, Is.GreaterThan(endWhileAlive + TimeSpan.FromSeconds(2)),
+                "DeconversionEndTime must advance/pause while cultist is dead");
+
+            _mobState.ChangeMobState(SPlayer, MobState.Alive);
+            deconvert.DeconversionEndTime = STiming.CurTime + TimeSpan.FromSeconds(1);
+            deconvert.NextUpdate = STiming.CurTime;
+        });
+
+        await RunSeconds(2.5f);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<BloodCultistComponent>(SPlayer), Is.False,
+                "Completed deconversion must remove BloodCultistComponent");
+            Assert.That(SEntMan.HasComponent<BloodCultistLeaderComponent>(SPlayer), Is.False,
+                "Completed deconversion must remove BloodCultistLeaderComponent");
+            Assert.That(SEntMan.HasComponent<BloodCultDeconvertComponent>(SPlayer), Is.False,
+                "Completed deconversion must remove BloodCultDeconvertComponent");
+
+            cultDummyAfter = SEntMan.SpawnAtPosition(Urist, coords);
+            SEntMan.EnsureComponent<BloodCultistComponent>(cultDummyAfter);
+            SEntMan.EnsureComponent<BloodCultistLeaderComponent>(cultDummyAfter);
+        });
+
+        await RunTicks(10);
+
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(CEntMan.HasComponent<BloodCultistComponent>(CPlayer), Is.False,
+                "Deconverted player's own client entity must lose BloodCultistComponent");
+            Assert.That(CEntMan.HasComponent<BloodCultistLeaderComponent>(CPlayer), Is.False,
+                "Deconverted player's own client entity must lose BloodCultistLeaderComponent");
+
+            var clientDummy = ToClient(cultDummyAfter);
+            Assert.That(CEntMan.HasComponent<BloodCultistComponent>(clientDummy), Is.False,
+                "Deconverted player client must stop receiving BloodCultistComponent state");
+            Assert.That(CEntMan.HasComponent<BloodCultistLeaderComponent>(clientDummy), Is.False,
+                "Deconverted player client must stop receiving BloodCultistLeaderComponent state");
+        });
+
+        await Server.WaitPost(() => SEntMan.DeleteEntity(cultDummyAfter));
     }
 
     private Entity<MindComponent> AssignMind(ICommonSession session, EntityUid mob)

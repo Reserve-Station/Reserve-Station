@@ -11,6 +11,8 @@ using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Buckle;
+using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.CombatMode.Pacification;
 using Content.Shared._Starlight.CollectiveMind;
 using Content.Shared.Damage;
@@ -43,6 +45,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Chemistry.EntitySystems;
+using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 
@@ -71,8 +74,11 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly VampireSystem _vampire = default!;
     [Dependency] private readonly Content.Server.Actions.ActionsSystem _actions = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private readonly Content.Shared.StatusEffect.StatusEffectsSystem _legacyStatusEffects = default!;
     [Dependency] private readonly SharedStunSystem _stun = default!;
     [Dependency] private readonly SharedStaminaSystem _stamina = default!;
     [Dependency] private readonly Shared.Examine.ExamineSystemShared _examine = default!;
@@ -115,23 +121,47 @@ public sealed class DantalionSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        // Check holy water consumption for all thralls
-        var query = EntityQueryEnumerator<VampireThrallComponent>();
-        while (query.MoveNext(out var uid, out var thrall))
+        var hysteriaQuery = EntityQueryEnumerator<HysteriaVisionComponent>();
+        while (hysteriaQuery.MoveNext(out var uid, out var hysteria))
+        {
+            if (_timing.CurTime >= hysteria.EndTime)
+                RemCompDeferred<HysteriaVisionComponent>(uid);
+        }
+
+        var drainBudget = FixedPoint2.New(frameTime * 3f);
+        if (drainBudget <= FixedPoint2.Zero)
+            return;
+
+        // Check holy water consumption for all thralls by metabolizing/removing it at a steady rate
+        var query = EntityQueryEnumerator<VampireThrallComponent, SolutionContainerManagerComponent>();
+        while (query.MoveNext(out var uid, out var thrall, out var solMgr))
         {
             if (!Exists(uid))
                 continue;
 
-            var holywater = _solution.GetTotalPrototypeQuantity(uid, thrall.HolyWaterReagentId);
-            if (holywater <= FixedPoint2.Zero)
-                continue;
+            var remaining = drainBudget;
+            foreach (var (_, solEnt) in _solution.EnumerateSolutions((uid, solMgr)))
+            {
+                if (remaining <= FixedPoint2.Zero)
+                    break;
 
-            thrall.HolyWaterConsumed += holywater;
+                var available = solEnt.Comp.Solution.GetTotalPrototypeQuantity(thrall.HolyWaterReagentId);
+                if (available <= FixedPoint2.Zero)
+                    continue;
+
+                var toConsume = FixedPoint2.Min(available, remaining);
+                var removed = _solution.RemoveReagent(solEnt, thrall.HolyWaterReagentId, toConsume);
+                if (removed <= FixedPoint2.Zero)
+                    continue;
+
+                thrall.HolyWaterConsumed += removed;
+                remaining -= removed;
+            }
 
             if (thrall.HolyWaterConsumed >= thrall.HolyWaterToBreakFree)
             {
                 _popup.PopupEntity(Loc.GetString("vampire-thrall-holy-water-freed"), uid, uid, PopupType.Medium);
-                RemComp<VampireThrallComponent>(uid);
+                RemCompDeferred<VampireThrallComponent>(uid);
             }
         }
     }
@@ -491,13 +521,8 @@ public sealed class DantalionSystem : EntitySystem
 
         var duration = args.PacifyDuration;
 
-        EnsureComp<PacifiedComponent>(target);
-
-        Timer.Spawn(duration, () =>
-        {
-            if (Exists(target))
-                RemComp<PacifiedComponent>(target);
-        });
+        if (!_legacyStatusEffects.TryAddStatusEffect<PacifiedComponent>(target, "Pacified", duration, true))
+            EnsureComp<PacifiedComponent>(target);
 
         _popup.PopupEntity(Loc.GetString("vampire-pacify-success", ("target", Identity.Entity(target, EntityManager))), uid, uid);
         _popup.PopupEntity(Loc.GetString("vampire-pacify-target", ("duration", Math.Round(args.PacifyDuration.TotalSeconds))), target, target, PopupType.Medium);
@@ -539,15 +564,39 @@ public sealed class DantalionSystem : EntitySystem
         if (!TryComp<MobStateComponent>(uid, out var performerMobState) || performerMobState.CurrentState == MobState.Dead)
             return;
 
-        var actionEntity = args.Action.Owner;
-        if (!Exists(actionEntity) || !_vampire.CheckAndConsumeBloodCost(uid, vampire, actionEntity))
+        if (target == uid || !HasComp<HumanoidAppearanceComponent>(target))
+        {
+            _popup.PopupEntity(Loc.GetString("vampire-subspace-swap-failed"), uid, uid, PopupType.SmallCaution);
             return;
+        }
+
+        if (_container.IsEntityInContainer(uid)
+            || _container.IsEntityInContainer(target)
+            || _buckle.IsBuckled(uid)
+            || _buckle.IsBuckled(target)
+            || Transform(uid).MapID != Transform(target).MapID)
+        {
+            _popup.PopupEntity(Loc.GetString("vampire-subspace-swap-failed"), uid, uid, PopupType.SmallCaution);
+            return;
+        }
+
+        var actionEntity = args.Action.Owner;
+        if (!Exists(actionEntity) || !TryGetActionBloodCost(actionEntity, out var bloodCost))
+            return;
+
+        if (vampire.DrunkBlood < bloodCost)
+        {
+            _popup.PopupEntity(Loc.GetString("vampire-not-enough-blood"), uid, uid);
+            return;
+        }
 
         if (!_transform.SwapPositions(uid, target))
         {
             _popup.PopupEntity(Loc.GetString("vampire-subspace-swap-failed"), uid, uid, PopupType.SmallCaution);
             return;
         }
+
+        _vampire.CheckAndConsumeBloodCost(uid, vampire, actionEntity);
 
         var slowDuration = args.SlowDuration < TimeSpan.Zero ? TimeSpan.Zero : args.SlowDuration;
         if (slowDuration > TimeSpan.Zero)
@@ -907,24 +956,31 @@ public sealed class DantalionSystem : EntitySystem
                 originalTargetDamage.DamageDict[type] = value;
             }
         }
-        args.Damage = originalTargetDamage;
+
+        args.Cancelled = true;
 
         var redistributedDamage = new DamageSpecifier(_proto.Index<DamageTypePrototype>(_heatTypeId), damageShare);
 
         dantalion.BloodBondProcessingDamage = true;
-
-        foreach (var other in participants)
+        try
         {
-            if (other == damagedEntity)
-                continue;
+            _damageableSystem.TryChangeDamage(damagedEntity, originalTargetDamage, origin: args.Origin, canBeCancelled: args.CanBeCancelled, targetPart: args.TargetPart);
 
-            if (!Exists(other))
-                continue;
+            foreach (var other in participants)
+            {
+                if (other == damagedEntity)
+                    continue;
 
-            _damageableSystem.TryChangeDamage(other, redistributedDamage, ignoreResistances: true);
+                if (!Exists(other))
+                    continue;
+
+                _damageableSystem.TryChangeDamage(other, redistributedDamage, ignoreResistances: true, origin: args.Origin);
+            }
         }
-
-        dantalion.BloodBondProcessingDamage = false;
+        finally
+        {
+            dantalion.BloodBondProcessingDamage = false;
+        }
     }
 
     private void UpdateBloodBondBeamNetwork(EntityUid vampire, List<EntityUid> targets, float range)

@@ -4,6 +4,7 @@ using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._Reserve.Antags.BloodCult.Runes.Components;
 using Content.Shared._Reserve.Antags.BloodCult.UI;
 using Content.Shared._White.ListViewSelector;
+using Content.Shared.ActionBlocker;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
 
@@ -11,6 +12,7 @@ namespace Content.Server._Reserve.Antags.BloodCult.Runes.Teleport;
 
 public sealed class CultRuneTeleportSystem : EntitySystem
 {
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly BloodCultRuneSystem _bloodCultRune = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
@@ -34,7 +36,9 @@ public sealed class CultRuneTeleportSystem : EntitySystem
 
     private void OnNameSelected(Entity<CultRuneTeleportComponent> rune, ref NameSelectedMessage args)
     {
-        if (!HasComp<BloodCultistComponent>(args.Actor))
+        if (!HasComp<BloodCultistComponent>(args.Actor)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, rune))
             return;
 
         var name = args.Name.Trim();
@@ -65,7 +69,9 @@ public sealed class CultRuneTeleportSystem : EntitySystem
 
     private void OnTeleportRuneSelected(Entity<CultRuneTeleportComponent> origin, ref ListViewItemSelectedMessage args)
     {
-        if (!HasComp<BloodCultistComponent>(args.Actor))
+        if (!HasComp<BloodCultistComponent>(args.Actor)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, origin))
             return;
 
         _ui.CloseUi(origin.Owner, ListViewSelectorUiKey.Key, args.Actor);

@@ -222,7 +222,7 @@
       state: pylon
       drawdepth: Effects
     - type: TimedDespawn
-      lifetime: 120
+      lifetime: 135
     - type: Physics
       bodyType: Static
     - type: Fixtures
@@ -242,15 +242,6 @@
   components:
     - type: Transform
       anchored: false
-    - type: PointLight
-      enabled: true
-      radius: 6.0
-      energy: 1.0
-      softness: 4.0
-      color: "#6d00ff"
-      castShadows: false
-      autoBrightness: false
-      visible: false
     - type: AmbientSound
       sound: /Audio/_Reserve/Effects/vampire/eternal_darkness.ogg
       range: 8

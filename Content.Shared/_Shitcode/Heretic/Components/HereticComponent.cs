@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 Space Station 14 Contributors
-//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Heretic;
@@ -35,10 +33,8 @@ public sealed partial class HereticComponent : Component
         "LivingHeart",
         "CodexCicatrix",
         "CloakOfShadow",
-        // Reserve start: Trauma base knowledge
         "FeastOfOwls",
-        "PhylacteryOfDamnation",
-        // Reserve end
+        "PhylacteryOfDamnation", // Reserve: Trauma base knowledge
     };
 
     // Reserve start: entity-based ritual container
@@ -84,8 +80,8 @@ public sealed partial class HereticComponent : Component
     [DataField]
     public SoundSpecifier? InfluenceGainSound = new SoundCollectionSpecifier("bloodCrawl");
 
-    [DataField] // Reserve: mansus grasp proto field
-    public EntProtoId MansusGraspProto = "TouchSpellMansus";
+    [DataField]
+    public EntProtoId MansusGraspProto = "TouchSpellMansus"; // Reserve: mansus grasp proto field
 
     [DataField]
     public LocId InfluenceGainBaseMessage = "influence-base-message";

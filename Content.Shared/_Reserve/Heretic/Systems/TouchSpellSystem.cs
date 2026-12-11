@@ -179,7 +179,7 @@ public sealed partial class TouchSpellSystem : EntitySystem
             predicted);
 
         if (ent.Comp.DeleteOnInvoke && cooldownOverride != TimeSpan.Zero)
-            QueueDel(ent);
+            PredictedQueueDel(ent);
     }
 
     public void InvokeTouchSpell(EntityUid user,
@@ -219,7 +219,7 @@ public sealed partial class TouchSpellSystem : EntitySystem
     {
         if (FindTouchSpell(ent, args.TouchSpellWhitelist) is { } spell)
         {
-            QueueDel(spell);
+            PredictedQueueDel(spell);
             return null;
         }
 
@@ -240,7 +240,7 @@ public sealed partial class TouchSpellSystem : EntitySystem
         if (_hands.TryPickup(ent, touch, emptyHand, animate: false))
             return touch;
 
-        QueueDel(touch);
+        PredictedQueueDel(touch);
         return null;
     }
 }

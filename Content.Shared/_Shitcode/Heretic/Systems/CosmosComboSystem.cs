@@ -112,36 +112,36 @@ public sealed partial class CosmosComboSystem : EntitySystem // Reserve: Trauma 
             combo.HitEntities[hit] = 0;
         }
 
-        foreach (var dictHit in combo.HitEntities)
+        foreach (var (hitEnt, hitCount) in combo.HitEntities.ToList()) // Reserve: snapshot before mutating
         {
-            if (!Exists(dictHit.Key))
+            if (!Exists(hitEnt))
                 continue;
 
-            switch (dictHit.Value)
+            switch (hitCount) // Reserve: use snapshot value
             {
                 case 1:
-                    _damageable.TryChangeDamage(dictHit.Key, // Reserve: Trauma heretic
+                    _damageable.TryChangeDamage(hitEnt, // Reserve: Trauma heretic
                         combo.DamageToSecondTargets,
                         origin: uid,
                         targetPart: TargetBodyPart.Chest,
                         canMiss: false);
-                    _audio.PlayPvs(combo.Sound, dictHit.Key);
-                    Spawn(combo.SecondTargetEffect, Transform(dictHit.Key).Coordinates);
+                    _audio.PlayPvs(combo.Sound, hitEnt); // Reserve: use snapshot key
+                    Spawn(combo.SecondTargetEffect, Transform(hitEnt).Coordinates); // Reserve: use snapshot key
                     break;
                 case 2:
-                    _damageable.TryChangeDamage(dictHit.Key, // Reserve: Trauma heretic
+                    _damageable.TryChangeDamage(hitEnt, // Reserve: Trauma heretic
                         combo.DamageToThirdTargets,
                         origin: uid,
                         targetPart: TargetBodyPart.Chest,
                         canMiss: false);
-                    _audio.PlayPvs(combo.Sound, dictHit.Key);
-                    Spawn(combo.ThirdTargetEffect, Transform(dictHit.Key).Coordinates);
+                    _audio.PlayPvs(combo.Sound, hitEnt); // Reserve: use snapshot key
+                    Spawn(combo.ThirdTargetEffect, Transform(hitEnt).Coordinates); // Reserve: use snapshot key
                     break;
                 case > 2:
                     continue;
             }
 
-            combo.HitEntities[dictHit.Key] = dictHit.Value + 1;
+            combo.HitEntities[hitEnt] = hitCount + 1; // Reserve: use snapshot key/value
         }
 
         combo.HitEntities = combo.HitEntities.Where(x => x.Value < 3 && Exists(x.Key)).ToDictionary();

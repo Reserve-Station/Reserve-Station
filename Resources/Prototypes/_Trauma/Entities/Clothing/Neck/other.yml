@@ -28,9 +28,11 @@
   - type: ExplodeOnTrigger
     keysIn:
     - timer
+    - trigger
   - type: DamageOnTrigger
     keysIn:
     - timer
+    - trigger
     targetUser: true
     targetPart: Head
     damage:

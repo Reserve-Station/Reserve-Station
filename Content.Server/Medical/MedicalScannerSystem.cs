@@ -52,6 +52,8 @@ namespace Content.Server.Medical
             // Reserve start: medical scanner genetics
             SubscribeLocalEvent<MedicalScannerComponent, MapInitEvent>(OnMapInit);
             SubscribeLocalEvent<MedicalScannerComponent, NewLinkEvent>(OnNewLink);
+            SubscribeLocalEvent<MedicalScannerComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
+            SubscribeLocalEvent<MedicalScannerComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
             // Reserve end
         }
 
@@ -187,7 +189,8 @@ namespace Content.Server.Medical
             if (args.SinkPort != MedicalScannerComponent.ScannerPort)
                 return;
 
-            component.ConnectedConsole = args.Source;
+            if (HasComp<CloningConsoleComponent>(args.Source))
+                component.ConnectedConsole = args.Source;
 
             var ev = new ScannerConnectedEvent(uid);
             RaiseLocalEvent(args.Source, ref ev);
@@ -196,6 +199,35 @@ namespace Content.Server.Medical
             {
                 var insertEv = new ScannerInsertedEvent(uid, contained);
                 RaiseLocalEvent(args.Source, ref insertEv);
+            }
+        }
+
+        private void OnEntInserted(EntityUid uid, MedicalScannerComponent component, EntInsertedIntoContainerMessage args)
+        {
+            if (args.Container != component.BodyContainer)
+                return;
+
+            UpdateAppearance(uid, component);
+
+            var ev = new ScannerInsertedEvent(uid, args.Entity);
+            foreach (var console in GetConnectedConsoles(uid, component))
+            {
+                RaiseLocalEvent(console, ref ev);
+            }
+        }
+
+        private void OnEntRemoved(EntityUid uid, MedicalScannerComponent component, EntRemovedFromContainerMessage args)
+        {
+            if (args.Container != component.BodyContainer)
+                return;
+
+            if (!TerminatingOrDeleted(uid))
+                UpdateAppearance(uid, component);
+
+            var ev = new ScannerEjectedEvent(uid, args.Entity);
+            foreach (var console in GetConnectedConsoles(uid, component))
+            {
+                RaiseLocalEvent(console, ref ev);
             }
         }
 
@@ -300,16 +332,9 @@ namespace Content.Server.Medical
             if (!HasComp<BodyComponent>(to_insert))
                 return;
 
-            _containerSystem.Insert(to_insert, scannerComponent.BodyContainer);
+            if (!_containerSystem.Insert(to_insert, scannerComponent.BodyContainer))
+                return;
             UpdateAppearance(uid, scannerComponent);
-
-            // Reserve start: medical scanner genetics
-            var ev = new ScannerInsertedEvent(uid, to_insert);
-            foreach (var console in GetConnectedConsoles(uid, scannerComponent))
-            {
-                RaiseLocalEvent(console, ref ev);
-            }
-            // Reserve end
         }
 
         public void EjectBody(EntityUid uid, MedicalScannerComponent? scannerComponent)
@@ -323,14 +348,6 @@ namespace Content.Server.Medical
             _containerSystem.Remove(contained, scannerComponent.BodyContainer);
             _climbSystem.ForciblySetClimbing(contained, uid);
             UpdateAppearance(uid, scannerComponent);
-
-            // Reserve start: medical scanner genetics
-            var ev = new ScannerEjectedEvent(uid, contained);
-            foreach (var console in GetConnectedConsoles(uid, scannerComponent))
-            {
-                RaiseLocalEvent(console, ref ev);
-            }
-            // Reserve end
         }
     }
 } 

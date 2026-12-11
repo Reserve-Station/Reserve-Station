@@ -6,9 +6,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Server.Body.Components;
 
 [RegisterComponent]
-// Reserve start: genetics thermal regulator
-[Access(typeof(ThermalRegulatorSystem), typeof(Content.Server._Reserve.Genetics.Abilities.ThermalRegulatorMutationSystem))]
-// Reserve end
+[Access(typeof(ThermalRegulatorSystem), typeof(Content.Server._Reserve.Genetics.Abilities.ThermalRegulatorMutationSystem))] // Reserve: genetics thermal regulator
 public sealed partial class ThermalRegulatorComponent : Component
 {
     /// <summary>

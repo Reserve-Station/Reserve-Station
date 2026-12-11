@@ -227,6 +227,16 @@ ent-VampireDecoyEntity = vampire decoy
 ent-MobVampireSanguinePool = sanguine pool
     .desc = A sentient puddle of vampiric blood.
 
+# Objectives
+ent-VampireSurviveObjective = Survive
+    .desc = Survive until the end of the shift.
+ent-VampireEscapeObjective = Escape
+    .desc = Escape alive on the evacuation shuttle.
+ent-VampireKillRandomPersonObjective = { ent-BaseKillObjective }
+    .desc = Eliminate your target and make sure they do not escape alive.
+ent-VampireThrallObeyMasterObjective = Obey your master
+    .desc = Follow your master's orders above all else.
+
 # endregion
 
 # region Actions
@@ -298,13 +308,13 @@ ent-ActionVampireMassHysteria = Mass Hysteria (70)
 ent-ActionVampireBloodSwell = Blood Swell (30)
     .desc = Reduces incoming damage and shortens stuns for 30 seconds. Weapons do not work, but melee grows.
 ent-ActionVampireBloodRush = Blood Rush (30)
-    .desc = Doubles your movement speed for 10 seconds.
+    .desc = Increases your movement speed by 50% for 10 seconds.
 ent-ActionVampireSeismicStomp = Seismic Stomp (30)
-    .desc = Strikes the ground, knocking down and pushing creatures within a 3-tile radius. Destroys floor tiles.
+    .desc = Strikes the ground, knocking down and pushing creatures within a 3-tile radius.
 ent-ActionVampireOverwhelmingForce = Overwhelming Force (Toggle)
-    .desc = Automatically breaches powerless doors. While active, you cannot be pushed or pulled. Costs 5 blood per door.
+    .desc = Automatically breaches powerless doors. While active, you cannot be pushed or pulled. Costs 15 blood per door.
 ent-ActionVampireDemonicGrasp = Demonic Grasp (20)
-    .desc = Launches a demonic hand up to 15 tiles. Immobilizes the target for 5 seconds and can pull in combat mode.
+    .desc = Launches a demonic hand up to 15 tiles. Immobilizes the target for 10 seconds and can pull in combat mode.
 ent-ActionVampireCharge = Charge (30)
     .desc = Rushes until hitting an obstacle: knocks back creatures, dealing 200 brute to mechs and 500 structural damage to walls.
 
@@ -331,6 +341,9 @@ ent-VampireShadowSnare = shadow snare
     .desc = A nearly invisible trap made of condensed shadows.
 ent-VampireShadowSnareEnsnare = shadow tendrils
     .desc = Dark tendrils binding your legs.
+
+ent-Vampire = Vampire
+    .desc = { ent-BaseGameRule.desc }
 
 # region Nullification, garlic & lair
 

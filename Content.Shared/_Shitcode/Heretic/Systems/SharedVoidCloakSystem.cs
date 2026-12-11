@@ -32,8 +32,7 @@ public abstract partial class SharedVoidCloakSystem : EntitySystem // Reserve: T
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     // Reserve end
 
-    // Reserve start: Trauma heretic
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnTemperatureModify(Entity<VoidCloakComponent> ent, ref InventoryRelayedEvent<ModifyChangedTemperatureEvent> args)
     {
         if (ent.Comp.Transparent || args.Args.TemperatureDelta > 0f)
@@ -41,7 +40,6 @@ public abstract partial class SharedVoidCloakSystem : EntitySystem // Reserve: T
 
         args.Args.TemperatureDelta = 0f;
     }
-    // Reserve end
 
     [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnCheckMagicItem(Entity<VoidCloakComponent> ent, ref InventoryRelayedEvent<CheckMagicItemEvent> args)
@@ -98,6 +96,7 @@ public abstract partial class SharedVoidCloakSystem : EntitySystem // Reserve: T
         // Reserve start: Trauma heretic
         UpdateUnholy(cloak, false);
         RemCompDeferred<HereticMagicItemComponent>(cloak);
+        Dirty(cloak, comp);
         // Reserve end
         UpdatePressureProtection(cloak, false);
     }
@@ -117,6 +116,7 @@ public abstract partial class SharedVoidCloakSystem : EntitySystem // Reserve: T
         // Reserve start: Trauma heretic
         UpdateUnholy(cloak, true);
         EnsureComp<HereticMagicItemComponent>(cloak);
+        Dirty(cloak, comp);
         // Reserve end
         UpdatePressureProtection(cloak, true);
     }

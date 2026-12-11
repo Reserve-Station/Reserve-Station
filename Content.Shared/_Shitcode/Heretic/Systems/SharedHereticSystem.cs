@@ -412,11 +412,9 @@ public abstract class SharedHereticSystem : EntitySystem
         SendServerChatMessage(session, msg, msg, Color.Red); // Reserve: server chat message helper
     }
 
-    // Reserve start: virtual server chat helper for shared heretic callers
     public virtual void SendServerChatMessage(ICommonSession session, string message, string wrappedMessage, Color? color = null)
     {
     }
-    // Reserve end
 
     public Entity<StoreComponent>? GetHereticStore(EntityUid mind)
     {

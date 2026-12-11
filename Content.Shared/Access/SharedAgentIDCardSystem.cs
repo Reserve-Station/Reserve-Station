@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Components; // Reserve: Agent ID UI (#39769)
+using Content.Shared.Lock;
 using Content.Shared.Roles.Jobs; // Reserve: Agent ID UI (#39769)
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
@@ -13,6 +14,7 @@ namespace Content.Shared.Access.Systems
         // Reserve start: Agent ID UI prediction (#39769)
         [Dependency] private readonly SharedIdCardSystem _card = default!;
         [Dependency] private readonly SharedJobSystem _job = default!;
+        [Dependency] private readonly LockSystem _lock = default!;
         [Dependency] protected readonly IPrototypeManager ProtoMan = default!;
 
         public override void Initialize()
@@ -26,7 +28,7 @@ namespace Content.Shared.Access.Systems
 
         private void OnNameChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNameChangedMessage args)
         {
-            if (!_card.TryChangeFullName(ent, args.Name))
+            if (_lock.IsLocked(ent.Owner) || !_card.TryChangeFullName(ent, args.Name))
                 return;
 
             UpdateUi(ent);
@@ -34,7 +36,7 @@ namespace Content.Shared.Access.Systems
 
         private void OnJobChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardJobChangedMessage args)
         {
-            if (!_card.TryChangeJobTitle(ent, args.Job))
+            if (_lock.IsLocked(ent.Owner) || !_card.TryChangeJobTitle(ent, args.Job))
                 return;
 
             UpdateUi(ent);
@@ -42,7 +44,9 @@ namespace Content.Shared.Access.Systems
 
         private void OnJobIconChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardJobIconChangedMessage args)
         {
-            if (!ProtoMan.Resolve(args.JobIconId, out var jobIcon) ||
+            if (_lock.IsLocked(ent.Owner) ||
+                !IsJobIconAllowed(ent.Comp, args.JobIconId) ||
+                !ProtoMan.Resolve(args.JobIconId, out var jobIcon) ||
                 !_card.TryChangeJobIcon(ent, jobIcon))
                 return;
 
@@ -50,6 +54,17 @@ namespace Content.Shared.Access.Systems
                 _card.TryChangeJobDepartment(ent, job);
 
             UpdateUi(ent);
+        }
+
+        private bool IsJobIconAllowed(AgentIDCardComponent comp, ProtoId<JobIconPrototype> iconId)
+        {
+            foreach (var groupId in comp.IconGroups)
+            {
+                if (ProtoMan.TryIndex(groupId, out var group) && group.Icons.Contains(iconId))
+                    return true;
+            }
+
+            return false;
         }
 
         /// <summary>

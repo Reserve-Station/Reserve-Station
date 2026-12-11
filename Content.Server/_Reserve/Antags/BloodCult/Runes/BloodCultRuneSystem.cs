@@ -25,6 +25,7 @@ using Content.Shared.Examine;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Interaction;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
@@ -46,6 +47,7 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
 
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly AnchorableSystem _anchorable = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly BloodCultRuleSystem _bloodCultRule = default!;
@@ -105,7 +107,9 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
 
     private void OnRuneSelected(Entity<RuneDrawerComponent> ent, ref RuneDrawerSelectedMessage args)
     {
-        if (!_protoManager.TryIndex(args.SelectedRune, out var runeSelector) || EntityWhitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Actor))
+        if (!_protoManager.TryIndex(args.SelectedRune, out var runeSelector)
+            || EntityWhitelist.IsWhitelistFail(ent.Comp.Whitelist, args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, ent))
             return;
 
         if (HasComp<BloodCultDeconvertComponent>(args.Actor))
@@ -384,7 +388,7 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
             return;
 
         var argsDoAfterEvent =
-            new DoAfterArgs(EntityManager, args.User, runeDrawer.EraseTime, new RuneEraseDoAfterEvent(), rune)
+            new DoAfterArgs(EntityManager, args.User, runeDrawer.EraseTime, new RuneEraseDoAfterEvent(), rune, target: rune, used: args.Used)
             {
                 BreakOnMove = true,
                 BreakOnDamage = true,
@@ -392,7 +396,10 @@ public sealed class BloodCultRuneSystem : SharedBloodCultRuneSystem
             };
 
         if (_doAfter.TryStartDoAfter(argsDoAfterEvent))
+        {
             _popup.PopupEntity(Loc.GetString("blood-cult-rune-started-erasing"), rune, args.User);
+            args.Handled = true;
+        }
     }
 
     private void OnRuneErase(Entity<BloodCultRuneComponent> ent, ref RuneEraseDoAfterEvent args)

@@ -1,6 +1,7 @@
 ﻿using Content.Shared.Chat;
 using Content.Shared.Dataset;
 using Content.Shared.EntityEffects;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Speech;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -45,7 +46,7 @@ public sealed partial class SpeakEffectSystem : EntityEffectSystem<SpeechCompone
         if (!_proto.TryIndex(args.Effect.Id, out var proto) || proto.Values.Count == 0)
             return;
 
-        var picked = _random.Pick(proto.Values);
+        var picked = _random.Pick(proto);
 
         // prepend the prefix
         if (args.Effect.Prefix is {} prefix)

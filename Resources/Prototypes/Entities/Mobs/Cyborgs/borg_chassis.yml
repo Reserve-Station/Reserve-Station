@@ -201,10 +201,6 @@
     - type: Sprite
       layers:
         # Reserve start: Saboteur borg disguise layers (#3590)
-        - state: engineer_e
-          map: [ "enum.BorgDisguiseVisualLayers.Light" ]
-          shader: unshaded
-          visible: false
         - state: synd_engi
           map: [ "enum.BorgVisualLayers.Body" ]
         - state: engineer

@@ -161,8 +161,15 @@ public abstract partial class SharedHereticRitualSystem
 
         foreach (var look in args.Ritual.Comp.Raiser.GetTargets<EntityUid>(args.Condition.ApplyOn))
         {
+            var stack = _stackQuery.CompOrNull(look);
+            var available = stack?.Count ?? 1;
+            var used = 0;
+
             for (var i = 0; i < ingredients.Count; i++)
             {
+                if (available <= 0)
+                    break;
+
                 var ritIng = ingredients[i];
                 var compAmount = ingredientAmounts[i];
 
@@ -172,16 +179,20 @@ public abstract partial class SharedHereticRitualSystem
                 if (!_whitelist.CheckBoth(look, ritIng.Blacklist, ritIng.Whitelist))
                     continue;
 
-                var stack = _stackQuery.CompOrNull(look);
-                var amount = stack == null ? 1 : Math.Min(stack.Count, ritIng.Amount - compAmount);
+                var amount = Math.Min(available, ritIng.Amount - compAmount);
 
                 ingredientAmounts[i] += amount;
-
-                if (stack == null || stack.Count <= amount)
-                    toDelete.Add(look);
-                else
-                    toSplit.Add((look, stack), amount);
+                available -= amount;
+                used += amount;
             }
+
+            if (used == 0)
+                continue;
+
+            if (stack == null || available <= 0)
+                toDelete.Add(look);
+            else
+                toSplit[(look, stack)] = used;
         }
 
         for (var i = 0; i < ingredients.Count; i++)

@@ -213,6 +213,7 @@ public sealed partial class HereticSystem : SharedHereticSystem
     {
         if (!TerminatingOrDeleted(args.Container))
             EnsureComp<WeakToHolyComponent>(args.Container);
+        // Reserve end
 /* Reserve: removed
         ent.Comp.MansusGraspAction = EntityUid.Invalid;
 
@@ -489,24 +490,26 @@ public sealed partial class HereticSystem : SharedHereticSystem
         UpdateObjectiveProgress((mindId, heretic, mind));
             // Reserve end
 
+        // Reserve start: Trauma heretic
+        var mainKnowledgeGain = knowledge.GetValueOrDefault(Currency, 0).Float();
+        var couldBreak = heretic.CanBreakBlade;
+        var hadAura = heretic.ShouldShowAura;
+        heretic.KnowledgeTracker += mainKnowledgeGain;
+        Dirty(mindId, heretic);
+        var canBreak = heretic.CanBreakBlade;
+        var showAura = heretic.ShouldShowAura;
+        // Reserve end
+
         if (!showText && !playSound)
             return;
 
 /* Reserve: removed
         if (!_playerMan.TryGetSessionById(mind.UserId, out var session))
 */
-        // Reserve start: Trauma heretic
-        var mainKnowledgeGain = knowledge.GetValueOrDefault(Currency, 0).Float();
-
-        if (!PlayerMan.TryGetSessionById(mind.UserId, out var session))
-        {
-            heretic.KnowledgeTracker += mainKnowledgeGain;
-            Dirty(mindId, heretic);
-        // Reserve end
+        if (!PlayerMan.TryGetSessionById(mind.UserId, out var session)) // Reserve: Trauma heretic
             return;
-        // Reserve start: Trauma heretic
-        }
 
+        // Reserve start: Trauma heretic
         if (showText)
         {
             var baseMessage = heretic.InfluenceGainBaseMessage;
@@ -525,15 +528,6 @@ public sealed partial class HereticSystem : SharedHereticSystem
         if (!showText)
             return;
 */
-        // Reserve start: Trauma heretic
-        var couldBreak = heretic.CanBreakBlade;
-        var hadAura = heretic.ShouldShowAura;
-        heretic.KnowledgeTracker += mainKnowledgeGain;
-        Dirty(mindId, heretic);
-        var canBreak = heretic.CanBreakBlade;
-        var showAura = heretic.ShouldShowAura;
-        // Reserve end
-
 /* Reserve: removed
         var baseMessage = heretic.InfluenceGainBaseMessage;
         var message = Loc.GetString(_rand.Pick(heretic.InfluenceGainMessages));
@@ -631,6 +625,11 @@ public sealed partial class HereticSystem : SharedHereticSystem
         {
             SetMinionsMaster(ent, null);
             RaiseKnowledgeEvents(ent, body, true);
+        }
+
+        foreach (var target in ent.Comp.SacrificeTargets.ToList())
+        {
+            RemoveSacrificeTarget((ent.Owner, ent.Comp, mind), target);
         }
         // Reserve end
 
@@ -808,14 +807,15 @@ public sealed partial class HereticSystem : SharedHereticSystem
         if (!TryGetEntity(data.Entity, out var uid))
             return;
 
-        if (TryComp(uid, out HereticSacrificeTargetComponent? target))
+        if (!TerminatingOrDeleted(uid.Value) && TryComp(uid, out HereticSacrificeTargetComponent? target))
         {
             target.HereticMinds.Remove(ent);
             if (target.HereticMinds.Count == 0)
                 RemComp(uid.Value, target);
         }
 
-        if (!Resolve(ent, ref ent.Comp2) || !PlayerMan.TryGetSessionById(ent.Comp2.UserId, out var session))
+        if (TerminatingOrDeleted(ent) || !Resolve(ent, ref ent.Comp2, false) ||
+            !PlayerMan.TryGetSessionById(ent.Comp2.UserId, out var session))
             return;
 
         _pvs.RemoveSessionOverride(uid.Value, session);

@@ -5,8 +5,10 @@ using Content.Shared.Mind;
 using Content.Shared.Objectives.Components;
 using Content.Shared.Objectives.Systems;
 using Content.Shared.PDA;
+using Content.Shared.PDA.Ringer;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -19,6 +21,7 @@ namespace Content.Shared._Reserve.JobListings;
 public abstract partial class JobListingsSystem : EntitySystem
 {
     [Dependency] protected IGameTiming Timing = default!;
+    [Dependency] private readonly INetManager _net = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] protected SharedHandsSystem Hands = default!;
     [Dependency] protected SharedMindSystem Mind = default!;
@@ -88,8 +91,10 @@ public abstract partial class JobListingsSystem : EntitySystem
             !SideJobQuery.TryComp(sideJob, out var sideJobComp))
             return false;
 
-        var progress = Objectives.GetProgress(sideJob, (mind, mindComp));
-        if (progress < 0.999f)
+        var progress = _net.IsClient
+            ? sideJobComp.CachedProgress
+            : Objectives.GetProgress(sideJob, (mind, mindComp));
+        if (progress is null || progress < 0.999f)
             return false;
 
         if (sideJobComp.Reward is not null)
@@ -187,8 +192,21 @@ public abstract partial class JobListingsSystem : EntitySystem
         if (!RemoteQuery.HasComp(owner))
             return;
 
+        if (_net.IsServer &&
+            GetJobBoard(owner) is { } jobBoard &&
+            _actorQuery.TryComp(actor, out var actorComp))
+            _pvsOverride.AddSessionOverride(jobBoard.Owner, actorComp.PlayerSession);
+
         UpdateUi(owner, actor);
         Ui.TryToggleUi(owner, JobListingsUiKey.Key, actor);
+    }
+
+    private bool IsUplinkUnlocked(EntityUid uid)
+    {
+        if (_net.IsClient)
+            return true;
+
+        return !TryComp<RingerUplinkComponent>(uid, out var ringer) || ringer.Unlocked;
     }
 
     /// <summary>
@@ -369,6 +387,9 @@ public abstract partial class JobListingsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMessage(Entity<PdaComponent> pda, ref PdaShowJobListingsMessage msg)
     {
+        if (!IsUplinkUnlocked(pda))
+            return;
+
         OpenUi(pda, msg.Actor);
     }
 
@@ -385,7 +406,8 @@ public abstract partial class JobListingsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMessage(Entity<RemoteJobListingsComponent> ent, ref JobListingsAcceptJobMessage msg)
     {
-        if (GetJobBoard(ent.Owner) is not { } jobBoard ||
+        if (!IsUplinkUnlocked(ent.Owner) ||
+            GetJobBoard(ent.Owner) is not { } jobBoard ||
             !TryGetEntity(msg.Job, out var job) ||
             !AcceptSideJob(jobBoard, msg.Actor, job.Value))
             return;
@@ -396,7 +418,8 @@ public abstract partial class JobListingsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMessage(Entity<RemoteJobListingsComponent> ent, ref JobListingsClaimJobMessage msg)
     {
-        if (GetJobBoard(ent.Owner) is not { } jobBoard ||
+        if (!IsUplinkUnlocked(ent.Owner) ||
+            GetJobBoard(ent.Owner) is not { } jobBoard ||
             !TryGetEntity(msg.Job, out var job) ||
             !ClaimSideJob(jobBoard, msg.Actor, job.Value))
             return;
@@ -407,7 +430,8 @@ public abstract partial class JobListingsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMessage(Entity<RemoteJobListingsComponent> ent, ref JobListingsCancelJobMessage msg)
     {
-        if (GetJobBoard(ent.Owner) is not { } jobBoard ||
+        if (!IsUplinkUnlocked(ent.Owner) ||
+            GetJobBoard(ent.Owner) is not { } jobBoard ||
             !TryGetEntity(msg.Job, out var job) ||
             !CancelSideJob(jobBoard, job.Value))
             return;
@@ -418,7 +442,8 @@ public abstract partial class JobListingsSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMessage(Entity<RemoteJobListingsComponent> ent, ref JobListingsRefreshMessage msg)
     {
-        if (GetJobBoard(ent.Owner) is not { } jobBoard)
+        if (!IsUplinkUnlocked(ent.Owner) ||
+            GetJobBoard(ent.Owner) is not { } jobBoard)
             return;
         if (!CanRefresh(jobBoard))
             return;

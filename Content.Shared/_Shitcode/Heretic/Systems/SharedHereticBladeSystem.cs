@@ -336,7 +336,7 @@ public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma h
 
     private void ShatterBlade(Entity<HereticBladeComponent> ent, EntityUid user)
     {
-        QueueDel(ent);
+        PredictedQueueDel(ent);
         _audio.PlayPredicted(ent.Comp.ShatterSound, user, user);
     }
 
@@ -358,7 +358,7 @@ public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma h
 
         var list = args.HitEntities.ToList();
         ApplyBladeHitEffects(ent, args.User, list, heretic);
-        ApplyBladeBonuses(ent, args.User, heretic, args.BaseDamage, args.BonusDamage, list);
+        args.BonusDamage = ApplyBladeBonuses(ent, args.User, heretic, args.BaseDamage, args.BonusDamage, list);
     }
 
     private void OnBeforeThrowDamage(Entity<HereticBladeComponent> ent, ref BeforeDamageOtherOnHitEvent args)
@@ -367,7 +367,7 @@ public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma h
             return;
 
         if (_heretic.TryGetHereticComponent(user, out var heretic, out _))
-            ApplyBladeBonuses(ent, user, heretic, args.BaseDamage, args.BonusDamage, new() { args.Target });
+            args.BonusDamage = ApplyBladeBonuses(ent, user, heretic, args.BaseDamage, args.BonusDamage, new() { args.Target });
     }
 
     private void OnThrowHit(Entity<HereticBladeComponent> ent, ref ThrowDoHitEvent args)
@@ -400,7 +400,7 @@ public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma h
         }
     }
 
-    private void ApplyBladeBonuses(Entity<HereticBladeComponent> ent,
+    private DamageSpecifier ApplyBladeBonuses(Entity<HereticBladeComponent> ent,
         EntityUid user,
         HereticComponent heretic,
         DamageSpecifier baseDamage,
@@ -415,7 +415,10 @@ public sealed class SharedHereticBladeSystem : EntitySystem // Reserve: Trauma h
             ev.HitEntities = targets;
             ev.PathStage = heretic.PathStage;
             RaiseLocalEvent(ent, (object) ev);
+            return ev.BonusDamage;
         }
+
+        return bonusDamage;
     }
     // Reserve end
 }

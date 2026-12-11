@@ -74,14 +74,13 @@ public sealed class BloodSpearSystem : EntitySystem
             return;
 
         var spearXform = Transform(spearUid.Value);
-        var cultistCoords = _transform.GetWorldPosition(cultist);
 
         if (TryComp<EmbeddableProjectileComponent>(spearUid, out var embeddableProjectile)
             && embeddableProjectile.EmbeddedIntoUid.HasValue)
             _projectile.EmbedDetach(spearUid.Value, embeddableProjectile);
 
+        _transform.SetCoordinates(spearUid.Value, spearXform, Transform(cultist).Coordinates);
         _transform.AttachToGridOrMap(spearUid.Value, spearXform);
-        _transform.SetWorldPosition(spearXform, cultistCoords);
 
         _hands.TryForcePickupAnyHand(cultist, spearUid.Value);
         _audio.PlayPvs(spear.RecallAudio, spearUid.Value);

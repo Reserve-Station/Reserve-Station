@@ -55,11 +55,12 @@ public sealed class BloodCultCombatMarkSystem : EntitySystem
             || _shacklesQuery.HasComp(args.Used))
             return;
 
-        _stamina.TakeStaminaDamage(ent.Owner, ent.Comp.StaminaDamage, source: args.User, with: args.Used);
+        _stamina.TakeStaminaDamage(ent.Owner, ent.Comp.StaminaDamage, source: args.User, with: args.Used, immediate: true);
 #pragma warning disable CS0618
         _statusEffects.TryAddStatusEffect<MutedComponent>(ent.Owner, "Muted", ent.Comp.MuteDuration, true);
 #pragma warning restore CS0618
         _audio.PlayPredicted(ent.Comp.TriggerSound, ent.Owner, args.User);
+        RemCompDeferred(ent, ent.Comp);
     }
 
     private void OnStunned(Entity<BloodCultCombatMarkComponent> ent, ref StunnedEvent args)

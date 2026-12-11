@@ -153,9 +153,15 @@ public sealed partial class EldritchInfluenceSystem : EntitySystem
             }))
             RemCompDeferred<HereticEyeOverlayComponent>(args.User);
 
-        if (args.Cancelled || args.Target == null ||
+        if (args.Cancelled ||
+            args.Target is not { } target ||
+            TerminatingOrDeleted(target) ||
+            ent.Comp.Spent ||
             !_heretic.TryGetHereticComponent(args.User, out var heretic, out var mind))
             return;
+
+        ent.Comp.Spent = true;
+        Dirty(ent);
 
         _heretic.UpdateMindKnowledge((mind, heretic),
             args.User,
@@ -163,7 +169,7 @@ public sealed partial class EldritchInfluenceSystem : EntitySystem
                 ? SharedHereticSystem.OneKnowledgeOneSidePoint
                 : SharedHereticSystem.OneKnowledgePoint);
 
-        PredictedSpawnAtPosition(RealityShiftIntermediate, Transform(args.Target.Value).Coordinates);
-        QueueDel(args.Target);
+        PredictedSpawnAtPosition(RealityShiftIntermediate, Transform(target).Coordinates);
+        PredictedQueueDel(target);
     }
 }

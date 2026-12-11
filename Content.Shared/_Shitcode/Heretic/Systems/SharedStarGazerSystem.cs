@@ -92,16 +92,12 @@ public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: T
     private void OnStarGazeShutdown(Entity<StarGazeComponent> ent, ref ComponentShutdown args)
     // Reserve end
     {
-        // Reserve start: Trauma heretic
         if (!TerminatingOrDeleted(ent))
-            _movement.RefreshMovementSpeedModifiers(ent.Owner);
-        // Reserve end
+            _movement.RefreshMovementSpeedModifiers(ent.Owner); // Reserve: Trauma heretic
     }
 
-    // Reserve start: Trauma heretic
-    [SubscribeLocalEvent]
+    [SubscribeLocalEvent] // Reserve: Trauma heretic
     private void OnStarGazeStartup(Entity<StarGazeComponent> ent, ref ComponentStartup args)
-    // Reserve end
     {
         _movement.RefreshMovementSpeedModifiers(ent.Owner); // Reserve: Trauma heretic
     }
@@ -126,7 +122,7 @@ public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: T
         // Reserve end
         {
             if (TryGetEntity(args.OrbEffect, out var orb) && Exists(orb.Value))
-                QueueDel(orb.Value); // Reserve: Trauma heretic
+                PredictedQueueDel(orb.Value); // Reserve: Trauma heretic
 
             RemCompDeferred(uid, comp);
             return;
@@ -134,6 +130,11 @@ public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: T
 
         if (_beam.ShootLaser(uid, uid) == null) // Reserve: Trauma heretic
         {
+            // Reserve start: delete orb when beam fails to start
+            if (TryGetEntity(args.OrbEffect, out var orb) && Exists(orb.Value))
+                PredictedQueueDel(orb.Value);
+            // Reserve end
+
             RemCompDeferred(uid, comp);
             return;
         }
@@ -187,7 +188,7 @@ public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: T
 
         if (!_doAfter.TryStartDoAfter(doArgs))
         {
-            QueueDel(orbEffect); // Reserve: Trauma heretic
+            PredictedQueueDel(orbEffect); // Reserve: Trauma heretic
             return;
         }
 
@@ -224,10 +225,8 @@ public abstract partial class SharedStarGazerSystem : EntitySystem // Reserve: T
                 spawnCoords ?? Transform(summoner).Coordinates);
             Xform.AttachToGridOrMap(starGazer.Value);
             comp = EnsureComp<StarGazerComponent>(starGazer.Value);
-            // Reserve start: Trauma heretic
             minion = EnsureComp<HereticMinionComponent>(starGazer.Value);
-            minion.MinionId = GetNetEntity(mind).Id;
-            // Reserve end
+            minion.MinionId = GetNetEntity(mind).Id; // Reserve: Trauma heretic
             minion.BoundHeretic = summoner;
             summoner.Comp.StarGazer = starGazer.Value;
             heretic.Minions.Add(starGazer.Value);

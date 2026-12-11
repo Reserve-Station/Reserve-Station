@@ -213,7 +213,6 @@ public sealed partial class ChampionHookSystem : EntitySystem
         _audio.PlayPredicted(ent.Comp.Sound, target, ent);
         _dmg.ChangeDamage(target, ent.Comp.ExtraDamage, origin: ent, canMiss: false);
         _pulling.StopAllPulls(ent, stopPullable: false);
-        Dirty(ent);
         if (!_stun.TryKnockdown(target, ent.Comp.KnockdownTime, autoStand: false))
             return;
 
@@ -229,6 +228,7 @@ public sealed partial class ChampionHookSystem : EntitySystem
         }
 
         ent.Comp.Weapon = used;
+        Dirty(ent);
         EnsureComp<ChampionHookedComponent>(target);
     }
 }

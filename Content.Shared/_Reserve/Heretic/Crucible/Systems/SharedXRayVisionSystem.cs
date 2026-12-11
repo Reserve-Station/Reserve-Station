@@ -33,16 +33,17 @@ public abstract partial class SharedXRayVisionSystem : EntitySystem
             effects.Count == 0)
         {
             _eye.SetDrawFov(args.Target, ent.Comp.ShouldRemoveFov, eye);
-            DrawLight(args.Target, ent.Comp.ShouldRemoveFov);
+            DrawLight(args.Target, true);
         }
         else
         {
             _eye.SetDrawFov(args.Target, false, eye);
             if (!ent.Comp.ShouldRemoveFov)
                 return;
-            foreach (var (_, comp, _) in effects)
+            foreach (var (effectUid, comp, _) in effects)
             {
                 comp.ShouldRemoveFov = true;
+                Dirty(effectUid, comp);
             }
         }
     }
@@ -56,7 +57,10 @@ public abstract partial class SharedXRayVisionSystem : EntitySystem
             effects.RemoveWhere(x => x.Owner == ent.Owner);
 
         if (_timing.IsFirstTimePredicted)
+        {
             ent.Comp.ShouldRemoveFov = eye.DrawFov && effects is not { Count: > 0 };
+            Dirty(ent);
+        }
 
         _eye.SetDrawFov(args.Target, false, eye);
         DrawLight(args.Target, false);

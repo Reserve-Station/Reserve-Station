@@ -116,10 +116,18 @@ public sealed partial class BloodCultPurifyEvilSystem : EntityEffectSystem<Blood
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        var pauseDelta = TimeSpan.FromSeconds(frameTime);
         var query = EntityQueryEnumerator<BloodCultDeconvertComponent, MobStateComponent>();
         while (query.MoveNext(out var uid, out var comp, out var mobState))
         {
-            if (now < comp.NextUpdate || mobState.CurrentState == MobState.Dead)
+            if (mobState.CurrentState == MobState.Dead)
+            {
+                comp.DeconversionEndTime += pauseDelta;
+                comp.NextUpdate += pauseDelta;
+                continue;
+            }
+
+            if (now < comp.NextUpdate)
                 continue;
 
             comp.NextUpdate = now + comp.UpdateTime;

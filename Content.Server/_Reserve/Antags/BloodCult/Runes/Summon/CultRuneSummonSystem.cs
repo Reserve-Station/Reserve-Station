@@ -4,6 +4,7 @@ using Content.Server.Popups;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._Reserve.Antags.BloodCult.Runes.Components;
 using Content.Shared._White.ListViewSelector;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Robust.Server.Audio;
@@ -13,6 +14,7 @@ namespace Content.Server._Reserve.Antags.BloodCult.Runes.Summon;
 
 public sealed class CultRuneSummonSystem : EntitySystem
 {
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly BloodCultRuneSystem _bloodCultRune = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
@@ -65,7 +67,9 @@ public sealed class CultRuneSummonSystem : EntitySystem
 
     private void OnCultistSelected(Entity<CultRuneSummonComponent> ent, ref ListViewItemSelectedMessage args)
     {
-        if (!HasComp<BloodCultistComponent>(args.Actor))
+        if (!HasComp<BloodCultistComponent>(args.Actor)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, ent))
             return;
 
         _ui.CloseUi(ent.Owner, ListViewSelectorUiKey.Key, args.Actor);

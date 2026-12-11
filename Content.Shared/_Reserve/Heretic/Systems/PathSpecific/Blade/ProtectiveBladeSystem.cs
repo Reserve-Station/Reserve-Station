@@ -141,8 +141,8 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
     private bool RefreshBlades(Entity<ProtectiveBladesComponent> ent)
     {
-        ent.Comp.Blades = ent.Comp.Blades.Where(Exists).ToList();
         var count = ent.Comp.Blades.Count;
+        ent.Comp.Blades = ent.Comp.Blades.Where(Exists).ToList();
         if (ent.Comp.Blades.Count > 0)
         {
             if (ent.Comp.Blades.Count != count)
@@ -152,6 +152,14 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
         RemCompDeferred(ent, ent.Comp);
         return false;
+    }
+
+    private void ConsumeBlade(Entity<ProtectiveBladesComponent> ent, EntityUid blade)
+    {
+        ent.Comp.Blades.Remove(blade);
+        PredictedQueueDel(blade);
+        if (RefreshBlades(ent))
+            Dirty(ent);
     }
 
     private bool HandleThrowBlade(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
@@ -178,13 +186,13 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         foreach (var blade in ent.Comp.Blades)
         {
             if (!TryComp<ReflectComponent>(blade, out var reflect))
-                return;
+                continue;
 
             if (!_reflect.TryReflectProjectile((blade, reflect), ent, args.ProjUid))
                 continue;
 
             args.Cancelled = true;
-            Del(blade);
+            ConsumeBlade(ent, blade);
             break;
         }
     }
@@ -198,7 +206,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         foreach (var blade in ent.Comp.Blades)
         {
             if (!TryComp<ReflectComponent>(blade, out var reflect))
-                return;
+                continue;
 
             if (!_reflect.TryReflectHitscan(
                     (blade, reflect),
@@ -213,7 +221,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
 
             args.Direction = dir.Value;
             args.Reflected = true;
-            QueueDel(blade);
+            ConsumeBlade(ent, blade);
             break;
         }
     }
@@ -224,7 +232,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         if (args.Cancelled || ent.Owner == args.User || args.Type != HarmfulActionType.Harm || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.User))
             return;
 
-        QueueDel(ent.Comp.Blades[0]);
+        ConsumeBlade(ent, ent.Comp.Blades[0]);
 
         _audio.PlayPredicted(BladeBlockSound, ent, args.User);
 
@@ -238,7 +246,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
             args.Damage.GetTotal() < 5 || !RefreshBlades(ent) || _sacraments.ShouldBlockDamage(ent.Owner, args.Origin))
             return;
 
-        QueueDel(ent.Comp.Blades[0]);
+        ConsumeBlade(ent, ent.Comp.Blades[0]);
 
         _audio.PlayPredicted(BladeBlockSound, ent, args.Origin);
 
@@ -277,7 +285,7 @@ public sealed partial class ProtectiveBladeSystem : EntitySystem
         if (targetEntity != EntityUid.Invalid)
             _gun.SetTarget(proj, targetEntity, out _);
 
-        QueueDel(blade);
+        ConsumeBlade(origin, blade);
 
         _status.TryUpdateStatusEffectDuration(origin, origin.Comp.BlockShootStatus, out _, origin.Comp.BladeShootDelay);
         return true;

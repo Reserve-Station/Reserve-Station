@@ -18,6 +18,8 @@ using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Ensnaring.Components;
 using Content.Shared.Bed.Sleep;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.Doors.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mobs.Components;
@@ -113,7 +115,8 @@ public sealed class GargantuaSystem : EntitySystem
         SubscribeLocalEvent<ActiveBloodSwellComponent, BeforeStaminaDamageEvent>(OnBloodSwellStaminaDamage);
 
         SubscribeLocalEvent<GargantuaComponent, VampireBloodDrankEvent>(OnBloodDrank);
-        SubscribeLocalEvent<GargantuaComponent, PriedEvent>(OnDoorPried);
+        SubscribeLocalEvent<BeforePryEvent>(OnBeforeDoorPried);
+        SubscribeLocalEvent<PriedEvent>(OnDoorPried);
         // Status effects are raised on the status effect entity, so hook globally.
         SubscribeLocalEvent<StatusEffectComponent, StatusEffectAppliedEvent>(OnStatusEffectApplied);
     }
@@ -277,6 +280,7 @@ public sealed class GargantuaSystem : EntitySystem
         {
             // Already active, refresh duration
             active.EndTime = endTime;
+            Dirty(uid, active);
             // Refresh movement speed modifiers to apply the buff
             _movement.RefreshMovementSpeedModifiers(uid);
         }
@@ -284,6 +288,7 @@ public sealed class GargantuaSystem : EntitySystem
         {
             active = AddComp<ActiveBloodRushComponent>(uid);
             active.EndTime = endTime;
+            Dirty(uid, active);
             _movement.RefreshMovementSpeedModifiers(uid);
             _popup.PopupEntity(Loc.GetString("vampire-blood-rush-start"), uid, uid);
         }
@@ -470,24 +475,36 @@ public sealed class GargantuaSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnDoorPried(EntityUid uid, GargantuaComponent component, ref PriedEvent args)
+    private const int OverwhelmingForcePryCost = 15;
+
+    private void OnBeforeDoorPried(ref BeforePryEvent args)
     {
-
-        if (!component.OverwhelmingForceActive)
+        if (args.Cancelled)
             return;
 
-        if (!TryComp<VampireComponent>(uid, out var vampire))
+        if (!TryComp<GargantuaComponent>(args.User, out var gargantua) || !gargantua.OverwhelmingForceActive)
             return;
 
-        const int BloodCost = 15;
-        var newBlood = Math.Max(0, vampire.DrunkBlood - BloodCost);
-        if (newBlood != vampire.DrunkBlood)
+        if (!TryComp<VampireComponent>(args.User, out var vampire))
+            return;
+
+        if (vampire.DrunkBlood < OverwhelmingForcePryCost)
         {
-            vampire.DrunkBlood = newBlood;
-            Dirty(uid, vampire);
+            args.Message = "vampire-not-enough-blood";
+            args.Cancelled = true;
         }
+    }
 
-        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Items/crowbar.ogg"), uid, AudioParams.Default.WithVolume(2f));
+    private void OnDoorPried(ref PriedEvent args)
+    {
+        if (!TryComp<GargantuaComponent>(args.User, out var component) || !component.OverwhelmingForceActive)
+            return;
+
+        if (!TryComp<VampireComponent>(args.User, out var vampire))
+            return;
+
+        _vampire.CheckAndConsumeBloodCost(args.User, vampire, null, OverwhelmingForcePryCost);
+        _audio.PlayPvs(new SoundPathSpecifier("/Audio/Items/crowbar.ogg"), args.User, AudioParams.Default.WithVolume(2f));
     }
 
     private void OnPullAttempt(EntityUid uid, GargantuaComponent component, PullAttemptEvent args)
@@ -522,10 +539,17 @@ public sealed class GargantuaSystem : EntitySystem
         if (xform.GridUid is not { } gridUid)
             return;
 
-        var direction = (args.Target.Position - xform.Coordinates.Position).Normalized();
-
-        if (direction == Vector2.Zero)
+        var startMap = _transform.GetMapCoordinates(xform);
+        var targetMap = _transform.ToMapCoordinates(args.Target);
+        if (startMap.MapId != targetMap.MapId)
             return;
+
+        var targetLocal = _transform.ToCoordinates(xform.ParentUid, targetMap);
+        var rawDirection = targetLocal.Position - xform.Coordinates.Position;
+        if (rawDirection.LengthSquared() <= float.Epsilon)
+            return;
+
+        var direction = rawDirection.Normalized();
 
         if (!_vampire.CheckAndConsumeBloodCost(uid, comp, actionEntity))
             return;
@@ -618,10 +642,18 @@ public sealed class GargantuaSystem : EntitySystem
                         var vampireXform = Transform(uid);
                         var vampirePos = _transform.GetWorldPosition(vampireXform);
                         var targetXform = Transform(target);
-                        var targetCurrentPos = _transform.GetWorldPosition(targetXform);
-                        var pullDirection = (vampirePos - targetCurrentPos).Normalized();
-                        var distance = (vampirePos - targetCurrentPos).Length();
-                        _throwing.TryThrow(target, pullDirection * (distance - 1f), 8f, uid);
+                        if (vampireXform.MapID == targetXform.MapID)
+                        {
+                            var targetCurrentPos = _transform.GetWorldPosition(targetXform);
+                            var pullDelta = vampirePos - targetCurrentPos;
+                            if (pullDelta.LengthSquared() > float.Epsilon)
+                            {
+                                var distance = pullDelta.Length();
+                                var pullDirection = pullDelta / distance;
+                                if (distance > 1f)
+                                    _throwing.TryThrow(target, pullDirection * (distance - 1f), 8f, uid);
+                            }
+                        }
                         _popup.PopupEntity(Loc.GetString("vampire-demonic-grasp-pull"), uid, uid);
                     }
 
@@ -660,12 +692,15 @@ public sealed class GargantuaSystem : EntitySystem
 
         var xform = Transform(uid);
         var startPos = _transform.GetWorldPosition(xform);
-        var targetPos = _transform.ToMapCoordinates(args.Target).Position;
-        var delta = targetPos - startPos;
-        var direction = delta.Normalized();
-
-        if (direction == Vector2.Zero)
+        var targetMap = _transform.ToMapCoordinates(args.Target);
+        if (xform.MapID != targetMap.MapId)
             return;
+
+        var delta = targetMap.Position - startPos;
+        if (delta.LengthSquared() <= float.Epsilon)
+            return;
+
+        var direction = delta / delta.Length();
 
         if (!TryComp<PhysicsComponent>(uid, out var physics))
             return;
@@ -675,6 +710,8 @@ public sealed class GargantuaSystem : EntitySystem
 
         gargantua.IsCharging = true;
         gargantua.ChargeDirectionVector = direction;
+        gargantua.ChargeStartPosition = startPos;
+        gargantua.ChargeEndTime = _timing.CurTime + TimeSpan.FromSeconds(2);
 
         // Kick off movement immediately so the charge feels responsive
         _physics.SetLinearVelocity(uid, direction * args.ChargeSpeed, body: physics);
@@ -693,6 +730,21 @@ public sealed class GargantuaSystem : EntitySystem
             return;
         }
 
+        if (_mobState.IsIncapacitated(uid)
+            || HasComp<StunnedComponent>(uid)
+            || HasComp<KnockedDownComponent>(uid)
+            || (TryComp<CuffableComponent>(uid, out var cuff) && cuff.CuffedHandCount > 0))
+        {
+            EndCharge(uid, gargantua);
+            return;
+        }
+
+        if (_timing.CurTime >= gargantua.ChargeEndTime)
+        {
+            EndCharge(uid, gargantua);
+            return;
+        }
+
         if (!TryGetVampireActionEvent<VampireChargeActionEvent>(vampire, ChargeActionId, out var chargeEv))
         {
             EndCharge(uid, gargantua);
@@ -700,6 +752,12 @@ public sealed class GargantuaSystem : EntitySystem
         }
 
         var xform = Transform(uid);
+        var curPos = _transform.GetWorldPosition(xform);
+        if ((curPos - gargantua.ChargeStartPosition).LengthSquared() >= 25f * 25f)
+        {
+            EndCharge(uid, gargantua);
+            return;
+        }
 
         if (xform.GridUid == null || !TryComp<MapGridComponent>(xform.GridUid, out var grid))
         {
@@ -765,12 +823,12 @@ public sealed class GargantuaSystem : EntitySystem
         }
 
         if (TryComp<PhysicsComponent>(other, out var otherPhysics)
-            && otherPhysics.BodyType == BodyType.Static
+            && otherPhysics.BodyType is BodyType.Static or BodyType.Dynamic
             && otherPhysics.CanCollide
             && otherPhysics.Hard
             && (ourPhysics.CollisionMask & otherPhysics.CollisionLayer) != 0)
         {
-            // Static obstacle
+            // Static or impassable dynamic obstacle
             var obstacleCoords = Transform(other).Coordinates;
 
             _audio.PlayPvs(chargeEv.Sound, obstacleCoords, AudioParams.Default.WithVolume(3f));
@@ -780,9 +838,16 @@ public sealed class GargantuaSystem : EntitySystem
                 var wallDmg = new DamageSpecifier(_proto.Index(_structuralTypeId), chargeEv.WallStructuralDamage);
                 _damageableSystem.TryChangeDamage(other, wallDmg, true, origin: uid);
             }
-            else if (HasComp<DestructibleComponent>(other))
+            else if (TryComp<DamageableComponent>(other, out var otherDmg))
             {
-                _destructible.DestroyEntity(other);
+                var useStructural = otherDmg.DamageContainerID != null
+                    && _proto.TryIndex(otherDmg.DamageContainerID, out var container)
+                    && container.SupportedTypes.Contains(_structuralTypeId);
+                var dmgType = useStructural
+                    ? _proto.Index(_structuralTypeId)
+                    : _proto.Index<DamageTypePrototype>("Blunt");
+                var structDmg = new DamageSpecifier(dmgType, chargeEv.StructuralDamage);
+                _damageableSystem.TryChangeDamage(other, structDmg, true, origin: uid);
             }
 
             EndCharge(uid, gargantua);
@@ -823,7 +888,13 @@ public sealed class GargantuaSystem : EntitySystem
     #region Gargantua Rejuvenate & Desecrated Duel
 
     private void OnGargantuaShutdown(Entity<GargantuaComponent> ent, ref ComponentShutdown args)
-        => ClearDuelArena(ent.Comp);
+    {
+        if (ent.Comp.IsCharging)
+            EndCharge(ent.Owner, ent.Comp);
+        if (ent.Comp.OverwhelmingForceActive)
+            RemComp<PryingComponent>(ent.Owner);
+        ClearDuelArena(ent.Comp);
+    }
 
     private void OnGargantuaRejuvenate(EntityUid uid, VampireComponent comp, ref VampireGargantuaRejuvenateActionEvent args)
     {
@@ -931,15 +1002,19 @@ public sealed class GargantuaSystem : EntitySystem
     {
         ClearDuelArena(gargantua);
 
-        var rsq = arenaSize * (arenaSize + 0.5f);
-        var innerSq = rsq - arenaSize;
+        var rSq = (arenaSize + 0.5f) * (arenaSize + 0.5f);
+        bool IsInside(int x, int y) => (x * x) + (y * y) <= rSq;
 
         for (var x = -arenaSize; x <= arenaSize; x++)
         {
             for (var y = -arenaSize; y <= arenaSize; y++)
             {
-                float distSq = (x * x) + (y * y);
-                if (distSq <= innerSq || distSq > rsq)
+                if (!IsInside(x, y))
+                    continue;
+
+                // Place a wall on any tile inside the disk that touches an outside cardinal neighbor,
+                // guaranteeing a sealed perimeter with no diagonal gaps.
+                if (IsInside(x + 1, y) && IsInside(x - 1, y) && IsInside(x, y + 1) && IsInside(x, y - 1))
                     continue;
 
                 var spawnCoords = center.Offset(new Vector2(x, y));

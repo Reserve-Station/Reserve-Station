@@ -14,8 +14,14 @@ public sealed partial class JobListingsBUI : BoundUserInterface
 
     public JobListingsBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
+    }
+
+    protected override void Open()
+    {
+        base.Open();
+
         var jobs = EntMan.System<JobListingsSystem>();
-        if (jobs.GetJobBoard(owner) is not { } jobBoard)
+        if (jobs.GetJobBoard(Owner) is not { } jobBoard)
             return;
 
         _menu = this.CreateWindow<JobListingsMenu>();
@@ -24,11 +30,6 @@ public sealed partial class JobListingsBUI : BoundUserInterface
         _menu.OnCancelled += job => SendPredictedMessage(new JobListingsCancelJobMessage(job));
         _menu.OnRefresh += () => SendPredictedMessage(new JobListingsRefreshMessage());
         _menu.Setup(jobs, jobBoard);
-    }
-
-    protected override void Open()
-    {
-        base.Open();
-        _menu?.OpenCenteredLeft();
+        _menu.OpenCenteredLeft();
     }
 }

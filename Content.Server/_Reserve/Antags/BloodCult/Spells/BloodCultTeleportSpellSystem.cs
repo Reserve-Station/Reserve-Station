@@ -25,7 +25,7 @@ public sealed class BloodCultTeleportSpellSystem : EntitySystem
     {
         SubscribeLocalEvent<BloodCultTeleportEvent>(OnTeleport);
         SubscribeLocalEvent<BloodCultSpellsHolderComponent, ListViewItemSelectedMessage>(OnTeleportRuneSelected);
-        SubscribeLocalEvent<BloodCultSpellsHolderComponent, TeleportActionDoAfterEvent>(OnTeleportDoAfter);
+        SubscribeLocalEvent<BloodCultistComponent, TeleportActionDoAfterEvent>(OnTeleportDoAfter);
     }
 
     private void OnTeleport(BloodCultTeleportEvent ev)
@@ -72,12 +72,17 @@ public sealed class BloodCultTeleportSpellSystem : EntitySystem
         {
             Rune = GetNetEntity(runeUid)
         };
-        var doAfterArgs = new DoAfterArgs(EntityManager, ent.Owner, duration, teleportDoAfter, targetUid, targetUid);
+        var doAfterArgs = new DoAfterArgs(EntityManager, ent.Owner, duration, teleportDoAfter, targetUid, targetUid)
+        {
+            BreakOnMove = true,
+            AttemptFrequency = AttemptFrequency.EveryTick,
+            DistanceThreshold = 3.5f
+        };
 
         _doAfter.TryStartDoAfter(doAfterArgs);
     }
 
-    private void OnTeleportDoAfter(Entity<BloodCultSpellsHolderComponent> user, ref TeleportActionDoAfterEvent ev)
+    private void OnTeleportDoAfter(Entity<BloodCultistComponent> user, ref TeleportActionDoAfterEvent ev)
     {
         if (ev.Cancelled || ev.Handled || ev.Target is not { } target || !Exists(target) || TerminatingOrDeleted(target))
             return;

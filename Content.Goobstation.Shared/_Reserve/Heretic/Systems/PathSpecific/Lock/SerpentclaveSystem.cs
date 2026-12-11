@@ -39,6 +39,7 @@ namespace Content.Goobstation.Shared._Reserve.Heretic.Systems.PathSpecific.Lock;
 
 public sealed partial class SerpentclaveSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private LockPortalSystem _portal = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -56,6 +57,9 @@ public sealed partial class SerpentclaveSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        if (_net.IsClient)
+            return;
 
         var now = _timing.CurTime;
 
@@ -144,6 +148,9 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         RemCompDeferred<ContainmentFieldComponent>(ent);
 
         _power.SetNeedsPower(ent, true);
+
+        if (TryComp(ent, out StationAiWhitelistComponent? whitelist))
+            _ai.SetWhitelistEnabled((ent, whitelist), true);
     }
 
     [SubscribeLocalEvent]
@@ -241,11 +248,29 @@ public sealed partial class SerpentclaveSystem : EntitySystem
         ent.Comp.GrappleTarget = null;
         Dirty(ent);
 
-        var proj = PredictedSpawnAtPosition(ent.Comp.ProjectileProto, Transform(ent).Coordinates);
-        var projPos = _transform.GetWorldPosition(proj);
-        var targetPos = _transform.GetWorldPosition(target);
+        if (!Exists(target) || TerminatingOrDeleted(target))
+            return;
 
-        var dir = (targetPos - projPos).Normalized();
+        var xform = Transform(ent);
+        var targetXform = Transform(target);
+        if (xform.MapID != targetXform.MapID)
+            return;
+
+        var doorPos = _transform.GetWorldPosition(xform);
+        var targetPos = _transform.GetWorldPosition(targetXform);
+        if ((targetPos - doorPos).LengthSquared() <= 0.0001f)
+            return;
+
+        var proj = PredictedSpawnAtPosition(ent.Comp.ProjectileProto, xform.Coordinates);
+        var projPos = _transform.GetWorldPosition(proj);
+        var diff = targetPos - projPos;
+        if (diff.LengthSquared() <= 0.0001f)
+        {
+            PredictedQueueDel(proj);
+            return;
+        }
+
+        var dir = diff.Normalized();
 
         var data = new ComplexJointVisualsData("grapple", ent.Comp.JointSprite, null)
         {

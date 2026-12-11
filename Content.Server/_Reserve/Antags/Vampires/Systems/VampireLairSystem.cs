@@ -1,12 +1,14 @@
+using System.Numerics;
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Actions;
 using Content.Server.Ghost;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared.Administration.Systems;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Buckle;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -15,10 +17,12 @@ using Content.Shared.DoAfter;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Rejuvenate;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -36,6 +40,7 @@ public sealed class VampireLairSystem : EntitySystem
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly SharedBuckleSystem _buckle = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
@@ -46,7 +51,6 @@ public sealed class VampireLairSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly RejuvenateSystem _rejuvenate = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly VampireSystem _vampire = default!;
@@ -75,6 +79,27 @@ public sealed class VampireLairSystem : EntitySystem
             return;
 
         _nextCoffinUpdate = now + TimeSpan.FromSeconds(1);
+
+        if (_pendingRunes.Count > 0)
+        {
+            List<EntityUid>? stale = null;
+            foreach (var (vampUid, rune) in _pendingRunes)
+            {
+                if (Exists(vampUid) && HasComp<VampireComponent>(vampUid))
+                    continue;
+
+                if (Exists(rune))
+                    QueueDel(rune);
+                stale ??= new();
+                stale.Add(vampUid);
+            }
+
+            if (stale != null)
+            {
+                foreach (var vampUid in stale)
+                    _pendingRunes.Remove(vampUid);
+            }
+        }
 
         var query = EntityQueryEnumerator<VampireComponent>();
         while (query.MoveNext(out var uid, out var vamp))
@@ -138,7 +163,7 @@ public sealed class VampireLairSystem : EntitySystem
         if (_pendingRunes.TryGetValue(uid, out var oldRune) && Exists(oldRune))
             QueueDel(oldRune);
 
-        var rune = Spawn(args.RunePrototype, Transform(target).Coordinates);
+        var rune = SpawnAttachedTo(args.RunePrototype, new EntityCoordinates(target, Vector2.Zero));
         _pendingRunes[uid] = rune;
 
         if (TryComp<BloodstreamComponent>(uid, out var bloodstream)
@@ -148,7 +173,7 @@ public sealed class VampireLairSystem : EntitySystem
             _appearance.SetData(rune, VampiricRuneVisuals.Color, bloodSol.GetColor(_proto));
         }
 
-        foreach (var light in _lookup.GetEntitiesInRange<LightBulbComponent>(Transform(uid).Coordinates, 5f))
+        foreach (var light in _lookup.GetEntitiesInRange<PoweredLightComponent>(Transform(uid).Coordinates, 5f))
             _ghost.DoGhostBooEvent(light.Owner);
 
         _audio.PlayPvs(args.BeforeCreationSound, target);
@@ -161,7 +186,11 @@ public sealed class VampireLairSystem : EntitySystem
             BlockDuplicate = true
         };
 
-        if (!_doAfter.TryStartDoAfter(doAfter))
+        if (_doAfter.TryStartDoAfter(doAfter))
+        {
+            args.Handled = true;
+        }
+        else
         {
             if (Exists(rune))
                 QueueDel(rune);
@@ -247,11 +276,34 @@ public sealed class VampireLairSystem : EntitySystem
             return;
         }
 
-        if (storage.Open)
-            _entityStorage.CloseStorage(lair, storage);
+        if (TryComp<BuckleComponent>(uid, out var buckle) && buckle.Buckled)
+            _buckle.TryUnbuckle((uid, buckle), uid, popup: false);
 
-        _entityStorage.Insert(uid, lair, storage);
-        _rejuvenate.PerformRejuvenate(uid);
+        if (TryComp<BuckleComponent>(uid, out var buckleAfter) && buckleAfter.Buckled)
+            return;
+
+        var alreadyInLair = _container.TryGetContainingContainer((uid, null, null), out var existingContainer) &&
+                            existingContainer.Owner == lair;
+
+        if (!alreadyInLair)
+        {
+            if (_container.IsEntityInContainer(uid))
+                return;
+
+            if (storage.Open && !_entityStorage.TryCloseStorage(lair))
+            {
+                _popup.PopupEntity(Loc.GetString("vampire-lair-missing"), uid, uid, PopupType.MediumCaution);
+                return;
+            }
+
+            if (!_entityStorage.CanInsert(uid, lair, storage) || !_entityStorage.Insert(uid, lair, storage))
+            {
+                _popup.PopupEntity(Loc.GetString("vampire-lair-missing"), uid, uid, PopupType.MediumCaution);
+                return;
+            }
+        }
+
+        RaiseLocalEvent(uid, new RejuvenateEvent(uncuff: false, resetActions: false));
         _popup.PopupEntity(Loc.GetString("vampire-lair-teleported"), uid, uid, PopupType.Large);
         args.Handled = true;
     }
@@ -292,10 +344,24 @@ public sealed class VampireLairSystem : EntitySystem
         if (ent.Comp.Vampire is { } vamp && TryComp<VampireComponent>(vamp, out var vampComp) && vampComp.Lair == ent.Owner)
         {
             vampComp.Lair = null;
-            Dirty(vamp, vampComp);
 
             if (!TerminatingOrDeleted(vamp))
+            {
+                if (vampComp.ActionEntities.Remove(vampComp.TeleportLairActionId, out var tpAction))
+                    _actions.RemoveAction(vamp, tpAction);
+
+                if (!vampComp.ActionEntities.ContainsKey(vampComp.CreateLairActionId))
+                {
+                    EntityUid? createAction = null;
+                    _actions.AddAction(vamp, ref createAction, vampComp.CreateLairActionId, vamp);
+                    if (createAction != null)
+                        vampComp.ActionEntities[vampComp.CreateLairActionId] = createAction.Value;
+                }
+
                 _popup.PopupEntity(Loc.GetString("vampire-lair-destroyed"), vamp, vamp, PopupType.LargeCaution);
+            }
+
+            Dirty(vamp, vampComp);
         }
     }
 }

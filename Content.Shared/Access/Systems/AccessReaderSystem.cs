@@ -63,6 +63,22 @@ public sealed partial class AccessReaderSystem : EntitySystem // Reserve: partia
         if (!GetMainAccessReader(ent, out var mainAccessReader))
             return;
 
+        // Reserve start: allow systems to override displayed access lists
+        var displayEv = new GetAccessReaderDisplayEvent();
+        RaiseLocalEvent(mainAccessReader.Value.Owner, ref displayEv);
+        if (displayEv.OverrideAccessLists is { } overrideAccessLists)
+        {
+            var localizedOverrideNames = GetLocalizedAccessNames(overrideAccessLists);
+            if (localizedOverrideNames.Count == 0)
+                return;
+
+            var overrideAccessesFormatted = ContentLocalizationManager.FormatListToOr(localizedOverrideNames);
+            var overrideMessage = Loc.GetString(mainAccessReader.Value.Comp.ExaminationText, ("access", overrideAccessesFormatted));
+            args.PushMarkup(overrideMessage);
+            return;
+        }
+        // Reserve end
+
         mainAccessReader.Value.Comp.AccessListsOriginal ??= new(mainAccessReader.Value.Comp.AccessLists);
 
         var accessHasBeenModified = mainAccessReader.Value.Comp.AccessLists.Count != mainAccessReader.Value.Comp.AccessListsOriginal.Count;

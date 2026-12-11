@@ -161,6 +161,14 @@ public sealed partial class GeneticsConsoleWindow : FancyWindow
 
         if (_mob is {} mob)
         {
+            var name = _entMan.TryGetComponent<MetaDataComponent>(mob, out var meta)
+                ? meta.EntityName
+                : Loc.GetString("genetics-console-no-subject");
+            if (MobName.Text != name)
+                MobName.Text = name;
+            if (Enzymes.Visible)
+                Enzymes.SetMob(mob);
+
             var damage = _mutation.GetGeneticDamage(mob);
             if (damage != _damage)
             {
@@ -188,6 +196,7 @@ public sealed partial class GeneticsConsoleWindow : FancyWindow
             Sequencer.UpdateScanButton();
             Combiner.UpdateScanButton();
             Enzymes.UpdateScanned(scanned);
+            UpdateScrambleDisabled();
         }
     }
 
@@ -252,6 +261,7 @@ public sealed partial class GeneticsConsoleWindow : FancyWindow
     {
         ScrambleContainer.Visible = _mob != null;
         ScrambleButton.Disabled = _mob is not {} mob ||
+            _busy ||
             !_genome.IsScanned(mob) ||
             _scrambleCooldown > 0;
     }
@@ -323,5 +333,6 @@ public sealed partial class GeneticsConsoleWindow : FancyWindow
         Sequencer.SetBusy(busy);
         Combiner.SetBusy(busy);
         Enzymes.SetBusy(busy);
+        UpdateScrambleDisabled();
     }
 }

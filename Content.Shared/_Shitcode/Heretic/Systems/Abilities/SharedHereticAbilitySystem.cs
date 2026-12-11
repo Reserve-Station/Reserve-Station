@@ -121,7 +121,6 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
     [Dependency] private readonly SharedMansusGraspSystem _grasp = default!;
     [Dependency] private readonly TouchSpellSystem _touchSpell = default!;
     [Dependency] private readonly SharedGhoulSystem _ghoul = default!;
-    [Dependency] private readonly SharedFadingTimedDespawnSystem _fadeDespawn = default!;
     [Dependency] private readonly SharedSanguineStrikeSystem _lifesteal = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedFlashSystem _flash = default!;
@@ -233,10 +232,8 @@ public abstract partial class SharedHereticAbilitySystem : EntitySystem
         foreach (var look in lookup)
         {
             // ignore ghouls and heretics with the same path, affect everyone else
-            // Reserve start: use _ghoulQuery
-            if (_ghoulQuery.HasComp(look) || Heretic.TryGetHereticComponent(look.Owner, out var th, out _) && th.CurrentPath == path)
+            if (_ghoulQuery.HasComp(look) || Heretic.TryGetHereticComponent(look.Owner, out var th, out _) && th.CurrentPath == path) // Reserve: use _ghoulQuery
                 continue;
-            // Reserve end
 
             if (checkNullRod)
             {

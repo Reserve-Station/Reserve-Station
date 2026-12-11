@@ -101,9 +101,9 @@ public sealed partial class StarGazeSystem : EntitySystem
 
     private bool UpdateBeamState(Entity<StarGazeComponent, ReserveContinuousBeamGunComponent, ComplexJointVisualsComponent> ent)
     {
-        var difference = ent.Comp2.BeamTimer - _timing.CurTime;
+        var elapsed = ent.Comp2.BeamTime - (float) (ent.Comp2.BeamTimer - _timing.CurTime).TotalSeconds;
 
-        var stage = GetBeamStage((float) difference.TotalSeconds);
+        var stage = GetBeamStage(elapsed);
 
         if (stage == ent.Comp1.LastStage)
             return stage == 2;
@@ -139,7 +139,7 @@ public sealed partial class StarGazeSystem : EntitySystem
             data.StartSprite = startSprite;
             data.Sprite = beamSprite;
             data.EndSprite = endSprite;
-            Dirty(ent, ent.Comp2);
+            Dirty(ent, ent.Comp3);
         }
 
         return stage == 2;
@@ -174,13 +174,18 @@ public sealed partial class StarGazeSystem : EntitySystem
             if (aLen <= 0.01f || bLen <= 0.01f)
                 continue;
 
-            var angleac = MathF.Acos(Vector2.Dot(a / aLen, cNorm));
-            var anglebc = MathF.Acos(Vector2.Dot(cNorm, b / -bLen));
+            var angleac = MathF.Acos(Math.Clamp(Vector2.Dot(a / aLen, cNorm), -1f, 1f));
+            var anglebc = MathF.Acos(Math.Clamp(Vector2.Dot(cNorm, b / -bLen), -1f, 1f));
 
             var sinac = MathF.Sin(angleac);
             var sinbc = MathF.Sin(anglebc);
             var anothersin = MathF.Sin(angleac + anglebc);
+            if (MathF.Abs(anothersin) <= 0.0001f)
+                continue;
+
             var dist = cLen * sinac * sinbc / anothersin;
+            if (!float.IsFinite(dist))
+                continue;
 
             var list = new List<(Vector2, float)>([(a / aLen, aLen), (b / bLen, bLen)]);
 

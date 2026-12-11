@@ -158,7 +158,7 @@ public sealed partial class WoundedSoldierSystem : EntitySystem
                 { "Slash", coef },
                 { "Piercing", coef },
                 { "Heat", coef },
-                { "Clod", coef },
+                { "Cold", coef },
                 { "Bloodloss", coef },
                 { "Asphyxiation", coef },
             },

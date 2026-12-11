@@ -231,13 +231,13 @@ public sealed partial class VampireBloodEruptionActionEvent : InstantActionEvent
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/_Reserve/Effects/vampire/blooderruption.ogg");
 
     [DataField]
-    public float Range = 10f;
+    public float Range = 4f;
 
     [DataField]
     public FixedPoint2 Damage = FixedPoint2.New(50);
 
     [DataField]
-    public float TargetRange = 2f;
+    public float TargetRange = 0.75f;
 }
 
 // The Blood Bringer's Rite
@@ -357,6 +357,9 @@ public sealed partial class VampireExtinguishActionEvent : InstantActionEvent
 {
     [DataField]
     public float Radius = 4f;
+
+    [DataField]
+    public int BloodPerLight = 5;
 }
 
 // Shadow Boxing

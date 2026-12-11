@@ -164,17 +164,16 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         var doAfterArgs = new DoAfterArgs(EntityManager,
             args.Actor,
             ent.Comp.SequenceDelay,
-            new SequenceDoAfterEvent(GetNetEntity(mob), args.Index),
+            new SequenceDoAfterEvent(GetNetEntity(mob), sequence.Mutation),
             eventTarget: ent,
-            target: mob,
             used: ent)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.Owner, doAfterArgs);
-        Speak(ent, "sequencing");
+        if (SetBusy(ent.Owner, doAfterArgs))
+            Speak(ent, "sequencing");
     }
 
     private void OnResetSequence(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleResetSequenceMessage args)
@@ -182,6 +181,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (!_blocker.CanInteract(args.Actor, ent.Owner) ||
             GetWorkableMob(ent.Owner) is not {} mob ||
             _genome.GetSequence(mob, args.Index) is not {} sequence ||
+            _mutation.GetRoundData(sequence.Mutation)?.Discovered == true ||
             sequence.Bases == sequence.OriginalBases) // was already reset
             return;
 
@@ -221,7 +221,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        Speak(ent, SequenceMutation(ent, mob, args.Index, args.User)
+        Speak(ent, SequenceMutation(ent, mob, args.Mutation, args.User)
             ? "sequenced"
             : "sequence-failed");
     }
@@ -232,8 +232,13 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         ref DoAfterAttemptEvent<SequenceDoAfterEvent> args)
     {
         var mob = GetEntity(args.Event.Mob);
-        if (!CanKeepWorkingOn(ent.Owner, mob))
+        if (!CanKeepWorkingOn(ent.Owner, mob) ||
+            (_net.IsServer &&
+             (_genome.GetSequence(mob, args.Event.Mutation) == null ||
+              _mutation.GetRoundData(args.Event.Mutation)?.Discovered == true)))
+        {
             args.Cancel();
+        }
     }
 
     private void OnWriteMutation(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleWriteMutationMessage args)
@@ -276,17 +281,16 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         var doAfterArgs = new DoAfterArgs(EntityManager,
             args.Actor,
             ent.Comp.CombineDelay,
-            new CombineDoAfterEvent(GetNetEntity(mob), args.Index),
+            new CombineDoAfterEvent(GetNetEntity(mob), sequence.Mutation),
             eventTarget: ent,
-            target: mob,
             used: ent)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.Owner, doAfterArgs);
-        Speak(ent, "combining");
+        if (SetBusy(ent.Owner, doAfterArgs))
+            Speak(ent, "combining");
     }
 
     [SubscribeLocalEvent]
@@ -319,7 +323,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         // should never happen, no message
         if (_disk.GetDisk(ent.Owner)?.Comp.Mutation is not {} diskMutation ||
-            _genome.GetSequence(mob, args.Index) is not {} sequence ||
+            _genome.GetSequence(mob, args.Mutation) is not {} sequence ||
             _mutation.GetMutatable(mob) is not {} mutatable)
             return;
 
@@ -353,13 +357,17 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     private void OnCombineCheck(Entity<GeneticsConsoleComponent> ent, ref DoAfterAttemptEvent<CombineDoAfterEvent> args)
     {
         var mob = GetEntity(args.Event.Mob);
-        if (!CanKeepWorkingOn(ent.Owner, mob) || _disk.GetDisk(ent.Owner) == null)
+        if (!CanKeepWorkingOn(ent.Owner, mob) ||
+            _disk.GetDisk(ent.Owner) == null ||
+            (_net.IsServer && _genome.GetSequence(mob, args.Event.Mutation) == null))
+        {
             args.Cancel();
+        }
     }
 
     private void OnPrint(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsolePrintMessage args)
     {
-        if (!_blocker.CanInteract(args.Actor, ent.Owner))
+        if (!_blocker.CanInteract(args.Actor, ent.Owner) || !_power.IsPowered(ent.Owner))
             return;
 
         var now = _timing.CurTime;
@@ -436,11 +444,11 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     public bool SequenceMutation(
         Entity<GeneticsConsoleComponent> ent,
         EntityUid mob,
-        uint index,
+        EntProtoId<MutationComponent> mutationId,
         EntityUid? user = null)
     {
         if (!CanWorkOn(ent.Owner, mob) ||
-            _genome.GetSequence(mob, index) is not {} sequence)
+            _genome.GetSequence(mob, mutationId) is not {} sequence)
             return false;
 
         var mutation = sequence.Mutation;
@@ -485,6 +493,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         _audio.PlayPvs(ent.Comp.SequenceSound, ent);
         data.Discovered = true;
+        sequence.OriginalBases = sequence.Bases;
         // not predicted because of round data
         _mutation.AddMutation(mob, sequence.Mutation, user: user, predicted: false);
         if (user != null)
@@ -512,30 +521,30 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 public sealed partial class SequenceDoAfterEvent : DoAfterEvent
 {
     public NetEntity Mob;
-    public uint Index;
+    public EntProtoId<MutationComponent> Mutation;
 
-    public SequenceDoAfterEvent(NetEntity mob, uint index)
+    public SequenceDoAfterEvent(NetEntity mob, EntProtoId<MutationComponent> mutation)
     {
         Mob = mob;
-        Index = index;
+        Mutation = mutation;
     }
 
     public override DoAfterEvent Clone()
-        => new SequenceDoAfterEvent(Mob, Index);
+        => new SequenceDoAfterEvent(Mob, Mutation);
 }
 
 [Serializable, NetSerializable]
 public sealed partial class CombineDoAfterEvent : DoAfterEvent
 {
     public NetEntity Mob;
-    public uint Index;
+    public EntProtoId<MutationComponent> Mutation;
 
-    public CombineDoAfterEvent(NetEntity mob, uint index)
+    public CombineDoAfterEvent(NetEntity mob, EntProtoId<MutationComponent> mutation)
     {
         Mob = mob;
-        Index = index;
+        Mutation = mutation;
     }
 
     public override DoAfterEvent Clone()
-        => new CombineDoAfterEvent(Mob, Index);
+        => new CombineDoAfterEvent(Mob, Mutation);
 }

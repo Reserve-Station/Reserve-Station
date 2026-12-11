@@ -47,7 +47,6 @@ public sealed partial class TelepathyBUI : BoundUserInterface
                 msg = msg[..maxLength];
 
             SendMessage(new TelepathyChosenMessage(msg));
-            _window.Close();
         };
     }
 

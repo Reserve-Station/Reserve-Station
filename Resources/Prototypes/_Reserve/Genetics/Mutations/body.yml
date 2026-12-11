@@ -47,7 +47,7 @@
         proto: MutationCough
 
 - type: entity
-  parent: BaseMutation
+  parent: BaseTriggerMutation
   id: MutationParanoia
   name: Paranoia
   description: Subject is easily terrified, and may suffer from hallucinations.
@@ -474,7 +474,7 @@
   parent: BaseMutation
   id: MutationFelinized
   name: Felinized
-  description: Unknown
+  description: Subject undergoes feline genetic restructuring, taking on felinid traits.
   components:
   - type: Mutation
     instability: -10 # disgusting - naked snake, mgs3

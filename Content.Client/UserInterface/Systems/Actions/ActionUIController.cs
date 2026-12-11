@@ -1020,7 +1020,7 @@ public sealed class ActionUIController : UIController, IOnStateChanged<GameplayS
         // If we were targeting something else we should stop
         StopTargeting();
 
-        // Reserve start
+        // Reserve start: instant world target action
         var ev = new TryPerformInstantWorldTargetActionEvent();
         EntityManager.EventBus.RaiseLocalEvent(ent, ref ev);
         // Reserve end

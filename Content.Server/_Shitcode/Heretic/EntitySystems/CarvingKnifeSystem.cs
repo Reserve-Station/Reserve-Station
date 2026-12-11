@@ -36,9 +36,7 @@ using Content.Shared._Goobstation.Wizard.Traps;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
-
 using Robust.Shared.Prototypes;
-using Content.Shared._Goobstation.Heretic.Components;
 using Content.Shared._Reserve.Heretic.Components.Ghoul;
 using Content.Goobstation.Shared.Teleportation.Systems;
 
@@ -120,12 +118,12 @@ public sealed partial class CarvingKnifeSystem : EntitySystem
         SubscribeNetworkEvent<ButtonTagPressedEvent>(OnPressed);
     }
 
-    private void OnPressed(ButtonTagPressedEvent ev)
+    private void OnPressed(ButtonTagPressedEvent ev, EntitySessionEventArgs args) // Reserve: validate session entity
     {
         if (ev.Id != CarvingAlertedStatusEffectComponent.Id)
             return;
 
-        if (!TryGetEntity(ev.User, out var ent))
+        if (!TryGetEntity(ev.User, out var ent) || args.SenderSession.AttachedEntity != ent) // Reserve: validate caller owns entity
             return;
 
 /* Reserve: removed
@@ -217,7 +215,7 @@ public sealed partial class CarvingKnifeSystem : EntitySystem
 
         var location = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString(ent.Owner));
         var message = Loc.GetString("alert-carving-trigger-message",
-            ("victim", (object) args.Victim),
+            ("victim", (object) args.Victim), // Reserve: Trauma heretic
             ("location", location),
             ("timer", ent.Comp.TeleportDelay),
             ("id", CarvingAlertedStatusEffectComponent.Id),
@@ -433,8 +431,5 @@ public sealed partial class CarvingKnifeSystem : EntitySystem
     }
 }
 
-/* Reserve: removed
-
-*/
 [ByRefEvent]
 public readonly record struct RuneCarvedEvent(EntityUid User);

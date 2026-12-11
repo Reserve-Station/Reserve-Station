@@ -34,18 +34,19 @@ public sealed partial class TailedEntitySystem : SharedTailedEntitySystem
         if (index < 0)
             return;
 
-        for (var i = index + 1; i < comp.TailSegments.Count; i++)
+        comp.TailSegments.RemoveAt(index);
+
+        for (var i = 0; i < comp.TailSegments.Count; i++)
         {
             var data = comp.TailSegments[i];
-            var segment = GetEntity(data.Segment);
-            if (!SegmentQuery.TryComp(segment, out var otherComp))
+            if (!TryGetEntity(data.Segment, out var segment) || !SegmentQuery.TryComp(segment.Value, out var otherComp))
                 continue;
 
-            otherComp.Order = i - 1;
-            otherComp.SegmentCount = comp.TailSegments.Count - 1;
+            otherComp.Order = i;
+            otherComp.SegmentCount = comp.TailSegments.Count;
+            Dirty(segment.Value, otherComp);
         }
 
-        comp.TailSegments.RemoveAt(index);
         Dirty(head, comp);
 
         UpdateNoRotateOnMove((head, comp));
@@ -108,20 +109,30 @@ public sealed partial class TailedEntitySystem : SharedTailedEntitySystem
         var headRot = TransformSystem.GetWorldRotation(xform);
         var coords = GetNetCoordinates(xform.Coordinates);
 
+        var startIndex = ent.Comp.TailSegments.Count;
+
         for (var i = 0; i < count; i++)
         {
             var segment = Spawn(ent.Comp.Prototype, xform.Coordinates);
             var segmentComp = EnsureComp<TailedEntitySegmentComponent>(segment);
             segmentComp.Coords = coords;
             segmentComp.WorldRotation = headRot;
-            segmentComp.Order = i + ent.Comp.Amount;
-            segmentComp.SegmentCount = count;
+            segmentComp.Order = startIndex + i;
             segmentComp.Head = ent;
-            Dirty(segment, segmentComp);
             var viewconeSegment = EnsureComp<ViewconeTailedSegmentComponent>(segment);
             viewconeSegment.Head = ent;
             Dirty(segment, viewconeSegment);
             ent.Comp.TailSegments.Add(new(GetNetEntity(segment), coords));
+        }
+
+        var totalCount = ent.Comp.TailSegments.Count;
+        foreach (var data in ent.Comp.TailSegments)
+        {
+            if (!TryGetEntity(data.Segment, out var seg) || !SegmentQuery.TryComp(seg.Value, out var segComp))
+                continue;
+
+            segComp.SegmentCount = totalCount;
+            Dirty(seg.Value, segComp);
         }
 
         Dirty(ent);

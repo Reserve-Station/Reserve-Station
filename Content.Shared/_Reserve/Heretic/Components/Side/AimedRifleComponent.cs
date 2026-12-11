@@ -61,4 +61,7 @@ public sealed partial class AimedRifleComponent : Component
     /// </summary>
     [DataField]
     public bool ShowMark = true;
+
+    [ViewVariables]
+    public bool EmpowerNextShot;
 }

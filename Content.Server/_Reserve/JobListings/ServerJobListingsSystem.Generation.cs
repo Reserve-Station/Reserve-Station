@@ -27,7 +27,7 @@ public sealed partial class ServerJobListingsSystem
             sideJobComp.Reward = ent.Comp.CurrencyReward;
             sideJobComp.RewardName = ent.Comp.CurrencyName;
         }
-        else
+        else if (ent.Comp.UplinkRewards.Count > 0)
         {
             var index = _random.Next(ent.Comp.UplinkRewards.Count);
             var entryId = ent.Comp.UplinkRewards[index];
@@ -41,6 +41,11 @@ public sealed partial class ServerJobListingsSystem
 
             sideJobComp.Reward = reward;
             sideJobComp.RewardName = Loc.GetString(name);
+        }
+        else
+        {
+            args.Cancelled = true;
+            return;
         }
 
         DirtyFields(ent, sideJobComp, null, nameof(SideJobComponent.Reward), nameof(SideJobComponent.RewardName));

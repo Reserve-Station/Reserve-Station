@@ -45,7 +45,8 @@ public sealed partial class GeneticsConsoleSystem
 
     private void OnScannerComponentInit(Entity<GeneticsScannerComponent> ent, ref ComponentInit args)
     {
-        _deviceLink.EnsureSourcePorts(ent.Owner, ent.Comp.ScannerPort);
+        if (!HasComp<HandheldGeneticsScannerComponent>(ent))
+            _deviceLink.EnsureSourcePorts(ent.Owner, ent.Comp.ScannerPort);
     }
 
     private void OnScannerMapInit(Entity<GeneticsScannerComponent> ent, ref MapInitEvent args)
@@ -137,16 +138,14 @@ public sealed partial class GeneticsConsoleSystem
             ent.Comp.ScanDelay,
             new ScanDoAfterEvent(GetNetEntity(mob)),
             eventTarget: ent,
-            target: mob,
             used: ent)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.AsNullable(), doAfterArgs);
-
-        Speak(ent, "scanning");
+        if (SetBusy(ent.AsNullable(), doAfterArgs))
+            Speak(ent, "scanning");
     }
 
     private void OnScanDoAfter(Entity<GeneticsScannerComponent> ent, ref ScanDoAfterEvent args)
@@ -228,13 +227,16 @@ public sealed partial class GeneticsConsoleSystem
         DirtyField(ent, nameof(GeneticsScannerComponent.Busy));
     }
 
-    private void SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args)
+    private bool SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args)
     {
         // set it first incase an aghost is using it so it doesn't get stuck as true,
         // the event handler would run before the SetBusy otherwise
         SetBusy(ent, true);
-        if (!_doAfter.TryStartDoAfter(args))
-            SetBusy(ent, false);
+        if (_doAfter.TryStartDoAfter(args))
+            return true;
+
+        SetBusy(ent, false);
+        return false;
     }
 
     private void UpdateUI(Entity<GeneticsScannerComponent?> ent)

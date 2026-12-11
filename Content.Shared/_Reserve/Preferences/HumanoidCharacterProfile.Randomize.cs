@@ -156,7 +156,7 @@ public sealed partial class HumanoidCharacterProfile
                 : baseProfile.Name;
             profile.Age = (randomizeCfg & RandomizeCfg.Age) != 0
                 ? RandomAge(speciesProto)
-                : baseProfile.Age;
+                : Math.Clamp(baseProfile.Age, speciesProto.MinAge, speciesProto.MaxAge);
             profile.Height = (randomizeCfg & RandomizeCfg.Size) != 0
                 ? RandomHeight(speciesProto)
                 : Math.Clamp(baseProfile.Height, speciesProto.MinHeight, speciesProto.MaxHeight);

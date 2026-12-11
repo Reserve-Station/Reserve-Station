@@ -4,12 +4,18 @@
   components:
   - type: Metabolizer
     solutionOnBody: false
+    solution: stomach
     metabolizerTypes: [ Vox ]
     maxReagents: 6
   - type: SolutionContainerManager
     solutions:
       stomach:
         maxVol: 1984
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
 
 - type: entity
   abstract: true
@@ -50,9 +56,6 @@
     layers:
     - map: ["enum.TailedEntitySegmentLayer.Base"]
       state: armsy_mid
-  - type: Body
-    prototype: null
-    bodyType: Simple
   - type: WeakToHoly
     alwaysTakeHoly: true
   - type: Damageable
@@ -72,15 +75,24 @@
   name: Lord of the Night
   description: An abomination made from dozens and dozens of severed and malformed limbs grasping onto each other.
   components:
+  - type: Body
+    prototype: null
+    bodyType: Simple
   - type: Stomach
   - type: Metabolizer
     solutionOnBody: false
+    solution: stomach
     metabolizerTypes: [ Vox ]
     maxReagents: 6
   - type: SolutionContainerManager
     solutions:
       stomach:
         maxVol: 1984
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 5
   - type: MovementAlwaysTouching
   - type: MovementSpeedModifier
     baseWalkSpeed: 4.5

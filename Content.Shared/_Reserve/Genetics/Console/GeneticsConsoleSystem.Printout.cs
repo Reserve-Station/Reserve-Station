@@ -31,13 +31,14 @@ public sealed partial class GeneticsConsoleSystem
 
     private void OnPrintScan(Entity<GeneticsPrintoutComponent> ent, ref GeneticsPrintScanMessage args)
     {
-        if (!_blocker.CanInteract(args.Actor, ent.Owner) ||
+        if (_net.IsClient ||
+            !_blocker.CanInteract(args.Actor, ent.Owner) ||
             GetWorkableMob(ent.Owner) is not {} mob ||
             !_genome.IsScanned(mob) ||
             !ResetPrintout(ent))
             return;
 
-        var paper = PredictedSpawnAtPosition(ent.Comp.Paper, Transform(ent).Coordinates);
+        var paper = SpawnAtPosition(ent.Comp.Paper, Transform(ent).Coordinates);
 
         var label = string.Empty;
         var text = string.Empty;

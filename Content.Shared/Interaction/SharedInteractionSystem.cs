@@ -747,7 +747,7 @@ namespace Content.Shared.Interaction
             if (!Resolve(other, ref other.Comp))
                 return false;
 
-            var ev = new InRangeOverrideEvent(origin, other);
+            var ev = new InRangeOverrideEvent(origin, other, range, collisionMask, predicate, popup, overlapCheck, true); // Reserve: propagate caller args
             RaiseLocalEvent(origin, ref ev);
 
             if (ev.Handled)
@@ -1614,14 +1614,30 @@ namespace Content.Shared.Interaction
     /// Override event raised directed on a user to check InRangeUnoccluded AND InRangeUnobstructed to the target if you require custom logic.
     /// </summary>
     [ByRefEvent]
-    public record struct InRangeOverrideEvent(EntityUid User, EntityUid Target)
+    // Reserve start: propagate caller args for ExtraReach
+    public record struct InRangeOverrideEvent(
+        EntityUid User,
+        EntityUid Target,
+        float Range = 0f,
+        CollisionGroup CollisionMask = SharedInteractionSystem.InRangeUnobstructedMask,
+        SharedInteractionSystem.Ignored? Predicate = null,
+        bool Popup = false,
+        bool OverlapCheck = true,
+        bool CheckUnobstructed = false)
     {
         public readonly EntityUid User = User;
         public readonly EntityUid Target = Target;
+        public readonly float Range = Range;
+        public readonly CollisionGroup CollisionMask = CollisionMask;
+        public readonly SharedInteractionSystem.Ignored? Predicate = Predicate;
+        public readonly bool Popup = Popup;
+        public readonly bool OverlapCheck = OverlapCheck;
+        public readonly bool CheckUnobstructed = CheckUnobstructed;
 
         public bool Handled;
         public bool InRange = false;
     }
+    // Reserve end
 
     /// <summary>
     /// Raised to allow systems to provide entities which are interacting with the target entity.

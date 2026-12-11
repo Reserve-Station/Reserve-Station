@@ -70,15 +70,14 @@ public sealed partial class GeneticsConsoleSystem
             ent.Comp.ApplyDuration,
             new ApplyEnzymesDoAfterEvent(GetNetEntity(mob), GetNetEntity(disk.Owner), enzymes),
             eventTarget: ent,
-            target: mob,
             used: ent)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.Owner, doAfterArgs);
-        Speak(ent, "applying-enzymes");
+        if (SetBusy(ent.Owner, doAfterArgs))
+            Speak(ent, "applying-enzymes");
     }
 
     private void OnApplyEnzymesDoAfter(Entity<GeneticsConsoleEnzymesComponent> ent, ref ApplyEnzymesDoAfterEvent args)

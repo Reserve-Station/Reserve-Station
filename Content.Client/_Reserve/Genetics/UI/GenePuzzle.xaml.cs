@@ -55,7 +55,7 @@ public sealed partial class GenePuzzle : Control
     private void UpdateSequenceButton()
     {
         SequenceButton.Disabled = _busy || _sequenced || !IsComplete();
-        ResetSequenceButton.Disabled = _busy || _bases == _originalBases;
+        ResetSequenceButton.Disabled = _busy || _sequenced || _bases == _originalBases;
     }
 
     private bool IsComplete()
@@ -77,6 +77,13 @@ public sealed partial class GenePuzzle : Control
     public void SetSequenced(bool sequenced)
     {
         _sequenced = sequenced;
+        var i = 0;
+        foreach (var child in BaseButtons.Children)
+        {
+            if (child is Button btn)
+                btn.Disabled = !_writable || _sequenced || i >= _originalBases.Length || _originalBases[i] != 'X';
+            i++;
+        }
         UpdateSequenceButton();
     }
 
@@ -98,10 +105,16 @@ public sealed partial class GenePuzzle : Control
         var button = new Button();
         void Cycle(GeneticsCycle cycle)
         {
-            if (_busy || !_writable || button.Disabled)
+            if (_busy || _sequenced || !_writable || button.Disabled)
                 return;
 
             b = GeneticsConsoleSystem.CycleBase(b, cycle);
+            if ((int) i < _bases.Length)
+            {
+                var chars = _bases.ToCharArray();
+                chars[i] = b;
+                _bases = new string(chars);
+            }
             button.ModulateSelfOverride = GetColor(b);
 
             button.Text = b.ToString();
@@ -111,6 +124,7 @@ public sealed partial class GenePuzzle : Control
         button.Text = b.ToString();
         button.ModulateSelfOverride = GetColor(b);
         button.Disabled = !_writable ||
+            _sequenced ||
             (int) i >= _originalBases.Length ||
             _originalBases[(int) i] != 'X'; // can't cycle bases that are guaranteed known
         button.OnKeyBindDown += args =>

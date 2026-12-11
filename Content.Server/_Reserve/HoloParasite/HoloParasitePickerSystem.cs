@@ -17,6 +17,7 @@ public sealed partial class HoloParasitePickerSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
 
     [Dependency] private readonly EntityQuery<GuardianHostComponent> _hostQuery = default!;
 
@@ -116,7 +117,11 @@ public sealed partial class HoloParasitePickerSystem : EntitySystem
         if (!found)
             return;
 
-        if (ent.Comp.HostTarget is not { } host || TerminatingOrDeleted(host) || _hostQuery.HasComp(host))
+        if (ent.Comp.HostTarget is not { } host ||
+            TerminatingOrDeleted(host) ||
+            !HasComp<CanHostGuardianComponent>(host) ||
+            _hostQuery.HasComp(host) ||
+            !_interaction.InRangeUnobstructed(user, host))
             return;
 
         creator.GuardianProto = protoId;

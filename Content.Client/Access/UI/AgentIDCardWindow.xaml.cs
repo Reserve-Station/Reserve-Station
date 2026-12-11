@@ -52,13 +52,10 @@ public sealed partial class AgentIDCardWindow : FancyWindow
 
         NumberLineEdit.OnTextChanged += args =>
         {
-            if (args.Text.Length > MaxNumberLength)
-            {
-                NumberLineEdit.Text = args.Text[..MaxNumberLength];
-            }
-
-            // Filter to digits only
             var newText = string.Concat(args.Text.Where(char.IsDigit));
+            if (newText.Length > MaxNumberLength)
+                newText = newText[..MaxNumberLength];
+
             if (newText != args.Text)
                 NumberLineEdit.Text = newText;
         };
@@ -73,13 +70,17 @@ public sealed partial class AgentIDCardWindow : FancyWindow
     // DeltaV - Add number validation and event
     private void OnNumberEntered(LineEdit.LineEditEventArgs args)
     {
-        if (uint.TryParse(args.Text, out var number) && number > 0)
+        if (uint.TryParse(args.Text, out var number) && number is >= 1 and <= 9999)
             OnNumberChanged?.Invoke(number);
     }
 
     // DeltaV - Add setter for current number
     public void SetCurrentNumber(uint? number)
     {
+        var hasNumber = number != null;
+        CurrentNumber.Visible = hasNumber;
+        NumberLineEdit.Visible = hasNumber;
+
         var formatted = number?.ToString("D4") ?? "";
         if (NumberLineEdit.Text != formatted)
             NumberLineEdit.Text = formatted;
@@ -171,8 +172,9 @@ public sealed partial class AgentIDCardWindow : FancyWindow
         JobLineEdit.Text = job;
         CurrentJob.Text = job;
 
-        var jobIconProto = _prototypeManager.Index(card.JobIcon);
-        CurrentJobIcon.Texture = _spriteSystem.Frame0(jobIconProto.Icon);
+        CurrentJobIcon.Texture = _prototypeManager.TryIndex(card.JobIcon, out var jobIconProto)
+            ? _spriteSystem.Frame0(jobIconProto.Icon)
+            : null;
     }
 
     private ContainerButton CreateGroupButton(JobIconGroupPrototype groupProto, ButtonGroup buttonGroup)

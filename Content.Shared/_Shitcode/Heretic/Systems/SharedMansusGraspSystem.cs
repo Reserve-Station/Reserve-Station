@@ -168,6 +168,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Reserve:
 
             var newInfused = EnsureComp<MansusInfusedComponent>(blade);
             newInfused.AvailableCharges = newInfused.MaxCharges;
+            Dirty(blade, newInfused);
             success = true;
         }
 
@@ -242,7 +243,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Reserve:
 
         if (!TryComp(ent, out TouchSpellComponent? touchSpell) || args.Handled)
         {
-            QueueDel(ent.Owner);
+            PredictedQueueDel(ent.Owner);
             return;
         }
 
@@ -275,7 +276,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Reserve:
         effect.Size = range;
         effect.SpawnTime = _timing.CurTime;
         Dirty(spawned, effect);
-        QueueDel(ent.Owner);
+        PredictedQueueDel(ent.Owner);
     }
 
     [SubscribeLocalEvent]
@@ -375,6 +376,7 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Reserve:
         RemComp<HereticCosmicMarkComponent>(target);
         var markComp = EnsureComp<HereticCombatMarkComponent>(target);
         markComp.DisappearTime = markComp.MaxDisappearTime;
+        markComp.NextDisappear = _timing.CurTime + markComp.DisappearTime;
         markComp.Path = path;
         markComp.Repetitions = path == HereticPath.Ash ? 5 : 1;
         Dirty(target, markComp);
@@ -556,7 +558,11 @@ public abstract partial class SharedMansusGraspSystem : EntitySystem // Reserve:
             PredictedQueueDel(ritualRune.Value);
 
         if (!ev.Cancelled)
-            _transform.AttachToGridOrMap(PredictedSpawnAtPosition(RitualRune, GetCoordinates(ev.Coords)));
+        {
+            var coords = GetCoordinates(ev.Coords);
+            if (coords.IsValid(EntityManager))
+                _transform.AttachToGridOrMap(PredictedSpawnAtPosition(RitualRune, coords));
+        }
         // Reserve end
     }
 }

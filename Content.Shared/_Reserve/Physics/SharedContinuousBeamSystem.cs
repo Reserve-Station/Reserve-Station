@@ -34,7 +34,10 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     {
         var pos = GetCoordinates(ev.Coordinates);
 
-        if (!Exists(pos.EntityId) || args.SenderSession.AttachedEntity is not { } player)
+        if (!Exists(pos.EntityId) ||
+            args.SenderSession.AttachedEntity is not { } player ||
+            !float.IsFinite(pos.X) ||
+            !float.IsFinite(pos.Y))
             return;
 
         var uid = pos.EntityId;
@@ -48,18 +51,24 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
             return;
 
         Entity<ReserveContinuousBeamGunComponent> gunEnt = (uid, gun);
+        if (!ValidateGun(player, gunEnt))
+            return;
+)
 
         var len = pos.Position.Length();
+        if (!float.IsFinite(len))
+            return;
+
         var newLen = Math.Clamp(len, gun.MinMaxLaserRange.X, gun.MinMaxLaserRange.Y);
         if (len > 0.0001f && Math.Abs(len - newLen) > 0.01f)
             pos = new EntityCoordinates(uid, pos.Position * newLen / len);
 
-        if (ev.ShouldFire && ValidateGun(player, gunEnt) && CanFire(player, gunEnt))
+        if (ev.ShouldFire && CanFire(player, gunEnt))
         {
             gun.ShootCoordinates = Xform.WithEntityId(pos, newParent.Value);
             ShootLaser(player, gunEnt.AsNullable());
         }
-        else if (gun.UserCanFire)
+        else if (gun.UserCanFire && (Exists(gun.Endpoint) || HasComp<ComplexJointVisualsComponent>(uid)))
             StopFiring(uid, gun, null);
     }
 
@@ -79,7 +88,10 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
             return null;
 
         if (Exists(gun.Comp.Endpoint))
+        {
+            Dirty(gun);
             return gun.Comp.Endpoint.Value;
+        }
 
         var endpoint = PredictedSpawnAttachedTo(null, coords);
         var comp = Factory.GetComponent<LaserBeamEndpointComponent>();
@@ -123,7 +135,7 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     {
         _joint.ClearBeamJoints((uid, joint), gun.Data.Id);
         if (Exists(gun.Endpoint))
-            QueueDel(gun.Endpoint.Value);
+            PredictedQueueDel(gun.Endpoint.Value);
         gun.Endpoint = null;
         Dirty(uid, gun);
     }
@@ -193,6 +205,19 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnGunShutdown(Entity<ReserveContinuousBeamGunComponent> ent, ref ComponentShutdown args)
+    {
+        if (Exists(ent.Comp.Endpoint))
+            PredictedQueueDel(ent.Comp.Endpoint.Value);
+
+        if (_net.IsServer && Exists(ent.Comp.BeamSoundEnt))
+            _audio.Stop(ent.Comp.BeamSoundEnt.Value);
+
+        if (!TerminatingOrDeleted(ent))
+            _joint.ClearBeamJoints(ent.Owner, ent.Comp.Data.Id);
+    }
+
+    [SubscribeLocalEvent]
     private void OnShutdown(Entity<LaserBeamEndpointComponent> ent, ref ComponentShutdown args)
     {
         if (ent.Comp.PvsOverride)
@@ -209,6 +234,15 @@ public abstract partial class SharedContinuousBeamSystem : EntitySystem
 
         if (Exists(gunComp.BeamSoundEnt))
             _audio.Stop(gunComp.BeamSoundEnt.Value);
+
+        if (gunComp.Endpoint == ent.Owner)
+            gunComp.Endpoint = null;
+
+        if (!TerminatingOrDeleted(gun))
+        {
+            _joint.ClearBeamJoints(gun, gunComp.Data.Id);
+            Dirty(gun, gunComp);
+        }
 
         var ev = new ContinuousBeamStoppedFiringEvent();
         RaiseLocalEvent(gun, ref ev);

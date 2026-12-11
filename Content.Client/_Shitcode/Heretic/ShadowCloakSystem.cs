@@ -20,7 +20,7 @@ public sealed class ShadowCloakSystem : SharedShadowCloakSystem
 {
     [Dependency] private readonly SpriteVisibilitySystem _spriteVis = default!; // Reserve: SpriteSystem -> SpriteVisibilitySystem
     [Dependency] private readonly AppearanceSystem _appearance = default!;
-    // Reserve start
+    // Reserve start: cloak overlay dependencies
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly EntityQuery<SpriteComponent> _spriteQuery = default!;
 
@@ -39,7 +39,7 @@ public sealed class ShadowCloakSystem : SharedShadowCloakSystem
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<IceCubeComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<StarMarkComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<VoidCurseComponent>>(UpdateOverlay);
-        // Reserve start
+        // Reserve start: extra overlay subscriptions
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<HereticEyeOverlayComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<SacramentsOfPowerComponent>>(UpdateOverlay);
         SubscribeLocalEvent<ShadowCloakedComponent, SpriteOverlayUpdatedEvent<HereticArenaParticipantComponent>>(UpdateOverlay);

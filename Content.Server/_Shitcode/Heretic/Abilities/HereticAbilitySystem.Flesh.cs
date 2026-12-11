@@ -170,10 +170,8 @@ public sealed partial class HereticAbilitySystem
 /* Reserve: removed
         if (HasComp<BodyPartComponent>(food))
 */
-        // Reserve start: Trauma heretic
-        if (HasComp<OrganComponent>(args.Food))
+        if (HasComp<OrganComponent>(args.Food)) // Reserve: Trauma heretic
             multiplier *= ent.Comp.OrganMultiplier;
-        // Reserve end
         if (HasComp<HumanOrganComponent>(args.Food)) // Reserve: Trauma heretic
             multiplier *= ent.Comp.HumanMultiplier;
 /* Reserve: removed

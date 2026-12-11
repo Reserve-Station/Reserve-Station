@@ -32,14 +32,16 @@ public sealed partial class ComplexJointVisualsSystem : SharedComplexJointVisual
         while (query.MoveNext(out var uid, out var comp))
         {
             _updatedIds.Clear();
+            var removed = false;
 
-            foreach (var (netEnt, data) in comp.Data)
+            foreach (var (netEnt, data) in comp.Data.ToList())
             {
                 var expired = data.Duration is { } duration && data.CreationTime is { } creationTime && duration < now - creationTime;
                 if (expired || !TryGetEntity(netEnt, out var target) || TerminatingOrDeleted(target.Value) ||
                     data.MaxRange is { } maxRange && !_transform.InRange(target.Value, uid, maxRange))
                 {
                     comp.Data.Remove(netEnt);
+                    removed = true;
                     continue;
                 }
 
@@ -54,7 +56,10 @@ public sealed partial class ComplexJointVisualsSystem : SharedComplexJointVisual
             var ev = new ComplexJointUpdateEvent(uid, _updatedIds);
             RaiseLocalEvent(uid, ref ev);
 
-            Dirty(uid, comp);
+            if (comp.Data.Count == 0)
+                RemCompDeferred(uid, comp);
+            else if (removed)
+                Dirty(uid, comp);
         }
     }
 
@@ -70,29 +75,29 @@ public sealed partial class ComplexJointVisualsSystem : SharedComplexJointVisual
 
         var originPos = _transform.GetMapCoordinates(origin);
         var targetPos = _transform.GetMapCoordinates(target);
+        if (originPos.MapId != targetPos.MapId)
+            return null;
 
         var dir = targetPos.Position - originPos.Position;
-
-        var ray = new CollisionRay(originPos.Position, dir.Normalized(), (int) data.CollisionMask);
         var dist = dir.Length();
+        if (dist <= 0.0001f)
+            return null;
+
+        var ray = new CollisionRay(originPos.Position, dir / dist, (int) data.CollisionMask);
         if (data.MaxRange is { } maxRange)
             dist = Math.Min(dist, maxRange);
 
-        var result = _physics.IntersectRay(originPos.MapId, ray, dist, origin, data.ReturnOnFirstHit).ToList();
+        var parent = Transform(origin).ParentUid;
+        var result = _physics.IntersectRay(originPos.MapId, ray, dist, origin, data.ReturnOnFirstHit)
+            .Where(hit => (!data.CollisionIgnoreTarget || hit.HitEntity != target) &&
+                          (!data.CollisionIgnoreParent || hit.HitEntity != parent))
+            .ToList();
 
         if (result.Count == 0 || !raiseEvents)
             return result;
 
-        var parent = Transform(origin).ParentUid;
-
         foreach (var hit in result)
         {
-            if (data.CollisionIgnoreTarget && hit.HitEntity == target)
-                continue;
-
-            if (data.CollisionIgnoreParent && hit.HitEntity == parent)
-                continue;
-
             var ev = new ComplexJointCollisionEvent(originalOrigin, hit, originalTarget, data);
             RaiseLocalEvent(originalOrigin, ref ev);
             if (ev.BlockNextCollisions)

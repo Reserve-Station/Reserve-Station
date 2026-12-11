@@ -32,5 +32,12 @@
       collection: FootstepPuddle
   - type: Damageable
     damageContainer: Biological
+  - type: MobState
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: SoftCritical
+      150: HardCritical
+      200: Dead
   - type: SanguinePool
     trailPrototype: PuddleBlood

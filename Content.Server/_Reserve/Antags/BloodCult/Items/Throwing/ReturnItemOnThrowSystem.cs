@@ -71,9 +71,19 @@ public sealed class ReturnItemOnThrowSystem : EntitySystem
                 continue;
             }
 
+            var itemXform = Transform(uid);
+            var targetXform = Transform(component.ReturningTo.Value);
+            if (itemXform.MapID != targetXform.MapID)
+            {
+                component.ReturningTo = null;
+                if (TryComp<PhysicsComponent>(uid, out var phys))
+                    _physics.SetCanCollide(uid, true, body: phys);
+                continue;
+            }
+
             // Get current item position and target position
-            var currentPos = _transform.GetWorldPosition(uid);
-            var targetPos = _transform.GetWorldPosition(component.ReturningTo.Value);
+            var currentPos = _transform.GetWorldPosition(itemXform);
+            var targetPos = _transform.GetWorldPosition(targetXform);
 
             // Calculate direction and distance
             var direction = targetPos - currentPos;
@@ -151,7 +161,7 @@ public sealed class ReturnItemOnThrowSystem : EntitySystem
                 "return-item-to-feet-other",
                 ("item", Identity.Entity(uid, EntityManager)),
                 ("user", Identity.Entity(returningTo, EntityManager)));
-            _transform.SetWorldPosition(uid, _transform.GetWorldPosition(returningTo));
+            _transform.SetCoordinates(uid, Transform(returningTo).Coordinates);
         }
 
         _popup.PopupEntity(message, uid, returningTo);

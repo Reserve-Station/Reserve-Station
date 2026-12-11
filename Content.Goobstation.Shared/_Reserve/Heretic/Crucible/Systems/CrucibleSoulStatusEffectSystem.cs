@@ -37,7 +37,9 @@ public sealed partial class CrucibleSoulStatusEffectSystem : EntitySystem
 
     private void OnRemove(Entity<CrucibleSoulStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        if (ent.Comp.Coords is not { } coords || TerminatingOrDeleted(args.Target))
+        if (ent.Comp.Coords is not { } coords ||
+            !coords.IsValid(EntityManager) ||
+            TerminatingOrDeleted(args.Target))
             return;
 
         _teleport.Teleport(args.Target, coords);
@@ -46,5 +48,6 @@ public sealed partial class CrucibleSoulStatusEffectSystem : EntitySystem
     private void OnApply(Entity<CrucibleSoulStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
         ent.Comp.Coords = Transform(args.Target).Coordinates;
+        Dirty(ent);
     }
 }

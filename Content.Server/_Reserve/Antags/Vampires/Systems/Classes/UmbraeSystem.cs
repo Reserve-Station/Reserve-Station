@@ -90,6 +90,7 @@ public sealed class UmbraeSystem : EntitySystem
         SubscribeLocalEvent<VampireComponent, VampireShadowSnareActionEvent>(OnShadowSnare);
 
         SubscribeLocalEvent<UmbraeComponent, VampireBloodDrankEvent>(OnBloodDrank);
+        SubscribeLocalEvent<UmbraeComponent, ComponentShutdown>(OnUmbraeShutdown);
         SubscribeLocalEvent<UmbraeComponent, VampireFullPowerAchievedEvent>(OnFullPower);
         SubscribeLocalEvent<UmbraeComponent, MobStateChangedEvent>(OnUmbraeMobStateChanged);
         SubscribeLocalEvent<UmbraeComponent, RefreshMovementSpeedModifiersEvent>(OnCloakRefreshMovementSpeed);
@@ -118,6 +119,44 @@ public sealed class UmbraeSystem : EntitySystem
             var visibility = GetCloakOfDarknessVisibility(uid, xform, umbrae);
             _stealth.SetVisibility(uid, visibility, stealth);
         }
+    }
+
+    private void OnUmbraeShutdown(Entity<UmbraeComponent> ent, ref ComponentShutdown args)
+    {
+        var uid = ent.Owner;
+        var umbrae = ent.Comp;
+
+        foreach (var snare in umbrae.PlacedSnares)
+        {
+            if (Exists(snare))
+                QueueDel(snare);
+        }
+        umbrae.PlacedSnares.Clear();
+
+        if (umbrae.SpawnedShadowAnchorBeacon is { } beacon && Exists(beacon))
+            QueueDel(beacon);
+        umbrae.SpawnedShadowAnchorBeacon = null;
+
+        if (umbrae.EternalDarknessAuraEntity is { } aura && Exists(aura))
+            QueueDel(aura);
+        umbrae.EternalDarknessAuraEntity = null;
+        umbrae.EternalDarknessActive = false;
+        umbrae.EternalDarknessLoopId++;
+
+        if (umbrae.UmbralSightActive)
+        {
+            umbrae.UmbralSightActive = false;
+            _eye.SetDrawFov(uid, true);
+            RemComp<ExamineThroughWallsComponent>(uid);
+        }
+
+        if (umbrae.CloakOfDarknessActive)
+            DeactivateCloakOfDarkness(uid, umbrae);
+
+        umbrae.ShadowBoxingActive = false;
+        umbrae.ShadowBoxingTarget = null;
+        umbrae.ShadowBoxingEndTime = null;
+        umbrae.ShadowBoxingLoopRunning = false;
     }
 
     private void OnBloodDrank(EntityUid uid, UmbraeComponent umbrae, ref VampireBloodDrankEvent args)
@@ -455,6 +494,15 @@ public sealed class UmbraeSystem : EntitySystem
             }
         }
 
+        if (count > 0 && args.BloodPerLight > 0)
+        {
+            var bloodGain = count * args.BloodPerLight;
+            comp.DrunkBlood += bloodGain;
+            comp.BloodFullness = MathF.Min(comp.MaxBloodFullness, comp.BloodFullness + bloodGain);
+            Dirty(uid, comp);
+            _alerts.ShowAlert(uid, "VampireBlood");
+        }
+
         _popup.PopupEntity(Loc.GetString("action-vampire-extinguish-activated", ("count", count)), uid, uid);
         args.Handled = true;
     }
@@ -544,12 +592,19 @@ public sealed class UmbraeSystem : EntitySystem
         float targetTemp,
         float tempDrop)
     {
-        if (tick >= maxTicks
-            || !Exists(uid)
+        if (!Exists(uid)
             || !TryComp<VampireComponent>(uid, out var comp)
             || !TryComp<UmbraeComponent>(uid, out var umbrae)
-            || !umbrae.EternalDarknessActive
-            || !ValidateEternalDarknessConditions(uid, comp, umbrae)
+            || !umbrae.EternalDarknessActive)
+            return;
+
+        if (tick >= maxTicks)
+        {
+            DeactivateEternalDarkness(uid, comp, umbrae, Loc.GetString("action-vampire-eternal-darkness-stop"));
+            return;
+        }
+
+        if (!ValidateEternalDarknessConditions(uid, comp, umbrae)
             || !ConsumeEternalDarknessBlood(uid, comp, umbrae, bloodPerTick))
             return;
 
@@ -714,11 +769,17 @@ public sealed class UmbraeSystem : EntitySystem
             || !HasComp<UmbraeComponent>(uid))
             return;
 
-        if (umbrae.SpawnedShadowAnchorBeacon != null && Exists(umbrae.SpawnedShadowAnchorBeacon))
+        if (umbrae.SpawnedShadowAnchorBeacon != null)
         {
-            ReturnToShadowAnchor(uid, umbrae);
-            args.Handled = true;
-            return;
+            if (Exists(umbrae.SpawnedShadowAnchorBeacon))
+            {
+                ReturnToShadowAnchor(uid, umbrae);
+                args.Handled = true;
+                return;
+            }
+
+            umbrae.SpawnedShadowAnchorBeacon = null;
+            Dirty(uid, umbrae);
         }
 
         if (umbrae.ShadowAnchorPlacementInProgress)
@@ -778,6 +839,9 @@ public sealed class UmbraeSystem : EntitySystem
         if (!HasComp<UmbraeComponent>(uid))
             return;
 
+        if (TryComp<MobStateComponent>(uid, out var mobState) && mobState.CurrentState != MobState.Alive)
+            return;
+
         if (!_vampire.CheckAndConsumeBloodCost(uid, comp, null, args.BloodCost))
             return;
 
@@ -809,7 +873,11 @@ public sealed class UmbraeSystem : EntitySystem
             return;
 
         if (umbrae.SpawnedShadowAnchorBeacon == null || !Exists(umbrae.SpawnedShadowAnchorBeacon))
+        {
+            umbrae.SpawnedShadowAnchorBeacon = null;
+            Dirty(uid, umbrae);
             return;
+        }
 
         var beacon = umbrae.SpawnedShadowAnchorBeacon.Value;
         var mapCoords = _transform.GetMapCoordinates(beacon);
@@ -904,7 +972,8 @@ public sealed class UmbraeSystem : EntitySystem
                 umbrae.ShadowBoxingActive = false;
                 umbrae.ShadowBoxingTarget = null;
                 umbrae.ShadowBoxingEndTime = null;
-                Dirty(uid, comp);
+                umbrae.ShadowBoxingLoopRunning = false;
+                Dirty(uid, umbrae);
                 _popup.PopupEntity(Loc.GetString("action-vampire-shadow-boxing-stop"), uid, uid);
                 return;
             }
@@ -919,6 +988,16 @@ public sealed class UmbraeSystem : EntitySystem
         {
             if (!Exists(uid) || !TryComp<UmbraeComponent>(uid, out var c) || !c.ShadowBoxingActive)
                 return;
+
+            if (TryComp<MobStateComponent>(uid, out var casterMob) && casterMob.CurrentState != MobState.Alive)
+            {
+                c.ShadowBoxingActive = false;
+                c.ShadowBoxingTarget = null;
+                c.ShadowBoxingEndTime = null;
+                c.ShadowBoxingLoopRunning = false;
+                Dirty(uid, c);
+                return;
+            }
 
             var currentNow = _timing.CurTime;
             if (!c.ShadowBoxingEndTime.HasValue || currentNow >= c.ShadowBoxingEndTime.Value)
@@ -951,16 +1030,21 @@ public sealed class UmbraeSystem : EntitySystem
                 return;
             }
 
-            var curDist = (_transform.GetWorldPosition(Transform(uid)) - _transform.GetWorldPosition(Transform(tgt.Value))).Length();
-            if (curDist <= arguments.Range)
+            var casterXform = Transform(uid);
+            var targetXform = Transform(tgt.Value);
+            if (casterXform.MapID == targetXform.MapID)
             {
-                var spec = new DamageSpecifier(_proto.Index<DamageTypePrototype>(_bluntTypeId), FixedPoint2.New(arguments.BrutePerTick));
-                _damageableSystem.TryChangeDamage(tgt.Value, spec, true, origin: uid);
-                if (arguments.HitSound != null)
-                    _audio.PlayPvs(arguments.HitSound, tgt.Value);
-                var punchEffect = Spawn("WeaponArcPunch", Transform(tgt.Value).Coordinates);
-                _transform.SetParent(punchEffect, tgt.Value);
-                RaiseNetworkEvent(new VampireShadowBoxingPunchEvent(GetNetEntity(uid), GetNetEntity(tgt.Value)));
+                var curDist = (_transform.GetWorldPosition(casterXform) - _transform.GetWorldPosition(targetXform)).Length();
+                if (curDist <= arguments.Range)
+                {
+                    var spec = new DamageSpecifier(_proto.Index<DamageTypePrototype>(_bluntTypeId), FixedPoint2.New(arguments.BrutePerTick));
+                    _damageableSystem.TryChangeDamage(tgt.Value, spec, true, origin: uid);
+                    if (arguments.HitSound != null)
+                        _audio.PlayPvs(arguments.HitSound, tgt.Value);
+                    var punchEffect = Spawn("WeaponArcPunch", targetXform.Coordinates);
+                    _transform.SetParent(punchEffect, tgt.Value);
+                    RaiseNetworkEvent(new VampireShadowBoxingPunchEvent(GetNetEntity(uid), GetNetEntity(tgt.Value)));
+                }
             }
 
             Timer.Spawn(arguments.Interval, TickLoop);

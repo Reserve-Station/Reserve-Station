@@ -22,7 +22,7 @@ public sealed partial class TailedEntitySystem : SharedTailedEntitySystem
         if (!_spriteQuery.TryGetComponent(ent.Owner, out var sprite))
             return;
 
-        sprite.RenderOrder = (uint) (ent.Comp.SegmentCount - ent.Comp.Order + 5);
+        sprite.RenderOrder = (uint) Math.Max(0, ent.Comp.SegmentCount - ent.Comp.Order) + 5;
 
         if (ent.Comp.SegmentSpriteState is not { } segmentState || ent.Comp.TailSpriteState is not { } tailState)
             return;

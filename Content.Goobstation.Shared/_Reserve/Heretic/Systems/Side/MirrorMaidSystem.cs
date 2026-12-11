@@ -29,6 +29,7 @@ namespace Content.Goobstation.Shared._Reserve.Heretic.Systems.Side;
 
 public sealed partial class MirrorMaidSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -58,6 +59,9 @@ public sealed partial class MirrorMaidSystem : EntitySystem
 
     private void OnExamine(Entity<MirrorMaidComponent> ent, ref ExaminedEvent args)
     {
+        if (_net.IsClient)
+            return;
+
         if (ent.Comp.ExamineDamage.Empty || args.Examiner == ent.Owner ||
             HasComp<GhostComponent>(args.Examiner) || HasComp<SpectralComponent>(args.Examiner) ||
             _heretic.IsHereticOrGhoul(args.Examiner) ||

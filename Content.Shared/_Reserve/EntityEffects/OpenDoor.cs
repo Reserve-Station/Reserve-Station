@@ -4,11 +4,7 @@ using Content.Shared.EntityEffects;
 
 namespace Content.Shared._Reserve.EntityEffects;
 
-public sealed partial class OpenDoor : EntityEffectBase<OpenDoor>
-{
-    [DataField]
-    public bool Value;
-}
+public sealed partial class OpenDoor : EntityEffectBase<OpenDoor>;
 
 public sealed partial class OpenDoorEffectSystem : EntityEffectSystem<DoorComponent, OpenDoor>
 {

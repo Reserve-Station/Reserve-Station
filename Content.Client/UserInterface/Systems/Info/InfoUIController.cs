@@ -48,9 +48,7 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
 
         _netManager.RegisterNetMessage<RulesAcceptedMessage>();
         _netManager.RegisterNetMessage<SendRulesInformationMessage>(OnRulesInformationMessage);
-        // Reserve start: new player guide
-        _netManager.Disconnect += OnNetDisconnect;
-        // Reserve end
+        _netManager.Disconnect += OnNetDisconnect; // Reserve: new player guide
 
         _consoleHost.RegisterCommand("fuckrules",
             "",
@@ -103,9 +101,7 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
 
     public void OnStateExited(GameplayState state)
     {
-        // Reserve start: new player guide
-        // Not closed here: the guide survives state changes and is only dropped on disconnect.
-        // Reserve end
+        // Reserve: new player guide - Not closed here: the guide survives state changes and is only dropped on disconnect.
 
         if (_infoWindow == null)
             return;

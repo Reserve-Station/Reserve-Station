@@ -18,10 +18,17 @@ public sealed partial class SpriteVisibilitySystem : EntitySystem
 
     private void OnStartup(Entity<SpriteVisibilityComponent> ent, ref ComponentStartup args)
     {
-        if (!_spriteQuery.TryComp(ent, out var comp) || comp.Color.A >= 1f)
+        if (!_spriteQuery.TryComp(ent, out var comp))
             return;
 
-        ent.Comp.VisibilityModifiers[nameof(SpriteComponent)] = comp.Color.A;
+        if (!comp.Visible)
+        {
+            ent.Comp.VisibilityModifiers[nameof(SpriteComponent)] = 0f;
+            return;
+        }
+
+        if (comp.Color.A < 1f)
+            ent.Comp.VisibilityModifiers[nameof(SpriteComponent)] = comp.Color.A;
     }
 
     public void UpdateVisibilityModifiers(EntityUid uid, string key, float alpha)

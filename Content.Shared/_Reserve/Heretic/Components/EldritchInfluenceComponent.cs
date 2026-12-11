@@ -11,10 +11,10 @@ using Robust.Shared.Audio;
 
 namespace Content.Shared._Reserve.Heretic.Components;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class EldritchInfluenceComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public bool Spent;
 
     [DataField]

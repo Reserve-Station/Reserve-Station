@@ -515,7 +515,5 @@ public enum LogType
 
     Paint = 10006, // Goobstation
 
-    // Reserve start: genetics log type
-    Genetics = 10007,
-    // Reserve end
+    Genetics = 10007, // Reserve: genetics log type
 }

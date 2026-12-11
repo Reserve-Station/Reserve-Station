@@ -29,7 +29,6 @@ public sealed partial class ExtraReachSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
 
     private bool _isChecking;
 
@@ -124,41 +123,35 @@ public sealed partial class ExtraReachSystem : EntitySystem
 
     private void OnRangeOverride(Entity<ExtraReachComponent> ent, ref InRangeOverrideEvent args)
     {
-        // Reserve's InRangeOverrideEvent(User, Target) does not carry the caller's requested range, mask, or predicate.
-        // Return early unless there is a positive bonus so normal range/examine checks are never overridden with a zero bonus,
-        // and respect earlier override handlers (e.g. StationAI).
-        if (_isChecking || args.Handled || ent.Comp.Bonus <= 0f)
+        // Only apply ExtraReach on InRangeUnobstructed interaction checks with a positive bonus and bounded positive range.
+        // Infinite/obstruction-only checks (Range <= 0) and long-range checks (e.g. spells) fall back to the caller.
+        if (_isChecking ||
+            args.Handled ||
+            !args.CheckUnobstructed ||
+            ent.Comp.Bonus <= 0f ||
+            args.Range <= 0f ||
+            args.Range > SharedInteractionSystem.InteractionRange * 2f)
             return;
 
         var userXform = Transform(args.User);
         var targetXform = Transform(args.Target);
 
-        if (userXform.MapID != targetXform.MapID)
-            return;
-
-        var maxRange = SharedInteractionSystem.InteractionRange + ent.Comp.Bonus;
-        if (maxRange <= 0f)
-            return;
-
-        var distance = (_transform.GetWorldPosition(userXform) - _transform.GetWorldPosition(targetXform)).Length();
-        if (distance > maxRange)
-            return;
+        var maxRange = args.Range + ent.Comp.Bonus;
 
         _isChecking = true;
         try
         {
-            // Only mark Handled/InRange when unobstructed within the extended interaction range; otherwise let the
-            // caller fall back to its own check (e.g. larger examine range or different collision masks).
-            if (_interaction.InRangeUnobstructed(
-                    (args.User, userXform),
-                    (args.Target, targetXform),
-                    targetXform.Coordinates,
-                    targetXform.LocalRotation,
-                    range: maxRange))
-            {
-                args.Handled = true;
-                args.InRange = true;
-            }
+            args.Handled = true;
+            args.InRange = _interaction.InRangeUnobstructed(
+                (args.User, userXform),
+                (args.Target, targetXform),
+                targetXform.Coordinates,
+                targetXform.LocalRotation,
+                range: maxRange,
+                collisionMask: args.CollisionMask,
+                predicate: args.Predicate,
+                popup: args.Popup,
+                overlapCheck: args.OverlapCheck);
         }
         finally
         {

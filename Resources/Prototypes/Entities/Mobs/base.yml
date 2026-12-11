@@ -178,9 +178,7 @@
   id: MobCombat
   abstract: true
   components:
-  # Reserve start: melee viewcone effect
-  - type: ViewconeMeleeEffect
-  # Reserve end
+  - type: ViewconeMeleeEffect # Reserve: melee viewcone effect
   - type: CombatMode
   - type: MeleeWeapon
     hidden: true

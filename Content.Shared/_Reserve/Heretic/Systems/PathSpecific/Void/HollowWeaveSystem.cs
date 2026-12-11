@@ -75,7 +75,7 @@ public sealed partial class HollowWeaveSystem : EntitySystem
 
         foreach (var effect in effects)
         {
-            QueueDel(effect);
+            PredictedQueueDel(effect);
         }
     }
 

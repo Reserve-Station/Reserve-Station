@@ -203,11 +203,9 @@ public sealed partial class StarGazerSystem : SharedStarGazerSystem // Reserve: 
 
     private void KillStarGazer(EntityUid starGazer)
     {
-        // Reserve start: FadingTimedDespawnComponent
-        var fading = EnsureComp<Content.Shared._Goobstation.Wizard.FadingTimedDespawn.FadingTimedDespawnComponent>(starGazer);
+        var fading = EnsureComp<Content.Shared._Goobstation.Wizard.FadingTimedDespawn.FadingTimedDespawnComponent>(starGazer); // Reserve: qualify FadingTimedDespawnComponent
         fading.FadeOutTime = 5f;
         fading.Lifetime = 0f;
-        // Reserve end
     }
 
     private void OnTakeGhostRole(Entity<StarGazerComponent> ent, ref TakeGhostRoleEvent args)

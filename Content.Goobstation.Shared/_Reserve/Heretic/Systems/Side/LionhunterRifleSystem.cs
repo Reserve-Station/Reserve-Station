@@ -131,7 +131,7 @@ public sealed partial class LionhunterRifleSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnShoot(Entity<LionhunterRifleComponent> ent, ref AmmoShotEvent args)
     {
-        if (CompOrNull<AimedRifleComponent>(ent.Owner)?.AimingAt == null)
+        if (!TryComp<AimedRifleComponent>(ent.Owner, out var aimed) || !aimed.EmpowerNextShot || aimed.AimingAt == null)
             return;
 
         foreach (var uid in args.FiredProjectiles)
@@ -182,12 +182,21 @@ public sealed partial class LionhunterRifleSystem : EntitySystem
 
             if (TryComp(ent, out GunComponent? gun))
             {
-                _gun.AttemptShoot(args.User, (ent, gun), Transform(target).Coordinates, target);
+                ent.Comp.EmpowerNextShot = true;
+                try
+                {
+                    _gun.AttemptShoot(args.User, (ent, gun), Transform(target).Coordinates, target);
+                }
+                finally
+                {
+                    ent.Comp.EmpowerNextShot = false;
+                }
+
                 _delay.TryResetDelay(ent.Owner, id: ent.Comp.AimUseDelayId);
             }
         }
 
-        if (ent.Comp.ShowMark)
+        if (ent.Comp.ShowMark && Exists(target))
             RemCompDeferred<AimedRifleMarkerComponent>(target);
         ent.Comp.AimingAt = null;
         Dirty(ent);

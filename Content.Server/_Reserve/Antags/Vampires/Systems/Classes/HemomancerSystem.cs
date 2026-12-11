@@ -10,6 +10,7 @@ using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
 using Content.Shared.Actions.Events;
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -68,6 +69,7 @@ public sealed class HemomancerSystem : EntitySystem
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedWieldableSystem _wieldable = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
@@ -138,6 +140,10 @@ public sealed class HemomancerSystem : EntitySystem
             QueueDel(point);
 
         ent.Comp.BarrierPoint = null;
+        _predatorSenseUiActionEntities.Remove(ent.Owner);
+
+        if (ent.Comp.BloodBringersRiteActive)
+            DeactivateBloodBringersRite(ent.Owner, ent.Comp);
     }
 
     private void OnRetractableClawsPerformed(Entity<RetractableItemActionComponent> ent, ref ActionPerformedEvent args)
@@ -445,7 +451,9 @@ public sealed class HemomancerSystem : EntitySystem
 
     private void OnBloodEruption(EntityUid uid, VampireComponent comp, ref VampireBloodEruptionActionEvent args)
     {
-        if (args.Handled || !_vampire.CheckAndConsumeBloodCost(uid, comp, args.Action.Owner))
+        if (args.Handled
+            || !HasComp<HemomancerComponent>(uid)
+            || !_vampire.CheckAndConsumeBloodCost(uid, comp, args.Action.Owner))
             return;
 
         var coords = Transform(uid).Coordinates;
@@ -453,6 +461,7 @@ public sealed class HemomancerSystem : EntitySystem
 
         var targetsToDamage = new HashSet<EntityUid>();
         var targetsToVisualize = new HashSet<EntityUid>();
+        var eruptedPuddles = new List<EntityUid>();
 
         foreach (var entity in nearbyEntities)
         {
@@ -470,6 +479,11 @@ public sealed class HemomancerSystem : EntitySystem
 
             if (_container.IsEntityOrParentInContainer(entity))
                 continue;
+
+            if (!_examine.InRangeUnOccluded(uid, entity, args.Range))
+                continue;
+
+            eruptedPuddles.Add(entity);
 
             var puddleCoords = xform.Coordinates;
             var puddleTile = _map.CoordinatesToTile(gridUid, gridComp, puddleCoords);
@@ -495,6 +509,12 @@ public sealed class HemomancerSystem : EntitySystem
                 if (targetTile == puddleTile)
                     targetsToVisualize.Add(target);
             }
+        }
+
+        foreach (var puddle in eruptedPuddles)
+        {
+            if (Exists(puddle))
+                QueueDel(puddle);
         }
 
         var blunt = _proto.Index<DamageTypePrototype>(_bluntTypeId);
@@ -609,6 +629,17 @@ public sealed class HemomancerSystem : EntitySystem
         Dirty(uid, comp);
     }
 
+    private void StopBloodBringersRite(EntityUid uid, HemomancerComponent hemomancer, EntityUid actionEntity, string? popupMessage = null)
+    {
+        DeactivateBloodBringersRite(uid, hemomancer);
+
+        if (popupMessage != null)
+            _popup.PopupEntity(popupMessage, uid, uid);
+
+        if (_actions.GetAction(actionEntity) is { } action)
+            _actions.SetToggled(action.AsNullable(), false);
+    }
+
     private void StartBloodBringersRiteLoop(EntityUid uid,
         TimeSpan interval,
         int tickCount,
@@ -621,29 +652,29 @@ public sealed class HemomancerSystem : EntitySystem
     {
         const int MaxTicks = 150;
 
-        if (tickCount >= MaxTicks
-            || !Exists(uid)
+        if (!Exists(uid)
             || !TryComp<VampireComponent>(uid, out var comp)
             || !comp.ActionEntities.TryGetValue("ActionVampireBloodBringersRite", out var actionEntity)
             || !TryComp<HemomancerComponent>(uid, out var hemomancer)
             || !hemomancer.BloodBringersRiteActive)
             return;
 
+        if (tickCount >= MaxTicks)
+        {
+            StopBloodBringersRite(uid, hemomancer, actionEntity, Loc.GetString("action-vampire-blood-bringers-rite-stop"));
+            return;
+        }
+
         if (TryComp<MobStateComponent>(uid, out var mobState) &&
             mobState.CurrentState == Shared.Mobs.MobState.Dead)
         {
-            DeactivateBloodBringersRite(uid, hemomancer);
+            StopBloodBringersRite(uid, hemomancer, actionEntity);
             return;
         }
 
         if (comp.DrunkBlood < cost)
         {
-            DeactivateBloodBringersRite(uid, hemomancer);
-            _popup.PopupEntity(Loc.GetString("action-vampire-blood-bringers-rite-stop-blood"), uid, uid);
-
-            if (_actions.GetAction(actionEntity) is { } action)
-                _actions.SetToggled(action.AsNullable(), false);
-
+            StopBloodBringersRite(uid, hemomancer, actionEntity, Loc.GetString("action-vampire-blood-bringers-rite-stop-blood"));
             return;
         }
 
@@ -681,10 +712,26 @@ public sealed class HemomancerSystem : EntitySystem
         if (count > 0)
         {
             var bluntType = _proto.Index<DamageTypePrototype>(_bluntTypeId);
+            var drainedTotal = 0;
             foreach (var target in currentTargets)
             {
                 var dmgSpec = new DamageSpecifier(bluntType, damage);
                 _damageableSystem.TryChangeDamage(target, dmgSpec, true, origin: uid);
+
+                if (TryComp<BloodstreamComponent>(target, out var targetBlood))
+                {
+                    _bloodstream.TryModifyBleedAmount((target, targetBlood), 2.5f);
+                    if (_bloodstream.TryModifyBloodLevel((target, targetBlood), -10f))
+                        drainedTotal += 5;
+                }
+            }
+
+            if (drainedTotal > 0)
+            {
+                comp.DrunkBlood += drainedTotal;
+                comp.BloodFullness = MathF.Min(comp.MaxBloodFullness, comp.BloodFullness + drainedTotal);
+                Dirty(uid, comp);
+                _alerts.ShowAlert(uid, "VampireBlood");
             }
 
             var selfHealSpec = new DamageSpecifier();
@@ -757,10 +804,16 @@ public sealed class HemomancerSystem : EntitySystem
     private void OnPredatorSense(EntityUid uid, VampireComponent comp, ref VampireLocateMindActionEvent args)
     {
         var actionEntity = args.Action.Owner;
-        if (args.Handled || !_vampire.ValidateVampireAbility(uid, out var validated, "Hemomancer", actionEntity))
+        if (args.Handled || !_vampire.ValidateVampireAbility(uid, out var validated, "Hemomancer"))
             return;
 
         comp = validated;
+
+        if (TryComp<VampireActionComponent>(actionEntity, out var vac) && comp.DrunkBlood < (int) vac.BloodCost)
+        {
+            _popup.PopupEntity(Loc.GetString("vampire-not-enough-blood"), uid, uid);
+            return;
+        }
 
         _predatorSenseUiActionEntities[uid] = actionEntity;
 

@@ -94,6 +94,7 @@ public sealed partial class VampireSystem : EntitySystem
     [Dependency] private readonly FlammableSystem _flammable = default!;
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly SharedNightVisionSystem _nightVision = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly Content.Shared.Mind.SharedMindSystem _mind = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _movementSpeed = default!;
@@ -460,9 +461,54 @@ public sealed partial class VampireSystem : EntitySystem
             return;
 
         comp.NightVisionGranted = true;
-        EnsureComp<NightVisionComponent>(uid);
+        GrantNightVision(uid);
         _popup.PopupEntity(Loc.GetString("vampire-night-vision-gained"), uid, uid, PopupType.Large);
         Dirty(uid, comp);
+    }
+
+    private void GrantNightVision(EntityUid uid)
+    {
+        var nv = EnsureComp<NightVisionComponent>(uid);
+        if (nv is { IsEquipment: false, ToggleActionEntity: null, ToggleAction: not null })
+            _actions.AddAction(uid, ref nv.ToggleActionEntity, nv.ToggleAction);
+        _nightVision.SetEnabled((uid, nv), true, uid);
+        Dirty(uid, nv);
+    }
+
+    private void ReplaceActionPreservingCooldown(EntityUid uid, VampireComponent comp, EntProtoId newActionId, params EntProtoId[] oldActionIds)
+    {
+        TimeSpan? preservedStart = null;
+        TimeSpan? preservedEnd = null;
+
+        foreach (var oldId in oldActionIds)
+        {
+            if (!comp.ActionEntities.TryGetValue(oldId, out var oldAction))
+                continue;
+
+            if (_actions.GetAction(oldAction) is { } oldActionEnt && oldActionEnt.Comp.Cooldown is { } cd)
+            {
+                if (preservedEnd == null || cd.End > preservedEnd)
+                {
+                    preservedStart = cd.Start;
+                    preservedEnd = cd.End;
+                }
+            }
+
+            _actions.RemoveAction(uid, oldAction);
+            comp.ActionEntities.Remove(oldId);
+        }
+
+        if (!comp.ActionEntities.ContainsKey(newActionId))
+        {
+            EntityUid? newAction = null;
+            _actions.AddAction(uid, ref newAction, newActionId, uid);
+            if (newAction != null)
+            {
+                comp.ActionEntities[newActionId] = newAction.Value;
+                if (preservedStart != null && preservedEnd != null && preservedEnd > _timing.CurTime)
+                    _actions.SetCooldown(newAction, preservedStart.Value, preservedEnd.Value);
+            }
+        }
     }
 
     private void EnsureGargantuaUpgrades(EntityUid uid, VampireComponent comp)
@@ -473,20 +519,7 @@ public sealed partial class VampireSystem : EntitySystem
         const string gargRejuvId = "ActionVampireGargantuaRejuvenate";
         if (!comp.ActionEntities.ContainsKey(gargRejuvId))
         {
-            EntityUid? action = null;
-            _actions.AddAction(uid, ref action, gargRejuvId, uid);
-            if (action != null)
-                comp.ActionEntities[gargRejuvId] = action.Value;
-
-            foreach (var oldRejuv in comp.RejuvenateActions)
-            {
-                if (comp.ActionEntities.TryGetValue(oldRejuv, out var oldAction))
-                {
-                    _actions.RemoveAction(uid, oldAction);
-                    comp.ActionEntities.Remove(oldRejuv);
-                }
-            }
-
+            ReplaceActionPreservingCooldown(uid, comp, gargRejuvId, comp.RejuvenateActions.ToArray());
             Dirty(uid, comp);
         }
 
@@ -495,21 +528,11 @@ public sealed partial class VampireSystem : EntitySystem
         var tier2Threshold = GetActionBloodThreshold(swellII);
         if (comp.TotalBlood >= tier2Threshold)
         {
-            if (!comp.ActionEntities.ContainsKey(swellII))
+            if (!comp.ActionEntities.ContainsKey(swellII) || comp.ActionEntities.ContainsKey(swellI))
             {
-                EntityUid? swellIIAction = null;
-                _actions.AddAction(uid, ref swellIIAction, swellII, uid);
-                if (swellIIAction != null)
-                    comp.ActionEntities[swellII] = swellIIAction.Value;
+                ReplaceActionPreservingCooldown(uid, comp, swellII, swellI);
+                Dirty(uid, comp);
             }
-
-            if (comp.ActionEntities.TryGetValue(swellI, out var swellIAction))
-            {
-                _actions.RemoveAction(uid, swellIAction);
-                comp.ActionEntities.Remove(swellI);
-            }
-
-            Dirty(uid, comp);
         }
     }
 
@@ -566,6 +589,12 @@ public sealed partial class VampireSystem : EntitySystem
     {
         RemComp<NightVisionComponent>(uid);
         RemComp<WeakToHolyComponent>(uid);
+        if (comp.FangsExtended)
+        {
+            comp.FangsExtended = false;
+            _appearance.SetData(uid, VampireFangsVisuals.Extended, false);
+            _alerts.ClearAlert(uid, "VampireFangs");
+        }
         if (TryComp<VampireDrainBeamComponent>(uid, out var drainBeamComp))
         {
             foreach (var connection in drainBeamComp.ActiveBeams.Values)
@@ -582,16 +611,6 @@ public sealed partial class VampireSystem : EntitySystem
             umbrae.ShadowBoxingTarget = null;
             umbrae.ShadowBoxingEndTime = null;
             umbrae.ShadowBoxingLoopRunning = false;
-        }
-
-        if (_playerShadowSnares.TryGetValue(uid, out var snares))
-        {
-            foreach (var trap in snares.ToArray())
-            {
-                if (Exists(trap))
-                    QueueDel(trap);
-            }
-            _playerShadowSnares.Remove(uid);
         }
     }
 
@@ -693,20 +712,11 @@ public sealed partial class VampireSystem : EntitySystem
         if (comp.TotalBlood < unlockThreshold)
             return;
 
-        if (!comp.ActionEntities.ContainsKey(rejuvenateII))
-        {
-            EntityUid? action = null;
-            _actions.AddAction(uid, ref action, rejuvenateII, uid);
-            if (action != null)
-                comp.ActionEntities[rejuvenateII] = action.Value;
-        }
+        if (!comp.ActionEntities.ContainsKey(rejuvenateII) || comp.ActionEntities.ContainsKey(rejuvenateI))
+            ReplaceActionPreservingCooldown(uid, comp, rejuvenateII, rejuvenateI);
 
-        TryRefreshVampireAction(uid, comp.ActionEntities[rejuvenateII]);
-        if (comp.ActionEntities.TryGetValue(rejuvenateI, out var firstAction))
-        {
-            _actions.RemoveAction(uid, firstAction);
-            comp.ActionEntities.Remove(rejuvenateI);
-        }
+        if (comp.ActionEntities.TryGetValue(rejuvenateII, out var secondAction))
+            TryRefreshVampireAction(uid, secondAction);
 
         Dirty(uid, comp);
     }
@@ -971,7 +981,7 @@ public sealed partial class VampireSystem : EntitySystem
         if (classProto.ID == "Umbrae")
         {
             comp.NightVisionGranted = true;
-            EnsureComp<NightVisionComponent>(uid);
+            GrantNightVision(uid);
         }
         else if (classProto.ID == "Dantalion")
         {

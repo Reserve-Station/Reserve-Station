@@ -19,7 +19,7 @@
   components:
   - type: ChangelingRule
   - type: GameRule
-    minPlayers: 20 # Reserve edit: 15 -> 20
+    minPlayers: 20 # Reserve: 15 -> 20
   - type: AntagRandomObjectives
     sets:
     - groups: ChangelingObjectiveGroups
@@ -36,7 +36,7 @@
     definitions:
     - prefRoles: [ Changeling ]
       max: 4
-      playerRatio: 20 # Reserve edit: 12 -> 20
+      playerRatio: 20 # Reserve: 12 -> 20
       chaosScore: 200
       jobBlacklist: [ Chaplain ] # GOOBSTATION
       blacklist:
@@ -105,7 +105,7 @@
   id: CalmLing # For Dual Antag Gamemodes
   components:
   - type: GameRule
-    minPlayers: 40 # Reserve edit 30 -> 40
+    minPlayers: 40 # Reserve: 30 -> 40
   - type: AntagSelection
     selectionTime: IntraPlayerSpawn
     agentName: changeling-roundend-name

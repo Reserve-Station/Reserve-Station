@@ -232,6 +232,7 @@ public abstract partial class SharedHereticRitualSystem
             return;
 
         ritual.LimitedOutput.Add(spawned);
+        Dirty(args.Ritual, ritual);
     }
 
     private void OnSpawn(Entity<TransformComponent> ent, ref HereticRitualEffectEvent<SpawnRitualEffect> args)
@@ -252,6 +253,7 @@ public abstract partial class SharedHereticRitualSystem
                 if (_ghoulQuery.HasComp(spawned) || _tag.HasTag(spawned, args.Effect.ForceMinionTag))
                 {
                     heretic.Minions.Add(spawned);
+                    Dirty(mind, heretic);
                     var ev = new SetGhoulBoundHereticEvent(performer, mind, args.Ritual);
                     RaiseLocalEvent(spawned, ref ev);
                 }
@@ -260,6 +262,7 @@ public abstract partial class SharedHereticRitualSystem
                     continue;
 
                 ritual.LimitedOutput.Add(spawned);
+                Dirty(args.Ritual, ritual);
                 if (ritual.LimitedOutput.Count >= ritual.Limit)
                     break;
             }
@@ -326,6 +329,7 @@ public abstract partial class SharedHereticRitualSystem
         });
 
         heretic.SacrificeTracker++;
+        Dirty(mind, heretic);
         if (heretic.MaxSacrificeInfluenceSpawn < heretic.SacrificeTracker)
             return;
 

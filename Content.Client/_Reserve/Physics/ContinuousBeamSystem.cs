@@ -45,6 +45,9 @@ public sealed partial class ContinuousBeamSystem : SharedContinuousBeamSystem
 
         var keyFunc = gun.Value.Comp.AltFire ? EngineKeyFunctions.UseSecondary : EngineKeyFunctions.Use;
         var requestFire = CanFire(player, gun.Value) && _inputSystem.CmdStates.GetState(keyFunc) == BoundKeyState.Down;
+        var isFiring = Exists(gun.Value.Comp.Endpoint);
+        if (!requestFire && !isFiring)
+            return;
 
         var coordinates = Xform.ToCoordinates(gun.Value.Owner, mousePos);
 

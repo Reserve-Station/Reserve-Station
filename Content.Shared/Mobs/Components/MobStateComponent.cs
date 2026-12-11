@@ -15,9 +15,7 @@ namespace Content.Shared.Mobs.Components
     [RegisterComponent]
     [NetworkedComponent]
     [AutoGenerateComponentState]
-    // Reserve start: allow MobThresholdMutationSystem to modify allowed states
-    [Access(typeof(MobStateSystem), typeof(MobThresholdSystem), typeof(Content.Shared._Reserve.Genetics.Abilities.MobThresholdMutationSystem))]
-    // Reserve end
+    [Access(typeof(MobStateSystem), typeof(MobThresholdSystem), typeof(Content.Shared._Reserve.Genetics.Abilities.MobThresholdMutationSystem))] // Reserve: allow MobThresholdMutationSystem to modify allowed states
     public sealed partial class MobStateComponent : Component
     {
         //default mobstate is always the lowest state level

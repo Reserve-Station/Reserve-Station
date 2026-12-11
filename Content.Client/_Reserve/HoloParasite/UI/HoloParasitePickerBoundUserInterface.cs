@@ -17,7 +17,10 @@ public sealed partial class HoloParasitePickerBoundUserInterface : BoundUserInte
     {
         base.Open();
 
-        var variants = EntMan.GetComponent<HoloParasitePickerComponent>(Owner).Variants;
+        if (!EntMan.TryGetComponent<HoloParasitePickerComponent>(Owner, out var picker) || picker.Variants.Count == 0)
+            return;
+
+        var variants = picker.Variants;
         var currentChoice = 0;
 
         _panel = this.CreateWindow<HoloParasitePickerWindow>();

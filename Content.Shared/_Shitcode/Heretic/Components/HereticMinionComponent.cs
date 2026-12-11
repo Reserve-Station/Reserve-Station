@@ -23,10 +23,8 @@ public sealed partial class HereticMinionComponent : Component
     // Reserve end
 
     [DataField, ViewVariables(VVAccess.ReadOnly)]
-    // Reserve start: Trauma heretic
     public ProtoId<FactionIconPrototype> MasterIcon { get; set; } = "GhoulHereticMaster";
 
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     public ProtoId<FactionIconPrototype> GhoulIcon { get; set; } = "GhoulFaction";
-    // Reserve end
 }

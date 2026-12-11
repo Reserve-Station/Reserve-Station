@@ -47,11 +47,13 @@ public sealed partial class WoundSystem
         if (TerminatingOrDeleted(uid) || wound.HoldingWoundable != holdingWoundable)
             return;
 
-        CheckSeverityThresholds(uid, wound.HoldingWoundable, wound, woundable);
+        CheckSeverityThresholds(uid, holdingWoundable, wound, woundable); // Reserve: use cached holdingWoundable
         Dirty(uid, wound);
 
-        UpdateWoundableIntegrity(wound.HoldingWoundable);
-        CheckWoundableSeverityThresholds(wound.HoldingWoundable);
+        // Reserve start: use cached holdingWoundable after removal
+        UpdateWoundableIntegrity(holdingWoundable);
+        CheckWoundableSeverityThresholds(holdingWoundable);
+        // Reserve end
     }
 
     /// <summary>
@@ -254,12 +256,15 @@ public sealed partial class WoundSystem
         if (nearestSeverity == component.WoundSeverity)
             return;
 
+        var holdingWoundable = component.HoldingWoundable; // Reserve: cache holdingWoundable before removal
         var ev = new WoundSeverityChangedEvent(component.WoundSeverity, nearestSeverity);
         RaiseLocalEvent(wound, ref ev);
         component.WoundSeverity = nearestSeverity;
 
-        if (!TerminatingOrDeleted(component.HoldingWoundable))
-            UpdateWoundableAppearance(component.HoldingWoundable);
+        // Reserve start: update appearance using cached holdingWoundable
+        if (!TerminatingOrDeleted(holdingWoundable))
+            UpdateWoundableAppearance(holdingWoundable);
+        // Reserve end
     }
 
     /// <summary>

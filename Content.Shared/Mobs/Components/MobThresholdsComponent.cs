@@ -10,9 +10,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Mobs.Components;
 
 [RegisterComponent, NetworkedComponent]
-// Reserve start: allow MobThresholdMutationSystem to modify thresholds
-[Access(typeof(MobThresholdSystem), typeof(Content.Shared._Reserve.Genetics.Abilities.MobThresholdMutationSystem))]
-// Reserve end
+[Access(typeof(MobThresholdSystem), typeof(Content.Shared._Reserve.Genetics.Abilities.MobThresholdMutationSystem))] // Reserve: allow MobThresholdMutationSystem to modify thresholds
 public sealed partial class MobThresholdsComponent : Component
 {
     [DataField("thresholds", required: true)]

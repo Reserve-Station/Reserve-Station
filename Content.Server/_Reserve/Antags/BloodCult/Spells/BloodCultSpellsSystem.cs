@@ -9,6 +9,7 @@ using Content.Server.Popups;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._Reserve.Antags.BloodCult.Spells;
 using Content.Shared._White.RadialSelector;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
@@ -26,6 +27,7 @@ namespace Content.Server._Reserve.Antags.BloodCult.Spells;
 
 public sealed class BloodCultSpellsSystem : EntitySystem
 {
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly ActionsSystem _actions = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly DoAfterSystem _doAfter = default!;
@@ -119,7 +121,7 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private void OnGetVerbs(Entity<BloodCultSpellsHolderComponent> cultist, ref GetVerbsEvent<ExamineVerb> args)
     {
-        if (args.User != args.Target)
+        if (args.User != args.Target || !args.CanInteract)
             return;
 
         var addVerb = new ExamineVerb
@@ -145,7 +147,9 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private void OnSpellSelected(Entity<BloodCultSpellsHolderComponent> cultist, ref RadialSelectorSelectedMessage args)
     {
-        if (args.Actor != cultist.Owner || !HasComp<BloodCultistComponent>(args.Actor))
+        if (args.Actor != cultist.Owner
+            || !HasComp<BloodCultistComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, null))
             return;
 
         _ui.CloseUi(cultist.Owner, RadialSelectorUiKey.Key, args.Actor);
@@ -193,6 +197,8 @@ public sealed class BloodCultSpellsSystem : EntitySystem
             cultist.Owner)
         {
             BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
             BlockDuplicate = true
         };
 

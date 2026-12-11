@@ -42,8 +42,9 @@ public sealed partial class CoinFlipSystem : SharedCoinFlipSystem
                     ("side", Loc.GetString(coin.CurrentSide.Name))),
                 uid);
             Appearance.SetData(uid, CoinFlipVisuals.SpriteState, coin.CurrentSide.SpriteState);
-            if (coin.User is { } user)
-                _effects.ApplyEffects(user, coin.CurrentSide.UserEffects);
+            if (coin.User is { } user && Exists(user) && !TerminatingOrDeleted(user) &&
+                coin.CurrentSide.UserEffects is { } effects)
+                _effects.ApplyEffects(user, effects);
             coin.User = null;
 
             Dirty(uid, coin);

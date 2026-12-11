@@ -115,17 +115,18 @@ public sealed partial class FearSystem : SharedFearSystem
 
     private Entity<AudioComponent>? PlaySound(Entity<AudioComponent>? audio, SoundSpecifier sound, float? volume)
     {
-        volume += SharedAudioSystem.GainToVolume(_volume);
-        if (volume is not { } vol)
+        if (_volume <= 0f || volume is not { } baseVol)
         {
             if (audio is { } aud && !TerminatingOrDeleted(aud))
                 _audio.Stop(aud, aud.Comp);
             return null;
         }
-        else if (audio is { } aud && !TerminatingOrDeleted(aud))
+
+        var vol = baseVol + SharedAudioSystem.GainToVolume(_volume);
+        if (audio is { } existing && !TerminatingOrDeleted(existing))
         {
-            _audio.SetVolume(aud, vol, aud.Comp);
-            return aud;
+            _audio.SetVolume(existing, vol, existing.Comp);
+            return existing;
         }
 
         return _audio.PlayGlobal(sound, Filter.Local(), false, AudioParams.Default.WithLoop(true).WithVolume(vol));

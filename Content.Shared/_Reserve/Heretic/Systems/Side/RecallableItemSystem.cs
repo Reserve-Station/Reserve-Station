@@ -68,8 +68,17 @@ public sealed partial class RecallableItemSystem : EntitySystem
         if (args.User == ent.Comp.User || !ShouldAddAction(ent, args.User))
             return;
 
-        if (ent.Comp.User is { } oldUser && _player.TryGetSessionByEntity(oldUser, out var oldSession))
-            _pvsOverride.RemoveSessionOverride(ent, oldSession);
+        if (ent.Comp.User is { } oldUser)
+        {
+            if (ent.Comp.Action != null)
+            {
+                _actions.RemoveAction(oldUser, ent.Comp.Action);
+                ent.Comp.Action = null;
+            }
+
+            if (_player.TryGetSessionByEntity(oldUser, out var oldSession))
+                _pvsOverride.RemoveSessionOverride(ent, oldSession);
+        }
 
         _player.TryGetSessionByEntity(args.User, out var session);
 
@@ -89,6 +98,7 @@ public sealed partial class RecallableItemSystem : EntitySystem
             if (!_recallQuery.TryComp(container, out var oldRecallable))
                 continue;
 
+            oldRecallable.Action = null;
             oldRecallable.User = null;
             Dirty(container, oldRecallable);
         }
@@ -123,11 +133,20 @@ public sealed partial class RecallableItemSystem : EntitySystem
             return;
         }
 
+        if (recallComp.User != user)
+        {
+            _actions.RemoveAction(user, args.Action.AsNullable());
+            if (_player.TryGetSessionByEntity(user, out var session))
+                _pvsOverride.RemoveSessionOverride(item, session);
+            return;
+        }
+
         if (!ShouldAddAction(recallComp, user))
         {
             _actions.RemoveAction(user, args.Action.AsNullable());
             if (_player.TryGetSessionByEntity(user, out var session))
                 _pvsOverride.RemoveSessionOverride(item, session);
+            recallComp.Action = null;
             recallComp.User = null;
             Dirty(item, recallComp);
             return;

@@ -208,9 +208,12 @@ public sealed partial class StoreTreeMenu : FancyWindow
         InfoDescription.SetMessage(FormattedMessage.FromMarkupPermissive(
             ListingLocalisationHelpers.GetLocalisedDescriptionOrEntityDescription(proto, _proto)));
 
-        IReadOnlyDictionary<ProtoId<CurrencyPrototype>, FixedPoint2> cost = _available.TryGetValue(id, out var available)
+        // Reserve start: alt cost currency display
+        var baseCost = _available.TryGetValue(id, out var available)
             ? available.Cost
             : proto.Cost;
+        var cost = (available ?? (ListingData) proto).GetAltDisplayCost(baseCost, _balance) ?? baseCost;
+        // Reserve end
         InfoCost.SetMessage(FormattedMessage.FromMarkupPermissive(
             Loc.GetString("store-tree-cost", ("cost", FormatCost(cost)))));
 

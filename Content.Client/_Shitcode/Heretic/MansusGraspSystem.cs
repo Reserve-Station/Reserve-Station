@@ -8,7 +8,7 @@ namespace Content.Client._Shitcode.Heretic;
 
 public sealed class MansusGraspSystem : SharedMansusGraspSystem
 {
-    // Reserve start
+    // Reserve start: area mansus grasp overlay
     [Dependency] private readonly IOverlayManager _overlay = default!;
 
     public override void Initialize()

@@ -8,9 +8,9 @@ using Robust.Shared.Map;
 
 namespace Content.Shared._Reserve.Heretic.Components.StatusEffects;
 
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CrucibleSoulStatusEffectComponent : Component
 {
-    [DataField]
+    [DataField, AutoNetworkedField]
     public EntityCoordinates? Coords;
 }

@@ -2,15 +2,20 @@
 
 using Content.Shared._Reserve.Silicons.Borgs;
 using Content.Shared._Reserve.Silicons.Borgs.Components;
-using Content.Shared.Access.Components;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.PowerCell;
+using Content.Shared.Silicons.Borgs.Components;
 using Robust.Server.GameObjects;
 
 namespace Content.Server._Reserve.Silicons.Borgs;
 
 public sealed partial class BorgDisguiseSystem : SharedBorgDisguiseSystem
 {
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly PowerCellSystem _powerCell = default!;
+
     private CompName _lightName;
 
     public override void Initialize()
@@ -21,37 +26,6 @@ public sealed partial class BorgDisguiseSystem : SharedBorgDisguiseSystem
     }
 
     /// <summary>
-    /// Swaps the displayed access on the borg's AccessReaderComponent to match the
-    /// disguised prototype's access, so examine text shows the cover access instead of
-    /// leaking syndicate access.
-    /// </summary>
-    private void UpdateAccessDisplay(Entity<BorgDisguiseComponent> ent)
-    {
-        if (!TryComp<AccessReaderComponent>(ent.Owner, out var accessReader))
-            return;
-
-        if (ent.Comp.Disguised)
-        {
-            if (!TryGetDisguisedPrototype(ent.Comp, out var disguisedProto))
-                return;
-
-            if (!disguisedProto.TryComp(_accessName, out AccessReaderComponent? disguisedAccessReader))
-                return;
-
-            ent.Comp.RealAccessListsOriginal = accessReader.AccessListsOriginal;
-            _access.SetAccessListsOriginal((ent.Owner, accessReader), new(disguisedAccessReader.AccessLists));
-        }
-        else
-        {
-            if (ent.Comp.RealAccessListsOriginal == null)
-                return;
-
-            _access.SetAccessListsOriginal((ent.Owner, accessReader), ent.Comp.RealAccessListsOriginal);
-            ent.Comp.RealAccessListsOriginal = null;
-        }
-    }
-
-    /// <summary>
     /// Toggles the disguise.
     /// </summary>
     [SubscribeLocalEvent]
@@ -59,10 +33,15 @@ public sealed partial class BorgDisguiseSystem : SharedBorgDisguiseSystem
     {
         if (args.Handled)
             return;
+
+        if (!_mobState.IsAlive(ent.Owner) ||
+            !_powerCell.HasDrawCharge(ent.Owner) ||
+            (TryComp<BorgChassisComponent>(ent.Owner, out var chassis) && !chassis.Active))
+            return;
+
         ent.Comp.Disguised = !ent.Comp.Disguised;
         Dirty(ent);
         args.Handled = true;
-        UpdateAccessDisplay(ent);
         UpdateAppearance(ent);
     }
 
@@ -71,10 +50,21 @@ public sealed partial class BorgDisguiseSystem : SharedBorgDisguiseSystem
     /// </summary>
     private void DisableDisguise(Entity<BorgDisguiseComponent> ent)
     {
+        if (!ent.Comp.Disguised)
+            return;
+
         ent.Comp.Disguised = false;
         Dirty(ent);
-        UpdateAccessDisplay(ent);
         UpdateAppearance(ent);
+    }
+
+    /// <summary>
+    /// Disables the disguise if the borg loses power.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnPowerCellEmpty(Entity<BorgDisguiseComponent> ent, ref PowerCellSlotEmptyEvent args)
+    {
+        DisableDisguise(ent);
     }
 
     /// <summary>

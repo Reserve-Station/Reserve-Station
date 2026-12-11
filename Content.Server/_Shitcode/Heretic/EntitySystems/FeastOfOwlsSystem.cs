@@ -1,5 +1,3 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules;
 using Content.Server._Reserve.Heretic.Components;
@@ -9,10 +7,12 @@ using Content.Server._Reserve.Heretic.Systems.PathSpecific;
 using Content.Server.Heretic.Components;
 using Content.Server.Heretic.Components.PathSpecific;
 using Content.Server.Heretic.EntitySystems.PathSpecific;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Heretic;
 using Content.Server.Jittering;
 using Content.Shared.Antag;
 using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.Interaction;
 using Content.Shared.Mind.Components;
 using Content.Shared.Popups;
 using Content.Server.Speech.EntitySystems;
@@ -25,6 +25,7 @@ using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Reserve.Heretic.Messages;
 using Content.Shared._Reserve.Heretic.Rituals;
 using Content.Shared._Shitcode.Heretic.Systems;
+using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -62,6 +63,10 @@ public sealed partial class FeastOfOwlsSystem : EntitySystem // Reserve: Trauma 
     [Dependency] private HereticSystem _heretic = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private HereticRitualSystem _ritual = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private EntityQuery<VocalComponent> _vocalQuery = default!;
 
     private readonly ProtoId<TagPrototype> _feastOfOwlsTag = "RitualFeastOfOwls";
@@ -73,11 +78,25 @@ public sealed partial class FeastOfOwlsSystem : EntitySystem // Reserve: Trauma 
     [SubscribeLocalEvent]
     private void OnMessage(Entity<HereticRitualRuneComponent> ent, ref FeastOfOwlsMessage args)
     {
+        var user = args.Actor;
         if (!args.Accepted)
+        {
+            _ui.CloseUi(ent.Owner, FeastOfOwlsUiKey.Key, user);
+            return;
+        }
+
+        if (!_actionBlocker.CanInteract(user, ent.Owner) ||
+            !_interaction.InRangeUnobstructed(user, ent.Owner))
             return;
 
-        var user = args.Actor;
         if (!_heretic.TryGetHereticComponent(user, out var heretic, out var mind))
+            return;
+
+        if (HasComp<FeastOfOwlsComponent>(user))
+            return;
+
+        if (heretic.ChosenRitual is not { } chosen ||
+            !_tag.HasTag(chosen, _feastOfOwlsTag))
             return;
 
         if (heretic.Ascended)
@@ -91,6 +110,8 @@ public sealed partial class FeastOfOwlsSystem : EntitySystem // Reserve: Trauma 
             _popup.PopupEntity(Loc.GetString("heretic-ritual-fail-cannot-ascend"), user, user);
             return;
         }
+
+        _ui.CloseUi(ent.Owner, FeastOfOwlsUiKey.Key, user);
 
         heretic.CanAscend = false;
         heretic.ChosenRitual = null;

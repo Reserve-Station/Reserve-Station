@@ -258,8 +258,10 @@ public abstract partial class SharedHereticRitualSystem : EntitySystem
 
     private void OnInteract(Entity<HereticRitualRuneComponent> ent, ref InteractHandEvent args)
     {
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
+        if (args.Handled || !_heretic.TryGetHereticComponent(args.User, out var heretic, out _))
             return;
+
+        args.Handled = true;
 
         if (heretic.RitualContainer.Count == 0)
         {
@@ -277,7 +279,10 @@ public abstract partial class SharedHereticRitualSystem : EntitySystem
         if (!_heretic.TryGetHereticComponent(user, out var heretic, out var mind))
             return;
 
-        var ritual = GetEntity(args.Ritual);
+        if (!TryGetEntity(args.Ritual, out var ritualEntity))
+            return;
+
+        var ritual = ritualEntity.Value;
 
         if (!heretic.RitualContainer.Contains(ritual))
             return;
@@ -291,11 +296,13 @@ public abstract partial class SharedHereticRitualSystem : EntitySystem
 
     private void OnInteractUsing(Entity<HereticRitualRuneComponent> ent, ref InteractUsingEvent args)
     {
-        if (!_heretic.TryGetHereticComponent(args.User, out var heretic, out var mind))
+        if (args.Handled || !_heretic.TryGetHereticComponent(args.User, out var heretic, out var mind))
             return;
 
         if (!HasComp<MansusGraspComponent>(args.Used))
             return;
+
+        args.Handled = true;
 
         if (!TryComp(heretic.ChosenRitual, out HereticRitualComponent? ritual))
         {

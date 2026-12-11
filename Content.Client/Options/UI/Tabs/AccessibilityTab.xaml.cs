@@ -40,12 +40,14 @@ public sealed partial class AccessibilityTab : Control
         UpdateDependentControlStates(); // Reserve: sync screenshake sliders with ReducedMotion
     }
 
-    // Reserve start: disable screenshake sliders ignored by ReducedMotion
+    // Reserve start: disable sliders ignored by ReducedMotion
     private void UpdateDependentControlStates()
     {
         var reducedMotion = ReducedMotionCheckBox.Pressed;
+        ScreenShakeIntensitySlider.Disabled = reducedMotion;
         ExplosionScreenShakeIntensitySlider.Disabled = reducedMotion;
         MeleeScreenShakeIntensitySlider.Disabled = reducedMotion;
+        VisionGrainScaleSlider.Disabled = reducedMotion;
     }
     // Reserve end
 }

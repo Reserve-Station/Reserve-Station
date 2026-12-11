@@ -100,9 +100,16 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
 
         component.NextPassivePointUpdate = now + component.PassivePointCooldown;
 
-        foreach (var mind in component.Minds)
+        for (var i = component.Minds.Count - 1; i >= 0; i--)
         {
-            _heretic.UpdateMindKnowledge(mind, null, SharedHereticSystem.OneKnowledgePoint);
+            var mind = component.Minds[i];
+            if (!TryComp<HereticComponent>(mind, out var heretic) || !TryComp<MindComponent>(mind, out var mindComp))
+            {
+                component.Minds.RemoveAt(i);
+                continue;
+            }
+
+            _heretic.UpdateMindKnowledge((mind, heretic, mindComp), null, SharedHereticSystem.OneKnowledgePoint);
         }
     }
 
@@ -144,6 +151,7 @@ public sealed partial class HereticRuleSystem : GameRuleSystem<HereticRuleCompon
                 Spawn(RealityShift, coords);
         }
     }
+    // Reserve end
 
     public bool TryMakeHeretic(EntityUid target, HereticRuleComponent rule)
     {

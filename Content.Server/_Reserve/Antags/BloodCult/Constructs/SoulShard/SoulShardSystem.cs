@@ -6,6 +6,7 @@ using Content.Shared._Reserve.Antags.BloodCult;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared.Interaction;
 using Content.Shared.Mind.Components;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Robust.Server.Audio;
@@ -21,6 +22,7 @@ public sealed class SoulShardSystem : EntitySystem
     [Dependency] private readonly SharedPointLightSystem _lightSystem = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly MindSystem _mind = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedRoleSystem _roleSystem = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
 
@@ -49,11 +51,22 @@ public sealed class SoulShardSystem : EntitySystem
         if (!shard.Comp.IsBlessed && !HasComp<BloodCultistComponent>(args.User))
             return;
 
-        if (shard.Comp.ShadeUid.HasValue)
+        if (shard.Comp.ShadeUid is { } existingShade)
         {
-            DespawnShade(shard);
-            args.Handled = true;
-            return;
+            if (!Exists(existingShade) || TerminatingOrDeleted(existingShade))
+            {
+                shard.Comp.ShadeUid = null;
+            }
+            else if (_mobState.IsDead(existingShade))
+            {
+                return;
+            }
+            else
+            {
+                DespawnShade(shard);
+                args.Handled = true;
+                return;
+            }
         }
 
         if (!_mind.TryGetMind(shard, out var mindId, out _))
@@ -114,6 +127,15 @@ public sealed class SoulShardSystem : EntitySystem
     private void DespawnShade(Entity<SoulShardComponent> shard)
     {
         if (shard.Comp.ShadeUid is not { } shadeUid)
+            return;
+
+        if (!Exists(shadeUid) || TerminatingOrDeleted(shadeUid))
+        {
+            shard.Comp.ShadeUid = null;
+            return;
+        }
+
+        if (_mobState.IsDead(shadeUid))
             return;
 
         if (_mind.TryGetMind(shadeUid, out var mindId, out _))

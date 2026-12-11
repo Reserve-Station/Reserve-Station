@@ -67,7 +67,8 @@ public sealed partial class SolutionRefuelSystem : EntitySystem
         if (trans > 0)
         {
             var drained = targetSolution.SplitSolutionWithOnly(trans, ent.Comp.FuelReagent);
-            Dirty(target, targetComp.Value.Comp);
+            Dirty(targetComp.Value);
+            _solution.UpdateChemicals(targetComp.Value);
             _solution.TryAddSolution(solutionComp.Value, drained);
             _audio.PlayPredicted(ent.Comp.RefillSound, ent, user: args.User);
             _popup.PopupClient(Loc.GetString("welder-component-after-interact-refueled-message"), ent, args.User);

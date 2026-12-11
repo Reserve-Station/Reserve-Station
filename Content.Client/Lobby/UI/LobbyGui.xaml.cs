@@ -65,10 +65,8 @@ namespace Content.Client.Lobby.UI
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
 
-                    // Reserve start: auto-collapse right panel
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
-                    UpdateRightPanelForSetup();
-                    // Reserve end
+                    UpdateRightPanelForSetup(); // Reserve: auto-collapse right panel
 
                     break;
             }

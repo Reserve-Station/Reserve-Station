@@ -78,7 +78,6 @@ public sealed partial class VampireSystem : EntitySystem
     ];
     private static readonly SoundSpecifier _biteSound = new SoundPathSpecifier("/Audio/Effects/bite.ogg");
     private static readonly SoundSpecifier _devourSound = new SoundPathSpecifier("/Audio/Effects/demon_consume.ogg");
-    private readonly Dictionary<EntityUid, List<EntityUid>> _playerShadowSnares = new();
 
     private void InitializeAbilities()
     {
@@ -816,10 +815,7 @@ public sealed partial class VampireSystem : EntitySystem
     #region Full Power, Passives
     private void UpdateFullPower(EntityUid uid, VampireComponent comp)
     {
-        int uniqueHumanoids = 0;
-        foreach (var victim in comp.ProgressionVictims)
-            if (Exists(victim) && HasComp<HumanoidAppearanceComponent>(victim))
-                uniqueHumanoids++;
+        var uniqueHumanoids = comp.ProgressionVictims.Count;
         comp.UniqueHumanoidVictims = uniqueHumanoids;
         var prev = comp.FullPower;
         comp.FullPower = comp.TotalBlood >= 1000 && uniqueHumanoids >= 8;

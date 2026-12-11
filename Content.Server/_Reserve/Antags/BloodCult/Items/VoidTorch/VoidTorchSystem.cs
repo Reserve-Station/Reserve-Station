@@ -5,18 +5,23 @@ using Content.Shared._Reserve.Antags.BloodCult;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._Reserve.Antags.BloodCult.Items.VoidTorch;
 using Content.Shared._White.ListViewSelector;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
+using Robust.Shared.Containers;
 
 namespace Content.Server._Reserve.Antags.BloodCult.Items.VoidTorch;
 
 public sealed class VoidTorchSystem : EntitySystem
 {
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly HandsSystem _hands = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
@@ -40,6 +45,7 @@ public sealed class VoidTorchSystem : EntitySystem
         if (args.Handled
             || !args.CanReach
             || !HasComp<BloodCultistComponent>(args.User)
+            || HasComp<BloodCultDeconvertComponent>(args.User)
             || torch.Comp.Charges <= 0
             || args.Target is not { } target
             || !HasComp<ItemComponent>(target))
@@ -75,7 +81,10 @@ public sealed class VoidTorchSystem : EntitySystem
 
     private void OnCultistSelected(Entity<VoidTorchComponent> torch, ref ListViewItemSelectedMessage args)
     {
-        if (!HasComp<BloodCultistComponent>(args.Actor) || torch.Comp.Charges <= 0)
+        if (!HasComp<BloodCultistComponent>(args.Actor)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, torch)
+            || torch.Comp.Charges <= 0)
             return;
 
         _ui.CloseUi(torch.Owner, ListViewSelectorUiKey.Key, args.Actor);
@@ -89,7 +98,9 @@ public sealed class VoidTorchSystem : EntitySystem
             || !HasComp<BloodCultistComponent>(target)
             || item is not { } itemUid
             || !Exists(itemUid)
-            || TerminatingOrDeleted(itemUid))
+            || TerminatingOrDeleted(itemUid)
+            || _container.IsEntityInContainer(itemUid)
+            || !_interaction.InRangeUnobstructed(args.Actor, itemUid))
             return;
 
         var targetTransform = Transform(target);

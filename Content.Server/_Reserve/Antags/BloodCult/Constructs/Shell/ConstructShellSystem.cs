@@ -9,6 +9,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
+using Robust.Shared.Player;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Reserve.Antags.BloodCult.Constructs.Shell;
@@ -85,6 +86,12 @@ public sealed class ConstructShellSystem : EntitySystem
             _ui.IsUiOpen(shellUid, RadialSelectorUiKey.Key))
             return;
 
+        if (TryComp<MindContainerComponent>(shellUid, out var shellMind) && shellMind.HasMind)
+        {
+            args.Cancel();
+            return;
+        }
+
         if (!TryComp<MindContainerComponent>(args.EntityUid, out var mindContainer) || !mindContainer.HasMind)
         {
             _popup.PopupEntity(Loc.GetString("soul-shard-try-insert-no-soul"), shell);
@@ -93,12 +100,22 @@ public sealed class ConstructShellSystem : EntitySystem
         }
 
         var shardUid = args.EntityUid;
+        if (!HasComp<ActorComponent>(shardUid))
+        {
+            args.Cancel();
+            return;
+        }
+
         _slots.SetLock(shell, shell.Comp.ShardSlotId, true);
         _ui.SetUiState(shellUid,
             RadialSelectorUiKey.Key,
             new TrackedRadialSelectorState(soulShard.IsBlessed ? shell.Comp.PurifiedConstructs : shell.Comp.Constructs));
 
-        _ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, shardUid);
+        if (!_ui.TryToggleUi(shellUid, RadialSelectorUiKey.Key, shardUid))
+        {
+            _slots.SetLock(shell, shell.Comp.ShardSlotId, false);
+            args.Cancel();
+        }
     }
 
     private void OnUiClosed(Entity<ConstructShellComponent> shell, ref BoundUIClosedEvent args)

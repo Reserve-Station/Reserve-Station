@@ -279,6 +279,11 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
         _overlay.RemoveOverlay(_coneOverlay);
         _overlay.RemoveOverlay(_setAlphaOverlay);
 
+        ResetOccludables();
+    }
+
+    public void ResetOccludables()
+    {
         // hide memories and reset everythings opacity
         var query = EntityQueryEnumerator<ViewconeOccludableComponent>();
         while (query.MoveNext(out var uid, out var comp))

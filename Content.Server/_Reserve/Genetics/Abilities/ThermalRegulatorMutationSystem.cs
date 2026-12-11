@@ -5,16 +5,13 @@ using Content.Shared._Reserve.Genetics.Mutations;
 namespace Content.Server._Reserve.Genetics.Abilities;
 
 /// <summary>
-/// Multiplies the fields of the mutated mob's <see cref="ThermalRegulatorComponent"/> while a
-/// <see cref="ThermalRegulatorMutationComponent"/> mutation is active, and puts the original values back afterwards.
+/// Multiplies the fields of the mutated mob's <see cref="ThermalRegulatorComponent"/> while one or more
+/// <see cref="ThermalRegulatorMutationComponent"/> mutations are active, and puts the original values back afterwards.
 /// </summary>
 public sealed partial class ThermalRegulatorMutationSystem : EntitySystem
 {
-    /// <summary>
-    /// The original thermal regulator values of the mob each mutation was applied to.
-    /// Stored so removing a mutation restores the base values instead of trying to undo the multiplication.
-    /// </summary>
-    private readonly Dictionary<EntityUid, ThermalRegulatorValues> _applied = new();
+    private readonly Dictionary<EntityUid, (ThermalRegulatorValues Base, HashSet<EntityUid> Mutations)> _mobStates = new();
+    private readonly Dictionary<EntityUid, EntityUid> _mutationTargets = new();
 
     public override void Initialize()
     {
@@ -23,54 +20,90 @@ public sealed partial class ThermalRegulatorMutationSystem : EntitySystem
         SubscribeLocalEvent<ThermalRegulatorMutationComponent, MutationAddedEvent>(OnAdded);
         SubscribeLocalEvent<ThermalRegulatorMutationComponent, MutationRemovedEvent>(OnRemoved);
         SubscribeLocalEvent<ThermalRegulatorMutationComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<ThermalRegulatorComponent, ComponentShutdown>(OnRegulatorShutdown);
     }
 
     private void OnAdded(Entity<ThermalRegulatorMutationComponent> ent, ref MutationAddedEvent args)
     {
-        if (_applied.ContainsKey(ent.Owner))
+        if (_mutationTargets.ContainsKey(ent.Owner))
             return; // already applied, don't stack on itself
 
-        if (!TryComp<ThermalRegulatorComponent>(args.Target.Owner, out var regulator))
+        var target = args.Target.Owner;
+        if (!TryComp<ThermalRegulatorComponent>(target, out var regulator))
             return; // mobs without a thermal regulator are unaffected
 
-        _applied[ent.Owner] = new ThermalRegulatorValues(regulator);
+        if (!_mobStates.TryGetValue(target, out var state))
+        {
+            state = (new ThermalRegulatorValues(regulator), new HashSet<EntityUid>());
+            _mobStates[target] = state;
+        }
 
-        regulator.ShiveringHeatRegulation *= ent.Comp.Shivering;
-        regulator.SweatHeatRegulation *= ent.Comp.Sweating;
-        regulator.MetabolismHeat *= ent.Comp.Metabolism;
-        regulator.ImplicitHeatRegulation *= ent.Comp.Regulation;
-        Dirty(args.Target.Owner, regulator);
+        state.Mutations.Add(ent.Owner);
+        _mutationTargets[ent.Owner] = target;
+        Recompute(regulator, state);
     }
 
     private void OnRemoved(Entity<ThermalRegulatorMutationComponent> ent, ref MutationRemovedEvent args)
     {
-        if (!_applied.Remove(ent.Owner, out var values))
-            return;
-
-        Restore(args.Target.Owner, values);
+        RemoveMutation(ent.Owner);
     }
 
     private void OnShutdown(Entity<ThermalRegulatorMutationComponent> ent, ref ComponentShutdown args)
     {
-        if (!_applied.Remove(ent.Owner, out var values))
-            return;
-
-        // The mutation entity was deleted without being removed (terminating, containers being cleaned, ...).
-        // Restore the mob it was applied to so the dictionary doesn't leak and the mob isn't left modified.
-        if (TryComp<MutationComponent>(ent.Owner, out var mutation) && mutation.Target is { } target)
-            Restore(target, values);
+        RemoveMutation(ent.Owner);
     }
 
-    private void Restore(EntityUid target, ThermalRegulatorValues values)
+    private void OnRegulatorShutdown(Entity<ThermalRegulatorComponent> ent, ref ComponentShutdown args)
     {
-        if (!TryComp<ThermalRegulatorComponent>(target, out var regulator))
+        if (!_mobStates.Remove(ent.Owner, out var state))
             return;
 
-        regulator.ShiveringHeatRegulation = values.Shivering;
-        regulator.SweatHeatRegulation = values.Sweating;
-        regulator.MetabolismHeat = values.Metabolism;
-        regulator.ImplicitHeatRegulation = values.Regulation;
-        Dirty(target, regulator);
+        foreach (var mutationUid in state.Mutations)
+        {
+            _mutationTargets.Remove(mutationUid);
+        }
+    }
+
+    private void RemoveMutation(EntityUid mutationUid)
+    {
+        if (!_mutationTargets.Remove(mutationUid, out var target))
+            return;
+
+        if (!_mobStates.TryGetValue(target, out var state))
+            return;
+
+        state.Mutations.Remove(mutationUid);
+        if (state.Mutations.Count == 0)
+            _mobStates.Remove(target);
+
+        if (!TerminatingOrDeleted(target) && TryComp<ThermalRegulatorComponent>(target, out var regulator))
+            Recompute(regulator, state);
+    }
+
+    private void Recompute(
+        ThermalRegulatorComponent regulator,
+        (ThermalRegulatorValues Base, HashSet<EntityUid> Mutations) state)
+    {
+        var shivering = state.Base.Shivering;
+        var sweating = state.Base.Sweating;
+        var metabolism = state.Base.Metabolism;
+        var regulation = state.Base.Regulation;
+
+        foreach (var mutationUid in state.Mutations)
+        {
+            if (!TryComp<ThermalRegulatorMutationComponent>(mutationUid, out var mut))
+                continue;
+
+            shivering *= mut.Shivering;
+            sweating *= mut.Sweating;
+            metabolism *= mut.Metabolism;
+            regulation *= mut.Regulation;
+        }
+
+        regulator.ShiveringHeatRegulation = shivering;
+        regulator.SweatHeatRegulation = sweating;
+        regulator.MetabolismHeat = metabolism;
+        regulator.ImplicitHeatRegulation = regulation;
     }
 
     /// <summary>

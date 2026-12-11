@@ -91,7 +91,7 @@ public abstract partial class ScanalyzerSystem : EntitySystem
     {
         if (args.Handled || !TryComp<ScanalyzerComponent>(args.Used, out var scanalyzer) || !CanScan((args.Used, scanalyzer), ent))
             return;
-        if (HasComp<ScanalyzerRequiresPowerComponent>(ent.Owner) && !_power.IsPowered(ent.Owner))
+        if (HasComp<ScanalyzerRequiresPowerComponent>(args.Used) && !_power.IsPowered(ent.Owner))
             return;
 
         StartScan((args.Used, scanalyzer), args.User, ent.Owner);
@@ -106,6 +106,8 @@ public abstract partial class ScanalyzerSystem : EntitySystem
         if (!TryComp<StealTargetComponent>(args.Target, out var steal))
             return;
         if (!CanScan(ent, (args.Target.Value, steal)))
+            return;
+        if (HasComp<ScanalyzerRequiresPowerComponent>(ent.Owner) && !_power.IsPowered(args.Target.Value))
             return;
 
         ent.Comp.Used = true;

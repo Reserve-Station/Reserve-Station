@@ -467,7 +467,7 @@ public sealed partial class AristocratSystem : EntitySystem // Reserve: Trauma h
                     _damage.ChangeDamage(ent.AsNullable(), // Reserve: Trauma heretic
                         dmg * _rand.NextFloat(conduit.MinMaxAirlockDamageMultiplier.X,
                             conduit.MinMaxAirlockDamageMultiplier.Y),
-                        origin: ent);
+                        origin: uid); // Reserve: conduit origin
                 }
 /* Reserve: removed
                 else if (_tag.HasTag(ent, windowTag))  // Reserve edit: Fix warnings
@@ -483,7 +483,7 @@ public sealed partial class AristocratSystem : EntitySystem // Reserve: Trauma h
                     _damage.ChangeDamage(ent.AsNullable(), // Reserve: Trauma heretic
                         dmg * _rand.NextFloat(conduit.MinMaxWindowDamageMultiplier.X,
                             conduit.MinMaxWindowDamageMultiplier.Y),
-                        origin: ent);
+                        origin: uid); // Reserve: conduit origin
                 }
             }
 
@@ -649,7 +649,7 @@ public sealed partial class AristocratSystem : EntitySystem // Reserve: Trauma h
             if (flam.OnFire)
                 _flammable.Extinguish(uid, flam);
 */
-            if (TryComp<FlammableComponent>(target.Owner, out var flam))
+            if (TryComp<FlammableComponent>(target.Owner, out var flam)) // Reserve: Trauma heretic
                 _flammable.Extinguish(target.Owner, flam); // Reserve: Trauma heretic
         }
 

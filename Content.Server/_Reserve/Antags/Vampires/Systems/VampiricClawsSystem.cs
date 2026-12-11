@@ -8,6 +8,7 @@ using Content.Shared.Popups;
 using Content.Shared.Humanoid;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 
@@ -21,6 +22,7 @@ public sealed class VampiricClawsSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!;
     [Dependency] private readonly HungerSystem _hunger = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly VampireSystem _vampire = default!;
 
     public override void Initialize()
@@ -50,23 +52,39 @@ public sealed class VampiricClawsSystem : EntitySystem
         if (!args.IsHit)
             return;
 
+        if (!TryComp<VampireComponent>(args.User, out var vamp))
+            return;
+
         var bloodGained = 0;
         var progressionGained = 0;
         foreach (var hitEntity in args.HitEntities)
         {
-            if (!HasComp<HumanoidAppearanceComponent>(hitEntity)
-                || !TryComp<BloodstreamComponent>(hitEntity, out var victimBlood)
-                || !_bloodstream.TryModifyBloodLevel((hitEntity, victimBlood), -ent.Comp.BloodPerHit))
+            if (hitEntity == args.User
+                || !HasComp<HumanoidAppearanceComponent>(hitEntity)
+                || HasComp<VampireComponent>(hitEntity)
+                || HasComp<VampireThrallComponent>(hitEntity)
+                || _mobState.IsDead(hitEntity)
+                || !TryComp<BloodstreamComponent>(hitEntity, out var victimBlood))
                 continue;
 
-            bloodGained += ent.Comp.BloodPerHit;
+            var drunkFromTarget = vamp.BloodDrunkFromTargets.GetValueOrDefault(hitEntity, 0);
+            var remaining = vamp.MaxBloodPerTarget - drunkFromTarget;
+            if (remaining <= 0)
+                continue;
+
+            var gain = Math.Min(ent.Comp.BloodPerHit, remaining);
+            if (!_bloodstream.TryModifyBloodLevel((hitEntity, victimBlood), -gain))
+                continue;
+
+            vamp.BloodDrunkFromTargets[hitEntity] = drunkFromTarget + gain;
+            bloodGained += gain;
 
             // Mindless mobs only feed the vampire, they don't give progression
             if (_vampire.IsProgressionTarget(hitEntity))
-                progressionGained += ent.Comp.BloodPerHit;
+                progressionGained += gain;
         }
 
-        if (bloodGained > 0 && TryComp<VampireComponent>(args.User, out var vamp))
+        if (bloodGained > 0)
         {
             vamp.DrunkBlood += bloodGained;
             vamp.TotalBlood += progressionGained;

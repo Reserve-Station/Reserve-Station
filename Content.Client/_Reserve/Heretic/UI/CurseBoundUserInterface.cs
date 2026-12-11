@@ -11,7 +11,7 @@ public sealed partial class CurseBoundUserInterface(EntityUid owner, Enum uiKey)
 {
     [Dependency] private IEntityManager _entMan = default!;
 
-    private CurseWindow _window = new();
+    private CurseWindow? _window;
 
     protected override void Open()
     {
@@ -32,7 +32,7 @@ public sealed partial class CurseBoundUserInterface(EntityUid owner, Enum uiKey)
         if (!_entMan.TryGetComponent(Owner, out HereticCurseProviderComponent? provider))
             return;
 
-        _window.UpdateData(curseState.Data, provider.CursePrototypes);
+        _window?.UpdateData(curseState.Data, provider.CursePrototypes);
     }
 
     private void SendMessage(NetEntity victim, EntProtoId proto)

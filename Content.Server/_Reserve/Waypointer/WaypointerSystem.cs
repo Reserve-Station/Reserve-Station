@@ -29,6 +29,7 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
         SubscribeLocalEvent<ActiveWaypointerComponent, ComponentRemove>(OnRemoval);
 
         SubscribeLocalEvent<WaypointerTrackableComponent, ComponentInit>(OnTrackableInit);
+        SubscribeLocalEvent<WaypointerTrackableComponent, MapUidChangedEvent>(OnTrackableMapChanged);
 
         SubscribeLocalEvent<ActiveWaypointerComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<ActiveWaypointerComponent, PlayerDetachedEvent>(OnPlayerDetached);
@@ -48,29 +49,43 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
 
     private void OnTrackableInit(Entity<WaypointerTrackableComponent> trackable, ref ComponentInit args)
     {
+        UpdateTrackableOverrides(trackable);
+    }
+
+    private void OnTrackableMapChanged(Entity<WaypointerTrackableComponent> trackable, ref MapUidChangedEvent args)
+    {
+        UpdateTrackableOverrides(trackable);
+    }
+
+    private void UpdateTrackableOverrides(Entity<WaypointerTrackableComponent> trackable)
+    {
         // This might be a bit confusing, but I think this is the cheapest way to refresh overrides for new trackables.
         // I'll explain:
         // This gets all possible waypointers in the game.
         var waypointers = ProtoMan.GetInstances<WaypointerPrototype>();
-        // This will hold all waypointers that need their overrides to be refreshed because this trackable spawned.
+        // This will hold all waypointers that need their overrides to be refreshed because this trackable spawned or moved maps.
         var waypointersToOverride = new HashSet<ProtoId<WaypointerPrototype>>();
 
         // Now, we iterate through each waypointer
         foreach (var waypointer in waypointers.Values)
         {
-            // And then we iterate through each component that the waypointer tracks
+            if (waypointer.TrackedComponents.Count == 0
+                || !_whitelist.CheckBoth(trackable, blacklist: waypointer.Blacklist, whitelist: waypointer.Whitelist))
+                continue;
+
+            // Require all tracked components to match CompRegistryQueryEnumerator semantics.
+            var matchesAll = true;
             foreach (var trackedComponent in waypointer.TrackedComponents.Values)
             {
-                // And then check if the trackable has that tracked component
-                if (!HasComp(trackable, trackedComponent.Component.GetType())
-                    // And of course, check if it passes the whitelist & blacklist.
-                    || !_whitelist.CheckBoth(trackable, blacklist: waypointer.Blacklist, whitelist: waypointer.Whitelist))
-                    continue;
-
-                // THEN we add that WAYPOINTER to the list above.
-                waypointersToOverride.Add(new ProtoId<WaypointerPrototype>(waypointer.ID));
-                // If it didn't have that component, then we don't need to refresh the overrides for that one.
+                if (!HasComp(trackable, trackedComponent.Component.GetType()))
+                {
+                    matchesAll = false;
+                    break;
+                }
             }
+
+            if (matchesAll)
+                waypointersToOverride.Add(new ProtoId<WaypointerPrototype>(waypointer.ID));
         }
 
         // We get this for a check later.
@@ -85,22 +100,15 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
             if (waypointerComp.WaypointerProtoIds == null)
                 continue;
 
-            // Then we iterate through every waypointer they have access to
-            foreach (var waypointer in waypointerComp.WaypointerProtoIds.Keys)
-            {
-                // We check if they have any waypointer that can track the new trackable entity.
-                if (!waypointersToOverride.Contains(waypointer))
-                    continue;
+            var canTrack = waypointerComp.WaypointerProtoIds.Keys.Any(waypointersToOverride.Contains);
+            if (!canTrack)
+                continue;
 
-                var playerXform = Transform(player);
-                // Now we check if that player is on the same map as the tracked entity.
-                if (trackXform.MapID != playerXform.MapID)
-                    continue;
-
-                // Then we finally override that entity for said player.
+            var playerXform = Transform(player);
+            if (trackXform.MapID == playerXform.MapID)
                 _pvsOverride.AddSessionOverride(trackable, actorComp.PlayerSession);
-                break; // No need to check other waypointers, so we break here to check for the next player.
-            }
+            else
+                _pvsOverride.RemoveSessionOverride(trackable, actorComp.PlayerSession);
         }
     }
 
@@ -158,9 +166,9 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
                 // Grids somehow already work, so we exclude them. No idea why. But I fear messing with them.
                 if (HasComp<MapGridComponent>(target)
                     // If it doesn't have the trackable component either, it doesn't work.
-                    || HasComp<WaypointerTrackableComponent>(target)
+                    || !HasComp<WaypointerTrackableComponent>(target)
                     // Check if the target fails/passes the whitelist/blacklist.
-                    || _whitelist.CheckBoth(target, whitelist: prototype.Whitelist, blacklist: prototype.Blacklist))
+                    || !_whitelist.CheckBoth(target, whitelist: prototype.Whitelist, blacklist: prototype.Blacklist))
                     continue;
 
                 var targetXform = Transform(target);

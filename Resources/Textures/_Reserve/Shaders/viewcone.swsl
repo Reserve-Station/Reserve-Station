@@ -28,7 +28,8 @@ void fragment(){
 
     // IgnoreRadius pass
     highp vec2 coords = FRAGCOORD.xy + Offset;
-    highp float radial = zCircleGradient(pixelSize, coords, 1.0, (ConeIgnoreFeather) / 1.0, (ConeIgnoreRadius / pow(ConeIgnoreFeather, 0.85)) / Zoom, 1.0);
+    highp float ignoreFeather = max(ConeIgnoreFeather, 0.0001);
+    highp float radial = zCircleGradient(pixelSize, coords, 1.0, (ignoreFeather) / 1.0, (ConeIgnoreRadius / pow(ignoreFeather, 0.85)) / Zoom, 1.0);
     mask -= radial;
 
     // Setup for cone pass - this makes a gradient based around the angle to the center of the screen
@@ -39,7 +40,7 @@ void fragment(){
     deltaAngle = abs(radians(180.0) - mod(deltaAngle, radians(360.0)));
 
     // The pass that actually renders the cone
-    highp float radFeather = ConeFeather + pow(1.0 - radial, 2.0);
+    highp float radFeather = max(ConeFeather + pow(1.0 - radial, 2.0), 0.0001);
     deltaAngle = 1.0 - clamp((deltaAngle - (ConeAngle * 0.5)) + (radFeather * 0.5), 0.0, radFeather) / radFeather;
     mask += clamp(deltaAngle, 0.0, 1.0);
 

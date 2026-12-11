@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Space Station 14 Contributors
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
 using Robust.Shared.GameStates;
@@ -21,12 +21,6 @@ using Content.Shared._Reserve.Heretic.Components;
 using Content.Shared._Reserve.Heretic.Components.PathSpecific.Void;
 using Content.Shared.Heretic.Prototypes;
 
-/* Reserve: removed
-//
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
-
-*/
 namespace Content.Shared._Shitcode.Heretic.Systems.Abilities;
 
 public abstract partial class SharedHereticAbilitySystem

@@ -27,19 +27,10 @@ public sealed partial class VampireRuleComponent : Component
         "RDHardsuitVampireStealObjective",
         "EnergyShotgunVampireStealObjective",
         "EnergyMagnumVampireStealObjective",
-        "HOSWeaponVampireStealObjective",
         "MagbootsVampireStealObjective",
         "ClipboardVampireStealObjective",
         "CaptainIDVampireStealObjective",
         "CaptainJetpackVampireStealObjective",
-        "CaptainGunVampireStealObjective",
-        "VampireCMOHardsuitStealObjective",
-        "VampireCEHardsuitStealObjective",
-        "VampireHOSHardsuitStealObjective",
-        "VampireQMHardsuitStealObjective",
-        "VampireCaptainHardsuitStealObjective",
-        "VampireNTRepHardsuitStealObjective",
-        "VampireBSOHardsuitStealObjective",
-        "VampireBSOWeaponStealObjective"
+        "CaptainGunVampireStealObjective"
     };
 }

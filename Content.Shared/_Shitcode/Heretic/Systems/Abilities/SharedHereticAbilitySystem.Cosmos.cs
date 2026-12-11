@@ -61,9 +61,10 @@ public abstract partial class SharedHereticAbilitySystem
         if (Exists(ent.Comp.Projectile)) // Reserve: Trauma heretic
         {
             // Reserve start: Trauma heretic
-            _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
             if (!CanTeleport(user)) // don't want to apply star mark if teleporting is prevented
                 return;
+
+            _actions.SetIfBiggerCooldown(args.Action.AsNullable(), ent.Comp.Cooldown);
             // Reserve end
 
             // Reserve start: Trauma heretic
@@ -79,7 +80,7 @@ public abstract partial class SharedHereticAbilitySystem
             PullVictims(user, newCoords, strength);
             // Reserve end
 
-            QueueDel(ent.Comp.Projectile); // Reserve: Trauma heretic
+            PredictedQueueDel(ent.Comp.Projectile); // Reserve: Trauma heretic
 
             // Reserve start: Trauma heretic
             ent.Comp.Projectile = EntityUid.Invalid;

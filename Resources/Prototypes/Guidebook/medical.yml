@@ -14,9 +14,7 @@
   - Surgery # Shitmed Change
   - MedicalPatches # Fix for Medicine Patches
   - Virology # Goobstation
-  # Reserve start: genetics guidebook
-  - Genetics
-  # Reserve end
+  - Genetics # Reserve: genetics guidebook
 
 - type: guideEntry
   id: MedicalDoctor

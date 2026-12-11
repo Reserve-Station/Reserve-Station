@@ -54,6 +54,9 @@ public sealed partial class JobListingsMenu : FancyWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        if (!_entity.EntityExists(_jobBoard))
+            return;
+
         Update();
 
         if (_refreshTimerBarTime is null)

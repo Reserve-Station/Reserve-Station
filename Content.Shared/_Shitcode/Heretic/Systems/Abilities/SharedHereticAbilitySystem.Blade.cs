@@ -94,8 +94,8 @@ public abstract partial class SharedHereticAbilitySystem
             return;
 
         StatusNew.TryUpdateStatusEffectDuration(args.Performer, args.Status, args.Time);
-    // Reserve end
     }
+    // Reserve end
 
     private void OnBladeDropItems(Entity<SilverMaelstromComponent> ent, ref DropHandItemsEvent args)
     {

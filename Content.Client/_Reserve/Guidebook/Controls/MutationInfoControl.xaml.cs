@@ -20,9 +20,7 @@ public sealed partial class MutationInfoControl : PanelContainer, ISearchableCon
         var meta = proto.Index(id);
 
         MutationName.Text = meta.Name;
-        MutationDesc.TextRope = new Rope.Leaf(meta.Description);
-        if (MutationDesc.ChildCount > 1)
-            MutationDesc.GetChild(1).Visible = false; // Don't need a scrollbar
+        MutationDesc.SetMessage(FormattedMessage.FromUnformatted(meta.Description));
         MutationInstability.Text = Loc.GetString("genetics-mutation-guidebook-instability", ("instability", data.Instability));
         MutationDifficulty.Text = Loc.GetString("genetics-mutation-guidebook-difficulty", ("difficulty", data.Difficulty));
 

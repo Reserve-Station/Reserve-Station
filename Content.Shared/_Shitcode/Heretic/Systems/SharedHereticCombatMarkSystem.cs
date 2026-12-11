@@ -57,6 +57,7 @@ public abstract class SharedHereticCombatMarkSystem : EntitySystem
         var lookent = look[0];
         var markComp = EnsureComp<HereticCombatMarkComponent>(lookent);
         markComp.DisappearTime = markComp.MaxDisappearTime;
+        markComp.NextDisappear = Timing.CurTime + markComp.DisappearTime;
         markComp.Path = mark.Path;
         markComp.Repetitions = repetitions;
         Dirty(lookent, markComp);

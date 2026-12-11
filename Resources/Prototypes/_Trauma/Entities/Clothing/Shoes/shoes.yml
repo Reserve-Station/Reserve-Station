@@ -6,6 +6,4 @@
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepSilence
-  # Reserve start: silent footsteps viewcone
-  - type: ViewconeSilentFootsteps
-  # Reserve end
+  - type: ViewconeSilentFootsteps # Reserve: silent footsteps viewcone

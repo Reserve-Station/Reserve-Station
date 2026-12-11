@@ -85,14 +85,13 @@ public abstract partial class SharedHereticAbilitySystem
         if (TryComp(ent, out CuffableComponent? cuffable) && _cuffs.TryGetLastCuff((ent, cuffable), out var cuffs))
             _cuffs.Uncuff(ent, null, cuffs.Value, cuffable);
 
-        // Reserve start: use Reserve EnsnaringComponent API
+        // Use Reserve EnsnaringComponent API
         if (TryComp(ent, out EnsnareableComponent? ensnareable) && ensnareable.IsEnsnared && ensnareable.Container is { ContainedEntities.Count: > 0 })
         {
             var bola = ensnareable.Container.ContainedEntities[0];
             if (TryComp<EnsnaringComponent>(bola, out var ensnaring))
                 _snare.ForceFree(bola, ensnaring);
         }
-        // Reserve end
 
         _pulling.StopAllPulls(ent, stopPuller: false);
 
@@ -229,7 +228,9 @@ public abstract partial class SharedHereticAbilitySystem
 
         args.Handled = true;
 
-        EnsureComp<CollectiveMindComponent>(ent).Channels.Add(MansusLinkMind);
+        var collective = EnsureComp<CollectiveMindComponent>(ent);
+        if (collective.Channels.Add(MansusLinkMind))
+            Dirty(ent, collective);
 
         _flash.Flash(ent,
             null,

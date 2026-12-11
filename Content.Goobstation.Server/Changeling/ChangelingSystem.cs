@@ -90,9 +90,7 @@ namespace Content.Goobstation.Server.Changeling;
 public sealed partial class ChangelingSystem : SharedChangelingSystem
 {
     // this is one hell of a star wars intro text
-    // Reserve start: genetics changeling integration
-    [Dependency] private CommonMutationSystem _mutation = default!;
-    // Reserve end
+    [Dependency] private CommonMutationSystem _mutation = default!; // Reserve: genetics changeling integration
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private IRobustRandom _rand = default!;
@@ -560,8 +558,8 @@ public sealed partial class ChangelingSystem : SharedChangelingSystem
         {
             Name = metadata.EntityName,
             DNA = dna.DNA ?? Loc.GetString("forensics-dna-unknown"),
-            Appearance = appearance,
             // Reserve start: genetics changeling integration
+            Appearance = appearance,
             Mutations = _mutation.GetMutatableData(target),
             // Reserve end
         };

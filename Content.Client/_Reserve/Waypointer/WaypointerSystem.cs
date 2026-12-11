@@ -26,13 +26,13 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
         base.Initialize();
 
         SubscribeLocalEvent<ActiveWaypointerComponent, ComponentStartup>(OnAddition);
-        SubscribeLocalEvent<ActiveWaypointerComponent, ComponentShutdown>(OnRemoval);
+        SubscribeLocalEvent<ActiveWaypointerComponent, ComponentShutdown>(OnActiveRemoval);
 
         SubscribeLocalEvent<ActiveWaypointerComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<ActiveWaypointerComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
 
         SubscribeLocalEvent<SimpleWaypointerComponent, ComponentStartup>(OnAddition);
-        SubscribeLocalEvent<SimpleWaypointerComponent, ComponentShutdown>(OnRemoval);
+        SubscribeLocalEvent<SimpleWaypointerComponent, ComponentShutdown>(OnSimpleRemoval);
 
         SubscribeLocalEvent<SimpleWaypointerComponent, LocalPlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<SimpleWaypointerComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
@@ -45,15 +45,26 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
         if (_player.LocalEntity != player)
             return;
 
-        _overlay.AddOverlay(_waypointerOverlay);
+        if (!_overlay.HasOverlay<WaypointerOverlay>())
+            _overlay.AddOverlay(_waypointerOverlay);
     }
 
-    private void OnRemoval(EntityUid player, ActiveWaypointerComponent comp, ref ComponentShutdown args)
+    private void OnActiveRemoval(EntityUid player, ActiveWaypointerComponent comp, ref ComponentShutdown args)
     {
-        if (_player.LocalEntity != player)
+        if (_player.LocalEntity != player || HasComp<SimpleWaypointerComponent>(player))
             return;
 
-        _overlay.RemoveOverlay(_waypointerOverlay);
+        if (_overlay.HasOverlay<WaypointerOverlay>())
+            _overlay.RemoveOverlay(_waypointerOverlay);
+    }
+
+    private void OnSimpleRemoval(EntityUid player, SimpleWaypointerComponent comp, ref ComponentShutdown args)
+    {
+        if (_player.LocalEntity != player || HasComp<ActiveWaypointerComponent>(player))
+            return;
+
+        if (_overlay.HasOverlay<WaypointerOverlay>())
+            _overlay.RemoveOverlay(_waypointerOverlay);
     }
 
     protected override void OnWaypointersToggled(Entity<ActionComponent> action, ref WaypointersToggledMessage args)
@@ -61,18 +72,24 @@ public sealed partial class WaypointerSystem : SharedWaypointerSystem
         base.OnWaypointersToggled(action, ref args);
 
         if (args.IsActive)
-            _overlay.AddOverlay(_waypointerOverlay);
-        else if (action.Comp.Container is not { } owner || !HasComp<SimpleWaypointerComponent>(owner))
+        {
+            if (!_overlay.HasOverlay<WaypointerOverlay>())
+                _overlay.AddOverlay(_waypointerOverlay);
+        }
+        else if ((action.Comp.Container is not { } owner || !HasComp<SimpleWaypointerComponent>(owner)) &&
+                 _overlay.HasOverlay<WaypointerOverlay>())
             _overlay.RemoveOverlay(_waypointerOverlay);
     }
 
     private void OnPlayerAttached(EntityUid player, ActiveWaypointerComponent comp, LocalPlayerAttachedEvent args)
     {
-        _overlay.AddOverlay(_waypointerOverlay);
+        if (!_overlay.HasOverlay<WaypointerOverlay>())
+            _overlay.AddOverlay(_waypointerOverlay);
     }
 
     private void OnPlayerDetached(EntityUid player, ActiveWaypointerComponent comp, LocalPlayerDetachedEvent args)
     {
-        _overlay.RemoveOverlay(_waypointerOverlay);
+        if (_overlay.HasOverlay<WaypointerOverlay>())
+            _overlay.RemoveOverlay(_waypointerOverlay);
     }
 }

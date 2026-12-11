@@ -95,37 +95,18 @@ public sealed partial class HereticAbilitySystem
     private void OnMirrorJaunt(EventMirrorJaunt args)
     {
         var uid = args.Performer;
-        var coords = Transform(uid).Coordinates;
-        _mirrors.Clear();
-        Lookup.GetEntitiesInRange(coords, args.LookupRange, _mirrors);
-        if (_mirrors.Count == 0)
-    // Reserve end
+        if (!IsJaunted(uid))
         {
-/* Reserve: removed
-            if (target == args.Performer)
-                continue;
-
-            hasTargets = true;
-
-            _dmg.TryChangeDamage(target, args.Damage, true, origin: args.Performer);
-
-            if (!bloodQuery.TryComp(target, out var blood))
-                continue;
-
-            _blood.TryModifyBloodLevel((target, blood), args.BloodModifyAmount);
-            _blood.TryModifyBleedAmount((target, blood), blood.MaxBleedAmount);
-*/
-            // Reserve start: Trauma heretic
-            Popup.PopupEntity(Loc.GetString("heretic-ability-fail-mirror-jaunt-no-mirrors"), uid, uid);
-            return;
-            // Reserve end
+            var coords = Transform(uid).Coordinates;
+            _mirrors.Clear();
+            Lookup.GetEntitiesInRange(coords, args.LookupRange, _mirrors);
+            if (_mirrors.Count == 0)
+            {
+                Popup.PopupEntity(Loc.GetString("heretic-ability-fail-mirror-jaunt-no-mirrors"), uid, uid);
+                return;
+            }
         }
 
-/* Reserve: removed
-        if (hasTargets)
-            _aud.PlayPvs(args.Sound, args.Target);
-*/
-        // Reserve start: Trauma heretic
         TryPerformJaunt(uid, args, args.Polymorph);
     }
 
@@ -137,7 +118,8 @@ public sealed partial class HereticAbilitySystem
         var xform = Transform(uid);
         var mapCoords = _transform.GetMapCoordinates(uid, xform);
 
-        if (_map.TryFindGridAt(mapCoords, out var gridUid, out var mapGrid) &&
+        if (!IsJaunted(uid) &&
+            _map.TryFindGridAt(mapCoords, out var gridUid, out var mapGrid) &&
             _map.TryGetTileRef(gridUid, mapGrid, xform.Coordinates, out var tile) &&
             (!_weather.CanWeatherAffect(gridUid, mapGrid, tile) ||
              _atmos.GetTileMixture(gridUid, xform.MapUid, tile.GridIndices)?.Pressure is
@@ -151,6 +133,11 @@ public sealed partial class HereticAbilitySystem
             return;
 
         Spawn(args.Effect, mapCoords);
+    }
+
+    private bool IsJaunted(EntityUid uid)
+    {
+        return HasComp<PolymorphedEntityComponent>(uid) && HasComp<SpectralComponent>(uid);
     }
 
     private bool TryPerformJaunt(EntityUid uid,

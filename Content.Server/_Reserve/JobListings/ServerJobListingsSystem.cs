@@ -143,14 +143,14 @@ public sealed partial class ServerJobListingsSystem : JobListingsSystem
         foreach (var sideJob in jobBoard.Comp.AvailableSideJobs.ContainedEntities)
         {
             if (!SideJobQuery.TryComp(sideJob, out var sideJobComp))
-                return;
+                continue;
             UpdateSideJob(jobBoard, (sideJob, sideJobComp));
         }
 
         foreach (var sideJob in jobBoard.Comp.AcceptedSideJobs.ContainedEntities)
         {
             if (!SideJobQuery.TryComp(sideJob, out var sideJobComp))
-                return;
+                continue;
             UpdateSideJob(jobBoard, (sideJob, sideJobComp));
         }
     }

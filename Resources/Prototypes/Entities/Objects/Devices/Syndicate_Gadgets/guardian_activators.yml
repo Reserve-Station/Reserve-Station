@@ -52,6 +52,10 @@
   components:
   - type: GuardianCreator
     guardianProto: MobHoloClownGuardian
+  # Reserve start: disable variant picker on holoclown
+  - type: HoloParasitePicker
+    variants: []
+  # Reserve end
 
 - type: entity
   name: magical lamp

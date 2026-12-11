@@ -1,6 +1,7 @@
 // Based on wwdpublic (White Dream) Blood Cult
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
 using Content.Shared._White.RadialSelector;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.UserInterface;
@@ -14,6 +15,7 @@ public sealed class TimedFactorySystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _netManager = default!;
 
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
@@ -47,6 +49,12 @@ public sealed class TimedFactorySystem : EntitySystem
 
     private void OnTryOpenMenu(Entity<TimedFactoryComponent> factory, ref ActivatableUIOpenAttemptEvent args)
     {
+        if (HasComp<BloodCultDeconvertComponent>(args.User))
+        {
+            args.Cancel();
+            return;
+        }
+
         if (!factory.Comp.Active)
         {
             var remain = Math.Max(0, (int) Math.Ceiling((factory.Comp.EndTime - _timing.CurTime).TotalSeconds));
@@ -65,6 +73,8 @@ public sealed class TimedFactorySystem : EntitySystem
         if (!factory.Comp.Active
             || string.IsNullOrEmpty(args.SelectedItem)
             || !HasComp<BloodCultistComponent>(args.Actor)
+            || HasComp<BloodCultDeconvertComponent>(args.Actor)
+            || !_actionBlocker.CanInteract(args.Actor, factory)
             || !ContainsEntry(factory.Comp.Entries, args.SelectedItem))
             return;
 
