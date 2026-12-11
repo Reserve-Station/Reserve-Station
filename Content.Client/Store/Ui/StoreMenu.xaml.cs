@@ -169,6 +169,11 @@ public sealed partial class StoreMenu : DefaultWindow
     {
         var text = string.Empty;
 
+        // Reserve start: alt cost currency display
+        if (GetListingAltPriceString(listing) is { } altText)
+            return altText;
+        // Reserve end
+
         if (listing.Cost.Count < 1)
             text = Loc.GetString("store-currency-free");
         else

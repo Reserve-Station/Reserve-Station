@@ -48,7 +48,8 @@ public partial class ListingData : IEquatable<ListingData>
         other.ResetRestockOnPurchase,
         other.RestockAfterPurchase,
         other.BlockRefundListings,
-        other.RaiseProductEventOnMind
+        other.RaiseProductEventOnMind,
+        other.AltCostCurrencyPriorities // Reserve: alt cost currency priorities
         // </Trauma>
     )
     {
@@ -80,7 +81,8 @@ public partial class ListingData : IEquatable<ListingData>
         bool resetRestockOnPurchase,
         TimeSpan? restockAfterPurchase,
         HashSet<ProtoId<ListingPrototype>> blockRefundListings,
-        bool raiseProductEventOnMind
+        bool raiseProductEventOnMind,
+        IReadOnlyDictionary<ProtoId<CurrencyPrototype>, int>? altCostCurrencyPriorities = null // Reserve: alt cost currency priorities
         // </Trauma>
     )
     {
@@ -109,6 +111,7 @@ public partial class ListingData : IEquatable<ListingData>
         RestockAfterPurchase = restockAfterPurchase;
         BlockRefundListings = blockRefundListings;
         RaiseProductEventOnMind = raiseProductEventOnMind;
+        AltCostCurrencyPriorities = altCostCurrencyPriorities is { } altPriorities ? new Dictionary<ProtoId<CurrencyPrototype>, int>(altPriorities) : null; // Reserve: alt cost currency priorities
         // </Trauma>
     }
 
@@ -274,6 +277,15 @@ public partial class ListingData : IEquatable<ListingData>
         // <Trauma>
         if (!BlockRefundListings.OrderBy(x => x).SequenceEqual(listing.BlockRefundListings.OrderBy(x => x)))
             return false;
+
+        // Reserve start: alt cost currency priorities
+        if (listing.AltCostCurrencyPriorities is not { } listingAltPriorities)
+            return AltCostCurrencyPriorities == null;
+
+        if (AltCostCurrencyPriorities?.OrderBy(x => x.Value).ThenBy(x => x.Key.Id).SequenceEqual(
+                listingAltPriorities.OrderBy(x => x.Value).ThenBy(x => x.Key.Id)) is not true)
+            return false;
+        // Reserve end
         // </Trauma>
 
         return true;
@@ -356,7 +368,8 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
             listingData.ResetRestockOnPurchase,
             listingData.RestockAfterPurchase,
             listingData.BlockRefundListings,
-            listingData.RaiseProductEventOnMind
+            listingData.RaiseProductEventOnMind,
+            listingData.AltCostCurrencyPriorities // Reserve: alt cost currency priorities
             // </Trauma>
         )
     {
@@ -401,6 +414,12 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
     /// <summary> Check if listing item can be bought with passed balance. </summary>
     public bool CanBuyWith(Dictionary<ProtoId<CurrencyPrototype>, FixedPoint2> balance)
     {
+        // Reserve start: alt cost currency priorities
+        var selected = TryGetSelectedCurrenciesForPurchase(balance, out var skipped);
+        if (!skipped)
+            return selected != null;
+        // Reserve end
+
         foreach (var (currency, amount) in Cost)
         {
             if (!balance.ContainsKey(currency))

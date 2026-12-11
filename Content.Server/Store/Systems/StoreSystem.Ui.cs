@@ -169,17 +169,28 @@ public sealed partial class StoreSystem
                 return;
         }
 
+        // Reserve start: alt cost currency priorities
+        var cost = listing.TryGetSelectedCurrenciesForPurchase(component.Balance, out var skipped);
+        if (skipped)
+            cost = listing.Cost.ToDictionary();
+        else if (cost == null)
+            return;
+        // Reserve end
+
         //check that we have enough money
         // var cost = listing.Cost; // Goobstation
-        foreach (var (currency, amount) in listing.Cost)
+        foreach (var (currency, amount) in cost) // Reserve: listing.Cost -> cost
         {
+            if (amount == FixedPoint2.Zero) // Reserve: skip 0 cost check
+                continue;
+
             if (!component.Balance.TryGetValue(currency, out var balance) || balance < amount)
             {
                 return;
             }
         }
         if (HasComp<NtrClientAccountComponent>(uid))
-            RaiseLocalEvent(uid, new NtrListingPurchaseEvent(listing.Cost.First().Value));
+            RaiseLocalEvent(uid, new NtrListingPurchaseEvent(cost.First().Value)); // Reserve: listing.Cost -> cost
         OnPurchase(listing); // Goob edit - ntr shittery
 
         // Goobstation start
@@ -193,9 +204,10 @@ public sealed partial class StoreSystem
         //    DisableRefund(uid, component);
 
         //subtract the cash
-        foreach (var (currency, value) in listing.Cost)
+        foreach (var (currency, value) in cost) // Reserve: listing.Cost -> cost
         {
-            component.Balance[currency] -= value;
+            if (value > FixedPoint2.Zero) // Reserve: skip 0 cost
+                component.Balance[currency] -= value;
 
             component.BalanceSpent.TryAdd(currency, FixedPoint2.Zero);
 
@@ -210,7 +222,7 @@ public sealed partial class StoreSystem
 
             RaiseLocalEvent(product, new ItemPurchasedEvent(buyer));
 
-            HandleRefundComp(uid, component, product, listing.Cost, listing); // Goob edit
+            HandleRefundComp(uid, component, product, cost, listing); // Reserve: listing.Cost -> cost
 
             var xForm = Transform(product);
 
@@ -239,7 +251,7 @@ public sealed partial class StoreSystem
             // And then add that action entity to the relevant product upgrade listing, if applicable
             if (actionId != null)
             {
-                HandleRefundComp(uid, component, actionId.Value, listing.Cost, listing); // Goob edit
+                HandleRefundComp(uid, component, actionId.Value, cost, listing); // Reserve: listing.Cost -> cost
 
                 if (listing.ProductUpgradeId != null)
                 {
@@ -258,15 +270,15 @@ public sealed partial class StoreSystem
         if (listing is { ProductUpgradeId: not null, ProductActionEntity: not null })
         {
             ListingDataWithCostModifiers? originalListing = null; // Goobstation
-            var cost = listing.Cost.ToDictionary(); // Goobstation
+            var costCopy = cost.ToDictionary(); // Reserve: listing.Cost -> costCopy
             if (listing.ProductActionEntity != null)
             {
                 if (TryComp(listing.ProductActionEntity.Value, out StoreRefundComponent? storeRefund)) // Goobstation
                 {
                     foreach (var (key, value) in storeRefund.BalanceSpent)
                     {
-                        cost.TryAdd(key, FixedPoint2.Zero);
-                        cost[key] += value;
+                        costCopy.TryAdd(key, FixedPoint2.Zero); // Reserve: cost -> costCopy
+                        costCopy[key] += value; // Reserve: cost -> costCopy
                     }
                     originalListing = storeRefund.Data;
                 }
@@ -276,7 +288,7 @@ public sealed partial class StoreSystem
             if (!_actionUpgrade.TryUpgradeAction(listing.ProductActionEntity, out var upgradeActionId))
             {
                 if (listing.ProductActionEntity != null)
-                    HandleRefundComp(uid, component, listing.ProductActionEntity.Value, cost, originalListing, true); // Goob edit
+                    HandleRefundComp(uid, component, listing.ProductActionEntity.Value, costCopy, originalListing, true); // Reserve: cost -> costCopy
 
                 return;
             }
@@ -284,7 +296,7 @@ public sealed partial class StoreSystem
             listing.ProductActionEntity = upgradeActionId;
 
             if (upgradeActionId != null)
-                HandleRefundComp(uid, component, upgradeActionId.Value, cost, originalListing, true); // Goob edit
+                HandleRefundComp(uid, component, upgradeActionId.Value, costCopy, originalListing, true); // Reserve: cost -> costCopy
         }
 
         if (listing.ProductEvent != null)
@@ -312,7 +324,7 @@ public sealed partial class StoreSystem
             }
         }
 
-        listing.PurchaseCostHistory.Add(listing.Cost.ToDictionary());
+        listing.PurchaseCostHistory.Add(cost); // Reserve: record actual spent cost
         // Goob edit end
 
         //log dat shit.
