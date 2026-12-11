@@ -49,6 +49,7 @@ public partial class SharedGunSystem
 
     protected void UpdateSolutionAppearance(Entity<SolutionAmmoProviderComponent> ent)
     {
+        if (!Timing.IsFirstTimePredicted) return; // Reserve: fix visual mispredict
         if (!TryComp<AppearanceComponent>(ent, out var appearance))
             return;
 
