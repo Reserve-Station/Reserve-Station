@@ -1,0 +1,94 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform highp vec4 seed;
+
+highp vec3 warmupStep(highp vec3 state, highp vec2 uvNorm, highp vec4 s, highp float stepGain)
+{
+    highp float tVal = tan(clamp(state.x * 1.05 - 0.52 + 0.25 * sin(state.y * 3.7 + s.x), -1.15, 1.15));
+    highp float pBase = clamp(abs(state.y) + 0.12, 0.12, 3.5);
+    highp float pExp = clamp(0.65 + 1.45 * smoothstep(0.0, 1.0, fract(state.z + s.y)), 0.4, 2.5);
+    highp float pVal = pow(pBase, pExp);
+    highp float eVal = exp(clamp(state.z * 2.2 - 1.1 + 0.35 * cos(uvNorm.x * 4.3 + s.z), -3.5, 2.5));
+
+    highp float aDenom = abs(state.x + s.w * 0.45) + 0.18;
+    highp float aSigned = (state.x + s.w * 0.45) < 0.0 ? -aDenom : aDenom;
+    highp float aVal = atan(tVal - pVal * 0.37, aSigned);
+    highp float a1 = atan(eVal * 0.31 + uvNorm.y * s.x);
+
+    highp float m1 = sin(aVal * stepGain + pVal * 2.13 + uvNorm.x * 5.17 + s.x);
+    highp float m2 = cos(eVal * 1.47 + tVal * stepGain - uvNorm.y * 4.91 + s.y);
+    highp float m3 = smoothstep(-0.92, 0.92, sin(a1 * 3.11 + m1 * m2 * 1.73 + s.z));
+
+    return vec3(
+        fract(abs(m1 * 1.37 + m2 * 0.71 + pVal * 0.29) + 0.0625 * m3),
+        fract(abs(m2 * 1.43 - tVal * 0.31 + aVal * 0.53) + 0.125 * smoothstep(0.0, 1.0, fract(eVal))),
+        fract(abs(m3 * 1.61 + a1 * 0.89 + state.x * 0.47) + 0.0625 * sin(m1 + m2))
+    );
+}
+
+void fragment()
+{
+    highp float capDfdx = 0.0;
+#ifdef HAS_DFDX
+    capDfdx = 1.0;
+#endif
+
+    highp float capFloatTex = 0.0;
+#ifdef HAS_FLOAT_TEXTURES
+    capFloatTex = 1.0;
+#endif
+
+    highp float capSrgb = 0.0;
+#ifdef HAS_SRGB
+    capSrgb = 1.0;
+#endif
+
+    highp float capUbo = 0.0;
+#ifdef HAS_UNIFORM_BUFFERS
+    capUbo = 1.0;
+#endif
+
+    highp vec4 s = 0.55 * sin(seed * vec4(1.371, 2.193, 3.417, 4.729) + vec4(0.41, 1.13, 2.07, 2.89))
+                 + 0.45 * atan(seed * vec4(0.73, 1.11, 1.57, 2.03));
+
+    highp vec2 p = UV * 2.0 - 1.0;
+
+    highp float initDenom = abs(p.y + s.y) + 0.25;
+    highp vec3 v = vec3(
+        0.5 + 0.35 * sin(p.x * 3.14159265 + s.x * 2.17) + 0.15 * cos(p.y * 2.71828183 + s.y),
+        0.5 + 0.35 * cos(p.y * 2.61803399 + s.z * 1.93) + 0.15 * sin(p.x * 3.31662479 + s.w),
+        0.5 + 0.25 * atan(p.x + s.x, initDenom) * 0.63661977 + 0.25 * smoothstep(-0.95, 0.95, p.x * s.z - p.y * s.w)
+    );
+
+    highp vec2 derivSrc = vec2(
+        sin(p.x * 5.73 + s.x * 1.91) * exp(clamp(p.y * 0.85 + s.y * 0.45, -2.0, 2.0)),
+        cos(p.y * 6.19 + s.z * 2.13) * pow(clamp(0.55 + 0.4 * sin(p.x * 2.3 + s.w), 0.1, 2.0), 1.37)
+    );
+
+    highp vec2 deriv = vec2(0.0);
+#ifdef HAS_DFDX
+    deriv = vec2(dFdx(derivSrc.x) - dFdy(derivSrc.y), dFdy(derivSrc.x) + dFdx(derivSrc.y));
+#else
+    deriv = vec2(0.137, 0.271) * cos(derivSrc);
+#endif
+
+    for (int i = 0; i < 6; i++)
+    {
+        v = warmupStep(v, UV + deriv * 0.15, s, 1.7 + 0.45 * float(i));
+    }
+
+    v = warmupStep(v, UV + deriv * 0.35, s.wzyx, 3.73);
+
+    if (UV.x < 0.125 && UV.y > 0.875)
+    {
+        COLOR = vec4(capDfdx, capFloatTex, capSrgb, capUbo);
+    }
+    else
+    {
+        highp float outR = smoothstep(0.0, 1.0, 0.5 + 0.5 * sin(v.x * 6.2831853 + deriv.x * 4.5 + s.x));
+        highp float outG = clamp(0.5 + 0.5 * cos(v.y * 6.2831853 + v.z * 3.14159265 + deriv.y * 4.5 + s.y), 0.0, 1.0);
+        highp float outB = clamp(fract(abs(v.z * 1.73 + v.x * 0.91 + atan(deriv.x, abs(deriv.y) + 0.15) * 0.63661977 + s.z)), 0.0, 1.0);
+        COLOR = vec4(outR, outG, outB, 1.0);
+    }
+}

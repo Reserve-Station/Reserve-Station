@@ -1,0 +1,9 @@
+new-player-guide-title = Game setup
+new-player-guide-subtitle = A couple of minutes to make the game more comfortable
+new-player-guide-page-counter = Page { $current } of { $total }
+new-player-guide-skip = Skip setup
+new-player-guide-reset-defaults = Reset to defaults
+new-player-guide-back = Back
+new-player-guide-next = Next
+new-player-guide-finish = Go to the rules
+new-player-guide-close = Done

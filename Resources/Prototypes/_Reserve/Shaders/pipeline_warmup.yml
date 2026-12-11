@@ -1,0 +1,4 @@
+- type: shader
+  id: ReservePipelineWarmup
+  kind: source
+  path: "/Shaders/_Reserve/pipeline_warmup.swsl"

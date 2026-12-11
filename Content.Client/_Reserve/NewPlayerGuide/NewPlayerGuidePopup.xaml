@@ -1,0 +1,45 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:parallax="clr-namespace:Content.Client.Parallax"
+         VerticalExpand="True" HorizontalExpand="True"
+         MouseFilter="Stop">
+    <parallax:ParallaxControl SpeedX="20"/>
+    <Control VerticalExpand="True"
+             HorizontalExpand="True"
+             MaxWidth="960"
+             MaxHeight="860"
+             Margin="16">
+        <PanelContainer StyleClasses="windowPanel"/>
+        <BoxContainer Orientation="Vertical" Margin="24 20 24 20" SeparationOverride="10">
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <Label Name="TitleLabel" StyleClasses="LabelHeadingBigger"/>
+                    <Label Name="SubtitleLabel" StyleClasses="LabelSubText"/>
+                </BoxContainer>
+                <Label Access="Public"
+                       Name="PageCounterLabel"
+                       StyleClasses="LabelSubText"
+                       VerticalAlignment="Center"/>
+            </BoxContainer>
+            <PanelContainer StyleClasses="LowDivider"/>
+            <ScrollContainer Name="Scroll"
+                             HScrollEnabled="False"
+                             HorizontalExpand="True"
+                             VerticalExpand="True">
+                <BoxContainer Access="Public"
+                              Name="PageContainer"
+                              Orientation="Vertical"
+                              HorizontalExpand="True"
+                              VerticalExpand="True"
+                              SeparationOverride="8"/>
+            </ScrollContainer>
+            <PanelContainer StyleClasses="LowDivider"/>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+                <Button Access="Public" Name="SkipButton" Text="{Loc 'new-player-guide-skip'}"/>
+                <Button Access="Public" Name="ResetDefaultsButton" Text="{Loc 'new-player-guide-reset-defaults'}"/>
+                <Control HorizontalExpand="True"/>
+                <Button Access="Public" Name="BackButton" Text="{Loc 'new-player-guide-back'}"/>
+                <Button Access="Public" Name="NextButton" Text="{Loc 'new-player-guide-next'}"/>
+            </BoxContainer>
+        </BoxContainer>
+    </Control>
+</Control>
