@@ -1,6 +1,7 @@
 // Based on wwdpublic (White Dream) Blood Cult
 using Content.Server.Popups;
 using Content.Shared._Reserve.Antags.BloodCult.BloodCultist;
+using Content.Shared._Reserve.Antags.BloodCult.CultBarrier;
 using Content.Shared._Reserve.Antags.BloodCult.Repulse;
 using Content.Shared._Reserve.Antags.BloodCult.Runes.Components;
 using Content.Shared.Doors;

@@ -62,6 +62,7 @@ public sealed class TwistedConstructionSystem : EntitySystem
                 _container.EmptyContainer(container, reparent: false);
         }
 
+        RemComp(target, target.Comp);
         QueueDel(target);
     }
 }

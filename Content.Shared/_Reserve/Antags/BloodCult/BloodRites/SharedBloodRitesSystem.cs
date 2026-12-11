@@ -63,7 +63,7 @@ public abstract class SharedBloodRitesSystem : EntitySystem
         if (!_netManager.IsServer)
             return;
 
-        QueueDel(rites);
+        Del(rites.Owner);
         _hands.TryPickupAnyHand(args.Actor, Spawn(args.SelectedProto, _transform.GetMapCoordinates(args.Actor)));
     }
 

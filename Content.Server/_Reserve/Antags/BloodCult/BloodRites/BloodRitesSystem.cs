@@ -96,6 +96,13 @@ public sealed class BloodRitesSystem : SharedBloodRitesSystem
 
         if (HasComp<PuddleComponent>(target))
             args.Handled = ConsumePuddles(target, (args.User, bloodCultist), rites);
+        else if (TryComp<BloodOrbComponent>(target, out var orb))
+        {
+            if (!args.CanReach)
+                return;
+
+            args.Handled = DrainBloodOrb((target, orb), (args.User, bloodCultist), rites);
+        }
         else if (TryComp(target, out SolutionContainerManagerComponent? solutionContainer))
             args.Handled = ConsumeBloodFromSolution((target, solutionContainer), (args.User, bloodCultist));
 
@@ -271,6 +278,31 @@ public sealed class BloodRitesSystem : SharedBloodRitesSystem
 
         user.Comp.StoredBloodAmount += totalConsumed;
         Dirty(user);
+        return true;
+    }
+
+    private bool DrainBloodOrb(
+        Entity<BloodOrbComponent> orb,
+        Entity<BloodCultistComponent> user,
+        Entity<BloodRitesComponent> rites)
+    {
+        if (orb.Comp.StoredBlood <= FixedPoint2.Zero)
+        {
+            QueueDel(orb);
+            return false;
+        }
+
+        var amount = FixedPoint2.Min(orb.Comp.StoredBlood, rites.Comp.OrbExtractionAmount);
+        orb.Comp.StoredBlood -= amount;
+        user.Comp.StoredBloodAmount += amount;
+        Dirty(orb);
+        Dirty(user);
+
+        _popup.PopupEntity(Loc.GetString("blood-rites-orb-absorbed", ("amount", amount.Int())), user, user);
+
+        if (orb.Comp.StoredBlood <= FixedPoint2.Zero)
+            QueueDel(orb);
+
         return true;
     }
 }

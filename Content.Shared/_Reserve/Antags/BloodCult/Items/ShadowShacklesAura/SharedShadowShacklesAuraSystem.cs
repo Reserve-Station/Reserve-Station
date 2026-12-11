@@ -60,6 +60,16 @@ public sealed class SharedShadowShacklesAuraSystem : EntitySystem
             || !TryComp<HandcuffComponent>(component.Shackles, out var handcuff))
             return;
 
+        if (!HasComp<StunnedComponent>(target))
+        {
+            _popup.PopupClient(
+                Loc.GetString("blood-cult-shadow-shackles-not-stunned",
+                    ("targetName", Identity.Name(target, EntityManager, args.User))),
+                args.User,
+                args.User);
+            return;
+        }
+
         var touchEv = new BeforeCastTouchSpellEvent(target);
         RaiseLocalEvent(touchEv);
         if (touchEv.Cancelled)

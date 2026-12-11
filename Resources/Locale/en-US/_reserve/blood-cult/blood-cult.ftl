@@ -62,3 +62,7 @@ reagent-effect-guidebook-purify-evil = Purifies dark blood-cult corruption
 entity-effect-guidebook-purify-evil = Purifies dark blood-cult corruption
 
 tiles-blood-cult-floor = engraved floor
+
+blood-cult-target-sacrificed = Nar'Sie's target has been sacrificed! Summon her to your realm and elevate your cult to godhood!
+blood-cult-target-rerolled = Nar'Sie's previous target was lost! She now demands the sacrifice of {$target}!
+blood-cult-no-valid-target = No worthy sacrifice remains. The path to summoning Nar'Sie is open!

@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseBullet
+  id: BloodBoltProjectile
+  name: blood bolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Guns/arcane_barrage.rsi
+    state: bullet
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 16
+  - type: PreventCollide
+    whitelist:
+      components:
+      - BloodCultist

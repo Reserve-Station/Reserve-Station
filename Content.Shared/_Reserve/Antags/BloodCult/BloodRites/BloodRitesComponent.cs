@@ -51,6 +51,9 @@ public sealed partial class BloodRitesComponent : Component
     public float PuddleConsumeRadius = 1.5f;
 
     [DataField]
+    public FixedPoint2 OrbExtractionAmount = 50f;
+
+    [DataField]
     public SoundSpecifier BloodRitesAudio = new SoundPathSpecifier(
         new ResPath("/Audio/_Reserve/Effects/BloodCult/rites.ogg"),
         AudioParams.Default.WithVolume(-3));
@@ -58,7 +61,9 @@ public sealed partial class BloodRitesComponent : Component
     [DataField]
     public Dictionary<EntProtoId, float> Crafts = new()
     {
-        ["BloodSpear"] = 300
+        ["BloodOrb"] = 50,
+        ["BloodSpear"] = 300,
+        ["BloodBoltBarrage"] = 500,
     };
 }
 

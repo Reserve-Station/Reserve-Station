@@ -14,3 +14,5 @@ blood-cult-spell-speech-summon-equipment = Wur d'dai leev'mai k'sagan!
 blood-cult-spell-speech-summon-dagger = Wur d'dai leev'mai k'sagan!
 blood-cult-spell-speech-teleport = Sas'so c'arta forbici
 blood-cult-spell-speech-twisted-construction = Ethra p'ni dedol!
+blood-cult-stun-mark-applied = Stun mark applied! Strike them with a cult weapon to stun them fully!
+blood-cult-shadow-shackles-not-stunned = {$targetName} must be stunned first!

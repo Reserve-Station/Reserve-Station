@@ -72,3 +72,7 @@ reagent-effect-guidebook-purify-evil = Очищает от тёмной скве
 entity-effect-guidebook-purify-evil = Очищает от тёмной скверны культа крови
 
 tiles-blood-cult-floor = гравированный пол
+
+blood-cult-target-sacrificed = Цель Нар'Си принесена в жертву! Призовите её в ваш мир и вознесите культ к божественности!
+blood-cult-target-rerolled = Предыдущая цель Нар'Си утрачена! Теперь она требует принести в жертву {$target}!
+blood-cult-no-valid-target = Достойных жертв больше не осталось. Путь к призыву Нар'Си открыт!

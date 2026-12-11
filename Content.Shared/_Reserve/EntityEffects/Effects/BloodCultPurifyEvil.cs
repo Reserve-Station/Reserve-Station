@@ -18,7 +18,13 @@ public sealed partial class BloodCultPurifyEvil : EntityEffectBase<BloodCultPuri
     public float Frequency = 4.0f;
 
     [DataField]
-    public TimeSpan Time = TimeSpan.FromSeconds(30.0f);
+    public TimeSpan Time = TimeSpan.FromSeconds(60.0f);
+
+    [DataField]
+    public TimeSpan UpdateTime = TimeSpan.FromSeconds(1.0f);
+
+    [DataField]
+    public TimeSpan ProgressReductionRate = TimeSpan.FromSeconds(4.0f);
 
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {

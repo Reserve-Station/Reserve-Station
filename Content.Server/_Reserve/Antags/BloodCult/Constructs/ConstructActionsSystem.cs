@@ -1,4 +1,5 @@
 // Based on wwdpublic (White Dream) Blood Cult
+using System.Numerics;
 using Content.Server.DoAfter;
 using Content.Shared._Reserve.Antags.BloodCult.Construct;
 using Content.Shared._Reserve.Antags.BloodCult.PhaseShift;
@@ -6,12 +7,14 @@ using Content.Shared._Reserve.Antags.BloodCult.Spells;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.StatusEffect;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Server.Audio;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Reserve.Antags.BloodCult.Constructs;
@@ -25,6 +28,8 @@ public sealed class ConstructActionsSystem : EntitySystem
     [Dependency] private readonly ContainerSystem _container = default!;
     [Dependency] private readonly DoAfterSystem _doAfter = default!;
     [Dependency] private readonly MapSystem _mapSystem = default!;
+    [Dependency] private readonly SharedGunSystem _gunSystem = default!;
+    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
 #pragma warning disable CS0618
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
 #pragma warning restore CS0618
@@ -35,6 +40,29 @@ public sealed class ConstructActionsSystem : EntitySystem
         SubscribeLocalEvent<PhaseShiftEvent>(OnPhaseShift);
         SubscribeLocalEvent<BloodCultPlaceTileEntityEvent>(OnPlaceTileEntityEvent);
         SubscribeLocalEvent<BloodCultPlaceTileEntityDoAfterEvent>(OnPlaceTileEntityDoAfter);
+        SubscribeLocalEvent<BloodCultProjectileSpellEvent>(OnProjectileSpell);
+    }
+
+    private void OnProjectileSpell(BloodCultProjectileSpellEvent ev)
+    {
+        if (ev.Handled)
+            return;
+
+        ev.Handled = true;
+
+        var xform = Transform(ev.Performer);
+        var fromMap = _transform.ToMapCoordinates(xform.Coordinates);
+        var userVelocity = _physics.GetMapLinearVelocity(ev.Performer);
+
+        var ent = Spawn(ev.Prototype, fromMap);
+        var direction = _transform.ToMapCoordinates(ev.Target).Position - fromMap.Position;
+        if (direction == Vector2.Zero)
+            direction = xform.LocalRotation.ToVec();
+
+        _gunSystem.ShootProjectile(ent, direction, userVelocity, ev.Performer, ev.Performer, ev.ProjectileSpeed);
+
+        if (ev.Entity != null)
+            _gunSystem.SetTarget(ent, ev.Entity.Value, out _);
     }
 
     private void OnPhaseShift(PhaseShiftEvent ev)

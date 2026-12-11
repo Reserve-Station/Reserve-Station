@@ -30,6 +30,8 @@
 - type: bloodCultRune
   id: BloodCultRuneApocalypse
   prototype: BloodCultRuneApocalypse
+  unfinished: BloodCultRuneUnfinishedLarge
+  size: 3
   requireTargetDead: true
   requiredTotalCultists: 10
   drawTime: 40
@@ -40,6 +42,8 @@
 - type: bloodCultRune
   id: BloodCultRuneDimensionalRending
   prototype: BloodCultRuneDimensionalRending
+  unfinished: BloodCultRuneUnfinishedLarge
+  size: 3
   requireTargetDead: true
   requiredTotalCultists: 10
   drawTime: 40

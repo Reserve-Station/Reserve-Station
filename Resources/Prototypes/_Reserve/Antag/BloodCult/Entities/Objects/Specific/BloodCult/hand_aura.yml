@@ -43,7 +43,7 @@
   parent: BaseBloodCultAura
   id: StunAura
   name: stunning aura
-  description: Will stun and mute a weak-minded victim on hit.
+  description: Will knock down and mute a victim on contact. Strike them with a cult weapon to complete the invocation, stunning them and extending the mute.
   components:
   - type: Sprite
     sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/HandAura/stun.rsi
@@ -57,7 +57,7 @@
   parent: BaseBloodCultAura
   id: ShadowShacklesAura
   name: shadow shackles aura
-  description: Will shackle the target with shadow shackles on hit.
+  description: Will shackle an already stunned victim with shadow shackles on hit.
   components:
   - type: Sprite
     sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/HandAura/shadow_shackles.rsi

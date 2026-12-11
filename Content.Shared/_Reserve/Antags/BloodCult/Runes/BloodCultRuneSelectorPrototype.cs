@@ -14,6 +14,12 @@ public sealed partial class BloodCultRunePrototype : IPrototype
     public EntProtoId Prototype;
 
     [DataField]
+    public EntProtoId Unfinished = "BloodCultRuneUnfinishedRegular";
+
+    [DataField]
+    public int Size = 1;
+
+    [DataField]
     public float DrawTime = 4f;
 
     [DataField]

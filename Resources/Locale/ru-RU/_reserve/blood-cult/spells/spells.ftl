@@ -14,3 +14,5 @@ blood-cult-spell-speech-summon-equipment = Wur d'dai leev'mai k'sagan!
 blood-cult-spell-speech-summon-dagger = Wur d'dai leev'mai k'sagan!
 blood-cult-spell-speech-teleport = Sas'so c'arta forbici
 blood-cult-spell-speech-twisted-construction = Ethra p'ni dedol!
+blood-cult-stun-mark-applied = Метка оглушения наложена! Ударьте цель оружием культа, чтобы полностью её оглушить!
+blood-cult-shadow-shackles-not-stunned = {$targetName} сперва нужно оглушить!

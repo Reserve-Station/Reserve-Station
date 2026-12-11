@@ -153,12 +153,13 @@ public sealed class CultRuneOfferingSystem : EntitySystem
     private void Sacrifice(Entity<CultRuneOfferingComponent> rune, EntityUid target, EntityUid user)
     {
         _adminLogger.Add(LogType.AntagSelection, LogImpact.High, $"{ToPrettyString(user)} sacrificed {ToPrettyString(target)} on {ToPrettyString(rune)}.");
-        _bloodCultRule.RecordSacrifice();
+        var hasMind = _mind.TryGetMind(target, out var mindId, out _);
+        _bloodCultRule.RecordSacrifice(hasMind ? mindId : null, target);
         var charges = _bloodCultRule.GetRevivalCharges();
         _bloodCultRule.SetRevivalCharges(charges + rune.Comp.ReviveChargesPerOffering);
         var transform = Transform(target);
 
-        if (!_mind.TryGetMind(target, out var mindId, out _))
+        if (!hasMind)
             Spawn(rune.Comp.SoulShardGhostProto, transform.Coordinates);
         else
         {

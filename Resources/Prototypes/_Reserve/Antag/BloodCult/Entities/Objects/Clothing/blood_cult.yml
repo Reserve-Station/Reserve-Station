@@ -96,6 +96,11 @@
   - type: TemperatureProtection
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
+  - type: ModifyDelayedKnockdown
+    delayDelta: 3
+    knockdownTimeDelta: -3
+  - type: StaminaResistance
+    damageCoefficient: 0.5
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetBloodCultArmor
   - type: CultItem
@@ -104,7 +109,7 @@
   parent: ClothingOuterBaseToggleable
   id: ClothingOuterRobesBloodCult
   name: flagellant's robe
-  description: Blood-soaked robes infused with dark magic; allows the user to move at inhuman speeds, but at the cost of increased damage.
+  description: Blood-soaked robes infused with dark magic; allows the user to move at inhuman speeds.
   components:
   - type: Sprite
     sprite: _Reserve/BloodCult/Clothing/OuterClothing/Misc/blood_cult_robe.rsi
@@ -113,13 +118,6 @@
   - type: ClothingSpeedModifier
     walkModifier: 1.25
     sprintModifier: 1.25
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 1.4
-        Slash: 1.4
-        Piercing: 1.4
-        Heat: 1.4
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodBloodCultHood
   - type: CultItem

@@ -72,6 +72,13 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (args.Cancelled)
             return;
 
+        if (HasComp<BloodCultDeconvertComponent>(args.User))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-purifying-blocked-spell"), args.User, args.User, PopupType.SmallCaution);
+            args.Cancelled = true;
+            return;
+        }
+
         if (_statusEffects.HasStatusEffect(args.User, "Muted"))
             args.Cancelled = true;
     }
@@ -158,6 +165,12 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         if (!cultist.Comp.AvailableSpells.Contains(args.SelectedItem))
             return;
 
+        if (HasComp<BloodCultDeconvertComponent>(args.Actor))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-purifying-blocked-spell"), args.Actor, args.Actor, PopupType.SmallCaution);
+            return;
+        }
+
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-spells-too-many"), cultist, cultist, PopupType.Medium);
@@ -192,6 +205,12 @@ public sealed class BloodCultSpellsSystem : EntitySystem
         cultist.Comp.DoAfterId = null;
         if (args.Handled || args.Cancelled)
             return;
+
+        if (HasComp<BloodCultDeconvertComponent>(cultist))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-purifying-blocked-spell"), cultist, cultist, PopupType.SmallCaution);
+            return;
+        }
 
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
         {
@@ -277,6 +296,12 @@ public sealed class BloodCultSpellsSystem : EntitySystem
 
     private void SelectBloodSpells(Entity<BloodCultSpellsHolderComponent> cultist)
     {
+        if (HasComp<BloodCultDeconvertComponent>(cultist))
+        {
+            _popup.PopupEntity(Loc.GetString("blood-cult-purifying-blocked-spell"), cultist, cultist, PopupType.SmallCaution);
+            return;
+        }
+
         if (cultist.Comp.SelectedSpells.Count >= cultist.Comp.MaxSpells)
         {
             _popup.PopupEntity(Loc.GetString("blood-cult-spells-too-many"), cultist, cultist, PopupType.Medium);

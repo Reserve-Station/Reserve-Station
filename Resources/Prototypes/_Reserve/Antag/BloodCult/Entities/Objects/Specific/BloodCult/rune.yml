@@ -31,6 +31,54 @@
         - SlipLayer
 
 - type: entity
+  id: BloodCultRuneUnfinishedBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: ViewconeOccludable
+    occludeIfAnchored: true
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/regular.rsi
+    layers:
+    - state: unfinished
+      map: [ "enum.BloodRuneVisuals.Layer" ]
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  - type: CultRuneDrawing
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      rune:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+
+- type: entity
+  parent: BloodCultRuneUnfinishedBase
+  id: BloodCultRuneUnfinishedRegular
+  name: blood ring
+  description: A sizeable smearing of blood, it definitely isn't red crayon.
+
+- type: entity
+  parent: BloodCultRuneUnfinishedBase
+  id: BloodCultRuneUnfinishedLarge
+  name: large blood ring
+  description: A huge smearing of blood in a circle, it's distinctly evil and unnatural.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/Runes/large_unfinished.rsi
+    layers:
+    - state: unfinished
+      map: [ "enum.BloodRuneVisuals.Layer" ]
+
+- type: entity
   parent: BloodCultRuneBase
   id: BloodCultRuneOffering
   name: rune of offering

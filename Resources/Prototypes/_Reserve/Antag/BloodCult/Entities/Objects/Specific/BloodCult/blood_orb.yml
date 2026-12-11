@@ -1,0 +1,18 @@
+- type: entity
+  parent: BaseItem
+  id: BloodOrb
+  name: blood orb
+  description: A solid orb of crystalized blood, likely taken unwillingly. The orb can be used to transfer vitae between the faithful.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Specific/BloodCult/blood_orb.rsi
+    state: icon
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: Red
+  - type: BloodOrb
+    storedBlood: 50

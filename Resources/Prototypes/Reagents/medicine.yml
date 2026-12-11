@@ -1506,7 +1506,13 @@
         factor: 3
     Medicine:
       effects:
-      - !type:BloodCultPurifyEvil # Reserve: Blood Cult
+      # Reserve start: Blood Cult
+      - !type:BloodCultPurifyEvil
+        conditions:
+        - !type:ReagentCondition
+          reagent: Holywater
+          min: 15
+      # Reserve end
       - !type:HealthChange
         conditions:
         - !type:TotalDamageCondition

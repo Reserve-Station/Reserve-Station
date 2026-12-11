@@ -66,3 +66,15 @@ public sealed partial class BloodCultPlaceTileEntityDoAfterEvent : DoAfterEvent
 
     public override DoAfterEvent Clone() => this;
 }
+
+/// <summary>
+/// Fires a construct spell projectile at the target with a configurable speed.
+/// </summary>
+public sealed partial class BloodCultProjectileSpellEvent : WorldTargetActionEvent
+{
+    [DataField(required: true)]
+    public EntProtoId Prototype;
+
+    [DataField]
+    public float ProjectileSpeed = 6f;
+}

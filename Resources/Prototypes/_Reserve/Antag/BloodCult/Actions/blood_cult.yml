@@ -284,6 +284,35 @@
 
 - type: entity
   parent: BaseAction
+  id: ActionBloodCultLesserMagicMissile
+  name: Lesser Magic Missile
+  description: This spell fires, slow moving, magic projectile at nearby target.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 15
+    checkCanInteract: false
+    raiseOnUser: true
+    itemIconStyle: BigAction
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_Goobstation/Wizard/magic_missile.ogg
+    icon:
+      sprite: _Reserve/BloodCult/Interface/Actions/blood_cult.rsi
+      state: blood_barrage
+  - type: TargetAction
+    range: 60
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+  - type: WorldTargetAction
+    event: !type:BloodCultProjectileSpellEvent
+      prototype: ProjectileMagicMissile
+      projectileSpeed: 6
+  - type: BaseCultSpell
+    bypassProtection: true
+
+- type: entity
+  parent: BaseAction
   id: ActionBloodCultPhaseShift
   name: Phase Shift
   description: This spell allows you to pass through walls.

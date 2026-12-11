@@ -5,6 +5,15 @@
   components:
   - type: CultItem
   - type: RuneDrawer
+  - type: Clothing
+    quickEquip: false
+  - type: ActivatableUI
+    key: enum.RuneDrawerBuiKey.Key
+    inHandsOnly: true
+  - type: ActivatableUiUserWhitelist
+    whitelist:
+      components:
+      - BloodCultist
   - type: UserInterface
     interfaces:
       enum.RuneDrawerBuiKey.Key:
@@ -62,6 +71,28 @@
   - type: CultItem
     knockdownDuration: 3
   - type: BloodSpear
+
+- type: entity
+  parent: ArcaneBarrage
+  id: BloodBoltBarrage
+  name: blood bolt barrage
+  description: A crackling orb of blood-red energy, straining for the chance to kill. Simply point at the target, and let it loose.
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Objects/Weapons/Guns/arcane_barrage.rsi
+    state: icon
+  - type: Item
+    sprite: _Reserve/BloodCult/Objects/Weapons/Guns/arcane_barrage.rsi
+  - type: PointLight
+    color: Red
+  - type: BasicEntityAmmoProvider
+    proto: BloodBoltProjectile
+    capacity: 25
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/_Goobstation/Wizard/wand_teleport.ogg
+  - type: CultItem
 
 - type: entity
   id: EldritchLongsword

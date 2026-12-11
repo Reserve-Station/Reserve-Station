@@ -58,6 +58,14 @@ public sealed partial class BloodCultRuleComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? OfferingTarget;
 
+    /// <summary>
+    /// Set to true when the offering target is sacrificed on an offering rune (or if no valid target exists).
+    /// </summary>
+    [ViewVariables(VVAccess.ReadWrite)]
+    public bool TargetSacrificed;
+
+    public TimeSpan NextTargetCheck;
+
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? CultLeader;
 

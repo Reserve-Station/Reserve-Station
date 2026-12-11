@@ -14,6 +14,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Server.Body.Systems;
+using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Hands.Systems;
@@ -31,6 +32,7 @@ using Content.Shared._Reserve.Antags.BloodCult.CultItem;
 using Content.Shared._Reserve.Antags.BloodCult.Spells;
 using Content.Shared._Reserve.Mood;
 using Content.Shared._Starlight.CollectiveMind;
+using Content.Shared.Chat;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
@@ -49,8 +51,10 @@ using Content.Shared.Polymorph;
 using Content.Shared.Roles.Components;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Reserve.GameTicking.Rules;
@@ -58,6 +62,8 @@ namespace Content.Server._Reserve.GameTicking.Rules;
 public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 {
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
+    [Dependency] private readonly IChatManager _chatManager = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
 
     [Dependency] private readonly ActionsSystem _actions = default!;
@@ -78,6 +84,8 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
     [Dependency] private readonly RoundEndSystem _roundEnd = default!;
     [Dependency] private readonly TargetObjectiveSystem _targetObjective = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+
+    private static readonly Color AnnounceColor = Color.FromHex("#dc143c");
 
     public override void Initialize()
     {
@@ -314,6 +322,25 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         base.Started(uid, component, gameRule, args);
 
         GetRandomRunePlacements(component);
+
+        if (!SetRandomCultTarget(component))
+            component.TargetSacrificed = true;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        var query = QueryActiveRules();
+        while (query.MoveNext(out var ruleUid, out _, out var cult, out _))
+        {
+            if (cult.TargetSacrificed || now < cult.NextTargetCheck)
+                continue;
+
+            cult.NextTargetCheck = now + TimeSpan.FromSeconds(2);
+            ValidateOrRerollTarget((ruleUid, cult));
+        }
     }
 
     protected override void AppendRoundEndText(
@@ -345,12 +372,20 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         }
     }
 
-    public void RecordSacrifice()
+    public void RecordSacrifice(EntityUid? targetMind = null, EntityUid? targetBody = null)
     {
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var cult, out _))
+        while (query.MoveNext(out var ruleUid, out _, out var cult, out _))
         {
             cult.TotalSacrifices++;
+
+            if (!cult.TargetSacrificed && IsOfferingTarget(cult, targetMind, targetBody))
+            {
+                cult.TargetSacrificed = true;
+                cult.OfferingTarget = null;
+                AnnounceToCult((ruleUid, cult), Loc.GetString("blood-cult-target-sacrificed"));
+            }
+
             return;
         }
     }
@@ -390,25 +425,91 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
 
     public bool IsObjectiveFinished()
     {
-        if (!TryGetTarget(out var target))
+        var query = QueryActiveRules();
+        while (query.MoveNext(out var ruleUid, out _, out var cult, out _))
         {
-            var query = QueryActiveRules();
-            while (query.MoveNext(out _, out var cult, out _))
-            {
-                if (!SetRandomCultTarget(cult))
-                    return true;
+            if (cult.TargetSacrificed)
+                return true;
 
-                target = cult.OfferingTarget;
-                break;
-            }
+            ValidateOrRerollTarget((ruleUid, cult));
+            return cult.TargetSacrificed;
         }
 
-        if (target == null || !TryComp<MindComponent>(target, out var mind))
+        return false;
+    }
+
+    private bool IsOfferingTarget(BloodCultRuleComponent cult, EntityUid? targetMind, EntityUid? targetBody)
+    {
+        if (cult.OfferingTarget is not { } offeringTarget)
+            return false;
+
+        if (targetMind == offeringTarget)
             return true;
 
-        return mind.OwnedEntity is not { } owned
-               || !HasComp<MobStateComponent>(owned)
-               || _mobState.IsDead(owned);
+        return targetBody != null
+               && TryComp<MindComponent>(offeringTarget, out var mind)
+               && mind.OwnedEntity == targetBody;
+    }
+
+    private void ValidateOrRerollTarget(Entity<BloodCultRuleComponent> rule)
+    {
+        var cult = rule.Comp;
+        if (cult.TargetSacrificed)
+            return;
+
+        if (cult.OfferingTarget is { } target
+            && TryComp<MindComponent>(target, out var mind)
+            && mind.OwnedEntity is { } owned
+            && !TerminatingOrDeleted(owned)
+            && HasComp<MobStateComponent>(owned)
+            && !HasComp<BloodCultistComponent>(owned)
+            && !_role.MindHasRole<BloodCultistRoleComponent>(target))
+        {
+            return;
+        }
+
+        var hadPreviousTarget = cult.OfferingTarget.HasValue;
+        cult.OfferingTarget = null;
+
+        if (SetRandomCultTarget(cult) && cult.OfferingTarget is { } newTarget)
+        {
+            UpdateObjectivesTarget(newTarget);
+            if (hadPreviousTarget)
+            {
+                var targetName = TryComp<MindComponent>(newTarget, out var newMind)
+                    ? newMind.CharacterName ?? Name(newMind.OwnedEntity ?? newTarget)
+                    : Name(newTarget);
+                AnnounceToCult(rule, Loc.GetString("blood-cult-target-rerolled", ("target", targetName)));
+            }
+        }
+        else
+        {
+            cult.TargetSacrificed = true;
+            if (hadPreviousTarget)
+                AnnounceToCult(rule, Loc.GetString("blood-cult-no-valid-target"));
+        }
+    }
+
+    private void UpdateObjectivesTarget(EntityUid newTarget)
+    {
+        var objQuery = EntityQueryEnumerator<PickBloodCultTargetComponent>();
+        while (objQuery.MoveNext(out var objUid, out _))
+            _targetObjective.SetTarget(objUid, newTarget);
+    }
+
+    public void AnnounceToCult(Entity<BloodCultRuleComponent> rule, string message)
+    {
+        var clients = new List<INetChannel>();
+        foreach (var cultist in rule.Comp.Cultists)
+        {
+            if (!TerminatingOrDeleted(cultist.Owner) && TryComp<ActorComponent>(cultist.Owner, out var actor))
+                clients.Add(actor.PlayerSession.Channel);
+        }
+
+        if (clients.Count == 0)
+            return;
+
+        _chatManager.ChatMessageToMany(ChatChannel.Server, message, message, rule, false, true, clients, AnnounceColor);
     }
 
     public bool TryGetTarget([NotNullWhen(true)] out EntityUid? target)
@@ -540,6 +641,9 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
         var query = QueryActiveRules();
         while (query.MoveNext(out _, out var rule, out _))
         {
+            if (rule.TargetSacrificed)
+                return null;
+
             if (!rule.OfferingTarget.HasValue && !SetRandomCultTarget(rule))
                 continue;
 
@@ -617,9 +721,11 @@ public sealed class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleComponent>
             rule.Comp.OfferingTarget = null;
             if (SetRandomCultTarget(rule.Comp) && rule.Comp.OfferingTarget is { } newTarget)
             {
-                var objQuery = EntityQueryEnumerator<PickBloodCultTargetComponent>();
-                while (objQuery.MoveNext(out var objUid, out _))
-                    _targetObjective.SetTarget(objUid, newTarget);
+                UpdateObjectivesTarget(newTarget);
+            }
+            else
+            {
+                rule.Comp.TargetSacrificed = true;
             }
         }
 
