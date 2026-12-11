@@ -5,7 +5,7 @@
   components:
   - type: MindRole
     roleType: TeamAntagonist
-    subtype: global-antagonist-inteq-name
+    subtype: ent-MindRoleGhostRoleInteQAntagonist
     antagPrototype: GenericTeamAntagonist
 
 # Кортикальный бурильщик

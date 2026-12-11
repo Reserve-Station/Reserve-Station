@@ -451,8 +451,6 @@ ent-WeaponPistolInteQCommissar = Комиссар
 
 ent-MindRoleGhostRoleInteQAntagonist = роль антагониста Интек
     .desc = { ent-BaseMindRoleAntag.desc }
-global-antagonist-inteq-name = Авангард Интек
-global-antagonist-inteq-description = Эти ребята не будут шутить, я не шучу.
 
 ent-ClothingBackpackDuffelInteQAmmo = боевой вещмешок
     .desc = Большой вещмешок для оружия и боеприпасов.
