@@ -5,6 +5,7 @@ using Content.Server._Orion.ServerProtection;
 using Content.Server._Orion.ServerProtection.Chat;
 using Content.Server._Orion.ServerProtection.Emoting;
 using Content.Server._Reserve.LenaApi;
+using Content.Server._Reserve.PipelineMetrics;
 using Content.Server._RMC14.LinkAccount; // RMC - Patreon
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
@@ -106,5 +107,7 @@ internal static class ServerContentIoC
         deps.Register<EmoteProtectionSystem>();
         // Orion-End
         deps.Register<LenaApiManager>(); // Reserve-LenaApi
+        deps.Register<IPipelineMetricsManager, PipelineMetricsManager>();
+        deps.Register<PipelineMetricsManager>();
     }
 }

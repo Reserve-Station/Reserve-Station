@@ -159,8 +159,9 @@
   - ShrapnelPayload # Goob
   #- ExplosivePayload # Goob if you uncomment this its the syndie exploding version
   #- ChemicalPayload # Goobstation roundstart?
-  - CableDetStack1
-  - EmptyDetonator
+  # Reserve: moved to static packs
+  # - CableDetStack1
+  # - EmptyDetonator
   # Goobstation R&D Console rework start
   position: 4,3
   technologyPrerequisites:

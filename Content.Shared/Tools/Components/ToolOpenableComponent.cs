@@ -64,6 +64,11 @@ namespace Content.Shared.Tools.Components
         [DataField, AutoNetworkedField]
         public string? Name;
 
+        // Reserve start: hide examine for secret stash
+        [DataField, AutoNetworkedField]
+        public bool ShowExamine = true;
+        // Reserve end
+
     }
 
     /// <summary>

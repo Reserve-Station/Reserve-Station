@@ -1,6 +1,6 @@
 # Explosive cable below
 - type: entity
-  parent: [ CableStack, BaseSecurityContraband ]
+  parent: [ CableStack, BaseSecurityEngineeringContraband ] # Reserve: explosive cord contraband
   id: CableDetStack
   name: explosive cord
   suffix: Full
@@ -44,8 +44,8 @@
     thresholds:
     - trigger:
         !type:DamageTypeTrigger
-        damageType: Structural # as close as we can get to only letting explosives trigger it.
-        damage: 120
+        damageType: Structural
+        damage: 45 # Reserve: lower trigger damage for breaching
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
@@ -62,6 +62,7 @@
     totalIntensity: 60
     intensitySlope: 5
     maxIntensity: 30
+    tileBreakScale: 100 # Reserve: guarantee tile break
     canCreateVacuum: false
   - type: Tag
     tags:

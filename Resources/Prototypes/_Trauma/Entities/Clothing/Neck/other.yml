@@ -13,13 +13,37 @@
     stripDelay: 10
     equipDelay: 5
   - type: SelfUnremovableClothing
+  # Reserve start: collar bomb tweak
+  - type: TriggerOnUse
+  - type: TimerTrigger
+    delay: 5
+    initialBeepDelay: 0
+    beepInterval: 1
+    beepSound:
+      path: /Audio/Effects/beep1.ogg
+      params:
+        volume: 5
+  - type: TriggerConditionInSlot
+    slot: neck
   - type: ExplodeOnTrigger
+    keysIn:
+    - timer
+  - type: DamageOnTrigger
+    keysIn:
+    - timer
+    targetUser: true
+    targetPart: Head
+    damage:
+      types:
+        Blunt: 800
+        Slash: 200
   - type: Explosive
-    explosionType: Minibomb
-    maxIntensity: 50
-    intensitySlope: 20
-    totalIntensity: 100
+    explosionType: Default
+    maxIntensity: 2.5
+    intensitySlope: 5
+    totalIntensity: 10
     canCreateVacuum: false
+  # Reserve end
   - type: TriggerOnSignal
   - type: DeviceLinkSink
     ports:
@@ -37,6 +61,10 @@
     sprite: _Trauma/Clothing/Neck/slayer_coat.rsi
   - type: Clothing
     sprite: _Trauma/Clothing/Neck/slayer_coat.rsi
+    # Reserve start: slayer coat equip/strip delay
+    stripDelay: 10
+    equipDelay: 5
+    # Reserve end
   - type: SelfUnremovableClothing
   - type: FactionClothing
     faction: Syndicate

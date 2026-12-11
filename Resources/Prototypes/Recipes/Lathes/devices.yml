@@ -281,9 +281,10 @@
   - Weapons
   completetime: 2
   materials:
-    Plastic: 50
+    Plastic: 25 # Reserve: lower plastic cost
     Plasma: 25
-    Gold: 20
+    # Reserve: remove gold cost
+    # Gold: 20
 
 - type: latheRecipe
   id: EmptyDetonator

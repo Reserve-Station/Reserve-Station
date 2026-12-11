@@ -264,6 +264,10 @@
     # Reserve Packs
     - PlantAnalyzer
   - type: EmagLatheRecipes
+    # Reserve start: roundstart explosive cord
+    emagStaticPacks:
+    - SecurityPreciseDemolitionStatic
+    # Reserve end
     emagDynamicPacks:
     - SecurityAmmo
     - SecurityExplosives
@@ -481,6 +485,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - SecurityPreciseDemolitionStatic # Reserve: roundstart explosive cord
     - SecurityEquipmentStatic
     - SecurityPracticeStatic
     - SecurityAmmoStatic

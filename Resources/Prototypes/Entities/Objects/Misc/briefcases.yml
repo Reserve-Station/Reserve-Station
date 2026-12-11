@@ -34,4 +34,9 @@
   components:
   - type: Item
     size: Huge
+  # Reserve start: syndicate briefcase deconstruction
+  - type: Construction
+    graph: BriefcaseWeapon
+    node: finish
+  # Reserve end
   - type: HideContrabandContent #Goobstation-Contraband detector

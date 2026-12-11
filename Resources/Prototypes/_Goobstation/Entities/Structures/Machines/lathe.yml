@@ -27,6 +27,7 @@
     unlitIdleState: unlit # DeltaV - added animation sprite layers
     unlitRunningState: unlit-building # DeltaV - added animation sprite layers
     staticPacks:
+    - EngineeringExplosivesStatic # Reserve: roundstart explosive cord
     - SharedBoardsStatic
     - EngineeringBoardsStatic
     - CircuitFloorsStatic

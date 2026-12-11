@@ -89,8 +89,9 @@
 - type: latheRecipePack
   id: SecurityExplosives
   recipes:
-  - CableDetStack1
-  - EmptyDetonator
+  # Reserve: moved to static packs
+  # - CableDetStack1
+  # - EmptyDetonator
   #- ExplosivePayload # Goobstation
   - ShrapnelPayload # Goobstation
   - GrenadeBlast

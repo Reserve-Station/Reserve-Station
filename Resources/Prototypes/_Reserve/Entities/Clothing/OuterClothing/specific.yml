@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ ClothingOuterHardsuitEVA, BaseChameleon ]
+  id: ClothingOuterHardsuitEVAChameleon
+  suffix: Chameleon
+  components:
+  - type: ChameleonClothing
+    slot: [outerClothing]
+    default: ClothingOuterHardsuitEVA
+
+- type: entity
+  parent: [ ClothingHeadHelmetEVA, BaseChameleon ]
+  id: ClothingHeadHelmetEVAChameleon
+  suffix: Chameleon
+  components:
+  - type: ChameleonClothing
+    slot: [HEAD]
+    default: ClothingHeadHelmetEVA

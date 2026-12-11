@@ -1,0 +1,207 @@
+# Explosives
+
+- type: listing
+  id: UplinkCigarGoldSyndicateCase
+  name: uplink-cigar-gold-syndicate-name
+  description: uplink-cigar-gold-syndicate-desc
+  productEntity: CigarGoldSyndicateCase
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkExplosives
+
+- type: listing
+  id: UplinkViscerators
+  name: uplink-viscerators-delivery-grenade-name
+  description: uplink-viscerators-delivery-grenade-desc
+  productEntity: GrenadeViscerators
+  cost:
+    Telecrystal: 15
+  categories:
+  - UplinkExplosives
+  restockTime: 5m
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: UplinkBoxVisceratorsNukeops
+  name: uplink-viscerators-delivery-grenade-box-name
+  description: uplink-viscerators-delivery-grenade-box-desc
+  productEntity: BoxGrenadeViscerators
+  cost:
+    Telecrystal: 40
+  categories:
+  - UplinkExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+
+# Wearables
+
+- type: listing
+  id: UplinkChameleonEVABundle
+  name: uplink-chameleon-eva-suit-name
+  description: uplink-chameleon-eva-suit-desc
+  productEntity: ClothingBackpackDuffelSyndicateChameleonEVABundle
+  icon: { sprite: Clothing/OuterClothing/Suits/eva.rsi, state: icon }
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkWearables
+
+- type: listing
+  id: UplinkMonarchCoat
+  name: uplink-monarch-name
+  description: uplink-monarch-desc
+  productEntity: ClothingOuterArmorMonarchCoat
+  cost:
+    Telecrystal: 40
+  categories:
+  - UplinkWearables
+
+- type: listing
+  id: UplinkClothingThievingGloves
+  name: uplink-clothing-chameleon-thieving-gloves-name
+  description: uplink-clothing-chameleon-thieving-gloves-desc
+  productEntity: ClothingHandsChameleonThief
+  cost:
+    Telecrystal: 30
+  categories:
+  - UplinkWearables
+
+# Weaponry & Ammo
+
+- type: listing
+  id: UplinkRifleFAL
+  name: uplink-rifle-FAL-name
+  description: uplink-rifle-FAL-description
+  productEntity: WeaponRifleFAL
+  cost:
+    Telecrystal: 50
+  categories:
+  - UplinkWeaponry
+
+- type: listing
+  id: Uplink20rdLightRifleMagazine
+  name: uplink-ammo-20rdmagazine-name
+  description: uplink-ammo-20rdmagazine-desc
+  icon: { sprite: _Reserve/Objects/Weapons/Guns/Ammunition/Magazine/LightRifle/straight_light_rifle_mag.rsi, state: base }
+  productEntity: MagazineLightRifle20rd
+  cost:
+    Telecrystal: 5
+  categories:
+  - UplinkAmmo
+
+- type: listing
+  id: UplinkBoxShotgunShells
+  name: uplink-ammo-shotgun-name
+  description: uplink-ammo-shotgun-desc
+  icon: { sprite: Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-lethal }
+  productEntity: BoxLethalshot
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkAmmo
+
+# Deception, Disruption, Chemicals, Implants, Job
+
+- type: listing
+  id: UplinkStorageBriefCase
+  name: uplink-storage-briefcase-name
+  description: uplink-storage-briefcase-desc
+  productEntity: BriefcaseBrownFake
+  cost:
+    Telecrystal: 5
+  categories:
+  - UplinkDeception
+
+- type: listing
+  id: UplinkCodespeakManual
+  name: uplink-codespeak-manual-name
+  description: uplink-codespeak-manual-desc
+  productEntity: DeluxeCodespeakManual
+  cost:
+    Telecrystal: 15
+  categories:
+  - UplinkDeception
+
+- type: listing
+  id: Uplink911Bundle
+  name: uplink-surplus-bundle-name
+  description: uplink-surplus-bundle-desc
+  productEntity: CrateSyndicateSurplusBundle
+  discountCategory: null
+  categories:
+  - UplinkDisruption
+  conditions:
+  - !type:StoreHolidayCondition
+    holiday: NeverForget
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+
+- type: listing
+  id: UplinkNecronomicon
+  name: uplink-necronomicon-name
+  description: uplink-necronomicon-desc
+  productEntity: BibleNecronomicon
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Chaplain
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+
+- type: listing
+  id: UplinkHypoShell
+  name: uplink-hyposhell-name
+  description: uplink-hyposhell-desc
+  icon: { sprite: _Reserve/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi, state: icon-hypo }
+  productEntity: BoxShotgunHypo
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkJob
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Bartender
+
+- type: listing
+  id: UplinkDeathRattleImplanter
+  name: uplink-deathrattle-implanter-name
+  description: uplink-deathrattle-implanter-desc
+  productEntity: DeathRattleImplanter
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkImplants
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+
+- type: listing
+  id: UplinkCigarettesCarton
+  name: uplink-cigcarton-name
+  description: uplink-cigcarton-desc
+  productEntity: CigCartonSyndicate
+  cost:
+    Telecrystal: 15
+  categories:
+  - UplinkChemicals
