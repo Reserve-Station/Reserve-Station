@@ -10,6 +10,14 @@
     <ServerGarbageCollection>true</ServerGarbageCollection>
   </PropertyGroup>
   <Import Project="../MSBuild/Content.props" />
+  <!-- Private deployment modules (gitignored Private/): linked only when present on the server machine.
+       When absent, the public stubs (*.PublicStub.cs) compile instead and enforcement is a no-op. -->
+  <PropertyGroup Condition="Exists('..\Private\Content.Server')">
+    <DefineConstants>$(DefineConstants);PRIVATE_MODULE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('..\Private\Content.Server')">
+    <Compile Include="..\Private\Content.Server\**\*.cs" Link="Private\%(RecursiveDir)%(FileName)%(Extension)" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="All" />
     <PackageReference Include="NetCord" />

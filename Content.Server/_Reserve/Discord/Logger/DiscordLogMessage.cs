@@ -26,6 +26,14 @@ public sealed class DiscordLogMessage(string title, int color, string footer)
         _lines.Add(Loc.GetString(locId, args));
     }
 
+    /// <summary>
+    ///     Добавляет готовую (уже отформатированную) строку без локализации.
+    /// </summary>
+    public void AddText(string text)
+    {
+        _lines.Add(text);
+    }
+
     public string ToPlainText() => $"### {Title}\n{Body}\n-# {Footer}";
 
     public WebhookEmbed ToWebhookEmbed()

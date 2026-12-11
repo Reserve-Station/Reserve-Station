@@ -313,3 +313,7 @@ Resources/MapImages
 config.json
 .github/workflows/update-prs.yaml
 /.gigaide/gigaide.properties
+
+# Private server modules: present only on deployment machines, never published.
+# Linked into the server/database projects from the deployment checkout.
+/Private/

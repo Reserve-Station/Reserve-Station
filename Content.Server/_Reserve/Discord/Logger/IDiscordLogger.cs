@@ -28,6 +28,8 @@ public interface IDiscordLogger
     /// </summary>
     DiscordLogMessage NewMessage(string titleKey, int color, int? id = null, params (string, object)[] titleArgs);
 
+    DiscordLogMessage NewMessageText(string title, int color);
+
     /// <summary>
     ///     Отправляет сообщение как embed во все выбранные каналы.
     /// </summary>

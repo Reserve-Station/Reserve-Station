@@ -9,6 +9,10 @@ SPDX-License-Identifier: MIT
     <Nullable>disable</Nullable>
   </PropertyGroup>
   <Import Project="../MSBuild/Content.props" />
+  <!-- PipelineMetrics tests exercise the private enforcement module: exclude them from public builds without Private/. -->
+  <ItemGroup Condition="!Exists('..\Private\Content.Server')">
+    <Compile Remove="_Reserve\PipelineMetrics\*.cs" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />

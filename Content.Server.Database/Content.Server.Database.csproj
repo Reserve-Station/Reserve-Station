@@ -8,6 +8,18 @@
 
   <Import Project="../MSBuild/Content.props" />
 
+  <!-- Private deployment modules (gitignored Private/): linked only when present on the server machine.
+       When absent, the public entity stub compiles instead and pipeline tables are not mapped. -->
+  <PropertyGroup Condition="Exists('..\Private\Content.Server.Database')">
+    <DefineConstants>$(DefineConstants);PRIVATE_MODULE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('..\Private\Content.Server.Database')">
+    <Compile Include="..\Private\Content.Server.Database\**\*.cs" Link="Private\%(RecursiveDir)%(FileName)%(Extension)" />
+    <!-- Private module ships its own model snapshots (with pipeline tables); exclude the public ones to avoid duplicate types -->
+    <Compile Remove="Migrations\Postgres\PostgresServerDbContextModelSnapshot.cs" />
+    <Compile Remove="Migrations\Sqlite\SqliteServerDbContextModelSnapshot.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

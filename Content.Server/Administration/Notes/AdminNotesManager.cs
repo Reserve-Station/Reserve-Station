@@ -170,6 +170,56 @@ public sealed class AdminNotesManager : IAdminNotesManager, IPostInjectInit
         _banGuard.NoteAdded(note, createdBy.UserId); // Reserve edit: Reserve Red - BanGuard
     }
 
+    public async Task AddSystemWatchlist(
+        NetUserId player,
+        string message,
+        DateTime? expiryTime = null,
+        string? createdByUsername = null)
+    {
+        message = message.Trim();
+
+        if (await _db.GetPlayerRecordByUserId(player) is null)
+            return;
+
+        _sawmill.Info($"System added a Watchlist for {player} with message {message}");
+
+        PlayerRecord? authorRecord = null;
+        if (!string.IsNullOrWhiteSpace(createdByUsername))
+            authorRecord = await _db.GetPlayerRecordByUserName(createdByUsername);
+
+        _systems.TryGetEntitySystem(out GameTicker? ticker);
+        int? roundId = ticker == null || ticker.RoundId == 0 ? null : ticker.RoundId;
+        var serverName = _config.GetCVar(CCVars.AdminLogsServerName);
+        var createdAt = DateTime.UtcNow;
+        var playtime = (await _db.GetPlayTimes(player.UserId)).Find(p => p.Tracker == PlayTimeTrackingShared.TrackerOverall)?.TimeSpent ?? TimeSpan.Zero;
+        var noteId = await _db.AddAdminWatchlist(roundId, player.UserId, playtime, message, authorRecord?.UserId.UserId, createdAt, expiryTime);
+        var authorName = authorRecord?.LastSeenUserName ?? Loc.GetString("system-user");
+        var editedByName = authorRecord?.LastSeenUserName ?? string.Empty;
+
+        var note = new SharedAdminNote(
+            noteId,
+            [player],
+            roundId.HasValue ? [roundId.Value] : [],
+            serverName,
+            playtime,
+            NoteType.Watchlist,
+            message,
+            null,
+            true,
+            authorName,
+            editedByName,
+            createdAt,
+            createdAt,
+            expiryTime,
+            null,
+            null,
+            null,
+            null
+        );
+        NoteAdded?.Invoke(note);
+        _banGuard.NoteAdded(note, authorRecord?.UserId);
+    }
+
     private async Task<SharedAdminNote?> GetAdminRemark(int id, NoteType type)
     {
         return type switch

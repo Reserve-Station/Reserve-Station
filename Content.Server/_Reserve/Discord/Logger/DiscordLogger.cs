@@ -101,6 +101,11 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
         return new DiscordLogMessage(Loc.GetString(titleKey, args), color, Footer());
     }
 
+    public DiscordLogMessage NewMessageText(string title, int color)
+    {
+        return new DiscordLogMessage(title, color, Footer());
+    }
+
     private string Footer()
     {
         var server = _cfg.GetCVar(CCVars.GameHostName);
