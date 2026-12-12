@@ -4,6 +4,7 @@
 
 using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Goobstation.Shared.StationRadio.Events;
+using Content.Shared._Reserve.Audio; // Reserve edit: Jukebox Volume
 using Content.Shared.Destructible;
 using Content.Shared.DeviceLinking;
 using Content.Shared.Power;
@@ -63,9 +64,16 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         if (!TryComp(args.Entity, out VinylComponent? vinylcomp) || _net.IsClient || vinylcomp.Song == null || !_power.IsPowered(uid))
             return;
 
-        var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid, AudioParams.Default.WithVolume(3f).WithMaxDistance(4.5f));
-        if (audio != null)
-            comp.SoundEntity = audio.Value.Entity;
+        // Reserve edit start: Jukebox Volume
+        var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid,
+            AudioParams.Default.WithVolume(ReserveJukeboxAudioComponent.PlaybackVolume).WithMaxDistance(4.5f));
+        if (audio is { } playing)
+        {
+            comp.SoundEntity = playing.Entity;
+            EnsureComp<ReserveJukeboxAudioComponent>(playing.Entity);
+        }
+
+        // Reserve edit end: Jukebox Volume
 
         // Used by VinylSummonRuleSystem
         var ev = new VinylInsertedEvent(args.Entity);

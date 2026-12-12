@@ -46,7 +46,14 @@ public sealed partial class AudioTab : Control
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,
             SliderVolumeMidi,
+            max: 2f, // Reserve edit: Jukebox Volume
             scale: ContentAudioSystem.MidiVolumeMultiplier);
+
+        // Reserve edit start: Jukebox Volume
+        Control.AddOptionPercentSlider(
+            CCVars.JukeboxVolume,
+            SliderVolumeJukebox);
+        // Reserve edit end: Jukebox Volume
 
         Control.AddOptionPercentSlider(
             CCVars.AmbientMusicVolume,
