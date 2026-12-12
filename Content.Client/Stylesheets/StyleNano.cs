@@ -216,7 +216,6 @@ namespace Content.Client.Stylesheets
             { "Civilian", Color.FromHex("#40A166") },
             { "Justice", Color.FromHex("#8E3D3D") },
             { "Specific", Color.FromHex("#9FED58") },
-            { "Antagonist", Color.FromHex("#7F4141") },
             { "Unknown", Color.FromHex("#969696") },
         };
 
@@ -232,7 +231,6 @@ namespace Content.Client.Stylesheets
         public static readonly Color ButtonColorCivilian = DepartmentColors["Civilian"];
         public static readonly Color ButtonColorJustice = DepartmentColors["Justice"];
         public static readonly Color ButtonColorSpecific = DepartmentColors["Specific"];
-        public static readonly Color ButtonColorAntagonist = DepartmentColors["Antagonist"];
         public static readonly Color ButtonColorUnknown = DepartmentColors["Unknown"];
 
         /// <summary>

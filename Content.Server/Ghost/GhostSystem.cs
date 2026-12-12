@@ -52,7 +52,6 @@ using Content.Shared.Body.Systems;
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._EinsteinEngines.Silicon.Components;
-using Content.Shared._Reserve.Antag;
 using Content.Shared.Humanoid;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs.Components;
@@ -327,9 +326,8 @@ namespace Content.Server.Ghost
             // Reserve-Start
             var players = GetPlayerWarps();
             var places = GetLocationWarps();
-            var antagonists = GetAntagonistWarps();
 
-            var response = new GhostWarpsResponseEvent(players, places, antagonists); // Reserve-Edit
+            var response = new GhostWarpsResponseEvent(players, places); // Reserve-Edit
             // Reserve-End
             RaiseNetworkEvent(response, args.SenderSession.Channel);
         }
@@ -424,7 +422,7 @@ namespace Content.Server.Ghost
                 var entity = mindContainer.Owner;
                 var meta = Comp<MetaDataComponent>(entity);
 
-                if (HasComp<GlobalAntagonistComponent>(entity) || IsShitEntity(meta.EntityPrototype?.ID))
+                if (IsShitEntity(meta.EntityPrototype?.ID))
                     continue;
 
                 if (!HasComp<HumanoidAppearanceComponent>(entity) &&
@@ -498,30 +496,6 @@ namespace Content.Server.Ghost
             };
         }
 
-        private List<GhostWarpGlobalAntagonist> GetAntagonistWarps()
-        {
-            var warps = new List<GhostWarpGlobalAntagonist>();
-
-            foreach (var antagonist in EntityQuery<GlobalAntagonistComponent>())
-            {
-                var entity = antagonist.Owner;
-
-                if (!_prototypeManager.TryIndex<AntagonistPrototype>(antagonist.AntagonistPrototype ?? "globalAntagonistUnknown", out var prototype))
-                    continue;
-
-                var warp = new GhostWarpGlobalAntagonist(
-                    GetNetEntity(entity),
-                    Comp<MetaDataComponent>(entity).EntityName,
-                    prototype.Name,
-                    prototype.Description,
-                    prototype.ID
-                );
-
-                warps.Add(warp);
-            }
-
-            return warps;
-        }
         // Reserve-End
 
         #endregion
