@@ -493,7 +493,6 @@
     - id: BooksBag
     - id: PaperCNCSheet
       amount: 2
-    - id: BookEvacPodStandartRules
     - id: ChessBoard
     - id: CardBoxBlack
     - id: ClothingEyesGlassesJamjar
