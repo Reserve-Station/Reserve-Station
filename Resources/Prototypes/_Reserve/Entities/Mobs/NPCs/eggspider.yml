@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: EggMaintSpiderFertilized
+  parent: EggSpiderFertilized
+  components:
+  - type: TimedSpawner
+    prototypes:
+    - MobMaintSpiderling
+    intervalSeconds: 60
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 1
