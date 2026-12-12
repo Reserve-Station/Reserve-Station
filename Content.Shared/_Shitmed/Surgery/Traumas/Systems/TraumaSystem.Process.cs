@@ -21,6 +21,7 @@ using Robust.Shared.Utility;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.SecondSkin;
+using Content.Shared._Reserve.Medical; // Reserve edit: Изменения Слаймолюда
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 
@@ -824,6 +825,15 @@ public partial class TraumaSystem
         }
         else if (args.TraumaType == Dismemberment)
         {
+            // Reserve edit start: Изменения Слаймолюда
+            if (!_wound.IsWoundableRoot(target) && HasComp<SelfSealingStumpComponent>(targetChosen))
+            {
+                _wound.AmputateWoundable(targetChosen, target, target);
+                args.Handled = true;
+                return;
+            }
+            // Reserve edit end: Изменения Слаймолюда
+
             if (!_wound.IsWoundableRoot(target)
                 && _wound.TryInduceWound(targetChosen, "Blunt", 0f, out var woundInduced)) // We need this to add the trauma into.
             {

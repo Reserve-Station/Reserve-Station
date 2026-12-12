@@ -3,6 +3,7 @@
   parent: ClothingHandsButcherable
   id: ClothingHandsGlovesEnviroglovesBase
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Изменения Плазмолюда
   - type: Armor
     modifiers:
       coefficients:

@@ -73,6 +73,10 @@ public sealed partial class BloodstreamComponent : Component
     [DataField, AutoNetworkedField]
     public float MaxBleedAmount = 10.0f;
 
+    // Reserve edit: Изменения Плазмолюда
+    [DataField, AutoNetworkedField]
+    public bool CanBleed = true;
+
     /// <summary>
     /// What percentage of current blood is necessary to avoid dealing blood loss damage?
     /// </summary>

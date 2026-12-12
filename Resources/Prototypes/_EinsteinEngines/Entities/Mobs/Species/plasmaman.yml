@@ -74,6 +74,7 @@
     bloodlossThreshold: 0
     bleedReductionAmount: 0
     maxBleedAmount: 0
+    canBleed: false # Reserve edit: Изменения Плазмолюда
     bloodReferenceSolution:
       reagents:
       - ReagentId: Plasma

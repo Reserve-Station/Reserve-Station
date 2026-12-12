@@ -25,7 +25,8 @@ public sealed class TraumaBloodlossSystem : EntitySystem
 
     private void OnInduced(Entity<TraumaBloodlossComponent> ent, ref TraumaInducedEvent args)
     {
-        if (!TryGetBody(args.Trauma.Comp.HoldingWoundable, out var body))
+        if (!TryGetBody(args.Trauma.Comp.HoldingWoundable, out var body)
+            || TryComp<BloodstreamComponent>(body, out var bloodstream) && !bloodstream.CanBleed) // Reserve edit: Изменения Плазмолюда
             return;
 
         var bleed = EnsureComp<ConstantBleedComponent>(body);

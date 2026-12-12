@@ -4,6 +4,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Targeting.Events;
+using Content.Shared.Body.Components; // Reserve edit: Изменения Плазмолюда
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Humanoid;
@@ -11,6 +12,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Goobstation.Common.Medical;
+using Content.Shared._Reserve.Medical; // Reserve edit: Изменения Слаймолюда
 using Robust.Shared.Audio;
 using Robust.Shared.Random;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -61,7 +63,9 @@ public sealed partial class WoundSystem
             _audio.PlayPvs(woundableComp.WoundableDestroyedSound, body);
             UpdateWoundableAppearance(woundableEntity);
 
-            if (TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
+            // Reserve edit: Изменения Слаймолюда
+            if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity) &&
+                TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
             {
                 var traumaInflicter = EnsureComp<TraumaInflicterComponent>(woundInduced.Value.Owner);
 
@@ -156,7 +160,8 @@ public sealed partial class WoundSystem
 
         AmputateWoundableSafely(parentWoundableEntity, woundableEntity);
 
-        ApplyDismembermentBleeding(parentWoundableEntity);
+        if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity)) // Reserve edit: Изменения Слаймолюда
+            ApplyDismembermentBleeding(parentWoundableEntity);
 
         if (!_net.IsServer)
             return;
@@ -285,6 +290,14 @@ public sealed partial class WoundSystem
 
     private void ApplyWoundBleeding(EntityUid wound, float amount = 20f)
     {
+        // Reserve edit start: Изменения Плазмолюда
+        if (TryComp<WoundComponent>(wound, out var woundComp)
+            && TryComp<BodyPartComponent>(woundComp.HoldingWoundable, out var part)
+            && TryComp<BloodstreamComponent>(part.Body, out var bloodstream)
+            && !bloodstream.CanBleed)
+            return;
+        // Reserve edit end: Изменения Плазмолюда
+
         var bleedInflicter = EnsureComp<BleedInflicterComponent>(wound);
         bleedInflicter.BleedingAmountRaw += amount;
         bleedInflicter.Scaling = FixedPoint2.Max(bleedInflicter.Scaling, 1);

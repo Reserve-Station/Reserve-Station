@@ -83,6 +83,7 @@
   parent: UnsensoredClothingUniformBase
   id: UnsensoredClothingUniformEnvirosuitBase
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Изменения Плазмолюда
   - type: PressureProtection # Goob
     highPressureMultiplier: 0.6
     lowPressureMultiplier: 1000
