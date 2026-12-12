@@ -102,7 +102,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         if (Gui?.TargetWindow is not { } window)
             return;
 
-        window.UpdateWarps(msg.Players, msg.Places);  // Reserve edit - WWDP ghosts
+        window.UpdateWarps(msg.Warps);
         window.Populate();
     }
 
