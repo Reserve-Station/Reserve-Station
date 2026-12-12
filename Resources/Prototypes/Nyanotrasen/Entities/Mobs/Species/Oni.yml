@@ -7,7 +7,7 @@
   abstract: true
   components:
   - type: Speech
-    # speechSounds: Baritone Reserve edit
+    speechSounds: Baritone
     speechVerb: Oni
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:

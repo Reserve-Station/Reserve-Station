@@ -31,7 +31,7 @@
       amount: 5
   - type: LizardAccent
   - type: Speech
-    # speechSounds: Lizard Reserve edit
+    speechSounds: Lizard
     speechVerb: Reptilian
     allowedEmotes: ['Thump', 'Chirp'] # Goob
   - type: TypingIndicator

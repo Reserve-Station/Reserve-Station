@@ -181,11 +181,6 @@ public abstract partial class SharedMindSystem : EntitySystem
                 container.Mind = null;
                 dirty = true;
             }
-            if (container.LastMindStored == uid)
-            {
-                container.LastMindStored = null;
-                dirty = true;
-            }
             if (dirty)
                 Dirty(container_uid, container);
         }

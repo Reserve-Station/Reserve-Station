@@ -144,13 +144,13 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (_container.IsEntityOrParentInContainer(performer, xform: performerXform))
             return null;
 
-        // Reserve edit start
-        if (_container.IsEntityOrParentInContainer(target, xform: targetXform)
-            && type != StellarInteractionParticleType.InHand)
+        if (_container.IsEntityOrParentInContainer(target, xform: targetXform))
         {
-            return null;
+            if (type == StellarInteractionParticleType.Pull)
+                return null;
+
+            type = StellarInteractionParticleType.InHand;
         }
-        // Reserve edit end
 
         if (type == StellarInteractionParticleType.InHand && _inHandScale <= 0f)
             return null;

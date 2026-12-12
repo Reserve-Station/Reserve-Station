@@ -5,7 +5,7 @@ using Robust.Shared.Configuration;
 namespace Content.Shared.CCVar;
 
 /// <summary>
-/// Reserve chat moderation: chat sanitization, brainrot and grammar triggers, OOC protection.
+/// Reserve chat moderation: chat sanitization, OOC protection.
 /// </summary>
 public sealed partial class CCVars
 {
@@ -27,26 +27,9 @@ public sealed partial class CCVars
 
     #endregion
 
-    #region Brainrot and grammar triggers
-    // Client-side soft warnings before an IC message is sent (Prototypes/_Reserve/ChatTrigger).
-
-    /// <summary>
-    /// Warn about brainrot triggers (prototypes and admin-added database triggers) in IC chat.
-    /// </summary>
-    public static readonly CVarDef<bool> ChatBrainrotEnabled =
-        CVarDef.Create("chat.brainrot_enabled", true, CVar.SERVER | CVar.REPLICATED);
-
-    /// <summary>
-    /// Warn about grammar triggers in IC chat.
-    /// </summary>
-    public static readonly CVarDef<bool> ChatGrammarEnabled =
-        CVarDef.Create("chat.grammar_enabled", true, CVar.SERVER | CVar.REPLICATED);
-
-    #endregion
-
     #region OOC protection
     // Punishes banned words in OOC, LOOC and dead chat (Prototypes/_Reserve/ServerProtection/chat_protection.yml).
-    // Neither chat sanitization nor brainrot triggers check these channels.
+    // Chat sanitization does not check these channels.
 
     /// <summary>
     /// Block banned words in OOC, LOOC and dead chat.

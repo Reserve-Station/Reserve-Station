@@ -203,7 +203,7 @@ namespace Content.Client.Stylesheets
 
         // Reserve-Start
         // Department button colors
-        private static readonly Dictionary<string, Color> DepartmentColors = new()
+        public static readonly Dictionary<string, Color> DepartmentColors = new()
         {
             { "CentralCommand", Color.FromHex("#0c344d") },
             { "Command", Color.FromHex("#334E6D") },
@@ -219,43 +219,6 @@ namespace Content.Client.Stylesheets
             { "Antagonist", Color.FromHex("#7F4141") },
             { "Unknown", Color.FromHex("#969696") },
         };
-
-        // Legacy public properties for backward compatibility
-        public static readonly Color ButtonColorCentralCommand = DepartmentColors["CentralCommand"];
-        public static readonly Color ButtonColorCommand = DepartmentColors["Command"];
-        public static readonly Color ButtonColorSecurity = DepartmentColors["Security"];
-        public static readonly Color ButtonColorMedical = DepartmentColors["Medical"];
-        public static readonly Color ButtonColorEngineering = DepartmentColors["Engineering"];
-        public static readonly Color ButtonColorCargo = DepartmentColors["Cargo"];
-        public static readonly Color ButtonColorScience = DepartmentColors["Science"];
-        public static readonly Color ButtonColorSilicon = DepartmentColors["Silicon"];
-        public static readonly Color ButtonColorCivilian = DepartmentColors["Civilian"];
-        public static readonly Color ButtonColorJustice = DepartmentColors["Justice"];
-        public static readonly Color ButtonColorSpecific = DepartmentColors["Specific"];
-        public static readonly Color ButtonColorAntagonist = DepartmentColors["Antagonist"];
-        public static readonly Color ButtonColorUnknown = DepartmentColors["Unknown"];
-
-        /// <summary>
-        /// Creates style rules for department buttons dynamically to avoid code duplication.
-        /// Each department gets two rules: normal state and normal pseudo-class state.
-        /// </summary>
-        private static List<StyleRule> CreateDepartmentButtonStyles()
-        {
-            var styles = new List<StyleRule>();
-            foreach (var (departmentName, color) in DepartmentColors)
-            {
-                var className = $"ButtonColor{departmentName}Department";
-
-                // Normal state
-                styles.Add(Element<Button>().Class(className)
-                    .Prop(Control.StylePropertyModulateSelf, color));
-
-                // Normal pseudo-class state
-                styles.Add(Element<Button>().Class(className).Pseudo(ContainerButton.StylePseudoClassNormal)
-                    .Prop(Control.StylePropertyModulateSelf, color));
-            }
-            return styles;
-        }
         // Reserve-End
 
         public override Stylesheet Stylesheet { get; }
@@ -1790,10 +1753,6 @@ namespace Content.Client.Stylesheets
                     .Class(StyleClassInset)
                     .Prop(PanelContainer.StylePropertyPanel, insetBack),
             }).ToList();
-
-            // Reserve-Start - Add department button styles
-            rules.AddRange(CreateDepartmentButtonStyles());
-            // Reserve-End
 
             Stylesheet = new Stylesheet(rules);
         }

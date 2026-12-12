@@ -2,8 +2,6 @@
 
 using Content.Client.Administration.Managers;
 using Content.Client.Audio;
-using Content.Shared._White.Bark;
-using Content.Shared._White.CCVar;
 using Content.Shared.CCVar;
 using Content.Goobstation.Common.CCVar; // Goob Station - Barks, Voice chat
 using Robust.Client.Audio;
@@ -33,15 +31,6 @@ public sealed partial class AudioTab : Control
             SliderVolumeMaster,
             scale: ContentAudioSystem.MasterVolumeMultiplier);
         masterVolume.ImmediateValueChanged += OnMasterVolumeSliderChanged;
-
-        /* Reserve - use the other barks
-        // Goob Station - Barks-start
-        Control.AddOptionPercentSlider(
-            GoobCVars.BarksVolume,
-            SliderVolumeBarks,
-            scale: ContentAudioSystem.BarksMultiplier);
-        // Goob Station - Barks-end
-        */
 
         Control.AddOptionPercentSlider(
             CVars.MidiVolume,
@@ -80,17 +69,12 @@ public sealed partial class AudioTab : Control
             SliderVolumeVoiceChat,
             0, 2); // Goobstation - Voice chat
 
-        // Reserve Station: WWDP port, Bark settings
+        // Goob Station - Barks-start
         Control.AddOptionPercentSlider(
-            WhiteCVars.BarkVolume,
-            SliderVolumeBark,
-            scale: ContentAudioSystem.BarkMultiplier);
-
-        Control.AddOptionSlider(
-            WhiteCVars.BarkLimit,
-            SliderLimitBark,
-            0,
-            128);
+            GoobCVars.BarksVolume,
+            SliderVolumeBarks,
+            scale: ContentAudioSystem.BarksMultiplier);
+        // Goob Station - Barks-end
 
         // Goobstation - Highlight Chat Ping/Audio!
         Control.AddOptionPercentSlider(
@@ -110,15 +94,6 @@ public sealed partial class AudioTab : Control
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.AdminSoundsEnabled, AdminSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.BwoinkSoundEnabled, BwoinkSoundCheckBox);
-
-        // Reserve Station: WWDP port, Voice type dropdown
-        Control.AddOptionDropDown(
-            WhiteCVars.VoiceType,
-            DropDownVoiceType,
-            [
-                new (CharacterVoiceType.None, Loc.GetString("char-voice-none")),
-                new (CharacterVoiceType.Bark, Loc.GetString("char-voice-bark")),
-            ]);
 
         // VDS start
         var acousticEnable = Control.AddOptionCheckBox(VCCVars.AcousticEnable, AcousticEnableCheckBox);

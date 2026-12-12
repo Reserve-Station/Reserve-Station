@@ -1246,8 +1246,8 @@
     - type: Item
       heldPrefix: plushieaya
       sprite: _Goobstation/Objects/Fun/toys.rsi
-    # - type: SpeechSynthesis # Commented - Reserve
-    #   voice: Harpy
+    - type: SpeechSynthesis # Corvax-Frontier-Barks
+      voice: Harpy
 
 - type: entity
   parent: PlushieLizard
@@ -1288,8 +1288,8 @@
     - type: Item
       heldPrefix: plushienyxoma
       sprite: _Goobstation/Objects/Fun/toys.rsi
-    # - type: SpeechSynthesis # Commented - Reserve
-    #   voice: Lizard
+    - type: SpeechSynthesis # Corvax-Frontier-Barks
+      voice: Lizard
 
 - type: entity
   parent: PlushieLizard

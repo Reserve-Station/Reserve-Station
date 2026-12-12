@@ -11,8 +11,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
-using Content.Shared._White.CustomGhostSystem;
-using Content.Shared._White.Bark;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
@@ -27,6 +25,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Goobstation.Common.Barks;
 
 namespace Content.Server.Database
 {
@@ -76,9 +75,7 @@ namespace Content.Server.Database
             foreach (var favorite in prefs.ConstructionFavorites)
                 constructionFavorites.Add(new ProtoId<ConstructionPrototype>(favorite));
 
-            var ghostProto = new ProtoId<CustomGhostPrototype>(prefs.GhostId ?? "");
-
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), ghostProto, constructionFavorites);
+            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites);
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -158,7 +155,6 @@ namespace Content.Server.Database
                 UserId = userId.UserId,
                 SelectedCharacterSlot = 0,
                 AdminOOCColor = Color.Red.ToHex(),
-                GhostId = "", // WWDP EDIT
                 ConstructionFavorites = [],
             };
 
@@ -168,7 +164,7 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
 
-            return new PlayerPreferences(new[] { new KeyValuePair<int, ICharacterProfile>(0, defaultProfile) }, 0, Color.FromHex(prefs.AdminOOCColor), new ProtoId<CustomGhostPrototype>(""), []);
+            return new PlayerPreferences(new[] { new KeyValuePair<int, ICharacterProfile>(0, defaultProfile) }, 0, Color.FromHex(prefs.AdminOOCColor), []);
         }
 
         public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
@@ -193,20 +189,6 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
 
         }
-
-        // WWDP EDIT START
-        public async Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto)
-        {
-            await using var db = await GetDb();
-            var prefs = await db.DbContext
-                .Preference
-                .Include(p => p.Profiles)
-                .SingleAsync(p => p.UserId == userId.UserId);
-            prefs.GhostId = proto.Id;
-
-            await db.DbContext.SaveChangesAsync();
-        }
-        // WWDP EDIT END
 
         public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
         {
@@ -292,7 +274,7 @@ namespace Content.Server.Database
                 loadouts[role.RoleName] = loadout;
             }
 
-            // var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks // Reserve - use other barks
+            ProtoId<BarkPrototype> barkVoice = string.IsNullOrEmpty(profile.BarkVoice) ? SharedHumanoidAppearanceSystem.DefaultBarkVoice : profile.BarkVoice;
 
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
@@ -320,14 +302,7 @@ namespace Content.Server.Database
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts,
-                profile.BarkVoice,
-                new BarkPercentageApplyData()
-                {
-                    Pause = profile.BarkPause,
-                    Pitch = profile.BarkPitch,
-                    PitchVariance = profile.BarkPitchVariance,
-                    Volume = profile.BarkVolume,
-                }
+                barkVoice
             );
         }
 
@@ -349,11 +324,6 @@ namespace Content.Server.Database
             profile.Width = humanoid.Width; // Goobstation: port EE height/width sliders
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
-            profile.BarkVoice = humanoid.BarkVoice;
-            profile.BarkPause = humanoid.BarkSettings.Pause;
-            profile.BarkPitch = humanoid.BarkSettings.Pitch;
-            profile.BarkPitchVariance = humanoid.BarkSettings.PitchVariance;
-            profile.BarkVolume = humanoid.BarkSettings.Volume;
             profile.Gender = humanoid.Gender.ToString();
             profile.HairName = appearance.HairStyleId;
             profile.HairColor = appearance.HairColor.ToHex();
@@ -365,6 +335,7 @@ namespace Content.Server.Database
             profile.Markings = markings;
             profile.Slot = slot;
             profile.PreferenceUnavailable = (DbPreferenceUnavailableMode) humanoid.PreferenceUnavailable;
+            profile.BarkVoice = string.IsNullOrEmpty(humanoid.BarkVoice) ? SharedHumanoidAppearanceSystem.DefaultBarkVoice : humanoid.BarkVoice;
 
             profile.Jobs.Clear();
             profile.Jobs.AddRange(
@@ -427,11 +398,6 @@ namespace Content.Server.Database
 
                 profile.Loadouts.Add(dz);
             }
-
-            profile.BarkPause = humanoid.BarkSettings.Pause;
-            profile.BarkPitch = humanoid.BarkSettings.Pitch;
-            profile.BarkPitchVariance = humanoid.BarkSettings.PitchVariance;
-            profile.BarkVolume = humanoid.BarkSettings.Volume;
 
             return profile;
         }
@@ -2463,42 +2429,6 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             OnNotificationReceived?.Invoke(notification);
         }
-
-        // Reserve edit start: Brainrot Triggers
-        #region Brainrot Triggers
-
-        public async Task<List<string>> GetBrainrotTriggersAsync(CancellationToken cancel = default)
-        {
-            await using var db = await GetDb(cancel);
-            return await db.DbContext.BrainrotTriggers
-                .Select(t => t.Trigger)
-                .ToListAsync(cancel);
-        }
-
-        public async Task AddBrainrotTriggerAsync(string trigger, CancellationToken cancel = default)
-        {
-            await using var db = await GetDb(cancel);
-            var exists = await db.DbContext.BrainrotTriggers.AnyAsync(t => t.Trigger == trigger, cancel);
-            if (exists)
-                return;
-
-            db.DbContext.BrainrotTriggers.Add(new BrainrotTrigger { Trigger = trigger });
-            await db.DbContext.SaveChangesAsync(cancel);
-        }
-
-        public async Task RemoveBrainrotTriggerAsync(string trigger, CancellationToken cancel = default)
-        {
-            await using var db = await GetDb(cancel);
-            var entry = await db.DbContext.BrainrotTriggers.FirstOrDefaultAsync(t => t.Trigger == trigger, cancel);
-            if (entry != null)
-            {
-                db.DbContext.BrainrotTriggers.Remove(entry);
-                await db.DbContext.SaveChangesAsync(cancel);
-            }
-        }
-
-        #endregion
-        // Reserve edit end: Brainrot Triggers
 
         public virtual void Shutdown()
         {

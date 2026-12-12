@@ -955,7 +955,6 @@ marking-HydrakinTribalLeftLeg-hydrakin_leg_tribal_L = Левая племенн�
 
 marking-HydrakinTribalRightLeg-hydrakin_leg_tribal_R = Правая племенная нога
 
-marking-ElfEars-elf_ears = Уши (эльфийские)
 
 marking-WingsRobotic-robotic_base = Основа
 marking-WingsRobotic-robotic_light = Подсветка

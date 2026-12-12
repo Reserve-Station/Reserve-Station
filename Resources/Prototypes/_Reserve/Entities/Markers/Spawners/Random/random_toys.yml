@@ -69,8 +69,6 @@
     - id: BackgammonBoard
     - id: ParchisBoard
     - id: CheckerBoard
-    - id: BoxPlaysetEvacPod
-      weight: 1.2
     - id: CardBoxBase
       weight: 0.7
     - id: CardBoxBlack
@@ -168,7 +166,6 @@
         state: black_box
   - type: RandomSpawner
     prototypes:
-      - BoxPlaysetEvacPod
       - CardBoxBase
       - CardBoxBlack
       - CardBoxNanotrasen
@@ -200,7 +197,6 @@
       - BackgammonBoard
       - ParchisBoard
       - CheckerBoard
-      - BoxPlaysetEvacPod
       - CardBoxBase
       - CardBoxBlack
       - CardBoxNanotrasen
