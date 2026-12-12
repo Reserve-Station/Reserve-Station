@@ -10,6 +10,9 @@ public sealed partial class ChatProtectionListPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>
+    /// Case-insensitive regexes, matched anywhere in the message.
+    /// </summary>
     [DataField(required: true)]
-    public List<string> Words { get; private set; } = new();
+    public List<string> Patterns { get; private set; } = new();
 }
