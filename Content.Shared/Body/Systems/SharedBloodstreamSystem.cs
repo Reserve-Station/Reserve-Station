@@ -143,7 +143,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 var totalPartBleeds = FixedPoint2.Zero; // Goobstation
                 foreach (var (wound, _) in _wound.GetWoundableWounds(bodyPart))
                 {
-                    if (!TryComp<BleedInflicterComponent>(wound, out var bleeds))
+                    if (!bloodstream.CanBleed || !TryComp<BleedInflicterComponent>(wound, out var bleeds)) // Reserve edit: Изменения Плазмолюда
                         continue;
 
                     total += bleeds.BleedingAmount;
@@ -260,7 +260,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         // The incoming state from the server raises a DamageChangedEvent as well.
         // But the changes to the bloodstream have also been dirtied,
         // so we prevent applying them twice.
-        if (_timing.ApplyingState)
+        if (_timing.ApplyingState || !ent.Comp.CanBleed) // Reserve edit: Изменения Плазмолюда
             return;
 
         if (args.DamageDelta is null || !args.DamageIncreased)
@@ -525,7 +525,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     {
         // Removes blood from the bloodstream based on bleed amount (bleed rate)
         // as well as stop their bleeding to a certain extent.
-        if (entity.Comp.BleedAmount <= 0)
+        if (!entity.Comp.CanBleed || entity.Comp.BleedAmount <= 0) // Reserve edit: Изменения Плазмолюда
             return;
 
         var ev = new BleedModifierEvent(entity.Comp.BleedAmount, entity.Comp.BleedReductionAmount);
@@ -544,6 +544,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     public bool TryBleedOut(Entity<BloodstreamComponent?> ent, FixedPoint2 amount)
     {
         if (!Resolve(ent, ref ent.Comp, logMissing: false)
+            || !ent.Comp.CanBleed // Reserve edit: Изменения Плазмолюда
             || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution)
             || amount <= 0)
         {
@@ -590,7 +591,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// </summary>
     public bool TryModifyBleedAmount(Entity<BloodstreamComponent?> ent, float amount)
     {
-        if (!Resolve(ent, ref ent.Comp, logMissing: false))
+        if (!Resolve(ent, ref ent.Comp, logMissing: false) || !ent.Comp.CanBleed) // Reserve edit: Изменения Плазмолюда
             return false;
 
         // Goobstation start

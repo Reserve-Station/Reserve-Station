@@ -39,10 +39,10 @@
     <GuideEntityEmbed Entity="StasisBed" />
   </Box>
 
-  - Before performing surgery on a Plasmaman, their envirosuit needs to be unequipped first, which is disastrous in an oxygenated environment.
-
-  - To get around this, the Plasmaman can be buckled to a [bold]stasis bed[/bold] before removing their envirosuit
-  to prevent them from self-igniting throughout the surgical procedure.
+  <!-- Reserve edit start: Изменения Плазмолюда -->
+  - Surgery can be performed through envirosuits, envirogloves and envirohelms without removing them. Ordinary armor still blocks surgical access.
+  - If protective clothing needs to be removed, a [bold]stasis bed[/bold] prevents self-ignition.
+  <!-- Reserve edit end: Изменения Плазмолюда -->
 
   <Box HorizontalAlignment="Stretch">
     - Their envirosuit helmets prevents them from eating pills, but their envirosuits allow chemicals to be injected through them.

@@ -4,6 +4,7 @@
   id: ClothingHeadEnvirohelmBase
   name: base envirosuit helmet
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Изменения Плазмолюда
   - type: Sprite
     layers:
     - state: icon

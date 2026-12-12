@@ -26,6 +26,11 @@
         sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: Damageable # Shitmed 
     damageModifierSet: Plasmaman
+  # Reserve edit start: Изменения Плазмолюда
+  - type: Woundable
+    canBleed: false
+  - type: SelfSealingStump
+  # Reserve edit end: Изменения Плазмолюда
 
 - type: entity
   id: ChestPlasmaman

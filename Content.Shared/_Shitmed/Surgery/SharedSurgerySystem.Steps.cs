@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Surgery;
+using Content.Shared._Reserve.Medical; // Reserve edit: Изменения Плазмолюда
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -145,8 +146,10 @@ public abstract partial class SharedSurgerySystem
         {
             while (containerSlotEnumerator.MoveNext(out var containerSlot))
             {
-                if (!containerSlot.ContainedEntity.HasValue)
+                // Reserve edit start: Изменения Плазмолюда
+                if (containerSlot.ContainedEntity is not { } clothing || HasComp<SurgeryAccessibleClothingComponent>(clothing))
                     continue;
+                // Reserve edit end: Изменения Плазмолюда
 
                 args.Invalid = StepInvalidReason.Armor;
                 args.Popup = Loc.GetString("surgery-ui-window-steps-error-armor");
