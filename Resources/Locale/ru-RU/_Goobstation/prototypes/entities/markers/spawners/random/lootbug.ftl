@@ -1,3 +1,3 @@
-ent-SpawnLootLootbug = спавнер лут { ent-MobLootbug }
+ent-SpawnLootLootbug = спавнер - добыча
     .desc = { ent-MarkerBase.desc }
-    .suffix = { ent-MobLootbug.suffix }
+    .suffix = Лутбаг

@@ -301,3 +301,184 @@
     prototypes:
     - MobBrullbar
     chance: 0.05
+
+# Space mobs
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTick
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Xenos/spacetick.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTick
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpRainbow
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/space.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCarpRainbow
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpDungeon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/space.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCarpDungeon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpDragon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/space.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCarpDragon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpSalvage
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/space.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCarpSalvage
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSharkDragon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/sharkminnow.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSharkDragon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSharkSalvage
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/sharkminnow.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSharkSalvage
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Mobs/Aliens/Carps/space.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: MobCarp
+      - id: MobCarpMagic
+        weight: 0.35
+      - id: MobCarpHolo
+        weight: 0.35
+      - id: MobCarpRainbow
+        weight: 0.15
+      - id: MobShark
+        weight: 0.05
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpGoldfish
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _EinsteinEngines/Mobs/Aliens/Carps/goldfish.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCarpGoldfish
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSnail
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: snail
+      sprite: Mobs/Animals/snail.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSnail
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSnailSpeed
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: spacesnail
+      sprite: Mobs/Animals/snail.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSnailSpeed
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSnailMoth
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: snoth
+      sprite: Mobs/Animals/snail.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSnailMoth
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobDragonDungeon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Aliens/Carps/dragon.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobDragonDungeon

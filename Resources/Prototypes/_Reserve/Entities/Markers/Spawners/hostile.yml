@@ -1,0 +1,707 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Behonkers
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBehonkerElectrical
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBehonkerPyro # Upstream IDs are swapped: this one is electric
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBehonkerPyro
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBehonkerElectrical # Upstream IDs are swapped: this one is pyroclastic
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBehonkerGrav
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBehonkerGrav
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBehonkerIce
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBehonkerIce
+
+# endregion Behonkers
+
+# region Nukie animals
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieMouse
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiemouse.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieMouse
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiespider.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieCarp
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiecarp.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieCarp
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieBehonker
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Trauma/Mobs/Monsters/Demons/syndie_behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieBehonker
+
+# endregion Nukie animals
+
+# region Drawn monsters
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobStickman
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: stickman
+      sprite: _Goobstation/Wizard/Mobs/stickman.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobStickman
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobLion
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: lion
+      sprite: _Goobstation/Wraith/Mobs/lion.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLion
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobDrawnMonsterRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: stickman
+      sprite: _Goobstation/Wizard/Mobs/stickman.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobBearGoon
+    - MobLion
+    - MobStickman
+
+# endregion Drawn monsters
+
+# region Wraith monsters
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGoon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: skeletonGoon
+      sprite: _Goobstation/Wraith/Mobs/skeleton.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGoon
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGoonLesser
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: skeletonGoon
+      sprite: _Goobstation/Wraith/Mobs/skeleton.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGoonLesser
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCrunched
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: crunched
+      sprite: _Goobstation/Wraith/Mobs/humanoid.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCrunched
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobShade
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: shade
+      sprite: _Goobstation/Wraith/Mobs/humanoid.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobShade
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobMonstrosityHead
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: crawler
+      sprite: _Goobstation/Wraith/Mobs/monstrosity.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobMonstrosityHead
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobMonstrosityBody
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: monstrosity
+      sprite: _Goobstation/Wraith/Mobs/monstrosity.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobMonstrosityBody
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientRepairBot
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_repairbot
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientRepairBot
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientGuardBot
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_guardbot
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientGuardBot
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientRobot1
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_robot
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientRobot1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientRobot2
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_robot2
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientRobot2
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientRobot3
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_robot3
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientRobot3
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAncientLegs
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ancient_legs
+      sprite: _Goobstation/Wraith/Mobs/ancient.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAncientLegs
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobRotHulk
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: rot_hulk
+      sprite: _Goobstation/Wraith/Mobs/rothulk.rsi
+      color: "#00FF00"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobRotHulk
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobRotHulkBuff
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: rot_hulkbuff
+      sprite: _Goobstation/Wraith/Mobs/rothulk.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobRotHulkBuff
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobVoidHound
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: voidHound
+      sprite: _Goobstation/Wraith/Mobs/void.rsi
+      color: purple
+  - type: ConditionalSpawner
+    prototypes:
+    - MobVoidHound
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobVoidSpiker
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: spiker
+      sprite: _Goobstation/Wraith/Mobs/void.rsi
+      color: purple
+  - type: ConditionalSpawner
+    prototypes:
+    - MobVoidSpiker
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonCommander
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: skeleton_commander
+      sprite: _Goobstation/Wraith/Mobs/skeletoncommander.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCommander
+
+# endregion Wraith monsters
+
+# region Clowns
+
+# The stronger the clown, the rarer it is.
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobClownRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: clown
+      sprite: Mobs/Animals/clownspider.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - !type:GroupSelector
+        weight: 0.4
+        children:
+        - id: MobClownGoblin
+        - id: MobHonkBot
+          weight: 0.3
+      - id: MobClownSpider
+        weight: 1.2
+      - !type:GroupSelector
+        weight: 0.2
+        children:
+        - id: MobBehonkerElectrical
+        - id: MobBehonkerPyro
+        - id: MobBehonkerGrav
+        - id: MobBehonkerIce
+      - id: BaseMobGlutton
+        weight: 0.08
+
+# endregion Clowns
+
+# region Argocytes
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteSlurva
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: slurva
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteSlurva
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteBarrier
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: barrier
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteBarrier
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteSkitter
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: skitter
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteSkitter
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteSwiper
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: swiper
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteSwiper
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteMolder
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: molder
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteMolder
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocytePouncer
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: pouncer
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocytePouncer
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteGlider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: glider
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteGlider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteHarvester
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: harvester
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteHarvester
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteCrawler
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: crawler
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteCrawler
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteEnforcer
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: enforcer
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteEnforcer
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteFounder
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: founder
+      sprite: Mobs/Aliens/Argocyte/argocyte_large.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteFounder
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteLeviathing
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: leviathing
+      sprite: Mobs/Aliens/Argocyte/argocyte_large.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArgocyteLeviathing
+
+# The stronger the argocyte, the rarer it is. The leviathing is a boss and is left out.
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArgocyteRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: skitter
+      sprite: Mobs/Aliens/Argocyte/argocyte_common.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: MobArgocyteSlurva
+      - id: MobArgocyteBarrier
+      - id: MobArgocyteSkitter
+      - id: MobArgocyteSwiper
+        weight: 0.5
+      - id: MobArgocyteMolder
+        weight: 0.5
+      - id: MobArgocytePouncer
+        weight: 0.5
+      - id: MobArgocyteGlider
+        weight: 0.5
+      - id: MobArgocyteHarvester
+        weight: 0.2
+      - id: MobArgocyteCrawler
+        weight: 0.2
+      - id: MobArgocyteEnforcer
+        weight: 0.08
+      - id: MobArgocyteFounder
+        weight: 0.02
+
+# endregion Argocytes
+
+# region Killer vegetables
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTomatoKiller
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/tomatokiller.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTomatoKiller
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobKillerVegetableRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/tomatokiller.rsi
+  - type: EntityTableSpawner
+    table: !type:GroupSelector
+      children:
+      - id: MobTomatoKiller
+      - id: MobTomatoKillerMutant
+        weight: 0.5
+      - id: MobPumpkinKiller
+        weight: 0.5
+      - id: MobPumpkinKillerSurreal
+        weight: 0.05
+      - id: MobPumpkinKillerMutant
+        weight: 0.1
+
+# endregion Killer vegetables
+
+# region Halloween monsters
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobLaserRaptor
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: laser_raptor
+      sprite: Mobs/Aliens/laser_raptor.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobLaserRaptor
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobMimic
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: normal
+      sprite: Structures/Machines/VendingMachines/cola.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobMimic
+
+# endregion Halloween monsters
+
+# region Lavaland
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBrimdemon
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: brimdemon
+      sprite: _Lavaland/Mobs/lavaland_monsters.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - LavalandMobBrimdemon
+
+# endregion Lavaland

@@ -3,13 +3,15 @@ ent-MobCreature = существо
     .suffix = Хэллоуин, Злой, AI
 ent-MobCreatureWizard = Симмонс
     .desc = Он голоден.
-    .suffix = Питомец волшебника, AI
-ent-SpawnMobCreature = спавнер существа
+    .suffix = Питомец волшебника, Существо, AI
+
+ent-SpawnMobCreature = спавнер - { ent-MobCreature }
     .desc = { ent-MarkerBase.desc }
     .suffix = Хэллоуин, Злой
 ent-SpawnMobCreatureWizard = спавнер - { ent-MobCreatureWizard }
     .desc = { ent-SpawnMobCreature.desc }
-    .suffix = Симмонс, Питомец волшебника
+    .suffix = Питомец волшебника, Существо
+
 ent-MobStickman = злой нарисованный человечек
     .desc = Существо из царства с двумя измерениями. По крайней мере, оно старается держаться лицом к вам.
     .suffix = Хэллоуин, Злой, AI
