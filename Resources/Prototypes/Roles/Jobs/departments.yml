@@ -176,13 +176,3 @@
   # - Psychologist
   primary: false
   editorHidden: true
-
-- type: department
-  id: Unknown
-  name: department-Unknown
-  description: department-Unknown-description
-  color: "#969696"
-  weight: 0
-  roles: []
-  primary: false
-  editorHidden: true
