@@ -96,9 +96,6 @@ ent-SpawnCMMobXenoRogueKingSentient = спавнер - { ent-CMMobXenoRogueKingS
     .desc = { ent-MarkerBase.desc }
     .suffix = Роль призрака
 
-ent-SpawnMobHierophant = спавнер - { ent-MobHierophant }
-    .desc = { ent-MarkerBase.desc }
-
 ent-SpawnPointShaftMiner = { ent-SpawnPointJobBase }
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = Шахтёр
