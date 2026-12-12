@@ -23,7 +23,6 @@ discord-profile-playtime-job = - { $job }: { $time }
 discord-profile-playtime-other = **Прочее**
 discord-profile-no-playtime = Время игры не записано.
 discord-profile-personal = Персональное
-discord-profile-ghost = Призрак: { $name }
 discord-profile-items = Предметы: { $items }
 discord-profile-achievements = Достижения
 discord-profile-achievements-count = Получено: **{ $unlocked }** из { $total }
