@@ -54,6 +54,7 @@
     proto: slime
   - type: Jiggle # Goobstation
   - type: SlimeRegrowth # Goobstation
+    parts: [ Arm, Hand, Leg, Foot, Head ] # Reserve edit: Изменения Слаймолюда
     damage:
       types:
         Blunt: 35

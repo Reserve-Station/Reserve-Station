@@ -114,7 +114,8 @@ public partial class ConsciousnessSystem
             || !TryComp<ConsciousnessComponent>(args.Part.Comp.Body, out var consciousness))
             return;
 
-        if (consciousness.RequiredConsciousnessParts.TryGetValue(component.Identifier, out var value) && value.Item1 != null && value.Item1 != uid)
+        // Reserve edit: Изменения Слаймолюда - Замена утраченной части тела не является дублированием.
+        if (consciousness.RequiredConsciousnessParts.TryGetValue(component.Identifier, out var value) && value.Item1 != null && value.Item1 != uid && !value.Item3)
             Log.Warning($"ConsciousnessRequirementPart with duplicate Identifier {component.Identifier}:{uid} added to a body:" +
                         $" {args.Part.Comp.Body} this will result in unexpected behaviour!");
 
