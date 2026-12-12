@@ -11,6 +11,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Goobstation.Common.Medical;
+using Content.Shared._Reserve.Medical; // Reserve edit: Изменения Слаймолюда
 using Robust.Shared.Audio;
 using Robust.Shared.Random;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -61,7 +62,9 @@ public sealed partial class WoundSystem
             _audio.PlayPvs(woundableComp.WoundableDestroyedSound, body);
             UpdateWoundableAppearance(woundableEntity);
 
-            if (TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
+            // Reserve edit: Изменения Слаймолюда
+            if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity) &&
+                TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
             {
                 var traumaInflicter = EnsureComp<TraumaInflicterComponent>(woundInduced.Value.Owner);
 
@@ -156,7 +159,8 @@ public sealed partial class WoundSystem
 
         AmputateWoundableSafely(parentWoundableEntity, woundableEntity);
 
-        ApplyDismembermentBleeding(parentWoundableEntity);
+        if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity)) // Reserve edit: Изменения Слаймолюда
+            ApplyDismembermentBleeding(parentWoundableEntity);
 
         if (!_net.IsServer)
             return;
