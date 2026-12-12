@@ -1,3 +1,6 @@
+ent-SpawnerChristmasLightsRandom = спавнер рождественских гирлянд
+    .desc = { ent-MarkerBase.desc }
+    .suffix = Случайные
 ent-SpawnerChristmasLightsWhite = спавнер рождественских гирлянд
     .desc = { ent-MarkerBase.desc }
     .suffix = Белые
