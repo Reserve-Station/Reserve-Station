@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
-using Content.Shared._Reserve.ChatTrigger;
+using System.Text.RegularExpressions;
 using Content.Shared._Reserve.ServerProtection.Chat;
 using Content.Shared.Administration.Managers;
 using Content.Shared.CCVar;
@@ -14,8 +14,7 @@ namespace Content.Server._Reserve.ServerProtection.Chat;
 /// <summary>
 /// Punishes players for banned words in OOC, LOOC and dead chat
 /// (see <c>Prototypes/_Reserve/ServerProtection/chat_protection.yml</c>).
-/// IC is not checked here: chat sanitization and the brainrot triggers cover it.
-/// Words use the brainrot trigger syntax: plain whole words, <c>[a; b]</c> variants or <c>regex:</c> patterns.
+/// IC is not checked here: chat sanitization covers it.
 /// </summary>
 public sealed class ChatProtectionSystem : EntitySystem
 {
@@ -27,7 +26,9 @@ public sealed class ChatProtectionSystem : EntitySystem
     private const string Channel = "OOC";
     private static readonly ProtoId<ChatProtectionListPrototype> WordList = "OOC_BannedWords";
 
-    private readonly List<string> _words = new();
+    private static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(250);
+
+    private readonly List<Regex> _patterns = new();
     private bool _cached;
 
     private bool _enabled;
@@ -60,22 +61,27 @@ public sealed class ChatProtectionSystem : EntitySystem
         if (_cached)
             return;
 
-        _words.Clear();
+        _patterns.Clear();
         _cached = true;
 
         if (!_proto.TryIndex(WordList, out var list))
             return;
 
-        foreach (var word in list.Words)
+        foreach (var pattern in list.Patterns)
         {
-            foreach (var variant in ChatTriggerHelper.ParseTriggerVariants(word))
+            try
             {
-                ChatTriggerHelper.Precompile(variant);
-                _words.Add(variant);
+                _patterns.Add(new Regex(pattern,
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
+                    RegexTimeout));
+            }
+            catch (ArgumentException e)
+            {
+                Log.Error($"Invalid OOC banned word pattern '{pattern}': {e.Message}");
             }
         }
 
-        Log.Info($"Cached {_words.Count} OOC banned word variants.");
+        Log.Info($"Cached {_patterns.Count} OOC banned word patterns.");
     }
 
     /// <summary>
@@ -98,10 +104,21 @@ public sealed class ChatProtectionSystem : EntitySystem
 
     private bool TryFindWord(string message, [NotNullWhen(true)] out string? found)
     {
-        foreach (var variant in _words)
+        foreach (var regex in _patterns)
         {
-            if (ChatTriggerHelper.MatchesTrigger(message, variant, out found))
+            try
+            {
+                var match = regex.Match(message);
+                if (!match.Success)
+                    continue;
+
+                found = match.Value.Trim();
                 return true;
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                Log.Warning($"OOC banned word pattern '{regex}' timed out");
+            }
         }
 
         found = null;
