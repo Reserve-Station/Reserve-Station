@@ -175,6 +175,32 @@
     chance: 0.8
     offset: 0.0
 
+- type: entityTable
+  id: AllGlowsticksTable
+  table: !type:GroupSelector
+    children:
+    - id: GlowstickRed
+    - id: GlowstickPurple
+    - id: GlowstickYellow
+    - id: GlowstickBlue
+    - id: GlowstickGreen
+
+- type: entityTable
+  id: RandomD6DiceTable
+  table: !type:GroupSelector
+    children:
+    - id: d6Dice
+    - id: d6DiceLeatherboundCrimson
+    - id: d6DiceLeatherboundOrange
+    - id: d6DiceCarpskinNavy
+    - id: d6DiceCarpskinPink
+    - id: d6DiceBloodRed
+    - id: d6DiceBlack
+    - id: d6DiceGold
+      weight: 0.1
+    - id: d6DiceRainbow
+      weight: 0.05
+
 # endregion Tables
 
 # region Objects

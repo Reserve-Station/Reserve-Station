@@ -34,6 +34,7 @@ ent-CrateNPCParrot = { ent-CrateLivestock } попугаев
     .desc = Ящик, содержащий трёх попугаев.
 ent-CrateNPCPenguin = { ent-CrateLivestock } пингвинов
     .desc = Ящик, содержащий двух пингвинов.
+    .suffix = Зима
 ent-CrateNPCPig = { ent-CrateLivestock } со свиньёй
     .desc = Ящик, содержащий одну свинью.
 ent-CrateNPCSnake = { ent-CrateLivestock } змей

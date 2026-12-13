@@ -6,6 +6,7 @@ ent-FelinidCube = кубик феленида
     .desc = { ent-MonkeyCube.desc }
 ent-GingerbreadCube = кубик пряника
     .desc = { ent-MonkeyCube.desc }
+    .suffix = Рождество
 ent-MothCube = кубик ниана
     .desc = { ent-MonkeyCube.desc }
 ent-DwarfCube = кубик дварфа

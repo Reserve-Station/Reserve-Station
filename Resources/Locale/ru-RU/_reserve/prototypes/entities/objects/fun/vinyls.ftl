@@ -63,6 +63,7 @@ ent-VinylDiskFlowerDuet = { ent-BaseVinylDisk } "Цветочный дуэт"
     .desc = { ent-BaseVinylDisk.desc }
 ent-VinylDiskWinterVivaldi = { ent-BaseVinylDisk } "Зимний Вивальди"
     .desc = { ent-BaseVinylDisk.desc }
+    .suffix = Зима
 ent-VinylDiskBachCello = { ent-BaseVinylDisk } "Бах виолончель"
     .desc = { ent-BaseVinylDisk.desc }
 ent-VinylDiskGetThatAntag = { ent-BaseVinylDisk } "Достань того антага!"

@@ -123,3 +123,8 @@ gs-balanceui-remark-token-midtier-antag = Куплен мидтир антаг-�
 gs-balanceui-remark-token-lowtier-antag = Куплен лоутир антаг-токен. { -remark-hint }
 gs-balanceui-remark-token-admin-abuse = Куплен токен админ-абуза. { -remark-hint }
 gs-balanceui-remark-token-ghost = Куплен токен гост-роли. { -remark-hint }
+
+gs-balanceui-shop-token-present = Токен на подарок
+gs-balanceui-shop-buy-token-present = Купить токен на подарок — { $price } { -coins(count: $price) }
+gs-balanceui-shop-buy-token-present-desc = Администратор выдаст вам подарок. Продаётся только в праздники, но использовать можно когда угодно.
+gs-balanceui-remark-token-present = Куплен токен на подарок (PresentRandom). { -remark-hint }

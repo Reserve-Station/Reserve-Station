@@ -207,7 +207,7 @@ namespace Content.IntegrationTests.Tests
               "Serpentcrest",
 			  "Shoukou",
               "Submarine",
-             // "Snowball", // fuck off not in pool
+              "Snowball", // Reserve edit: Christmas on Reserve - in pool, FestiveSeason only
         };
         // Goobstation edit end
 
