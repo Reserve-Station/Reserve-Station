@@ -11,8 +11,6 @@
   - type: InteQLanguage
   - type: AutoImplant
     implants: [ DeathRattleImplantInteQ ]
-  - type: GlobalAntagonist
-    antagonistPrototype: globalAntagonistInteQ
 
 - type: entity
   parent: MobHumanInteQSizoBase

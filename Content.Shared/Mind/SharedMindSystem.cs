@@ -175,19 +175,11 @@ public abstract partial class SharedMindSystem : EntitySystem
         var query = EntityQueryEnumerator<MindContainerComponent>();
         while (query.MoveNext(out var container_uid, out var container))
         {
-            var dirty = false;
-            if (container.Mind == uid)
-            {
-                container.Mind = null;
-                dirty = true;
-            }
-            if (container.LastMindStored == uid)
-            {
-                container.LastMindStored = null;
-                dirty = true;
-            }
-            if (dirty)
-                Dirty(container_uid, container);
+            if (container.Mind != uid)
+                continue;
+
+            container.Mind = null;
+            Dirty(container_uid, container);
         }
     }
     // Reserve edit end: Try to fix tests
