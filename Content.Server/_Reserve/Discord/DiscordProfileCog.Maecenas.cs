@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.Patrons;
-using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Preferences.Loadouts.Effects;
 using Content.Shared.Roles;
@@ -67,16 +66,10 @@ public sealed partial class DiscordProfileCog
     }
 
     /// <summary>
-    /// Appends the player's personal (ckey-restricted) ghosts and loadout items, if they have any.
+    /// Appends the player's personal (ckey-restricted) loadout items, if they have any.
     /// </summary>
     private void AppendPersonal(StringBuilder output, string ckey)
     {
-        var ghosts = _prototypes.EnumeratePrototypes<CustomGhostPrototype>()
-            .Where(ghost => ghost.Restrictions?.OfType<CkeyRestriction>().Any(restriction => MatchesCkey(restriction.Ckey, ckey)) == true)
-            .Select(ghost => ghost.DisplayName)
-            .Distinct()
-            .ToList();
-
         var items = _prototypes.EnumeratePrototypes<LoadoutPrototype>()
             .Where(loadout => loadout.Effects.OfType<CkeyRequirementLoadoutEffect>().Any(effect => MatchesCkey(effect.Ckey, ckey)))
             .SelectMany(GetLoadoutItems)
@@ -85,14 +78,11 @@ public sealed partial class DiscordProfileCog
             .Distinct()
             .ToList();
 
-        if (ghosts.Count == 0 && items.Count == 0)
+        if (items.Count == 0)
             return;
 
         output.AppendLine($"### {Loc.GetString("discord-profile-personal")}");
-        if (ghosts.Count > 0)
-            output.AppendLine(Loc.GetString("discord-profile-ghost", ("name", string.Join(", ", ghosts))));
-        if (items.Count > 0)
-            output.AppendLine(Loc.GetString("discord-profile-items", ("items", string.Join(", ", items))));
+        output.AppendLine(Loc.GetString("discord-profile-items", ("items", string.Join(", ", items))));
     }
 
     private IEnumerable<string> GetLoadoutItems(LoadoutPrototype loadout)
@@ -113,7 +103,7 @@ public sealed partial class DiscordProfileCog
     }
 
     /// <summary>
-    /// Matches a ckey the same way <see cref="CkeyRequirementLoadoutEffect"/> and <see cref="CkeyRestriction"/> do.
+    /// Matches a ckey the same way <see cref="CkeyRequirementLoadoutEffect"/> does.
     /// </summary>
     private static bool MatchesCkey(IEnumerable<string> ckeys, string ckey)
     {

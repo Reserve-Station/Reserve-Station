@@ -23,7 +23,6 @@ discord-profile-playtime-job = - { $job }: { $time }
 discord-profile-playtime-other = **Other**
 discord-profile-no-playtime = No playtime recorded.
 discord-profile-personal = Personal
-discord-profile-ghost = Ghost: { $name }
 discord-profile-items = Items: { $items }
 discord-profile-achievements = Achievements
 discord-profile-achievements-count = Unlocked: **{ $unlocked }** of { $total }

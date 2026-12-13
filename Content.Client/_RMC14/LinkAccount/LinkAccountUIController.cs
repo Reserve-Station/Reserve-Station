@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq; // Goob - ghost cosmetics
-using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
 using Content.Client.Message;
 using Content.Goobstation.Common.CCVar;
@@ -10,7 +9,6 @@ using Content.Goobstation.Shared.Patrons; // Goob - ooc icon selection
 using Content.Goobstation.Shared.GhostCosmetics; // Goob - ghost cosmetics
 using Content.Shared._RMC14.GhostColor; // Goob - ghost cosmetics
 using Content.Shared._RMC14.LinkAccount;
-using Content.Shared._White.CustomGhostSystem;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
@@ -33,7 +31,6 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
     [Dependency] private readonly IEntityManager _entityManager = default!; // Goob - ghost cosmetics
     [Dependency] private readonly IEntityNetworkManager _entityNet = default!; // Goob - ghost cosmetics
     [Dependency] private readonly LinkAccountManager _linkAccount = default!;
-    [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!; // Goob - ghost cosmetics
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -409,9 +406,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
         if (_patronPerksWindow != null && _linkAccount.Tier is { GhostCosmetics: true } or { GhostParticles: true } or { GhostColor: true })
         {
-            var ghostProtoId = _preferencesManager.Preferences?.CustomGhost ?? new ProtoId<CustomGhostPrototype>("default");
-            var ghostPrototype = _prototype.Index<CustomGhostPrototype>(ghostProtoId);
-            _cosmeticsPreviewGhost = _entityManager.Spawn(ghostPrototype.GhostEntityPrototype, MapCoordinates.Nullspace);
+            _cosmeticsPreviewGhost = _entityManager.SpawnEntity("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
             if (_entityManager.TryGetComponent(_cosmeticsPreviewGhost.Value, out GhostColorComponent? previewColor))
                 previewColor.Color = _linkAccount.GhostColor;
 
