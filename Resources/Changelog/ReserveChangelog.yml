@@ -2197,3 +2197,9 @@ Entries:
         плюшевые пингвины.
   id: 223
   time: '2026-12-13T04:47:04.0000000+00:00'
+- author: Ceterai
+  changes:
+    - type: Remove
+      message: Удалена настольная игра EvacPod.
+  id: 224
+  time: '2026-12-13T11:46:04.0000000+00:00'
