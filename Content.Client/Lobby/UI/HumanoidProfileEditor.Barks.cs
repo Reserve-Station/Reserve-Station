@@ -35,7 +35,7 @@ public sealed partial class HumanoidProfileEditor
             .Where(o => o.RoundStart &&
                         (o.SpeciesWhitelist is null ||
                          o.SpeciesWhitelist.Contains(Profile.Species)))
-            .OrderBy(o => Loc.GetString(o.ID))
+            .OrderBy(GetBarkName) // Reserve edit: Localization
             .ToList();
 
         if (_barkPrototypes.Count == 0)
@@ -50,7 +50,7 @@ public sealed partial class HumanoidProfileEditor
             if (bark == Profile.BarkVoice)
                 selectedBarkId = i;
 
-            BarkVoiceButton.AddItem(Loc.GetString(bark.Name), i);
+            BarkVoiceButton.AddItem(GetBarkName(bark), i); // Reserve edit: Localization
         }
 
         if (selectedBarkId == -1)
@@ -64,6 +64,15 @@ public sealed partial class HumanoidProfileEditor
             BarkVoiceButton.SelectId(selectedBarkId);
         }
     }
+
+    // Reserve edit start: Localization
+    private readonly ILocalizationManager _loc = IoCManager.Resolve<ILocalizationManager>();
+
+    private string GetBarkName(BarkPrototype bark)
+    {
+        return _loc.TryGetString($"bark-voice-{bark.ID}", out var name) ? name : bark.Name;
+    }
+    // Reserve edit end
 
     private void PlayPreviewBark()
     {
