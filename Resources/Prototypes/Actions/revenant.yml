@@ -25,9 +25,6 @@
   name: Overload Lights
   description: Summons lightning from nearby lights. Costs 40 Essence. #Goob edit
   components:
-  - type: Action # Reserve edit
-    itemIconStyle: NoItem # bought actions live in the mind, without this the icon is drawn tiny in the corner
-    icon: Interface/Actions/overloadlight.png
   - type: InstantAction
     event: !type:RevenantOverloadLightsActionEvent
 

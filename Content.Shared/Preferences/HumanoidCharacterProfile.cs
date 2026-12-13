@@ -11,7 +11,7 @@ using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Roles;
 using Content.Shared.Traits;
-using Content.Shared._White.Bark;
+using Content.Goobstation.Common.Barks; // Goob Station - Barks
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -105,11 +105,8 @@ namespace Content.Shared.Preferences
         public float Width { get; private set; }
         // end Goobstation: port EE height/width sliders
 
-        [DataField]
-        public ProtoId<BarkVoicePrototype> BarkVoice { get; private set; } = "Txt1";
-
-        [DataField]
-        public BarkPercentageApplyData BarkSettings { get; private set; } = new();
+        [DataField] // Goob Station - Barks
+        public ProtoId<BarkPrototype> BarkVoice { get; private set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
         /// <summary>
         /// <see cref="Appearance"/>
@@ -166,8 +163,7 @@ namespace Content.Shared.Preferences
             HashSet<ProtoId<AntagPrototype>> antagPreferences,
             HashSet<ProtoId<TraitPrototype>> traitPreferences,
             Dictionary<string, RoleLoadout> loadouts,
-            ProtoId<BarkVoicePrototype>? barkVoice = null,
-            BarkPercentageApplyData? barkSettings = null)
+            ProtoId<BarkPrototype>? barkVoice = null)
 
         {
             Name = name;
@@ -186,9 +182,7 @@ namespace Content.Shared.Preferences
             _antagPreferences = antagPreferences;
             _traitPreferences = traitPreferences;
             _loadouts = loadouts;
-            BarkVoice = barkVoice ?? "Txt1";
-            BarkSettings = barkSettings ?? new BarkPercentageApplyData();
-
+            BarkVoice = barkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
             var hasHighPrority = false;
             foreach (var (key, value) in _jobPriorities)
             {
@@ -222,8 +216,7 @@ namespace Content.Shared.Preferences
                 new HashSet<ProtoId<AntagPrototype>>(other.AntagPreferences),
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
-                other.BarkVoice,
-                other.BarkSettings)
+                other.BarkVoice) // Goob Station - Barks
         {
         }
 
@@ -300,6 +293,13 @@ namespace Content.Shared.Preferences
 
             var name = GetName(species, gender);
 
+            // Goob Station - Barks Start
+            var barks = prototypeManager
+                .EnumeratePrototypes<BarkPrototype>()
+                .Where(o => o.RoundStart && (o.SpeciesWhitelist is null || o.SpeciesWhitelist.Contains(species)))
+                .ToArray();
+            ProtoId<BarkPrototype> barkvoiceId = barks.Length > 0 ? random.Pick(barks).ID : SharedHumanoidAppearanceSystem.DefaultBarkVoice;
+            // Goob Station - Barks End
 
             return new HumanoidCharacterProfile()
             {
@@ -311,6 +311,7 @@ namespace Content.Shared.Preferences
                 Width = width, // Goobstation: port EE height/width sliders
                 Height = height, // Goobstation: port EE height/width sliders
                 Appearance = HumanoidCharacterAppearance.Random(species, sex),
+                BarkVoice = barkvoiceId, // Goob Station - Barks
             };
         }
 
@@ -355,16 +356,6 @@ namespace Content.Shared.Preferences
         }
         // end Goobstation: port EE height/width sliders
 
-        public HumanoidCharacterProfile WithBarkVoice(ProtoId<BarkVoicePrototype> barkVoice)
-        {
-            return new(this) { BarkVoice = barkVoice };
-        }
-
-        public HumanoidCharacterProfile WithBarkSettings(BarkPercentageApplyData barkSettings)
-        {
-            return new(this) { BarkSettings = barkSettings };
-        }
-
         public HumanoidCharacterProfile WithCharacterAppearance(HumanoidCharacterAppearance appearance)
         {
             return new(this) { Appearance = appearance };
@@ -374,6 +365,18 @@ namespace Content.Shared.Preferences
         {
             return new(this) { SpawnPriority = spawnPriority };
         }
+
+        // Goob Station - Barks Start
+        public HumanoidCharacterProfile WithBarkVoice(BarkPrototype barkVoice)
+        {
+            return new(this) { BarkVoice = barkVoice.ID };
+        }
+
+        public HumanoidCharacterProfile WithBarkVoice(ProtoId<BarkPrototype> barkVoice)
+        {
+            return new(this) { BarkVoice = barkVoice };
+        }
+        // Goob Station - Barks End
 
         public HumanoidCharacterProfile WithJobAltTitle(ProtoId<JobPrototype> jobId, ProtoId<JobAlternateTitlePrototype>? jobTitle)
         {
@@ -555,6 +558,7 @@ namespace Content.Shared.Preferences
             if (Species != other.Species) return false;
             if (Height != other.Height) return false; // Goobstation: port EE height/width sliders
             if (Width != other.Width) return false; // Goobstation: port EE height/width sliders
+            if (BarkVoice != other.BarkVoice) return false; // Goob Station - Barks
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
@@ -853,6 +857,7 @@ namespace Content.Shared.Preferences
             hashCode.Add((int) Sex);
             hashCode.Add((int) Gender);
             hashCode.Add(Appearance);
+            hashCode.Add(BarkVoice); // Goob Station - Barks
             hashCode.Add((int) SpawnPriority);
             hashCode.Add((int) PreferenceUnavailable);
             return hashCode.ToHashCode();

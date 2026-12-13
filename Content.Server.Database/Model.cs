@@ -52,7 +52,6 @@ namespace Content.Server.Database
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<DBJobAlternateTitle> DBJobAlternateTitle { get; set; } = null!;  // Reserve: Alternate Job Titles
-        public DbSet<BrainrotTrigger> BrainrotTriggers { get; set; } = default!; // Reserve: Brainrot Triggers
 
         // RMC14
         public DbSet<RMCDiscordAccount> RMCDiscordAccounts { get; set; } = default!;
@@ -474,7 +473,6 @@ namespace Content.Server.Database
         public Guid UserId { get; set; }
         public int SelectedCharacterSlot { get; set; }
         public string AdminOOCColor { get; set; } = null!;
-        public string GhostId { get; set; } = null!; // WWDP EDIT
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }
@@ -488,19 +486,12 @@ namespace Content.Server.Database
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
         public string? BodyType { get; set; } // WD EDIT
-        public string? Voice { get; set; } // WD EDIT
-        public string BarkVoice { get; set; } = null!; // WD EDIT
-
-        public byte BarkPause { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkVolume { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitch { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitchVariance { get; set; } = byte.MaxValue / 2; // WD EDIT
+        public string BarkVoice { get; set; } = "Alto";
 
         public string Gender { get; set; } = null!;
         public string Species { get; set; } = null!;
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders
-        // public string BarkVoice { get; set; } = null!; // Goob Station - Barks // Reserve - use other barks
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;

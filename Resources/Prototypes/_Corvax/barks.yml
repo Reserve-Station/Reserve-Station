@@ -161,6 +161,26 @@
   speciesWhitelist:
     - Vulpkanin
 
+# Felinid
+- type: soundCollection
+  id: FelinidBark
+  files:
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew1.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew2.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+
+- type: bark
+  id: Felinid
+  name: Felinid
+  volume: 1
+  frequency: 0.5
+  soundCollection:
+    collection: FelinidBark
+  speciesWhitelist:
+    - Felinid
+
 # Squeak
 - type: soundCollection
   id: SqueakBark
@@ -268,16 +288,16 @@
   soundCollection:
     collection: BorgSyndieBark
 
-# # Durk # Reserve edit - commented out
-# - type: soundCollection
-#   id: DurkBark
-#   files:
-#     - /Audio/_Goobstation/Voice/Barks/Durk/a.wav
-#     - /Audio/_Goobstation/Voice/Barks/Durk/e.wav
-#     - /Audio/_Goobstation/Voice/Barks/Durk/i.wav
-#     - /Audio/_Goobstation/Voice/Barks/Durk/o.wav
-#     - /Audio/_Goobstation/Voice/Barks/Durk/u.wav
-#     - /Audio/_Goobstation/Voice/Barks/Durk/y.wav
+# Durk
+- type: soundCollection
+  id: DurkBark
+  files:
+    - /Audio/_Goobstation/Voice/Barks/Durk/a.wav
+    - /Audio/_Goobstation/Voice/Barks/Durk/e.wav
+    - /Audio/_Goobstation/Voice/Barks/Durk/i.wav
+    - /Audio/_Goobstation/Voice/Barks/Durk/o.wav
+    - /Audio/_Goobstation/Voice/Barks/Durk/u.wav
+    - /Audio/_Goobstation/Voice/Barks/Durk/y.wav
 
 - type: bark
   id: Durk
@@ -287,7 +307,7 @@
   minPitch: 0.9
   maxPitch: 1.1
   soundCollection:
-    collection: Aviu1Bark # Reserve edit - commented out
+    collection: DurkBark
 
 # Aviu
 - type: soundCollection

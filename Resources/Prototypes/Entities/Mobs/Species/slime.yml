@@ -48,7 +48,7 @@
     species: SlimePerson
   - type: Speech
     speechVerb: Slime
-    # speechSounds: Slime Reserve edit
+    speechSounds: Slime
     allowedEmotes: ['Squish', 'Bubble', 'Pop'] # Imp: add Bubble, Pop
   - type: TypingIndicator
     proto: slime

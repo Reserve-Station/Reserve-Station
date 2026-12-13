@@ -1,4 +1,3 @@
-/* Reserve edit
 using Content.Goobstation.Common.Barks;
 using Content.Goobstation.Common.CCVar;
 using Content.Goobstation.Common.Speech;
@@ -43,5 +42,3 @@ public sealed partial class BarkSystem : EntitySystem
         RaiseNetworkEvent(new PlayBarkEvent(sourceEntity, args.Message, args.IsWhisper), Filter.Pvs(ent));
     }
 }
-
-*/

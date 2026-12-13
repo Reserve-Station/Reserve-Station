@@ -33,4 +33,3 @@ marking-HumanFacialHairWatson = Усы (Ватсон)
 marking-HumanFacialHairElvis = Бакенбарды (Элвис)
 marking-HumanFacialHairMutton = Бакенбарды (бараньи отбивные)
 marking-HumanFacialHairSideburn = Бакенбарды
-marking-HumanFacialHairHandlebar = Усы (велосипедный руль)

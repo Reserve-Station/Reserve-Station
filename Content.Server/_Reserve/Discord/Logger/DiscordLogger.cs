@@ -201,7 +201,7 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
 
     private Task SendTo(DiscordLogChannel channels, Func<WebhookPayload> payload, Func<DiscordLink, ulong, Task> viaBot)
     {
-        var tasks = new List<Task>(6);
+        var tasks = new List<Task>(5);
 
         if (channels.HasFlag(DiscordLogChannel.Bans))
             tasks.Add(Safe(() => PostWebhook(_cfg.GetCVar(CCVars.DiscordBansWebhook), payload())));

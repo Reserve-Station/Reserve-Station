@@ -1,38 +1,52 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2022 Kevin Zheng <kevinz5000@gmail.com>
+// SPDX-FileCopyrightText: 2022 hubismal <47284081+hubismal@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2022 keronshb <54602815+keronshb@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2022 metalgearsloth <metalgearsloth@gmail.com>
+// SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2023 Pieter-Jan Briers <pieterjan.briers@gmail.com>
+// SPDX-FileCopyrightText: 2023 metalgearsloth <31366439+metalgearsloth@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2024 Kara <lunarautomaton6@gmail.com>
+// SPDX-FileCopyrightText: 2024 Piras314 <p1r4s@proton.me>
+// SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Aviu00 <aviu00@protonmail.com>
+// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
+// SPDX-FileCopyrightText: 2025 John Willis <143434770+CerberusWolfie@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Kirill <kirill@example.com>
+// SPDX-FileCopyrightText: 2025 ReserveBot <211949879+ReserveBot@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 Svarshik <96281939+lexaSvarshik@users.noreply.github.com>
+// SPDX-FileCopyrightText: 2025 nazrin <tikufaev@outlook.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Speech;
 using Robust.Shared.Audio;
+using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Speech;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
-using Content.Shared._White.Bark.Components; // Reserve
-
-// Goob Station
-//using Content.Goobstation.Common.Barks; // Reserve
-using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
-
+using Robust.Shared.Random;
+using Content.Goobstation.Common.Barks;
+using Content.Goobstation.Common.CCVar;
+using Robust.Shared.Configuration;
 
 namespace Content.Server.Speech
 {
     public sealed class SpeechSoundSystem : EntitySystem
     {
-        // [Dependency] private readonly IConfigurationManager _cfg = default!; // Goob // Reserve edit: Fix warnings
         [Dependency] private readonly IGameTiming _gameTiming = default!;
         [Dependency] private readonly IPrototypeManager _protoManager = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
         [Dependency] private readonly SharedAudioSystem _audio = default!;
-
-        // private bool _barksEnabled; // Goob // Commented - Reserve - use the other barks
+        [Dependency] private readonly IConfigurationManager _cfg = default!;
 
         public override void Initialize()
         {
             base.Initialize();
 
             SubscribeLocalEvent<SpeechComponent, EntitySpokeEvent>(OnEntitySpoke);
-            // Subs.CVar(_cfg, GoobCVars.BarksEnabled, x => _barksEnabled = x, true); // Goob // Commented - Reserve - use the other barks
         }
 
         public SoundSpecifier? GetSpeechSound(Entity<SpeechComponent> ent, string message)
@@ -40,14 +54,8 @@ namespace Content.Server.Speech
             // Goobstation start
             var getSpeechSoundEv = new GetSpeechSoundEvent();
             RaiseLocalEvent(ent, ref getSpeechSoundEv);
-            SpeechSoundsPrototype? prototype;
-            if (getSpeechSoundEv.Handled)
-            {
-                if (getSpeechSoundEv.SpeechSoundProtoId is not { } protoId ||
-                    !_protoManager.TryIndex(protoId, out prototype))
-                    return null;
-            }
-            else
+            if (getSpeechSoundEv.SpeechSoundProtoId == null ||
+                !_protoManager.TryIndex<SpeechSoundsPrototype>(getSpeechSoundEv.SpeechSoundProtoId, out var prototype))
             {
                 if (ent.Comp.SpeechSounds == null)
                     return null;
@@ -86,28 +94,13 @@ namespace Content.Server.Speech
 
         private void OnEntitySpoke(EntityUid uid, SpeechComponent component, EntitySpokeEvent args)
         {
-            if (component.SpeechSounds == null || !args.Language.SpeechOverride.RequireSpeech) // No noises for non-speech languages.
+            // Goob station - Barks
+            if (component.SpeechSounds == null
+                || !args.Language.SpeechOverride.RequireSpeech
+                || _cfg.GetCVar(GoobCVars.BarksEnabled) // Goob Station - Barks
+                && HasComp<SpeechSynthesisComponent>(uid))
                 return;
-
-            // Reserve edit start
-            if (HasComp<BarkComponent>(uid))
-                return;
-            // Reserve edit end
-            // Goob station - Barks // Commented - Reserve
-            /*if (component.SpeechSounds == null
-                || !args.Language.SpeechOverride.RequireSpeech)
-                return;
-
-            if (_barksEnabled)
-            {
-                var ev = new GetBarkSourceEntityEvent();
-                RaiseLocalEvent(uid, ref ev);
-                var soundEv = new GetSpeechSoundEvent();
-                RaiseLocalEvent(uid, ref soundEv);
-                if (HasComp<SpeechSynthesisComponent>(ev.Ent ?? uid) && !soundEv.Handled)
-                    return;
-            }
-            // END*/
+            // END
 
             var currentTime = _gameTiming.CurTime;
             var cooldown = TimeSpan.FromSeconds(component.SoundCooldownTime);

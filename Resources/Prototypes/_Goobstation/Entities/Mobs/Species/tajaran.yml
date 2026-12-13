@@ -60,7 +60,7 @@
     context: "human"
   - type: Speech
     speechVerb: Felinid
-    # speechSounds: Alto Reserve edit
+    speechSounds: Alto
     allowedEmotes: ['Trill']
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:

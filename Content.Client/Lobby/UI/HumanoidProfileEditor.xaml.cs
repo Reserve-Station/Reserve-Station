@@ -38,8 +38,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Utility;
 using Direction = Robust.Shared.Maths.Direction;
-// using Content.Goobstation.Common.CCVar; // Goob Station - Barks // Reserve - use the other barks
-// using Content.Goobstation.Common.Barks; // Goob Station - Barks // Reserve - use the other barks
+using Content.Goobstation.Common.CCVar; // Goob Station - Barks
+using Content.Goobstation.Common.Barks; // Goob Station - Barks
 namespace Content.Client.Lobby.UI
 {
     [GenerateTypedNameReferences]
@@ -226,7 +226,6 @@ namespace Content.Client.Lobby.UI
 
             #endregion Gender
 
-            /* Reserve - use the other barks
             // Goob Station
             #region Barks
 
@@ -237,7 +236,6 @@ namespace Content.Client.Lobby.UI
             }
 
             #endregion
-            */
 
             RefreshSpecies();
 
@@ -426,12 +424,6 @@ namespace Content.Client.Lobby.UI
             };
 
             #endregion Eyes
-
-            #region Bark
-
-            InitializeBark(); // Reserve - use the other barks
-
-            #endregion Bark
 
             #endregion Appearance
 
@@ -928,13 +920,12 @@ namespace Content.Client.Lobby.UI
             UpdateEyePickers();
             UpdateSaveButton();
             UpdateMarkings();
-            // UpdateBarkVoice(); // Goob Station - Barks // Reserve - use the other barks
+            UpdateBarkVoice(); // Goob Station - Barks
             UpdateHairPickers();
             UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
             UpdateHeightWidthSliders(); // Goobstation: port EE height/width sliders
             UpdateWeight(); // Goobstation: port EE height/width sliders
-            UpdateBarksControl(); // Reserve Station: Port WWDP Bark voice settings
 
             RefreshAntags();
             RefreshJobs();
@@ -1385,7 +1376,6 @@ namespace Content.Client.Lobby.UI
             }
 
             UpdateGenderControls();
-            UpdateBarksControl(); // Reserve Station: Port WWDP bark voices based on sex
             Markings.SetSex(newSex);
             ReloadPreview();
         }
@@ -1409,7 +1399,7 @@ namespace Content.Client.Lobby.UI
             UpdateSexControls(); // update sex for new species
             UpdateSpeciesGuidebookIcon();
             ReloadPreview();
-            // UpdateBarkVoice(); // Goob Station - Barks // Reserve - use the other barks
+            UpdateBarkVoice(); // Goob Station - Barks
             // begin Goobstation: port EE height/width sliders
             // Changing species provides inaccurate sliders without these
             UpdateHeightWidthSliders();
@@ -1450,13 +1440,11 @@ namespace Content.Client.Lobby.UI
             IsDirty = true;
         }
 
-        /* Reserve - use the other barks
         private void SetBarkVoice(BarkPrototype newVoice)
         {
             Profile = Profile?.WithBarkVoice(newVoice);
-            IsDirty = true;
+            SetDirty();
         }
-        */
         // Goob Station - End
 
         public bool IsDirty
