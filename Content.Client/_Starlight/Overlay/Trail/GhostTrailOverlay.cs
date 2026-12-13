@@ -5,6 +5,7 @@
 using System.Numerics;
 using Content.Client._Starlight.Shaders;
 using Content.Client._Starlight.Trail;
+using Robust.Client.GameObjects; // Reserve edit: Ghost trails
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.GameObjects;
@@ -40,11 +41,17 @@ public sealed class GhostTrailOverlay : Robust.Client.Graphics.Overlay // Reserv
         handle.SetTransform(Matrix3x2.Identity);
 
         var drawn = 0;
-        var query = _entMan.EntityQueryEnumerator<GhostTrailComponent>(); // Reserve
-        while (query.MoveNext(out var comp))
+        var query = _entMan.EntityQueryEnumerator<GhostTrailComponent, TransformComponent>(); // Reserve
+        while (query.MoveNext(out var uid, out var comp, out var xform))
         {
             if (comp.Points.Count < 2)
                 continue;
+
+            // Reserve edit start: Ghost trails
+            if (xform.MapID != args.MapId ||
+                _entMan.TryGetComponent(uid, out SpriteComponent? sprite) && !sprite.Visible)
+                continue;
+            // Reserve edit end: Ghost trails
 
             DrawTrail(handle, comp, args);
 

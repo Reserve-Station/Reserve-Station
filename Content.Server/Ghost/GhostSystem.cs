@@ -7,10 +7,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
 using Content.Server.Mind;
-using Content.Server.Preferences.Managers;
 using Content.Server.Roles.Jobs;
-using Content.Shared._Starlight.Trail; // Reserve
-using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
@@ -91,7 +88,6 @@ namespace Content.Server.Ghost
         [Dependency] private readonly TagSystem _tag = default!;
         [Dependency] private readonly NameModifierSystem _nameMod = default!;
         // [Dependency] private readonly SharedBodySystem _bodySystem = default!; // Shitmed Change // Reserve edit: Fix warnings
-        [Dependency] private readonly IServerPreferencesManager _prefs = default!; // WWDP
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -619,14 +615,7 @@ namespace Content.Server.Ghost
                 return null;
             }
 
-            // var ghost = SpawnAtPosition(GameTicker.ObserverPrototypeName, spawnPosition.Value);
-            // WWDP-Start
-            CustomGhostPrototype? customGhost = null;
-            if (mind.Comp.UserId is NetUserId userId && _prefs.GetPreferencesOrNull(userId) is { } prefs)
-                customGhost = _prototypeManager.Index(prefs.CustomGhost);
-
-            var ghost = SpawnAtPosition(customGhost?.GhostEntityPrototype ?? GameTicker.ObserverPrototypeName, spawnPosition.Value);
-            // WWDP-End
+            var ghost = SpawnAtPosition(GameTicker.ObserverPrototypeName, spawnPosition.Value);
             var ghostComponent = Comp<GhostComponent>(ghost);
 
             // Try setting the ghost entity name to either the character name or the player name.
@@ -647,10 +636,6 @@ namespace Content.Server.Ghost
                     _metaData.SetEntityName(ghost, FormattedMessage.EscapeText(session.Name)); // Goob Sanitize Text
             }
             // WWDP-End
-            var netEntity = GetNetEntity(ghost); // Reserve
-
-            if (customGhost?.Trail != null && _player.TryGetSessionById(mind.Comp.UserId, out var recipient)) // Reserve - ghost trail
-                RaiseNetworkEvent(new GhostApplyTrailEvent(netEntity, customGhost.Trail), recipient);
 
             if (mind.Comp.TimeOfDeath.HasValue)
             {
