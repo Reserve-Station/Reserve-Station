@@ -596,6 +596,15 @@
 
 - type: entity
   parent: MobArachnidRandom
+  id: MobArachnidWebBase
+  abstract: true
+  components:
+  - type: Loadout
+    prototypes: [ArachnidWebGear]
+  - type: RandomHumanoidAppearance
+
+- type: entity
+  parent: MobArachnidWebBase
   id: MobArachnidWeb
   components:
   - type: GhostRole
@@ -608,12 +617,9 @@
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
-  - type: Loadout
-    prototypes: [ArachnidWebGear]
-  - type: RandomHumanoidAppearance
 
 - type: entity
-  parent: MobArachnidWeb
+  parent: MobArachnidWebBase
   id: MobArachnidWebHostile
   components:
   - type: InputMover
@@ -668,6 +674,15 @@
 
 - type: entity
   parent: MobArachnidRandom
+  id: MobArachnidAncientBase
+  abstract: true
+  components:
+  - type: Loadout
+    prototypes: [ArachnidAncientGear]
+  - type: RandomHumanoidAppearance
+
+- type: entity
+  parent: MobArachnidAncientBase
   id: MobArachnidAncient
   components:
   - type: GhostRole
@@ -680,12 +695,9 @@
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
-  - type: Loadout
-    prototypes: [ArachnidAncientGear]
-  - type: RandomHumanoidAppearance
 
 - type: entity
-  parent: MobArachnidAncient
+  parent: MobArachnidAncientBase
   id: MobArachnidAncientHostile
   components:
   - type: InputMover
@@ -885,5 +897,70 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonCocoonVictim
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidWeb
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidWeb
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidWebHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidWebHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidRich
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidRich
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidAncient
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidAncient
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidAncientHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidAncientHostile
 
 # endregion Spawners

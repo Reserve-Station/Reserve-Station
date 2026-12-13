@@ -1,3 +1,3 @@
 ent-SpawnMobGingerbreadAI = спавнер - { ent-MobGingerbreadAI }
-    .suffix = { species-name-gingerbread }, Роль призрака
+    .suffix = Рождество, { species-name-gingerbread }, Роль призрака
     .desc = { ent-MarkerBase.desc }

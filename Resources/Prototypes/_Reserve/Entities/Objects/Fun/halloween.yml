@@ -671,6 +671,13 @@
       - state: alpha-patty-inhand-right
         color: "#95a79f"
 
+- type: entityTable
+  id: AllHalloweenPlushiesTable
+  table: !type:GroupSelector
+    children:
+    - id: PlushiePumpkin
+    - id: PlushieGhostBurger
+
 # endregion Plushies
 
 # region Decor

@@ -92,6 +92,11 @@ gs-balanceui-admin-add-value = Value
 
 gs-balanceui-remark-token-antag = Bought an antag token.
 gs-balanceui-remark-token-admin-abuse = Bought an admin abuse token.
+
+gs-balanceui-shop-token-present = Present Token
+gs-balanceui-shop-buy-token-present = Buy a Present Token - {$price} Reserve Coins
+gs-balanceui-shop-buy-token-present-desc = An admin will give you a random present. Sold only during the holidays, but can be used any time.
+gs-balanceui-remark-token-present = Bought a present token (PresentRandom).
 gs-balanceui-remark-token-hat = Bought a hat token.
 gs-balanceui-shop-click-confirm = Click again to confirm
 gs-balanceui-shop-purchased = Purchased {$item}

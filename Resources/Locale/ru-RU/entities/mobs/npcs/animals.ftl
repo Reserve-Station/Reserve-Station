@@ -149,7 +149,7 @@ ent-MobParrot = { ent-MobParrotBase }
 
 ent-MobPenguin = пингвин
     .desc = Их жизнь — это постоянная боль из-за коленных суставов внутри тела.
-    .suffix = { ent-SimpleMobBase.suffix }
+    .suffix = Зима, { ent-SimpleMobBase.suffix }
 ent-MobGrenadePenguin = пингвин-гренадёр
     .desc = Маленький пингвин с гранатой на шее. Заготавливается Синдикатом на неблагоприятных ледяных планетах.
     .suffix = { ent-SimpleMobBase.suffix }
@@ -249,7 +249,7 @@ ent-MobDionaNymphAccent = { ent-MobDionaNymph }
 
 ent-MobReindeerBuck = северный олень-самец
     .desc = Думаете, он может тянуть сани?
-    .suffix = { ent-SimpleMobBase.suffix }
+    .suffix = Рождество, Зима, { ent-SimpleMobBase.suffix }
 ent-MobReindeerDoe = северный олень-самка
     .desc = Думаете, она может тянуть сани?
-    .suffix = { ent-SimpleMobBase.suffix }
+    .suffix = Рождество, Зима, { ent-SimpleMobBase.suffix }

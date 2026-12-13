@@ -7,4 +7,4 @@ ent-ClothingBackpackUnremoveable = { ent-ClothingBackpack }
     .suffix = Несъёмный
 ent-ClothingBackpackSantasSack = мешок Санты
     .desc = Все, что вам нужно для распространения рождественского настроения, содержится внутри!
-    .suffix = Несъёмный
+    .suffix = Рождество, Несъёмный

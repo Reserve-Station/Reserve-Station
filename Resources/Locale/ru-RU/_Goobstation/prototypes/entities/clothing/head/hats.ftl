@@ -13,6 +13,7 @@ ent-ClothingHeadHatCowboyBlueshield = ковбойская шляпа офице
     .desc = Шериф вернулся в город, детки.
 ent-ClothingHeadHatUshankaBlueshield = ушанка офицера Синего Щита
     .desc = Идеально подходит для сохранения членов командования в Сибири, да?
+    .suffix = Зима
 ent-ClothingHeadMailCarrier = кепка почтальона
     .desc = Пахнет хорошей пенсией.
 ent-ClothingHeadHatPropeller = шляпа с пропеллером

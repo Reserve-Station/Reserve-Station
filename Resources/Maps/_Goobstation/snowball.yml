@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/04/2026 20:39:56
-  entityCount: 18615
+  entityCount: 18624
 maps:
 - 1793
 grids:
@@ -97762,6 +97762,20 @@ entities:
     - type: Transform
       parent: 1
       pos: 59.5,83.5
+- proto: SpawnPointBoxer
+  entities:
+  - uid: 18616
+    components:
+    - type: Transform
+      parent: 1
+      pos: 43.5,63.5
+- proto: SpawnPointBrigmedic
+  entities:
+  - uid: 18617
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,27.5
 - proto: SpawnPointCaptain
   entities:
   - uid: 14991
@@ -98082,6 +98096,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 43.5,63.5
+- proto: SpawnPointNanotrasenCareerTrainer
+  entities:
+  - uid: 18618
+    components:
+    - type: Transform
+      parent: 1
+      pos: 20.5,59.5
 - proto: SpawnPointNanotrasenRepresentative
   entities:
   - uid: 18615
@@ -98150,6 +98171,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 32.5,79.5
+- proto: SpawnPointPsychologist
+  entities:
+  - uid: 18619
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,55.5
 - proto: SpawnPointQuartermaster
   entities:
   - uid: 7178
@@ -98157,6 +98185,20 @@ entities:
     - type: Transform
       parent: 1
       pos: 85.5,75.5
+- proto: SpawnPointRadioHost
+  entities:
+  - uid: 18620
+    components:
+    - type: Transform
+      parent: 1
+      pos: 30.5,78.5
+- proto: SpawnPointReporter
+  entities:
+  - uid: 18621
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,78.5
 - proto: SpawnPointResearchAssistant
   entities:
   - uid: 15746
@@ -98191,6 +98233,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,80.5
+- proto: SpawnPointRoboticist
+  entities:
+  - uid: 18622
+    components:
+    - type: Transform
+      parent: 1
+      pos: 17.5,86.5
 - proto: SpawnPointSalvageSpecialist
   entities:
   - uid: 8012
@@ -98450,6 +98499,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 56.5,92.5
+- proto: SpawnPointVirologist
+  entities:
+  - uid: 18623
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,56.5
 - proto: SpawnPointWarden
   entities:
   - uid: 11670
@@ -98464,6 +98520,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 35.5,44.5
+- proto: SpawnPointZookeeper
+  entities:
+  - uid: 18624
+    components:
+    - type: Transform
+      parent: 1
+      pos: 59.5,84.5
 - proto: SpawnVehicleChairOfficeDark
   entities:
   - uid: 594

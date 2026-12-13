@@ -182,6 +182,7 @@ ent-FloorTileItemGrassJungle = плитка травы джунглей
     .desc = { ent-FloorTileItemBase.desc }
 ent-FloorTileItemSnow = плитка снега
     .desc = { ent-FloorTileItemBase.desc }
+    .suffix = Зима
 ent-FloorTileItemWoodPattern = деревянный узорчатый пол
     .desc = { ent-FloorTileItemBase.desc }
 ent-FloorTileItemFlesh = пол из плоти
@@ -208,6 +209,7 @@ ent-FloorTileItemAstroAsteroidSandBorderless = { ent-FloorTileItemAstroAsteroidS
     .desc = { ent-FloorTileItemAstroAsteroidSand.desc }
 ent-FloorTileItemAstroSnow = астро-снег
     .desc = Искусственный снег, такой же пушистый, как настоящий, и при этом легко снимается!
+    .suffix = Зима
 
 ent-FloorTileItemWoodLarge = большой деревянный пол
     .desc = { ent-FloorTileItemBase.desc }

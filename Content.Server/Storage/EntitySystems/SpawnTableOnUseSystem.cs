@@ -6,6 +6,7 @@ using Content.Shared.Database;
 using Content.Shared.EntityTable;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
+using Robust.Shared.Audio.Systems; // Reserve edit: Christmas on Reserve
 
 namespace Content.Server.Storage.EntitySystems;
 
@@ -15,6 +16,7 @@ public sealed class SpawnTableOnUseSystem : EntitySystem
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedAudioSystem _audio = default!; // Reserve edit: Christmas on Reserve
 
     public override void Initialize()
     {
@@ -30,6 +32,9 @@ public sealed class SpawnTableOnUseSystem : EntitySystem
 
         var coords = Transform(ent).Coordinates;
         var spawns = _entityTable.GetSpawns(ent.Comp.Table);
+
+        if (ent.Comp.Sound != null) // Reserve edit: Christmas on Reserve
+            _audio.PlayPvs(ent.Comp.Sound, coords); // Reserve edit: Christmas on Reserve
 
         // Don't delete the entity in the event bus, so we queue it for deletion.
         // We need the free hand for the new item, so we send it to nullspace.

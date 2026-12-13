@@ -316,11 +316,21 @@ public sealed partial class DiscordProfileCog
         }
     }
 
+    // Tokens whose shop listing is commented out (retired or seasonal), so bought ones still show.
+    private static readonly (string ID, string Label, string AdminNote)[] OffSaleTokens =
+    [
+        ("HatToken", "gs-balanceui-shop-token-hat", "gs-balanceui-remark-token-hat"),
+        ("PresentToken", "gs-balanceui-shop-token-present", "gs-balanceui-remark-token-present"),
+    ];
+
     private async Task AppendInventory(StringBuilder output, NetUserId userId)
     {
         output.AppendLine($"### {Loc.GetString("discord-profile-inventory")}");
-        var tokenListings = _prototypes.EnumeratePrototypes<TokenListingPrototype>().ToArray();
-        var tokenMessages = tokenListings.ToDictionary(listing => Loc.GetString(listing.AdminNote));
+        var tokenMessages = _prototypes.EnumeratePrototypes<TokenListingPrototype>()
+            .Select(listing => (listing.ID, listing.Label, listing.AdminNote))
+            .Concat(OffSaleTokens)
+            .DistinctBy(token => token.AdminNote)
+            .ToDictionary(token => Loc.GetString(token.AdminNote));
         var remarks = await _notes.GetAllAdminRemarks(userId.UserId);
         var boughtTokens = remarks
             .Where(remark => tokenMessages.ContainsKey(remark.Message))

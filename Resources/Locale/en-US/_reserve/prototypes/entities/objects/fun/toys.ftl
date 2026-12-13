@@ -4,3 +4,6 @@ ent-DoubleToySword = double-bladed toy sword
 
 ent-RubberPig = toy pig
     .desc = Squeeze Me, Babe
+
+ent-BoxD6Dice = box of d6
+    .desc = A small box of six-sided dice, for when one is not enough.

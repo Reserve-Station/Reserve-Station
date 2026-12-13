@@ -60,5 +60,5 @@ ent-AnomalyTech = { ent-BaseAnomaly }
 ent-AnomalyTechBeam = { ent-EffectBase }
     .desc = { ent-EffectBase.desc }
 ent-AnomalySanta = { ent-BaseAnomaly }
-    .suffix = Santa
+    .suffix = Рождество, Санта
     .desc = { ent-BaseAnomaly.desc }
