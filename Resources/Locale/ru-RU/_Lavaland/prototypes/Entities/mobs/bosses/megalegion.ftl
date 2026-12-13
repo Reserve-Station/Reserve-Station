@@ -1,3 +1,3 @@
-ent-LavalandBossMegaLegion = Легион
+ent-MobMegafaunaMegaLegion = Легион
     .desc = Один из многих.
-    .suffix = Лаваленд, Босс
+    .suffix = НЕ МАППИТЬ, НЕЗАВЕРШЕНО

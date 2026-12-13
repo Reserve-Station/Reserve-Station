@@ -142,6 +142,7 @@ ent-VendingMachineClothing = ОдеждоМат
     .desc = Торговый автомат для одежды.
 ent-VendingMachineWinter = ЗимнеШкаф
     .desc = Лучшее место, чтобы насладиться холодом!
+    .suffix = Зима
 ent-VendingMachineMagivend = МагМазин
     .desc = Магический торговый автомат.
     .suffix = Волшебник

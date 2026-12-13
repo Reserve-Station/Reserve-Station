@@ -127,3 +127,22 @@
     state: packet-empty
 
 # endregion
+
+# region Donk pocket boxes
+
+- type: entityTable
+  id: AllDonkpocketBoxesTable
+  table: !type:GroupSelector
+    children:
+    - id: FoodBoxDonkpocket
+    - id: FoodBoxDonkpocketSpicy
+    - id: FoodBoxDonkpocketTeriyaki
+    - id: FoodBoxDonkpocketPizza
+    - id: FoodBoxDonkpocketStonk
+    - id: FoodBoxDonkpocketCarp
+    - id: FoodBoxDonkpocketBerry
+    - id: FoodBoxDonkpocketHonk
+    - id: FoodBoxDonkpocketDink
+    - id: FoodBoxDonkpocketMoth
+
+# endregion Donk pocket boxes

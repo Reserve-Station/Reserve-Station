@@ -6,7 +6,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             xmlns:changelog="clr-namespace:Content.Client.Changelog"
             xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
             xmlns:ui="clr-namespace:Content.Client.Voting.UI"
-            xmlns:buttons="clr-namespace:Content.Client._White.UserInterface.Buttons"
             xmlns:ui1="clr-namespace:Content.Client.Options.UI"
             Title="{Loc 'ui-escape-title'}"
             Resizable="False">  <!-- Reserve edit: Maecenas System -->

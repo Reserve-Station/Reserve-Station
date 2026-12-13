@@ -21,6 +21,7 @@
   - PlushieNazrinNyaCap
   - PlushieSvarshikEva
   # - HalloweenCandyBucket  # Uncomment on Halloween
+  # - FestivePresent  # Uncomment on Christmas
 
 # endregion
 
@@ -162,5 +163,10 @@
   id: HalloweenCandyBucket
   inhand:
   - CandyBucketFilled
+
+- type: loadout
+  id: FestivePresent
+  inhand:
+  - PresentRandom
 
 # endregion Events

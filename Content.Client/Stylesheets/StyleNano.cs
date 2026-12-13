@@ -201,25 +201,6 @@ namespace Content.Client.Stylesheets
         public const string ClassLowDivider = "LowDivider";
         public const string ClassAngleRect = "AngleRect";
 
-        // Reserve-Start
-        // Department button colors
-        public static readonly Dictionary<string, Color> DepartmentColors = new()
-        {
-            { "CentralCommand", Color.FromHex("#0c344d") },
-            { "Command", Color.FromHex("#334E6D") },
-            { "Security", Color.FromHex("#DE3A3A") },
-            { "Medical", Color.FromHex("#52B4E9") },
-            { "Engineering", Color.FromHex("#EFB341") },
-            { "Cargo", Color.FromHex("#A46106") },
-            { "Science", Color.FromHex("#D381C9") },
-            { "Silicon", Color.FromHex("#D381C9") },
-            { "Civilian", Color.FromHex("#40A166") },
-            { "Justice", Color.FromHex("#8E3D3D") },
-            { "Specific", Color.FromHex("#9FED58") },
-            { "Antagonist", Color.FromHex("#7F4141") },
-            { "Unknown", Color.FromHex("#969696") },
-        };
-        // Reserve-End
 
         public override Stylesheet Stylesheet { get; }
 
@@ -601,7 +582,7 @@ namespace Content.Client.Stylesheets
             var directionIconQuestionTex = resCache.GetTexture("/Textures/Interface/VerbIcons/information.svg.192dpi.png");
             var directionIconHereTex = resCache.GetTexture("/Textures/Interface/VerbIcons/dot.svg.192dpi.png");
 
-            var rules = BaseRules.Concat(new[]
+            Stylesheet = new Stylesheet(BaseRules.Concat(new[]
             {
                 Element().Class("monospace")
                     .Prop("font", notoSansMono),
@@ -1752,9 +1733,7 @@ namespace Content.Client.Stylesheets
                 Element<PanelContainer>()
                     .Class(StyleClassInset)
                     .Prop(PanelContainer.StylePropertyPanel, insetBack),
-            }).ToList();
-
-            Stylesheet = new Stylesheet(rules);
+            }).ToList());
         }
     }
 }

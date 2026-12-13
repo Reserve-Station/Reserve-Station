@@ -1,23 +1,23 @@
-ent-LavalandWeaponLootSpawner = спавнер добычи
+ent-LavalandWeaponLootSpawner = спавнер - добыча
     .suffix = Лаваленд, Оружие
     .desc = { ent-MarkerBase.desc }
 
-ent-CrusherWeaponLootSpawner = { ent-LavalandWeaponLootSpawner }-крушитель
-    .suffix = { ent-LavalandWeaponLootSpawner.suffix }
+ent-CrusherWeaponLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Крушитель
     .desc = { ent-MarkerBase.desc }
-ent-CrusherUpgradeLootSpawner = { ent-CrusherWeaponLootSpawner }
-    .suffix = { ent-LavalandWeaponLootSpawner.suffix }, Улучшенный
+ent-CrusherUpgradeLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Крушитель, Улучшение
     .desc = { ent-MarkerBase.desc }
 
-ent-ProtoKineticWeaponLootSpawner = { ent-LavalandWeaponLootSpawner } прото-кинетическое
-    .suffix = { ent-LavalandWeaponLootSpawner.suffix }
+ent-ProtoKineticWeaponLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Прото-кинетическое
     .desc = { ent-MarkerBase.desc }
-ent-ProtoKineticWeaponSpaceLootSpawner = { ent-ProtoKineticWeaponLootSpawner }
-    .suffix = { ent-ProtoKineticWeaponLootSpawner.suffix }, Улучшенный
+ent-ProtoKineticWeaponSpaceLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Прото-кинетическое, Космическое улучшение
     .desc = { ent-MarkerBase.desc }
-ent-ProtoKineticUpgradeLootSpawner = { ent-ProtoKineticWeaponLootSpawner }
-    .suffix = { ent-ProtoKineticWeaponLootSpawner.suffix }, Улучшение
+ent-ProtoKineticUpgradeLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Прото-кинетическое, Улучшение
     .desc = { ent-MarkerBase.desc }
-ent-SecondaryKineticWeaponLootSpawner = { ent-ProtoKineticWeaponLootSpawner }
-    .suffix = { ent-ProtoKineticWeaponLootSpawner.suffix }, Вторичное
+ent-SecondaryKineticWeaponLootSpawner = спавнер - добыча
+    .suffix = Лаваленд, Оружие, Прото-кинетическое, Вторичное
     .desc = { ent-MarkerBase.desc }

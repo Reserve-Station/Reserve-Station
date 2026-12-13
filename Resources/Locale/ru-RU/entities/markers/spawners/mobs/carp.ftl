@@ -1,8 +1,8 @@
-ent-SpawnMobCarp = спавнер космический карп
+ent-SpawnMobCarp = спавнер - { ent-MobCarp }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobCarpMagic = спавнер мэджикарп
+ent-SpawnMobCarpMagic = спавнер - { ent-MobCarpMagic }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobCarpHolo = спавнер голокарп
+ent-SpawnMobCarpHolo = спавнер - { ent-MobCarpHolo }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobShark = спавнер космическая карпоакула
+ent-SpawnMobShark = спавнер - { ent-MobShark }
     .desc = { ent-MarkerBase.desc }

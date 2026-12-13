@@ -16,7 +16,7 @@
   - BRASS
   - BURNING
   - CHEESE-EATING
-#  - CHRISTMAS-STEALING # todo: bring back Dec 1st
+#  - CHRISTMAS-STEALING  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - CLOWN-POWERED
   - CLOWN
   - COLORFUL
@@ -407,6 +407,7 @@
   - BLOOD
   - BLOODY MARY
   - DOCTOR'S DELIGHT
+#  - EGGNOG  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - FOURTEEN-LOKO
   - GARGLE BLASTERS
   - LEAN
@@ -661,6 +662,7 @@
   - CAMERAS
   - CANDLES
   - CANDY BARS
+#  - CANDY CANES  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - CANISTERS
   - CONTAINERS
   - CATS
@@ -668,6 +670,7 @@
   - CHAIRS
   - CHEMICAL DISPENSERS
   - CHEMICALS
+#  - CHRISTMAS TREES  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - CRYO PODS
   - CLOSETS
   - CLOTHES
@@ -750,6 +753,7 @@
   - PLANTS
   - PLUSHIES
   - POSITRONIC BRAINS
+#  - PRESENTS  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - PUDDLES
   - RACKS
   - RADIOS
@@ -1104,11 +1108,13 @@
   - DRUGS
   - EELS
   - GANGSTERS
+#  - GINGERBREAD MEN  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - GODS
   - GRIFFONS
   - HERETICS # Goobstation
   - HORRORTERRORS
   - INSECTS
+#  - KRAMPUS  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
   - LIGHTS
   - MAINTS SLASHERS
   - MEGAFAUNA

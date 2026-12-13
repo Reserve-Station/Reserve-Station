@@ -20,7 +20,7 @@ public sealed partial class CCVars
         CVarDef.Create("chat.chat_sanitizer_enabled", true, CVar.SERVERONLY);
 
     /// <summary>
-    /// Replace slang with proper words (the chatsanitize replacement accent).
+    /// Replace slang and misspellings with proper words and brainrot with "брейнрот" (the chatsanitize replacement accent).
     /// </summary>
     public static readonly CVarDef<bool> ChatSanitizerWordReplacementsEnabled =
         CVarDef.Create("chat.chat_sanitizer_word_replacements_enabled", true, CVar.SERVERONLY);

@@ -1,9 +1,5 @@
-ent-MobHierophant = { ent-LavalandHierophantClub }
+ent-MobMegafaunaHierophant = иерофант
     .desc = Огромный металлический посох, словно повисший в воздухе в ожидании. Он заставит вас танцевать в такт его ритму.
-    .suffix = Босс, Посох, Иерофант, Лаваленд, Злой, AI
-ent-LavalandBossHierophant = { ent-MobHierophant }
-    .desc = { ent-MobHierophant.desc }
-    .suffix = { ent-MobHierophant.suffix }
 ent-LavalandHierophantSquare = квадрат иерофанта
     .desc = Лучше здесь не находиться...
     .suffix = НЕ МАППИТЬ

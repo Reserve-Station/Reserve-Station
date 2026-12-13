@@ -95,6 +95,7 @@ ent-WallBasaltCobblebrick = базальтовая стена
     .desc = { ent-WallCobblebrick.desc }
 ent-WallSnowCobblebrick = снежная стена
     .desc = Холодная, не такая уж непроходимая стена.
+    .suffix = Зима
 ent-WallAsteroidCobblebrick = астероидная булыжниковая стена
     .desc = { ent-WallCobblebrick.desc }
 ent-WallSandCobblebrick = песчаниковая булыжниковая стена

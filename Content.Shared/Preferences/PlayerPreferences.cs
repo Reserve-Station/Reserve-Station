@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-using System.Linq;
 using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -25,20 +24,6 @@ namespace Content.Shared.Preferences
             AdminOOCColor = adminOOCColor;
             ConstructionFavorites = constructionFavorites;
         }
-
-        public PlayerPreferences(IEnumerable<KeyValuePair<int, ICharacterProfile>> characters, int selectedCharacterIndex, Color adminOOCColor)
-            : this(characters, selectedCharacterIndex, adminOOCColor, new List<ProtoId<ConstructionPrototype>>())
-        {
-        }
-
-        public PlayerPreferences WithCharacters(IEnumerable<KeyValuePair<int, ICharacterProfile>> characters) =>
-            new(characters, SelectedCharacterIndex, AdminOOCColor, ConstructionFavorites);
-
-        public PlayerPreferences WithSlot(int slot) =>
-            new(_characters, slot, AdminOOCColor, ConstructionFavorites);
-
-        public PlayerPreferences WithAdminOOCColor(Color adminColor) =>
-            new(_characters, SelectedCharacterIndex, adminColor, ConstructionFavorites);
 
         /// <summary>
         ///     All player characters.

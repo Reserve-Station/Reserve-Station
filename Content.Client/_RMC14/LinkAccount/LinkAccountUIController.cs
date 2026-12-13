@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq; // Goob - ghost cosmetics
-using Content.Client.Lobby;
 using Content.Client.Lobby.UI;
 using Content.Client.Message;
 using Content.Goobstation.Common.CCVar;
@@ -32,7 +31,6 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
     [Dependency] private readonly IEntityManager _entityManager = default!; // Goob - ghost cosmetics
     [Dependency] private readonly IEntityNetworkManager _entityNet = default!; // Goob - ghost cosmetics
     [Dependency] private readonly LinkAccountManager _linkAccount = default!;
-    [Dependency] private readonly IClientPreferencesManager _preferencesManager = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!; // Goob - ghost cosmetics
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -221,7 +219,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
                 _patronPerksWindow.NTShoutout.Text = ntShoutout;
 
             SetTabTitle(_patronPerksWindow.GhostColorTab, Loc.GetString("rmc-ui-ghost-color"));
-            SetTabVisible(_patronPerksWindow.GhostColorTab, tier is { GhostColor: true });
+            SetTabVisible(_patronPerksWindow.GhostColorTab, tier is { GhostColor: true } or { GhostCosmetics: true } or { GhostParticles: true });  // Reserve edit: Maecenas System
             _patronPerksWindow.GhostColorSliders.Color = _linkAccount.GhostColor ?? Color.White;
             _patronPerksWindow.GhostColorSliders.OnColorChanged += OnGhostColorChanged;
             _patronPerksWindow.GhostColorClearButton.OnPressed += OnGhostColorClear;
@@ -232,8 +230,8 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             _patronPerksWindow.GhostColorSaveButton.Visible = tier is { GhostColor: true };  // Reserve edit: Maecenas System
 
             // Goob start - ghost cosmetics
-            SetTabTitle(_patronPerksWindow.GhostCosmeticsTab, Loc.GetString("goob-ui-ghost-cosmetics"));
-            SetTabVisible(_patronPerksWindow.GhostCosmeticsTab, tier is { GhostCosmetics: true } or { GhostParticles: true });
+            // SetTabTitle(_patronPerksWindow.GhostCosmeticsTab, Loc.GetString("goob-ui-ghost-cosmetics"));  // Reserve edit: Maecenas System
+            // SetTabVisible(_patronPerksWindow.GhostCosmeticsTab, tier is { GhostCosmetics: true } or { GhostParticles: true });  // Reserve edit: Maecenas System
 
             var cosmetics = _linkAccount.GhostCosmetics;
             _patronPerksWindow.GhostCosmeticsLabel.Visible = tier is { GhostCosmetics: true } or { GhostParticles: true };  // Reserve edit: Maecenas System
@@ -246,6 +244,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             PopulateGhostCosmetics(_patronPerksWindow.GhostMaskButton, GhostCosmeticCategory.Mask, cosmetics?.Mask);
             _patronPerksWindow.GhostCosmeticsSaveButton.OnPressed += OnGhostCosmeticsSave;
 
+            /* Reserve edit: Maecenas System
             if (tier is { GhostCosmetics: true } or { GhostParticles: true })
             {
                 _cosmeticsPreviewGhost = _entityManager.SpawnEntity("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
@@ -255,6 +254,12 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
                 _patronPerksWindow.GhostCosmeticsPreview.SetEntity(_cosmeticsPreviewGhost);
                 UpdateGhostCosmeticsPreview();
             }
+            */
+            _patronPerksWindow.GhostMaskButton.OnPressed += OnGhostCosmeticsChanged;  // Reserve edit: Maecenas System
+            _patronPerksWindow.GhostHatButton.OnPressed += OnGhostCosmeticsChanged;  // Reserve edit: Maecenas System
+            _patronPerksWindow.GhostParticlesButton.OnPressed += OnGhostCosmeticsChanged;  // Reserve edit: Maecenas System
+
+            SetupGhostPreview();  // Reserve edit: Maecenas System
             // Goob end
 
             // Goob start - ooc icon selection
@@ -333,6 +338,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         _patronPerksWindow.GhostColorSliders.Color = Color.White;
         _net.ClientSendMessage(new RMCClearGhostColorMsg());
         _linkAccount.GhostColor = null;  // Reserve edit: Maecenas System
+        SetupGhostPreview();  // Reserve edit: Maecenas System
     }
 
     private void OnGhostColorSave(ButtonEventArgs args)
@@ -342,6 +348,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
         _net.ClientSendMessage(new RMCChangeGhostColorMsg { Color = _patronPerksWindow.GhostColorSliders.Color });
         _linkAccount.GhostColor = _patronPerksWindow.GhostColorSliders.Color;  // Reserve edit: Maecenas System
+        SetupGhostPreview();  // Reserve edit: Maecenas System
     }
 
     // Goob start - ghost cosmetics
@@ -391,6 +398,31 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         _cosmeticsPreviewGhost = null;
     }
 
+    // Reserve edit start: Maecenas System
+    private void SetupGhostPreview()
+    {
+        if (_cosmeticsPreviewGhost != null)
+            DeleteGhostCosmeticsPreview();
+
+        if (_patronPerksWindow != null && _linkAccount.Tier is { GhostCosmetics: true } or { GhostParticles: true } or { GhostColor: true })
+        {
+            _cosmeticsPreviewGhost = _entityManager.SpawnEntity("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
+            if (_entityManager.TryGetComponent(_cosmeticsPreviewGhost.Value, out GhostColorComponent? previewColor))
+                previewColor.Color = _linkAccount.GhostColor;
+
+            _patronPerksWindow.GhostCosmeticsPreview.SetEntity(_cosmeticsPreviewGhost);
+            UpdateGhostCosmeticsPreview();
+        }
+    }
+
+    private void OnGhostCosmeticsChanged(ButtonEventArgs args)
+    {
+        if (_patronPerksWindow is not { IsOpen: true })
+            return;
+
+        _patronPerksWindow.GhostCosmeticsSaveButton.Disabled = false;
+    }
+    // Reserve edit end: Maecenas System
 
     private void OnGhostCosmeticsSave(ButtonEventArgs args)
     {

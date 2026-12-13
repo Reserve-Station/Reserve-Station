@@ -188,6 +188,11 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/mateba.ogg
+  # Reserve edit start: Better spawners
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  # Reserve edit end: Better spawners
   - type: StaticPrice
     price: 3000
   - type: CombatPower # Goobstation

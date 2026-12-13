@@ -124,7 +124,6 @@ public sealed class EscapeUIController : UIController, IOnStateEntered<GameplayS
             new CreditsWindow().Open();
         };
 
-
         _escapeWindow.TokenShopButton.OnPressed += _ =>
         {
             CloseEscapeWindow();

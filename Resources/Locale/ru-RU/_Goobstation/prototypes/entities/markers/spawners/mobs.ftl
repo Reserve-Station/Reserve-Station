@@ -19,12 +19,16 @@ ent-SpawnMobWhiteWolf = спавнер - { ent-MobWhiteWolf }
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMobLivingCurse = спавнер - { ent-MobLivingCurse }
     .desc = { ent-MarkerBase.desc }
+    .suffix = Хэллоуин, Злой
 ent-SpawnMobAbyssCrawler = спавнер - { ent-MobAbyssCrawler }
     .desc = { ent-MarkerBase.desc }
+    .suffix = Хэллоуин, Злой
 ent-SpawnMobSpookyGhost1 = спавнер - { ent-MobSpookyGhost1 }
     .desc = { ent-MarkerBase.desc }
+    .suffix = Призрак, Хэллоуин, Злой
 ent-SpawnBaseMobGlutton = спавнер - { ent-BaseMobGlutton }
     .desc = { ent-MarkerBase.desc }
+    .suffix = Хэллоуин, Злой, Клоун
 ent-SpawnMobNanites = спавнер - { ent-MobNanites }
     .desc = { ent-MarkerBase.desc }
 
@@ -91,9 +95,6 @@ ent-SpawnCMMobXenoQueenSentient = спавнер - { ent-CMMobXenoQueenSentient 
 ent-SpawnCMMobXenoRogueKingSentient = спавнер - { ent-CMMobXenoRogueKingSentient }
     .desc = { ent-MarkerBase.desc }
     .suffix = Роль призрака
-
-ent-SpawnMobHierophant = спавнер - { ent-MobHierophant }
-    .desc = { ent-MarkerBase.desc }
 
 ent-SpawnPointShaftMiner = { ent-SpawnPointJobBase }
     .desc = { ent-SpawnPointJobBase.desc }

@@ -1,3 +1,3 @@
-ent-LavalandBossBubblegum = Жвачка
+ent-MobMegafaunaBubblegum = Жвачка
     .desc = В том, что считается иерархией среди демонов-убийц, этот - король.
-    .suffix = Лаваленд, Босс
+    .suffix = НЕ МАППИТЬ, НЕЗАВЕРШЕНО

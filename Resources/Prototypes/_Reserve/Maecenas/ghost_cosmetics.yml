@@ -1,0 +1,21 @@
+- type: ghostCosmetic
+  id: GhostCosmeticHolyStars
+  name: ghost-cosmetic-holy-stars
+  category: Particles
+  trail:
+    maxPoints: 40
+    lineWidth: 2.6
+    minDistance: 0.10
+    decayDelay: 2.6
+    decayInterval: 0.15
+    shader: HolyStarsTrail
+
+- type: ghostCosmetic
+  id: GhostCosmeticNightSky
+  name: ghost-cosmetic-night-sky
+  category: Particles
+  trail:
+    maxPoints: 64
+    lineWidth: 0.65
+    minDistance: 0.10
+    shader: NightSkyTrail

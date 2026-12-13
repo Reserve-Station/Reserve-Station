@@ -22,4 +22,4 @@ ent-RCDRechargingCE = экспериментальный РСУ
     .suffix = Автозарядка
 ent-HandheldFaxNTR = ручной факс представителя NanoTrasen
     .desc = { ent-HandheldFax.desc }
-    .suffix = ЦентКом
+    .suffix = Представитель NanoTrasen

@@ -1,7 +1,7 @@
 ent-MobWeldbot = сварбот
     .desc = Не замена инженеру, но лучше, чем ничего.
     .suffix = Минибот, AI
-ent-SpawnMobWeldbot = спавнер сварбота
+ent-SpawnMobWeldbot = спавнер - { ent-MobWeldbot }
     .desc = { ent-MarkerBase.desc }
     .suffix = Минибот
 ent-SpawnMobWeldbotChance10 = { ent-SpawnMobWeldbot }

@@ -1,3 +1,3 @@
-ent-LavalandBossColossus = Колосс
+ent-MobMegafaunaColossus = Колосс
     .desc = Чудовищное существо, защищённое тяжёлым щитом.
-    .suffix = Лаваленд, Босс
+    .suffix = НЕ МАППИТЬ, НЕЗАВЕРШЕНО

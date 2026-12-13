@@ -99,7 +99,7 @@ namespace Content.Server.Tabletop
             if (component.HologramsSpawned > component.MaximumHologramsAllowed)
             {
                 _chat.SendAdminAlert($"{EntityManager.ToPrettyString(args.User):user} is attempting to put more holograms than allowed in a gameboard.");
-                _popupSystem.PopupEntity("Nuh uh.", uid, args.User);
+                _popupSystem.PopupEntity(Loc.GetString("tabletop-too-many-holograms"), uid, args.User); // Reserve edit: Localization
                 return;
 
             }
