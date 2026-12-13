@@ -116,26 +116,6 @@
 <GuideEntityEmbed Entity="d6DiceLeatherboundOrange"/>
 </Box>
 
-## EvacPod
-[color=#9fed58]EvacPod[/color] - карточная игра на выживание и обсуждение для 4 и более игроков. В секторе случилась катастрофа, и все добрались до эвакуационного шаттла - но мест на нём хватит не всем. Каждый игрок получает карты своего персонажа: профессию, биологию, здоровье, хобби, багаж, факт о себе и особое условие. Раунд за раундом игроки раскрывают карты, убеждают остальных в своей полезности и голосуют, кого не брать на шаттл. Карты шаттла и угроз меняют ситуацию по ходу игры.
-
-Всё нужное лежит в [color=#9fed58]игровом наборе EvacPod[/color]: колоды карт всех типов, ковры для разметки мест игроков и книга с подробными правилами.
-<Box>
-<GuideEntityEmbed Entity="BoxPlaysetEvacPod"/>
-<GuideEntityEmbed Entity="BookEvacPodStandartRules"/>
-</Box>
-<Box>
-<GuideEntityEmbed Entity="EvacPodCarpet"/>
-</Box>
-<Box>
-<GuideEntityEmbed Entity="CardBoxEvacPodCatastrophe"/>
-<GuideEntityEmbed Entity="CardBoxEvacPodProfession"/>
-</Box>
-<Box>
-<GuideEntityEmbed Entity="CardBoxEvacPodHealth"/>
-<GuideEntityEmbed Entity="CardBoxEvacPodShuttle"/>
-</Box>
-
 ## Дартс
 Повесьте мишень, возьмите дротики - и устройте чемпионат в баре. Подробнее - в разделе [textlink="Фитнес и спорт" link="FitnessAndSports"].
 <Box>
@@ -144,7 +124,7 @@
 </Box>
 
 # Торгомат «Безобидные развлечения»
-Почти всё для настольных игр продаётся в торгомате [color=#9fed58]«Безобидные развлечения»[/color]: кости, доски, поля боя, листы персонажей, колоды карт, покерные фишки, набор EvacPod и коробки с минифигурками. Если покопаться в нём как следует, можно найти и кое-что ещё.
+Почти всё для настольных игр продаётся в торгомате [color=#9fed58]«Безобидные развлечения»[/color]: кости, доски, поля боя, листы персонажей, колоды карт, покерные фишки и коробки с минифигурками. Если покопаться в нём как следует, можно найти и кое-что ещё.
 <Box>
 <GuideEntityEmbed Entity="VendingMachineGames"/>
 </Box>
