@@ -19,6 +19,7 @@
     Xenoborgs: 2
     SleeperAgents: 2
     ParadoxCloneSpawn: 2
+    TerminatorSpawn: 2 # Reserve edit: Exterminator
     LoneAbductorSpawn: 2
     DuoAbductorSpawn: 2
     NinjaSpawn: 4
@@ -143,6 +144,10 @@
     weight: 1
   - id: MimeAssassinMidround
     weight: 1
+  # Reserve edit start: Exterminator
+  - id: TerminatorSpawn
+    weight: 1
+  # Reserve edit end: Exterminator
   - id: TunnelClownMidround
     weight: 0.5
 
