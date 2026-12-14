@@ -6,6 +6,10 @@
   abstract: true
   components:
   - type: Cybernetics
+  # Reserve edit start: Inedible cybernetics
+  - type: Edible
+    requiresSpecialDigestion: true
+  # Reserve edit end
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Cybernetics/organs.rsi
   - type: Tag
