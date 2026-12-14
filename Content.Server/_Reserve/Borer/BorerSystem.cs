@@ -1,4 +1,5 @@
 // Adapted from martell-gh, White Dream cortical borer PR #17 (frosty-dev/ss14-core).
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Server.Administration;
@@ -89,6 +90,8 @@ public sealed class BorerSystem : EntitySystem
         SubscribeLocalEvent<ReserveBorerComponent, BorerResistActionEvent>(OnResist);
         SubscribeLocalEvent<ReserveBorerComponent, BorerResistDoAfterEvent>(OnResistFinished);
         SubscribeLocalEvent<ReserveBorerComponent, EntityTerminatingEvent>(OnWormTerminating, before: new[] { typeof(MindSystem) });
+        SubscribeLocalEvent<BorerHostComponent, BorerInjectMenuActionEvent>(OnHostInjectMenu);
+        SubscribeLocalEvent<BorerHostComponent, BorerInjectMessage>(OnHostInject);
         SubscribeLocalEvent<BorerHostComponent, BorerReleaseActionEvent>(OnRelease);
         SubscribeLocalEvent<BorerHostComponent, BorerReproduceActionEvent>(OnReproduce);
         SubscribeLocalEvent<BorerHostComponent, BorerReproduceDoAfterEvent>(OnReproduceFinished);
@@ -290,7 +293,7 @@ public sealed class BorerSystem : EntitySystem
         comp.Points -= ControlCost;
         comp.Controlling = true;
         SetWormActions(uid, link, ResistAction, SpeakAction);
-        foreach (var proto in new[] { ReleaseAction, ReproduceAction })
+        foreach (var proto in new[] { ReleaseAction, ReproduceAction, InjectAction })
             if (_actions.AddAction(host, proto) is {} action)
                 link.HostActions.Add(action);
         Dirty(uid, comp);
@@ -309,6 +312,12 @@ public sealed class BorerSystem : EntitySystem
         var wormPresent = link.WormMind is {} wormMind && _minds.TryGetMind(host, out var currentWorm, out _) && currentWorm == wormMind;
         var hostPresent = link.HostMind is {} hostMind && _minds.TryGetMind(uid, out var currentHost, out _) && currentHost == hostMind;
         comp.Controlling = false;
+        // The returning host must not inherit the parasite's open reagent menu.
+        if (!hostTerminating)
+        {
+            _ui.CloseUi(host, BorerUiKey.Key);
+            _ui.SetUiState(host, BorerUiKey.Key, null);
+        }
         var wormDestination = !wormTerminating && (hostPresent || !_minds.TryGetMind(uid, out _, out _));
         var hostDestination = !hostTerminating && (wormPresent || !_minds.TryGetMind(host, out _, out _));
         if (wormPresent)
@@ -398,47 +407,85 @@ public sealed class BorerSystem : EntitySystem
 
     private void OnInjectMenu(EntityUid uid, ReserveBorerComponent comp, BorerInjectMenuActionEvent args)
     {
-        if (!args.Handled && comp.Infested && !comp.Controlling)
-        {
-            OpenMenu(uid, comp, false);
-            args.Handled = true;
-        }
+        if (!args.Handled)
+            args.Handled = TryOpenInjectionMenu(uid);
+    }
+
+    private void OnHostInjectMenu(EntityUid uid, BorerHostComponent comp, BorerInjectMenuActionEvent args)
+    {
+        if (!args.Handled)
+            args.Handled = TryOpenInjectionMenu(uid);
+    }
+
+    // Resolve the parasite from the acting body, not from client-supplied data.
+    // During possession only the parasite's mind in the host can spend chemicals.
+    private bool TryGetInjectionSource(EntityUid actor, out EntityUid worm,
+        [NotNullWhen(true)] out ReserveBorerComponent? comp, out EntityUid host)
+    {
+        worm = TryComp<BorerHostComponent>(actor, out var possessed) ? possessed.Worm : actor;
+        comp = null;
+        host = default;
+        if (TerminatingOrDeleted(actor) || TerminatingOrDeleted(worm)
+            || !TryComp(worm, out comp) || !comp.Infested
+            || !TryComp<BorerLinkComponent>(worm, out var link) || link.Exiting
+            || link.Host is not {} target || TerminatingOrDeleted(target)
+            || !TryComp<BorerHostComponent>(target, out var hostComp) || hostComp.Worm != worm)
+            return false;
+
+        host = target;
+        if (!comp.Controlling)
+            return actor == worm;
+
+        return actor == host && link.WormMind is {} expected
+            && _minds.TryGetMind(actor, out var current, out _) && current == expected;
+    }
+
+    private bool TryOpenInjectionMenu(EntityUid actor)
+    {
+        if (!TryGetInjectionSource(actor, out var worm, out var comp, out var host))
+            return false;
+
+        // Bind to the body controlled by the parasite; no access to the contained worm is needed.
+        if (actor != worm && !_ui.HasUi(actor, BorerUiKey.Key))
+            _ui.SetUi(actor, BorerUiKey.Key, new InterfaceData("BorerBoundUserInterface"));
+        return OpenMenu(actor, comp, host, false);
     }
 
     private void OnScan(EntityUid uid, ReserveBorerComponent comp, BorerScanActionEvent args)
     {
-        if (!args.Handled && comp.Infested && !comp.Controlling)
-        {
-            OpenMenu(uid, comp, true);
-            args.Handled = true;
-        }
+        if (!args.Handled && TryGetInjectionSource(uid, out _, out var source, out var host))
+            args.Handled = OpenMenu(uid, source, host, true);
     }
 
-    private void OpenMenu(EntityUid uid, ReserveBorerComponent comp, bool scan)
+    private bool OpenMenu(EntityUid uid, ReserveBorerComponent comp, EntityUid host, bool scan)
     {
-        if (!TryComp<BorerLinkComponent>(uid, out var link) || link.Host is not {} host)
-            return;
         var blood = new Dictionary<string, FixedPoint2>();
         if (scan && _solutions.TryGetSolution(host, BloodstreamComponent.DefaultBloodSolutionName, out _, out var solution))
             foreach (var reagent in solution.Contents)
                 blood[reagent.Reagent.Prototype] = blood.GetValueOrDefault(reagent.Reagent.Prototype) + reagent.Quantity;
         var reagents = ReagentCosts.Where(kv => _protos.TryIndex<ReagentPrototype>(kv.Key, out _)).ToDictionary();
         _ui.SetUiState(uid, BorerUiKey.Key, new BorerUiState(scan, comp.Points, reagents, blood));
-        _ui.TryOpenUi(uid, BorerUiKey.Key, uid);
+        return _ui.TryOpenUi(uid, BorerUiKey.Key, uid);
     }
 
-    private void OnInject(EntityUid uid, ReserveBorerComponent comp, BorerInjectMessage args)
+    private void OnInject(EntityUid uid, ReserveBorerComponent comp, BorerInjectMessage args) =>
+        HandleInjectionMessage(uid, args);
+
+    private void OnHostInject(EntityUid uid, BorerHostComponent comp, BorerInjectMessage args) =>
+        HandleInjectionMessage(uid, args);
+
+    private void HandleInjectionMessage(EntityUid uid, BorerInjectMessage args)
     {
-        if (args.Actor != uid || !TryInject(uid, args.Reagent))
+        if (args.Actor != uid || !Equals(args.UiKey, BorerUiKey.Key)
+            || !_ui.IsUiOpen(uid, BorerUiKey.Key, uid) || !TryInject(uid, args.Reagent))
             return;
-        OpenMenu(uid, comp, false);
+        TryOpenInjectionMenu(uid);
     }
 
-    public bool TryInject(EntityUid uid, string reagent)
+    public bool TryInject(EntityUid actor, string reagent)
     {
-        if (!TryComp<ReserveBorerComponent>(uid, out var comp) || !comp.Infested || comp.Controlling
-            || !TryComp<BorerLinkComponent>(uid, out var link) || link.Host is not {} host
-            || TerminatingOrDeleted(host) || !ReagentCosts.TryGetValue(reagent, out var cost)
+        if (!TryGetInjectionSource(actor, out var worm, out var comp, out var host)
+            || !ReagentCosts.TryGetValue(reagent, out var cost)
             || comp.Points < cost || !_protos.TryIndex<ReagentPrototype>(reagent, out _))
             return false;
         var solution = new Solution();
@@ -446,7 +493,7 @@ public sealed class BorerSystem : EntitySystem
         if (!_blood.TryAddToBloodstream(host, solution))
             return false;
         comp.Points -= cost;
-        Dirty(uid, comp);
+        Dirty(worm, comp);
         _reactive.DoEntityReaction(host, solution, ReactionMethod.Injection);
         return true;
     }
@@ -492,9 +539,17 @@ public sealed class BorerSystem : EntitySystem
             if (comp.Points < int.MaxValue)
                 comp.Points++;
             Dirty(uid, comp);
-            if (!comp.Controlling && _ui.IsUiOpen(uid, BorerUiKey.Key, uid)
-                && _ui.TryGetUiState<BorerUiState>(uid, BorerUiKey.Key, out var menu) && !menu.Scan)
-                _ui.SetUiState(uid, BorerUiKey.Key, new BorerUiState(false, comp.Points, menu.Reagents, menu.Blood));
+            var actor = comp.Controlling ? host : uid;
+            if (!_ui.IsUiOpen(actor, BorerUiKey.Key, actor))
+                continue;
+            if (!TryGetInjectionSource(actor, out _, out _, out _))
+            {
+                _ui.CloseUi(actor, BorerUiKey.Key);
+                _ui.SetUiState(actor, BorerUiKey.Key, null);
+                continue;
+            }
+            if (_ui.TryGetUiState<BorerUiState>(actor, BorerUiKey.Key, out var menu) && !menu.Scan)
+                _ui.SetUiState(actor, BorerUiKey.Key, new BorerUiState(false, comp.Points, menu.Reagents, menu.Blood));
         }
     }
 }
