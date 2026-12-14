@@ -43,6 +43,9 @@ public abstract class SharedLaserPointerSystem : EntitySystem
         // Reserve edit start: Network input validation
         if (args.SenderSession.AttachedEntity is not { } user || !_hands.IsHolding(user, pointer))
             return;
+
+        if (msg.Dir is { } dir && (!float.IsFinite(dir.X) || !float.IsFinite(dir.Y)))
+            return;
         // Reserve edit end
 
         if (!TryComp(pointer, out LaserPointerComponent? laser))

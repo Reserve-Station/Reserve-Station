@@ -201,6 +201,13 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!swap.AllowSecondaryTarget)
             return;
 
+        // Reserve edit start: Network input validation
+        if (target != null
+            && (!TryComp(action, out EntityTargetActionComponent? entityTarget)
+                || !Actions.ValidateEntityTarget(user, target.Value, (action, entityTarget))))
+            return;
+        // Reserve edit end
+
         swap.SecondaryTarget = target;
         Dirty(action, swap);
     }
@@ -1035,7 +1042,9 @@ public abstract class SharedSpellsSystem : EntitySystem
             var secondaryTargetXform = Transform(secondaryTarget);
 
             if (secondaryTargetXform.MapID == userXform.MapID &&
-                TransformSystem.InRange((ev.Performer, userXform), (secondaryTarget, secondaryTargetXform), ev.Range))
+                TransformSystem.InRange((ev.Performer, userXform), (secondaryTarget, secondaryTargetXform), ev.Range)
+                && TryComp(ev.Action, out EntityTargetActionComponent? entityTarget) // Reserve edit: Network input validation
+                && Actions.ValidateEntityTarget(ev.Performer, secondaryTarget, (ev.Action.Owner, entityTarget))) // Reserve edit: Network input validation
                 Swap(secondaryTarget, secondaryTargetXform, ev.Target, targetXform, ev.Sound, ev.Effect, false);
         }
 

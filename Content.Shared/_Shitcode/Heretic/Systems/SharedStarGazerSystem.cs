@@ -73,11 +73,17 @@ public abstract class SharedStarGazerSystem : EntitySystem
         if (xform.MapID != ev.Coordinates.MapId)
             return;
 
+        if (!float.IsFinite(ev.Coordinates.X) || !float.IsFinite(ev.Coordinates.Y)) // Reserve edit: Network input validation
+            return;
+
         var pos = ev.Coordinates;
         var ourPos = Xform.GetWorldPosition(xform);
 
         var dir = pos.Position - ourPos;
         var len = dir.Length();
+        if (len <= 0.001f) // Reserve edit: Network input validation
+            return;
+
         var newLen = Math.Clamp(len, starGaze.MinMaxLaserRange.X, starGaze.MinMaxLaserRange.Y);
         if (Math.Abs(len - newLen) > 0.01f)
             pos = new MapCoordinates(ourPos + dir * newLen / len, xform.MapID);
