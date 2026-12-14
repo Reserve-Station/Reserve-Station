@@ -1,0 +1,98 @@
+- type: entity
+  name: basic borer
+  id: MobBorerBase
+  parent: SimpleSpaceMobBase
+  abstract: true
+  description: It looks like it's making you lose your mind.
+  components:
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: _Reserve/Borer/borer.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: borer
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: borer
+      Dead:
+        Base: dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 4
+  - type: Tag
+    tags:
+    - CannotSuicide
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Slime
+        Quantity: 30
+    bloodlossDamage:
+      types:
+        Bloodloss:
+          1
+    bloodlossHealDamage:
+      types:
+        Bloodloss:
+          -0.25
+  - type: NoSlip
+  - type: GhostTakeoverAvailable
+  - type: GhostRole
+    makeSentient: true
+    name: ghost-role-information-borer-name
+    description: ghost-role-information-borer-description
+    rules: ghost-role-information-borer-rules
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+  - type: CombatMode
+  - type: Actions
+  - type: Speech
+    enabled: false
+
+- type: entity
+  name: Cortical Borer
+  parent: MobBorerBase
+  id: MobSimpleBorer
+  components:
+  - type: ReserveBorer
+  - type: UserInterface
+    interfaces:
+      enum.BorerUiKey.Key:
+        type: BorerBoundUserInterface
+
+- type: entity
+  id: SpawnPointGhostBorer
+  name: cortical borer ghost role spawn point
+  suffix: cortical borer
+  parent: MarkerBase
+  components:
+  - type: GhostRole
+    name: ghost-role-information-borer-name
+    description: ghost-role-information-borer-description
+    rules: ghost-role-information-borer-rules
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+  - type: GhostRoleMobSpawner
+    prototype: MobSimpleBorer
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: _Reserve/Borer/borer.rsi
+        state: borer
