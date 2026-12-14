@@ -14,6 +14,7 @@ using Content.Server.Roles;
 using Content.Server.Station.Systems;
 using Content.Server._Reserve.BattleRoyale.Components;
 using Content.Server._Reserve.BattleRoyale.Rules.Components;
+using Content.Shared._Reserve.BattleRoyale.Roles;
 using Robust.Shared.Audio;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.CombatMode.Pacification;
@@ -462,8 +463,15 @@ namespace Content.Server._Reserve.BattleRoyale.Rules
                     actor.PlayerSession?.Status != SessionStatus.InGame)
                     continue;
 
-                if (_mobState.IsAlive(uid, mobState))
-                    result.Add(uid);
+                if (!_mobState.IsAlive(uid, mobState))
+                    continue;
+
+                // Only actual participants count, not ghost roles
+                if (!_mind.TryGetMind(uid, out var mindId, out _)
+                    || !_role.MindHasRole<BattleRoyaleFighterRoleComponent>(mindId))
+                    continue;
+
+                result.Add(uid);
             }
 
             return result;

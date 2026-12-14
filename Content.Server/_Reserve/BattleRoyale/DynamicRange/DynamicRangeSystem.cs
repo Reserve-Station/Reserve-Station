@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
-using System.Linq;
 using Content.Shared._Reserve.BattleRoyale.DynamicRange;
 using Content.Shared.Salvage;
 using Content.Server.Audio;
@@ -25,6 +24,12 @@ namespace Content.Server._Reserve.BattleRoyale.DynamicRange;
 public sealed partial class DynamicRangeSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapManager = default!;
+
+    // Smallest range change worth re-sending to clients while shrinking.
+    private const float MinRangeUpdateStep = 0.05f;
+
+    private const float OutOfBoundsCheckInterval = 0.25f;
+    private float _outOfBoundsCheckTimer;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -63,6 +68,11 @@ public sealed partial class DynamicRangeSystem : EntitySystem
         base.Update(frameTime);
 
         var curTime = _timing.CurTime;
+
+        _outOfBoundsCheckTimer += frameTime;
+        var checkOutOfBounds = _outOfBoundsCheckTimer >= OutOfBoundsCheckInterval;
+        if (checkOutOfBounds)
+            _outOfBoundsCheckTimer = 0f;
 
         var query = EntityQueryEnumerator<DynamicRangeComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -152,7 +162,8 @@ public sealed partial class DynamicRangeSystem : EntitySystem
                     }
                 }
 
-                if (Math.Abs(targetRange - comp.Range) >= 0.001f)
+                var minStep = shrinkProgress >= 1.0f ? 0.001f : MinRangeUpdateStep;
+                if (Math.Abs(targetRange - comp.Range) >= minStep)
                 {
                     comp.Range = targetRange;
                     UpdateVisualization(uid, comp);
@@ -181,39 +192,49 @@ public sealed partial class DynamicRangeSystem : EntitySystem
                 comp.PreviousOrigin = comp.Origin;
             }
 
-            var searchRadius = Math.Max(comp.MinSearchRange, comp.Range * comp.SearchRangeMultiplier);
-            var coordinates = new EntityCoordinates(uid, comp.Origin);
-            var players = _lookup.GetEntitiesInRange(coordinates, searchRadius, LookupFlags.Dynamic | LookupFlags.Approximate)
-                .Where(e => HasComp<MobStateComponent>(e));
+            if (checkOutOfBounds)
+                DamageOutOfBounds(uid, comp, curTime);
+        }
+    }
 
-            foreach (var player in players)
+    private void DamageOutOfBounds(EntityUid uid, DynamicRangeComponent comp, TimeSpan curTime)
+    {
+        var searchRadius = Math.Max(comp.MinSearchRange, comp.Range * comp.SearchRangeMultiplier);
+        var xform = _xformQuery.GetComponent(uid);
+        var mapId = xform.MapID;
+        var centerPos = _transform.GetWorldPosition(xform) + comp.Origin;
+
+        // Only mobs take zone damage, so walk them directly instead of searching every dynamic entity on the map
+        var mobs = EntityQueryEnumerator<MobStateComponent, TransformComponent>();
+        while (mobs.MoveNext(out var player, out _, out var playerXform))
+        {
+            if (playerXform.MapID != mapId)
+                continue;
+
+            var distance = (_transform.GetWorldPosition(playerXform) - centerPos).Length();
+            if (distance > searchRadius)
+                continue;
+
+            if (distance <= comp.Range)
             {
-                var playerPos = _transform.GetWorldPosition(player);
-                var centerPos = _transform.GetWorldPosition(uid) + comp.Origin;
-                var distance = (playerPos - centerPos).Length();
-
-                if (distance > comp.Range)
-                {
-                    if (!comp.LastDamageTimes.TryGetValue(player, out var lastDamage) ||
-                        (curTime - lastDamage).TotalSeconds >= comp.DamageInterval)
-                    {
-                        var suffocationDamage = new DamageSpecifier
-                        {
-                            DamageDict = new Dictionary<string, FixedPoint2>
-                            {
-                                { comp.DamageType, FixedPoint2.New(comp.OutOfBoundsDamage) }
-                            }
-                        };
-
-                        _damageableSystem.TryChangeDamage(player, suffocationDamage, origin: uid);
-                        comp.LastDamageTimes[player] = curTime;
-                    }
-                }
-                else
-                {
-                    comp.LastDamageTimes.Remove(player);
-                }
+                comp.LastDamageTimes.Remove(player);
+                continue;
             }
+
+            if (comp.LastDamageTimes.TryGetValue(player, out var lastDamage)
+                && (curTime - lastDamage).TotalSeconds < comp.DamageInterval)
+                continue;
+
+            var suffocationDamage = new DamageSpecifier
+            {
+                DamageDict = new Dictionary<string, FixedPoint2>
+                {
+                    { comp.DamageType, FixedPoint2.New(comp.OutOfBoundsDamage) }
+                }
+            };
+
+            _damageableSystem.TryChangeDamage(player, suffocationDamage, origin: uid);
+            comp.LastDamageTimes[player] = curTime;
         }
     }
 
