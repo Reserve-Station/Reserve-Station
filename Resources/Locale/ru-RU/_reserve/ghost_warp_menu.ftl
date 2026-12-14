@@ -1,0 +1,16 @@
+ghost-warp-menu-tab-locations = Локации ({ $count })
+ghost-warp-menu-tab-crew = Экипаж ({ $count })
+ghost-warp-menu-tab-antags = Антагонисты ({ $count })
+ghost-warp-menu-tab-ghost-roles = Роли призраков ({ $count })
+ghost-warp-menu-search = Поиск
+ghost-warp-menu-refresh = Обновить
+ghost-warp-menu-empty = Пока здесь пусто.
+ghost-warp-menu-other = Прочие
+ghost-warp-menu-unknown = Неизвестно
+ghost-warp-menu-group = { $name } ({ $count })
+ghost-warp-menu-group-entry = { $group }: { $entry }
+ghost-warp-menu-player = { $name } ({ $detail })
+ghost-warp-menu-player-markers = { $text } [{ $markers }]
+ghost-warp-menu-marker-critical = крит
+ghost-warp-menu-marker-dead = смерть
+ghost-warp-menu-marker-ssd = ССД

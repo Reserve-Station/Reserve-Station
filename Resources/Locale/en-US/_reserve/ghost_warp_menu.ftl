@@ -1,0 +1,16 @@
+ghost-warp-menu-tab-locations = Locations ({ $count })
+ghost-warp-menu-tab-crew = Crew ({ $count })
+ghost-warp-menu-tab-antags = Antagonists ({ $count })
+ghost-warp-menu-tab-ghost-roles = Ghost roles ({ $count })
+ghost-warp-menu-search = Search
+ghost-warp-menu-refresh = Refresh
+ghost-warp-menu-empty = Nothing here yet.
+ghost-warp-menu-other = Other
+ghost-warp-menu-unknown = Unknown
+ghost-warp-menu-group = { $name } ({ $count })
+ghost-warp-menu-group-entry = { $group }: { $entry }
+ghost-warp-menu-player = { $name } ({ $detail })
+ghost-warp-menu-player-markers = { $text } [{ $markers }]
+ghost-warp-menu-marker-critical = crit
+ghost-warp-menu-marker-dead = dead
+ghost-warp-menu-marker-ssd = SSD
