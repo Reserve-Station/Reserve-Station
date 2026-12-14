@@ -62,6 +62,10 @@ public sealed partial class WoundSystem : EntitySystem
 
     private const double WoundJobTime = 0.005;
     private readonly JobQueue _woundJobQueue = new(WoundJobTime);
+    // Reserve edit start: Update throttling
+    private const float HealScanInterval = 1f;
+    private float _healScanTimer;
+    // Reserve edit end
     public sealed class WoundJob : Job<object>
     {
         private readonly WoundSystem _self;
@@ -132,6 +136,14 @@ public sealed partial class WoundSystem : EntitySystem
             return;
 
         _woundJobQueue.Process();
+
+        // Reserve edit start: Update throttling
+        _healScanTimer += frameTime;
+        if (_healScanTimer < HealScanInterval)
+            return;
+
+        _healScanTimer -= HealScanInterval;
+        // Reserve edit end
 
         // If this still causes lag, we go with the nuclear option of also checking for ConsciousnessComponent :niceportrait:
         using var query = EntityQueryEnumerator<BodyComponent, DamageableComponent>();

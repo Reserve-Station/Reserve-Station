@@ -60,6 +60,9 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly SharedRoleSystem _role = default!;
     [Dependency] private readonly VampireSystem _vampire = default!;
     [Dependency] private readonly Content.Server.Actions.ActionsSystem _actions = default!;
+
+    private const float HolyWaterCheckInterval = 1f;
+    private float _holyWaterCheckTimer;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
@@ -103,7 +106,13 @@ public sealed class DantalionSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        // Check holy water consumption for all thralls
+        _holyWaterCheckTimer += frameTime;
+        if (_holyWaterCheckTimer < HolyWaterCheckInterval)
+            return;
+
+        _holyWaterCheckTimer = 0f;
+
+        // Count the holy water each thrall has metabolized since the last check
         var query = EntityQueryEnumerator<VampireThrallComponent>();
         while (query.MoveNext(out var uid, out var thrall))
         {
@@ -111,10 +120,12 @@ public sealed class DantalionSystem : EntitySystem
                 continue;
 
             var holywater = _solution.GetTotalPrototypeQuantity(uid, thrall.HolyWaterReagentId);
-            if (holywater <= FixedPoint2.Zero)
+            var metabolized = thrall.HolyWaterLastQuantity - holywater;
+            thrall.HolyWaterLastQuantity = holywater;
+            if (metabolized <= FixedPoint2.Zero)
                 continue;
 
-            thrall.HolyWaterConsumed += holywater;
+            thrall.HolyWaterConsumed += metabolized;
 
             if (thrall.HolyWaterConsumed >= thrall.HolyWaterToBreakFree)
             {
