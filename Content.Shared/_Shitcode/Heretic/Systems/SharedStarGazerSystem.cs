@@ -62,9 +62,9 @@ public abstract class SharedStarGazerSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnGetPosition(LaserBeamEndpointPositionEvent ev)
+    private void OnGetPosition(LaserBeamEndpointPositionEvent ev, EntitySessionEventArgs args) // Reserve edit: Network input validation
     {
-        if (!TryGetEntity(ev.Uid, out var uid))
+        if (!TryGetEntity(ev.Uid, out var uid) || uid != args.SenderSession.AttachedEntity) // Reserve edit: Network input validation
             return;
 
         if (!TryComp(uid.Value, out StarGazeComponent? starGaze) || !TryComp(uid.Value, out TransformComponent? xform))

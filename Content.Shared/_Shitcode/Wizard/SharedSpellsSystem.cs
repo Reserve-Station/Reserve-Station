@@ -183,13 +183,20 @@ public abstract class SharedSpellsSystem : EntitySystem
         SubscribeAllEvent<SetSwapSecondaryTarget>(OnSwapSecondaryTarget);
     }
 
-    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev)
+    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev, EntitySessionEventArgs args) // Reserve edit: Network input validation
     {
         var action = GetEntity(ev.Action);
         var target = GetEntity(ev.Target);
 
         if (!TryComp(action, out SwapSpellComponent? swap))
             return;
+
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } user
+            || Actions.GetAction(action, false) is not { } actionEnt
+            || actionEnt.Comp.AttachedEntity != user)
+            return;
+        // Reserve edit end
 
         if (!swap.AllowSecondaryTarget)
             return;

@@ -22,11 +22,16 @@ public sealed class TargetingSystem : SharedTargetingSystem
 
     private void OnTargetChange(TargetChangeEvent message, EntitySessionEventArgs args)
     {
-        if (!TryComp<TargetingComponent>(GetEntity(message.Uid), out var target))
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } player
+            || message.Uid != GetNetEntity(player)
+            || Array.IndexOf(GetValidParts(), message.BodyPart) < 0
+            || !TryComp<TargetingComponent>(player, out var target))
             return;
 
         target.Target = message.BodyPart;
-        Dirty(GetEntity(message.Uid), target);
+        Dirty(player, target);
+        // Reserve edit end
     }
 
     private void OnMobStateChange(EntityUid uid, TargetingComponent component, MobStateChangedEvent args)

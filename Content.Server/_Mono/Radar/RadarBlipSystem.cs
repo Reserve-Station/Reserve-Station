@@ -1,3 +1,4 @@
+using System.Linq; // Reserve edit: Network input validation
 using System.Numerics;
 using Content.Shared._Mono.Radar;
 using Content.Shared.Projectiles;
@@ -8,6 +9,7 @@ namespace Content.Server._Mono.Radar;
 public sealed partial class RadarBlipSystem : EntitySystem
 {
     [Dependency] private readonly SharedTransformSystem _xform = default!;
+    [Dependency] private readonly SharedUserInterfaceSystem _ui = default!; // Reserve edit: Network input validation
     public override void Initialize()
     {
         base.Initialize();
@@ -21,6 +23,12 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
         if (!TryComp<RadarConsoleComponent>(radarUid, out var radar))
             return;
+
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } actor
+            || !_ui.GetActorUis(actor).Any(ui => ui.Entity == radarUid))
+            return;
+        // Reserve edit end
 
         var blips = AssembleBlipsReport((EntityUid)radarUid, radar);
         var hitscans = AssembleHitscanReport((EntityUid)radarUid, radar);

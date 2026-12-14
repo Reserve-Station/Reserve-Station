@@ -8,6 +8,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Timing;
+using Content.Shared.Weapons.Melee; // Reserve edit: Network input validation
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
@@ -24,6 +25,7 @@ public abstract class SharedBlinkSystem : EntitySystem
     [Dependency] private readonly TelefragSystem _telefrag = default!;
     [Dependency] private readonly UseDelaySystem _useDelay = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!; // Reserve edit: Network input validation
 
     public override void Initialize()
     {
@@ -61,6 +63,9 @@ public abstract class SharedBlinkSystem : EntitySystem
             return;
 
         var weapon = GetEntity(msg.Weapon);
+
+        if (!_melee.TryGetWeapon(user, out var heldWeapon, out _) || heldWeapon != weapon) // Reserve edit: Network input validation
+            return;
 
         if (!TryComp(weapon, out BlinkComponent? blink) || !blink.IsActive ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))

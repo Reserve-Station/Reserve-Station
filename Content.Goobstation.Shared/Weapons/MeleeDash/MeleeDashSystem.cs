@@ -108,6 +108,9 @@ public sealed partial class MeleeDashSystem : EntitySystem
 
         var weapon = GetEntity(msg.Weapon);
 
+        if (!_melee.TryGetWeapon(user, out var heldWeapon, out _) || heldWeapon != weapon) // Reserve edit: Network input validation
+            return;
+
         if (!TryComp(weapon, out MeleeDashComponent? dash) ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay)))
             return;
