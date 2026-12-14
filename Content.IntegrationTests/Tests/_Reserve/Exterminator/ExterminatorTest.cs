@@ -1,5 +1,8 @@
 #nullable enable
 using System.Linq;
+using System.Numerics;
+using Content.Shared._Trauma.Throwing;
+using Content.Shared.Throwing;
 using Content.Server._Reserve.Exterminator;
 using Content.Server.Body.Components;
 using Content.Server.Antag.Components;
@@ -69,11 +72,42 @@ public sealed class ExterminatorTest
     }
 
 
+    [TestCase("MobHumanTerminator")]
+    [TestCase("MobTerminatorEndoskeleton")]
+    public async Task ThrownItemsSurviveThrowerDeletion(string prototype)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var throwing = server.System<ThrowingSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var thrower = entities.SpawnEntity(prototype, map.GridCoords);
+            var other = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var item = entities.SpawnEntity("Crowbar", map.GridCoords);
+            var otherItem = entities.SpawnEntity("Crowbar", map.GridCoords);
+            throwing.TryThrow(item, new Vector2(30, 0), user: thrower, pushbackRatio: 0, recoil: false);
+            throwing.TryThrow(otherItem, new Vector2(0, 30), user: other, pushbackRatio: 0, recoil: false);
+            Assert.That(entities.GetComponent<ThrownItemComponent>(item).Thrower, Is.EqualTo(thrower));
+            Assert.That(entities.GetComponent<PredictedThrownItemComponent>(item).Thrower, Is.EqualTo(thrower));
+
+            entities.DeleteEntity(thrower);
+
+            Assert.That(entities.GetComponent<ThrownItemComponent>(item).Thrower, Is.Null);
+            Assert.That(entities.GetComponent<PredictedThrownItemComponent>(item).Thrower, Is.Null);
+            Assert.That(entities.GetComponent<ThrownItemComponent>(otherItem).Thrower, Is.EqualTo(other));
+            Assert.That(entities.GetComponent<PredictedThrownItemComponent>(otherItem).Thrower, Is.EqualTo(other));
+        });
+        await pair.RunTicksSync(5);
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase("Heat", 100)]
     [TestCase("Blunt", 200)]
     public async Task FleshRevealsEndoskeletonAndPreservesMind(string damageType, int threshold)
     {
-        await using var pair = await PoolManager.GetServerClient();
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
         var server = pair.Server;
         var entities = server.EntMan;
         var prototypes = server.ResolveDependency<IPrototypeManager>();
@@ -114,6 +148,13 @@ public sealed class ExterminatorTest
             Assert.That(mind.OwnedEntity, Is.Not.Null);
             var endo = mind.OwnedEntity!.Value;
             Assert.That(endo, Is.Not.EqualTo(flesh));
+            Assert.That(entities.EntityExists(flesh), Is.False);
+            var thrown = entities.AllEntityQueryEnumerator<ThrownItemComponent>();
+            while (thrown.MoveNext(out _, out var thrownItem))
+                Assert.That(thrownItem.Thrower, Is.Not.EqualTo(flesh));
+            var predicted = entities.AllEntityQueryEnumerator<PredictedThrownItemComponent>();
+            while (predicted.MoveNext(out _, out var predictedItem))
+                Assert.That(predictedItem.Thrower, Is.Not.EqualTo(flesh));
             Assert.That(entities.HasComponent<ExterminatorEndoskeletonComponent>(endo), Is.True);
             Assert.That(states.IsAlive(endo), Is.True);
             Assert.That(mind.Objectives, Has.Count.EqualTo(2));
