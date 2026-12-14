@@ -36,7 +36,6 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Chemistry.EntitySystems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Reserve.Antags.Vampires.Systems;
@@ -60,9 +59,6 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly SharedRoleSystem _role = default!;
     [Dependency] private readonly VampireSystem _vampire = default!;
     [Dependency] private readonly Content.Server.Actions.ActionsSystem _actions = default!;
-
-    private const float HolyWaterCheckInterval = 1f;
-    private float _holyWaterCheckTimer;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly MovementModStatusSystem _movementMod = default!;
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
@@ -76,7 +72,6 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -100,39 +95,6 @@ public sealed class DantalionSystem : EntitySystem
 
         SubscribeLocalEvent<DantalionComponent, BeforeDamageChangedEvent>(OnDantalionDamage);
         SubscribeLocalEvent<VampireThrallComponent, BeforeDamageChangedEvent>(OnThrallDamage);
-    }
-
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        _holyWaterCheckTimer += frameTime;
-        if (_holyWaterCheckTimer < HolyWaterCheckInterval)
-            return;
-
-        _holyWaterCheckTimer = 0f;
-
-        // Count the holy water each thrall has metabolized since the last check
-        var query = EntityQueryEnumerator<VampireThrallComponent>();
-        while (query.MoveNext(out var uid, out var thrall))
-        {
-            if (!Exists(uid))
-                continue;
-
-            var holywater = _solution.GetTotalPrototypeQuantity(uid, thrall.HolyWaterReagentId);
-            var metabolized = thrall.HolyWaterLastQuantity - holywater;
-            thrall.HolyWaterLastQuantity = holywater;
-            if (metabolized <= FixedPoint2.Zero)
-                continue;
-
-            thrall.HolyWaterConsumed += metabolized;
-
-            if (thrall.HolyWaterConsumed >= thrall.HolyWaterToBreakFree)
-            {
-                _popup.PopupEntity(Loc.GetString("vampire-thrall-holy-water-freed"), uid, uid, PopupType.Medium);
-                RemComp<VampireThrallComponent>(uid);
-            }
-        }
     }
 
     private void OnBloodDrank(EntityUid uid, DantalionComponent dantalion, ref VampireBloodDrankEvent args)

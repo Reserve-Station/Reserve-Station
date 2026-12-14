@@ -62,10 +62,6 @@ public sealed partial class WoundSystem : EntitySystem
 
     private const double WoundJobTime = 0.005;
     private readonly JobQueue _woundJobQueue = new(WoundJobTime);
-    // Reserve edit start: Update throttling
-    private const float HealScanInterval = 1f;
-    private float _healScanTimer;
-    // Reserve edit end
     public sealed class WoundJob : Job<object>
     {
         private readonly WoundSystem _self;
@@ -137,30 +133,33 @@ public sealed partial class WoundSystem : EntitySystem
 
         _woundJobQueue.Process();
 
-        // Reserve edit start: Update throttling
-        _healScanTimer += frameTime;
-        if (_healScanTimer < HealScanInterval)
-            return;
-
-        _healScanTimer -= HealScanInterval;
-        // Reserve edit end
-
         // If this still causes lag, we go with the nuclear option of also checking for ConsciousnessComponent :niceportrait:
         using var query = EntityQueryEnumerator<BodyComponent, DamageableComponent>();
         while (query.MoveNext(out var ent, out var body, out var damageable))
         {
+            // Reserve edit start: Update throttling
+            if (_timing.CurTime < body.HealAt)
+                continue;
+
+            if (_timing.CurTime - damageable.LastModifiedTime < _minimumTimeBeforeHeal)
+            {
+                body.HealAt = damageable.LastModifiedTime + _minimumTimeBeforeHeal;
+                continue;
+            }
+
+            body.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
+
             if (TerminatingOrDeleted(ent)
                 || Paused(ent)
                 || body.BodyType == BodyType.Simple
-                || _timing.CurTime - damageable.LastModifiedTime < _minimumTimeBeforeHeal
-                || _timing.CurTime < body.HealAt
                 || _mobState.IsIncapacitated(ent)
                 || !_body.TryGetRootPart(ent, out var rootPart, body: body))
                 continue;
+            // Reserve edit end
 
-            body.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
             foreach (var woundable in GetAllWoundableChildren(rootPart.Value))
-                if (woundable.Comp.CanHealDamage || woundable.Comp.CanHealBleeds)
+                if ((woundable.Comp.CanHealDamage || woundable.Comp.CanHealBleeds)
+                    && woundable.Comp.Wounds is { Count: > 0 }) // Reserve edit: Update throttling
                     _woundJobQueue.EnqueueJob(new WoundJob(this, woundable, ent, WoundJobTime));
         }
     }
