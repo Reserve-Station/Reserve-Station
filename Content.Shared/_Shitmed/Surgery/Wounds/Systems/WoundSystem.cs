@@ -137,18 +137,29 @@ public sealed partial class WoundSystem : EntitySystem
         using var query = EntityQueryEnumerator<BodyComponent, DamageableComponent>();
         while (query.MoveNext(out var ent, out var body, out var damageable))
         {
+            // Reserve edit start: Update throttling
+            if (_timing.CurTime < body.HealAt)
+                continue;
+
+            if (_timing.CurTime - damageable.LastModifiedTime < _minimumTimeBeforeHeal)
+            {
+                body.HealAt = damageable.LastModifiedTime + _minimumTimeBeforeHeal;
+                continue;
+            }
+
+            body.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
+
             if (TerminatingOrDeleted(ent)
                 || Paused(ent)
                 || body.BodyType == BodyType.Simple
-                || _timing.CurTime - damageable.LastModifiedTime < _minimumTimeBeforeHeal
-                || _timing.CurTime < body.HealAt
                 || _mobState.IsIncapacitated(ent)
                 || !_body.TryGetRootPart(ent, out var rootPart, body: body))
                 continue;
+            // Reserve edit end
 
-            body.HealAt = _timing.CurTime + TimeSpan.FromSeconds(1f / _medicalHealingTickrate);
             foreach (var woundable in GetAllWoundableChildren(rootPart.Value))
-                if (woundable.Comp.CanHealDamage || woundable.Comp.CanHealBleeds)
+                if ((woundable.Comp.CanHealDamage || woundable.Comp.CanHealBleeds)
+                    && woundable.Comp.Wounds is { Count: > 0 }) // Reserve edit: Update throttling
                     _woundJobQueue.EnqueueJob(new WoundJob(this, woundable, ent, WoundJobTime));
         }
     }

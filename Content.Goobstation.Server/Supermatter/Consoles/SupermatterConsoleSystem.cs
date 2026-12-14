@@ -23,7 +23,7 @@ public sealed partial class SupermatterConsoleSystem : SharedSupermatterConsoleS
     private const float UpdateTime = 1.0f;
 
     // Note: this data does not need to be saved
-    // private float _updateTimer = 1.0f; // Reserve edit: Fix warnings
+    private float _updateTimer = 1.0f; // Reserve edit: Update throttling
 
     public override void Initialize()
     {
@@ -74,6 +74,14 @@ public sealed partial class SupermatterConsoleSystem : SharedSupermatterConsoleS
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        // Reserve edit start: Update throttling
+        _updateTimer += frameTime;
+        if (_updateTimer < UpdateTime)
+            return;
+
+        _updateTimer -= UpdateTime;
+        // Reserve edit end
 
         // Keep a list of UI entries for each gridUid, in case multiple consoles stand on the same grid
         var supermatterEntriesForEachGrid = new Dictionary<EntityUid, SupermatterConsoleEntry[]>();
