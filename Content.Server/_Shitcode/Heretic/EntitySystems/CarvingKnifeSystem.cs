@@ -76,12 +76,12 @@ public sealed class CarvingKnifeSystem : EntitySystem
         SubscribeNetworkEvent<ButtonTagPressedEvent>(OnPressed);
     }
 
-    private void OnPressed(ButtonTagPressedEvent ev)
+    private void OnPressed(ButtonTagPressedEvent ev, EntitySessionEventArgs args) // Reserve edit: Network input validation
     {
         if (ev.Id != CarvingAlertedStatusEffectComponent.Id)
             return;
 
-        if (!TryGetEntity(ev.User, out var ent))
+        if (!TryGetEntity(ev.User, out var ent) || ent != args.SenderSession.AttachedEntity) // Reserve edit: Network input validation
             return;
 
         if (!_statusNew.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(ent.Value, out var effects) ||

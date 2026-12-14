@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._DV.Abilities;
 using Content.Shared.Damage.Components;
+using Content.Shared.Hands.EntitySystems; // Reserve edit: Network input validation
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using Robust.Shared.Audio.Systems;
@@ -23,6 +24,7 @@ public abstract class SharedLaserPointerSystem : EntitySystem
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!; // Reserve edit: Network input validation
 
     public override void Initialize()
     {
@@ -38,6 +40,14 @@ public abstract class SharedLaserPointerSystem : EntitySystem
     {
         var pointer = GetEntity(msg.LaserPointerEntity);
 
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } user || !_hands.IsHolding(user, pointer))
+            return;
+
+        if (msg.Dir is { } dir && (!float.IsFinite(dir.X) || !float.IsFinite(dir.Y)))
+            return;
+        // Reserve edit end
+
         if (!TryComp(pointer, out LaserPointerComponent? laser))
             return;
 
@@ -48,7 +58,7 @@ public abstract class SharedLaserPointerSystem : EntitySystem
 
         var hovered = GetEntity(msg.Hovered);
 
-        if (hovered == args.SenderSession.AttachedEntity)
+        if (hovered == user) // Reserve edit: Network input validation
             hovered = null;
 
         AddOrRemoveLine(msg.LaserPointerEntity, laser, wieldable, Transform(pointer), msg.Dir, hovered);

@@ -3,12 +3,15 @@
 using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.BlockTeleport;
+using Content.Shared.ActionBlocker; // Reserve edit: Network input validation
 using Content.Shared._White.Standing;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Timing;
+using Content.Shared.Weapons.Melee; // Reserve edit: Network input validation
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers; // Reserve edit: Network input validation
 using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
@@ -24,6 +27,11 @@ public abstract class SharedBlinkSystem : EntitySystem
     [Dependency] private readonly TelefragSystem _telefrag = default!;
     [Dependency] private readonly UseDelaySystem _useDelay = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
+    // Reserve edit start: Network input validation
+    [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!;
+    // Reserve edit end
 
     public override void Initialize()
     {
@@ -61,6 +69,17 @@ public abstract class SharedBlinkSystem : EntitySystem
             return;
 
         var weapon = GetEntity(msg.Weapon);
+
+        // Reserve edit start: Network input validation
+        if (!float.IsFinite(msg.Direction.X) || !float.IsFinite(msg.Direction.Y))
+            return;
+
+        if (!_melee.TryGetWeapon(user, out var heldWeapon, out var melee) || heldWeapon != weapon)
+            return;
+
+        if (_container.IsEntityInContainer(user) || !_blocker.CanAttack(user, weapon: (weapon, melee)))
+            return;
+        // Reserve edit end
 
         if (!TryComp(weapon, out BlinkComponent? blink) || !blink.IsActive ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))
