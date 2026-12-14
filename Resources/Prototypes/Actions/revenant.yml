@@ -13,7 +13,6 @@
   description: Breaks windows, tiles, and opens nearby containers. Costs 30 Essence. #Goob edit
   components:
   - type: Action
-    itemIconStyle: NoItem # Reserve edit
     useDelay: 15
     icon: Interface/Actions/defile.png
   - type: InstantAction
@@ -25,6 +24,9 @@
   name: Overload Lights
   description: Summons lightning from nearby lights. Costs 40 Essence. #Goob edit
   components:
+  - type: Action
+    icon: Interface/Actions/overloadlight.png
+    useDelay: 20
   - type: InstantAction
     event: !type:RevenantOverloadLightsActionEvent
 
@@ -47,7 +49,6 @@
   description: Causes nearby mechanisms to malfunction. Costs 60 Essence. #Goob edit
   components:
   - type: Action
-    itemIconStyle: NoItem # Reserve edit
     icon: Interface/Actions/malfunction.png
     useDelay: 20
   - type: InstantAction
