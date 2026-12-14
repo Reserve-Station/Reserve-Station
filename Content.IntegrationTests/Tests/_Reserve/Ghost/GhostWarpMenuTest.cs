@@ -12,6 +12,8 @@ using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 
@@ -30,7 +32,7 @@ public sealed class GhostWarpMenuTest
         var map = await pair.CreateTestMap();
 
         EntityUid ghost = default, engineer = default, traitor = default, nukie = default, ghostRole = default, dead = default, warp = default;
-        EntityUid namedGrid = default, unnamedGrid = default, antagGrid = default;
+        EntityUid namedGrid = default, unnamedGrid = default, antagGrid = default, ruinA = default, ruinB = default;
 
         await server.WaitPost(() =>
         {
@@ -66,6 +68,18 @@ public sealed class GhostWarpMenuTest
             entMan.System<MetaDataSystem>().SetEntityName(namedGrid, "Test Shuttle");
             unnamedGrid = maps.CreateGridEntity(map.MapId);
 
+            // Space ruins hide their radar label and belong to the salvage group.
+            foreach (var name in new[] { "Ruin A", "Ruin B" })
+            {
+                EntityUid ruin = maps.CreateGridEntity(map.MapId);
+                entMan.System<MetaDataSystem>().SetEntityName(ruin, name);
+                entMan.System<SharedShuttleSystem>().AddIFFFlag(ruin, IFFFlags.HideLabel);
+                if (ruinA == default)
+                    ruinA = ruin;
+                else
+                    ruinB = ruin;
+            }
+
             // Stand-in for an antag rule that loaded its own map, like the nukie outpost.
             var rule = entMan.Spawn();
             entMan.AddComponent<RuleGridsComponent>(rule);
@@ -73,6 +87,8 @@ public sealed class GhostWarpMenuTest
             maps.CreateMap(out var antagMapId);
             antagGrid = maps.CreateGridEntity(antagMapId);
             entMan.System<MetaDataSystem>().SetEntityName(antagGrid, "Antag Outpost");
+            // Rule ships hide their radar label like ruins do, yet are not salvage.
+            entMan.System<SharedShuttleSystem>().AddIFFFlag(antagGrid, IFFFlags.HideLabel);
             var loaded = new RuleLoadedGridsEvent(antagMapId, new List<EntityUid> { antagGrid });
             entMan.EventBus.RaiseLocalEvent(rule, ref loaded);
 
@@ -115,8 +131,15 @@ public sealed class GhostWarpMenuTest
                 Assert.That(state.Locations.SelectMany(l => l.Points).Select(p => entMan.GetEntity(p.Entity)),
                     Does.Not.Contain(unnamedGrid),
                     "Unnamed grids without warp points are debris and must not be listed");
-                Assert.That(state.Locations.Any(l => l.Name == "Antag Outpost"), Is.True,
+                Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.True,
                     "Antag rule grids show normally while antags are shown");
+
+                var salvage = state.Locations.Where(l => l.Points.Any(p => entMan.GetEntity(p.Entity) == ruinA)).ToList();
+                Assert.That(salvage, Has.Count.EqualTo(1));
+                Assert.That(salvage[0].Points.Select(p => entMan.GetEntity(p.Entity)), Is.SupersetOf(new[] { ruinA, ruinB }),
+                    "Hidden space ruins share one salvage group");
+                Assert.That(salvage[0].Points.Any(p => p.Name == "Antag Outpost"), Is.False,
+                    "Antag places go into their own group, not salvage");
             });
 
             cfg.SetCVar(CCCVars.GhostWarpMenuShowCrewAntags, true);
@@ -146,7 +169,7 @@ public sealed class GhostWarpMenuTest
                 Assert.That(players, Does.Not.ContainKey(nukie), "Non-crew antags must not be listed at all");
                 Assert.That(players, Does.Not.ContainKey(ghostRole), "Ghost role antags must not be listed at all");
                 Assert.That(players, Does.ContainKey(traitor), "Crew antags must stay listed as plain crew");
-                Assert.That(state.Locations.Any(l => l.Name == "Antag Outpost"), Is.False,
+                Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.False,
                     "Antag rule grids must not be listed while antags are hidden");
             });
 
@@ -159,7 +182,7 @@ public sealed class GhostWarpMenuTest
                 Assert.That(players[traitor].IsAntag, Is.True, "Active admins always see crew antags");
                 Assert.That(players[nukie].IsAntag, Is.True);
                 Assert.That(players, Does.ContainKey(dead), "Active admins always see the dead");
-                Assert.That(state.Locations.Any(l => l.Name == "Antag Outpost"), Is.True,
+                Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.True,
                     "Active admins always see antag rule grids");
             });
         });

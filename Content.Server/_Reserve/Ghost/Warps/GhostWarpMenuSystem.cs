@@ -5,7 +5,11 @@ using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Antag.Components;
 using Content.Server.Ghost.Roles.Components;
+using Content.Server.Salvage.Expeditions;
+using Content.Server.Salvage.Magnet;
+using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
+using Content.Shared._Lavaland.Procedural.Components;
 using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
 using Content.Shared.Database;
@@ -13,9 +17,11 @@ using Content.Shared.Ghost;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Parallax.Biomes;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Roles.Jobs;
+using Content.Shared.Shuttles.Components;
 using Content.Shared.SSDIndicator;
 using Content.Shared.Station.Components;
 using Content.Shared.Warps;
@@ -44,12 +50,32 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     /// </summary>
     private const string DefaultGridName = "grid";
 
+    private enum LocationKind : byte
+    {
+        Place,
+        Station,
+        Region,
+    }
+
+    /// <summary>
+    /// Regions with no entity of their own to name them.
+    /// </summary>
+    private enum Region : byte
+    {
+        None,
+        Salvage,
+        Planets,
+        Evacuation,
+        Antagonists,
+    }
+
     [Dependency] private readonly IAdminLogManager _adminLog = default!;
     [Dependency] private readonly IAdminManager _admin = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly SharedJobSystem _jobs = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly StationSystem _station = default!;
@@ -57,10 +83,17 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     private readonly Dictionary<ProtoId<JobPrototype>, ProtoId<DepartmentPrototype>?> _jobDepartments = new();
     private readonly Dictionary<ICommonSession, TimeSpan> _nextRequest = new();
 
+    private EntityQuery<AntagSelectionComponent> _antagSelectionQuery;
+    private EntityQuery<ArrivalsShuttleComponent> _arrivalsShuttleQuery;
+    private EntityQuery<BiomeComponent> _biomeQuery;
+    private EntityQuery<EmergencyShuttleComponent> _emergencyShuttleQuery;
+    private EntityQuery<SalvageExpeditionComponent> _expeditionQuery;
     private EntityQuery<GhostComponent> _ghostQuery;
     private EntityQuery<GhostRoleComponent> _ghostRoleQuery;
     private EntityQuery<GhostRoleMarkerRoleComponent> _ghostRoleMarkerQuery;
+    private EntityQuery<IFFComponent> _iffQuery;
     private EntityQuery<JobRoleComponent> _jobRoleQuery;
+    private EntityQuery<LavalandMapComponent> _lavalandMapQuery;
     private EntityQuery<MapGridComponent> _gridQuery;
     private EntityQuery<MindRoleComponent> _mindRoleQuery;
     private EntityQuery<MobStateComponent> _mobStateQuery;
@@ -76,10 +109,17 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     {
         base.Initialize();
 
+        _antagSelectionQuery = GetEntityQuery<AntagSelectionComponent>();
+        _arrivalsShuttleQuery = GetEntityQuery<ArrivalsShuttleComponent>();
+        _biomeQuery = GetEntityQuery<BiomeComponent>();
+        _emergencyShuttleQuery = GetEntityQuery<EmergencyShuttleComponent>();
+        _expeditionQuery = GetEntityQuery<SalvageExpeditionComponent>();
         _ghostQuery = GetEntityQuery<GhostComponent>();
         _ghostRoleQuery = GetEntityQuery<GhostRoleComponent>();
         _ghostRoleMarkerQuery = GetEntityQuery<GhostRoleMarkerRoleComponent>();
+        _iffQuery = GetEntityQuery<IFFComponent>();
         _jobRoleQuery = GetEntityQuery<JobRoleComponent>();
+        _lavalandMapQuery = GetEntityQuery<LavalandMapComponent>();
         _gridQuery = GetEntityQuery<MapGridComponent>();
         _mindRoleQuery = GetEntityQuery<MindRoleComponent>();
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
@@ -171,78 +211,210 @@ public sealed class GhostWarpMenuSystem : EntitySystem
 
     private List<GhostWarpMenuLocation> GetLocations(bool showAntags)
     {
-        var groups = new Dictionary<EntityUid, GhostWarpMenuLocation>();
-        var antagMaps = new HashSet<MapId>();
-        var antagGrids = new HashSet<EntityUid>();
+        var groups = new Dictionary<(EntityUid, Region), GhostWarpMenuLocation>();
+        var ownEntries = new HashSet<(EntityUid, Region)>();
+        var gridsWithPoints = new HashSet<EntityUid>();
+        var sources = new LocationSources { ShowAntags = showAntags };
 
-        // Grids loaded by antag rules (nukie outpost, wizard den...) would reveal those antags by their name.
-        if (!showAntags)
+        // Places loaded by game rules: nukie outpost, pirate ship, wizard den...
+        var rules = EntityQueryEnumerator<RuleGridsComponent>();
+        while (rules.MoveNext(out var ruleUid, out var ruleGrids))
         {
-            var rules = EntityQueryEnumerator<RuleGridsComponent, AntagSelectionComponent>();
-            while (rules.MoveNext(out var ruleGrids, out _))
-            {
-                if (ruleGrids.Map is { } ruleMap)
-                    antagMaps.Add(ruleMap);
+            if (_antagSelectionQuery.HasComp(ruleUid))
+                sources.Antag.Add(ruleGrids);
+            else
+                sources.Rule.Add(ruleGrids);
+        }
 
-                antagGrids.UnionWith(ruleGrids.MapGrids);
-            }
+        var magnets = EntityQueryEnumerator<SalvageMagnetDataComponent>();
+        while (magnets.MoveNext(out var magnet))
+        {
+            if (magnet.ActiveEntities != null)
+                sources.MagnetGrids.UnionWith(magnet.ActiveEntities);
+        }
+
+        var centcomms = AllEntityQuery<StationCentcommComponent>();
+        while (centcomms.MoveNext(out var centcomm))
+        {
+            if (centcomm.Entity is not { } centcommGrid)
+                continue;
+
+            sources.CentcommGrids.Add(centcommGrid);
+            if (_stationMemberQuery.TryComp(centcommGrid, out var centcommMember))
+                sources.CentcommGrids.Add(centcommMember.Station);
+        }
+
+        var arrivals = AllEntityQuery<ArrivalsSourceComponent, TransformComponent>();
+        while (arrivals.MoveNext(out _, out var arrivalsXform))
+        {
+            if (arrivalsXform.MapUid is { } arrivalsMap)
+                sources.ArrivalsMap ??= arrivalsMap;
         }
 
         var points = AllEntityQuery<WarpPointComponent, TransformComponent>();
         while (points.MoveNext(out var uid, out var warp, out var xform))
         {
-            if (IsAntagLocation(xform, antagMaps, antagGrids))
+            if (GetLocationOwner(xform, sources) is not { } owner)
                 continue;
 
-            EntityUid owner;
-            var isStation = false;
+            var key = (owner.Owner, owner.Region);
+            var name = warp.Location ?? Name(uid);
 
-            if (xform.GridUid is { } grid)
-                (owner, isStation) = GetGridOwner(grid);
-            else if (xform.MapUid is { } map)
-                owner = map;
-            else
-                continue;
-
-            if (!groups.TryGetValue(owner, out var group))
+            // A region holds many places, so its points also name the place they are on.
+            if (owner.Kind == LocationKind.Region && xform.GridUid is { } grid)
             {
-                group = new GhostWarpMenuLocation(Name(owner), isStation);
-                groups.Add(owner, group);
+                gridsWithPoints.Add(grid);
+                var gridName = Name(grid);
+                if (grid != owner.Owner && gridName.Length > 0 && gridName != name)
+                    name = Loc.GetString("ghost-warp-menu-group-entry", ("group", gridName), ("entry", name));
+            }
+            else
+            {
+                ownEntries.Add(key);
             }
 
-            group.Points.Add(new GhostWarpMenuPoint(GetNetEntity(uid), warp.Location ?? Name(uid)));
+            GetGroup(groups, owner, sources).Points.Add(new GhostWarpMenuPoint(GetNetEntity(uid), name));
         }
 
         // Named grids without warp points still get a single warp to their centre.
         var grids = AllEntityQuery<MapGridComponent, MetaDataComponent, TransformComponent>();
         while (grids.MoveNext(out var gridUid, out _, out var meta, out var gridXform))
         {
-            if (IsAntagLocation(gridXform, antagMaps, antagGrids))
+            if (GetLocationOwner(gridXform, sources) is not { } owner)
                 continue;
 
-            var (owner, isStation) = GetGridOwner(gridUid);
-            if (groups.ContainsKey(owner) || !isStation && meta.EntityName == DefaultGridName)
-                continue;
+            var key = (owner.Owner, owner.Region);
+            switch (owner.Kind)
+            {
+                case LocationKind.Station:
+                    if (!ownEntries.Add(key))
+                        continue;
 
-            var target = isStation ? _station.GetLargestGrid(owner) ?? gridUid : gridUid;
-            var group = new GhostWarpMenuLocation(Name(owner), isStation);
-            group.Points.Add(new GhostWarpMenuPoint(GetNetEntity(target), Name(owner), GridCenter: true));
-            groups.Add(owner, group);
+                    var target = _station.GetLargestGrid(owner.Owner) ?? gridUid;
+                    GetGroup(groups, owner, sources).Points.Add(new GhostWarpMenuPoint(GetNetEntity(target), Name(owner.Owner), GridCenter: true));
+                    break;
+                case LocationKind.Region:
+                    // A planet holding a region is its group, not an entry of it.
+                    if (gridUid == owner.Owner || gridsWithPoints.Contains(gridUid) || meta.EntityName == DefaultGridName)
+                        continue;
+
+                    GetGroup(groups, owner, sources).Points.Add(new GhostWarpMenuPoint(GetNetEntity(gridUid), meta.EntityName, GridCenter: true));
+                    break;
+                default:
+                    if (meta.EntityName == DefaultGridName || !ownEntries.Add(key))
+                        continue;
+
+                    GetGroup(groups, owner, sources).Points.Add(new GhostWarpMenuPoint(GetNetEntity(gridUid), meta.EntityName, GridCenter: true));
+                    break;
+            }
         }
 
         return new List<GhostWarpMenuLocation>(groups.Values);
     }
 
-    private static bool IsAntagLocation(TransformComponent xform, HashSet<MapId> antagMaps, HashSet<EntityUid> antagGrids)
+    private GhostWarpMenuLocation GetGroup(Dictionary<(EntityUid, Region), GhostWarpMenuLocation> groups, LocationOwner owner, LocationSources sources)
     {
-        return antagMaps.Contains(xform.MapID) || xform.GridUid is { } grid && antagGrids.Contains(grid);
+        if (groups.TryGetValue((owner.Owner, owner.Region), out var group))
+            return group;
+
+        var name = owner.Region switch
+        {
+            Region.Salvage => Loc.GetString("ghost-warp-menu-salvage"),
+            Region.Planets => Loc.GetString("ghost-warp-menu-planets"),
+            Region.Evacuation => Loc.GetString("ghost-warp-menu-evacuation"),
+            Region.Antagonists => Loc.GetString("ghost-warp-menu-antagonists"),
+            // The map file names it in English only.
+            _ when sources.CentcommGrids.Contains(owner.Owner) => Loc.GetString("map-name-centcomm"),
+            _ => Name(owner.Owner),
+        };
+
+        group = new GhostWarpMenuLocation(name, owner.Kind == LocationKind.Station);
+        groups.Add((owner.Owner, owner.Region), group);
+        return group;
     }
 
-    private (EntityUid Owner, bool IsStation) GetGridOwner(EntityUid grid)
+    /// <summary>
+    /// Picks the menu group of a place: its station, a region like lavaland or salvage, or the place itself.
+    /// </summary>
+    private LocationOwner? GetLocationOwner(TransformComponent xform, LocationSources sources)
     {
-        return _stationMemberQuery.TryComp(grid, out var member) && Exists(member.Station)
-            ? (member.Station, true)
-            : (grid, false);
+        var grid = xform.GridUid;
+
+        // Paused maps only store grids for later, like the event shuttle preloader.
+        if (xform.MapUid is not { } map || _map.IsPaused(xform.MapID))
+            return null;
+
+        // Antag places would reveal those antags by their name.
+        if (sources.Antag.Contains(xform))
+        {
+            return sources.ShowAntags
+                ? new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Antagonists)
+                : null;
+        }
+
+        if (_emergencyShuttleQuery.HasComp(grid))
+            return new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Evacuation);
+
+        if (grid != null && _stationMemberQuery.TryComp(grid, out var member) && Exists(member.Station))
+            return new LocationOwner(member.Station, LocationKind.Station);
+
+        if (sources.ArrivalsMap is { } arrivalsMap && (map == arrivalsMap || _arrivalsShuttleQuery.HasComp(grid)))
+            return new LocationOwner(arrivalsMap, LocationKind.Region);
+
+        if (_lavalandMapQuery.HasComp(map))
+            return new LocationOwner(map, LocationKind.Region);
+
+        // Game rule ships hide their radar label too, but they are not salvage.
+        if (sources.Rule.Contains(xform))
+            return new LocationOwner(grid ?? map, LocationKind.Place);
+
+        if (_expeditionQuery.HasComp(map)
+            || grid != null && (sources.MagnetGrids.Contains(grid.Value) || IsHiddenGrid(grid.Value)))
+            return new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Salvage);
+
+        if (_biomeQuery.HasComp(map))
+            return new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Planets);
+
+        return new LocationOwner(grid ?? map, LocationKind.Place);
+    }
+
+    /// <summary>
+    /// Space ruins and wrecks spawned around the station hide their label from radar.
+    /// </summary>
+    private bool IsHiddenGrid(EntityUid grid)
+    {
+        return _iffQuery.TryComp(grid, out var iff) && (iff.Flags & IFFFlags.HideLabel) != 0;
+    }
+
+    private readonly record struct LocationOwner(EntityUid Owner, LocationKind Kind, Region Region = Region.None);
+
+    private sealed class LocationSources
+    {
+        public readonly LocationSet Antag = new();
+        public readonly LocationSet Rule = new();
+        public readonly HashSet<EntityUid> MagnetGrids = new();
+        public readonly HashSet<EntityUid> CentcommGrids = new();
+        public EntityUid? ArrivalsMap;
+        public bool ShowAntags;
+    }
+
+    private sealed class LocationSet
+    {
+        private readonly HashSet<MapId> _maps = new();
+        private readonly HashSet<EntityUid> _grids = new();
+
+        public void Add(RuleGridsComponent rule)
+        {
+            if (rule.Map is { } map)
+                _maps.Add(map);
+
+            _grids.UnionWith(rule.MapGrids);
+        }
+
+        public bool Contains(TransformComponent xform)
+        {
+            return _maps.Contains(xform.MapID) || xform.GridUid is { } grid && _grids.Contains(grid);
+        }
     }
 
     private List<GhostWarpMenuPlayer> GetPlayers(EntityUid except, bool showAntags, bool showCrewAntags, bool showDead)

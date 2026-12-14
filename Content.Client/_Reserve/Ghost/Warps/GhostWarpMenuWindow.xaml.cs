@@ -82,20 +82,59 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
     private int BuildLocations(List<GhostWarpMenuLocation> locations)
     {
         var count = 0;
-        foreach (var location in locations
-                     .OrderByDescending(l => l.IsStation)
-                     .ThenBy(l => l.Name, NameComparer))
+
+        // Places sharing a name, like the same ruin spawned several times, go into one group.
+        foreach (var group in locations
+                     .GroupBy(l => (l.IsStation, Name: OrUnknown(l.Name)))
+                     .OrderByDescending(g => g.Key.IsStation)
+                     .ThenBy(g => g.Key.Name, NameComparer))
         {
-            var entries = location.Points
-                .OrderBy(p => p.Name, NameComparer)
-                .Select(p => new WarpEntry(p.Entity, p.Name, p.GridCenter))
+            var entries = group
+                .SelectMany(l => l.Points)
+                .Select(p => new WarpEntry(p.Entity, OrUnknown(p.Name), p.GridCenter))
+                .OrderBy(e => e.Text, NameComparer)
                 .ToList();
 
+            NumberDuplicates(entries);
             count += entries.Count;
-            AddGroup(Tab.Locations, LocationsList, location.Name, location.Name, location.IsStation, entries, alwaysFold: false);
+            AddGroup(Tab.Locations, LocationsList, group.Key.Name, group.Key.Name, group.Key.IsStation, entries, alwaysFold: false);
         }
 
         return FinishTab(LocationsList, count);
+    }
+
+    private static string OrUnknown(string name)
+    {
+        return string.IsNullOrWhiteSpace(name) ? Loc.GetString("ghost-warp-menu-unknown") : name;
+    }
+
+    /// <summary>
+    /// Tells apart same-named entries of a sorted list by numbering them.
+    /// </summary>
+    private static void NumberDuplicates(List<WarpEntry> entries)
+    {
+        var start = 0;
+        while (start < entries.Count)
+        {
+            var end = start + 1;
+            while (end < entries.Count && NameComparer.Equals(entries[end].Text, entries[start].Text))
+            {
+                end++;
+            }
+
+            if (end - start > 1)
+            {
+                for (var i = start; i < end; i++)
+                {
+                    entries[i] = entries[i] with
+                    {
+                        Text = Loc.GetString("ghost-warp-menu-numbered", ("name", entries[i].Text), ("number", i - start + 1)),
+                    };
+                }
+            }
+
+            start = end;
+        }
     }
 
     private int BuildCrew(List<GhostWarpMenuPlayer> players)
