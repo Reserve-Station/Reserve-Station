@@ -11,6 +11,12 @@
     state: combat_hypo
   - type: GuardianCreator
     guardianProto: MobHoloparasiteGuardian
+  # Reserve edit start: Holoparasite classes
+  - type: UserInterface
+    interfaces:
+      enum.RadialSelectorUiKey.Key:
+        type: AttachedRadialSelectorMenuBUI
+  # Reserve edit end: Holoparasite classes
 
 - type: entity
   name: holoclown injector

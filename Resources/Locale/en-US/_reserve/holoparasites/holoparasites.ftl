@@ -1,0 +1,14 @@
+ent-MobHoloparasiteGuardianStandart = Classic holoparasite
+    .desc = A balanced, hard-hitting guardian.
+ent-MobHoloparasiteGuardianAssasin = Assassin holoparasite
+    .desc = A guardian that prepares a phasing ambush.
+ent-MobHoloparasiteGuardianCharger = Fast holoparasite
+    .desc = A swift guardian capable of disarming enemies.
+ent-MobHoloparasiteGuardianLighting = Lightning holoparasite
+    .desc = A guardian that releases lightning on impact.
+ent-ActionReserveHoloparasiteAssassin = Assassin’s power
+    .desc = Prepare an incorporeal ambush while inside your host.
+ent-ActionReserveHoloparasiteCharger = Charged strike
+    .desc = Charge your next strike to knock items from the target’s hands.
+ent-ActionReserveHoloparasiteManifest = Manifest or recall
+    .desc = Manifest outside your host or return to their body.

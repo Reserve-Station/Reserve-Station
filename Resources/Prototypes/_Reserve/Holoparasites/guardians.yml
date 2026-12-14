@@ -1,0 +1,165 @@
+# Port of CaypenNow (withcodevz), White Dream PR #948.
+
+- type: entity
+  id: MobHoloparasiteGuardianStandart
+  parent: MobHoloparasiteGuardian
+  name: classic holoparasite
+  components:
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tech_base: ""
+      enum.DamageStateVisualLayers.BaseUnshaded:
+        tech_flare: ""
+  - type: Sprite
+    sprite: _Reserve/Holoparasites/guardian.rsi
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#707070"
+      shader: unshaded
+  - type: Guardian
+    damageShare: 0.5
+    distanceAllowed: 6
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 6
+  - type: MeleeWeapon
+    attackRate: 2.2
+    damage:
+      types:
+        Blunt: 24
+        Structural: 24
+  - type: HoloparasitePower
+    kind: Classic
+  - type: Puller
+    needsHands: false
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian
+
+- type: entity
+  id: MobHoloparasiteGuardianAssasin
+  parent: MobHoloparasiteGuardian
+  name: assassin holoparasite
+  components:
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tech_base: ""
+      enum.DamageStateVisualLayers.BaseUnshaded:
+        tech_flare: ""
+  - type: Sprite
+    sprite: _Reserve/Holoparasites/guardian.rsi
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#9d0016"
+      shader: unshaded
+  - type: Guardian
+    damageShare: 1
+    distanceAllowed: 10
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 5.5
+  - type: MeleeWeapon
+    attackRate: 2
+    damage:
+      types:
+        Blunt: 14
+        Structural: 14
+  - type: HoloparasitePower
+    kind: Assassin
+  - type: Puller
+    needsHands: false
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian
+
+- type: entity
+  id: MobHoloparasiteGuardianCharger
+  parent: MobHoloparasiteGuardian
+  name: fast holoparasite
+  components:
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tech_base: ""
+      enum.DamageStateVisualLayers.BaseUnshaded:
+        tech_flare: ""
+  - type: Sprite
+    sprite: _Reserve/Holoparasites/guardian.rsi
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#54f3ff"
+      shader: unshaded
+  - type: Guardian
+    damageShare: 0.65
+    distanceAllowed: 5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 6
+    baseSprintSpeed: 7.5
+  - type: MeleeWeapon
+    attackRate: 2.5
+    damage:
+      types:
+        Blunt: 15
+        Structural: 15
+  - type: HoloparasitePower
+    kind: Charger
+  - type: Puller
+    needsHands: false
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian
+
+- type: entity
+  id: MobHoloparasiteGuardianLighting
+  parent: MobHoloparasiteGuardian
+  name: lightning holoparasite
+  components:
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tech_base: ""
+      enum.DamageStateVisualLayers.BaseUnshaded:
+        tech_flare: ""
+  - type: Sprite
+    sprite: _Reserve/Holoparasites/guardian.rsi
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#2000c8"
+      shader: unshaded
+  - type: Guardian
+    damageShare: 0.65
+    distanceAllowed: 5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 5.5
+  - type: MeleeWeapon
+    attackRate: 1.8
+    damage:
+      types:
+        Blunt: 5
+        Structural: 5
+  - type: HoloparasitePower
+    kind: Lightning
+  - type: Puller
+    needsHands: false
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian

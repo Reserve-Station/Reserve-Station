@@ -1,0 +1,42 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionReserveHoloparasiteAssassin
+  name: Assassin's power
+  description: Prepare an incorporeal ambush while inside your host.
+  components:
+  - type: Action
+    icon:
+      sprite: _Reserve/Holoparasites/guardianselector.rsi
+      state: assasin
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:HoloparasitePowerActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionReserveHoloparasiteCharger
+  name: Charged strike
+  description: Charge your next strike to knock items from the target's hands.
+  components:
+  - type: Action
+    icon:
+      sprite: _Reserve/Holoparasites/guardianselector.rsi
+      state: charger
+    useDelay: 4
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:HoloparasitePowerActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionReserveHoloparasiteManifest
+  name: Manifest or recall
+  description: Manifest outside your host or return to their body.
+  components:
+  - type: Action
+    icon: Interface/Actions/manifest.png
+    useDelay: 2
+  - type: InstantAction
+    event: !type:HoloparasiteManifestActionEvent

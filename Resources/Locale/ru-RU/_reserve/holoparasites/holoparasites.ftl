@@ -1,0 +1,14 @@
+ent-MobHoloparasiteGuardianStandart = Классический голопаразит
+    .desc = Сильный боец, связанный со своим носителем.
+ent-MobHoloparasiteGuardianAssasin = Голопаразит-ассасин
+    .desc = Способен подготовить бесплотную засаду.
+ent-MobHoloparasiteGuardianCharger = Быстрый голопаразит
+    .desc = Быстрый боец, способный обезоружить противника.
+ent-MobHoloparasiteGuardianLighting = Молниеносный голопаразит
+    .desc = Поражает противника электрическим разрядом.
+ent-ActionReserveHoloparasiteAssassin = Сила ассасина
+    .desc = Подготовьте бесплотную засаду, находясь в теле носителя.
+ent-ActionReserveHoloparasiteCharger = Заряженный удар
+    .desc = Зарядите следующий удар, чтобы выбить предметы из рук противника.
+ent-ActionReserveHoloparasiteManifest = Материализоваться или вернуться
+    .desc = Выйти из тела носителя или вернуться в него.
