@@ -2,7 +2,6 @@
   parent: BaseAntagSpawner
   id: SpawnPointGhostTerminator
   categories: [ HideSpawnMenu, Spawner ]
-  name: exterminator spawn point
   components:
   - type: GhostRole
     name: ghost-role-information-exterminator-name

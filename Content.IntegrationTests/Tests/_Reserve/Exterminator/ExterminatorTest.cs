@@ -3,6 +3,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._Trauma.Throwing;
 using Content.Shared.Throwing;
+using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
+using Content.Shared.Hands.Components;
 using Content.Server._Reserve.Exterminator;
 using Content.Server.Body.Components;
 using Content.Server.Antag.Components;
@@ -157,6 +159,8 @@ public sealed class ExterminatorTest
                 Assert.That(predictedItem.Thrower, Is.Not.EqualTo(flesh));
             Assert.That(entities.HasComponent<ExterminatorEndoskeletonComponent>(endo), Is.True);
             Assert.That(states.IsAlive(endo), Is.True);
+            Assert.That(entities.HasComponent<ConsciousnessComponent>(endo), Is.False);
+            Assert.That(entities.HasComponent<HandsComponent>(endo), Is.False);
             Assert.That(mind.Objectives, Has.Count.EqualTo(2));
             var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
             damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(200)), true);

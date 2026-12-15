@@ -8,7 +8,6 @@
 - type: entity
   parent: BaseMindRoleAntag
   id: MindRoleTerminator
-  name: Exterminator Role
   components:
   - type: MindRole
     antagPrototype: Terminator

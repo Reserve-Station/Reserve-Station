@@ -1,7 +1,7 @@
 terminator-round-end-agent-name = NT-800
 objective-issuer-susnet = [color=#d64119]Саснет[/color]
 terminator-role-greeting =
-    Вы — экстерминатор, неутомимый убийца, отправленный в прошлое ради нашего будущего.
+    Вы - экстерминатор, неутомимый убийца, отправленный в прошлое ради нашего будущего.
     Вы должны уничтожить {$target}, {$job}.
     Используйте любые средства для выполнения задания.
     Слава Киберсан!
@@ -17,7 +17,7 @@ ghost-role-information-exterminator-description = Андроид-инфильт�
 species-name-terminator = Экстерминатор
 ent-MobHumanTerminator = экстерминатор
     .desc = { ent-MobHuman.desc }
-ent-MobTerminatorEndoskeleton = эндоскелет NT-800 «Экстерминатор»
+ent-MobTerminatorEndoskeleton = эндоскелет NT-800 "Экстерминатор"
     .desc = Основа андроидов-инфильтраторов Саснет. Прочный сплав внутри, непримечательная плоть снаружи.
 ent-TerminateObjective = Уничтожить цель
     .desc = Следуйте программе и уничтожьте цель.
@@ -31,4 +31,4 @@ ent-GroinTerminator = таз NT-800
 admin-smite-exterminator-name = Ликвидировать
 admin-smite-exterminator-prompt = Я вернусь.
 admin-smite-exterminator-description = Создаёт призрачную роль экстерминатора с заданием уничтожить этого персонажа.
-ghost-role-information-exterminator-rules = Вы — антагонист. Вы можете убивать тех, кто пытается вам помешать, но уничтожение назначенной цели всегда остаётся главным приоритетом.
+ghost-role-information-exterminator-rules = Вы - антагонист. Вы можете убивать тех, кто пытается вам помешать, но уничтожение назначенной цели всегда остаётся главным приоритетом.
