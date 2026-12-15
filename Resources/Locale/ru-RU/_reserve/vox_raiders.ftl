@@ -13,6 +13,7 @@ roles-antag-vox-raiders-operative-objective = Похитьте все целев
 vox-raiders-success = Воксы-налётчики [color=green]справились[/color] со своими целями.
 vox-raiders-fail = Воксы-налётчики [color=red]не справились[/color] со своими целями.
 vox-raiders-objectives = Цели:
+vox-raiders-map-name = Убежище воксов
 ent-VoxRaiders = Воксы-рейдеры
     .desc = { ent-BaseGameRule.desc }
 

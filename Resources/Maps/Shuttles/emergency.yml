@@ -30,7 +30,7 @@ entities:
   - uid: 410
     components:
     - type: MetaData
-      name: NT Evac Pill
+      name: Эвакуационный шаттл NT Пилюля  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 2.2710133,-2.4148211
 

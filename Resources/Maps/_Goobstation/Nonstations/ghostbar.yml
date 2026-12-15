@@ -15735,7 +15735,7 @@ entities:
   - uid: 4
     components:
     - type: MetaData
-      name: grid
+      name: Бар призраков  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -4.276839,-7.193907
       parent: 1

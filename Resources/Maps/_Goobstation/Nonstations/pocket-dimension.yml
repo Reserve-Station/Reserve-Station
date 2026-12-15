@@ -23,7 +23,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Pocket Dimension Map
+      name: Карманное измерение  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: Map
       mapPaused: True
