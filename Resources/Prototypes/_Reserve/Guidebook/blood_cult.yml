@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: BloodCult
+  name: guide-entry-blood-cult
+  text: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/BloodCult.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/BloodCult.ru.xml"
+  children:
+  - BloodCultRunes
+  - BloodCultSpells
+
+- type: guideEntry
+  id: BloodCultRunes
+  name: guide-entry-blood-cult-runes
+  text: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/Runes.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/Runes.ru.xml"
+
+- type: guideEntry
+  id: BloodCultSpells
+  name: guide-entry-blood-cult-spells
+  text: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/Spells.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/BloodCult/Spells.ru.xml"

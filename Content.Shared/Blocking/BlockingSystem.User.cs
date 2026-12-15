@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared._Reserve.Blocking; // Reserve edit: Blood Cult
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
@@ -56,6 +57,13 @@ public sealed partial class BlockingSystem
 
         if (!_toggle.IsActivated(item)) // Goobstation
             return;
+
+        // Reserve edit start: Blood Cult
+        var attempt = new BlockAttemptEvent(uid);
+        RaiseLocalEvent(item, ref attempt);
+        if (attempt.Cancelled)
+            return;
+        // Reserve edit end: Blood Cult
 
         var blockFraction = blocking.IsBlocking ? blocking.ActiveBlockFraction : blocking.PassiveBlockFraction;
         blockFraction = Math.Clamp(blockFraction, 0, 1);

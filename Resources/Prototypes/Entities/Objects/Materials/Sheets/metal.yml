@@ -194,6 +194,10 @@
   name: plasteel
   suffix: Full
   components:
+  # Reserve edit start: Blood Cult - Twisted Construction
+  - type: TwistedConstructionTarget
+    replacementProto: RunedMetal1
+  # Reserve edit end: Blood Cult
   - type: Material
   - type: PhysicalComposition
     materialComposition:

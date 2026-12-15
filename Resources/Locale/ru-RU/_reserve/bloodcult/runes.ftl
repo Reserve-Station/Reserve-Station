@@ -1,0 +1,17 @@
+cult-rune-cant-draw = Для рисования руны нужен пол!
+cult-rune-erased = Руна стёрта.
+cult-rune-not-enough-cultists = Недостаточно культистов для проведения ритуала!
+cult-rune-no-targets = Подходящих целей не найдено!
+cult-teleport-not-found = Руны не найдены.
+cult-teleport-selection-unavailable = Эту цель больше нельзя перенести к выбранной руне.
+cult-teleport-no-travelers = Руна никого не перенесла.
+cult-revive-rune-no-charges = Ритуал воскрешения невозможен: заряды исчерпаны.
+cult-revive-rune-already-alive = Цель уже жива.
+cult-rending-drawing-finished = Культ крови завершил начертание руны конца в районе { $area }!
+cult-rending-already-summoning = Ритуал уже проводится.
+cult-rending-started = Культ крови начал ритуал разрыва реальности!
+cult-rending-prevented = Ритуал был прерван.
+cult-rune-not-authorized = Призвать руну может только находящийся в сознании член этого культа.
+cult-blood-boil-rune-no-targets = Рядом с руной нет живых противников.
+blood-cult-summon-cuffed = Культиста в наручниках не призвать.
+blood-cult-summon-blocked = Руна не смогла призвать этого культиста.

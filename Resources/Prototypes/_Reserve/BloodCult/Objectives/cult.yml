@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseBloodCultObjective
+  components:
+  - type: Objective
+    issuer: objective-issuer-blood-cult
+    unique: true
+    difficulty: 3
+  - type: RoleRequirement
+    roles:
+    - BloodCultistRole
+
+- type: entity
+  parent: BaseBloodCultObjective
+  id: KillTargetCultObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: Objects/Weapons/Melee/cult_dagger.rsi
+      state: icon
+  - type: KillTargetCult
+    title: objective-sacrifice-title
+
+- type: entity
+  parent: BaseBloodCultObjective
+  id: SummonNarSieCultObjective
+  components:
+  - type: Objective
+    icon:
+      sprite: _Reserve/BloodCult/mobs.rsi
+      state: harvester
+  - type: NarSieObjective

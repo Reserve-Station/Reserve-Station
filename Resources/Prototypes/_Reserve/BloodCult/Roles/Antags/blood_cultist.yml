@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: antag
+  id: BloodCultist
+  name: roles-antag-blood-cultist-name
+  antagonist: true
+  setPreference: true
+  icon:
+    sprite: /Textures/_Reserve/BloodCult/cult_hud.rsi
+    state: cult_member
+  guides: [ BloodCult ]
+  objective: roles-antag-blood-cultist-objective
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 2h
+
+- type: startingGear
+  id: BloodCultistGear
+  storage:
+    back:
+    - BloodCultRitualDagger
+    - RunedMetal20
