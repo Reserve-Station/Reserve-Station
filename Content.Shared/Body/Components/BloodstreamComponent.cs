@@ -73,7 +73,7 @@ public sealed partial class BloodstreamComponent : Component
     [DataField, AutoNetworkedField]
     public float MaxBleedAmount = 10.0f;
 
-    // Reserve edit: Изменения Плазмолюда
+    // Reserve edit: Bloodless plasmaman wounds and surgery
     [DataField, AutoNetworkedField]
     public bool CanBleed = true;
 

@@ -4,7 +4,7 @@ using System.Linq;
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
-using Content.Shared.Body.Components; // Reserve edit: Изменения Плазмолюда
+using Content.Shared.Body.Components; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared.Body.Part;
 using Content.Server.Popups;
 using Content.Shared.Bed.Sleep;
@@ -134,7 +134,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
         if (!TryComp<BodyPartComponent>(part, out var partComp))
             return;
 
-        // Reserve edit start: Изменения Плазмолюда
+        // Reserve edit start: Bloodless plasmaman wounds and surgery
         // Хирургия игнорирует сопротивления урону, поэтому кровопотерю исключаем отдельно.
         if (TryComp<BloodstreamComponent>(body, out var bloodstream)
             && !bloodstream.CanBleed
@@ -144,7 +144,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
             damage = new DamageSpecifier(damage);
             damage.DamageDict.Remove("Bloodloss");
         }
-        // Reserve edit end: Изменения Плазмолюда
+        // Reserve edit end: Bloodless plasmaman wounds and surgery
 
         _suppressedBleeds.Clear();
         foreach (var wound in _wounds.GetWoundableWounds(part))

@@ -47,7 +47,7 @@ public abstract partial class SharedBloodstreamSystem
         var bleedsQuery = EntityQueryEnumerator<BleedInflicterComponent>();
         while (bleedsQuery.MoveNext(out var ent, out var bleeds))
         {
-            // Reserve edit start: Изменения Плазмолюда
+            // Reserve edit start: Bloodless plasmaman wounds and surgery
             if (IsBloodlessWound(ent))
             {
                 if (bleeds.IsBleeding || bleeds.BleedingAmountRaw > 0)
@@ -58,7 +58,7 @@ public abstract partial class SharedBloodstreamSystem
                 }
                 continue;
             }
-            // Reserve edit end: Изменения Плазмолюда
+            // Reserve edit end: Bloodless plasmaman wounds and surgery
 
             var canBleed = CanWoundBleed(ent, bleeds) && bleeds.BleedingAmount > 0;
             if (canBleed != bleeds.IsBleeding)
@@ -257,7 +257,7 @@ public abstract partial class SharedBloodstreamSystem
         return true;
     }
 
-    // Reserve edit start: Изменения Плазмолюда
+    // Reserve edit start: Bloodless plasmaman wounds and surgery
     private bool IsBloodlessWound(EntityUid uid)
     {
         return TryComp<WoundComponent>(uid, out var wound)
@@ -265,7 +265,7 @@ public abstract partial class SharedBloodstreamSystem
             && TryComp<BloodstreamComponent>(part.Body, out var bloodstream)
             && !bloodstream.CanBleed;
     }
-    // Reserve edit end: Изменения Плазмолюда
+    // Reserve edit end: Bloodless plasmaman wounds and surgery
 
     /// <summary>
     /// Self-explanatory
@@ -275,7 +275,7 @@ public abstract partial class SharedBloodstreamSystem
     /// <returns>Returns whether if the wound can bleed</returns>
     public bool CanWoundBleed(EntityUid uid, BleedInflicterComponent? comp = null)
     {
-        if (!Resolve(uid, ref comp) || IsBloodlessWound(uid)) // Reserve edit: Изменения Плазмолюда
+        if (!Resolve(uid, ref comp) || IsBloodlessWound(uid)) // Reserve edit: Bloodless plasmaman wounds and surgery
             return false;
 
         var nearestModifier = comp.BleedingModifiers.FirstOrNull();
@@ -319,7 +319,7 @@ public abstract partial class SharedBloodstreamSystem
         if (args.IgnoreBlockers)
             return;
 
-        if (component.IsBleeding && !IsBloodlessWound(uid)) // Reserve edit: Изменения Плазмолюда
+        if (component.IsBleeding && !IsBloodlessWound(uid)) // Reserve edit: Bloodless plasmaman wounds and surgery
             args.Cancelled = true;
     }
 
