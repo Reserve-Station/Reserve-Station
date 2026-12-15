@@ -4,8 +4,6 @@
 - type: entity
   id: BookGuideImageExample
   parent: BaseGuidebook
-  name: пример гайдбука (PNG/GIF)
-  description: Пример руководства с отображением PNG и GIF изображений.
   components:
   - type: Sprite
     layers:
