@@ -4,6 +4,7 @@
 - type: guideEntry
   id: GuideImageExample
   name: guide-entry-image-example
+  hidden: true
   text: "/ServerInfo/_Reserve/Guidebook/GuideImageExample.xml"
   localizedText:
     ru-RU: "/ServerInfo/_Reserve/Guidebook/GuideImageExample.xml"
