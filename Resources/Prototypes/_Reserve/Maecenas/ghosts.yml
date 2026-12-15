@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Level 2+
+
+- type: personalGhost
+  id: MaecenasGhostSoul
+  name: maecenas-ghost-soul
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/ghosts.rsi
+    state: heart
+
+- type: personalGhost
+  id: MaecenasGhostPylon
+  name: maecenas-ghost-pylon
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/ghosts.rsi
+    state: pylon
+
+# Level 4+
+
+- type: personalGhost
+  id: MaecenasGhostVolt
+  name: maecenas-ghost-volt
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/ghosts.rsi
+    state: volt
+
+- type: personalGhost
+  id: MaecenasGhostSpook
+  name: maecenas-ghost-spook
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Goobstation/Mobs/Demons/spookyghost/ghost1.rsi
+    state: spookyghost

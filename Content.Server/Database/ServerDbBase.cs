@@ -1873,11 +1873,47 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             await using var db = await GetDb();
             var patron = await db.DbContext.RMCPatrons.FirstOrDefaultAsync(p => p.PlayerId == player);
             if (patron == null)
+            {
+                // Reserve edit start: Maecenas System
+                var personal = await GetOrAddMaecenasPersonal(db.DbContext, player);
+                personal.OocIcon = icon;
+                await db.DbContext.SaveChangesAsync();
+                // Reserve edit end: Maecenas System
                 return;
+            }
 
             patron.OocIcon = icon;
             await db.DbContext.SaveChangesAsync();
         }
+
+        // Reserve edit start: Maecenas System
+        public async Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+            return await db.DbContext.MaecenasPersonalSettings
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.PlayerId == player, cancel);
+        }
+
+        public async Task SetPersonalGhost(Guid player, string? ghost)
+        {
+            await using var db = await GetDb();
+            var personal = await GetOrAddMaecenasPersonal(db.DbContext, player);
+            personal.Ghost = ghost;
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        private static async Task<MaecenasPersonalSettings> GetOrAddMaecenasPersonal(ServerDbContext db, Guid player)
+        {
+            var personal = await db.MaecenasPersonalSettings.FirstOrDefaultAsync(p => p.PlayerId == player);
+            if (personal != null)
+                return personal;
+
+            personal = new MaecenasPersonalSettings { PlayerId = player };
+            db.MaecenasPersonalSettings.Add(personal);
+            return personal;
+        }
+        // Reserve edit end: Maecenas System
 
         public async Task SyncPatronTiers(List<RMCPatronTier> tiers)
         {
