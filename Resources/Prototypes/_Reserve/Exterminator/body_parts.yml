@@ -161,7 +161,6 @@
 - type: entity
   parent: [PartTerminator, BaseGroinInorganic]
   id: GroinTerminator
-  name: nt-800 pelvis
   components:
   - type: Sprite
     state: torso_m

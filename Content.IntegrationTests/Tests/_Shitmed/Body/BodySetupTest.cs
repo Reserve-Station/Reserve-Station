@@ -54,6 +54,9 @@ public sealed class BodySetupTest
         "Skeleton",
     };
 
+    // Reserve edit: The endoskeleton uses its species only for appearance.
+    private const string ExterminatorAppearanceSpecies = "Terminator";
+
     private readonly ProtoId<DamageTypePrototype> _dieTestDamageType = "Blunt";
     private readonly ProtoId<DamageTypePrototype> _gibTestDamageType = "Blunt";
 
@@ -204,7 +207,8 @@ public sealed class BodySetupTest
 
         foreach (var speciesPrototype in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>())
         {
-            if (_ignoredPrototypes.Contains(speciesPrototype.ID))
+            if (_ignoredPrototypes.Contains(speciesPrototype.ID)
+                || speciesPrototype.ID == ExterminatorAppearanceSpecies) // Reserve edit: Exterminator
                 continue;
 
             var dummy = EntityUid.Invalid;
@@ -245,7 +249,8 @@ public sealed class BodySetupTest
         {
             foreach (var speciesPrototype in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>())
             {
-                if (_ignoredConsciousnessPrototypes.Contains(speciesPrototype.ID))
+                if (_ignoredConsciousnessPrototypes.Contains(speciesPrototype.ID)
+                    || speciesPrototype.ID == ExterminatorAppearanceSpecies) // Reserve edit: Exterminator
                     continue;
 
                 var dummy = entMan.Spawn(speciesPrototype.Prototype);
@@ -290,7 +295,8 @@ public sealed class BodySetupTest
         {
             foreach (var speciesPrototype in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>())
             {
-                if (_ignoredPrototypes.Contains(speciesPrototype.ID))
+                if (_ignoredPrototypes.Contains(speciesPrototype.ID)
+                    || speciesPrototype.ID == ExterminatorAppearanceSpecies) // Reserve edit: Exterminator
                     continue;
 
                 var dummy = entMan.Spawn(speciesPrototype.Prototype);
@@ -345,7 +351,8 @@ public sealed class BodySetupTest
         {
             foreach (var speciesPrototype in server.ProtoMan.EnumeratePrototypes<SpeciesPrototype>())
             {
-                if (_ignoredPrototypes.Contains(speciesPrototype.ID))
+                if (_ignoredPrototypes.Contains(speciesPrototype.ID)
+                    || speciesPrototype.ID == ExterminatorAppearanceSpecies) // Reserve edit: Exterminator
                     continue;
 
                 var dummy = entMan.Spawn(speciesPrototype.Prototype);

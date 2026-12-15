@@ -11,7 +11,6 @@
   parent: [MobHuman, MobTerminatorBase]
   id: MobHumanTerminator
   # uses random name generator dont worry
-  name: exterminator
   components:
   - type: ExterminatorFlesh
   # reduced barotrauma damage
@@ -118,8 +117,6 @@
   - MobTerminatorBase
   id: MobTerminatorEndoskeleton
   # you are now valid
-  name: nt-800 "exterminator" endoskeleton
-  description: The inner powerhouse of Susnet's infiltrator androids. Ridiculously hard alloy on the inside, unassuming flesh on the outside.
   components:
   - type: ExterminatorEndoskeleton
   - type: HumanoidAppearance
