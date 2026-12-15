@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 echonyte/echotry
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: guideEntry
+  id: GuideImageExample
+  name: guide-entry-image-example
+  text: "/ServerInfo/_Reserve/Guidebook/GuideImageExample.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/GuideImageExample.xml"

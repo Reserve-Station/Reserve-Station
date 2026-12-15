@@ -58,3 +58,5 @@ guide-entry-cybernetics = Cybernetics and Augments
 guide-entry-bots = Bots and Drones
 guide-entry-mechs = Mechs
 guide-entry-ipc-repair = IPC Repair
+
+guide-entry-image-example = Image Example (PNG/GIF)
