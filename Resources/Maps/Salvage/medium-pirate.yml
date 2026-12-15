@@ -17,6 +17,7 @@ entities:
   - uid: 52
     components:
     - type: MetaData
+      name: Пиратский обломок  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

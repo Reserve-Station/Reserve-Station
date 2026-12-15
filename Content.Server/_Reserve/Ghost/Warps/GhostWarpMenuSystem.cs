@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Antag.Components;
+using Content.Server.Cargo.Components;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Salvage.Expeditions;
 using Content.Server.Salvage.Magnet;
@@ -65,8 +66,8 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         None,
         Salvage,
         Planets,
-        Evacuation,
         Antagonists,
+        Shuttles,
     }
 
     [Dependency] private readonly IAdminLogManager _adminLog = default!;
@@ -87,6 +88,7 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     private EntityQuery<ArrivalsShuttleComponent> _arrivalsShuttleQuery;
     private EntityQuery<BiomeComponent> _biomeQuery;
     private EntityQuery<EmergencyShuttleComponent> _emergencyShuttleQuery;
+    private EntityQuery<EscapePodComponent> _escapePodQuery;
     private EntityQuery<SalvageExpeditionComponent> _expeditionQuery;
     private EntityQuery<GhostComponent> _ghostQuery;
     private EntityQuery<GhostRoleComponent> _ghostRoleQuery;
@@ -99,6 +101,7 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     private EntityQuery<MobStateComponent> _mobStateQuery;
     private EntityQuery<SSDIndicatorComponent> _ssdQuery;
     private EntityQuery<StationMemberComponent> _stationMemberQuery;
+    private EntityQuery<TradeStationComponent> _tradeStationQuery;
 
     private bool _enabled;
     private bool _showAntags;
@@ -113,6 +116,7 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         _arrivalsShuttleQuery = GetEntityQuery<ArrivalsShuttleComponent>();
         _biomeQuery = GetEntityQuery<BiomeComponent>();
         _emergencyShuttleQuery = GetEntityQuery<EmergencyShuttleComponent>();
+        _escapePodQuery = GetEntityQuery<EscapePodComponent>();
         _expeditionQuery = GetEntityQuery<SalvageExpeditionComponent>();
         _ghostQuery = GetEntityQuery<GhostComponent>();
         _ghostRoleQuery = GetEntityQuery<GhostRoleComponent>();
@@ -125,6 +129,7 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
         _ssdQuery = GetEntityQuery<SSDIndicatorComponent>();
         _stationMemberQuery = GetEntityQuery<StationMemberComponent>();
+        _tradeStationQuery = GetEntityQuery<TradeStationComponent>();
 
         SubscribeNetworkEvent<GhostWarpMenuRequestEvent>(OnRequest);
         SubscribeNetworkEvent<GhostWarpMenuGridWarpRequestEvent>(OnGridWarpRequest);
@@ -244,6 +249,13 @@ public sealed class GhostWarpMenuSystem : EntitySystem
                 sources.CentcommGrids.Add(centcommMember.Station);
         }
 
+        var consoles = AllEntityQuery<ShuttleConsoleComponent, TransformComponent>();
+        while (consoles.MoveNext(out _, out var consoleXform))
+        {
+            if (consoleXform.GridUid is { } consoleGrid)
+                sources.PilotedGrids.Add(consoleGrid);
+        }
+
         var arrivals = AllEntityQuery<ArrivalsSourceComponent, TransformComponent>();
         while (arrivals.MoveNext(out _, out var arrivalsXform))
         {
@@ -321,8 +333,8 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         {
             Region.Salvage => Loc.GetString("ghost-warp-menu-salvage"),
             Region.Planets => Loc.GetString("ghost-warp-menu-planets"),
-            Region.Evacuation => Loc.GetString("ghost-warp-menu-evacuation"),
             Region.Antagonists => Loc.GetString("ghost-warp-menu-antagonists"),
+            Region.Shuttles => Loc.GetString("ghost-warp-menu-shuttles"),
             // The map file names it in English only.
             _ when sources.CentcommGrids.Contains(owner.Owner) => Loc.GetString("map-name-centcomm"),
             _ => Name(owner.Owner),
@@ -353,10 +365,18 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         }
 
         if (_emergencyShuttleQuery.HasComp(grid))
-            return new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Evacuation);
+            return new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Shuttles);
+
+        // The trade station joins the station only to be reachable by cargo.
+        if (_tradeStationQuery.HasComp(grid))
+            return new LocationOwner(grid.Value, LocationKind.Place);
 
         if (grid != null && _stationMemberQuery.TryComp(grid, out var member) && Exists(member.Station))
-            return new LocationOwner(member.Station, LocationKind.Station);
+        {
+            return IsStationShuttle(grid.Value, member.Station, sources)
+                ? new LocationOwner(EntityUid.Invalid, LocationKind.Region, Region.Shuttles)
+                : new LocationOwner(member.Station, LocationKind.Station);
+        }
 
         if (sources.ArrivalsMap is { } arrivalsMap && (map == arrivalsMap || _arrivalsShuttleQuery.HasComp(grid)))
             return new LocationOwner(arrivalsMap, LocationKind.Region);
@@ -379,6 +399,24 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     }
 
     /// <summary>
+    /// Cargo, salvage, mining and other shuttles of a station: its smaller grids that can be piloted.
+    /// Escape pods stay with the station, they hold its beacons.
+    /// </summary>
+    private bool IsStationShuttle(EntityUid grid, EntityUid station, LocationSources sources)
+    {
+        if (!sources.PilotedGrids.Contains(grid) || _escapePodQuery.HasComp(grid))
+            return false;
+
+        if (!sources.LargestGrids.TryGetValue(station, out var largest))
+        {
+            largest = _station.GetLargestGrid(station);
+            sources.LargestGrids[station] = largest;
+        }
+
+        return grid != largest;
+    }
+
+    /// <summary>
     /// Space ruins and wrecks spawned around the station hide their label from radar.
     /// </summary>
     private bool IsHiddenGrid(EntityUid grid)
@@ -394,6 +432,8 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         public readonly LocationSet Rule = new();
         public readonly HashSet<EntityUid> MagnetGrids = new();
         public readonly HashSet<EntityUid> CentcommGrids = new();
+        public readonly HashSet<EntityUid> PilotedGrids = new();
+        public readonly Dictionary<EntityUid, EntityUid?> LargestGrids = new();
         public EntityUid? ArrivalsMap;
         public bool ShowAntags;
     }
@@ -420,9 +460,20 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     private List<GhostWarpMenuPlayer> GetPlayers(EntityUid except, bool showAntags, bool showCrewAntags, bool showDead)
     {
         var players = new List<GhostWarpMenuPlayer>();
+
+        var offStationMinds = new HashSet<EntityUid>();
+        var rules = EntityQueryEnumerator<AntagSelectionComponent, RuleGridsComponent>();
+        while (rules.MoveNext(out var selection, out _))
+        {
+            foreach (var (assigned, _) in selection.AssignedMinds)
+            {
+                offStationMinds.Add(assigned);
+            }
+        }
+
         var query = EntityQueryEnumerator<MindComponent>();
 
-        while (query.MoveNext(out var mind))
+        while (query.MoveNext(out var mindUid, out var mind))
         {
             if (mind.OwnedEntity is not { Valid: true } body
                 || body == except
@@ -455,7 +506,7 @@ public sealed class GhostWarpMenuSystem : EntitySystem
                 if (!_mindRoleQuery.TryComp(role, out var roleComp))
                     continue;
 
-                if (job == null && roleComp.JobPrototype != null && _jobRoleQuery.HasComp(role))
+                if (job == null && roleComp.JobPrototype != null && _jobRoleQuery.HasComp(role) && !offStationMinds.Contains(mindUid))
                     job = roleComp.JobPrototype;
 
                 if (!roleComp.Antag)

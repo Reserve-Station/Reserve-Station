@@ -32,7 +32,7 @@ entities:
   - uid: 410
     components:
     - type: MetaData
-      name: NT Evac Crimson
+      name: Эвакуационный шаттл NT Багрянец  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
       parent: invalid

@@ -27,7 +27,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: Contractor Legionnaire
+      name: Контрактный Легионер Синдиката  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -2.03125,-0.5
       parent: invalid

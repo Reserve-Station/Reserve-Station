@@ -102243,21 +102243,21 @@ entities:
       parent: 2
       pos: -85.5,74.5
     - type: NavMapBeacon
-      text: Engineering Dock
+      text: Инженерный док  # Reserve edit: Ghost warp menu
   - uid: 44033
     components:
     - type: Transform
       parent: 2
       pos: -51.5,74.5
     - type: NavMapBeacon
-      text: Security Dock
+      text: Док СБ  # Reserve edit: Ghost warp menu
   - uid: 44034
     components:
     - type: Transform
       parent: 2
       pos: 33.5,67.5
     - type: NavMapBeacon
-      text: Command/Epi Dock
+      text: Док командования  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAI
   entities:
   - uid: 8985
@@ -254491,77 +254491,77 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 19.5,-6.5
     - type: WarpPoint
-      location: Chemistry
+      location: Хим. лаборатория  # Reserve edit: Ghost warp menu
   - uid: 39478
     components:
     - type: Transform
       parent: 2
       pos: 42.5,50.5
     - type: WarpPoint
-      location: Xenoarchaeology
+      location: Ксеноархеология  # Reserve edit: Ghost warp menu
   - uid: 39482
     components:
     - type: Transform
       parent: 2
       pos: 20.5,-20.5
     - type: WarpPoint
-      location: Engi Outpost
+      location: Инженерный аванпост  # Reserve edit: Ghost warp menu
   - uid: 39483
     components:
     - type: Transform
       parent: 2
       pos: 1.5,-23.5
     - type: WarpPoint
-      location: Sec Arrivals Checkpoint
+      location: КПП СБ прибытия  # Reserve edit: Ghost warp menu
   - uid: 39484
     components:
     - type: Transform
       parent: 2
       pos: 1.5,2.5
     - type: WarpPoint
-      location: Medical Reception
+      location: Приёмная медотсека  # Reserve edit: Ghost warp menu
   - uid: 39485
     components:
     - type: Transform
       parent: 2
       pos: 1.5,43.5
     - type: WarpPoint
-      location: Sec Evac Checkpoint
+      location: КПП СБ эвакуации  # Reserve edit: Ghost warp menu
   - uid: 39488
     components:
     - type: Transform
       parent: 2
       pos: -84.5,8.5
     - type: WarpPoint
-      location: Zoo
+      location: Зоопарк  # Reserve edit: Ghost warp menu
   - uid: 39489
     components:
     - type: Transform
       parent: 2
       pos: -77.5,4.5
     - type: WarpPoint
-      location: Theatre Dorms
+      location: Жилой отсек театра  # Reserve edit: Ghost warp menu
   - uid: 39490
     components:
     - type: Transform
       parent: 2
       pos: 19.5,26.5
     - type: WarpPoint
-      location: EVA
+      location: Хранилище EVA  # Reserve edit: Ghost warp menu
   - uid: 39491
     components:
     - type: Transform
       parent: 2
       pos: -6.5,-23.5
     - type: WarpPoint
-      location: Mailroom
+      location: Почтовая  # Reserve edit: Ghost warp menu
   - uid: 39492
     components:
     - type: Transform
       parent: 2
       pos: -20.5,-45.5
     - type: WarpPoint
-      location: Cargo Dock
+      location: Док снабжения  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 309

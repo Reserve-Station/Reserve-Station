@@ -34,7 +34,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: Infiltrator
+      name: Инфильтратор Синдиката  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: invalid
       pos: -0.51388806,-0.5416667

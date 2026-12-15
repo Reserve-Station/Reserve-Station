@@ -56929,9 +56929,9 @@ entities:
       pos: 48.5,8.5
       parent: 2
     - type: NavMapBeacon
-      text: Xenobiology
+      text: Ксенобиология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Xenobiology
+      location: Ксенобиология  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAtmospherics
   entities:
   - uid: 8894

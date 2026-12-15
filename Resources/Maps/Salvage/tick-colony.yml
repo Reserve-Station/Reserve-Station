@@ -16,6 +16,7 @@ entities:
   - uid: 119
     components:
     - type: MetaData
+      name: Колония клещей  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

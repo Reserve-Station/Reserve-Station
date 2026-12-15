@@ -21,6 +21,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
+      name: Заброшенная станция  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: MapGrid
       chunks:

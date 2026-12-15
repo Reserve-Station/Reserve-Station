@@ -31,7 +31,7 @@ public sealed class GhostWarpMenuTest
         var cfg = server.ResolveDependency<IConfigurationManager>();
         var map = await pair.CreateTestMap();
 
-        EntityUid ghost = default, engineer = default, traitor = default, nukie = default, ghostRole = default, dead = default, warp = default;
+        EntityUid ghost = default, engineer = default, traitor = default, nukie = default, pirate = default, ghostRole = default, dead = default, warp = default;
         EntityUid namedGrid = default, unnamedGrid = default, antagGrid = default, ruinA = default, ruinB = default;
 
         await server.WaitPost(() =>
@@ -59,6 +59,7 @@ public sealed class GhostWarpMenuTest
             traitor = SpawnPlayer("Passenger", "MindRoleTraitor");
             nukie = SpawnPlayer(null, "MindRoleNukeops");
             ghostRole = SpawnPlayer(null, "MindRoleGhostRoleSoloAntagonist");
+            pirate = SpawnPlayer("Botanist", "MindRolePirate");
             dead = SpawnPlayer("Passenger");
             entMan.System<MobStateSystem>().ChangeMobState(dead, MobState.Dead);
             warp = entMan.SpawnAttachedTo("WarpPoint", map.GridCoords);
@@ -83,7 +84,7 @@ public sealed class GhostWarpMenuTest
             // Stand-in for an antag rule that loaded its own map, like the nukie outpost.
             var rule = entMan.Spawn();
             entMan.AddComponent<RuleGridsComponent>(rule);
-            entMan.AddComponent<AntagSelectionComponent>(rule);
+            entMan.AddComponent<AntagSelectionComponent>(rule).AssignedMinds.Add((minds.GetMind(pirate)!.Value, "Pirate"));
             maps.CreateMap(out var antagMapId);
             antagGrid = maps.CreateGridEntity(antagMapId);
             entMan.System<MetaDataSystem>().SetEntityName(antagGrid, "Antag Outpost");
@@ -116,6 +117,9 @@ public sealed class GhostWarpMenuTest
 
                 Assert.That(players[nukie].IsAntag, Is.True);
                 Assert.That(players[nukie].Antag?.Id, Is.EqualTo("Nukeops"));
+
+                Assert.That(players[pirate].Job, Is.Null, "Antags of rules with their own map are no longer crew");
+                Assert.That(players[pirate].IsAntag, Is.True);
 
                 Assert.That(players[ghostRole].IsAntag, Is.True);
                 Assert.That(players[ghostRole].GhostRole, Is.Not.Null);
@@ -167,6 +171,7 @@ public sealed class GhostWarpMenuTest
                 Assert.That(state.Players.Any(p => p.IsAntag || p.Antag != null), Is.False,
                     "No antag data may be sent while the antag tab is hidden");
                 Assert.That(players, Does.Not.ContainKey(nukie), "Non-crew antags must not be listed at all");
+                Assert.That(players, Does.Not.ContainKey(pirate), "Converted crew of off-station antags must not be listed as crew");
                 Assert.That(players, Does.Not.ContainKey(ghostRole), "Ghost role antags must not be listed at all");
                 Assert.That(players, Does.ContainKey(traitor), "Crew antags must stay listed as plain crew");
                 Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.False,

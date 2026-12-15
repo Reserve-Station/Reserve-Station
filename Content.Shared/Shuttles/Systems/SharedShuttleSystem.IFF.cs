@@ -32,6 +32,12 @@ public abstract partial class SharedShuttleSystem
     {
         var entName = MetaData(gridUid).EntityName;
 
+        // Reserve edit start: Ghost warp menu
+        // The engine names unnamed grids "grid", mostly pieces split off wrecks.
+        if (entName == "grid")
+            entName = Loc.GetString("shuttle-console-unnamed-grid");
+        // Reserve edit end
+
         if (self)
         {
             return entName;

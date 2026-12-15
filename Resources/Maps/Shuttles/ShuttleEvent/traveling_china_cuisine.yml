@@ -23,7 +23,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: SRV "Salami-Salami"
+      name: SRV "Салями-Салями"  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.5104167,-0.5
       parent: invalid

@@ -17,7 +17,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Блюспейс-прыгун  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -4.5294113,0.64705896
     - type: MapGrid

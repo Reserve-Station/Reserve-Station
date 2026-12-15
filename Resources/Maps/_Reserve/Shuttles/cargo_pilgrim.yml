@@ -48,7 +48,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NT-Cargo 'Pilgrim'
+      name: NT-Грузовой 'Пилигрим'  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0,0
     - type: MapGrid

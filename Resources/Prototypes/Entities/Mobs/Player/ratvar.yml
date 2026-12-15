@@ -95,7 +95,7 @@
     - GhostOnlyWarp
   - type: WarpPoint
     follow: true
-    location: Ratvar
+    location: Ратвар  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp
