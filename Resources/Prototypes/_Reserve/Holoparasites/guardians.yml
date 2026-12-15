@@ -3,7 +3,6 @@
 - type: entity
   id: MobHoloparasiteGuardianStandart
   parent: MobHoloparasiteGuardian
-  name: classic holoparasite
   components:
   - type: RandomSprite
     available:
@@ -44,7 +43,6 @@
 - type: entity
   id: MobHoloparasiteGuardianAssasin
   parent: MobHoloparasiteGuardian
-  name: assassin holoparasite
   components:
   - type: RandomSprite
     available:
@@ -85,7 +83,6 @@
 - type: entity
   id: MobHoloparasiteGuardianCharger
   parent: MobHoloparasiteGuardian
-  name: fast holoparasite
   components:
   - type: RandomSprite
     available:
@@ -126,7 +123,6 @@
 - type: entity
   id: MobHoloparasiteGuardianLighting
   parent: MobHoloparasiteGuardian
-  name: lightning holoparasite
   components:
   - type: RandomSprite
     available:
