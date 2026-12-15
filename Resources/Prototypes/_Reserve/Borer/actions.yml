@@ -1,8 +1,6 @@
 - type: entity
   id: ActionInfest
   parent: BaseAction
-  name: borer-abilities-infest-name
-  description: borer-abilities-infest-description
   components:
   - type: Action
     icon:
@@ -21,8 +19,6 @@
 - type: entity
   id: ActionBorerStunVictim
   parent: BaseAction
-  name: borer-abilities-paralyze-name
-  description: borer-abilities-paralyze-description
   components:
   - type: Action
     icon:
@@ -41,8 +37,6 @@
 - type: entity
   id: ActionBorerOut
   parent: BaseMentalAction
-  name: borer-abilities-release-host-name
-  description: borer-abilities-release-host-description
   components:
   - type: Action
     icon:
@@ -55,8 +49,6 @@
 - type: entity
   id: ActionBorerBrainSpeech
   parent: BaseMentalAction
-  name: borer-abilities-converse-name
-  description: borer-abilities-converse-description
   components:
   - type: Action
     icon:
@@ -69,8 +61,6 @@
 - type: entity
   id: ActionBorerInjectWindowOpen
   parent: BaseMentalAction
-  name: borer-abilities-secrete-name
-  description: borer-abilities-secrete-description
   components:
   - type: Action
     icon:
@@ -83,8 +73,6 @@
 - type: entity
   id: ActionBorerScan
   parent: BaseMentalAction
-  name: borer-abilities-scan-name
-  description: borer-abilities-scan-description
   components:
   - type: Action
     icon:
@@ -97,8 +85,6 @@
 - type: entity
   id: ActionBorerBrainTake
   parent: BaseMentalAction
-  name: borer-abilities-control-name
-  description: borer-abilities-control-description
   components:
   - type: Action
     icon:
@@ -111,8 +97,6 @@
 - type: entity
   id: ActionBorerReproduce
   parent: BaseMentalAction
-  name: borer-abilities-reproduce-name
-  description: borer-abilities-reproduce-description
   components:
   - type: Action
     icon:
@@ -125,8 +109,6 @@
 - type: entity
   id: ActionBorerBrainRelease
   parent: BaseMentalAction
-  name: borer-abilities-restore-name
-  description: borer-abilities-restore-description
   components:
   - type: Action
     icon:
@@ -139,8 +121,6 @@
 - type: entity
   id: ActionBorerBrainResist
   parent: BaseMentalAction
-  name: borer-abilities-resist-name
-  description: borer-abilities-resist-description
   components:
   - type: Action
     icon:

@@ -1,6 +1,6 @@
 ghost-role-information-borer-name = Космическая аскарида
 ghost-role-information-borer-description = Найдите носителя и поселитесь в его мозгу.
-ghost-role-information-borer-rules = Вы — космическая аскарида. Найдите носителя, выживите и размножайтесь.
+ghost-role-information-borer-rules = Вы - космическая аскарида. Найдите носителя, выживите и размножайтесь.
 borer-entity-name = Космическая аскарида
 borer-entity-description = Паразит, способный управлять телом носителя.
 

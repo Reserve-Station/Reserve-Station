@@ -66,7 +66,6 @@
     enabled: false
 
 - type: entity
-  name: Cortical Borer
   parent: MobBorerBase
   id: MobSimpleBorer
   components:
@@ -78,7 +77,6 @@
 
 - type: entity
   id: SpawnPointGhostBorer
-  name: cortical borer ghost role spawn point
   suffix: cortical borer
   parent: MarkerBase
   components:
