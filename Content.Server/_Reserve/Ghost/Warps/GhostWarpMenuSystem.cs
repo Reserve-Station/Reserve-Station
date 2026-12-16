@@ -11,6 +11,7 @@ using Content.Server.Salvage.Magnet;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._Lavaland.Procedural.Components;
+using Content.Shared._Lavaland.Shuttles.Components;
 using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
 using Content.Shared.Database;
@@ -254,6 +255,13 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         {
             if (consoleXform.GridUid is { } consoleGrid)
                 sources.PilotedGrids.Add(consoleGrid);
+        }
+
+        // The Lavaland mining shuttle is flown from a docking console instead.
+        var dockingShuttles = AllEntityQuery<DockingShuttleComponent>();
+        while (dockingShuttles.MoveNext(out var dockingShuttle, out _))
+        {
+            sources.PilotedGrids.Add(dockingShuttle);
         }
 
         var arrivals = AllEntityQuery<ArrivalsSourceComponent, TransformComponent>();

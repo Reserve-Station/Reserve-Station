@@ -8,14 +8,21 @@ using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Roles;
+using Content.Server.Station.Systems;
+using Content.Shared._Lavaland.Shuttles.Components;
 using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.Station.Components;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 
 namespace Content.IntegrationTests.Tests._Reserve.Ghost;
 
@@ -33,6 +40,7 @@ public sealed class GhostWarpMenuTest
 
         EntityUid ghost = default, engineer = default, traitor = default, nukie = default, pirate = default, ghostRole = default, dead = default, warp = default;
         EntityUid namedGrid = default, unnamedGrid = default, antagGrid = default, ruinA = default, ruinB = default;
+        EntityUid miningShuttle = default;
 
         await server.WaitPost(() =>
         {
@@ -80,6 +88,26 @@ public sealed class GhostWarpMenuTest
                 else
                     ruinB = ruin;
             }
+
+            // A station whose Lavaland mining shuttle is flown from a docking console, not a shuttle console.
+            var plating = new Tile(server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
+            var station = entMan.Spawn();
+            entMan.AddComponent<StationDataComponent>(station);
+            var stationGrid = maps.CreateGridEntity(map.MapId);
+            for (var x = 0; x < 4; x++)
+            {
+                for (var y = 0; y < 4; y++)
+                {
+                    maps.SetTile(stationGrid, entMan.GetComponent<MapGridComponent>(stationGrid), new Vector2i(x, y), plating);
+                }
+            }
+            miningShuttle = maps.CreateGridEntity(map.MapId);
+            maps.SetTile(miningShuttle, entMan.GetComponent<MapGridComponent>(miningShuttle), Vector2i.Zero, plating);
+            entMan.System<MetaDataSystem>().SetEntityName(miningShuttle, "Mining Shuttle");
+            entMan.AddComponent<DockingShuttleComponent>(miningShuttle);
+            var stations = entMan.System<StationSystem>();
+            stations.AddGridToStation(station, stationGrid);
+            stations.AddGridToStation(station, miningShuttle);
 
             // Stand-in for an antag rule that loaded its own map, like the nukie outpost.
             var rule = entMan.Spawn();
@@ -137,6 +165,11 @@ public sealed class GhostWarpMenuTest
                     "Unnamed grids without warp points are debris and must not be listed");
                 Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.True,
                     "Antag rule grids show normally while antags are shown");
+
+                var shuttles = state.Locations.Where(l => l.Points.Any(p => entMan.GetEntity(p.Entity) == miningShuttle)).ToList();
+                Assert.That(shuttles, Has.Count.EqualTo(1), "The mining shuttle must be listed");
+                Assert.That(shuttles[0].Name, Is.EqualTo(Loc.GetString("ghost-warp-menu-shuttles")));
+                Assert.That(shuttles[0].IsStation, Is.False);
 
                 var salvage = state.Locations.Where(l => l.Points.Any(p => entMan.GetEntity(p.Entity) == ruinA)).ToList();
                 Assert.That(salvage, Has.Count.EqualTo(1));
