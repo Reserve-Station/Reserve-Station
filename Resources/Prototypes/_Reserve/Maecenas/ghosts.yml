@@ -7,7 +7,7 @@
   name: maecenas-ghost-soul
   tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
   sprite:
-    sprite: _Reserve/Maecenas/ghosts.rsi
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
     state: heart
 
 - type: personalGhost
@@ -15,18 +15,18 @@
   name: maecenas-ghost-pylon
   tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
   sprite:
-    sprite: _Reserve/Maecenas/ghosts.rsi
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
     state: pylon
-
-# Level 4+
 
 - type: personalGhost
   id: MaecenasGhostVolt
   name: maecenas-ghost-volt
-  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
   sprite:
-    sprite: _Reserve/Maecenas/ghosts.rsi
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
     state: volt
+
+# Level 4+
 
 - type: personalGhost
   id: MaecenasGhostSpook
@@ -35,3 +35,75 @@
   sprite:
     sprite: _Goobstation/Mobs/Demons/spookyghost/ghost1.rsi
     state: spookyghost
+
+- type: personalGhost
+  id: MaecenasGhostRevenant
+  name: maecenas-ghost-revenant
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: revenant
+
+- type: personalGhost
+  id: MaecenasGhostRevenantDark
+  name: maecenas-ghost-revenant-dark
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: revenant_dark
+
+- type: personalGhost
+  id: MaecenasGhostLuminousEntity
+  name: maecenas-ghost-luminous-entity
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_entity
+
+- type: personalGhost
+  id: MaecenasGhostLuminousObject
+  name: maecenas-ghost-luminous-object
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_object
+
+- type: personalGhost
+  id: MaecenasGhostLuminousPerson
+  name: maecenas-ghost-luminous-person
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_person
+
+- type: personalGhost
+  id: MaecenasGhostScurret
+  name: maecenas-ghost-scurret
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative_nc.rsi
+    state: scurret
+
+- type: personalGhost
+  id: MaecenasGhostBrullbar
+  name: maecenas-ghost-brullbar
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: brullbar
+
+- type: personalGhost
+  id: MaecenasGhostLootbug
+  name: maecenas-ghost-lootbug
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: lootbug
+
+- type: personalGhost
+  id: MaecenasGhostFerret
+  name: maecenas-ghost-ferret
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative_nc.rsi
+    state: ferret
