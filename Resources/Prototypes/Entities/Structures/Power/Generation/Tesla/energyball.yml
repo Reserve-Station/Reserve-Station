@@ -100,7 +100,7 @@
     - Tesla # Goob
   - type: WarpPoint
     follow: true
-    location: tesla ball
+    location: Тесла  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

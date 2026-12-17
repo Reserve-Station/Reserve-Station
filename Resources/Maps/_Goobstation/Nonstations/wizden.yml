@@ -43,7 +43,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Map Entity
+      name: Федерация волшебников  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: Map
       mapPaused: True
@@ -68,7 +68,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: Wizard Federation Outpost
+      name: Аванпост Федерации волшебников  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: 1
       pos: 6.600294,13.010488

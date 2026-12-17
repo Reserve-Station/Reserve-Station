@@ -92,7 +92,7 @@
 #        shader: unshaded
       - state: blob_core_overlay
   - type: WarpPoint
-    location: blob core
+    location: Ядро блоба  # Reserve edit: Ghost warp menu
   - type: GhostRole
     prob: 1
     name: ghost-role-information-blob-name

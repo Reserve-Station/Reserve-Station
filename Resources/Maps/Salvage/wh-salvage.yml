@@ -20,6 +20,7 @@ entities:
   - uid: 374
     components:
     - type: MetaData
+      name: Складской обломок  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

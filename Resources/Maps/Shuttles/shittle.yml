@@ -12,6 +12,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
+      name: Сраттл  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

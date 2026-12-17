@@ -100,7 +100,7 @@
     - GhostOnlyWarp
   - type: WarpPoint
     follow: true
-    location: Nar'Sie
+    location: Нар'Си  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

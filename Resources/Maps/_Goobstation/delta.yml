@@ -119421,7 +119421,7 @@ entities:
       pos: -118.5,33.5
       parent: 2
     - type: WarpPoint
-      location: AI
+      location: ИИ  # Reserve edit: Ghost warp menu
   - uid: 15988
     components:
     - type: Transform
@@ -119442,7 +119442,7 @@ entities:
       pos: -17.5,-57.5
       parent: 2
     - type: WarpPoint
-      location: Science - anomaly lab
+      location: 'Научный: аномалистика'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconArmory
   entities:
   - uid: 15991
@@ -119451,7 +119451,7 @@ entities:
       pos: 62.5,6.5
       parent: 2
     - type: WarpPoint
-      location: Security - armory
+      location: 'СБ: оружейная'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconArrivals
   entities:
   - uid: 15992
@@ -119460,7 +119460,7 @@ entities:
       pos: -11.5,69.5
       parent: 2
     - type: WarpPoint
-      location: Arrivals
+      location: Зал прибытия  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconArtifactLab
   entities:
   - uid: 15993
@@ -119469,7 +119469,7 @@ entities:
       pos: -28.5,-41.5
       parent: 2
     - type: WarpPoint
-      location: Science - artifacts
+      location: 'Научный: ксеноархеология'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconBar
   entities:
   - uid: 15994
@@ -119478,7 +119478,7 @@ entities:
       pos: -10.5,41.5
       parent: 2
     - type: WarpPoint
-      location: Bar
+      location: Бар  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconBotany
   entities:
   - uid: 15995
@@ -119487,7 +119487,7 @@ entities:
       pos: -29.5,50.5
       parent: 2
     - type: WarpPoint
-      location: Hydroponics
+      location: Гидропоника  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconBridge
   entities:
   - uid: 15996
@@ -119496,7 +119496,7 @@ entities:
       pos: -0.5,16.5
       parent: 2
     - type: WarpPoint
-      location: Bridge
+      location: Мостик  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconBrig
   entities:
   - uid: 15997
@@ -119505,7 +119505,7 @@ entities:
       pos: 47.5,7.5
       parent: 2
     - type: WarpPoint
-      location: Security
+      location: Служба безопасности  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCaptainsQuarters
   entities:
   - uid: 15998
@@ -119514,7 +119514,7 @@ entities:
       pos: 9.5,3.5
       parent: 2
     - type: WarpPoint
-      location: Captain
+      location: Капитан  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCargoBay
   entities:
   - uid: 15999
@@ -119523,7 +119523,7 @@ entities:
       pos: 37.5,50.5
       parent: 2
     - type: WarpPoint
-      location: Cargo - bay
+      location: 'Карго: док'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCERoom
   entities:
   - uid: 16000
@@ -119532,7 +119532,7 @@ entities:
       pos: -63.5,7.5
       parent: 2
     - type: WarpPoint
-      location: CE
+      location: Кабинет СИ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconChapel
   entities:
   - uid: 16001
@@ -119541,7 +119541,7 @@ entities:
       pos: -16.5,-70.5
       parent: 2
     - type: WarpPoint
-      location: Chapel
+      location: Храм  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconChemistry
   entities:
   - uid: 16002
@@ -119550,7 +119550,7 @@ entities:
       pos: 5.5,-32.5
       parent: 2
     - type: WarpPoint
-      location: Medical - chemistry
+      location: 'Медотсек: хим. лаборатория'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCMORoom
   entities:
   - uid: 16003
@@ -119559,7 +119559,7 @@ entities:
       pos: 22.5,-45.5
       parent: 2
     - type: WarpPoint
-      location: CMO
+      location: Кабинет главрача  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCourtroom
   entities:
   - uid: 16004
@@ -119568,7 +119568,7 @@ entities:
       pos: 26.5,-1.5
       parent: 2
     - type: WarpPoint
-      location: Courtroom
+      location: Зал суда  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCryonics
   entities:
   - uid: 16005
@@ -119577,7 +119577,7 @@ entities:
       pos: 22.5,-39.5
       parent: 2
     - type: WarpPoint
-      location: Medical - cryogenics
+      location: 'Медотсек: криокапсулы'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconDetectiveRoom
   entities:
   - uid: 16006
@@ -119586,7 +119586,7 @@ entities:
       pos: 30.5,10.5
       parent: 2
     - type: WarpPoint
-      location: Security - detective
+      location: 'СБ: детектив'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconDisposals
   entities:
   - uid: 16007
@@ -119595,7 +119595,7 @@ entities:
       pos: 28.5,59.5
       parent: 2
     - type: WarpPoint
-      location: Disposals
+      location: Мусоросброс  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconDorms
   entities:
   - uid: 16008
@@ -119604,7 +119604,7 @@ entities:
       pos: 48.5,-19.5
       parent: 2
     - type: WarpPoint
-      location: Dorms
+      location: Жилой отсек  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEngineering
   entities:
   - uid: 16009
@@ -119613,7 +119613,7 @@ entities:
       pos: -53.5,11.5
       parent: 2
     - type: WarpPoint
-      location: Engineering - lobby
+      location: 'Инженерный: вестибюль'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEscapePod
   entities:
   - uid: 350
@@ -119644,7 +119644,7 @@ entities:
       pos: -4.5,-72.5
       parent: 2
     - type: WarpPoint
-      location: Evac
+      location: Зал эвакуации  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEVAStorage
   entities:
   - uid: 16011
@@ -119653,7 +119653,7 @@ entities:
       pos: -11.5,-13.5
       parent: 2
     - type: WarpPoint
-      location: EVA
+      location: Хранилище EVA  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconGravGen
   entities:
   - uid: 16012
@@ -119662,7 +119662,7 @@ entities:
       pos: -71.5,7.5
       parent: 2
     - type: WarpPoint
-      location: Engineering - gravity
+      location: 'Инженерный: генератор гравитации'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconHOPOffice
   entities:
   - uid: 16013
@@ -119671,7 +119671,7 @@ entities:
       pos: -10.5,1.5
       parent: 2
     - type: WarpPoint
-      location: HoP
+      location: Кабинет ГП  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconHOSRoom
   entities:
   - uid: 16014
@@ -119680,7 +119680,7 @@ entities:
       pos: 40.5,20.5
       parent: 2
     - type: WarpPoint
-      location: HoS
+      location: Кабинет ГСБ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconJanitorsCloset
   entities:
   - uid: 16015
@@ -119689,7 +119689,7 @@ entities:
       pos: 1.5,52.5
       parent: 2
     - type: WarpPoint
-      location: Janitor
+      location: Коморка уборщика  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconKitchen
   entities:
   - uid: 16016
@@ -119698,7 +119698,7 @@ entities:
       pos: -30.5,35.5
       parent: 2
     - type: WarpPoint
-      location: Kitchen
+      location: Кухня  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconLawOffice
   entities:
   - uid: 16017
@@ -119707,7 +119707,7 @@ entities:
       pos: 35.5,0.5
       parent: 2
     - type: WarpPoint
-      location: Lawyer
+      location: Офис адвоката  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconLibrary
   entities:
   - uid: 16018
@@ -119716,7 +119716,7 @@ entities:
       pos: -28.5,-3.5
       parent: 2
     - type: WarpPoint
-      location: Library
+      location: Библиотека  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMedbay
   entities:
   - uid: 16019
@@ -119735,7 +119735,7 @@ entities:
       pos: 7.5,-50.5
       parent: 2
     - type: WarpPoint
-      location: Medical - morgue
+      location: 'Медотсек: морг'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconPermaBrig
   entities:
   - uid: 16021
@@ -119744,7 +119744,7 @@ entities:
       pos: 91.5,1.5
       parent: 2
     - type: WarpPoint
-      location: Security - perma
+      location: 'СБ: пермабриг'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconQMRoom
   entities:
   - uid: 16022
@@ -119753,7 +119753,7 @@ entities:
       pos: 26.5,36.5
       parent: 2
     - type: WarpPoint
-      location: QM
+      location: Кабинет КМ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconRadioStation
   entities:
   - uid: 30451
@@ -119769,7 +119769,7 @@ entities:
       pos: -18.5,-40.5
       parent: 2
     - type: WarpPoint
-      location: RD
+      location: Кабинет НР  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSalvage
   entities:
   - uid: 16024
@@ -119778,7 +119778,7 @@ entities:
       pos: 23.5,29.5
       parent: 2
     - type: WarpPoint
-      location: Cargo - salvage
+      location: 'Карго: утилизаторская'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconScience
   entities:
   - uid: 16025
@@ -119787,7 +119787,7 @@ entities:
       pos: -6.5,-32.5
       parent: 2
     - type: WarpPoint
-      location: Science
+      location: Научный отдел  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSecurityCheckpoint
   entities:
   - uid: 16026
@@ -119824,21 +119824,21 @@ entities:
       pos: 28.5,95.5
       parent: 2
     - type: WarpPoint
-      location: Solars NE
+      location: Солнечные панели (Северо-Восток)  # Reserve edit: Ghost warp menu
   - uid: 16030
     components:
     - type: Transform
       pos: -75.5,73.5
       parent: 2
     - type: WarpPoint
-      location: Solars NW
+      location: Солнечные панели (Северо-Запад)  # Reserve edit: Ghost warp menu
   - uid: 16031
     components:
     - type: Transform
       pos: -51.5,-85.5
       parent: 2
     - type: WarpPoint
-      location: Solars SW
+      location: Солнечные панели (Юго-Запад)  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSupply
   entities:
   - uid: 16032
@@ -119857,7 +119857,7 @@ entities:
       pos: 32.5,-48.5
       parent: 2
     - type: WarpPoint
-      location: Medical - surgery
+      location: 'Медотсек: операционная'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconTEG
   entities:
   - uid: 16034
@@ -119883,7 +119883,7 @@ entities:
       pos: -12.5,30.5
       parent: 2
     - type: WarpPoint
-      location: Theater
+      location: Театр  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconToolRoom
   entities:
   - uid: 16037
@@ -119892,7 +119892,7 @@ entities:
       pos: -26.5,12.5
       parent: 2
     - type: WarpPoint
-      location: Tool room
+      location: Хранилище инструментов  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconUnanchored
   entities:
   - uid: 16038
@@ -119906,9 +119906,9 @@ entities:
       bodyType: Static
     - type: NavMapBeacon
       color: '#D381C993'
-      text: Xenobiologie
+      text: Ксенобиология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Xenobiologie
+      location: Ксенобиология  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconWardensOffice
   entities:
   - uid: 16039
@@ -260491,70 +260491,70 @@ entities:
       pos: -51.5,50.5
       parent: 2
     - type: WarpPoint
-      location: TEG
+      location: ТЭГ  # Reserve edit: Ghost warp menu
   - uid: 37926
     components:
     - type: Transform
       pos: -62.5,31.5
       parent: 2
     - type: WarpPoint
-      location: Atmospherics
+      location: Атмосферный отсек  # Reserve edit: Ghost warp menu
   - uid: 37927
     components:
     - type: Transform
       pos: 24.5,14.5
       parent: 2
     - type: WarpPoint
-      location: Vault
+      location: Хранилище  # Reserve edit: Ghost warp menu
   - uid: 37928
     components:
     - type: Transform
       pos: -81.5,-7.5
       parent: 2
     - type: WarpPoint
-      location: Engineering - PA
+      location: 'Инженерный: УЧ'  # Reserve edit: Ghost warp menu
   - uid: 37929
     components:
     - type: Transform
       pos: 16.5,-50.5
       parent: 2
     - type: WarpPoint
-      location: Medical - psychologist
+      location: 'Медотсек: психолог'  # Reserve edit: Ghost warp menu
   - uid: 37930
     components:
     - type: Transform
       pos: 54.5,25.5
       parent: 2
     - type: WarpPoint
-      location: Security - briefing
+      location: 'СБ: брифинговая'  # Reserve edit: Ghost warp menu
   - uid: 37931
     components:
     - type: Transform
       pos: 11.5,78.5
       parent: 2
     - type: WarpPoint
-      location: Shuttle workshop
+      location: Мастерская шаттлов  # Reserve edit: Ghost warp menu
   - uid: 37932
     components:
     - type: Transform
       pos: 19.5,46.5
       parent: 2
     - type: WarpPoint
-      location: Cargo
+      location: Карго  # Reserve edit: Ghost warp menu
   - uid: 37933
     components:
     - type: Transform
       pos: -35.5,12.5
       parent: 2
     - type: WarpPoint
-      location: Circuitboard storage
+      location: Хранилище плат  # Reserve edit: Ghost warp menu
   - uid: 37934
     components:
     - type: Transform
       pos: -52.5,-7.5
       parent: 2
     - type: WarpPoint
-      location: Engineering
+      location: Инженерный отдел  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 37935

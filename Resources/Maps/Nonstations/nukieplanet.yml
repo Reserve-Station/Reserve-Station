@@ -28,7 +28,7 @@ entities:
   - uid: 104
     components:
     - type: MetaData
-      name: Syndicate Outpost
+      name: Аванпост Синдиката  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: 1295
     - type: MapGrid

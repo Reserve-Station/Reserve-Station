@@ -67186,9 +67186,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       color: '#EFB34193'
-      text: TEG Control Room
+      text: Пульт ТЭГ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: TEG Control Room
+      location: Пульт ТЭГ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAICore
   entities:
   - uid: 25376
@@ -67391,18 +67391,18 @@ entities:
       pos: -93.5,-5.5
       parent: 2
     - type: NavMapBeacon
-      text: 'Plasma Pit #045'
+      text: 'Плазменная яма #045'  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: 'Plasma Pit #045'
+      location: 'Плазменная яма #045'  # Reserve edit: Ghost warp menu
   - uid: 9528
     components:
     - type: Transform
       pos: -111.5,-31.5
       parent: 2
     - type: NavMapBeacon
-      text: Tech Storage
+      text: Технологическое хранилище  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Tech Storage
+      location: Технологическое хранилище  # Reserve edit: Ghost warp menu
   - uid: 12927
     components:
     - type: Transform
@@ -67414,9 +67414,9 @@ entities:
       pos: -89.5,-65.5
       parent: 2
     - type: NavMapBeacon
-      text: 'Plasma Pit #046'
+      text: 'Плазменная яма #046'  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: 'Plasma Pit #046'
+      location: 'Плазменная яма #046'  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEscapePod
   entities:
   - uid: 4563
@@ -67517,18 +67517,18 @@ entities:
       pos: -22.5,-51.5
       parent: 2
     - type: NavMapBeacon
-      text: Virology
+      text: Вирусология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Virology
+      location: Вирусология  # Reserve edit: Ghost warp menu
   - uid: 8595
     components:
     - type: Transform
       pos: -19.5,-19.5
       parent: 2
     - type: NavMapBeacon
-      text: Psychology
+      text: Психолог  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Psychology
+      location: Психолог  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMorgue
   entities:
   - uid: 22180

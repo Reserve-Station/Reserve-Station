@@ -56,7 +56,7 @@ entities:
   - uid: 1668
     components:
     - type: MetaData
-      name: Central Command
+      name: Центральное командование  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: invalid
     - type: MapGrid
@@ -20702,10 +20702,10 @@ entities:
       canCollide: False
       bodyType: Static
     - type: NavMapBeacon
-      text: CentCom Office
+      text: Офис ЦентКом  # Reserve edit: Ghost warp menu
       color: '#00720093'
     - type: WarpPoint
-      location: CentCom Office
+      location: Офис ЦентКом  # Reserve edit: Ghost warp menu
 - proto: DefibrillatorCabinetFilled
   entities:
   - uid: 618
@@ -43965,7 +43965,7 @@ entities:
       parent: 1668
       pos: 26.5,-0.5
     - type: WarpPoint
-      location: CentCom
+      location: ЦентКом  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 639

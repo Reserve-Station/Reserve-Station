@@ -9229,7 +9229,7 @@ entities:
   - uid: 24729
     components:
     - type: MetaData
-      name: Syndi Puddle CS108
+      name: Лужа Синдиката CS108  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -47.5992,-42.460846
       parent: 1
@@ -64886,9 +64886,9 @@ entities:
       bodyType: Static
     - type: NavMapBeacon
       color: '#EFB34193'
-      text: PTL
+      text: ЛПЭ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: PTL
+      location: ЛПЭ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconVault
   entities:
   - uid: 9774

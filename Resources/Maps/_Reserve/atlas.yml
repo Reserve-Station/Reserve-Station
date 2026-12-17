@@ -22117,7 +22117,7 @@ entities:
       pos: 18.5,-20.5
       parent: 2
     - type: NavMapBeacon
-      text: evac
+      text: Зал эвакуации  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAME
   entities:
   - uid: 3430

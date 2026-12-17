@@ -92216,21 +92216,21 @@ entities:
       parent: 2
       pos: 70.5,9.5
     - type: NavMapBeacon
-      text: Swimming Pool
+      text: Бассейн  # Reserve edit: Ghost warp menu
   - uid: 15128
     components:
     - type: Transform
       parent: 2
       pos: -34.5,55.5
     - type: NavMapBeacon
-      text: The Garden
+      text: Сад  # Reserve edit: Ghost warp menu
   - uid: 15129
     components:
     - type: Transform
       parent: 2
       pos: 46.5,6.5
     - type: NavMapBeacon
-      text: Solitary Confinement
+      text: Одиночная камера  # Reserve edit: Ghost warp menu
       color: '#DE3A3AFF'
 - proto: DefaultStationBeaconAI
   entities:
@@ -92240,14 +92240,14 @@ entities:
       parent: 2
       pos: 105.5,43.5
     - type: NavMapBeacon
-      text: AI Emergency Power
+      text: ИИ Аварийное питание  # Reserve edit: Ghost warp menu
   - uid: 15131
     components:
     - type: Transform
       parent: 2
       pos: 103.5,49.5
     - type: NavMapBeacon
-      text: AI Upload
+      text: ИИ Загрузка  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAICore
   entities:
   - uid: 15132
@@ -92303,14 +92303,14 @@ entities:
       parent: 2
       pos: 60.5,-37.5
     - type: NavMapBeacon
-      text: Gas Storage
+      text: Склад газов  # Reserve edit: Ghost warp menu
   - uid: 15140
     components:
     - type: Transform
       parent: 2
       pos: 79.5,-34.5
     - type: NavMapBeacon
-      text: Atmospherics
+      text: Атмосферный отсек  # Reserve edit: Ghost warp menu
   - uid: 15141
     components:
     - type: Transform
@@ -92352,7 +92352,7 @@ entities:
       parent: 2
       pos: 5.5,-36.5
     - type: NavMapBeacon
-      text: Cargo Dock
+      text: Док снабжения  # Reserve edit: Ghost warp menu
   - uid: 15147
     components:
     - type: Transform
@@ -92408,21 +92408,21 @@ entities:
       parent: 2
       pos: 91.5,64.5
     - type: NavMapBeacon
-      text: Lifepods
+      text: Спасательные капсулы  # Reserve edit: Ghost warp menu
   - uid: 15155
     components:
     - type: Transform
       parent: 2
       pos: 62.5,57.5
     - type: NavMapBeacon
-      text: Conference
+      text: Конференц-зал  # Reserve edit: Ghost warp menu
   - uid: 15156
     components:
     - type: Transform
       parent: 2
       pos: -10.5,0.5
     - type: NavMapBeacon
-      text: Checkpoint
+      text: КПП  # Reserve edit: Ghost warp menu
   - uid: 15157
     components:
     - type: Transform
@@ -92434,7 +92434,7 @@ entities:
       parent: 2
       pos: 48.5,-6.5
     - type: NavMapBeacon
-      text: Command Lounge
+      text: Комната отдыха командования  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCourtroom
   entities:
   - uid: 15159
@@ -92490,49 +92490,49 @@ entities:
       parent: 2
       pos: 104.5,5.5
     - type: NavMapBeacon
-      text: Access Corridor
+      text: Служебный коридор  # Reserve edit: Ghost warp menu
   - uid: 15167
     components:
     - type: Transform
       parent: 2
       pos: -35.5,-64.5
     - type: NavMapBeacon
-      text: Bay 02
+      text: Док 02  # Reserve edit: Ghost warp menu
   - uid: 15168
     components:
     - type: Transform
       parent: 2
       pos: -37.5,-53.5
     - type: NavMapBeacon
-      text: Bay 01
+      text: Док 01  # Reserve edit: Ghost warp menu
   - uid: 15169
     components:
     - type: Transform
       parent: 2
       pos: -35.5,-42.5
     - type: NavMapBeacon
-      text: Shuttle Workshop
+      text: Мастерская шаттлов  # Reserve edit: Ghost warp menu
   - uid: 15170
     components:
     - type: Transform
       parent: 2
       pos: 86.5,-20.5
     - type: NavMapBeacon
-      text: Thermal Control
+      text: Терморегуляция  # Reserve edit: Ghost warp menu
   - uid: 15171
     components:
     - type: Transform
       parent: 2
       pos: 93.5,-16.5
     - type: NavMapBeacon
-      text: Containment Storage
+      text: Склад камеры содержания  # Reserve edit: Ghost warp menu
   - uid: 15172
     components:
     - type: Transform
       parent: 2
       pos: 80.5,-1.5
     - type: NavMapBeacon
-      text: Engi Gear
+      text: Снаряжение инженеров  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEvac
   entities:
   - uid: 15173
@@ -92611,14 +92611,14 @@ entities:
       parent: 2
       pos: 34.5,47.5
     - type: NavMapBeacon
-      text: Isolation
+      text: Изолятор  # Reserve edit: Ghost warp menu
   - uid: 15184
     components:
     - type: Transform
       parent: 2
       pos: 30.5,44.5
     - type: NavMapBeacon
-      text: Virology
+      text: Вирусология  # Reserve edit: Ghost warp menu
   - uid: 15185
     components:
     - type: Transform
@@ -92630,7 +92630,7 @@ entities:
       parent: 2
       pos: 12.5,49.5
     - type: NavMapBeacon
-      text: Cloning
+      text: Клонирование  # Reserve edit: Ghost warp menu
   - uid: 15187
     components:
     - type: Transform
@@ -92647,14 +92647,14 @@ entities:
       parent: 2
       pos: 15.5,67.5
     - type: NavMapBeacon
-      text: Breakroom
+      text: Комната отдыха  # Reserve edit: Ghost warp menu
   - uid: 15190
     components:
     - type: Transform
       parent: 2
       pos: 6.5,68.5
     - type: NavMapBeacon
-      text: Storage
+      text: Склад  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMorgue
   entities:
   - uid: 15191
@@ -92719,21 +92719,21 @@ entities:
       parent: 2
       pos: 31.5,-37.5
     - type: NavMapBeacon
-      text: Breakroom
+      text: Комната отдыха  # Reserve edit: Ghost warp menu
   - uid: 15200
     components:
     - type: Transform
       parent: 2
       pos: 31.5,-34.5
     - type: NavMapBeacon
-      text: Testing Range
+      text: Испытательный полигон  # Reserve edit: Ghost warp menu
   - uid: 15201
     components:
     - type: Transform
       parent: 2
       pos: 26.5,-58.5
     - type: NavMapBeacon
-      text: Science Dock
+      text: Научный док  # Reserve edit: Ghost warp menu
   - uid: 15202
     components:
     - type: Transform
@@ -92757,35 +92757,35 @@ entities:
       parent: 2
       pos: 36.5,12.5
     - type: NavMapBeacon
-      text: Sec Gear
+      text: Снаряжение СБ  # Reserve edit: Ghost warp menu
   - uid: 15206
     components:
     - type: Transform
       parent: 2
       pos: 30.5,21.5
     - type: NavMapBeacon
-      text: Squad
+      text: Отряд  # Reserve edit: Ghost warp menu
   - uid: 15207
     components:
     - type: Transform
       parent: 2
       pos: 18.5,22.5
     - type: NavMapBeacon
-      text: Interrogation
+      text: Допросная  # Reserve edit: Ghost warp menu
   - uid: 15208
     components:
     - type: Transform
       parent: 2
       pos: 20.5,26.5
     - type: NavMapBeacon
-      text: Breakroom
+      text: Комната отдыха  # Reserve edit: Ghost warp menu
   - uid: 15209
     components:
     - type: Transform
       parent: 2
       pos: 36.5,29.5
     - type: NavMapBeacon
-      text: Firing Range
+      text: Стрельбище  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSecurityCheckpoint
   entities:
   - uid: 15210
@@ -92833,14 +92833,14 @@ entities:
       parent: 2
       pos: -15.5,34.5
     - type: NavMapBeacon
-      text: Storage
+      text: Склад  # Reserve edit: Ghost warp menu
   - uid: 15218
     components:
     - type: Transform
       parent: 2
       pos: -5.5,28.5
     - type: NavMapBeacon
-      text: Freezer
+      text: Морозильник  # Reserve edit: Ghost warp menu
   - uid: 15219
     components:
     - type: Transform
@@ -92876,14 +92876,14 @@ entities:
       parent: 2
       pos: -1.5,-11.5
     - type: NavMapBeacon
-      text: Storage
+      text: Склад  # Reserve edit: Ghost warp menu
   - uid: 15225
     components:
     - type: Transform
       parent: 2
       pos: 18.5,-12.5
     - type: NavMapBeacon
-      text: Mail
+      text: Почтовая  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSurgery
   entities:
   - uid: 15226

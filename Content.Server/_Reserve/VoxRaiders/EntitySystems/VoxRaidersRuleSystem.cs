@@ -29,6 +29,7 @@ public sealed class VoxRaidersRuleSystem : GameRuleSystem<VoxRaidersRuleComponen
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly ShuttleSystem _shuttle = default!;
     [Dependency] private readonly ItemSlotsSystem _slots = default!;
+    [Dependency] private readonly MetaDataSystem _metaData = default!;
 
     public override void Initialize()
     {
@@ -114,6 +115,9 @@ public sealed class VoxRaidersRuleSystem : GameRuleSystem<VoxRaidersRuleComponen
     private void OnRuleLoadedGrids(Entity<VoxRaidersRuleComponent> entity, ref RuleLoadedGridsEvent e)
     {
         var map = _map.GetMap(e.Map);
+
+        // The rule creates this map unnamed, and shuttle consoles list it as an FTL destination.
+        _metaData.SetEntityName(map, Loc.GetString("vox-raiders-map-name"));
 
         var voxRaidersMap = EnsureComp<VoxRaidersMapComponent>(map);
 

@@ -38,7 +38,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NT Evac Box
+      name: Эвакуационный шаттл NT Коробка  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.06253052,0.58707
 

@@ -16,7 +16,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Разбитый Реклеймер  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.19921768,2.7119284
       parent: invalid

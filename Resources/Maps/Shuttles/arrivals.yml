@@ -28,7 +28,7 @@ entities:
   - uid: 292
     components:
     - type: MetaData
-      name: NT-Arrivals 1101
+      name: NT-Прибытие 1101  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: invalid
     - type: MapGrid

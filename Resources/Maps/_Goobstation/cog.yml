@@ -84130,36 +84130,36 @@ entities:
       pos: 48.5,3.5
       parent: 2
     - type: NavMapBeacon
-      text: Station anchor
+      text: Якорь  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Station anchor
+      location: Якорь  # Reserve edit: Ghost warp menu
   - uid: 13298
     components:
     - type: Transform
       pos: -34.5,-9.5
       parent: 2
     - type: NavMapBeacon
-      text: Ship constuction bay
+      text: Верфь  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Ship constuction bay
+      location: Верфь  # Reserve edit: Ghost warp menu
   - uid: 13299
     components:
     - type: Transform
       pos: 12.5,37.5
       parent: 2
     - type: NavMapBeacon
-      text: Reporter's office
+      text: Репортёр  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Reporter's office
+      location: Репортёр  # Reserve edit: Ghost warp menu
   - uid: 13300
     components:
     - type: Transform
       pos: 5.5,38.5
       parent: 2
     - type: NavMapBeacon
-      text: Pool
+      text: Бассейн  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Pool
+      location: Бассейн  # Reserve edit: Ghost warp menu
   - uid: 13301
     components:
     - type: Transform
@@ -84167,9 +84167,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       color: '#D381C993'
-      text: Science checkpoint
+      text: КПП научного отдела  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Science checkpoint
+      location: КПП научного отдела  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAI
   entities:
   - uid: 13302
@@ -84641,9 +84641,9 @@ entities:
       bodyType: Static
     - type: NavMapBeacon
       color: '#EFB34193'
-      text: PTL
+      text: ЛПЭ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: PTL
+      location: ЛПЭ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconVault
   entities:
   - uid: 13372

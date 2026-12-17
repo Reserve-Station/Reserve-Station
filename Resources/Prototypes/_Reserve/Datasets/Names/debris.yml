@@ -1,0 +1,5 @@
+- type: localizedDataset
+  id: ReserveDebrisNames
+  values:
+    prefix: names-reserve-debris-
+    count: 1

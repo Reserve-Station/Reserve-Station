@@ -17,6 +17,7 @@ entities:
   - uid: 130
     components:
     - type: MetaData
+      name: Разрушенный эвакуационный шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

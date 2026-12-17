@@ -18,6 +18,7 @@ entities:
   - uid: 6
     components:
     - type: MetaData
+      name: Обломок библиотеки  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

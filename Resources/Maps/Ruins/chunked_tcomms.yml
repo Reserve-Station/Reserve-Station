@@ -14,7 +14,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Обломки телекоммуникаций  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.4375,0.984375
     - type: MapGrid

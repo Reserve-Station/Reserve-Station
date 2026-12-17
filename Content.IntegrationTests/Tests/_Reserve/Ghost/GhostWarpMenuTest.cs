@@ -8,14 +8,21 @@ using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Roles;
+using Content.Server.Station.Systems;
+using Content.Shared._Lavaland.Shuttles.Components;
 using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.Station.Components;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 
 namespace Content.IntegrationTests.Tests._Reserve.Ghost;
 
@@ -31,8 +38,9 @@ public sealed class GhostWarpMenuTest
         var cfg = server.ResolveDependency<IConfigurationManager>();
         var map = await pair.CreateTestMap();
 
-        EntityUid ghost = default, engineer = default, traitor = default, nukie = default, ghostRole = default, dead = default, warp = default;
+        EntityUid ghost = default, engineer = default, traitor = default, nukie = default, pirate = default, ghostRole = default, dead = default, warp = default;
         EntityUid namedGrid = default, unnamedGrid = default, antagGrid = default, ruinA = default, ruinB = default;
+        EntityUid miningShuttle = default;
 
         await server.WaitPost(() =>
         {
@@ -59,6 +67,7 @@ public sealed class GhostWarpMenuTest
             traitor = SpawnPlayer("Passenger", "MindRoleTraitor");
             nukie = SpawnPlayer(null, "MindRoleNukeops");
             ghostRole = SpawnPlayer(null, "MindRoleGhostRoleSoloAntagonist");
+            pirate = SpawnPlayer("Botanist", "MindRolePirate");
             dead = SpawnPlayer("Passenger");
             entMan.System<MobStateSystem>().ChangeMobState(dead, MobState.Dead);
             warp = entMan.SpawnAttachedTo("WarpPoint", map.GridCoords);
@@ -80,10 +89,30 @@ public sealed class GhostWarpMenuTest
                     ruinB = ruin;
             }
 
+            // A station whose Lavaland mining shuttle is flown from a docking console, not a shuttle console.
+            var plating = new Tile(server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
+            var station = entMan.Spawn();
+            entMan.AddComponent<StationDataComponent>(station);
+            var stationGrid = maps.CreateGridEntity(map.MapId);
+            for (var x = 0; x < 4; x++)
+            {
+                for (var y = 0; y < 4; y++)
+                {
+                    maps.SetTile(stationGrid, entMan.GetComponent<MapGridComponent>(stationGrid), new Vector2i(x, y), plating);
+                }
+            }
+            miningShuttle = maps.CreateGridEntity(map.MapId);
+            maps.SetTile(miningShuttle, entMan.GetComponent<MapGridComponent>(miningShuttle), Vector2i.Zero, plating);
+            entMan.System<MetaDataSystem>().SetEntityName(miningShuttle, "Mining Shuttle");
+            entMan.AddComponent<DockingShuttleComponent>(miningShuttle);
+            var stations = entMan.System<StationSystem>();
+            stations.AddGridToStation(station, stationGrid);
+            stations.AddGridToStation(station, miningShuttle);
+
             // Stand-in for an antag rule that loaded its own map, like the nukie outpost.
             var rule = entMan.Spawn();
             entMan.AddComponent<RuleGridsComponent>(rule);
-            entMan.AddComponent<AntagSelectionComponent>(rule);
+            entMan.AddComponent<AntagSelectionComponent>(rule).AssignedMinds.Add((minds.GetMind(pirate)!.Value, "Pirate"));
             maps.CreateMap(out var antagMapId);
             antagGrid = maps.CreateGridEntity(antagMapId);
             entMan.System<MetaDataSystem>().SetEntityName(antagGrid, "Antag Outpost");
@@ -117,6 +146,9 @@ public sealed class GhostWarpMenuTest
                 Assert.That(players[nukie].IsAntag, Is.True);
                 Assert.That(players[nukie].Antag?.Id, Is.EqualTo("Nukeops"));
 
+                Assert.That(players[pirate].Job, Is.Null, "Antags of rules with their own map are no longer crew");
+                Assert.That(players[pirate].IsAntag, Is.True);
+
                 Assert.That(players[ghostRole].IsAntag, Is.True);
                 Assert.That(players[ghostRole].GhostRole, Is.Not.Null);
 
@@ -133,6 +165,11 @@ public sealed class GhostWarpMenuTest
                     "Unnamed grids without warp points are debris and must not be listed");
                 Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.True,
                     "Antag rule grids show normally while antags are shown");
+
+                var shuttles = state.Locations.Where(l => l.Points.Any(p => entMan.GetEntity(p.Entity) == miningShuttle)).ToList();
+                Assert.That(shuttles, Has.Count.EqualTo(1), "The mining shuttle must be listed");
+                Assert.That(shuttles[0].Name, Is.EqualTo(Loc.GetString("ghost-warp-menu-shuttles")));
+                Assert.That(shuttles[0].IsStation, Is.False);
 
                 var salvage = state.Locations.Where(l => l.Points.Any(p => entMan.GetEntity(p.Entity) == ruinA)).ToList();
                 Assert.That(salvage, Has.Count.EqualTo(1));
@@ -167,6 +204,7 @@ public sealed class GhostWarpMenuTest
                 Assert.That(state.Players.Any(p => p.IsAntag || p.Antag != null), Is.False,
                     "No antag data may be sent while the antag tab is hidden");
                 Assert.That(players, Does.Not.ContainKey(nukie), "Non-crew antags must not be listed at all");
+                Assert.That(players, Does.Not.ContainKey(pirate), "Converted crew of off-station antags must not be listed as crew");
                 Assert.That(players, Does.Not.ContainKey(ghostRole), "Ghost role antags must not be listed at all");
                 Assert.That(players, Does.ContainKey(traitor), "Crew antags must stay listed as plain crew");
                 Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.False,

@@ -17,7 +17,7 @@
   components:
   - type: NavMapBeacon
   - type: WarpPoint
-    location: beacon
+    location: Маяк  # Reserve edit: Ghost warp menu
 
 # Use for areas like CC
 - type: entity

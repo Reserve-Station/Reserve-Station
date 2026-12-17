@@ -51,6 +51,7 @@ namespace Content.Server.Tabletop
                 return;
 
             var mapUid = _map.CreateMap(out var mapId);
+            _metaData.SetEntityName(mapUid, Loc.GetString("reserve-map-name-tabletop")); // Reserve edit: Ghost warp menu
             TabletopMap = mapId;
             _tabletops = 0;
 

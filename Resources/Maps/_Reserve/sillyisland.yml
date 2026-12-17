@@ -51574,7 +51574,7 @@ entities:
   - uid: 6393
     components:
     - type: MetaData
-      name: Centcomm&Blueshield office
+      name: Офис Синего Щита
     - type: Transform
       pos: -19.5,10.5
       parent: 2
