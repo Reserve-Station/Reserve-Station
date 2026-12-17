@@ -82,12 +82,10 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
     private int BuildLocations(List<GhostWarpMenuLocation> locations)
     {
         var count = 0;
+        var groups = new List<(string Name, bool IsStation, bool Folded, List<WarpEntry> Entries)>();
 
         // Places sharing a name, like the same ruin spawned several times, go into one group.
-        foreach (var group in locations
-                     .GroupBy(l => (l.IsStation, Name: OrUnknown(l.Name)))
-                     .OrderByDescending(g => g.Key.IsStation)
-                     .ThenBy(g => g.Key.Name, NameComparer))
+        foreach (var group in locations.GroupBy(l => (l.IsStation, Name: OrUnknown(l.Name))))
         {
             var entries = group
                 .SelectMany(l => l.Points)
@@ -97,7 +95,19 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
 
             NumberDuplicates(entries);
             count += entries.Count;
-            AddGroup(Tab.Locations, LocationsList, group.Key.Name, group.Key.Name, group.Key.IsStation, entries, alwaysFold: false);
+
+            // A place that is its own only entry needs no dropdown, any other group gets one.
+            var folded = entries.Count != 1 || !NameComparer.Equals(entries[0].Text, group.Key.Name);
+            groups.Add((group.Key.Name, group.Key.IsStation, folded, entries));
+        }
+
+        // Stations first, then the other groups, then the single places.
+        foreach (var group in groups
+                     .OrderByDescending(g => g.IsStation)
+                     .ThenByDescending(g => g.Folded)
+                     .ThenBy(g => g.Name, NameComparer))
+        {
+            AddGroup(Tab.Locations, LocationsList, group.Name, group.Name, false, group.Entries, group.Folded);
         }
 
         return FinishTab(LocationsList, count);
@@ -199,7 +209,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
                 .Select(p => new WarpEntry(p.Player.Entity, PlayerText(p.Player, p.Job)))
                 .ToList();
 
-            AddGroup(Tab.Crew, CrewList, key, group.Title, false, entries, alwaysFold: true, group.Color);
+            AddGroup(Tab.Crew, CrewList, key, group.Title, false, entries, folded: true, group.Color);
         }
 
         return FinishTab(CrewList, count);
@@ -219,7 +229,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
                 .Select(p => new WarpEntry(p.Entity, PlayerText(p, JobName(p.Job))))
                 .ToList();
 
-            AddGroup(Tab.Antags, AntagsList, group.Key, group.Title, true, entries, alwaysFold: true);
+            AddGroup(Tab.Antags, AntagsList, group.Key, group.Title, true, entries, folded: true);
         }
 
         return FinishTab(AntagsList, antags.Count);
@@ -238,7 +248,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
                 .Select(p => new WarpEntry(p.Entity, PlayerText(p, null)))
                 .ToList();
 
-            AddGroup(Tab.GhostRoles, GhostRolesList, group.Key, group.Key, true, entries, alwaysFold: true);
+            AddGroup(Tab.GhostRoles, GhostRolesList, group.Key, group.Key, true, entries, folded: true);
         }
 
         return FinishTab(GhostRolesList, roles.Count);
@@ -266,7 +276,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         string title,
         bool defaultExpanded,
         List<WarpEntry> entries,
-        bool alwaysFold,
+        bool folded,
         Color? color = null)
     {
         if (entries.Count == 0)
@@ -274,14 +284,10 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
 
         var group = new WarpGroup(tab, key, title, defaultExpanded);
 
-        if (entries.Count == 1 && !alwaysFold)
+        if (!folded)
         {
-            var entry = entries[0];
-            var text = entry.Text == title
-                ? title
-                : Loc.GetString("ghost-warp-menu-group-entry", ("group", title), ("entry", entry.Text));
-            var button = CreateButton(entry with { Text = text });
-            group.Entries.Add((button, text));
+            var button = CreateButton(entries[0]);
+            group.Entries.Add((button, entries[0].Text));
             group.Root = button;
         }
         else
