@@ -1006,6 +1006,11 @@
   parent: NukeBot
   components:
   - type: GhostRole
+    # Reserve edit start: Better spawners
+    prob: 1 # NukeBot has a chance
+    mindRoles:
+    - MindRoleGhostRoleNeutral
+    # Reserve edit end: Better spawners
     makeSentient: true
     allowSpeech: true
     allowMovement: true

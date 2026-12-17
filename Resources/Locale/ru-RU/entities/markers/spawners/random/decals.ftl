@@ -1,4 +1,4 @@
-ent-DecalSpawnerBase = спавнер декалей
+ent-DecalSpawnerBase = спавнер - декаль
     .desc = { ent-MarkerBase.desc }
 
 ent-DecalSpawnerDirtBase = { ent-DecalSpawnerBase }

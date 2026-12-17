@@ -1,4 +1,4 @@
-ent-RandomAnomalyCoreSpawner = спавнер случайного ядра аномалии
+ent-RandomAnomalyCoreSpawner = спавнер - случайное ядро аномалии
     .desc = { ent-MarkerBase.desc }
-ent-RandomAnomalyCoreInertSpawner = спавнер случайного инертного ядра аномалии
+ent-RandomAnomalyCoreInertSpawner = спавнер - случайное инертное ядро аномалии
     .desc = { ent-MarkerBase.desc }

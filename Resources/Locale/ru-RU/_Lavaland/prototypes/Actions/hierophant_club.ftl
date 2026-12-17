@@ -6,3 +6,7 @@ ent-ActionHierophantSpawnCross = action-hierophant-spawn-cross
     .desc = action-hierophant-spawn-cross-desc
 ent-ActionHierophantTileMovement = action-hierophant-tile-movement
     .desc = action-hierophant-tile-movement-desc
+ent-ActionHierophantClubTileMovement = Проклятие поклеточного движения
+    .desc = Заставляет цель двигаться только по клеткам.
+ent-ActionHierophantClubBlink = Скачок
+    .desc = Телепортирует вас в любую точку, до которой вы можете физически добраться.

@@ -634,7 +634,7 @@
       #   weight: 1.0
       # - id: MobFlyingPresentHostile
       #   weight: 0.5
-      # - id: MobKrampus
+      # - id: MobKrampusGhostRole
       #   weight: 0.5
       # - id: MobGingerbreadElfHostile
       #   weight: 0.35
@@ -702,7 +702,7 @@
       #   weight: 1.0
       # - id: MobFlyingPresentHostile
       #   weight: 0.5
-      # - id: MobKrampus
+      # - id: MobKrampusGhostRole
       #   weight: 0.5
       # - id: MobGingerbreadElfHostile
       #   weight: 0.35

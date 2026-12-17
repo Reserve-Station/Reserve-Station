@@ -21,3 +21,6 @@ ent-ClothingHeadHelmetHardsuitVoxRaiderStealth = стелс-шлем вокса-
     .suffix = Вокс-рейдер
 ent-ClothingHeadHelmetHardsuitDetective = шлем скафандра детектива
     .desc = Шлем со встроенной мягкой федорой для скафандра детектива.
+ent-ClothingHeadHelmetHardsuitContractor = шлем скафандра контрактника
+    .desc = Добротное забрало, прикреплённое к скафандру контрактника.
+    .suffix = { ent-ClothingOuterHardsuitContractor.suffix }
