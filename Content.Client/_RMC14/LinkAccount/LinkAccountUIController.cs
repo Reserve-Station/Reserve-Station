@@ -505,6 +505,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             return;
 
         // Reserve edit start: Maecenas System
+        _patronPerksWindow.GhostCosmeticsSaveButton.Disabled = true;
         if (_patronPerksWindow.PersonalGhostRow.Visible)
         {
             var personalGhost = _patronPerksWindow.PersonalGhostButton.SelectedMetadata as string;

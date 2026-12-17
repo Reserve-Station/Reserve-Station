@@ -32,6 +32,8 @@ public sealed class LinkAccountManager : IPostInjectInit
     private readonly TimeSpan _minimumWait = TimeSpan.FromSeconds(0.5);
     private readonly Dictionary<NetUserId, SharedRMCPatronFull> _connected = new();
     private readonly Dictionary<NetUserId, ProtoId<PatronTierPrototype>> _fauxPatronAssignments = new(); // Goob
+    private readonly Dictionary<NetUserId, TimeSpan> _lastPersonalSave = new();  // Reserve edit: Maecenas System
+    private readonly TimeSpan _personalSaveWait = TimeSpan.FromSeconds(1);  // Reserve edit: Maecenas System
     private bool _tiersSynced; // Goob
     private readonly List<SharedRMCPatron> _allPatrons = [];
     private readonly List<(string Message, string User)> _lobbyMessages = [];
@@ -84,6 +86,7 @@ public sealed class LinkAccountManager : IPostInjectInit
     private void ClientDisconnected(ICommonSession player)
     {
         _connected.Remove(player.UserId);
+        _lastPersonalSave.Remove(player.UserId);  // Reserve edit: Maecenas System
     }
 
     public void SendPatronStatus(ICommonSession player) // Goob - public
@@ -167,7 +170,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { GhostColor = color };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
@@ -200,7 +203,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { GhostCosmetics = cosmetics };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
@@ -218,6 +221,9 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             return;
         }
+
+        if (GetPatron(user)?.OocIcon == icon || !TryStartPersonalSave(user))
+            return;
         // Reserve edit end: Maecenas System
 
         _db.SetOocIcon(user, icon);
@@ -226,7 +232,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { OocIcon = icon };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
@@ -257,6 +263,19 @@ public sealed class LinkAccountManager : IPostInjectInit
             : [];
     }
 
+    /// <summary>
+    /// Rate limits personal setting writes, so spammed saves can't race to create the same maecenas_personal row.
+    /// </summary>
+    private bool TryStartPersonalSave(NetUserId user)
+    {
+        var time = _timing.RealTime;
+        if (_lastPersonalSave.TryGetValue(user, out var last) && last + _personalSaveWait > time)
+            return false;
+
+        _lastPersonalSave[user] = time;
+        return true;
+    }
+
     private static bool CanUseOocIcon(IReadOnlyList<PatronTierPrototype> tiers, List<OocIconPrototype> personalIcons, OocIconPrototype icon)
     {
         return tiers.Any(tier => tier.CanUse(icon)) || personalIcons.Contains(icon);
@@ -267,6 +286,9 @@ public sealed class LinkAccountManager : IPostInjectInit
     /// </summary>
     public void SetPersonalGhost(NetUserId user, string ghost)
     {
+        if (GetPatron(user)?.PersonalGhost == ghost || !TryStartPersonalSave(user))
+            return;
+
         _db.SetPersonalGhost(user, ghost);
 
         if (_connected.TryGetValue(user, out var connected))
@@ -397,7 +419,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         SendPatronStatus(player);
 
         if (_connected.TryGetValue(player.UserId, out var connected))
-            PatronUpdated?.Invoke((player.UserId, connected));
+            PatronUpdated?.Invoke((player.UserId, GetPatron(player.UserId) ?? connected));  // Reserve edit: Maecenas System
     }
     // Goob end
 
