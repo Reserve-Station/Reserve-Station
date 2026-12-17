@@ -185,11 +185,13 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
                 else
                     lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-shoutout");
 
-                var tierGhosts = _prototype.EnumeratePrototypes<PersonalGhostPrototype>().Count(ghost => ghost.Tiers.Count > 0);
+                // Event-only ghosts can't be bought, so only ghosts of the max tier count as locked
                 var unlockedTierGhosts = _prototype.EnumeratePrototypes<PersonalGhostPrototype>().Count(ghost => ghost.Tiers.Any(tierIds.Contains));
-                if (tierGhosts > 0 && unlockedTierGhosts > 0)
+                var buyableGhosts = _prototype.EnumeratePrototypes<PersonalGhostPrototype>().Where(ghost => ghost.Tiers.Contains(maxTier)).ToList();
+                var lockedBuyableGhosts = buyableGhosts.Count(ghost => !ghost.Tiers.Any(tierIds.Contains));
+                if (unlockedTierGhosts > 0)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts");
-                else if (tierGhosts > 0)
+                else if (buyableGhosts.Count > 0)
                     lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts");
 
                 if (tier.GhostColor)
@@ -211,7 +213,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
                 if (!string.IsNullOrEmpty(lockedPerksDescription) && tiersWithIconSelection.Contains(tier.Id) && tier.Id != maxTier)
                     lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ooc-icons-more");
-                if (unlockedTierGhosts > 0 && unlockedTierGhosts < tierGhosts)
+                if (unlockedTierGhosts > 0 && lockedBuyableGhosts > 0)
                     lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts-more");
                 if (!string.IsNullOrEmpty(lockedPerksDescription) && tier.GhostCosmetics && tier.Id != maxTier)
                     lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-cosmetics-more");

@@ -107,3 +107,45 @@
   sprite:
     sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative_nc.rsi
     state: ferret
+
+# Event winners
+
+- type: personalGhost
+  id: MaecenasGhostPumpkin
+  name: maecenas-ghost-pumpkin
+  tiers: [ EventHalloween2026 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: pumpkin
+
+- type: personalGhost
+  id: MaecenasGhostPresent
+  name: maecenas-ghost-present
+  tiers: [ EventChristmas2026 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: present
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg1
+  name: maecenas-ghost-easter-egg-1
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg2
+  name: maecenas-ghost-easter-egg-2
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg_present
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg3
+  name: maecenas-ghost-easter-egg-3
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg_present_2
