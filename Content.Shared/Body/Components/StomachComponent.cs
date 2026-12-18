@@ -3,9 +3,11 @@
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.EntityEffects; // Reserve edit: Plasmaman plasma digestion
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes; // Reserve edit: Plasmaman plasma digestion
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Body.Components
@@ -68,6 +70,9 @@ namespace Content.Shared.Body.Components
         /// </summary>
         [DataField]
         public bool IsSpecialDigestibleExclusive = true;
+
+        [DataField] // Reserve edit: Plasmaman plasma digestion
+        public Dictionary<ProtoId<ReagentPrototype>, EntityEffect[]>? DigestionEffects;
 
         /// <summary>
         ///     Used to track how long each reagent has been in the stomach

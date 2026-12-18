@@ -34,6 +34,10 @@
 
   - The plasma internals tank lasts roughly an hour before needing to be replaced or refilled.
 
+  <!-- Reserve edit start: Plasmaman plasma digestion -->
+  - Plasmamen can eat solid plasma sheets. Ingested plasma heals them as it digests.
+  <!-- Reserve edit end: Plasmaman plasma digestion -->
+
   ### Stasis Medical Treatment
   <Box>
     <GuideEntityEmbed Entity="StasisBed" />
