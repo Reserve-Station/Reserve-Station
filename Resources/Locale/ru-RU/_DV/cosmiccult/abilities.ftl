@@ -15,3 +15,5 @@ cosmicability-glare-confirm = Нажмите ещё раз, чтобы акти�
 cosmicability-siphon-cultist-success = Ваши попытки привлечь энтропию охлаждают { CAPITALIZE(THE($target)) }
 cosmicability-siphon-success = Вы молча черпаете энтропию из { CAPITALIZE(THE($target)) }.
 cosmicability-siphon-fail = Похоже, вы не можете выкачать энтропию из { CAPITALIZE(THE($target)) }.
+cosmicability-siphon-crit = Глаза { $user } вспыхивают энергией, и { $target } падает замертво!
+cosmicability-hibernate-confirm = ЭТО ДЕЙСТВИЕ ОБЕЗДВИЖИТ ВАС! Используйте его снова для подтверждения.

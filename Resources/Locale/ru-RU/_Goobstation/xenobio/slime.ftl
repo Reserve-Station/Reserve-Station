@@ -24,3 +24,4 @@ mob-growth-display-baby = малыш
 mob-growth-display-adult = взрослый
 
 slime-latch-fail-already-latched = Вы не можете прицепиться к {$ent}, к нему уже прицепился кто-то другой!
+slime-eat-corpse-fail = Мы не можем съесть { $target }!

@@ -153,3 +153,4 @@ construction-graph-tag-core-pinpointer-piece = часть пинпоинтера
 construction-graph-tag-station-ai-core-electronics = микросхема ядра станционного ИИ
 construction-graph-tag-turret-control-electronics = микросхема панели управления охранной турели
 construction-graph-tag-centrifuge-compatible = пробирка
+construction-graph-tag-paper = офисная бумага

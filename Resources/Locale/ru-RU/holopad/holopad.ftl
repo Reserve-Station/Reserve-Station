@@ -29,7 +29,7 @@ holopad-window-contact-label = { CAPITALIZE($label) }
 holopad-window-flavor-left = ⚠ Не входить, пока проектор активен
 holopad-window-flavor-right = v3.0.9
 # Голограммы
-holopad-hologram-name = hologram of { THE($name) }
+holopad-hologram-name = голограмма { $name }
 # Действия с голопадом
 holopad-activate-projector-verb = Активировать проектор голопада
 holopad-ai-is-unable-to-reach-holopad = Вы не можете взаимодействовать с источником вызова, он находится слишком далеко от вашего ядра.

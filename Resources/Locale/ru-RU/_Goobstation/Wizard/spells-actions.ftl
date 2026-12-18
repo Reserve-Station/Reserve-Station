@@ -30,3 +30,5 @@ action-speech-spell-tile-toggle = РУК'КАТ!
 action-speech-spell-curse-of-byond = ПРОКЛЯТИЕ BYOND!!
 action-speech-spell-rathen = АРС НАТХ!!!
 action-speech-spell-summon-supermatter = GY'T OH'O RI'LER'!!!
+action-speech-spell-cluwne-goob = АНУОЛК ЬТСЕМ!
+action-speech-spell-charge-goob = ДИ'РИ ЦЕЛ!

@@ -2,12 +2,12 @@ entity-effect-guidebook-modify-disgust =
     { $chance ->
         [1]
             { $deltasign ->
-                [1] Увеличивает
-               *[-1] Уменьшает
+                [1] Повышает
+               *[-1] Понижает
             }
        *[other]
             { $deltasign ->
-                [1] увеличивает
-               *[-1] уменьшает
+                [1] повысить
+               *[-1] понизить
             }
-    } disgust level by { $amount }
+    } уровень отвращения на { $amount }

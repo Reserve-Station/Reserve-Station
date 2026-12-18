@@ -8,8 +8,8 @@ ent-WeaponProtoKineticPistol = протокинетический пистоле
     .desc = Стреляет кинетическими разрядами с низким уроном, обладает более высокой модулирующей способностью.
     .suffix = Оружие, Пистолет, Лаваленд
 
-ent-ActionTogglePKALight = action-name-toggle-pka-light
-    .desc = action-description-toggle-pka-light
+ent-ActionTogglePKALight = Переключить фонарь ускорителя
+    .desc = Включает или выключает фонарь протокинетического ускорителя.
 
 ent-WeaponProtoKineticShotgunSpace = { ent-WeaponProtoKineticShotgun }
     .desc = { ent-WeaponProtoKineticShotgun.desc }
