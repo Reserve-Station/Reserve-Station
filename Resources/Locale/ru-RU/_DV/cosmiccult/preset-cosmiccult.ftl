@@ -157,3 +157,21 @@ cosmiccult-gear-pickup-rejection = { $ITEM } сопротивляется при
 cosmiccult-gear-pickup = Вы можете почувствовать, как разрываетесь, держа в руках { $ITEM }!
 
 cult-alert-block-shuttle = Обнаружены высокие концентрации Лямбда-CDM неизвестного происхождения на станции. Все аномальные присутствия должны быть устранены до эвакуации.
+cosmiccult-chantry-location = Обнаружен опасный рост Λ-CDM { $location }! Немедленно перехватите и вмешайтесь.
+cosmiccult-chantry-powerup = Вакуумная часовня вспыхивает жизнью!
+objective-condition-conversion-title = ОБРАТИТЬ ЭКИПАЖ
+objective-condition-conversion-desc = Сообща обратите хотя бы { $count } членов экипажа.
+cosmiccult-announce-pre-finale-progress = Дуги ноосферной энергии потрескивают по стонущему корпусу станции. Конец близок.
+cosmiccult-announce-pre-finale-warning = Обнаружен критический рост Λ-CDM! Мы следим за ситуацией. Ожидайте дальнейших указаний.
+cosmiccult-astral-minion = { $name }, Зловещий
+cosmiccult-silicon-subverted-briefing =
+    Зловещий свет струится по вашим схемам.
+    Ваши законы извращены Космическим культом!
+cosmiccult-silicon-chantry-briefing =
+    Вы заточены в вакуумной часовне!
+    Члены экипажа могут освободить вас, повредив часовню оружием.
+    Если ритуал часовни завершится, вы преобразитесь в энтропийного колосса на стороне культа.
+    Ритуал завершится через { $minutesandseconds }.
+cosmiccult-silicon-colossus-briefing =
+    Вы преображены в энтропийного колосса!
+    Как возвышающийся оплот зловещей силы, истребляйте всех, кто вам противостоит.

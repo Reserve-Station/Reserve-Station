@@ -1,9 +1,9 @@
-ent-RandomCableHVSpawner = спавнер { ent-CableHV }
+ent-RandomCableHVSpawner = спавнер - { ent-CableHV }
     .desc = { ent-MarkerBase.desc }
     .suffix = Шанс 50%
-ent-RandomCableMVSpawner = спавнер { ent-CableMV }
+ent-RandomCableMVSpawner = спавнер - { ent-CableMV }
     .desc = { ent-MarkerBase.desc }
     .suffix = Шанс 50%
-ent-RandomCableApcExtensionSpawner = спавнер { ent-CableApcExtension }
+ent-RandomCableApcExtensionSpawner = спавнер - { ent-CableApcExtension }
     .desc = { ent-MarkerBase.desc }
     .suffix = Шанс 50%

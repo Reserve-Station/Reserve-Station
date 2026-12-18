@@ -138,3 +138,7 @@ ent-SurgeryStepXenoRemoveOrgan = Удалить орган
     .desc = { ent-SurgeryStepRemoveOrgan.desc }
 ent-SurgeryStepXenoTakeSample = Удалить образец ткани
     .desc = { ent-SurgeryStepBase.desc }
+ent-SurgeryStepExtractForeignBody = Извлечь инородное тело
+    .desc = { ent-SurgeryStepBase.desc }
+ent-SurgeryStepRepairBrain = Восстановить мозг
+    .desc = { ent-SurgeryStepBase.desc }

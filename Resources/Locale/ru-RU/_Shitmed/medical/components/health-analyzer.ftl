@@ -39,3 +39,5 @@ health-analyzer-window-conditions-text = Состояние
 health-analyzer-solution-bloodstream = Кровоток
 health-analyzer-solution-chemicals = Химикаты
 health-analyzer-solution-stomach = Желудок
+condition-body-trauma-Shrapnel = • В { $woundable } застряла шрапнель.
+condition-body-trauma-Braindeath = • [color=red]Мозг мёртв.[/color] Перед оживлением его нужно восстановить хирургически.

@@ -1,2 +1,3 @@
-ent-ReinforcementRadioSyndicateSyndiRoach = телепорт подкрепления СиндиЛичинки
-    .desc = Призывает на помощь преданно обученную личинку моли с микробомбой.
+ent-ReinforcementRadioSyndicateSyndiRoach = радио подкрепления синдимоли
+    .desc = Призывает на помощь преданно обученную таракамоль с микробомбой.
+    .suffix = Синдикат, Аплинк, {CAPITALIZE(ent-ReinforcementRadio)}, {CAPITALIZE(ent-MobMothSyndy)}

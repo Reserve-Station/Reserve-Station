@@ -27,3 +27,7 @@ ent-ActionSlasherMassacre = Резня
 
 ent-ActionSlasherSoulSteal = Кража души
     .desc = Высасывайте душу жертвы. Должно использоваться на обездвиженой живой цели (или мёртвой), чтобы украсть их душу, усилив ваш мачете и увеличив ваше здоровье.
+ent-ActionSlasherNightVision = Усиленное зрение
+    .desc = Вы видите сквозь тьму.
+ent-ActionSlasherRelentlessGrab = Неумолимый захват
+    .desc = Силой хватает цель или вскрывает дверь.

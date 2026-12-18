@@ -201,3 +201,7 @@ ent-SurgeryRemoveButt = Удалить ягодицы
     .desc = { ent-SurgeryBase.desc }
 ent-SurgeryInsertButt = Присоединить ягодицы
     .desc = { ent-SurgeryBase.desc }
+ent-SurgeryExtractForeignBody = Извлечь инородное тело
+    .desc = { ent-SurgeryBase.desc }
+ent-SurgeryRepairBrainDamage = Восстановить повреждения мозга
+    .desc = { ent-SurgeryBase.desc }

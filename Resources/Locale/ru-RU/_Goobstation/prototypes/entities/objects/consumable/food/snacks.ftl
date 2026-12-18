@@ -83,3 +83,6 @@ ent-FoodPacketStickTrash = палочка
 ent-FoodPacketProteinbarTrash = обёртка от протеинового батончика
     .desc = { ent-FoodPacketLunacakeTrash.desc }
     .suffix = Спорт
+ent-FoodSnackMothdogTrash = палочка от мольдога
+    .desc = Его лучшие годы позади.
+    .suffix = { ent-FoodSnackMothdog.suffix }

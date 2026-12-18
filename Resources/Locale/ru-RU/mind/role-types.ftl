@@ -32,3 +32,4 @@ role-subtype-paradox-clone = Клон
 role-subtype-wizard = Волшебник
 
 role-subtype-xenoborg = Ксеноборг
+role-subtype-xenoborg-core = Ядро ксеноборгов

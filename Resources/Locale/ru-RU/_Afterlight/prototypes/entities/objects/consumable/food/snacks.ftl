@@ -4,3 +4,6 @@ ent-FoodSnackCoalCrunch = уголекранчи
 ent-FoodSnackCoalCrunchTrash = обёртка от уголекранчей
     .desc = Обёртка от крекеров "Углекранчи".
     .suffix = Синт
+ent-FoodPacketCoalCrunchTrash = { ent-FoodSnackCoalCrunchTrash }
+    .desc = { ent-FoodSnackCoalCrunchTrash.desc }
+    .suffix = { ent-FoodSnackCoalCrunchTrash.suffix }

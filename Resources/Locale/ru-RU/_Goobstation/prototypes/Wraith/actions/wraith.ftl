@@ -241,3 +241,7 @@ ent-BloodWritingTriangle = { ent-BloodWriting0 }
 ent-WraithDeathEffect = смерть
     .desc = { ent-EffectBase.desc }
     .suffix = Эффект
+ent-ActionWraithWhisper = Эфирный шёпот
+    .desc = Отправьте эфирное послание живому существу.
+ent-ActionAnimateObject = Оживить предмет
+    .desc = Оживляет неодушевлённый предмет, чтобы он нападал на людей поблизости.
