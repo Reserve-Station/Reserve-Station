@@ -1,0 +1,116 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Advanced Chemist Gear
+#
+# Protective chemist clothing against chemical spills and thermal burns.
+# Clothing and lathe recipes. Recipes reuse the botanist and chef ones' materials.
+
+# region Clothing
+
+- type: entity
+  parent: [ClothingMaskBreath, BaseMedicalScienceContraband]
+  id: ClothingMaskBreathChemist
+  components:
+  - type: Sprite
+    sprite: &chemist_mask_sprite _Reserve/Objects/Specific/Chemistry/Advanced/Clothing/Mask/chemical.rsi
+  - type: Clothing
+    sprite: *chemist_mask_sprite
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Caustic: 0.80
+
+- type: entity
+  parent: [ClothingOuterApronBotanist, BaseMedicalScienceContraband]
+  id: ClothingOuterApronChemist
+  components:
+  - type: Sprite
+    sprite: &chemist_apron_sprite _Reserve/Objects/Specific/Chemistry/Advanced/Clothing/OuterClothing/Aprons/chemical.rsi
+  - type: Clothing
+    sprite: *chemist_apron_sprite
+  - type: Storage
+    grid:
+    - 0,0,3,1  # 8 slots instead of default 6
+  - type: Armor
+    modifiers:
+      coefficients:
+        Caustic: 0.70
+
+- type: entity
+  parent: ClothingHandsGlovesEnviroglovesLeather
+  id: ClothingHandsGlovesChemistAdvanced
+  components:
+  - type: Sprite
+    sprite: &chemist_gloves_sprite Clothing/Hands/Gloves/Color/color.rsi
+    layers:
+    - state: icon
+      color: &chemist_color "#ff7124"
+  - type: Item
+    sprite: *chemist_gloves_sprite
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: *chemist_color
+      right:
+      - state: inhand-right
+        color: *chemist_color
+  - type: Clothing
+    sprite: *chemist_gloves_sprite
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND
+        color: *chemist_color
+  - type: Fiber
+    fiberMaterial: fibers-nitrile
+    fiberColor: fibers-orange
+  - type: FingerprintMask
+  - type: Insulated
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Caustic: 10
+        Heat: 5
+  - type: Armor
+    modifiers:
+      coefficients:
+        Heat: 0.8
+        Caustic: 0.7
+
+- type: entity
+  parent: ClothingHandsGlovesMitts
+  id: ClothingHandsGlovesMittsChemist
+  components:
+  - type: Sprite
+    sprite: &chemist_mitts_sprite _Reserve/Objects/Specific/Chemistry/Advanced/Clothing/Hands/Gloves/mitts_chemical.rsi
+  - type: Clothing
+    sprite: *chemist_mitts_sprite
+
+# endregion Clothing
+
+# region Recipes
+
+- type: latheRecipe
+  parent: ClothingMaskBreathBotanistAdvanced
+  id: ClothingMaskBreathChemist
+  result: ClothingMaskBreathChemist
+
+- type: latheRecipe
+  parent: ClothingOuterApronBotanistAdvanced
+  id: ClothingOuterApronChemist
+  result: ClothingOuterApronChemist
+
+- type: latheRecipe
+  parent: ClothingHandsGlovesBotanistAdvanced
+  id: ClothingHandsGlovesChemistAdvanced
+  result: ClothingHandsGlovesChemistAdvanced
+
+- type: latheRecipe
+  parent: ClothingHandsGlovesMitts
+  id: ClothingHandsGlovesMittsChemist
+  result: ClothingHandsGlovesMittsChemist
+
+# endregion Recipes

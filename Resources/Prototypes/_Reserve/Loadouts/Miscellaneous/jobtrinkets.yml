@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # region Base
 
 # Not parented to RubberStampBase on purpose: its StealTarget would give thieves free stamps for their objective.
