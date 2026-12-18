@@ -17,6 +17,8 @@ maecenas-tier-staff = Волонтёр
 
 maecenas-tier-event-winner = Победитель событий
 maecenas-tier-event-halloween-2026 = Победитель Хэллоуина 2026
+maecenas-tier-event-christmas-2026 = Победитель Зимы Резерва 2026
+maecenas-tier-event-easter-2027 = Победитель Майских 2027
 
 goob-ui-ooc-icon = OOC Иконка
 goob-ui-ooc-icon-description = Выберите иконку, отображаемую рядом с вашим именем в OOC чате.

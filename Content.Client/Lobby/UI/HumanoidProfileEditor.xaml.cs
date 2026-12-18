@@ -11,6 +11,7 @@ using Content.Client.Players.PlayTimeTracking;
 using Content.Client.Stylesheets;
 using Content.Client.Sprite;
 using Content.Client.UserInterface.Systems.Guidebook;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
 using Content.Shared.CCVar;
 using Content.Shared.Clothing;
 using Content.Shared.GameTicking;
@@ -1096,7 +1097,7 @@ namespace Content.Client.Lobby.UI
                         if (job.AlternateTitles != null)
                         {
                             altTitleInfo = new List<(ProtoId<JobAlternateTitlePrototype>, bool)>();
-                            foreach (var titleId in job.AlternateTitles)
+                            foreach (var titleId in MaecenasPersonal.GetSelectableAlternateTitles(_prototypeManager, job, _playerManager.LocalSession?.Name)) // Reserve edit: Maecenas System
                             {
                                 var isLocked = false;
                                 if (_prototypeManager.TryIndex(titleId, out var titleProto) &&

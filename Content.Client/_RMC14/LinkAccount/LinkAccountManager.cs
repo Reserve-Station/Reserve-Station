@@ -1,13 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._RMC14.LinkAccount;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
+using Robust.Client.Player; // Reserve edit: Maecenas System
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes; // Reserve edit: Maecenas System
 
 namespace Content.Client._RMC14.LinkAccount;
 
 public sealed class LinkAccountManager : IPostInjectInit
 {
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IPlayerManager _player = default!; // Reserve edit: Maecenas System
+    [Dependency] private readonly IPrototypeManager _prototypes = default!; // Reserve edit: Maecenas System
 
     private readonly List<SharedRMCPatron> _allPatrons = [];
 
@@ -19,6 +24,7 @@ public sealed class LinkAccountManager : IPostInjectInit
     public string? OocIcon { get; set; } // Goob - ooc icon selection  // Reserve edit: Maecenas System
     public SharedRMCLobbyMessage? LobbyMessage { get; set; }  // Reserve edit: Maecenas System
     public SharedRMCRoundEndShoutouts? RoundEndShoutout { get; set; }  // Reserve edit: Maecenas System
+    public string? PersonalGhost { get; set; }  // Reserve edit: Maecenas System
 
     public event Action<Guid>? CodeReceived;
     public event Action? Updated;
@@ -38,6 +44,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         OocIcon = ev.Patron?.OocIcon; // Goob - ooc icon selection
         LobbyMessage = ev.Patron?.LobbyMessage;
         RoundEndShoutout = ev.Patron?.RoundEndShoutout;
+        PersonalGhost = ev.Patron?.PersonalGhost;  // Reserve edit: Maecenas System
         Updated?.Invoke();
     }
 
@@ -52,8 +59,23 @@ public sealed class LinkAccountManager : IPostInjectInit
         return _allPatrons;
     }
 
+    // Reserve edit start: Maecenas System
+    /// <summary>
+    /// The local player's ckey, for personal perks.
+    /// </summary>
+    public string? Ckey => _player.LocalSession?.Name;
+
+    public bool HasPersonalPerks()
+    {
+        return Ckey is { } ckey && MaecenasPersonal.HasPersonalPerks(_prototypes, ckey);
+    }
+    // Reserve edit end: Maecenas System
+
     public bool CanViewPatronPerks()
     {
+        if (HasPersonalPerks())  // Reserve edit: Maecenas System
+            return true;
+
         return Tier is { } tier &&
                (tier.GhostColor ||
                 tier.GhostCosmetics || // Goob - ghost cosmetics

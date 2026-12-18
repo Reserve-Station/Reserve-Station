@@ -6,7 +6,7 @@ public static class OocIconHelpers
 {
     public static bool CanUse(this PatronTierPrototype tier, OocIconPrototype icon)
     {
-        return tier.OocIconTiers.Contains(icon.Tier);
+        return icon.Tier is { } iconTier && tier.OocIconTiers.Contains(iconTier); // Reserve edit: Maecenas System
     }
 
     public static IEnumerable<OocIconPrototype> GetAvailableOocIcons(this IPrototypeManager prototypes, PatronTierPrototype tier)

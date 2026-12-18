@@ -705,7 +705,7 @@ namespace Content.Shared.Preferences
                     continue;
                 if (!prototypeManager.TryIndex(key, out var job))
                     continue;
-                if (job.AlternateTitles.Contains(value))
+                if (prototypeManager.TryIndex(value, out var title) && job.CanUseAlternateTitle(title, session.Name)) // Reserve edit: Maecenas System
                 {
                     altTitles.Add(key, value);
                 }

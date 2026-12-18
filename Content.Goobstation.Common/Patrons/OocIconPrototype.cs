@@ -15,6 +15,14 @@ public sealed partial class OocIconPrototype : IPrototype
     [DataField(required: true)]
     public SpriteSpecifier Icon = default!;
 
-    [DataField(required: true)]
-    public ProtoId<PatronTierPrototype> Tier;
+    [DataField]
+    public ProtoId<PatronTierPrototype>? Tier; // Reserve edit: Maecenas System - optional for personal icons
+
+    // Reserve edit start: Maecenas System
+    /// <summary>
+    /// Ckeys that can use this icon as a personal one, regardless of their tiers.
+    /// </summary>
+    [DataField]
+    public List<string> Ckey = new();
+    // Reserve edit end: Maecenas System
 }

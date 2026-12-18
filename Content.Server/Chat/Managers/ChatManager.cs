@@ -345,6 +345,16 @@ internal sealed partial class ChatManager : IChatManager
                     ("message", FormattedMessage.EscapeText(message)));
             }
         }
+        // Reserve edit start: Maecenas System
+        else if (_netConfigManager.GetClientCVar(player.Channel, CCVars.ShowOocPatronColor) &&
+                 _linkAccount.GetOocIcon(player.UserId) is { } personalIcon)
+        {
+            wrappedMessage = Loc.GetString("chat-manager-send-ooc-personal-wrap-message",
+                ("tierIcon", personalIcon),
+                ("playerName", player.Name),
+                ("message", FormattedMessage.EscapeText(message)));
+        }
+        // Reserve edit end: Maecenas System
 
         // Reserve-LenaApi-Start
         if (!_adminManager.IsAdmin(player) &&
