@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Atmos.Rotting;
@@ -135,9 +135,9 @@ public sealed class SurgerySystem : SharedSurgerySystem
             return;
 
         // Reserve edit start: Bloodless plasmaman wounds and surgery
-        // Хирургия игнорирует сопротивления урону, поэтому кровопотерю исключаем отдельно.
+        // Surgery bypasses damage modifiers.
         if (TryComp<BloodstreamComponent>(body, out var bloodstream)
-            && !bloodstream.CanBleed
+            && bloodstream.MaxBleedAmount <= 0
             && damage.DamageDict.TryGetValue("Bloodloss", out var bloodloss)
             && bloodloss > 0)
         {

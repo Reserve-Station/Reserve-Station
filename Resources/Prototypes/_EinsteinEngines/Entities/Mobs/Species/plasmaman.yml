@@ -74,7 +74,6 @@
     bloodlossThreshold: 0
     bleedReductionAmount: 0
     maxBleedAmount: 0
-    canBleed: false # Reserve edit: Bloodless plasmaman wounds and surgery
     bloodReferenceSolution:
       reagents:
       - ReagentId: Plasma

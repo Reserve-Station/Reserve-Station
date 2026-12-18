@@ -47,19 +47,6 @@ public abstract partial class SharedBloodstreamSystem
         var bleedsQuery = EntityQueryEnumerator<BleedInflicterComponent>();
         while (bleedsQuery.MoveNext(out var ent, out var bleeds))
         {
-            // Reserve edit start: Bloodless plasmaman wounds and surgery
-            if (IsBloodlessWound(ent))
-            {
-                if (bleeds.IsBleeding || bleeds.BleedingAmountRaw > 0)
-                {
-                    bleeds.IsBleeding = false;
-                    bleeds.BleedingAmountRaw = 0;
-                    Dirty(ent, bleeds);
-                }
-                continue;
-            }
-            // Reserve edit end: Bloodless plasmaman wounds and surgery
-
             var canBleed = CanWoundBleed(ent, bleeds) && bleeds.BleedingAmount > 0;
             if (canBleed != bleeds.IsBleeding)
             {
@@ -257,16 +244,6 @@ public abstract partial class SharedBloodstreamSystem
         return true;
     }
 
-    // Reserve edit start: Bloodless plasmaman wounds and surgery
-    private bool IsBloodlessWound(EntityUid uid)
-    {
-        return TryComp<WoundComponent>(uid, out var wound)
-            && TryComp<BodyPartComponent>(wound.HoldingWoundable, out var part)
-            && TryComp<BloodstreamComponent>(part.Body, out var bloodstream)
-            && !bloodstream.CanBleed;
-    }
-    // Reserve edit end: Bloodless plasmaman wounds and surgery
-
     /// <summary>
     /// Self-explanatory
     /// </summary>
@@ -275,7 +252,7 @@ public abstract partial class SharedBloodstreamSystem
     /// <returns>Returns whether if the wound can bleed</returns>
     public bool CanWoundBleed(EntityUid uid, BleedInflicterComponent? comp = null)
     {
-        if (!Resolve(uid, ref comp) || IsBloodlessWound(uid)) // Reserve edit: Bloodless plasmaman wounds and surgery
+        if (!Resolve(uid, ref comp))
             return false;
 
         var nearestModifier = comp.BleedingModifiers.FirstOrNull();
@@ -319,7 +296,7 @@ public abstract partial class SharedBloodstreamSystem
         if (args.IgnoreBlockers)
             return;
 
-        if (component.IsBleeding && !IsBloodlessWound(uid)) // Reserve edit: Bloodless plasmaman wounds and surgery
+        if (component.IsBleeding)
             args.Cancelled = true;
     }
 

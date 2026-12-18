@@ -294,7 +294,7 @@ public sealed partial class WoundSystem
         if (TryComp<WoundComponent>(wound, out var woundComp)
             && TryComp<BodyPartComponent>(woundComp.HoldingWoundable, out var part)
             && TryComp<BloodstreamComponent>(part.Body, out var bloodstream)
-            && !bloodstream.CanBleed)
+            && bloodstream.MaxBleedAmount <= 0)
             return;
         // Reserve edit end: Bloodless plasmaman wounds and surgery
 

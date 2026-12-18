@@ -42,7 +42,6 @@ public sealed class PlasmamanWoundTest
             Assert.That(body.TryGetParentBodyPart(hand.Id, out var parent, out _), Is.True);
             var arm = parent!.Value;
 
-            // Проверяем новую рану и её повторное повреждение.
             Assert.That(wounds.TryInduceWound(arm, "Slash", 2f, out var cut), Is.True);
             Assert.That(wounds.TryInduceWound(arm, "Slash", 2f, out var continued), Is.True);
             Assert.That(continued!.Value.Owner, Is.EqualTo(cut!.Value.Owner));

@@ -37,13 +37,12 @@ public sealed class PlasmamanBloodlessSurgeryTest
         {
             patient = entities.SpawnEntity(prototype, map.GridCoords);
             var bloodstream = entities.GetComponent<BloodstreamComponent>(patient);
-            Assert.That(bloodstream.CanBleed, Is.EqualTo(canBleed));
+            Assert.That(bloodstream.MaxBleedAmount > 0, Is.EqualTo(canBleed));
             var chest = body.GetBodyChildrenOfType(patient, BodyPartType.Chest).Single().Id;
             var doctor = entities.SpawnEntity("MobHuman", map.GridCoords);
             var incision = surgery.GetSingleton("SurgeryOpenIncision");
             Assert.That(incision, Is.Not.Null);
 
-            // Проверяем урон от хирургического разреза без учёта сопротивлений.
             var damage = new DamageSpecifier { DamageDict = { ["Bloodloss"] = 10f } };
             var ev = new SurgeryStepDamageEvent(doctor, patient, chest, incision!.Value, damage, 0.5f);
             entities.EventBus.RaiseLocalEvent(patient, ref ev);
@@ -52,7 +51,6 @@ public sealed class PlasmamanBloodlessSurgeryTest
                 Is.EqualTo(canBleed));
             Assert.That(damage.DamageDict["Bloodloss"], Is.EqualTo(FixedPoint2.New(10)));
 
-            // Проверяем внутреннее кровотечение и прямое проливание жидкости.
             Assert.That(trauma.TryInflictTrauma((chest, entities.GetComponent<WoundableComponent>(chest)), "Shrapnel", 15f), Is.True);
             Assert.That(trauma.HasWoundableTrauma(chest, "Shrapnel"), Is.True);
             Assert.That(entities.HasComponent<ConstantBleedComponent>(patient), Is.EqualTo(canBleed));
@@ -83,8 +81,11 @@ public sealed class PlasmamanBloodlessSurgeryTest
         await pair.CleanReturnAsync();
     }
 
-    [Test]
-    public async Task EnviroClothingAllowsSurgeryButArmorStillBlocks()
+    [TestCase("MobPlasmaman", "ClothingUniformEnvirosuit", "ClothingHandsGlovesEnvirogloves", "ClothingHeadEnvirohelm")]
+    [TestCase("MobPlasmaman", "ClothingUniformEnvirosuitBlueshield", "ClothingHandsGlovesEnviroglovesCombat", "ClothingHeadEnvirohelmBlueshield")]
+    [TestCase("MobHuman", "ClothingUniformEnvirosuit", "ClothingHandsGlovesEnvirogloves", "ClothingHeadEnvirohelm")]
+    [TestCase("MobHuman", "ClothingUniformEnvirosuitBlueshield", "ClothingHandsGlovesEnviroglovesCombat", "ClothingHeadEnvirohelmBlueshield")]
+    public async Task EnviroClothingAllowsSurgeryButArmorStillBlocks(string species, string suit, string gloves, string helmet)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -97,19 +98,19 @@ public sealed class PlasmamanBloodlessSurgeryTest
 
         await server.WaitAssertion(() =>
         {
-            var patient = entities.SpawnEntity("MobPlasmaman", map.GridCoords);
+            var patient = entities.SpawnEntity(species, map.GridCoords);
             var doctor = entities.SpawnEntity("MobHuman", map.GridCoords);
             var scalpel = entities.SpawnEntity("Scalpel", map.GridCoords);
             Assert.That(hands.TryPickup(doctor, scalpel), Is.True);
             foreach (var (prototype, slot) in new[]
             {
-                ("ClothingUniformEnvirosuit", "jumpsuit"),
-                ("ClothingHandsGlovesEnvirogloves", "gloves"),
-                ("ClothingHeadEnvirohelm", "head")
+                (suit, "jumpsuit"),
+                (gloves, "gloves"),
+                (helmet, "head")
             })
             {
                 var item = entities.SpawnEntity(prototype, map.GridCoords);
-                Assert.That(inventory.TryEquip(patient, item, slot, force: true), Is.True);
+                Assert.That(inventory.TryEquip(patient, item, slot), Is.True);
             }
 
             var step = surgery.GetSingleton("SurgeryStepOpenIncisionScalpel");
@@ -120,7 +121,6 @@ public sealed class PlasmamanBloodlessSurgeryTest
                     Is.True, part.Component.PartType.ToString());
             }
 
-            // Обычная броня по-прежнему мешает операции на туловище.
             var armor = entities.SpawnEntity("ClothingOuterArmorBasic", map.GridCoords);
             Assert.That(inventory.TryEquip(patient, armor, "outerClothing", force: true), Is.True);
             var chest = body.GetBodyChildrenOfType(patient, BodyPartType.Chest).Single().Id;
