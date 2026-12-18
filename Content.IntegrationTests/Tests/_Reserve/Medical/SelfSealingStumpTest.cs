@@ -37,7 +37,7 @@ public sealed class SelfSealingStumpTest
             var arm = parent!.Value;
             Assert.That(entities.HasComponent<SelfSealingStumpComponent>(arm), Is.EqualTo(selfSealing));
 
-            // Оставляем обычную кровоточащую рану на сохранившейся конечности.
+            // Leaving a regular bleeding wound on the limb we still have
             Assert.That(wounds.TryInduceWound(arm, "Slash", 2f, out var cut), Is.True);
             var bleeding = entities.GetComponent<BleedInflicterComponent>(cut!.Value.Owner);
             var before = bleeding.BleedingAmountRaw;
