@@ -16,7 +16,7 @@
   - BRASS
   - BURNING
   - CHEESE-EATING
-#  - CHRISTMAS-STEALING  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - CHRISTMAS-STEALING  # Reserve edit: Christmas on Reserve
   - CLOWN-POWERED
   - CLOWN
   - COLORFUL
@@ -407,7 +407,7 @@
   - BLOOD
   - BLOODY MARY
   - DOCTOR'S DELIGHT
-#  - EGGNOG  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - EGGNOG  # Reserve edit: Christmas on Reserve
   - FOURTEEN-LOKO
   - GARGLE BLASTERS
   - LEAN
@@ -662,7 +662,7 @@
   - CAMERAS
   - CANDLES
   - CANDY BARS
-#  - CANDY CANES  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - CANDY CANES  # Reserve edit: Christmas on Reserve
   - CANISTERS
   - CONTAINERS
   - CATS
@@ -670,7 +670,7 @@
   - CHAIRS
   - CHEMICAL DISPENSERS
   - CHEMICALS
-#  - CHRISTMAS TREES  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - CHRISTMAS TREES  # Reserve edit: Christmas on Reserve
   - CRYO PODS
   - CLOSETS
   - CLOTHES
@@ -753,7 +753,7 @@
   - PLANTS
   - PLUSHIES
   - POSITRONIC BRAINS
-#  - PRESENTS  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - PRESENTS  # Reserve edit: Christmas on Reserve
   - PUDDLES
   - RACKS
   - RADIOS
@@ -1108,13 +1108,13 @@
   - DRUGS
   - EELS
   - GANGSTERS
-#  - GINGERBREAD MEN  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - GINGERBREAD MEN  # Reserve edit: Christmas on Reserve
   - GODS
   - GRIFFONS
   - HERETICS # Goobstation
   - HORRORTERRORS
   - INSECTS
-#  - KRAMPUS  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+  - KRAMPUS  # Reserve edit: Christmas on Reserve
   - LIGHTS
   - MAINTS SLASHERS
   - MEGAFAUNA
