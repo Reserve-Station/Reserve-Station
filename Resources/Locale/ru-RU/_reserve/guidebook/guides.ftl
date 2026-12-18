@@ -74,3 +74,5 @@ guide-entry-cybernetics = Кибернетика и аугментации
 guide-entry-bots = Боты и дроны
 guide-entry-mechs = Мехи
 guide-entry-ipc-repair = Ремонт КПБ
+
+guide-entry-image-example = Пример гайдбука (PNG/GIF)
