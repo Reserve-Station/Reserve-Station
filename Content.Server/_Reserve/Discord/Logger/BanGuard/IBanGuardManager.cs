@@ -1,4 +1,6 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Database;
 using Content.Shared.Database;
