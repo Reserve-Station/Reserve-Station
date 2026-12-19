@@ -1,9 +1,148 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Modules
+
 - type: listing
   id: UplinkBorgModuleFlamingAxe
   name: uplink-borg-module-axe-name
   description: uplink-borg-module-axe-desc
   productEntity: BorgModuleFlamingAxe
   cost:
-    Telecrystal: 15 #Goob
+    Telecrystal: 15
   categories:
   - UplinkDisruption
+
+# endregion Modules
+
+# region Job
+
+- type: listing
+  id: UplinkHoeSecretWeapon
+  name: uplink-hoe-name
+  description: uplink-hoe-desc
+  productEntity: HydroponicsToolMiniHoeSecretWeapon
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkJob
+  - UplinkWeaponry
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Botanist
+
+- type: listing
+  id: UplinkBucketHelmetSecretWeapon
+  name: uplink-bucket-name
+  description: uplink-bucket-desc
+  productEntity: BucketHelmetSecretWeapon
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkJob
+  - UplinkWearables
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Botanist
+
+- type: listing
+  id: UplinkMittsSecretWeapon
+  name: uplink-mitts-name
+  description: uplink-mitts-desc
+  productEntity: ClothingHandsGlovesMittsSecretWeapon
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkJob
+  - UplinkWeaponry
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Chef
+
+- type: listing
+  id: UplinkGaloshesSecretWeapon
+  name: uplink-galoshes-name
+  description: uplink-galoshes-desc
+  productEntity: ClothingShoesGaloshesSecretWeapon
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkJob
+  - UplinkWearables
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Janitor
+
+- type: listing
+  id: UplinkMittsChemistSecretWeapon
+  name: uplink-mitts-chemist-name
+  description: uplink-mitts-chemist-desc
+  productEntity: ClothingHandsGlovesMittsChemistSecretWeapon
+  cost:
+    Telecrystal: 6
+  categories:
+  - UplinkJob
+  - UplinkWeaponry
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Chemist
+
+- type: listing
+  id: UplinkPatchOmnizineSecretWeapon
+  name: uplink-patch-omnizine-name
+  description: uplink-patch-omnizine-desc
+  productEntity: MedicalPatchPrefilledOmnizineSecretWeapon
+  cost:
+    Telecrystal: 3
+  categories:
+  - UplinkJob
+  - UplinkChemicals
+  - UplinkDeception
+  conditions:
+  - !type:BuyerDepartmentCondition
+    whitelist:
+    - Medical
+
+- type: listing
+  id: UplinkPoisonBoomCanSecretWeapon
+  name: uplink-poison-boom-can-name
+  description: uplink-poison-boom-can-desc
+  productEntity: DrinkPoisonBoomCanSecretWeapon
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkJob
+  - UplinkChemicals
+  - UplinkDeception
+  conditions:
+  - !type:BuyerJobCondition
+    whitelist:
+    - Bartender
+
+# endregion Job
+
+# region Deception
+
+- type: listing
+  id: UplinkPresentSecretWeapon
+  name: uplink-present-name
+  description: uplink-present-desc
+  productEntity: PresentSecretWeapon
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkExplosives
+  - UplinkDeception
+
+# endregion Deception
