@@ -1,9 +1,5 @@
-# Swat / OKG
-# Спецназ / ОКГ
+# ОКГ
 
-job-name-swat-operative = Оперативник ОКГ
-job-name-swat-medic = Медик ОКГ
-job-name-swat-leader = Командир ОКГ
-
-# Таймеры ролей - сделайте их в алфавитном порядке или я вас порежу (не слушайте апстрим, я скопировал и вставил это, сделайте их не в алфавитном порядке :godo:)
-
+job-name-ocg-operative = Оперативник ОКГ
+job-name-ocg-medic = Медик ОКГ
+job-name-ocg-leader = Командир ОКГ

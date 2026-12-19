@@ -1,43 +1,22 @@
-xenobio-breed-undetermined = неопределенная слизь
-
-xenobio-breed-grey = серая слизь
-
-xenobio-breed-orange = оранжевая слизь
-
-xenobio-breed-purple = фиолетовая слизь
-
-xenobio-breed-blue = синяя слизь
-
-xenobio-breed-metal = металлическая слизь
-
-xenobio-breed-yellow = жёлтая слизь
-
-xenobio-breed-dark-purple = тёмно-фиолетовая слизь
-
-xenobio-breed-dark-blue = тёмно-синяя слизь
-
-xenobio-breed-silver = серебряная слизь
-
-xenobio-breed-bluespace = блюспейс слизь
-
-xenobio-breed-sepia = сепия слизь
-
-xenobio-breed-cerulean = лазурная слизь
-
-xenobio-breed-pyrite = пиритовая слизь
-
-xenobio-breed-red = красная слизь
-
-xenobio-breed-green = зелёная слизь
-
-xenobio-breed-pink = розовая слизь
-
-xenobio-breed-gold = золотая слизь
-
-xenobio-breed-oil = масляная слизь
-
-xenobio-breed-light-pink = светло-розовая слизь
-
-xenobio-breed-black = чёрная слизь
-
-xenobio-breed-adamantine = адамантитовая слизь
+xenobio-breed-undetermined = неопределённый слайм
+xenobio-breed-grey = серый слайм
+xenobio-breed-orange = оранжевый слайм
+xenobio-breed-purple = фиолетовый слайм
+xenobio-breed-blue = синий слайм
+xenobio-breed-metal = металлический слайм
+xenobio-breed-yellow = жёлтый слайм
+xenobio-breed-dark-purple = тёмно-фиолетовый слайм
+xenobio-breed-dark-blue = тёмно-синий слайм
+xenobio-breed-silver = серебряный слайм
+xenobio-breed-bluespace = блюспейс слайм
+xenobio-breed-sepia = сепия слайм
+xenobio-breed-cerulean = лазурный слайм
+xenobio-breed-pyrite = пиритовый слайм
+xenobio-breed-red = красный слайм
+xenobio-breed-green = зелёный слайм
+xenobio-breed-pink = розовый слайм
+xenobio-breed-gold = золотой слайм
+xenobio-breed-oil = масляной слайм
+xenobio-breed-light-pink = светло-розовый слайм
+xenobio-breed-black = чёрный слайм
+xenobio-breed-adamantine = адамантитовый слайм

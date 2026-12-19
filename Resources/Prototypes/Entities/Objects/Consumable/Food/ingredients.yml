@@ -961,6 +961,12 @@
   - type: Tag
     tags:
     - Trash
+  # Reserve edit start: Orchid's Garden - Overcooking
+  - type: Construction
+    graph: FoodBurnt
+    node: burnt
+    deconstructionTarget: null
+  # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: entity
   name: cocoa beans

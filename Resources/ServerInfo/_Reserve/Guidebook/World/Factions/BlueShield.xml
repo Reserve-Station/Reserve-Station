@@ -1,0 +1,23 @@
+<Document>
+  # Синий Щит
+  [color=#004787][bold]Синий Щит[/bold][/color] — это элитная охранная структура [color=#29722e][bold][textlink="ЦентКом" link="CentralCommand"][/bold][/color], которая специализируется на обеспечении безопасности и защите состава командования отдельных станций.
+
+  ## Офицер Синего Щита
+  На станциях Синий Щит представлен [bold]Офицером Синего Щита[/bold] — телохранителем, подчиняющимся напрямую ЦентКому, а не службе безопасности станции. Его главная задача — сохранить жизнь командованию, даже ценой собственной.
+
+  Своё название структура получила от знаменитого [bold]великого щита[/bold], которым её офицеры принимают на себя пули, предназначенные для высокопоставленных лиц.
+
+  ## Снаряжение
+  <Box>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitBlueshieldOfficer" Caption="Комбинезон"/>
+    <GuideEntityEmbed Entity="ClothingBlueshieldArmourVest" Caption="Бронежилет"/>
+    <GuideEntityEmbed Entity="ClothingHeadHatBeretBlueshield" Caption="Берет"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitBlueshieldLight" Caption="Скафандр «Преторианец»"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="BlueShieldShield" Caption="Великий щит"/>
+    <GuideEntityEmbed Entity="BlueshieldMace" Caption="DT-3 «Зверство»"/>
+    <GuideEntityEmbed Entity="WeaponEnergyRevolver" Caption="ЭГ-4"/>
+    <GuideEntityEmbed Entity="WeaponLeverChester" Caption="Честер"/>
+  </Box>
+</Document>

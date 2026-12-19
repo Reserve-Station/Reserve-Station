@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -19,10 +19,10 @@ ent-PlushieAwareFoxyLarge = гигантский { ent-PlushieAwareFoxy }
     .suffix = { ent-PlushieAwareFoxy.suffix }, Технические туннели
 
 ent-PlushieCeteraiOrchiDea = плюшевая Орхи
-    .desc = Великая мать Сада Орхидей. От нее пахнет освежающим коктейлем...
+    .desc = Сердце Сада Орхидей. От неё пахнет освежающим коктейлем...
     .suffix = Ситэрай, Звёздная Орхидея, Ботаник, Резерв, Игрушка
 ent-PlushieCeteraiOrchiDeaMime = { ent-PlushieCeteraiOrchiDea }
-    .desc = Приёмная мамочка Резерва. От нее пахнет освежающим коктейлем...
+    .desc = Приёмная мамочка Резерва. От неё пахнет освежающим коктейлем...
     .suffix = Ситэрай, Звёздная Орхидея, Мим, Резерв, Игрушка
 
 ent-PlushieDotusaruTaipan = плюшевый Проводник Тайпана

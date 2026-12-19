@@ -505,6 +505,8 @@
         path: /Audio/Weapons/ebladehum.ogg
     - type: ItemToggleSize
       activatedSize: Huge
+      activatedShape: # Reserve edit
+      - 0,0,2,2
     - type: ComponentToggler
       components:
       - type: DisarmMalus
@@ -636,6 +638,8 @@
         malus: 1 # Goob edit
     - type: ItemToggleSize
       activatedSize: Huge
+      activatedShape: # Reserve edit
+      - 0,0,2,2
     - type: Sprite
       sprite: Objects/Weapons/Melee/teleriot_shield.rsi
       layers:

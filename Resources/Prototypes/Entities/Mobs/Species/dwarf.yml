@@ -50,12 +50,12 @@
       Male: UnisexDwarf
       Female: FemaleDwarf
       Unsexed: UnisexDwarf
-#  - type: ReplacementAccent Reserve edit
-#    accent: dwarf
+  - type: ReplacementAccent
+    accent: dwarf
   - type: ZombieAccentOverride #Goob
     accent: zombieDwarf #Goob
   - type: Speech
-    # speechSounds: Bass Reserve edit
+    speechSounds: Bass
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - TauCetiBasic

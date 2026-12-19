@@ -20,7 +20,7 @@ using Robust.Shared.Utility;
 using Content.Goobstation.Common.Examine; // Goobstation Change
 using Content.Shared.Damage;
 using Content.Shared.Examine;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Verbs;
 // using Robust.Shared.Utility; // Reserve edit: Fix warnings
@@ -69,7 +69,10 @@ public sealed class PartStatusSystem : EntitySystem
 
     private void OnGetPartStatus(GetPartStatusEvent message, EntitySessionEventArgs args)
     {
-        var entity = GetEntity(message.Uid);
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } entity || message.Uid != GetNetEntity(entity))
+            return;
+        // Reserve edit end
 
         if (_mobStateSystem.IsIncapacitated(entity) ||
             !TryComp<ActorComponent>(entity, out var actor) ||

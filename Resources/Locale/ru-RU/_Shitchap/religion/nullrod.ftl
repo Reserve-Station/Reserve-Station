@@ -8,9 +8,9 @@ nullrod-atheistfedora-untrained-usage-popup = Острые, как бритва,
 nullrod-pistol-untrained-usage-popup = Серебряная рукоять болезненно нагревается в ваших руках.
 nullrod-honkmother-untrained-usage-popup = Ты думаешь, что ты смешной, да?
 nullrod-uristhand-untrained-usage-popup = Проникновение на охраняемую территорию.
-nullrod-chainsaw-untrained-usage-popup = Ах, и посмотрите, кто у нас здесь — чертов язычник!
+nullrod-chainsaw-untrained-usage-popup = Ах, и посмотрите, кто у нас здесь — чёртов язычник!
 alternate-pray-prompt = Молиться { $item }
-alternate-pray-start = { $user } начинает нашептывать в { $item }...
+alternate-pray-start = { $user } начинает нашёптывать в { $item }...
 nullrod-spelldenial-popup = СИЛА БОЖЬЯ ПЕРЕПОЛНЯЕТ ВАС!
 
 nullrod-bulwark-untrained-usage-popup = Вы не в силах нести тяжесть собственных грехов, не говоря уже об этом куске металла.

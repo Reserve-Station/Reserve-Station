@@ -26,6 +26,7 @@ entities:
   - uid: 16
     components:
     - type: MetaData
+      name: Разрушенный грузовой отсек  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

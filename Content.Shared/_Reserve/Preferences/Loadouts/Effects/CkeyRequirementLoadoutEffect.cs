@@ -1,6 +1,9 @@
+// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Reserve.Maecenas;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
 
@@ -21,17 +24,10 @@ public sealed partial class CkeyRequirementLoadoutEffect : LoadoutEffect
         if (session == null)
             return false;
 
-        var name = session.Name.ToLower();
-        if (name.StartsWith("localhost@"))
-            name = name[10..];
+        if (!MaecenasPersonal.MatchesCkey(Ckey, session.Name))
+            return false;
 
-        foreach (var testCkey in Ckey)
-            if (testCkey.ToLower() == name)
-            {
-                reason = null;
-                return true;
-            }
-
-        return false;
+        reason = null;
+        return true;
     }
 }

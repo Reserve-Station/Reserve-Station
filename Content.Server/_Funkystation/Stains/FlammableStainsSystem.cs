@@ -17,7 +17,7 @@ using Content.Shared.Stains;
 using Content.Shared.Stains.Components;
 using Content.Shared.Temperature;
 using Content.Shared.Weapons.Melee.Events;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 

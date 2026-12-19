@@ -28,6 +28,7 @@ using Robust.Shared.Network;
 using Content.Shared.Roles;
 using Content.Server.Roles;
 using Content.Shared.Roles.Components; //Goobstation
+using Content.Server._Reserve.ServerCurrency; // Reserve edit: Reserve Red - AdminGuard
 
 namespace Content.Server.Objectives;
 
@@ -41,7 +42,8 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly EmergencyShuttleSystem _emergencyShuttle = default!;
     [Dependency] private readonly SharedJobSystem _job = default!;
-    [Dependency] private readonly ICommonCurrencyManager _currencyMan = default!;
+    // [Dependency] private readonly ICommonCurrencyManager _currencyMan = default!; // Reserve edit: Reserve Red - AdminGuard
+    [Dependency] private readonly RoundCoinsSystem _roundCoins = default!; // Reserve edit: Reserve Red - AdminGuard
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
     [Dependency] private readonly SharedRoleSystem _roles = default!;
@@ -295,7 +297,7 @@ public sealed class ObjectivesSystem : SharedObjectivesSystem
         }
 
         foreach (var (key, currency) in currencyStorage)
-            _currencyMan.AddCurrency(key, (int)Math.Round( currency * _goobcoinsServerMultiplier));
+            _roundCoins.AddObjectiveReward(key, (int) Math.Round(currency * _goobcoinsServerMultiplier)); // Reserve edit: Reserve Red - AdminGuard (paid to LenaApi or the local balance, and logged)
     }
 
     public EntityUid? GetRandomObjective(EntityUid mindId, MindComponent mind, ProtoId<WeightedRandomPrototype> objectiveGroupProto, float maxDifficulty)

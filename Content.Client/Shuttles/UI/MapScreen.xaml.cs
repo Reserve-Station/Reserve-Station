@@ -316,7 +316,7 @@ public sealed partial class MapScreen : BoxContainer
 
                 var gridObj = new GridMapObject()
                 {
-                    Name = _entManager.GetComponent<MetaDataComponent>(grid.Owner).EntityName,
+                    Name = _shuttles.GetIFFLabel(grid.Owner, self: true) ?? string.Empty, // Reserve edit: Ghost warp menu
                     Entity = grid.Owner,
                     HideButton = iffComp != null && (iffComp.Flags & IFFFlags.HideLabel) != 0x0,
                 };

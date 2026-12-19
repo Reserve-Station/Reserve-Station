@@ -22,7 +22,7 @@
     prototype: Rodentia
   - type: Speech
     speechVerb: Rodentia
-    # speechSounds: Squeak Reserve edit
+    speechSounds: Squeak
     allowedEmotes: ['Squeak', 'Snort', 'Squee', 'Stomp'] # Goob
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:

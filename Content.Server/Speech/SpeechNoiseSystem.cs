@@ -1,38 +1,39 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Speech;
 using Robust.Shared.Audio;
+using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.Speech;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared._White.Bark.Components; // Reserve
+using Robust.Shared.Timing;
 
 // Goob Station
-//using Content.Goobstation.Common.Barks; // Reserve
+using Content.Goobstation.Common.Barks;
+using Content.Goobstation.Common.CCVar;
 using Robust.Shared.Configuration;
-using Robust.Shared.Timing;
 
 
 namespace Content.Server.Speech
 {
     public sealed class SpeechSoundSystem : EntitySystem
     {
-        // [Dependency] private readonly IConfigurationManager _cfg = default!; // Goob // Reserve edit: Fix warnings
+        [Dependency] private readonly IConfigurationManager _cfg = default!; // Goob
         [Dependency] private readonly IGameTiming _gameTiming = default!;
         [Dependency] private readonly IPrototypeManager _protoManager = default!;
         [Dependency] private readonly IRobustRandom _random = default!;
         [Dependency] private readonly SharedAudioSystem _audio = default!;
 
-        // private bool _barksEnabled; // Goob // Commented - Reserve - use the other barks
+        private bool _barksEnabled; // Goob
 
         public override void Initialize()
         {
             base.Initialize();
 
             SubscribeLocalEvent<SpeechComponent, EntitySpokeEvent>(OnEntitySpoke);
-            // Subs.CVar(_cfg, GoobCVars.BarksEnabled, x => _barksEnabled = x, true); // Goob // Commented - Reserve - use the other barks
+            Subs.CVar(_cfg, GoobCVars.BarksEnabled, x => _barksEnabled = x, true); // Goob
         }
 
         public SoundSpecifier? GetSpeechSound(Entity<SpeechComponent> ent, string message)
@@ -86,15 +87,8 @@ namespace Content.Server.Speech
 
         private void OnEntitySpoke(EntityUid uid, SpeechComponent component, EntitySpokeEvent args)
         {
-            if (component.SpeechSounds == null || !args.Language.SpeechOverride.RequireSpeech) // No noises for non-speech languages.
-                return;
-
-            // Reserve edit start
-            if (HasComp<BarkComponent>(uid))
-                return;
-            // Reserve edit end
-            // Goob station - Barks // Commented - Reserve
-            /*if (component.SpeechSounds == null
+            // Goob station - Barks
+            if (component.SpeechSounds == null
                 || !args.Language.SpeechOverride.RequireSpeech)
                 return;
 
@@ -107,7 +101,7 @@ namespace Content.Server.Speech
                 if (HasComp<SpeechSynthesisComponent>(ev.Ent ?? uid) && !soundEv.Handled)
                     return;
             }
-            // END*/
+            // END
 
             var currentTime = _gameTiming.CurTime;
             var cooldown = TimeSpan.FromSeconds(component.SoundCooldownTime);

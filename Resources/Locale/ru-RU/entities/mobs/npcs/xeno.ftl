@@ -1,19 +1,27 @@
 ent-MobXeno = ксено-бурильщик
     .desc = Обычно они приходят ночью. Обычно.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoPraetorian = ксено-преторианец
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoDrone = ксено-дрон
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoQueen = ксено-королева
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoRavager = ксено-разрушитель
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoRunner = ксено-бегун
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoRouny = ксено-руни
     .desc = { ent-MobXenoRunner.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobXenoSpitter = ксено-плевальщик
     .desc = { ent-MobXeno.desc }
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 
 ent-MobPurpleSnake = космическая гадюка
     .desc = Грозная пурпурная змея с Kepler-283c.

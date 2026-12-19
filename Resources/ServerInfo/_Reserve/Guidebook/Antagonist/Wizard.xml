@@ -47,4 +47,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   ## Заклинания мага
   - [textlink="Заклинания" link="WizardSpells"]
 
+  ## Леденцы
+  Угостите экипаж - или съешьте сами, если не жалко:
+  - [bold]Волшебный леденец[/bold]: концентрация [color=yellow]благословения бахуса[/color]. Очень сильно пьянит, а большинство рас ещё и травит.
+  - [bold]Радужный леденец[/bold]: концентрация [color=lightgreen]ТГК[/color]. Переливается и светится.
+  - [bold]Загадочные леденцы[/bold]: три разных - для лечения, случайный и [color=red]с плохим предчувствием[/color]. Внутри последних двух может оказаться что угодно, от лекарства до цианида.
+  <Box>
+    <GuideEntityEmbed Entity="FoodSnackLollypopWizard"/>
+    <GuideEntityEmbed Entity="FoodSnackLollypopRainbowWizard"/>
+    <GuideEntityEmbed Entity="FoodSnackLollypopWrappedMystery"/>
+  </Box>
+
 </Document>

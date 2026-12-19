@@ -1,4 +1,4 @@
-ent-RandomChemistryBottleMedicalSpawner = спавнер случайной бутылочки
+ent-RandomChemistryBottleMedicalSpawner = спавнер - случайная бутылочка
     .desc = { ent-MarkerBase.desc }
 ent-RandomChemistryBottleMedicalTier1Spawner = { ent-RandomChemistryBottleMedicalSpawner }
     .desc = { ent-MarkerBase.desc }

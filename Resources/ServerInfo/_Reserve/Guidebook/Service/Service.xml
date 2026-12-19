@@ -18,14 +18,14 @@
     <GuideEntityEmbed Entity="ToyFigurineMime" Caption="Мим"/>
     <GuideEntityEmbed Entity="ToyFigurineMusician" Caption="Музыкант"/>
     <GuideEntityEmbed Entity="ToyFigurineBoxer" Caption="Боксёр"/>
-    <GuideEntityEmbed Entity="ToyFigurineLawyer" Caption="Зоотехник"/>
+    <GuideEntityEmbed Entity="PlushieLizardJobZookeeper" Caption="Зоотехник"/>
   </Box>
   <Box>
     <GuideEntityEmbed Entity="ToyFigurineLawyer" Caption="Адвокат"/>
     <GuideEntityEmbed Entity="ToyFigurineLibrarian" Caption="Библиотекарь"/>
-    <GuideEntityEmbed Entity="ToyFigurineLawyer" Caption="Репортёр"/>
+    <GuideEntityEmbed Entity="PlushieLizardJobReporter" Caption="Репортёр"/>
     <GuideEntityEmbed Entity="ToyFigurinePassenger" Caption="Ассистент"/>
-    <GuideEntityEmbed Entity="ToyFigurineLawyer" Caption="Радиоведущий"/>
+    <GuideEntityEmbed Entity="ClothingHeadsetAltRadioHost" Caption="Радиоведущий"/>
   </Box>
 
 ## Работаем вместе

@@ -1,0 +1,206 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Syndicate mobs
+
+# NPC and ghost role versions of syndicate mobs that upstream only has one of.
+# NPC versions have a small chance to be a ghost role, ghost role versions always are.
+
+
+
+
+
+# region PROTOTYPES
+
+
+
+
+
+# region Nukie animals
+
+- type: entity
+  parent: MobNukieMouse
+  id: MobNukieMouseHostile
+  components:
+  - type: GhostRole
+    prob: 0.05
+    rules: ghost-role-information-syndicate-mob-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: CombatMode
+
+- type: entity
+  parent: MobNukieSpider
+  id: MobNukieSpiderHostile
+  components:
+  - type: GhostRole
+    prob: 0.05
+    rules: ghost-role-information-syndicate-mob-rules
+
+- type: entity
+  parent: MobNukieCarp
+  id: MobNukieCarpHostile
+  components:
+  - type: GhostRole
+    prob: 0.05
+
+- type: entity
+  parent: MobNukieBehonker
+  id: MobNukieBehonkerHostile
+  components:
+  - type: GhostRole
+    prob: 0.05
+
+# endregion Nukie animals
+
+# region Gunbot
+
+- type: entity
+  parent: NukeBot
+  id: NukeBotGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+# endregion Gunbot
+
+# region Footsoldier
+
+# Built from the human base, since upstream's footsoldier has AI and the ghost role version waits SSD.
+- type: entity
+  parent: BaseMobHuman
+  id: MobSyndicateFootsoldierGhostRole
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: Loadout
+    prototypes:
+    - SyndicateFootsoldierGearRuin
+  - type: PartialAbsorbable
+  - type: GhostRole
+    name: ghost-role-information-syndicate-footsoldier-name
+    description: ghost-role-information-syndicate-footsoldier-description
+    rules: ghost-role-information-syndicate-mob-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+
+# endregion Footsoldier
+
+# endregion PROTOTYPES
+
+
+
+
+
+# region Spawners
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieMouse
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiemouse.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieMouseHostile
+
+- type: entity
+  parent: SpawnMobNukieMouse
+  id: SpawnMobNukieMouseGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieMouse
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieSpider
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiespider.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieSpiderHostile
+
+- type: entity
+  parent: SpawnMobNukieSpider
+  id: SpawnMobNukieSpiderGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieCarp
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Trauma/Mobs/Animals/Syndicate/nukiecarp.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieCarpHostile
+
+- type: entity
+  parent: SpawnMobNukieCarp
+  id: SpawnMobNukieCarpGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieCarp
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobNukieBehonker
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Trauma/Mobs/Monsters/Demons/syndie_behonker.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieBehonkerHostile
+
+- type: entity
+  parent: SpawnMobNukieBehonker
+  id: SpawnMobNukieBehonkerGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobNukieBehonker
+
+- type: entity
+  parent: SpawnNukeBot
+  id: SpawnNukeBotGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - NukeBotGhostRole
+
+- type: entity
+  parent: SpawnMobSyndicateFootSoldier
+  id: SpawnMobSyndicateFootsoldierGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSyndicateFootsoldierGhostRole
+
+# endregion Spawners

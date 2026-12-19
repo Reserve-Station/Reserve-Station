@@ -14,18 +14,23 @@ ent-BaseAugmentElectronics = { ent-BaseItem }
 
 ent-AugmentUtilityPanelElectronics = электроника панели утилилизации
     .desc = Электронная плата, которая программирует панель инструментов для хранения определённого типа предметов. Эта держит инструменты утилизации.
+    .suffix = { ent-BaseElectronics.suffix }
 
 ent-AugmentBotanyPanelElectronics = электроника панели ботаники
     .desc = Электронная плата, которая программирует панель инструментов для хранения определённого типа предметов. Эта держит инструменты ботаники.
+    .suffix = { ent-BaseElectronics.suffix }
 
 ent-AugmentSurgeryPanelElectronics = электроника панели хирургии
     .desc = Электронная плата, которая программирует панель инструментов для хранения определённого типа предметов. Эта держит хирургические инструменты.
+    .suffix = { ent-BaseElectronics.suffix }
 
 ent-AugmentPaperworkPanelElectronics = электроника панели документов
     .desc = Электронная плата, которая программирует панель инструментов для хранения определённого типа предметов. Эта держит документы.
+    .suffix = { ent-BaseElectronics.suffix }
 
 ent-AugmentStrengthElectronics = электроника усиления
     .desc = Электронная плата, которая контролирует имплант увеличения физической силы.
+    .suffix = { ent-BaseElectronics.suffix }
 
 ent-BaseIncompleteAugmentToolPanel = { ent-BaseItem }
     .desc = Может быть имплантирован в тело, чтобы обеспечить доступ к определённым инструментам. Этот неполный.

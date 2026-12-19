@@ -58,6 +58,7 @@
     - MedkitCombatFilled # End of first line
     - MedkitCombatFilled
     - TelescopicShield
+    - TowelColorERTLeader  # Reserve edit: Better trinket loadout
     #belt: # Goobstation prefilled
     #- Stunbaton
     #- Handcuffs
@@ -170,6 +171,7 @@
     - ChaplainUndeterminedBible # Goobstation
     - Nullrod # Goobstation
     - ExecutiveIDCard # Goobstation - Executive Access!
+    - TowelColorERTChaplain  # Reserve edit: Better trinket loadout
     belt:
     - ChaplainUndeterminedBible # Goobstation
     - Lantern
@@ -437,6 +439,7 @@
     - MagazinePistolSubMachineGunTopMounted
     - MagazinePistolSubMachineGunTopMounted
     - MagazinePistolSubMachineGunTopMounted
+    - TowelColorERTSecurity  # Reserve edit: Better trinket loadout
     #belt: # Goobstation
     #- Truncheon
     #- Handcuffs
@@ -463,6 +466,7 @@
     - ExGrenade
     - CableDetStack
     - BoxDetonator
+    - TowelColorERTSecurity  # Reserve edit: Better trinket loadout
     #belt: # Goobstation
     #- Truncheon
     #- Handcuffs
@@ -553,6 +557,7 @@
     - CartridgeAtropine
     - CartridgeAtropine
     - MedicalBeamGunBattery
+    - TowelColorERTMedical  # Reserve edit: Better trinket loadout
     #belt: # Goobstation custom belt
     #- DefibrillatorCompact
     #- MedkitCombatFilled
@@ -656,6 +661,7 @@
     - GrenadeCleanade
     - GrenadeCleanade
     - GrenadeCleanade
+    - TowelColorERTJanitor  # Reserve edit: Better trinket loadout
     belt:
     - MegaSprayBottleSpaceCleaner
     - Holoprojector

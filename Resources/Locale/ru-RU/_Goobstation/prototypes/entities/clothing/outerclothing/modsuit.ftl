@@ -16,3 +16,5 @@ ent-ClothingModsuitChestplateResearchDirector = нагрудная пласти�
     .desc = Объёмный стальной кусок, защищающий от взрывов и ударов битой.
 ent-ClothingModsuitChestplateCaptain = нагрудная пластина MOD "Магнат"
     .desc = Эта хрень сделана из БРИЛЛИАНТОВ, чувааааак, эта броня выкована из ДРАГОЦЕННОСТЕЙ.
+ent-ClothingModsuitChestplateBrigMed = нагрудная пластина MOD «Травматолог»
+    .desc = Надёжное покрытие MOD с белыми керамическими вставками для пущего стиля.

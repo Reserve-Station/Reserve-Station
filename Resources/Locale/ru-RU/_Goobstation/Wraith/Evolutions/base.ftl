@@ -10,6 +10,6 @@ wraith-absorb-tainted = Это существо заражено... странн
 wraith-absorb-rotbonus = Этот труп сгнил и вздулся. Вам это нравится.
 wraith-absorb-smoke1 = С трупа поднимается чёрный дым! Странно!
 wraith-absorb-fresh = Это тело слишком свежее. Его нужно искалечить, прежде чем поглотить.
-wraith-absorb-already = Этот труп уже поглощен!
+wraith-absorb-already = Этот труп уже поглощён!
 
 wraith-evolve-not-enough = Вам нужно как минимум {$corpseCount} трупов для эволюции!

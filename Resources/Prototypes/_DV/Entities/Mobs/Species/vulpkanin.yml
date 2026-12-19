@@ -20,7 +20,7 @@
     prototype: Vulpkanin
     requiredLegs: 2
   - type: Speech
-    # speechSounds: Vulpkanin Reserve edit
+    speechSounds: Vulpkanin
     speechVerb: Vulpkanin
     allowedEmotes: ['Squeak'] # Goob
   - type: LanguageKnowledge # Einstein Engines - Languages

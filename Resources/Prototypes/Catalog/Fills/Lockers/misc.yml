@@ -181,7 +181,7 @@
     children:
     - id: StrangePill
       prob: 0.15
-    - id: ClothingOuterArmorRU6B2Vest # Goobstation 
+    - id: ClothingOuterArmorRU6B2Vest # Goobstation
       prob: 0.04
     # Tools
     - !type:NestedSelector
@@ -208,6 +208,10 @@
     - !type:NestedSelector
       tableId: SyndieMaintLoot
       prob: 0.05
+    # Reserve edit start: Antag loadouts
+    - id: BoxStampsEvilFilled
+      prob: 0.025
+    # Reserve edit end: Antag loadouts
     # Recursive
     - id: ClosetMaintenanceFilledRandom
       prob: 0.01

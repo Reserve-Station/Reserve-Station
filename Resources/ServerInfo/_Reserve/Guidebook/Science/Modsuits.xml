@@ -1,0 +1,119 @@
+<Document>
+# Скафандры MOD
+[color=#a4885c]Скафандр MOD[/color] - это контроллер, который носят на спине вместо рюкзака. По команде он разворачивает на владельце шлем, нагрудник, перчатки и ботинки, а его возможности зависят от установленных модулей. Собирать и улучшать такие скафандры - одна из главных задач робототехника.
+<Box>
+<GuideEntityEmbed Entity="ClothingModsuitStandard"/>
+<GuideEntityEmbed Entity="ModsuitShell"/>
+<GuideEntityEmbed Entity="ModsuitCoreStandard"/>
+</Box>
+
+## Сборка
+Все детали печатаются в [textlink="робототехническом ТехФабе" link="Robotics"] после изучения технологии [color=#a4885c]Модульные технологии[/color].
+<GuideTechnologyEmbed Technology="ModsuitsTech"/>
+<Box>
+<GuideEntityEmbed Entity="ModsuitHelmet"/>
+<GuideEntityEmbed Entity="ModsuitChestplate"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitGauntlets"/>
+<GuideEntityEmbed Entity="ModsuitBoots"/>
+</Box>
+
+Заранее вставьте в ядро заряженную батарею, а затем:
+1. Вставьте [bold]ядро[/bold] в [bold]корпус скафандра MOD[/bold] и закрепите его отвёрткой.
+2. Установите по порядку [bold]шлем[/bold], [bold]нагрудную пластину[/bold], [bold]перчатки[/bold] и [bold]ботинки[/bold].
+3. Затяните корпус гаечным ключом, затем отвёрткой.
+4. Установите [bold]покрытие[/bold] - от него зависит, какой скафандр получится - и затяните его гаечным ключом.
+
+Если забыли, какой шаг следующий, [color=#a4885c]осмотрите[/color] корпус.
+
+## Покрытия
+[color=#a4885c]Стандартное покрытие[/color] подойдёт любому сотруднику. Покрытия отделов открываются отдельными технологиями и считаются контрабандой для посторонних, поэтому делайте их для тех, кому они положены.
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingExternal"/>
+<GuideEntityEmbed Entity="ModsuitPlatingEngineer"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingAtmostech"/>
+<GuideEntityEmbed Entity="ModsuitPlatingParamedic"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingMining"/>
+<GuideEntityEmbed Entity="ModsuitPlatingSecurity"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingBrigMed"/>
+</Box>
+
+Покрытия для командования напечатать нельзя: они лежат в шкафчиках своих владельцев. Капитан, научный руководитель, глава службы безопасности, квартирмейстер и офицер Синего Щита могут принести вам своё покрытие, чтобы вы собрали им личный скафандр.
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingCaptain"/>
+<GuideEntityEmbed Entity="ModsuitPlatingRD"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingHeadOfSecurity"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitPlatingLoader"/>
+<GuideEntityEmbed Entity="ModsuitPlatingPraetorian"/>
+</Box>
+
+## Ядра
+Ядро питает скафандр. Чтобы его заменить, снимите скафандр или деактивируйте его и откройте панель обслуживания отвёрткой.
+- [bold]Стандартное ядро[/bold] работает от обычной батареи. Чем она ёмче, тем дольше работает скафандр.
+- [bold]Плазменное ядро[/bold] запаса держит меньше, зато заправляется листами плазмы: просто кликните ими по скафандру.
+- [bold]Ядро-микрореактор[/bold] медленно заряжается само. Открывается технологией [color=#a4885c]Оптимизированный микрогальванизм[/color].
+<Box>
+<GuideEntityEmbed Entity="ModsuitCoreStandard"/>
+<GuideEntityEmbed Entity="ModsuitCorePlasma"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitCoreStandardMicroreactor"/>
+</Box>
+Отдел снабжения может заказать ящик с тремя стандартными ядрами.
+
+## Как пользоваться
+1. Наденьте контроллер на спину.
+2. Разверните все части. Надетые вещи (шлем, перчатки, обувь, верхняя одежда) уберутся внутрь частей и вернутся на место, когда вы их свернёте.
+3. Закройте панель обслуживания и активируйте скафандр: части по очереди загерметизируются.
+
+Всем этим можно управлять через [color=#a4885c]Интерфейс MOD[/color]: там видны заряд, части и модули.
+- [color=#a4885c]Защита от космоса работает только у активного скафандра.[/color] Просто развернуть части недостаточно!
+- Активный скафандр постоянно тратит заряд, а включённые модули увеличивают расход.
+- Если заряд закончится, модули отключатся, а вы станете заметно медленнее.
+- Снять активный скафандр нельзя - сначала деактивируйте его.
+- Другой человек может включить или выключить скафандр на вас за пару секунд. Это поможет спасти раненого.
+
+## Модули
+Чтобы установить модуль, деактивируйте скафандр, откройте панель обслуживания отвёрткой и кликните модулем по скафандру. Извлечь его можно через Интерфейс MOD.
+
+У каждого модуля есть [bold]сложность[/bold], а у скафандра - предел. У большинства скафандров он равен 15, у шахтёрского - 13, у погрузочного - 10, у скафандров капитана и научного руководителя - 20. Два одинаковых модуля поставить нельзя.
+
+Модули бывают [bold]пассивными[/bold] (работают сами), [bold]используемыми[/bold] (срабатывают по нажатию), [bold]переключаемыми[/bold] и [bold]активными[/bold] (одновременно может работать только один активный).
+
+[color=#a4885c]Начните с модуля хранилища:[/color] скафандр занимает место рюкзака, а без хранилища в него ничего не положить. Хранилище может быть только одно.
+<Box>
+<GuideEntityEmbed Entity="ModsuitModuleStorageCompact"/>
+<GuideEntityEmbed Entity="ModsuitModuleStorageLarge"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ModsuitModuleStorageBluespace"/>
+</Box>
+
+Что ещё можно предложить отделам:
+- [bold]Всем[/bold]: фонарик, защита при сварке, GPS, терморегулятор, зарядка от ходьбы, диагностический визор и сканер реагентов.
+- [bold]Инженерам[/bold]: магнитная стабилизация, т-лучевой сканер, трос, распылитель воды, а позже реактивный ранец и защита от радиации.
+- [bold]Медикам[/bold]: медицинский визор, анализатор здоровья, инъектор, дефибриллятор, быстрая переноска и транспортировка пациентов.
+- [bold]Службе безопасности[/bold]: визор охраны, кобура, мегафон, перцовые наплечники и помощь при задержании.
+- [bold]Снабжению[/bold]: бур, сумка для руды, гидравлический захват и маркерные маяки.
+- [bold]Сервису[/bold]: распылитель чистящего средства, раздатчики бургеров и бумаги, штамп, удочка и, конечно, гудок.
+<GuideTechnologyEmbed Technology="ModsuitEquipmentTech"/>
+<GuideTechnologyEmbed Technology="ModsuitEngineeringTech"/>
+<GuideTechnologyEmbed Technology="ModsuitAdvancedEngineeringTech"/>
+<GuideTechnologyEmbed Technology="ModsuitMedicalTech"/>
+<GuideTechnologyEmbed Technology="ModsuitSecurityTech"/>
+<GuideTechnologyEmbed Technology="ModsuitSupplyTech"/>
+<GuideTechnologyEmbed Technology="ModsuitServiceTech"/>
+<GuideTechnologyEmbed Technology="BluespaceStorage"/>
+<GuideTechnologyEmbed Technology="OptimizedMicrogalvanism"/>
+</Document>

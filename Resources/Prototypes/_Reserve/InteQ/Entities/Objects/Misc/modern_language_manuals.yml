@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseItem
+  id: ManualOldFastCodes
+  name: old fast code manual
+  description: Manual that teaches you the old fast code language.
+  suffix: 2 uses
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Misc/books.rsi
+    layers:
+    - state: inteq
+  - type: InteQLanguageManual
+    remainingUses: 2
+  - type: ScannableForPoints # Goob
+    points: 1

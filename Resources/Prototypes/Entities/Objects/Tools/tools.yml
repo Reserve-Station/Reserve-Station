@@ -600,9 +600,16 @@
     wideAnimationRotation: 45
     damage:
       types:
-        Blunt: 14
+        Blunt: 12 # Reserve edit
     soundHit:
       collection: MetalThud
+  # Reserve start
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Blunt: 8
+  # Reserve end
   - type: Item
     size: Normal
     sprite: Objects/Tools/shovel.rsi

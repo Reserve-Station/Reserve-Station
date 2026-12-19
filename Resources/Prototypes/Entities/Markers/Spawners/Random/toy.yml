@@ -147,12 +147,10 @@
     # Reserve edit end: Reserve Plushies
     - id: PlushieSanabi  # Reserve edit: Reserve Plushies
     - id: PlushieSynth  # Reserve edit: Upstream 20261020
-    # Reserve edit start: Halloween on Reserve
-    - !type:GroupSelector
-      children:
-      - id: PlushiePumpkin
-      - id: PlushieGhostBurger
-    # Reserve edit end: Halloween on Reserve
+    - !type:NestedSelector
+      tableId: AllHalloweenPlushiesTable  # Reserve edit: Halloween on Reserve
+    - !type:NestedSelector
+      tableId: AllFestivePlushiesTable  # Reserve edit: Christmas on Reserve
 
 # Weh!
 - type: entityTable
@@ -165,6 +163,8 @@
       weight: 1
     - id: PlushieLizardInversed
       weight: 0.1 # 1 in >100
+    - id: PlushieRainbowLizard  # Reserve edit: Christmas on Reserve
+      weight: 0.05  # Reserve edit: Christmas on Reserve
     - !type:GroupSelector # Lizard gets a job table
       children:
       - id: PlushieLizardJobAtmospherictechnician
@@ -313,6 +313,7 @@
     - id: ToyOdysseus
     - id: ToyPhazon
     - id: ToyReticence
+    - id: ToyHonk  # Reserve edit: Christmas on Reserve
 
 # Items that are used to "attack" people. Legitimate combat use for these is limited
 - type: entityTable # size 2x4  # price 100
@@ -394,6 +395,7 @@
       - id: DiceBag
       - id: MagicDiceBag
         weight: 0.5
+      - id: BoxD6Dice  # Reserve edit: Christmas on Reserve
     - id: SpectralLocator
     - id: BarberScissors
     - id: SprayFlowerPin

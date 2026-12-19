@@ -83,6 +83,34 @@
     - id: BookSpaceEncyclopedia
     - id: BookSpaceLaw
     - id: BookTheBookOfControl
+    # Reserve edit start: Better trinket loadout
+    - id: BookAILawCompendium
+    - id: BookJobCommand
+    - id: BookJobSOP
+    - id: BookJobService
+    - id: BookJobPainting
+    - id: BookJobWriting
+    - id: BookJobRadio
+    - id: BookJobMartialArts
+    - id: BookJobSpecies
+    - id: BookJobCargo
+    - id: BookJobAtmospherics
+    - id: BookJobSupermatter
+    - id: BookJobRobotics
+    - id: BookJobSurgery
+    - id: BookJobVirology
+    - id: BookJobForensics
+    - id: BookJobLegal
+    - id: BookJobChaplain
+    - id: BookJobEntertainment
+    - id: BookJobMassMedia
+    - id: BookJobFitnessAndSports
+    - id: BookJobZookeeping
+    - id: BookJobGames
+    - id: BookJobPassenger
+    - id: BookJobPsychologist
+    - id: BookJobStationAI
+    # Reserve edit end: Better trinket loadout
 
 - type: entityTable
   id: RandomBookTable

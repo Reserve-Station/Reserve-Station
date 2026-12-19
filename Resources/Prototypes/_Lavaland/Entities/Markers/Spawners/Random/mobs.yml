@@ -11,6 +11,8 @@
         weight: 99
       - id: MobLavalandGoliathAncient
         weight: 1
+    - id: MobChamelespider  # Reserve edit: Arachnageddon
+      weight: 0.2
 
 - type: entityTable
   id: LavalandLightMobs

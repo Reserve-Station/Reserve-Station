@@ -7,6 +7,7 @@ maecenas-tier-3 = Меценат III
 maecenas-tier-4 = Меценат IV
 maecenas-tier-5 = Меценат V
 maecenas-tier-x = Меценат X
+maecenas-tier-coins = Меценат РК
 
 maecenas-tier-prime = Первый Меценат
 maecenas-tier-pride = Гордость Резерва
@@ -16,6 +17,8 @@ maecenas-tier-staff = Волонтёр
 
 maecenas-tier-event-winner = Победитель событий
 maecenas-tier-event-halloween-2026 = Победитель Хэллоуина 2026
+maecenas-tier-event-christmas-2026 = Победитель Зимы Резерва 2026
+maecenas-tier-event-easter-2027 = Победитель Майских 2027
 
 goob-ui-ooc-icon = OOC Иконка
 goob-ui-ooc-icon-description = Выберите иконку, отображаемую рядом с вашим именем в OOC чате.

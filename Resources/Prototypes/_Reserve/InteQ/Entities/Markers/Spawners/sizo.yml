@@ -1,0 +1,63 @@
+- type: entity
+  parent: BaseStructure
+  abstract: true
+  id: SpawnPointInteQSizoBase
+  name: InteQ sleeper
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/cryostasis_sleeper.rsi
+    state: sleeper_1
+  - type: GhostRole
+    raffle:
+      settings: default
+    mindRoles: [ MindRoleGhostRoleInteQAntagonist ]
+    allowMovement: true
+    allowSpeech: true
+    rules: ghost-role-information-inteq-sizo-rules
+    job: InteQVanguard
+
+- type: entity
+  parent: SpawnPointInteQSizoBase
+  id: SpawnPointInteQVanguardLeaderSizo37
+  suffix: Sizo-73, Leader, Ghost Role
+  components:
+  - type: GhostRole
+    name: ghost-role-information-inteq-vanguard-leader
+    description: ghost-role-information-inteq-sizo-leader-description
+    job: InteQVanguardLeader
+  - type: GhostRoleMobSpawner
+    prototype: MobHumanInteQSizoLeader
+
+- type: entity
+  parent: SpawnPointInteQSizoBase
+  id: SpawnPointInteQVanguardSoldierSizo37
+  suffix: Sizo-73, Soldier, Ghost Role
+  components:
+  - type: GhostRole
+    name: ghost-role-information-inteq-vanguard-soldier
+    description: ghost-role-information-inteq-sizo-description
+  - type: GhostRoleMobSpawner
+    prototype: MobHumanInteQSizoSoldier
+
+- type: entity
+  parent: SpawnPointInteQSizoBase
+  id: SpawnPointInteQVanguardMedicSizo37
+  suffix: Sizo-73, Medic, Ghost Role
+  components:
+  - type: GhostRole
+    name: ghost-role-information-inteq-vanguard-medic
+    description: ghost-role-information-inteq-sizo-description
+  - type: GhostRoleMobSpawner
+    prototype: MobHumanInteQSizoMedic
+
+- type: entity
+  parent: SpawnPointInteQSizoBase
+  id: SpawnPointInteQVanguardOperativeSizo37
+  suffix: Sizo-73, Operative, Ghost Role
+  components:
+  - type: GhostRole
+    name: ghost-role-information-inteq-vanguard-operative
+    description: ghost-role-information-inteq-sizo-description
+  - type: GhostRoleMobSpawner
+    prototype: MobHumanInteQSizoOperative

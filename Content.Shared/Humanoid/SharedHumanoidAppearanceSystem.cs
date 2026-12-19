@@ -13,7 +13,6 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared._EinsteinEngines.HeightAdjust;
-using Content.Shared._White.Bark.Systems;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
@@ -25,6 +24,7 @@ using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Utility;
 using YamlDotNet.RepresentationModel;
 using Robust.Shared.Enums;
+using Content.Goobstation.Common.Barks; // Goob Station - Barks
 
 namespace Content.Shared.Humanoid;
 
@@ -47,11 +47,9 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
     [Dependency] private readonly MarkingManager _markingManager = default!;
     [Dependency] private readonly GrammarSystem _grammarSystem = default!;
     [Dependency] private readonly IdentitySystem _identity = default!;
-    [Dependency] private readonly SharedBarkSystem _barkSystem = default!;
 
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
-
-    public const string DefaultBarkVoice = "Txt1";
+    public static readonly ProtoId<BarkPrototype> DefaultBarkVoice = "Alto"; // Goob Station - Barks
 
     public override void Initialize()
     {
@@ -123,7 +121,6 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         var species = ("species", GetSpeciesRepresentation(component.Species).ToLower());
         var age = ("age", GetAgeRepresentation(component.Species, component.Age));
 
-        // WWDP EDIT
         string locale = "humanoid-appearance-component-examine";
 
         if (args.Examiner == args.Examined) // Use the selfaware locale when examining yourself
@@ -132,7 +129,6 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         // Goob Sanitize Text
         args.PushText(Loc.GetString(locale, identity, age, species),
             100); // priority for examine
-        // WWDP EDIT END
     }
 
     /// <summary>
@@ -484,8 +480,6 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         SetSpecies(uid, profile.Species, false, humanoid);
         SetSex(uid, profile.Sex, false, humanoid);
-        _barkSystem.ApplyBark(uid, profile.BarkVoice, profile.BarkSettings);
-
         humanoid.Gender = profile.Gender;
         if (TryComp<GrammarComponent>(uid, out var grammar))
         {
@@ -549,8 +543,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         }
 
         EnsureDefaultMarkings(uid, humanoid);
-        // SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks // Reserve
-
+        SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks
         humanoid.Age = profile.Age;
 
         // begin Goobstation: port EE height/width sliders
@@ -672,4 +665,33 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
         return Loc.GetString("identity-age-old");
     }
+
+    //  Goob Station - Barks Start
+    #region Goob - Barks
+    public void SetBarkVoice(EntityUid uid, string? barkvoiceId, HumanoidAppearanceComponent humanoid)
+    {
+        var voicePrototypeId = DefaultBarkVoice;
+
+        if (barkvoiceId != null &&
+            _proto.TryIndex<BarkPrototype>(barkvoiceId, out var bark) &&
+            (bark.SpeciesWhitelist == null || bark.SpeciesWhitelist.Contains(humanoid.Species)))
+        {
+            voicePrototypeId = barkvoiceId;
+        }
+        else
+        {
+            var barks = _proto.EnumeratePrototypes<BarkPrototype>()
+                .Where(o => o.RoundStart && (o.SpeciesWhitelist is null || o.SpeciesWhitelist.Contains(humanoid.Species)))
+                .ToList();
+
+            voicePrototypeId = barks.Count > 0 ? barks[0].ID : DefaultBarkVoice;
+        }
+
+        EnsureComp<SpeechSynthesisComponent>(uid, out var comp);
+        comp.VoicePrototypeId = voicePrototypeId;
+        humanoid.BarkVoice = voicePrototypeId;
+        Dirty(uid, comp);
+    }
+    #endregion
+    // Goob Station - Barks End
 }

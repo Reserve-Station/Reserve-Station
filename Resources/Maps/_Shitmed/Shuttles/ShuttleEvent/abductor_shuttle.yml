@@ -21,7 +21,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Map Entity
+      name: Сектор абдукторов  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: Map
       mapPaused: True
@@ -31,7 +31,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: grid
+      name: Шаттл абдуктора  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.5520833,-0.5416667
       parent: 1

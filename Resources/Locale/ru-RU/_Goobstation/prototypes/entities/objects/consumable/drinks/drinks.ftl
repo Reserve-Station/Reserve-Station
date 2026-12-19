@@ -1,5 +1,5 @@
 ent-DrinkBasePlastic = фитнес-шейкер
-    .desc = Достаточно большой, чтобы в нем было достаточно белка для идеальной запеканки. Не обращайте внимания на кусочки.
+    .desc = Достаточно большой, чтобы в нём было достаточно белка для идеальной запеканки. Не обращайте внимания на кусочки.
     .suffix = Спорт
 ent-DrinkFitnessShakerBlack = { ent-DrinkBasePlastic }
     .desc = { ent-DrinkBasePlastic.desc }
@@ -12,3 +12,4 @@ ent-DrinkFitnessShakerBlue = { ent-DrinkBasePlastic }
     .suffix = { ent-DrinkBasePlastic.suffix }
 ent-DrinkMilkBottleFull = бутылка молока
     .desc = Как плазмамены вообще это пьют?
+    .suffix = { ent-DrinkBottlePlasticBaseFull.suffix }

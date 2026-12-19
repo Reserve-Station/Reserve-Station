@@ -73,8 +73,17 @@
   suffix: Angry
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
   - type: NameIdentifier
-    group: Monkey
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMonkey
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: Speech
     speechSounds: Monkey
     speechVerb: Monkey
@@ -92,6 +101,17 @@
   parent: MobBaseKobold
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: NpcFactionMember
     factions:
     - SimpleHostile

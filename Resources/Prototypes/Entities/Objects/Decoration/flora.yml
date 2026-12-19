@@ -331,6 +331,11 @@
       - id: PresentRandomCoal # naughty
         prob: 0.05
         orGroup: present
+      # Reserve edit start: Christmas on Reserve
+      - id: PlushiePresent
+        prob: 0.005
+        orGroup: present
+      # Reserve edit end: Christmas on Reserve
     receivedPopup: christmas-tree-got-gift
     deniedPopup: christmas-tree-no-gift
     requiredHoliday: FestiveSeason
@@ -377,6 +382,11 @@
       - id: PresentRandomInsane
         prob: 0.2
         orGroup: present
+      # Reserve edit start: Christmas on Reserve
+      - id: PlushiePresent
+        prob: 0.01
+        orGroup: present
+      # Reserve edit end: Christmas on Reserve
 
 - type: entity
   parent: BaseTreeConifer

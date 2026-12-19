@@ -1,0 +1,69 @@
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaEngiPlatform2
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: engineer_platform2
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaEngiPlatformDeco
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: engineer_platform_deco
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaHalfGrate
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: zhalfgrate1
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaHalfGrate2
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: zhalfgrate2
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaHalfGrate3
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: zhalfgrate3
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaHalfGrate4
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: zhalfgrate4
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaWEYALogo1
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: weya_logo1
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaWEYALogo2
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: weya_logo2
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaWarningNorth
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: NORTH
+
+- type: decal
+  parent: RMCDecalHybrisaBase
+  id: RMCDecalHybrisaWarningSouth
+  sprite:
+    sprite: _Reserve/InteQ/Decals/hybrisa.rsi
+    state: S

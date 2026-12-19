@@ -1,12 +1,12 @@
 ent-ClothingUniformBaseUnsensoredFlippable = { ent-UnsensoredClothingUniformBase }
     .desc = { ent-UnsensoredClothingUniformBase.desc }
 ent-ClothingUniformBaseUnsensoredFlipped = { ent-ClothingHeadHeadHatBaseFlippable }
-    .suffix = Перевернутый
+    .suffix = Перевёрнутый
     .desc = { ent-ClothingHeadHeadHatBaseFlippable.desc }
 ent-ClothingUniformBaseFlippable = { ent-ClothingUniformBaseUnsensoredFlippable }
     .desc = { ent-ClothingUniformBaseUnsensoredFlippable.desc }
 ent-ClothingUniformBaseFlipped = { ent-ClothingUniformBaseFlippable }
-    .suffix = Перевернутый
+    .suffix = Перевёрнутый
     .desc = { ent-ClothingUniformBaseFlippable.desc }
 ent-UnsensoredClothingUniformEnvirosuitBase = { ent-UnsensoredClothingUniformBase }
     .desc = { ent-UnsensoredClothingUniformBase.desc }

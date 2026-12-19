@@ -1,0 +1,71 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobInteQAgent
+  name: InteQ agent spawner
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Reserve/InteQ/Mobs/Npc/gigachad_inteq.rsi
+        state: alive
+  - type: ConditionalSpawner
+    prototypes:
+      - MobInteQAgent
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobInteQAgentRandom
+  name: InteQ agent spawner
+  suffix: 20%
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Reserve/InteQ/Mobs/Npc/gigachad_inteq.rsi
+        state: alive
+  - type: RandomSpawner
+    prototypes:
+      - MobInteQAgent
+    chance: 0.2
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCarpBrownInteQ
+  name: InteQ carp spawner
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: _Reserve/InteQ/Mobs/Pets/inteq_carp.rsi
+        state: icon
+  - type: ConditionalSpawner
+    prototypes:
+      - MobCarpBrownInteQ
+
+- type: entity
+  id: SpawnPointGhostInteQAgent
+  parent: MarkerBase
+  name: InteQ agent ghost role spawn point
+  components:
+  - type: GhostRole
+    allowSpeech: true
+    allowMovement: true
+    job: InteQVanguard
+    name: ghost-role-information-inteq-agent-name
+    description: ghost-role-information-inteq-agent-description
+    rules: ghost-role-information-inteq-agent-rules
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: MobInteQAgent
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+      - state: green
+      - sprite: _Reserve/InteQ/Mobs/Npc/gigachad_inteq.rsi
+        state: alive

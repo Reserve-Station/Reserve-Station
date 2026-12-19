@@ -1,0 +1,32 @@
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterWinterInteQ
+  name: InteQ winter coat
+  description: Insulated winter coat, looks like a merch.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/WinterCoats/inteq_wintercoat.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/WinterCoats/inteq_wintercoat.rsi
+
+- type: entity
+  parent: [ BaseMinorContraband, ClothingOuterArmorBasic ]
+  id: ClothingOuterCoatInteQBattle
+  name: InteQ battle coat
+  description: InteQ armored coat is made of durable fabric, with gilded patterns.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_battle_coat.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_battle_coat.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ClothingOuterHoodieInteQ
+  name: InteQ hoodie
+  description: Insulated hoodie, looks like a merch.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_hoodie.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_hoodie.rsi

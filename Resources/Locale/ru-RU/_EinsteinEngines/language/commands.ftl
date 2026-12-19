@@ -14,7 +14,7 @@ command-language-current-entry = { $id }. { $language } - { $name } (current)
 command-language-entry = { $id }. { $language } - { $name }
 
 command-language-invalid-number = Номер языка должен быть от 0 до { $total }. Либо используйте название языка.
-command-language-invalid-language = Язык { $id } не существует или вы не можете на нем говорить.
+command-language-invalid-language = Язык { $id } не существует или вы не можете на нём говорить.
 
 # Toolshed
 

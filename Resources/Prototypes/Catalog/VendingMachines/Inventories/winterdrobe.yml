@@ -25,7 +25,12 @@
     ClothingOuterWinterColorBrown: 2
     ClothingOuterWinterColorBlack: 2
     ClothingOuterWinterColorGray: 2
-    ClothingOuterWinterColorWhite: 2 #goob end
+    ClothingOuterWinterColorWhite: 2
+    ClothingUniformJumpskirtYellowTurtleneckDress: 2
+    ClothingUniformJumpskirtBlueTurtleneckDress: 2
+    ClothingUniformJumpskirtGreenTurtleneckDress: 2
+    ClothingUniformJumpskirtPurpleTurtleneckDress: 2
+    ClothingUniformJumpskirtRedTurtleneckDress: 2  #goob end
     ClothingShoesBootsWinter: 6
     ClothingOuterFlannelRed: 2
     ClothingOuterFlannelBlue: 2
@@ -34,6 +39,13 @@
     ClothingHeadHatCanadaBeanie: 4
     ClothingHeadHatSantahat: 2
     ClothingHeadHatXmasCrown: 2
+    # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
+    # ClothingHeadHatUshanka: 3
+    # ClothingHandsGlovesFingerless: 3
+    # ClothingOuterHoodieBlack: 2
+    # ClothingOuterHoodieGrey: 2
+    # ClothingOuterPonchoClassic: 2
+    # Reserve edit end: Christmas on Reserve
   contrabandInventory:
     ClothingOuterDavidsJacket: 1 # Goobstation
     ClothingNeckScarfStripedSyndieGreen: 3
@@ -41,3 +53,5 @@
     ClothingNeckScarfStripedCentcom: 3 # Goobstation
     ClothingOuterCoatSpaceAsshole: 1 # Goobstation
     ClothingOuterWinterCosmic: 1 # Goobstation
+    # ClothingOuterWinterWeb: 1 # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+    # ClothingShoesBootsWinterWeb: 1 # Reserve edit: Christmas on Reserve  # Uncomment on Christmas

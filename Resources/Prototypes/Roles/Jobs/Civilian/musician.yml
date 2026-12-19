@@ -8,6 +8,7 @@
   startingGear: MusicianGear
   icon: "JobIconMusician"
   supervisors: job-supervisors-hire
+  guides: [ Entertainment ] # Reserve
   goobcoins: 10 #Goob content
   weight: 5  # Reserve edit: Fix Service Department job order
   access:

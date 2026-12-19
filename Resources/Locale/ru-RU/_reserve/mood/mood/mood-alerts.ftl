@@ -1,11 +1,11 @@
 ﻿alerts-mood-insane-name = Безумие
-alerts-mood-insane-desc = В моей душе тлеют мрак и безнадежность, мир обречен на абсолютное зло.
+alerts-mood-insane-desc = В моей душе тлеют мрак и безнадёжность, мир обречён на абсолютное зло.
 alerts-mood-horrible-name = Печально
 alerts-mood-horrible-desc = Я борюсь с болями и страхами, моя судьба - череда мучений и страданий.
 alerts-mood-terrible-name = Очень плохо
 alerts-mood-terrible-desc = Моя жизнь иссякла, как кровь из раны, и вокруг лишь мрак и отчаяние.
 alerts-mood-bad-name = Плохо
-alerts-mood-bad-desc = Силы покидают меня, и каждый день становится тяжелым испытанием.
+alerts-mood-bad-desc = Силы покидают меня, и каждый день становится тяжёлым испытанием.
 alerts-mood-meh-name = Нехорошо
 alerts-mood-meh-desc = Мир полон угроз и боли, и мои надежды медленно умирают.
 alerts-mood-neutral-name = Нормально

@@ -21,7 +21,7 @@
     weightless: true # wtf lol?
   - type: WarpPoint
     follow: true
-    location: space leviathan
+    location: Космический кит  # Reserve edit: Ghost warp menu
   - type: HTN
     rootTask:
       task: DragonCarpCompound

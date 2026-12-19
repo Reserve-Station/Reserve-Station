@@ -399,7 +399,7 @@
     minimumPlayers: 15
     maxOccurrences: 2
     chaos:
-      Infestation: 20
+      Infestation: 5
     eventType: Neutral
   - type: GameRule
     chaosScore: 0
@@ -620,6 +620,7 @@
           - type: SlasherStaggerArea
           - type: SlasherRelentlessGrab
           - type: SlasherRegenerate
+          - type: SlasherPassiveHeal
           - type: SlasherFear
           - type: SlasherIncorporeal
           - type: SlasherSoulSteal
@@ -690,6 +691,23 @@
       id: SantaClaus
   - type: GhostPingRule # Reserve
 
+- type: entity
+  id: SantaClausSpawnChristmasDay # for higher chance during christmas day
+  parent: BaseGameRule
+  components:
+  - type: StationEvent
+    weight: 25
+    earliestStart: 3
+    minimumPlayers: 10
+    maxOccurrences: 1
+    eventType: Neutral
+  - type: GameRule
+    chaosScore: 100
+  - type: VentCrittersRule # like a chimney
+    max: 1
+    table:
+      id: SantaClaus
+
 #Contractor
 - type: entity
   parent: ContractorSpawn
@@ -732,6 +750,7 @@
       pickPlayer: false
       startingGear: ContractorGear
       roleLoadout:
+      - AntagTraitor  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       mindRoles:
       - MindRoleContractor

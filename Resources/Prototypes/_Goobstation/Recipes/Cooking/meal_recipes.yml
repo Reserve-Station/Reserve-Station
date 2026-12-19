@@ -124,13 +124,13 @@
   id: RecipeGappleTartAlt
   name: golden apple streusel tart recipe
   result: FoodTartGapple
-  time: 15
+  time: 10 # Reserve edit: Orchid's Garden - Overcooking
   group: Pie
   reagents:
     Sugar: 5
     Milk: 5
   solids:
-    FoodDoughPie: 1
+    FoodDoughPastryBase: 1 # Reserve edit: Orchid's Garden - Overcooking
     FoodGoldenApple: 2
     FoodPlateTin: 1
 

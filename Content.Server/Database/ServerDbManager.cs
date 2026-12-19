@@ -7,7 +7,6 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
-using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
@@ -55,8 +54,6 @@ namespace Content.Server.Database
         Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot);
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
-
-        Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto); // WWDP EDIT
 
         Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites);
 
@@ -348,6 +345,10 @@ namespace Content.Server.Database
 
         Task SetOocIcon(Guid player, string? icon);
 
+        Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel); // Reserve edit: Maecenas System
+
+        Task SetPersonalGhost(Guid player, string? ghost); // Reserve edit: Maecenas System
+
         Task SyncPatronTiers(List<RMCPatronTier> tiers);
 
         Task<bool> SetPatron(Guid player, int? tierId);
@@ -391,16 +392,6 @@ namespace Content.Server.Database
         Task<int> GetPollSeenCountAsync(int pollId, CancellationToken cancel = default);
 
         #endregion
-
-        // Reserve edit start: Brainrot Triggers
-        #region Brainrot Triggers
-
-        Task<List<string>> GetBrainrotTriggersAsync(CancellationToken cancel = default);
-        Task AddBrainrotTriggerAsync(string trigger, CancellationToken cancel = default);
-        Task RemoveBrainrotTriggerAsync(string trigger, CancellationToken cancel = default);
-
-        #endregion
-        // Reserve edit end: Brainrot Triggers
 
         #region DB Notifications
 
@@ -550,14 +541,6 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color));
         }
-
-        // WWDP EDIT START
-        public Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto)
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveGhostTypeAsync(userId, proto));
-        }
-        // WWDP EDIT END
 
         public Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
         {
@@ -1165,6 +1148,20 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.SetOocIcon(player, icon));
         }
 
+        // Reserve edit start: Maecenas System
+        public Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetMaecenasPersonal(player, cancel));
+        }
+
+        public Task SetPersonalGhost(Guid player, string? ghost)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetPersonalGhost(player, ghost));
+        }
+        // Reserve edit end: Maecenas System
+
         public Task SyncPatronTiers(List<RMCPatronTier> tiers)
         {
             DbWriteOpsMetric.Inc();
@@ -1314,30 +1311,6 @@ namespace Content.Server.Database
         }
 
         #endregion
-
-        // Reserve edit start: Brainrot Triggers
-        #region Brainrot Triggers
-
-        public Task<List<string>> GetBrainrotTriggersAsync(CancellationToken cancel = default)
-        {
-            DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetBrainrotTriggersAsync(cancel));
-        }
-
-        public Task AddBrainrotTriggerAsync(string trigger, CancellationToken cancel = default)
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.AddBrainrotTriggerAsync(trigger, cancel));
-        }
-
-        public Task RemoveBrainrotTriggerAsync(string trigger, CancellationToken cancel = default)
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.RemoveBrainrotTriggerAsync(trigger, cancel));
-        }
-
-        #endregion
-        // Reserve edit end: Brainrot Triggers
 
         public void SubscribeToNotifications(Action<DatabaseNotification> handler)
         {

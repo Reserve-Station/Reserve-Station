@@ -17,5 +17,7 @@ ent-DrinkJuiceBungoCarton = сок бунго
 
 ent-DrinkOatMilkCartonMini = мини-овсяное молоко
     .desc = Овсяная сила - немного сена, много пользы.
+    .suffix = { ent-DrinkCartonBaseFull.suffix }
 ent-DrinkSoyMilkCartonMini = мини-соевое молоко
     .desc = Соевая сила - немного бобов, много пользы.
+    .suffix = { ent-DrinkCartonBaseFull.suffix }

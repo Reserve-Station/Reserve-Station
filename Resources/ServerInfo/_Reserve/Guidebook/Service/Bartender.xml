@@ -2,28 +2,154 @@
 # Бармен
 Работа бармена довольно проста: подавайте напитки. Люди будут приходить к вам и просить напитки, а ваша задача - просто передать их им.
 
-<Box>
-Реагенты для напитков можно найти в разных местах:
-</Box>
+[textlink="Нажмите сюда, чтобы открыть полный список напитков." link="Drinks"]
+
+## Раздатчики
+Основу большинства коктейлей можно набрать из раздатчиков и торгомата с выпивкой. Вставьте в раздатчик ёмкость (стакан, шейкер, кувшин) и выберите нужный напиток и объём.
 <Box>
 <GuideEntityEmbed Entity="BoozeDispenser"/>
 <GuideEntityEmbed Entity="SodaDispenser"/>
 <GuideEntityEmbed Entity="VendingMachineBooze"/>
 </Box>
 
+Обычные раздатчики работают на сменных картриджах-бутылках, которые рано или поздно заканчиваются. [color=#9fed58]Энерго-раздатчики[/color] же синтезируют напитки прямо из энергии станции и не требуют пополнения. Платы для них открываются исследованием «Продвинутое барменство». Энерго-раздатчик напитков выдаёт негазированные напитки: соки, молоко, чай, кофе.
 <Box>
-Не забудьте сосуды для их подачи!
+<GuideEntityEmbed Entity="EnergyBoozeDispenser"/>
+<GuideEntityEmbed Entity="EnergySodaDispenser"/>
+<GuideEntityEmbed Entity="EnergyDrinkDispenser"/>
 </Box>
+
+## Соки и измельчение
+Фрукты и прочие ингредиенты от ботаников можно превратить в реагенты. Измельчитель перемалывает или выжимает содержимое в установленную в него мензурку. Ручная соковыжималка работает без электричества: просто используйте её на фрукте, держа её в руке.
+<Box>
+<GuideEntityEmbed Entity="KitchenReagentGrinder"/>
+<GuideEntityEmbed Entity="HandheldJuicer"/>
+</Box>
+
+## Шейкеры и инструменты
+Многие коктейли требуют [bold]встряхивания[/bold] или [bold]помешивания[/bold] - для этого нужен шейкер. Джиггер помогает отмерять точные порции, а барной ложкой удобно помешивать напиток прямо в стакане.
+<Box>
+<GuideEntityEmbed Entity="DrinkShaker"/>
+<GuideEntityEmbed Entity="DrinkJigger"/>
+<GuideEntityEmbed Entity="BarSpoon"/>
+</Box>
+
+[color=#9fed58]Продвинутый шейкер[/color] прозрачный, с мерной шкалой и встроенной мешалкой - он встряхивает и помешивает одновременно, а вмещает 120 единиц (ровно 4 порции). Блюспейс-версии вмещают гораздо больше. Золотой шейкер - статусная вещь для опытных барменов.
+<Box>
+<GuideEntityEmbed Entity="DrinkShakerAdvanced"/>
+<GuideEntityEmbed Entity="DrinkShakerBluespace"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="BluespaceDrinkShakerAdvanced"/>
+<GuideEntityEmbed Entity="DrinkShakerGold"/>
+</Box>
+
+## Чайники
+Обычный чайник подходит для подачи чая. [color=#9fed58]Продвинутый чайник[/color] прозрачный, с мерной шкалой и автоподогревом - он сам нагревает налитый напиток, так что горячий чай, кофе или глинтвейн можно готовить без плиты. Блюспейс-версия вмещает 500 единиц.
+<Box>
+<GuideEntityEmbed Entity="DrinkTeapot"/>
+<GuideEntityEmbed Entity="DrinkKettleAdvanced"/>
+<GuideEntityEmbed Entity="BluespaceDrinkKettleAdvanced"/>
+</Box>
+
+## Посуда
+Не забудьте, во что подавать напитки! Стакан-метаморф сам меняет внешний вид в зависимости от налитого коктейля.
 <Box>
 <GuideEntityEmbed Entity="DrinkGlass" Caption="Стакан"/>
 <GuideEntityEmbed Entity="DrinkGlassCoupeShaped"/>
 <GuideEntityEmbed Entity="DrinkShotGlass"/>
-<GuideEntityEmbed Entity="DrinkShaker"/>
-<GuideEntityEmbed Entity="DrinkJigger"/>
+<GuideEntityEmbed Entity="WoodenMug"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkCup"/>
+<GuideEntityEmbed Entity="DrinkTeacupEmpty"/>
+<GuideEntityEmbed Entity="FoodPlateTiny"/>
+<GuideEntityEmbed Entity="DrinkMug"/>
+<GuideEntityEmbed Entity="DrinkMugMetal"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkMugHeart"/>
+<GuideEntityEmbed Entity="DrinkMugRainbow"/>
+<GuideEntityEmbed Entity="DrinkMugDog"/>
+<GuideEntityEmbed Entity="DrinkMugMoebius"/>
 </Box>
 
-## Напитки
+Для подачи напитка на большую компанию пригодятся кувшины:
+<Box>
+<GuideEntityEmbed Entity="Jug"/>
+<GuideEntityEmbed Entity="CustomDrinkJug"/>
+<GuideEntityEmbed Entity="Pitcher"/>
+</Box>
+
+Обычное стекло бьётся, если его уронить или бросить. Если посетители у вас буйные, используйте [color=#9fed58]небьющуюся[/color] посуду:
+<Box>
+<GuideEntityEmbed Entity="DrinkGlassSturdy"/>
+<GuideEntityEmbed Entity="DrinkGlassCoupeShapedSturdy"/>
+<GuideEntityEmbed Entity="DrinkShotGlassSturdy"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkTeacupEmptySturdy"/>
+<GuideEntityEmbed Entity="FoodPlateTinySturdy"/>
+</Box>
+
+Найти её можно в основном в [color=#9fed58]техтоннелях[/color].
+<Box>
+<GuideEntityEmbed Entity="BoxCupGlass"/>
+<GuideEntityEmbed Entity="BoxCupGlassSturdy"/>
+</Box>
+
+## Чистота за стойкой
+Тряпкой можно протирать стойку и посуду. Опытные бармены могут взять в снаряжение [color=#ffd700]золотую тряпку[/color].
+<Box>
+<GuideEntityEmbed Entity="RagItem"/>
+<GuideEntityEmbed Entity="RagItemGold"/>
+</Box>
+
+## Пивные очки
+[color=#9fed58]Пивные очки[/color] - солнцезащитные очки со встроенным сканером реагентов. Посмотрев на стакан или бутылку, вы увидите, что именно в них налито и сколько. Незаменимы, когда нужно проверить, что в коктейле нет ничего лишнего, - или разобраться, что за странную жидкость вам принесли.
+<Box>
+<GuideEntityEmbed Entity="ClothingEyesHudBeer"/>
+</Box>
+
+Пиво можно разливать не только из раздатчика: в техтоннелях иногда находят целый [color=#9fed58]пивной резервуар[/color], а пустые пивные бутылки пригодятся для собственного пивоварения.
+<Box>
+<GuideEntityEmbed Entity="BeerTankFull"/>
+<GuideEntityEmbed Entity="DrinkBeerBottleFull" Caption="бутылка пива"/>
+<GuideEntityEmbed Entity="DrinkBeerglass" Caption="стакан пива"/>
+<GuideEntityEmbed Entity="DrinkBeerCan"/>
+</Box>
+
+Опытные бармены запасаются [color=#9fed58]бездонной бутылкой пива[/color] - она вмещает столько выпивки, что на компанию хватит.
+<Box>
+<GuideEntityEmbed Entity="DrinkBeerBottleFullOfHolding"/>
+</Box>
+
+## Форма и защита бара
+В БарДеробе можно найти форму бармена. В шкафчике бара, помимо прочего, лежит [color=#a4885c]двуствольное ружьё[/color] - оно заряжено [bold]травматическими[/bold] патронами-«бобами» и предназначено для того, чтобы выставить за дверь буйного посетителя, а не для убийства. Не стреляйте в людей без веской причины - служба безопасности это не одобрит.
+<Box>
+<GuideEntityEmbed Entity="VendingBarDrobe"/>
+<GuideEntityEmbed Entity="LockerBoozeFilled"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="WeaponShotgunDoubleBarreledRubber"/>
+<GuideEntityEmbed Entity="BoxBeanbag"/>
+</Box>
+
+## Модуль борга
+Сервисный борг с [color=#9fed58]сервисным модулем[/color] может подменить вас за стойкой: в модуле есть шейкер, барная ложка и пипетка, а также ручка, этикетировщик, печати и сумка для книг.
+<Box>
+<GuideEntityEmbed Entity="BorgModuleService"/>
+</Box>
+
+## Исследования
+Отдел науки может открыть для бара новое оборудование:
+<GuideTechnologyEmbed Technology="Bartending"/>
+<GuideTechnologyEmbed Technology="AdvancedBartending"/>
+<GuideTechnologyEmbed Technology="BluespaceBartending"/>
+
+## Рецепты
 Знание того, как приготовить требуемый напиток, очень важно. Здесь представлены различные напитки, включая их рецепты:
 
-<GuideReagentGroupEmbed Group="Drinks"/>
+- [textlink="Алкогольные напитки" link="AlcoholicDrinks"]
+- [textlink="Безалкогольные напитки" link="NonAlcoholicDrinks"]
 </Document>

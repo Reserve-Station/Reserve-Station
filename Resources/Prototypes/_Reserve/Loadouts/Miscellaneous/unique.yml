@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Group
@@ -21,6 +23,7 @@
   - PlushieNazrinNyaCap
   - PlushieSvarshikEva
   # - HalloweenCandyBucket  # Uncomment on Halloween
+  # - FestivePresent  # Uncomment on Christmas
 
 # endregion
 
@@ -162,5 +165,10 @@
   id: HalloweenCandyBucket
   inhand:
   - CandyBucketFilled
+
+- type: loadout
+  id: FestivePresent
+  inhand:
+  - PresentRandom
 
 # endregion Events

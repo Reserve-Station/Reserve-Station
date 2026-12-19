@@ -1,0 +1,102 @@
+<Document>
+# Кибернетика и аугментации
+Робототехник печатает кибернетические конечности, органы и импланты, а устанавливают их с помощью [textlink="хирургии" link="Surgery"]. Если не умеете оперировать сами, договоритесь с врачами.
+
+[color=#a4885c]Главная слабость кибернетики - ЭМИ.[/color] Импульс временно отключает кибернетические органы и конечности, а каждая конечность к тому же бьёт владельца током.
+
+## Базовая кибернетика
+Печатается в робототехническом ТехФабе после изучения технологии [color=#a4885c]Базовые кибернетические улучшения[/color].
+- [bold]Кибернетические руки, кисти, ноги и ступни[/bold] заменяют потерянные конечности и не кровоточат.
+- [bold]Кибернетические глаза[/bold] улучшают зрение и защищают от повреждений глаз.
+- [bold]Кибернетическое сердце[/bold] замедляет метаболизм лекарств и ускоряет вывод ядов и наркотиков.
+- [bold]Кибернетические лёгкие[/bold] дышат и кислородом, и азотом, игнорируют CO2 и устойчивы к большинству опасных газов.
+- [bold]Кибернетическая печень[/bold] убирает негативные последствия алкоголя.
+<Box>
+<GuideEntityEmbed Entity="LeftArmCybernetic"/>
+<GuideEntityEmbed Entity="LeftHandCybernetic"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="LeftLegCybernetic"/>
+<GuideEntityEmbed Entity="LeftFootCybernetic"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="BasicCyberneticEyes"/>
+<GuideEntityEmbed Entity="BasicCyberneticHeart"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="BasicCyberneticLungs"/>
+<GuideEntityEmbed Entity="BasicCyberneticLiver"/>
+</Box>
+<GuideTechnologyEmbed Technology="BasicCybernetics"/>
+
+## Продвинутая кибернетика
+- [bold]Рука Ч.Ж[/bold] вскрывает двери пустой рукой, даже запитанные.
+- [bold]Нога Б.Е.Г[/bold] ускоряет бег. Ставьте сразу обе.
+- [bold]Кисть D.E.X[/bold] на 10% ускоряет действия, требующие времени.
+- [bold]Диагностические, медицинские кибернетические глаза[/bold] и [bold]кибернетические глаза службы безопасности[/bold] имеют встроенный визор.
+- [bold]Продвинутое кибернетическое сердце[/bold] сильнее замедляет метаболизм лекарств и ещё быстрее выводит токсины.
+- [bold]Продвинутые кибернетические лёгкие[/bold] полностью избавляют от необходимости дышать.
+<Box>
+<GuideEntityEmbed Entity="JawsOfLifeLeftArm"/>
+<GuideEntityEmbed Entity="SpeedLeftLeg"/>
+<GuideEntityEmbed Entity="DexLeftHand"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DiagnosticCyberneticEyes"/>
+<GuideEntityEmbed Entity="MedicalCyberneticEyes"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="SecurityCyberneticEyes"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="UpgradedCyberneticHeart"/>
+<GuideEntityEmbed Entity="UpgradedCyberneticLungs"/>
+</Box>
+<GuideTechnologyEmbed Technology="AdvancedCybernetics"/>
+
+## Аугментации
+Аугментации - это импланты, которым нужна энергия. Корпуса и электроника печатаются в робототехническом ТехФабе, а собираются вручную: добавляйте детали к корпусу по порядку.
+
+Перед установкой импланта хирург должен провести операцию «Открыть полость» для нужного слота, а уже потом вставлять сам имплант. Открыть такую полость у КПБ нельзя.
+
+[bold]1. Питание[/bold] (в грудь)
+- [color=#a4885c]Имплант слота энергоячейки[/color]: корпус, 1 кабель, 1 пластик. Вставьте в него батарею [bold]до операции[/bold]. Без него остальные аугментации не работают.
+- [color=#a4885c]Имплант зарядки[/color]: корпус, 1 кабель и машинная плата. С платой зарядника батарей получится зарядка от ЛКП, с платой станции зарядки боргов - зарядка от станций боргов. Выбрать можно только одну.
+<Box>
+<GuideEntityEmbed Entity="AugmentPowerCellSlot"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="AugmentRechargerAPC"/>
+<GuideEntityEmbed Entity="AugmentRechargerStation"/>
+</Box>
+<GuideTechnologyEmbed Technology="BasicAugmentation"/>
+
+[bold]2. Ручные импланты[/bold] (по одному в каждую руку)
+- [color=#a4885c]Панели инструментов[/color]: корпус, 1 кабель и электроника нужной панели. Это хранилище в руке, из которого можно быстро достать инструмент. Тратит заряд, пока инструмент в руке. Бывают панели утилит, ботаники, документов и хирургии. Инструменты внутрь нужно положить самим.
+- [color=#a4885c]Имплант усиления[/color]: корпус, 1 кабель, электроника усиления, 4 пластали, сварка, 12 стали, молоток и снова сварка. Увеличивает урон в ближнем бою на 25%, но во включённом состоянии быстро тратит заряд.
+<Box>
+<GuideEntityEmbed Entity="AugmentToolsPanel"/>
+<GuideEntityEmbed Entity="AugmentBotanyPanel"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="AugmentPaperworkPanel"/>
+<GuideEntityEmbed Entity="AugmentSurgicalPanel"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="AugmentStrength"/>
+</Box>
+<GuideTechnologyEmbed Technology="ImplantedTools"/>
+<GuideTechnologyEmbed Technology="CombatAugmentation"/>
+
+## Автодок
+[textlink="Автодок МК.XIV" link="Autodoc"] сам проводит операции по заданной программе - удобно, если нужно поставить много имплантов. Его печатная плата открывается технологией [color=#a4885c]Автоматическая хирургия[/color]. Блюспейс комплект для модернизации позволит ему оперировать сквозь одежду.
+<Box>
+<GuideEntityEmbed Entity="Autodoc"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="AutodocCircuitboard"/>
+<GuideEntityEmbed Entity="AutodocUpgradeKitBluespace"/>
+</Box>
+<GuideTechnologyEmbed Technology="Autodoc"/>
+<GuideTechnologyEmbed Technology="HighEndSurgery"/>
+</Document>

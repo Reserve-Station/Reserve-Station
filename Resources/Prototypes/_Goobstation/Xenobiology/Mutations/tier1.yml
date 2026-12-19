@@ -1,7 +1,7 @@
 - type: breed
   parent: BaseMutation
   id: OrangeMutation
-  breedName: orange slime
+  breedName: xenobio-breed-orange # Reserve edit: localization-fix
   producedExtract: OrangeSlimeExtract
   components:
   - type: Slime
@@ -18,7 +18,7 @@
 - type: breed
   parent: BaseMutation
   id: PurpleMutation
-  breedName: purple slime
+  breedName: xenobio-breed-purple # Reserve edit: localization-fix
   producedExtract: PurpleSlimeExtract
   components:
   - type: Slime
@@ -35,7 +35,7 @@
 - type: breed
   parent: BaseMutation
   id: BlueMutation
-  breedName: blue slime
+  breedName: xenobio-breed-blue # Reserve edit: localization-fix
   producedExtract: BlueSlimeExtract
   components:
   - type: Slime
@@ -52,7 +52,7 @@
 - type: breed
   parent: BaseMutation
   id: MetalMutation
-  breedName: metal slime
+  breedName: xenobio-breed-metal # Reserve edit: localization-fix
   producedExtract: MetalSlimeExtract
   components:
   - type: Slime

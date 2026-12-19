@@ -3,3 +3,4 @@ ent-AntiMindControlDevice = устройство против контроля �
 
 ent-LightEaterArmBlade = поедатель света
     .desc = Рука-клинок, способная в мгновение ока разрубать светящие предметы и превращать их в пепел.
+    .suffix = { ent-ArmBladeChangeling.suffix }

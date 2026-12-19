@@ -35,7 +35,7 @@
     weight: 5  # Reserve edit: Less mice per round - reduced from 6 to decrease spawn frequency
     duration: 30 # DeltaV: was 50, used as a delay now
     chaos: # Goobstation
-      Infestation: 40
+      Infestation: 10
       Mess: 10 # there's 15 morbillion mice usually and they're easy to kill
     eventType: Neutral # Goobstation
   # Goobstation
@@ -57,6 +57,12 @@
       #   weight: 2.5
       # - id: SpawnMobBatAnyAngry  # Reserve edit: Halloween on Reserve  # Uncomment on Halloween
       #   weight: 1.0
+      # # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
+      # - id: MobPenguin
+      #   weight: 1.0
+      # - id: MobPenguinEmperor
+      #   weight: 0.2
+      # # Reserve edit end: Christmas on Reserve
 # Events always spawn a critter regardless of Probability https://github.com/space-wizards/space-station-14/issues/28480 I added the Rat King to their own event with a player cap.
 
 - type: entity
@@ -77,9 +83,9 @@
     duration: 30 # DeltaV: was 50, used as a delay now
     minimumPlayers: 30 # Hopefully this is enough for the Rat King's potential Army (it was not, raised from 15 -> 30)
     chaos: # Goobstation
-      Infestation: 30
-      Mess: 10
-      Hostile: 1 # low chance to spawn rat king
+      Infestation: 5
+      Mess: 100
+      Hostile: 30
     eventType: HostilesSpawn # Goobstation
   # Goobstation
   - type: GameRule
@@ -135,7 +141,7 @@
     weight: 6
     duration: 30 # DeltaV: was 50, used as a delay now
     chaos: # Goobstation
-      Infestation: 30
+      Infestation: 8
       Mess: 15
     eventType: Neutral # Goobstation
   # Goobstation
@@ -189,7 +195,7 @@
     weight: 6
     duration: 30 # DeltaV: was 50, used as a delay now
     chaos: # Goobstation
-      Infestation: 10
+      Infestation: 5
       Mess: 5
     eventType: Neutral # Goobstation
   # Goobstation
@@ -224,7 +230,7 @@
     duration: 30 # DeltaV: was 50, used as a delay now
     minimumPlayers: 30
     chaos: # Goobstation
-      Infestation: 15
+      Infestation: 5
       Mess: 5
       Hostile: 1 # the very low gib snail prob
     eventType: Chaotic # Goobstation

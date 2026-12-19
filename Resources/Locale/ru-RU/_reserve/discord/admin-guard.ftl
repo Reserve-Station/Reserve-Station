@@ -9,10 +9,6 @@ admin-guard-title-perms-updated = Изменены права админа
 admin-guard-title-perms-removed = Сняты права админа
 admin-guard-title-discord-linked = Привязан Discord-аккаунт
 admin-guard-title-discord-unlinked = Отвязан Discord-аккаунт
-admin-guard-title-currency-added = Админ начислил монеты
-admin-guard-title-currency-removed = Админ списал монеты
-admin-guard-title-currency-set = Админ установил баланс
-admin-guard-title-currency-transfer = Перевод монет между игроками
 admin-guard-title-perms-violation = :rotating_light: Заблокирована попытка изменить права
 admin-guard-title-session-login = Начата админская сессия
 admin-guard-title-session-reload = Изменены права в админской сессии
@@ -28,10 +24,6 @@ admin-guard-field-rank = Группа
 admin-guard-field-flags = Флаги
 admin-guard-field-suspended = Приостановлено
 admin-guard-field-discord = Discord
-admin-guard-field-amount = Сумма
-admin-guard-field-balance = Баланс
-admin-guard-field-from = Отправитель
-admin-guard-field-to = Получатель
 admin-guard-field-reason = Причина
 admin-guard-field-suppressed = Повторы
 admin-guard-field-source = Источник
@@ -76,3 +68,25 @@ admin-guard-watchlist-joined = **За игроком установлено на
 admin-guard-watchlist-message = **Текст:** { $message }
 admin-guard-watchlist-expiry = **Истекает:** { $expiry }
 admin-guard-userid-mismatch = { $name } пытается подключиться с UserID игрока { $main }.
+
+# Лог монет: одна строка на событие, как у Discord-бота (admin.coin_discord_channel_id)
+# Если не задан admin.coin_discord_label
+admin-guard-coin = РК
+admin-guard-coin-add = админ: выдача
+admin-guard-coin-remove = админ: списание
+admin-guard-coin-set = админ: баланс
+admin-guard-coin-transfer = перевод
+admin-guard-coin-token = покупка
+admin-guard-coin-token-refund = покупка не удалась: возврат
+admin-guard-coin-round = итоги раунда #{ $round }
+admin-guard-coin-round-players = { $count } { $count ->
+    [one] игрок
+    [few] игрока
+   *[other] игроков
+}
+admin-guard-coin-round-total = всего { $total }
+admin-guard-coin-round-unpaid = ⚠️ не выплачено: { $count }
+admin-guard-coin-round-failed = не выплачено
+admin-guard-coin-round-shift = 💼 смена { $amount }
+admin-guard-coin-round-shift-job = 💼 смена ({ $job }) { $amount }
+admin-guard-coin-round-objectives = 🎯 цели { $amount }

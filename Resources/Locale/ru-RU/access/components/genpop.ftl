@@ -12,13 +12,13 @@ genpop-prisoner-id-examine-wait = Вы отбыли {$minutes} {$minutes ->
 genpop-prisoner-id-examine-wait-perm = Вы отбываете пожизненный срок за {$crime}.
 genpop-prisoner-id-examine-served = Вы отбываете срок за {$crime}.
 
-genpop-locker-name-default = шкаф заключенного
+genpop-locker-name-default = шкаф заключённого
 genpop-locker-desc-default = Это надёжный шкафчик для хранения личных вещей заключённого во время его пребывания в тюрьме.
 
-genpop-locker-name-used = шкаф заключенного ({$name})
+genpop-locker-name-used = шкаф заключённого ({$name})
 genpop-locker-desc-used = Это надёжный шкафчик для хранения личных вещей заключённого во время его пребывания в тюрьме. В нём находятся личные вещи {$name}.
 
-genpop-locker-ui-label-name = [bold]Имя заключенного:[/bold]
+genpop-locker-ui-label-name = [bold]Имя заключённого:[/bold]
 genpop-locker-ui-label-sentence = [bold]Срок в минутах:[/bold] [color=gray](0 для пожизненого)[/color]
 genpop-locker-ui-label-crime = [bold]Преступления:[/bold]
 genpop-locket-ui-button-done = Готово

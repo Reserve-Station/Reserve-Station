@@ -46,6 +46,7 @@ public sealed class MonumentSystem : SharedMonumentSystem
     [Dependency] private readonly ServerGlobalSoundSystem _sound = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly MetaDataSystem _metaData = default!; // Reserve edit: Ghost warp menu
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
@@ -191,6 +192,7 @@ public sealed class MonumentSystem : SharedMonumentSystem
             return _monumentStorageMap.Value;
 
         _monumentStorageMap = _map.CreateMap();
+        _metaData.SetEntityName(_monumentStorageMap.Value, Loc.GetString("reserve-map-name-monument-storage")); // Reserve edit: Ghost warp menu
         _map.SetPaused(_monumentStorageMap.Value, true);
         return _monumentStorageMap.Value;
     }

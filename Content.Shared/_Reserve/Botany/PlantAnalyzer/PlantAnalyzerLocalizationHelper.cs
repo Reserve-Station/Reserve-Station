@@ -19,7 +19,7 @@ public sealed class PlantAnalyzerLocalizationHelper
         List<string> gasesLoc = [];
         foreach (var gas in gases)
         {
-            var gasId = ((int)gas).ToString();
+            var gasId = gas.ToString();
             if (protMan.TryIndex<GasPrototype>(gasId, out var prototype))
                 gasesLoc.Add(Loc.GetString(prototype.Name));
         }

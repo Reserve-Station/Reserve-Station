@@ -1,11 +1,11 @@
-marking-HumanLongEars = Длинные уши
+marking-HumanLongEars = Уши (длинные)
 
-marking-LongEarsSmall = Длинные уши (маленькие)
+marking-LongEarsSmall = Уши (длинные, маленькие)
 
-marking-LongEarsTall = Длинные уши (высокие)
+marking-LongEarsTall = Человек - уши (длинные, высокие)
 
-marking-LongEarsThin = Длинные уши (тонкие)
+marking-LongEarsThin = Уши (длинные, тонкие)
 
-marking-LongEarsUpwards = Длинные уши (вверх)
+marking-LongEarsUpwards = Человек - уши (длинные, вверх)
 
-marking-LongEarsWide = Длинные уши (широкие)
+marking-LongEarsWide = Человек - уши (длинные, широкие)

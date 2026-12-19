@@ -1,0 +1,32 @@
+- type: entity
+  parent: [WeaponFlareGun, BaseGunWieldable, BaseSecurityContraband]
+  id: WeaponLauncherM81
+  name: M-81
+  description: A lightweight single-shot grenade launcher used by the UEG for area blockades and large explosions or riot police units.
+  suffix: Lethal
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Weapons/Guns/Launchers/riotlauncher.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+  - type: Clothing
+    sprite: _Goobstation/Objects/Weapons/Guns/Launchers/riotlauncher.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: Item
+    size: Huge
+    sprite: _Goobstation/Objects/Weapons/Guns/Launchers/riotlauncher.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 1
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
+  - type: ItemSlots
+    slots:
+      gun_chamber:
+        priority: 1
+        whitelist:
+          tags:
+            - Grenade

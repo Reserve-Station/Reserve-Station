@@ -14,6 +14,12 @@
   - Chef
   - Janitorial
   - Painting # Goobstation
+  - Entertainment # Reserve
+  - MassMedia # Reserve
+  - FitnessAndSports # Reserve
+  - Zookeeping # Reserve
+  - Games # Reserve
+  - Passenger # Reserve
 
 - type: guideEntry
   id: Bartender

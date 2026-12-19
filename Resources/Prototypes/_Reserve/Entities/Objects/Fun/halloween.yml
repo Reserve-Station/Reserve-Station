@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -32,6 +32,11 @@
     factions:
     - SimpleHostile
   - type: ZombieImmune
+  - type: GhostRole
+    prob: 0.05
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent: [MobBatAngryBase, MobBat]
@@ -47,6 +52,14 @@
     factions:
     - SimpleHostile
   - type: ZombieImmune
+  - type: GhostRole
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-angry-bat-name
+    description: ghost-role-information-angry-bat-description
+    rules: ghost-role-information-freeagent-rules
+    raffle:
+      settings: default
 
 - type: entity
   parent: MarkerBase
@@ -66,6 +79,18 @@
   components:
   - type: Sprite
     color: "#668888"
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-bat-black-name
+    description: ghost-role-information-bat-black-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent: SpawnMobBatAngry
@@ -80,12 +105,27 @@
   id: MobBatBlackAngry
 
 - type: entity
+  parent: MobBatBlack
+  id: MobBatBlackGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: SpawnMobBatAngry
   id: SpawnMobBatBlackAngry
   components:
   - type: RandomSpawner
     prototypes:
     - MobBatBlackAngry
+
+- type: entity
+  parent: SpawnMobBatAngry
+  id: SpawnMobBatBlackGhostRole
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - MobBatBlackGhostRole
 
 - type: entity
   parent: MobBat
@@ -124,6 +164,18 @@
       - !type:GibBehavior
         recursive: false
   - type: Item
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-bat-blood-red-name
+    description: ghost-role-information-bat-blood-red-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent: SpawnMobBatAngry
@@ -138,12 +190,27 @@
   id: MobBatBloodRedAngry
 
 - type: entity
+  parent: MobBatBloodRed
+  id: MobBatBloodRedGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: SpawnMobBatAngry
   id: SpawnMobBatBloodRedAngry
   components:
   - type: RandomSpawner
     prototypes:
     - MobBatBloodRedAngry
+
+- type: entity
+  parent: SpawnMobBatAngry
+  id: SpawnMobBatBloodRedGhostRole
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - MobBatBloodRedGhostRole
 
 - type: entity
   parent: MobBat
@@ -171,6 +238,18 @@
       0: Alive
       80: Critical
       120: Dead
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-bat-vampire-name
+    description: ghost-role-information-bat-vampire-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent: SpawnMobBatAngry
@@ -185,12 +264,27 @@
   id: MobBatVampireAngry
 
 - type: entity
+  parent: MobBatVampire
+  id: MobBatVampireGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: SpawnMobBatAngry
   id: SpawnMobBatVampireAngry
   components:
   - type: RandomSpawner
     prototypes:
     - MobBatVampireAngry
+
+- type: entity
+  parent: SpawnMobBatAngry
+  id: SpawnMobBatVampireGhostRole
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - MobBatVampireGhostRole
 
 # Random spawners
 
@@ -671,6 +765,13 @@
       - state: alpha-patty-inhand-right
         color: "#95a79f"
 
+- type: entityTable
+  id: AllHalloweenPlushiesTable
+  table: !type:GroupSelector
+    children:
+    - id: PlushiePumpkin
+    - id: PlushieGhostBurger
+
 # endregion Plushies
 
 # region Decor
@@ -987,6 +1088,7 @@
   id: MobTomatoKillerMutant
   components:
   - type: GhostRole
+    prob: 0.05
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -1121,6 +1223,39 @@
   - type: Produce
     seedId: killerTomato
 
+- type: entity
+  parent: MobTomatoKillerMutant
+  id: MobTomatoKillerMutantGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTomatoKillerMutant
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/tomatokiller.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTomatoKillerMutant
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTomatoKillerMutantGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: Mobs/Demons/tomatokiller.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTomatoKillerMutantGhostRole
+
 # endregion Tomato mutant
 
 # region Flying weapons
@@ -1179,6 +1314,7 @@
   id: MobFlyingCutlass
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-cutlass-name
     description: ghost-role-information-flying-cutlass-description
@@ -1193,6 +1329,7 @@
   id: MobFlyingCutlassHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-cutlass-hostile-name
     description: ghost-role-information-flying-cutlass-hostile-description
@@ -1208,6 +1345,13 @@
     rootTask:
       task: SimpleHostileCompound
   - type: CombatMode
+
+- type: entity
+  parent: MobFlyingCutlass
+  id: MobFlyingCutlassGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent:
@@ -1233,6 +1377,7 @@
   id: MobFlyingClaymore
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-claymore-name
     description: ghost-role-information-flying-claymore-description
@@ -1247,6 +1392,7 @@
   id: MobFlyingClaymoreHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-claymore-hostile-name
     description: ghost-role-information-flying-claymore-hostile-description
@@ -1262,6 +1408,13 @@
     rootTask:
       task: SimpleHostileCompound
   - type: CombatMode
+
+- type: entity
+  parent: MobFlyingClaymore
+  id: MobFlyingClaymoreGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   id: MobFlyingLaserGunBase
@@ -1290,6 +1443,7 @@
         Blunt: 0
     animation: WeaponArcSlash
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-laser-gun-name
     description: ghost-role-information-flying-laser-gun-description
@@ -1304,6 +1458,7 @@
   id: MobFlyingLaserGunHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-laser-gun-hostile-name
     description: ghost-role-information-flying-laser-gun-hostile-description
@@ -1319,6 +1474,175 @@
     rootTask:
       task: SimpleRangedHostileCompound
   - type: CombatMode
+
+- type: entity
+  parent: MobFlyingLaserGun
+  id: MobFlyingLaserGunGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingCutlass
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingCutlass
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingCutlassHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingCutlassHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingCutlassGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingCutlassGhostRole
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingClaymore
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/claymore.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingClaymore
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingClaymoreHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/claymore.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingClaymoreHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingClaymoreGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/claymore.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingClaymoreGhostRole
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingLaserGun
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingLaserGun
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingLaserGunHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingLaserGunHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingLaserGunGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingLaserGunGhostRole
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingWeaponRandom
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobFlyingCutlass
+    - MobFlyingClaymore
+    - MobFlyingLaserGun
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingWeaponRandomHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobFlyingCutlassHostile
+    - MobFlyingClaymoreHostile
+    - MobFlyingLaserGunHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingWeaponRandomGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Melee/cutlass.rsi
+  - type: RandomSpawner
+    prototypes:
+    - MobFlyingCutlassGhostRole
+    - MobFlyingClaymoreGhostRole
+    - MobFlyingLaserGunGhostRole
 
 # endregion Flying weapons
 
@@ -1357,6 +1681,7 @@
   id: MobFlyingGhostBurger
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-ghost-burger-name
     description: ghost-role-information-flying-ghost-burger-description
@@ -1372,6 +1697,7 @@
   id: MobFlyingGhostBurgerHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-ghost-burger-hostile-name
     description: ghost-role-information-flying-ghost-burger-hostile-description
@@ -1394,6 +1720,55 @@
         Brute: 8
     animation: WeaponArcBite
 
+- type: entity
+  parent: MobFlyingGhostBurger
+  id: MobFlyingGhostBurgerGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingGhostBurger
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ghost
+      sprite: Objects/Consumable/Food/burger.rsi
+      color: "#fff8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingGhostBurger
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingGhostBurgerHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ghost
+      sprite: Objects/Consumable/Food/burger.rsi
+      color: "#fff8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingGhostBurgerHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingGhostBurgerGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ghost
+      sprite: Objects/Consumable/Food/burger.rsi
+      color: "#fff8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingGhostBurgerGhostRole
+
 # endregion Flying ghost burger
 
 # region Orchi Dea Mime Plushie
@@ -1413,6 +1788,7 @@
     size: Normal
     sprite: _Reserve/Objects/Fun/Plushies/orchi_mime.rsi
   - type: GhostRole
+    prob: 0.05
     name: ghost-role-information-orchi-dea-mime-plushie-name
     description: ghost-role-information-orchi-dea-mime-plushie-description
     rules: ghost-role-information-freeagent-rules
@@ -1464,6 +1840,39 @@
     - DoorBumpOpener
     - Payload
     - ClothMade
+
+- type: entity
+  parent: MobPlushieCeteraiOrchiDeaMimeEvil
+  id: MobPlushieCeteraiOrchiDeaMimeEvilGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPlushieCeteraiOrchiDeaMimeEvil
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Reserve/Objects/Fun/Plushies/orchi_mime.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPlushieCeteraiOrchiDeaMimeEvil
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPlushieCeteraiOrchiDeaMimeEvilGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Reserve/Objects/Fun/Plushies/orchi_mime.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPlushieCeteraiOrchiDeaMimeEvilGhostRole
 
 # endregion Orchi Dea Mime Plushie
 
@@ -1569,7 +1978,7 @@
   - type: Seed
     seedId: pumpkinKiller
   - type: Sprite
-    sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+    sprite: _Reserve/Objects/Specific/Hydroponics/pumpkin_killer.rsi
     state: seed
 
 - type: seed
@@ -1577,7 +1986,7 @@
   name: seeds-pumpkin-killer-name
   noun: seeds-noun-seeds
   displayName: seeds-pumpkin-killer-display-name
-  plantRsi: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  plantRsi: _Reserve/Objects/Specific/Hydroponics/pumpkin_killer.rsi
   plantLogImpact: High
   harvestLogImpact: High
   packetPrototype: PumpkinKillerSeeds
@@ -1668,7 +2077,7 @@
   id: MobPumpkinKillerMutant
   components:
   - type: GhostRole
-    prob: 1.0
+    prob: 0.05
     raffle:
       settings: default
   - type: Sprite
@@ -1710,6 +2119,13 @@
       groups:
         Brute: 38
     animation: WeaponArcBite
+
+- type: entity
+  parent: MobPumpkinKillerMutant
+  id: MobPumpkinKillerMutantGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: PumpkinKillerSeeds
@@ -1763,6 +2179,58 @@
   - type: Produce
     seedId: pumpkinKillerSurreal
 
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKiller
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKiller
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKillerSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKillerSurreal
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKillerMutant
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKillerMutant
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPumpkinKillerMutantGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: mob-alive
+      sprite: _Reserve/Mobs/Halloween/pumpkin_killer.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPumpkinKillerMutantGhostRole
+
 # endregion Killer pumpkin
 
 # region Eye of Cthulhu
@@ -1806,6 +2274,7 @@
   id: MobCthulhuEye
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     makeSentient: true
     name: ghost-role-information-cthulhu-eye-boss-name
@@ -1874,6 +2343,13 @@
         - FlyingMobLayer
 
 - type: entity
+  parent: MobCthulhuEye
+  id: MobCthulhuEyeGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobCthulhuEyeSmall
   id: MobCthulhuEyeSmallSurreal
   components:
@@ -1887,6 +2363,93 @@
   - type: Sprite
     sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu.rsi
     scale: 2, 2
+
+- type: entity
+  parent: MobCthulhuEyeSurreal
+  id: MobCthulhuEyeSurrealGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSmall
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/eye_of_cthulhu_small.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSmall
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEye
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/eye_of_cthulhu.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEye
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/eye_of_cthulhu.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeGhostRole
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSmallSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu_small.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSmallSurreal
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSurreal
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSurreal
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobCthulhuEyeSurrealGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: alive
+      sprite: _Reserve/Mobs/Halloween/Surreal/eye_of_cthulhu.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobCthulhuEyeSurrealGhostRole
 
 # endregion Eye of Cthulhu
 

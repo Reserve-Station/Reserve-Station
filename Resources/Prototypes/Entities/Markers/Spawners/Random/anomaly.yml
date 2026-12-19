@@ -33,9 +33,13 @@
       weight: .2
     - id: AnomalyTech
     - id: AnomalySanta
-      weight: .4 #  Make more common in december
+      weight: 1.4 #  Make more common in december # Goobmas from 0.4
+    # - id: AnomalySanta  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+    #   weight: 1.6  # 3.0 total, ~16.5% of anomalies
     - id: RandomAnomalyInjectorSpawner # formerly rareChance 0.3, 30% chance of spawning. keep similar
       weight: 3.97 # (1/12*3.97)-(0.4/13) is very close to 30%
+    # - id: RandomAnomalyInjectorSpawner  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+    #   weight: 0.96  # keeps injectors at ~27% while the Santa anomaly is boosted
 
 - type: entity
   id: RandomRockAnomalySpawner
@@ -89,3 +93,5 @@
     - id: AnomalyTrapRock
     - id: AnomalyTrapSanta # Make more common in December
       weight: .4
+    # - id: AnomalyTrapSanta  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+    #   weight: 2.6  # 3.0 total, ~24% of injectors

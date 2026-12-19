@@ -1,0 +1,10 @@
+ent-ClothingModsuitLoader = контроллер MOD «Погрузчик»
+    .desc = Негерметичный экспериментальный моторизованный каркас от Scarborough Arms для быстрой и удобной доставки боеприпасов.
+ent-ClothingModsuitHelmetLoader = шлем MOD «Погрузчик»
+    .desc = Шлем погрузочного скафандра MOD. Закрывает лицо, но не герметичен.
+ent-ClothingModsuitChestplateLoader = нагрудная пластина MOD «Погрузчик»
+    .desc = Титановый экзоскелет погрузочного скафандра MOD. Ноги на миомерах позволяют владельцу бегать в полную силу.
+ent-ClothingModsuitGauntletsLoader = перчатки MOD «Погрузчик»
+    .desc = Перчатки погрузочного скафандра MOD. Частично изолированы от ударов током из миомерных рук.
+ent-ClothingModsuitBootsLoader = ботинки MOD «Погрузчик»
+    .desc = Ботинки погрузочного скафандра MOD.

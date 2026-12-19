@@ -1,7 +1,7 @@
 ent-BaseAutomationFilter = фильтр
     .desc = Фильтр, который может быть установлен в заводских машинах.
 ent-AutomationFilterLabel = фильтр для этикеток
-    .desc = { ent-BaseAutomationFilter.desc } Этот фильтр сканирует этикетки прикрепленных товаров.
+    .desc = { ent-BaseAutomationFilter.desc } Этот фильтр сканирует этикетки прикреплённых товаров.
 ent-AutomationFilterName = фильтр по имени
     .desc = { ent-BaseAutomationFilter.desc } В этом фильтре используется сложная технология искусственного интеллекта для идентификации предметов.
 ent-AutomationFilterStack = стековый фильтр
@@ -13,6 +13,6 @@ ent-AutomationFilterCombined = комбинированный фильтр
 ent-AutomationFilterAnchor = якорный фильтр
     .desc = { ent-BaseAutomationFilter.desc } Этот обнаруживает закрепляемые объекты, и закреплены они или нет.
 ent-AutomationFilterMob = фильтр по существу
-    .desc = { ent-BaseAutomationFilter.desc } Этот фильтр обнаруживает живые организмы и фильтрует данные в зависимости от состояния - живой, критический или мертвый.
+    .desc = { ent-BaseAutomationFilter.desc } Этот фильтр обнаруживает живые организмы и фильтрует данные в зависимости от состояния - живой, критический или мёртвый.
 ent-AutomationFilterCuff = фильтр по наручникам
     .desc = { ent-BaseAutomationFilter.desc } Этот определяет, находятся ли люди в удерживающих устройствах... кто это вообще придумал?!

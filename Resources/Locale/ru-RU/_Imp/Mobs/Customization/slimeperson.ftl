@@ -1,32 +1,32 @@
 # Chest
 
-marking-bubble = Пузыри
+marking-bubble = Слаймолюд - грудь (пузыри)
 
 marking-bubble-bubble = Пузыри
 
-marking-fishbowl = Аквариум
+marking-fishbowl = Слаймолюд - грудь (аквариум)
 
 marking-fishbowl-fishbowl1 = Рыба
 
 marking-fishbowl-fishbowl2 = Рыбные пузыри
 
-marking-SlimeBonechest = Плавающая грудная клетка
+marking-SlimeBonechest = Слаймолюд - грудь (плавающая грудная клетка)
 
 marking-SlimeBonechest-bone = Плавающая грудная клетка
 
-marking-SlimeCore = Ядро
+marking-SlimeCore = Слаймолюд - грудь (ядро)
 
 marking-SlimeCore-core = Ядро
 
-marking-SlimeCoreGlowing = Ядро (светящееся)
+marking-SlimeCoreGlowing = Слаймолюд - грудь (ядро, светящееся)
 
 marking-SlimeCoreGlowing-core = Ядро (светящееся)
 
-marking-SlimeLungs = Лёгкие
+marking-SlimeLungs = Слаймолюд - грудь (лёгкие)
 
 marking-SlimeLungs-lungs = Лёгкие
 
-marking-FadingStars = Исчезающий свет звёзд
+marking-FadingStars = Слаймолюд - тело (исчезающий свет звёзд)
 
 marking-FadingStars-fadingstars1 = Самый яркий
 
@@ -34,23 +34,23 @@ marking-FadingStars-fadingstars2 = Средний
 
 marking-FadingStars-fadingstars3 = Самый тёмный
 
-marking-fizz = Шипение
+marking-fizz = Слаймолюд - тело (шипение)
 
 marking-fizz-fizz = Шипение
 
-marking-SlimeBonehead = Плавающий череп
+marking-SlimeBonehead = Слаймолюд - голова (плавающий череп)
 
 marking-SlimeBonehead-bone = Плавающий череп
 
-marking-SlimeNose = Нос (профиль)
+marking-SlimeNose = Слаймолюд - нос (профиль)
 
 marking-SlimeNose-nose = Нос (профиль)
 
-marking-SlimeMouth = Рот
+marking-SlimeMouth = Слаймолюд - голова (рот)
 
 marking-SlimeMouth-mouth = Рот
 
-marking-SlimeBrain = Мозг
+marking-SlimeBrain = Слаймолюд - голова (мозг)
 
 marking-SlimeBrain-brain = Мозг
 
@@ -58,54 +58,54 @@ marking-SlimeEyesDefault = Глаза
 
 marking-SlimeEyesDefault-eyes = Глаза (по умолчанию)
 
-marking-SlimeEyeglow = Светящиеся глаза
+marking-SlimeEyeglow = Слаймолюд - глаза (светящиеся)
 
 marking-SlimeEyeglow-glow = Светящиеся глаза
 
-marking-SlimeEyesDroopy = Опущенные глаза
+marking-SlimeEyesDroopy = Слаймолюд - глаза (опущенные)
 
 marking-SlimeEyesDroopy-droopy = Опущенные глаза
 
-marking-SlimeEyesDroopyGlowing = Опущенные светящиеся глаза
+marking-SlimeEyesDroopyGlowing = Слаймолюд - глаза (опущенные светящиеся)
 
 marking-SlimeEyesDroopyGlowing-droopyglow = Опущенные светящиеся глаза
 
-marking-SlimeEyesCyclops = Циклоп глаз
+marking-SlimeEyesCyclops = Слаймолюд - глаза (циклоп)
 
 marking-SlimeEyesCyclops-cyclops = Циклоп глаз
 
-marking-SlimeEyesCyclopsGlowing = Светящийся глаз циклопа
+marking-SlimeEyesCyclopsGlowing = Слаймолюд - глаза (светящийся циклопа)
 
 marking-SlimeEyesCyclopsGlowing-cyclopsglow = Светящийся глаз циклопа
 
-marking-SlimeBonearmright = Плавающие кости (правая рука)
+marking-SlimeBonearmright = Слаймолюд - правая рука (плавающие кости)
 
 marking-SlimeBonearmright-bone = Плавающие кости (правая рука)
 
-marking-SlimeBonearmleft = Плавающие кости (левая рука)
+marking-SlimeBonearmleft = Слаймолюд - левая рука (плавающие кости)
 
 marking-SlimeBonearmleft-bone = Плавающие кости (левая рука)
 
-marking-SlimeBonelegright = Плавающие кости (правая нога)
+marking-SlimeBonelegright = Слаймолюд - правая нога (плавающие кости)
 
 marking-SlimeBonelegright-bone = Плавающие кости (правая нога)
 
-marking-SlimeBonelegleft = Плавающие кости (левая нога)
+marking-SlimeBonelegleft = Слаймолюд - левая нога (плавающие кости)
 
 marking-SlimeBonelegleft-bone = Плавающие кости (левая нога)
 
-marking-SlimeBonefootleft = Плавающие кости (левая ступня)
+marking-SlimeBonefootleft = Слаймолюд - левая стопа (плавающие кости)
 
-marking-SlimeBonefootleft-bone = Плавающие кости (левая ступня)
+marking-SlimeBonefootleft-bone = Плавающие кости (левая стопа)
 
-marking-SlimeBonefootright = Плавающие кости (правая ступня)
+marking-SlimeBonefootright = Слаймолюд - правая стопа (плавающие кости)
 
-marking-SlimeBonefootright-bone = Плавающие кости (правая ступня)
+marking-SlimeBonefootright-bone = Плавающие кости (правая стопа)
 
-marking-SlimeBonehandleft = Плавающие кости (левая рука)
+marking-SlimeBonehandleft = Слаймолюд - левая рука (плавающие кости)
 
 marking-SlimeBonehandleft-bone = Плавающие кости (левая рука)
 
-marking-SlimeBonehandright = Плавающие кости (правая рука)
+marking-SlimeBonehandright = Слаймолюд - правая рука (плавающие кости)
 
 marking-SlimeBonehandright-bone = Плавающие кости (правая рука)

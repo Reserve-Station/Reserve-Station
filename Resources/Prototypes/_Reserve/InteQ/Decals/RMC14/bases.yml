@@ -1,0 +1,10 @@
+# Общие родительские прототипы декалей СИЗО-73; в Резерве нет поля isCM.
+- type: decal
+  id: CMDecalBase
+  abstract: true
+
+- type: decal
+  parent: CMDecalBase
+  id: RMCDecalHybrisaBase
+  abstract: true
+  tags: ["station", "markings"]

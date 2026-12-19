@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Maths.FixedPoint; // Reserve - for FixedPoint2
 using Content.Shared.DoAfter;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Inventory;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.Serialization;
 

@@ -1,6 +1,6 @@
 ent-TidemindDevelop = Тайдмайнд
     .desc = { ent-BaseGameRule.desc }
-ent-DerelictCyborgSyndicateSpawn = Брошенный киборг Синдиката
+ent-DerelictCyborgSyndicateSpawn = Брошенный борг Синдиката
     .desc = { ent-BaseGameRule.desc }
 
 ent-MothroachSpawn = Таракамоли

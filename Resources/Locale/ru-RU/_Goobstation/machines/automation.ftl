@@ -4,7 +4,7 @@ signal-port-name-input-machine = Сигнальный порт: Входной �
 signal-port-description-input-machine = Слот для автоматизации машины, из которого можно брать предметы, вместо того чтобы брать их с пола.
 signal-port-name-output-machine = Сигнальный порт: Выходной порт
 signal-port-description-output-machine = Слот автоматизации машины, в который можно вставлять предметы, вместо того чтобы класть их на пол.
-signal-port-name-item-moved = Сигнальный порт: Перемещенный предмет
+signal-port-name-item-moved = Сигнальный порт: Перемещённый предмет
 signal-port-description-item-moved = Сигнальный порт, который получает импульс после перемещения предмета этим манипулятором.
 signal-port-name-automation-slot-filter = Сигнальный порт: Слот фильтра
 signal-port-description-automation-slot-filter = Слот для фильтра автоматической машины.
@@ -30,7 +30,7 @@ signal-port-description-flush = Сигнальный порт для перек�
 signal-port-name-eject = Выброс
 signal-port-description-eject = Сигнальный порт для выброса содержимого утилизационного блока.
 signal-port-name-ready = Готовность
-signal-port-description-ready = Сигнальный порт, на который подается импульс после того, как утилизатор полностью нагнетает давление.
+signal-port-description-ready = Сигнальный порт, на который подаётся импульс после того, как утилизатор полностью нагнетает давление.
 
 # Storage Bin
 
@@ -55,7 +55,7 @@ signal-port-description-machine-start = Сигнальный порт для о�
 signal-port-name-machine-autostart = Автозапуск
 signal-port-description-machine-autostart = Сигнальный порт для управления запуском после завершения работы автоматически.
 signal-port-name-machine-started = Запущено
-signal-port-description-machine-started = Сигнальный порт, на который подается импульс после запуска машины.
+signal-port-description-machine-started = Сигнальный порт, на который подаётся импульс после запуска машины.
 signal-port-name-machine-completed = Завершено
 signal-port-description-machine-completed = Сигнальный порт, который получает импульс после того, как машина завершает свою работу.
 signal-port-name-machine-failed = Не удалось
@@ -79,7 +79,7 @@ signal-port-description-automation-slot-gas-tank = Слот автоматиза
 # Radiation Collector
 
 signal-port-name-rad-empty = Пустой
-signal-port-description-rad-empty = Сигнальный порт устанавливается на HIGH, если баллон отсутствует или давление в нем ниже 33%, LOW - в противном случае.
+signal-port-description-rad-empty = Сигнальный порт устанавливается на HIGH, если баллон отсутствует или давление в нём ниже 33%, LOW - в противном случае.
 signal-port-name-rad-low = Низкий
 signal-port-description-rad-low = Сигнальный порт устанавливается на HIGH, если давление в баке ниже 66 %, LOW - в противном случае.
 signal-port-name-rad-full = Полный

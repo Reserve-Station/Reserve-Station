@@ -3,6 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Access.Systems;
 using Content.Shared.Access.Components;
+using Content.Shared.CCVar; // Reserve: Alternate Job Titles
 using Content.Shared.Forensics.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
@@ -10,6 +11,7 @@ using Content.Shared.PDA;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
+using Robust.Shared.Configuration; // Reserve: Alternate Job Titles
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -42,10 +44,15 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IdCardSystem _idCard = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!; // Reserve: Alternate Job Titles
+
+    private int _maxIdJobLength; // Reserve: Alternate Job Titles
 
     public override void Initialize()
     {
         base.Initialize();
+
+        Subs.CVar(_cfg, CCVars.MaxIdJobLength, value => _maxIdJobLength = value, true); // Reserve: Alternate Job Titles
 
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn);
         SubscribeLocalEvent<EntityRenamedEvent>(OnRename);
@@ -156,7 +163,7 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         {
             Name = name,
             Age = age,
-            JobTitle = jobPrototype.LocalizedName,
+            JobTitle = GetAlternateTitleForRecord(profile, jobId) ?? jobPrototype.LocalizedName, // Reserve: Alternate Job Titles
             JobIcon = jobPrototype.Icon,
             JobPrototype = jobId,
             Species = species,
@@ -176,6 +183,16 @@ public sealed partial class StationRecordsSystem : SharedStationRecordsSystem
         SetIdKey(idUid, key);
 
         RaiseLocalEvent(new AfterGeneralRecordCreatedEvent(key, record, profile));
+    }
+
+    // Reserve: Alternate Job Titles - trimmed and cut the same way as on the ID card (SharedIdCardSystem.TryChangeJobTitle)
+    private string? GetAlternateTitleForRecord(HumanoidCharacterProfile profile, string jobId)
+    {
+        var title = profile.GetLocalizedAlternateTitle(jobId, _prototypeManager, _cfg)?.Trim();
+        if (string.IsNullOrEmpty(title))
+            return null;
+
+        return title.Length > _maxIdJobLength ? title[.._maxIdJobLength] : title;
     }
 
     /// <summary>

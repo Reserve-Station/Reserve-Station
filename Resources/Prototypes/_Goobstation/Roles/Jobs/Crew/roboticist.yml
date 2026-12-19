@@ -12,7 +12,7 @@
   startingGear: RoboticistGear
   icon: "JobIconRoboticist"
   supervisors: job-supervisors-rd
-  guides: [ Robotics ]
+  guides: [ Robotics, IPC, Surgery, Technologies, Lawsets, SiliconRulesReserve ] # Reserve
   goobcoins: 20
   weight: 9  # Reserve edit: Fix Assistant job order
   access:

@@ -22,13 +22,13 @@
 	  "_comment": "Refer to Resources/Textures/Objects/Misc/id_cards.rsi/meta.json for licensing information"
     },
     {
-      "name": "swat_leaderID"
+      "name": "ocg_leaderID"
     },
     {
-      "name": "swat_medicID"
+      "name": "ocg_medicID"
     },
     {
-      "name": "swat_standartID"
+      "name": "ocg_operativeID"
     }
   ]
 }

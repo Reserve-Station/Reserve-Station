@@ -8,6 +8,7 @@
   startingGear: ClownGear
   icon: "JobIconClown"
   supervisors: job-supervisors-hop
+  guides: [ Entertainment, ClownSOP ] # Reserve
   goobcoins: 15 #Goob content
   weight: 5  # Reserve edit: Fix Service Department job order
   access:

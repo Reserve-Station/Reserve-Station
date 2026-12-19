@@ -1,6 +1,7 @@
 # Corvax-HiddenDesc-Start
 ent-Telecrystal = красный кристалл
     .desc = Необычные, мерцающие красным кристаллы.
+    .suffix = 100 ТК
 ent-Telecrystal1 = { ent-Telecrystal }
     .suffix = 1 ТК
     .desc = { ent-Telecrystal.desc }
@@ -17,7 +18,7 @@ ent-BaseUplinkRadio50TC = { ent-BaseUplinkRadio }
     .suffix = 50 TC
     .desc = { ent-BaseUplinkRadio.desc }
 ent-BaseUplinkRadio50TCNukeOps = { ent-BaseUplinkRadio }
-    .suffix = 50 TC, подкрепление НюкОпс
+    .suffix = 50 TC, Подкрепление ядерных оперативников
     .desc = { ent-BaseUplinkRadio.desc }
 ent-BaseUplinkRadio100TC = { ent-BaseUplinkRadio }
     .suffix = 100 TC

@@ -4,6 +4,7 @@ ent-BenchBaseMiddle = скамейка
 
 ent-BenchParkMiddle = парковая скамейка
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchParkLeft = { ent-BenchParkMiddle }
     .suffix = Слева
     .desc = { ent-BenchParkMiddle.desc }
@@ -13,6 +14,7 @@ ent-BenchParkRight = { ent-BenchParkMiddle }
 
 ent-BenchParkBambooMiddle = парковая скамейка
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchParkBambooLeft = { ent-BenchParkBambooMiddle }
     .suffix = Слева
     .desc = { ent-BenchParkBambooMiddle.desc }
@@ -22,6 +24,7 @@ ent-BenchParkBambooRight = { ent-BenchParkBambooMiddle }
 
 ent-BenchPewMiddle = скамья
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchPewLeft = { ent-BenchPewMiddle }
     .suffix = Слева
     .desc = { ent-BenchPewMiddle.desc }
@@ -31,6 +34,7 @@ ent-BenchPewRight = { ent-BenchPewMiddle }
 
 ent-BenchSteelMiddle = стальная скамья
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchSteelLeft = { ent-BenchSteelMiddle }
     .suffix = Слева
     .desc = { ent-BenchSteelMiddle.desc }
@@ -40,6 +44,7 @@ ent-BenchSteelRight = { ent-BenchSteelMiddle }
 
 ent-BenchSteelWhiteMiddle = скамья из белой стали
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchSteelWhiteLeft = { ent-BenchSteelWhiteMiddle }
     .suffix = Слева
     .desc = { ent-BenchSteelWhiteMiddle.desc }
@@ -49,6 +54,7 @@ ent-BenchSteelWhiteRight = { ent-BenchSteelWhiteMiddle }
 
 ent-BenchSofaMiddle = диван
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchSofaLeft = { ent-BenchSofaMiddle }
     .suffix = Слева
     .desc = { ent-BenchSofaMiddle.desc }
@@ -61,6 +67,7 @@ ent-BenchSofaCorner = { ent-BenchSofaMiddle }
 
 ent-BenchSofaCorpMiddle = серый диван
     .desc = { ent-BenchBaseMiddle.desc }
+    .suffix = { ent-BenchBaseMiddle.suffix }
 ent-BenchSofaCorpLeft = { ent-BenchSofaCorpMiddle }
     .suffix = Слева
     .desc = { ent-BenchSofaCorpMiddle.desc }

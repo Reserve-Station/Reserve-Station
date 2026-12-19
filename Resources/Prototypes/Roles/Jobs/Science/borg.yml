@@ -15,6 +15,7 @@
   goobcoins: 40 #Goob content
   icon: JobIconStationAi
   supervisors: job-supervisors-rd
+  guides: [ StationAI, Lawsets, SiliconRulesReserve ] # Reserve
   jobEntity: StationAiBrain
   jobPreviewEntity: PlayerStationAiPreview
   applyTraits: false
@@ -31,5 +32,6 @@
   goobcoins: 20 #Goob content
   icon: JobIconBorg
   supervisors: job-supervisors-rd
+  guides: [ Cyborgs, Lawsets, SiliconRulesReserve ] # Reserve
   jobEntity: PlayerBorgBattery
   applyTraits: true

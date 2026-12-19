@@ -20,7 +20,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Обломок часовни  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -4.922083,-2.395518
 

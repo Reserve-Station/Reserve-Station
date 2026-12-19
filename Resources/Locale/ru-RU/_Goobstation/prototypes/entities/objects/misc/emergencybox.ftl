@@ -9,7 +9,7 @@ ent-BoxSurvivalSlotsWaterVapor = { ent-BoxSurvivalSlots }
     .desc = { ent-BoxSurvivalSlots.desc }
 
 ent-BoxSurvivalSlotsEngineering = расширенный набор выживания
-    .desc = Это коробка с основными предметами внутри. На этикетке указано, что в ней находится резервуар повышенной емкости.
+    .desc = Это коробка с основными предметами внутри. На этикетке указано, что в ней находится резервуар повышенной ёмкости.
     .suffix = Инженерный
 ent-BoxSurvivalSlotsEngineeringNitrogen = { ent-BoxSurvivalSlotsEngineering }
     .suffix = Инженерный, Азот N2
@@ -49,7 +49,7 @@ ent-BoxHugSlotsWaterVapor = { ent-BoxHug }
     .desc = { ent-BoxHug.desc }
 
 ent-BoxSurvivalSlotsSyndicate = расширенный набор выживания
-    .desc = Это коробка с основными предметами внутри. На этикетке указано, что в ней находится резервуар повышенной емкости.
+    .desc = Это коробка с основными предметами внутри. На этикетке указано, что в ней находится резервуар повышенной ёмкости.
     .suffix = Синдикат
 ent-BoxSurvivalSlotsSyndicateNitrogen = { ent-BoxSurvivalSlotsSyndicate }
     .suffix = Синдикат, Азот N2

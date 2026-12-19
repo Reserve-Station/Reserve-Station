@@ -1122,14 +1122,23 @@
       CottonBurger: XenoPlushie
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]  # Reserve edit: Christmas on Reserve
   id: PlushiePenguin
   name: penguin plushie
   description: I use arch btw!
   components:
   - type: Sprite
     sprite: Objects/Fun/Plushies/penguin.rsi
-    state: icon
+    # Reserve edit start: Christmas on Reserve
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 0.8, 0.5
+      offset: 0.02, 0.31
+    # Reserve edit end: Christmas on Reserve
   - type: Clothing
     quickEquip: false
     sprite: Objects/Fun/Plushies/penguin.rsi

@@ -70,7 +70,7 @@ trait-spanish-name = Испанский акцент
 trait-spanish-desc = Hola señor, как пройти в la biblioteca.
 
 trait-dementia-name = Деменция
-trait-dementia-desc = Я... э-э, о чем это было? О, точно! Ты иногда многое забываешь.
+trait-dementia-desc = Я... э-э, о чём это было? О, точно! Ты иногда многое забываешь.
 
 trait-painnumbness-name = Онемение
 trait-painnumbness-desc = У вас отсутствует какое-либо ощущение боли, вы не осознаете, насколько вам может быть больно.

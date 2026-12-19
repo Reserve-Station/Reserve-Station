@@ -22,7 +22,7 @@ mapping-remove-grid-tooltip = Удалить сетку
 mapping-move-grid-tooltip = Переместить сетку
 mapping-grid-vv-tooltip = Просмотреть переменные сетки
 mapping-pipes-color-tooltip = Покрасить трубы
-                              Щелкните по трубе, чтобы покрасить её в текущий выбранный цвет
+                              Щёлкните по трубе, чтобы покрасить её в текущий выбранный цвет
 mapping-chat-button-tooltip = Переключить видимость чата
 
 mapping-hide-left-side-tooltip = Свернуть левый блок

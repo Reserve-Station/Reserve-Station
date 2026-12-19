@@ -24,9 +24,9 @@ research-technology-rescue = Передовое спасательное обо�
 research-technology-energy-bolt-weaponry = Оружие с энергетическим боеприпасом
 research-technology-pinpointing = Технологии пинпоинтеров
 research-technology-mag-fed-pistol = Пистолеты на энергетических элементах
-research-technology-mag-fed-smg = Пистолеты-пулеметы на энергетических элементах
+research-technology-mag-fed-smg = Пистолеты-пулемёты на энергетических элементах
 research-technology-mag-fed-sniper = Снайперы энергетических ячеек
-research-technology-mag-fed-lmg = Легкие пулеметы на энергетических элементах
+research-technology-mag-fed-lmg = Лёгкие пулемёты на энергетических элементах
 research-technology-restraint = Технологии удержания
 research-technology-xenobiology = Ксенобиологическая экипировка
 research-technology-xenobag-holding = Блюспейс-ксенобиологическая экипировка
@@ -40,3 +40,4 @@ research-technology-cloning = Биологическая реконструкц�
 research-technology-service-energy-chem = Органический электросинтез
 
 research-technology-xeno-compatibility = Ксеносовместимость
+research-technology-security-cyborg = Технологии боргов службы безопасности

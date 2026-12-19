@@ -77,7 +77,7 @@ namespace Content.Server.Speech.EntitySystems
                 {
                     // fetch the match again as the character indices may have changed
                     Match match = regex.Match(maskMessage);
-                    var replacement = replace;
+                    var replacement = match.Result(replace); // Reserve edit: Brainrot autocorrect
 
                     // Intelligently replace capitalization
                     // two cases where we will do so:

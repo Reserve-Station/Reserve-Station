@@ -11,6 +11,8 @@
     selectionTime: IntraPlayerSpawn
     definitions:
     - prefRoles: [ Conspirator ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagConspirator
       min: 4
       max: 7
       playerRatio: 7

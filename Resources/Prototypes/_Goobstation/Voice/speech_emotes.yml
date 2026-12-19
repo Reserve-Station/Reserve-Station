@@ -327,7 +327,7 @@
 
 - type: emote
   id: Hoot
-  name: Hoot
+  name: chat-emote-name-hoot  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/caw.png
   whitelist:
@@ -336,7 +336,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [ hoots. ]
+  chatMessages: ["chat-emote-msg-hoot"]  # Reserve-Localization
   chatTriggers:
     - hoots
     - hoot
@@ -686,7 +686,7 @@
     - множественно щебечет
     - мультищебечет
     - чирикает хором
-    - множественно щебчирикаетечет
+    - множественно чирикает
     - мультичирикает
     # Reserve translation end
 

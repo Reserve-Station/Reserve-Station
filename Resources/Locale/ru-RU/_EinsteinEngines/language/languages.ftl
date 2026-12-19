@@ -30,7 +30,7 @@ language-SolCommon-description = Уходящий корнями в китайс
 language-NovuNederic-name = Ново-Недирик
 language-NovuNederic-description = Язык космических колонистов и терраформистов, сохранивший резкие согласные своих земных корней. Популярен среди тех, кто осваивает новые миры.
 
-language-TauCetiBasic-name = Тау-Сети Базовый
+language-TauCetiBasic-name = Базовый Тау Кита
 language-TauCetiBasic-description = Духовный наследник эсперанто, созданный интеллектуалами Тау Кита. Его уникальная структура позволяет использовать его даже инопланетянам.
 
 language-Tradeband-name = Торговый
@@ -55,7 +55,7 @@ language-Calcic-name = Кальцический
 language-Calcic-description = Костяной язык скелетов и плазмаменов, звучащий как гармоничный перезвон костей.
 
 language-Sign-name = Язык жестов
-language-Sign-description = Стандартный язык жестов Tau-Ceti (TCB-SL), распространённый среди немых и глухих.
+language-Sign-description = Стандартный язык жестов Тау Кита (TCB-SL), распространённый среди немых и глухих.
 
 language-Marish-name = Мариш
 language-Marish-description = Язык теневых, невоспроизводимый обычными голосовыми аппаратами.
@@ -121,7 +121,7 @@ language-Hissing-description = Хсс!
 
 language-Eldritch-name = Багряный
 language-Eldritch-description =
-    Язык, который считается давно забытым - теперь единственными, кто говорит на этом оскверненном языке визгов и
+    Язык, который считается давно забытым - теперь единственными, кто говорит на этом осквернённом языке визгов и
     бормотания, являются последователи древнего Бога Крови.
 
 language-Penguin-name = Пингвин

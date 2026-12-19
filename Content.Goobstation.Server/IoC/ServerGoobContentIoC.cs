@@ -10,6 +10,8 @@ using Content.Goobstation.Server.Redial;
 using Content.Goobstation.Server.ServerCurrency;
 using Content.Goobstation.Server.VoiceChat;
 using Content.Goobstation.Shared.MisandryBox.JumpScare;
+using Content.Goobstation.Server._Reserve.Achievements;  // Reserve edit: Reserve Red
+using Content.Server._Reserve.Discord;  // Reserve edit: Reserve Red
 
 namespace Content.Goobstation.Server.IoC;
 
@@ -27,5 +29,6 @@ internal static class ServerGoobContentIoC
         instance.Register<IJoinQueueManager, JoinQueueManager>();
         instance.Register<IFullScreenImageJumpscare, ServerFullScreenImageJumpscare>();
         instance.Register<ICommonCurrencyManager, ServerCurrencyManager>();
+        instance.Register<IDiscordAchievementSource, DiscordAchievementSource>();  // Reserve edit: Reserve Red
     }
 }

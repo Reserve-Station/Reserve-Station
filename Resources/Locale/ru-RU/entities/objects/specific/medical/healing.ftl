@@ -55,7 +55,7 @@ ent-Tourniquet = жгут
     .desc = Остановит кровотечение! Надеемся.
 
 ent-Gauze = марлевый бинт
-    .desc = Несколько стерильных марлевых полосок для оборачивания кровоточащих культей.
+    .desc = Несколько стерильных марлевых полосок для оборачивания кровоточащих культёй.
     .suffix = Полный
 ent-Gauze1 = { ent-Gauze }
     .desc = { ent-Gauze.desc }
@@ -66,6 +66,7 @@ ent-Gauze10Lingering = { ent-Gauze }
 
 ent-AloeCream = алоэ крем
     .desc = Крем для наружного применения при ожогах.
+    .suffix = { ent-Ointment.suffix }
 
 ent-HealingToolbox = лечащий тулбокс
     .desc = Мощный тулбокс, пропитанный энергией робаста. Залечит ваши ранения и наполнит вас убийственными намерениями.
@@ -152,13 +153,16 @@ ent-PillCanisterCharcoal = баночка для таблеток
     .suffix = Уголь 10 ед, 3
     .desc = { ent-PillCanister.desc }
 
-ent-PillRomerol = таблетка ромерола
+ent-PillRomerol = таблетка
     .desc = { ent-Pill.desc }
+    .suffix = Ромерол 10 ед
 
-ent-PillAmbuzol = таблетка амбузола
+ent-PillAmbuzol = таблетка
     .desc = { ent-Pill.desc }
-ent-PillAmbuzolPlus = таблетка амбузола плюс
+    .suffix = Амбузол 10 ед
+ent-PillAmbuzolPlus = таблетка
     .desc = { ent-Pill.desc }
+    .suffix = Амбузол плюс 5 ед
 
 ent-PillCanisterRandom = { ent-PillCanister }
     .suffix = Случайный

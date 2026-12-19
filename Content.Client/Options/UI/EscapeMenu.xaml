@@ -6,7 +6,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             xmlns:changelog="clr-namespace:Content.Client.Changelog"
             xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
             xmlns:ui="clr-namespace:Content.Client.Voting.UI"
-            xmlns:buttons="clr-namespace:Content.Client._White.UserInterface.Buttons"
             xmlns:ui1="clr-namespace:Content.Client.Options.UI"
             Title="{Loc 'ui-escape-title'}"
             Resizable="False">  <!-- Reserve edit: Maecenas System -->
@@ -14,7 +13,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <BoxContainer Orientation="Vertical" SeparationOverride="4" MinWidth="150">
         <Button Access="Public" Name="PatronPerksButton" Text="{Loc 'rmc-ui-patron-perks'}" StyleClasses="Caution" Visible="False" />
         <Button Access="Public" Name="CreditsButton" Text="{Loc 'server-info-credits-button'}" />  <!-- Reserve edit: Maecenas System -->
-        <buttons:CustomGhostsMenuOpenButton Access="Public" Name="CustomGhostsButton" Text="{Loc 'custom-ghosts-button'}" />  <!-- Reserve edit: Maecenas System -->
         <Button Access="Public" Name="TokenShopButton" Text="{Loc 'gs-balanceui-shop-label'}" />  <!-- Reserve edit: Maecenas System -->
         <changelog:ChangelogButton Access="Public" Name="ChangelogButton"/>
         <ui:VoteCallMenuButton />

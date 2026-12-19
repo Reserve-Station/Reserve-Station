@@ -1,3 +1,4 @@
+using Content.Client._Starlight.Trail; // Reserve edit: Ghost trails
 using Content.Goobstation.Client.Particles;
 using Content.Goobstation.Shared.GhostCosmetics;
 using Robust.Client.GameObjects;
@@ -39,6 +40,7 @@ public sealed partial class GhostCosmeticsSystem : EntitySystem
     private void OnShutdown(Entity<GhostCosmeticsComponent> ent, ref ComponentShutdown args)
     {
         RemoveEmitter(ent);
+        RemComp<GhostTrailComponent>(ent); // Reserve edit: Ghost trails
 
         if (!TryComp(ent, out SpriteComponent? sprite))
             return;
@@ -56,7 +58,30 @@ public sealed partial class GhostCosmeticsSystem : EntitySystem
         }
 
         UpdateParticles(ent);
+        UpdateTrail(ent); // Reserve edit: Ghost trails
     }
+
+    // Reserve edit start: Ghost trails
+    private void UpdateTrail(Entity<GhostCosmeticsComponent> ent)
+    {
+        if (ent.Comp.Particles is not { } id ||
+            !_prototypes.TryIndex(id, out var proto) ||
+            proto.Trail is not { } settings)
+        {
+            RemComp<GhostTrailComponent>(ent);
+            return;
+        }
+
+        var trail = EnsureComp<GhostTrailComponent>(ent);
+        trail.TrailColor = settings.Color;
+        trail.MaxPoints = settings.MaxPoints;
+        trail.LineWidth = settings.LineWidth;
+        trail.MinDistance = settings.MinDistance;
+        trail.DecayDelay = settings.DecayDelay;
+        trail.DecayInterval = settings.DecayInterval;
+        trail.Shader = settings.Shader;
+    }
+    // Reserve edit end: Ghost trails
 
     private void UpdateLayer(Entity<SpriteComponent> sprite, CosmeticLayers key, ProtoId<GhostCosmeticPrototype>? cosmetic)
     {

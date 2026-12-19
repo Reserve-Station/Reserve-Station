@@ -35,7 +35,7 @@
   - type: ArrivalsBlacklist
   - type: WarpPoint
     follow: true
-    location: nuke disk
+    location: Диск ядерной авторизации  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

@@ -143,5 +143,6 @@
     gloves: ClothingHandsGlovesColorWhite
     outerClothing: ClothingOuterSanta
     back: ClothingBackpackSantasSack
+    belt: TowelColorSanta  # Reserve edit: Christmas on Reserve
   inhand:
   - SantaCannonRegenerating

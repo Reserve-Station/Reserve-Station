@@ -1,3 +1,3 @@
-marking-dogEars = Собачьи уши
+marking-dogEars = Уши (собачьи)
 
-marking-dogEarsWag = Собачьи уши (Виляющие)
+marking-dogEarsWag = Уши (собачьи, виляющие)

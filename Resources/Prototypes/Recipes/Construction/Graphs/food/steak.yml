@@ -16,6 +16,17 @@
 
   - node: meat steak
     entity: FoodMeatCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # penguin steak
 - type: constructionGraph
@@ -34,6 +45,17 @@
 
   - node: cooked penguin
     entity: FoodMeatPenguinCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # chicken steak
 - type: constructionGraph
@@ -52,6 +74,17 @@
 
   - node: cooked chicken
     entity: FoodMeatChickenCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # duck steak
 - type: constructionGraph
@@ -70,6 +103,17 @@
 
   - node: cooked duck
     entity: FoodMeatDuckCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # lizard steak
 - type: constructionGraph
@@ -88,6 +132,17 @@
 
   - node: lizard steak
     entity: FoodMeatLizardCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # bear steak
 - type: constructionGraph
@@ -106,6 +161,17 @@
 
   - node: filet migrawr
     entity: FoodMeatBearCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # crab steak
 - type: constructionGraph
@@ -124,6 +190,17 @@
 
   - node: cooked crab
     entity: FoodMeatCrabCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # goliath steak
 - type: constructionGraph
@@ -142,6 +219,17 @@
 
   - node: goliath steak
     entity: FoodMeatGoliathCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # rouny steak
 - type: constructionGraph
@@ -158,6 +246,17 @@
       - minTemperature: 445 #rouny
   - node: rouny steak
     entity: FoodMeatRounyCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 700
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # bacon "steak"
 - type: constructionGraph
@@ -174,6 +273,17 @@
       - minTemperature: 345
   - node: bacon
     entity: FoodMeatBaconCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # anomaly meat steak
 - type: constructionGraph
@@ -190,6 +300,17 @@
       - minTemperature: 335
   - node: anomaly steak
     entity: FoodMeatAnomalyCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: DragonSteak
@@ -205,6 +326,17 @@
       - minTemperature: 445
   - node: dragon steak
     entity: FoodMeatDragonCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 700
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 # cutlets
 
@@ -222,6 +354,17 @@
       - minTemperature: 335
   - node: cutlet
     entity: FoodMeatCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: BearCutlet
@@ -237,6 +380,17 @@
       - minTemperature: 345
   - node: bear cutlet
     entity: FoodMeatBearCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: PenguinCutlet
@@ -252,6 +406,17 @@
       - minTemperature: 345
   - node: penguin cutlet
     entity: FoodMeatPenguinCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: ChickenCutlet
@@ -267,6 +432,17 @@
       - minTemperature: 345
   - node: chicken cutlet
     entity: FoodMeatChickenCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: DuckCutlet
@@ -282,6 +458,17 @@
       - minTemperature: 335
   - node: duck cutlet
     entity: FoodMeatDuckCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: LizardCutlet
@@ -297,6 +484,17 @@
       - minTemperature: 345
   - node: lizard cutlet
     entity: FoodMeatLizardCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: SpiderCutlet
@@ -312,6 +510,17 @@
       - minTemperature: 345
   - node: spider cutlet
     entity: FoodMeatSpiderCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: XenoCutlet
@@ -327,6 +536,17 @@
       - minTemperature: 345
   - node: xeno cutlet
     entity: FoodMeatXenoCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: constructionGraph
   id: DragonCutlet
@@ -342,3 +562,14 @@
       - minTemperature: 445
   - node: dragon cutlet
     entity: FoodMeatDragonCutletCooked
+    # Reserve edit start: Orchid's Garden - Overcooking
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 700
+  - node: burnt
+    entity: FoodBadRecipe
+    # Reserve edit end: Orchid's Garden - Overcooking

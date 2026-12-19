@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -122,3 +124,43 @@
     rarePrototypes:
       - SpaceCash5000
     rareChance: 0.15
+
+# Advanced and experimental department tools.
+- type: entityTable
+  id: AllRareToolsTable
+  table: !type:GroupSelector
+    children:
+    - id: Multitool
+      weight: 3
+    # Engineering
+    - id: PowerDrill
+    - id: WelderExperimental
+    - id: HolofanProjector
+      weight: 0.5
+    # Medical
+    - id: OmnimedTool
+    - id: SyringeCryostasis
+    - id: CryostasisBeaker
+    # Service
+    - id: WateringCanExperimental
+    - id: DrinkKettleAdvanced
+    - id: DrinkShakerAdvanced
+    - id: AdvMopItem
+    # Bluespace
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: BluespaceBeaker
+      - id: SyringeBluespace
+      - id: BluespaceChemistryVial
+      - id: TrashBagOfHolding
+      - id: OreBagOfHolding
+      - id: PlantBagOfHolding
+      - id: ConstructionBagOfHolding
+      - id: BluespaceBucket
+      - id: BluespaceWateringCanExperimental
+      - id: BluespaceDrinkKettleAdvanced
+      - id: DrinkShakerBluespace
+      - id: BluespaceDrinkShakerAdvanced
+      - id: ClothingBeltChemBagXenobiologyHolding
+        weight: 0.3

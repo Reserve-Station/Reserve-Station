@@ -40,7 +40,7 @@ namespace Content.Shared.Examine
                         group.Entries.Clear();
                     },
                     Text = Loc.GetString(group.ContextText),
-                    Message = Loc.GetString(group.HoverMessage),
+                    Message = string.IsNullOrEmpty(group.HoverMessage) ? null : Loc.GetString(group.HoverMessage), // Reserve edit
                     Category = VerbCategory.Examine,
                     Icon = group.Icon,
                 };

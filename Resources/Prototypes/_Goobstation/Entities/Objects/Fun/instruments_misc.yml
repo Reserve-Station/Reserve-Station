@@ -20,6 +20,12 @@
     - neck
   - type: ActivatableUI
     inHandsOnly: false
+  # Reserve edit start - janitor belt whitelist
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - CassettePlayer
+  # Reserve edit end
 
 - type: entity
   parent: [BaseCassette, BaseSyndicateContraband]

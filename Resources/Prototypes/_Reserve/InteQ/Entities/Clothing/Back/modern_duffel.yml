@@ -1,0 +1,8 @@
+- type: entity
+  parent: ClothingBackpackDuffelInteQ
+  id: ClothingBackpackDuffelInteQAmmo
+  name: combat duffel bag
+  description: A large duffel bag for holding weapons and ammunition.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Back/Duffels/inteq_duffel_ammo.rsi

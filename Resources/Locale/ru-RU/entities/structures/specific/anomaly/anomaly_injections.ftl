@@ -22,3 +22,4 @@ ent-AnomalyInjectionRock = { ent-AnomalyInjectionBase }
     .desc = { ent-AnomalyInjectionBase.desc }
 ent-AnomalyInjectionSanta = { ent-AnomalyInjectionBase }
     .desc = { ent-AnomalyInjectionBase.desc }
+    .suffix = Рождество, Санта

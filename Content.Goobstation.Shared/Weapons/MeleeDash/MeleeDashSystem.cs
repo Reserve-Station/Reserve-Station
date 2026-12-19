@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Common.Weapons.MeleeDash;
+using Content.Shared.ActionBlocker; // Reserve edit: Network input validation
 using Content.Shared.Emoting;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -31,6 +32,7 @@ public sealed partial class MeleeDashSystem : EntitySystem
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!; // Reserve edit: Network input validation
 
     private const int DashCollisionLayer = (int) CollisionGroup.MidImpassable;
 
@@ -107,6 +109,15 @@ public sealed partial class MeleeDashSystem : EntitySystem
             return;
 
         var weapon = GetEntity(msg.Weapon);
+
+        // Reserve edit start: Network input validation
+        if (!float.IsFinite(msg.Direction.X) || !float.IsFinite(msg.Direction.Y))
+            return;
+
+        if (!_melee.TryGetWeapon(user, out var heldWeapon, out var melee) || heldWeapon != weapon
+            || !_blocker.CanAttack(user, weapon: (weapon, melee)))
+            return;
+        // Reserve edit end
 
         if (!TryComp(weapon, out MeleeDashComponent? dash) ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay)))

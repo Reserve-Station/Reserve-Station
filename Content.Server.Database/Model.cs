@@ -52,7 +52,6 @@ namespace Content.Server.Database
         public DbSet<BanTemplate> BanTemplate { get; set; } = null!;
         public DbSet<IPIntelCache> IPIntelCache { get; set; } = null!;
         public DbSet<DBJobAlternateTitle> DBJobAlternateTitle { get; set; } = null!;  // Reserve: Alternate Job Titles
-        public DbSet<BrainrotTrigger> BrainrotTriggers { get; set; } = default!; // Reserve: Brainrot Triggers
 
         // RMC14
         public DbSet<RMCDiscordAccount> RMCDiscordAccounts { get; set; } = default!;
@@ -60,6 +59,7 @@ namespace Content.Server.Database
         public DbSet<RMCPatronTier> RMCPatronTiers { get; set; } = default!;
         public DbSet<RMCPatron> RMCPatrons { get; set; } = default!;
         public DbSet<RMCPatronTierAssignment> RMCPatronTierAssignments { get; set; } = default!;  // Reserve edit: Maecenas System
+        public DbSet<MaecenasPersonalSettings> MaecenasPersonalSettings { get; set; } = default!;  // Reserve edit: Maecenas System
         public DbSet<RMCLinkingCodes> RMCLinkingCodes { get; set; } = default!;
         public DbSet<RMCLinkedAccountLogs> RMCLinkedAccountLogs { get; set; } = default!;
         public DbSet<RMCPatronLobbyMessage> RMCPatronLobbyMessages { get; set; } = default!;
@@ -368,6 +368,15 @@ namespace Content.Server.Database
                 .HasPrincipalKey<Player>(p => p.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // Reserve edit start: Maecenas System
+            modelBuilder.Entity<MaecenasPersonalSettings>()
+                .HasOne(p => p.Player)
+                .WithOne()
+                .HasForeignKey<MaecenasPersonalSettings>(p => p.PlayerId)
+                .HasPrincipalKey<Player>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            // Reserve edit end: Maecenas System
+
             modelBuilder.Entity<RMCPatron>()
                 .HasOne(p => p.Tier)
                 .WithMany(t => t.Patrons)
@@ -474,7 +483,6 @@ namespace Content.Server.Database
         public Guid UserId { get; set; }
         public int SelectedCharacterSlot { get; set; }
         public string AdminOOCColor { get; set; } = null!;
-        public string GhostId { get; set; } = null!; // WWDP EDIT
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();
     }
@@ -488,19 +496,12 @@ namespace Content.Server.Database
         public int Age { get; set; }
         public string Sex { get; set; } = null!;
         public string? BodyType { get; set; } // WD EDIT
-        public string? Voice { get; set; } // WD EDIT
-        public string BarkVoice { get; set; } = null!; // WD EDIT
-
-        public byte BarkPause { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkVolume { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitch { get; set; } = byte.MaxValue / 2; // WD EDIT
-        public byte BarkPitchVariance { get; set; } = byte.MaxValue / 2; // WD EDIT
+        public string BarkVoice { get; set; } = "Alto";
 
         public string Gender { get; set; } = null!;
         public string Species { get; set; } = null!;
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders
-        // public string BarkVoice { get; set; } = null!; // Goob Station - Barks // Reserve - use other barks
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;

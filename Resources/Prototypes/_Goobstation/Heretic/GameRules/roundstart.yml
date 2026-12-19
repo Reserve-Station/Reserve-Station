@@ -17,6 +17,8 @@
     agentName: heretic-roundend-name
     definitions:
     - prefRoles: [ Heretic ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagHeretic
       max: 3
       playerRatio: 15
       chaosScore: 250
@@ -48,6 +50,8 @@
     agentName: heretic-roundend-name
     definitions:
     - prefRoles: [ Heretic ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagHeretic
       max: 2
       playerRatio: 20
       lateJoinAdditional: true

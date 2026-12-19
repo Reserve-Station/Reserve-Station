@@ -7,7 +7,7 @@ modsuit-deploy-all-first = Сначала разверните все части
 modsuit-deploying = Костюм всё ещё разворачивается!
 modsuit-deploy-failed = Костюму не удалось развернуть часть!
 modsuit-wearer-incompatible = Костюм не подходит под ваше тело!
-modsuit-verb-interface = Интерфейс МОД
+modsuit-verb-interface = Интерфейс MOD
 modsuit-close-panel-first = Сначала закройте панель обслуживания!
 modsuit-open-panel-first = Сначала откройте панель обслуживания!
 modsuit-no-power = Костюму не хватает энергии!
@@ -55,7 +55,7 @@ modsuit-examine-no-core = [color=red]Ядро не установлено.[/colo
 modsuit-examine-module = - { $module }
 modsuit-examine-module-builtin = - { $module } [color=gray](встроенный)[/color]
 
-modsuit-ui-title = Интерфейс МОД
+modsuit-ui-title = Интерфейс MOD
 modsuit-ui-status = Статус: { $state }
 modsuit-ui-state-inactive = Неактивен
 modsuit-ui-state-activating = Активируется

@@ -4,7 +4,7 @@ chat-speech-verb-name-gondola = Гондола
 chat-speech-verb-gondola-1 = вглядывается
 chat-speech-verb-gondola-2 = дышит
 
-chat-speech-verb-name-dead = Мертвый
+chat-speech-verb-name-dead = Мёртвый
 chat-speech-verb-dead-1 = солит
 chat-speech-verb-dead-2 = злится
 chat-speech-verb-dead-3 = справляется

@@ -785,28 +785,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("blacklist", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.BrainrotTrigger", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("id");
-
-                    b.Property<string>("Trigger")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("trigger");
-
-                    b.HasKey("Id")
-                        .HasName("PK_brainrot_triggers");
-
-                    b.HasIndex("Trigger")
-                        .IsUnique()
-                        .HasDatabaseName("IX_brainrot_triggers_trigger");
-
-                    b.ToTable("brainrot_triggers", (string)null);
-                });
-
             modelBuilder.Entity("Content.Server.Database.ConnectionLog", b =>
                 {
                     b.Property<int>("Id")
@@ -951,6 +929,26 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasFilter("priority = 3");
 
                     b.ToTable("job", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.MaecenasPersonalSettings", b =>
+                {
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.Property<string>("Ghost")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ghost");
+
+                    b.Property<string>("OocIcon")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("ooc_icon");
+
+                    b.HasKey("PlayerId")
+                        .HasName("PK_maecenas_personal");
+
+                    b.ToTable("maecenas_personal", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.PlayTime", b =>
@@ -1220,11 +1218,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("construction_favorites");
 
-                    b.Property<string>("GhostId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("ghost_id");
-
                     b.Property<int>("SelectedCharacterSlot")
                         .HasColumnType("INTEGER")
                         .HasColumnName("selected_character_slot");
@@ -1253,26 +1246,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("age");
 
-                    b.Property<byte>("BarkPause")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("bark_pause");
-
-                    b.Property<byte>("BarkPitch")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("bark_pitch");
-
-                    b.Property<byte>("BarkPitchVariance")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("bark_pitch_variance");
-
                     b.Property<string>("BarkVoice")
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("bark_voice");
-
-                    b.Property<byte>("BarkVolume")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("bark_volume");
 
                     b.Property<string>("BodyType")
                         .HasColumnType("TEXT")
@@ -1356,10 +1333,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("species");
-
-                    b.Property<string>("Voice")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("voice");
 
                     b.Property<float>("Width")
                         .HasColumnType("REAL")
@@ -2333,6 +2306,19 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_job_profile_profile_id");
 
                     b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.MaecenasPersonalSettings", b =>
+                {
+                    b.HasOne("Content.Server.Database.Player", "Player")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.MaecenasPersonalSettings", "PlayerId")
+                        .HasPrincipalKey("Content.Server.Database.Player", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_maecenas_personal_player_player_id1");
+
+                    b.Navigation("Player");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Player", b =>

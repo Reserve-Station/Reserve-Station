@@ -8,16 +8,16 @@ contract-summon-flavor = Руки { $name } вспыхивают пламене�
 burn-contract-prompt = Сжечь контракт.
 burn-contract-popup-success = Контракт сгорает в огне! Кажется, чья-то судьба решена...
 burn-contract-popup-fail = Вы не можете сжечь контракт, пока сделка активна!
-contract-victim-signed = Холодок пробегает у вас по спине, когда вы беретесь за ручку...
+contract-victim-signed = Холодок пробегает у вас по спине, когда вы берётесь за ручку...
 contract-devil-signed = Контракт пульсирует тёмной энергией...
-contract-soul-added = Вы получили в свое распоряжение ещё одну душу...
+contract-soul-added = Вы получили в своё распоряжение ещё одну душу...
 contract-uneven-odds = Эта сделка не справедлива. Вам нужно увеличить вес контракта на { $number }.
 devil-contract-examined = Вес этого контракта: { $weight }.
 devil-deal-time-ran-out = В глазах темнеет, мышцы подводят. Время на исходе.
 revival-contract-accepted = Вы чувствуете, как укрепляется ваша связь с собственным телом...
 revival-contract-rejected = Вы отвергаете нечестивую сделку.
 revival-contract-expired = Время вышло.
-revival-contract-prompt = { $offerer } предлагает вернуть вам жизнь за определенную плату... Вы согласны?
+revival-contract-prompt = { $offerer } предлагает вернуть вам жизнь за определённую плату... Вы согласны?
 revival-contract-use-success = Вы предложили { $target } сделку, от которой невозможно отказаться...
 revival-contract-use-failed = Вы не можете заключить эту сделку.
 revival-contract-prompt-reject = Отклонить сделку
@@ -25,7 +25,7 @@ revival-contract-prompt-accept = Принять сделку
 revival-contract-menu-title = Контракт из глубины ада
 revival-contract-menu-prompt = Продать душу за второй шанс?
 default-contract-content =
-    Это обязательный к исполнению контракт, заключенный в этот день между:
+    Это обязательный к исполнению контракт, заключённый в этот день между:
 
     - Адской Стороной (в дальнейшем "Исполнитель контракта")
     - Смертной Стороной (в дальнейшем "Получатель контракта")

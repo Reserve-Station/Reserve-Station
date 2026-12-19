@@ -51,3 +51,5 @@ lathe-category-maints-tile = Техи
 lathe-category-steel-tile = Сталь
 lathe-category-white-tile = Белая
 lathe-category-wood-tile = Деревянная
+lathe-category-clothing = Одежда
+lathe-category-tiles = Плитка

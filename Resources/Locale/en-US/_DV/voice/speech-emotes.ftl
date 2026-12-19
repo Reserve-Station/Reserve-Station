@@ -1,0 +1,13 @@
+chat-emote-name-caw = Caw
+chat-emote-name-bark = Bark
+chat-emote-name-snarl = Snarl
+chat-emote-name-whine = Whine
+chat-emote-name-howl = Howl
+chat-emote-name-awoo = Awoo
+chat-emote-msg-caw = caws.
+chat-emote-msg-bark = barks.
+chat-emote-msg-snarl = snarls.
+chat-emote-msg-whine = whines.
+chat-emote-msg-howl = howls.
+chat-emote-msg-awoo = awoos.
+chat-emote-msg-gnash = gnashes.

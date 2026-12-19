@@ -9,8 +9,8 @@ cmd-voicechat-desc = Показывает руководство по голос
 cmd-voicechat-help = Использование: voicechat
 cmd-voicechat-unavailable = Голосовой чат не включён на этом сервере.
 
-voice-link-connected = Ваш микрофон подключен.
-voice-link-disconnected = Ваш микрофон ещё не подключен.
+voice-link-connected = Ваш микрофон подключён.
+voice-link-disconnected = Ваш микрофон ещё не подключён.
 voice-link-computer-title = На этом компьютере
 voice-link-computer-text = Открывает страницу голосового чата в вашем браузере.
 voice-link-phone-title = На вашем телефоне

@@ -1,14 +1,2 @@
-cream-pied-component-on-hit-by-message =
-    { $thrower } { GENDER($thrower) ->
-        [male] КРЕМировал
-        [female] КРЕМировала
-        [epicene] КРЕМировали
-       *[neuter] КРЕМировало
-    } вас!
-cream-pied-component-on-hit-by-message-others =
-    { $thrower } { GENDER($thrower) ->
-        [male] КРЕМировал
-        [female] КРЕМировала
-        [epicene] КРЕМировали
-       *[neuter] КРЕМировало
-    } { $owner }!
+cream-pied-component-on-hit-by-message = { CAPITALIZE($thrown) } кремирует вас!
+cream-pied-component-on-hit-by-message-others = { CAPITALIZE($thrown) } кремирует { $owner }!

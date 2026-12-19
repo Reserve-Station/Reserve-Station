@@ -1,0 +1,15 @@
+ent-BaseORTAnimation = ???
+    .desc = Воздух вокруг него дрожит.
+ent-MegafaunaORTDormant = неизвестная сущность
+    .desc = Похоже, она дремлет. Может, стукнуть её?
+    .suffix = НЕ МАППИТЬ
+ent-ORTFormingAnimation = { ent-BaseORTAnimation }
+    .desc = { ent-BaseORTAnimation.desc }
+ent-ORTCombatAnimation = { ent-BaseORTAnimation }
+    .desc = О нет...
+ent-ORTUFODeathAnimation = { ent-BaseORTAnimation }
+    .desc = Неужели всё наконец закончилось?
+ent-ORTStarCell = звёздная клетка
+    .desc = Пространственно-временной континуум проанализирован. Проявление инвазивной колонии звёздных клеток.
+ent-ORTXibalbaWarpIn = ???
+    .desc = Это ещё не конец?

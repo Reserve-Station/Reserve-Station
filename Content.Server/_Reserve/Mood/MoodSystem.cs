@@ -2,7 +2,7 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Medical;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.Atmos.Events;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
@@ -45,8 +45,8 @@ public sealed partial class MoodSystem : EntitySystem
     [Dependency] private SharedJetpackSystem _jetpack = default!;
     [Dependency] private SharedRoleSystem _roleSystem = default!;
 
-    private const float SanityUpdateInterval = 0.2f;
-    private float _sanityUpdateAccumulator;
+    private const float SanityUpdateInterval = 1f;
+    private float _sanityUpdateTimer;
 
     public override void Initialize()
     {
@@ -81,13 +81,12 @@ public sealed partial class MoodSystem : EntitySystem
         if (!_config.GetCVar(CCVars.MoodEnabled))
             return;
 
-        _sanityUpdateAccumulator += frameTime;
-        if (_sanityUpdateAccumulator < SanityUpdateInterval)
+        _sanityUpdateTimer += frameTime;
+        if (_sanityUpdateTimer < SanityUpdateInterval)
             return;
 
-        // Pass the full interval and reset the accumulator, skip tick processing without losing accuracy
-        var sanityDt = _sanityUpdateAccumulator;
-        _sanityUpdateAccumulator = 0f;
+        var elapsed = _sanityUpdateTimer;
+        _sanityUpdateTimer = 0f;
 
         var query = EntityQueryEnumerator<MoodComponent, MobStateComponent>();
         while (query.MoveNext(out var uid, out var mood, out var mobState))
@@ -95,7 +94,7 @@ public sealed partial class MoodSystem : EntitySystem
             if (mobState.CurrentState == MobState.Dead)
                 continue;
 
-            ProcessSanity(uid, mood, sanityDt);
+            ProcessSanity(uid, mood, elapsed);
         }
     }
 
@@ -636,7 +635,7 @@ public sealed partial class MoodSystem : EntitySystem
         return true;
     }
 
-    private void ProcessSanity(EntityUid uid, MoodComponent component, float dt)
+    private void ProcessSanity(EntityUid uid, MoodComponent component, float frameTime)
     {
         if (component.CurrentMoodThreshold == MoodThreshold.Dead
             || !component.SanityDeltaPerSecond.TryGetValue(component.CurrentMoodThreshold, out var deltaPerSecond))
@@ -662,10 +661,10 @@ public sealed partial class MoodSystem : EntitySystem
             };
         }
 
-        SetSanity(uid, component, component.CurrentSanity + deltaPerSecond * dt, sanityTarget, dt);
+        SetSanity(uid, component, component.CurrentSanity + deltaPerSecond * frameTime, sanityTarget, frameTime);
     }
 
-    private void SetSanity(EntityUid uid, MoodComponent component, float value, float target, float dt)
+    private void SetSanity(EntityUid uid, MoodComponent component, float value, float target, float frameTime)
     {
         var min = component.MinSanity;
         var max = component.MaxSanity;
@@ -675,7 +674,7 @@ public sealed partial class MoodSystem : EntitySystem
 
         if (boundedTarget > component.CurrentSanity && clamped < boundedTarget)
         {
-            var step = Math.Max(component.SanityRecoveryRate * dt, 0f);
+            var step = Math.Max(component.SanityRecoveryRate * frameTime, 0f);
             clamped = Math.Min(clamped + step, boundedTarget);
         }
 

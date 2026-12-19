@@ -1,0 +1,34 @@
+- type: entity
+  parent: [ClothingHeadHelmetSwat, BaseMajorContraband]
+  id: ClothingHeadHelmetInteQInfiltrator
+  name: infiltrator helmet
+  description: Lightweight helmet with panoramic visor. It is covered with a protective film that protects the wearer from bright flashes, and the reinforced visor can withstand more than one bullet during your stealth mission.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_infiltrator.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_infiltrator.rsi
+  - type: FlashImmunity
+
+- type: entity
+  parent: [ClothingHeadHelmetBasic, BaseMajorContraband]
+  id: ClothingHeadHelmetInteQDarkTemplar
+  name: brown crusader helmet
+  description: Anti-eretic.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_dark_templar.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_dark_templar.rsi
+
+- type: entity
+  parent: [ClothingHeadHelmetSwat, BaseMajorContraband]
+  id: ClothingHeadHelmetInteQIronTombstone
+  name: Iron Tombstone helmet
+  description: Heavy...
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_tombstone.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/Head/Helmets/inteq_tombstone.rsi
+  - type: FlashImmunity

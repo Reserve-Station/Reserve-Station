@@ -91,6 +91,7 @@
   # - Glasses  # Reserve edit: Orchid's Barmania - Service Heaven
   - Survival
   - Trinkets
+  - RoboticistJobTrinkets  # Reserve edit: Better trinket loadout
   - GroupSpeciesBreathTool
   # Plasmaman
   - ScientistEnvirohelm
@@ -129,6 +130,7 @@
   - CommonBackpack
   - Survival
   - Trinkets
+  - RadioHostJobTrinkets  # Reserve edit: Better trinket loadout
   - Animals
   - GroupSpeciesBreathTool
   - Glasses

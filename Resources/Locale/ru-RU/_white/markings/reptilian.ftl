@@ -1,17 +1,17 @@
 # ГОЛОВА
-marking-LizardHeadGuilmon= Ящер, гилмон
+marking-LizardHeadGuilmon = Унатх - голова (гилмон)
 marking-LizardHeadGuilmon-guilmon = Основная часть
 
-marking-LizardShoutEasternDragon= Ящер, восточный дракон
+marking-LizardShoutEasternDragon = Унатх - морда (восточный дракон)
 marking-LizardShoutEasternDragon-eastern_dragon = Внешняя часть
 marking-LizardShoutEasternDragon-eastern_dragon_overlay = Внутренняя часть
 
-marking-LizardShoutEasternDragonUsiki= Ящер, восточный дракон (Усики)
+marking-LizardShoutEasternDragonUsiki = Унатх - антенны (восточный дракон)
 marking-LizardShoutEasternDragonUsiki-eastern_dragon = Внешняя часть
 marking-LizardShoutEasternDragonUsiki-eastern_dragon_overlay = Внутренняя часть
 marking-LizardShoutEasternDragonUsiki-eastern_dragon_usiki = Усики
 
-marking-LizardHeadCobraHood = Ящер, воротник с ушами (Кобра)
+marking-LizardHeadCobraHood = Унатх - воротник (с ушами, кобра)
 marking-LizardHeadCobraHood-cobra_hood_with_ears = Внешняя часть
 marking-LizardHeadCobraHood-cobra_hood_with_ears_overlay = Внутренняя часть
 
@@ -27,8 +27,8 @@ marking-LizardHornsShort-horns_short_r = Правый рог
 marking-LizardHornsSimple-horns_simple_l = Левый рог
 marking-LizardHornsSimple-horns_simple_r = Правый рог
 
-marking-LizardHornsDouble-horns_double_l = Левые рога
-marking-LizardHornsDouble-horns_double_r = Правые рога
+marking-LizardHornsDouble-horns_double_l = Рога (левые)
+marking-LizardHornsDouble-horns_double_r = Рога (правые)
 
 marking-LizardHornsArgali-horns_argali_l = Левый рог
 marking-LizardHornsArgali-horns_argali_r = Правый рог
@@ -43,32 +43,32 @@ marking-LizardHornsBighorn-horns_bighorn_l = Левый рог
 marking-LizardHornsBighorn-horns_bighorn_r = Правый рог
 
 # ХВОСТЫ
-marking-SnakeLargeTail = Ящер, большой змеиный хвост
+marking-SnakeLargeTail = Унатх - хвост (большой змеиный)
 marking-SnakeLargeTail-tail_snakelarge = Верхняя часть
 marking-SnakeLargeTail-tail_snakelarge_overlay = Нижняя часть
 
 # ШИПЫ
-marking-LizardChestSpinesAquatic = Ящер, грудь, шипы на спине (Водный)
+marking-LizardChestSpinesAquatic = Унатх - грудь (шипы на спине, водный)
 marking-LizardChestSpinesAquatic-spines_aquatic = Шипы
-marking-LizardChestSpinesAquaticWithoutTail = Ящер, грудь, шипы на спине (Водный, без хвоста)
+marking-LizardChestSpinesAquaticWithoutTail = Унатх - грудь (шипы на спине, водный, без хвоста)
 marking-LizardChestSpinesAquaticWithoutTail-spines_aquatic = Шипы
 
-marking-LizardChestSpinesLong = Ящер, грудь, шипы на спине (Длинные)
+marking-LizardChestSpinesLong = Унатх - грудь (шипы на спине, длинные)
 marking-LizardChestSpinesLong-spines_long = Шипы
-marking-LizardChestSpinesLongWithoutTail = Ящер, грудь, шипы на спине (Длинные, без хвоста)
+marking-LizardChestSpinesLongWithoutTail = Унатх - грудь (шипы на спине, длинные, без хвоста)
 marking-LizardChestSpinesLongWithoutTail-spines_long = Шипы
 
-marking-LizardChestSpinesLongMembrane = Ящер, грудь, шипы на спине (Длинные, Мембрана)
+marking-LizardChestSpinesLongMembrane = Унатх - грудь (шипы на спине, длинные, мембрана)
 marking-LizardChestSpinesLongMembrane-spines_longmembrane = Шипы
-marking-LizardChestSpinesLongMembraneWithoutTail = Ящер, грудь, шипы на спине (Длинные, Мембрана, без хвоста)
+marking-LizardChestSpinesLongMembraneWithoutTail = Унатх - грудь (шипы на спине, длинные, мембрана, без хвоста)
 marking-LizardChestSpinesLongMembraneWithoutTail-spines_longmembrane = Шипы
 
-marking-LizardChestSpinesShort = Ящер, грудь, шипы на спине (Короткие)
+marking-LizardChestSpinesShort = Унатх - грудь (шипы на спине, короткие)
 marking-LizardChestSpinesShort-spines_short = Шипы
-marking-LizardChestSpinesShortWithoutTail = Ящер, грудь, шипы на спине (Короткие, без хвоста)
+marking-LizardChestSpinesShortWithoutTail = Унатх - грудь (шипы на спине, короткие, без хвоста)
 marking-LizardChestSpinesShortWithoutTail-spines_short = Шипы
 
-marking-LizardChestSpinesShortMembrane = Ящер, грудь, шипы на спине (Короткие, Мембрана)
+marking-LizardChestSpinesShortMembrane = Унатх - грудь (шипы на спине, короткие, мембрана)
 marking-LizardChestSpinesShortMembrane-spines_short = Шипы
-marking-LizardChestSpinesShortMembraneWithoutTail = Ящер, грудь, шипы на спине (Короткие, Мембрана, без хвоста)
+marking-LizardChestSpinesShortMembraneWithoutTail = Унатх - грудь (шипы на спине, короткие, мембрана, без хвоста)
 marking-LizardChestSpinesShortMembraneWithoutTail-spines_short = Шипы

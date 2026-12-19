@@ -109,7 +109,7 @@ instruments-component-menu-midi-channel-electric-grand-piano = Электрич�
 
 instruments-component-menu-midi-channel-electric-jazz-guitar = Электрическая джазовая гитара
 
-instruments-component-menu-midi-channel-electric-muted-guitar = Электрическая приглушенная гитара
+instruments-component-menu-midi-channel-electric-muted-guitar = Электрическая приглушённая гитара
 
 instruments-component-menu-midi-channel-english-horn = Английский рожок
 
@@ -143,7 +143,7 @@ instruments-component-menu-midi-channel-harmonica = Гармоника
 
 instruments-component-menu-midi-channel-harpsichord = Клавесин
 
-instruments-component-menu-midi-channel-helicopter = Вертолет
+instruments-component-menu-midi-channel-helicopter = Вертолёт
 
 instruments-component-menu-midi-channel-honky-tonk-piano = Фортепиано хонки-тонк
 
@@ -159,7 +159,7 @@ instruments-component-menu-midi-channel-metallic-pad = Металлически�
 
 instruments-component-menu-midi-channel-music-box = Музыкальная шкатулка
 
-instruments-component-menu-midi-channel-muted-trumpet = Приглушенная труба
+instruments-component-menu-midi-channel-muted-trumpet = Приглушённая труба
 
 instruments-component-menu-midi-channel-new-age-pad = Пэд New Age
 

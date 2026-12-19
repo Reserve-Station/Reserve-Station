@@ -17,7 +17,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Cargo Shuttle
+      name: Грузовой шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.59375,1.0312805
 

@@ -8,9 +8,9 @@
     Scream:
       collection: FelinidScreams
     Laugh:
-      path: /Audio/Corvax/Voice/Tajaran/laugh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/laugh.ogg # Reserve new sounds
     Sneeze:
-      path: /Audio/Corvax/Voice/Tajaran/sneeze.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sneeze.ogg # Reserve new sounds
     Cough:
       collection: MaleCoughs
     Yawn:
@@ -20,9 +20,9 @@
     Honk:
       collection: BikeHorn
     Sigh:
-      path: /Audio/Corvax/Voice/Tajaran/sigh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sigh.ogg # Reserve new sounds
     Crying:
-      path: /Audio/Corvax/Voice/Tajaran/cry.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/cry.ogg # Reserve new sounds
     Whistle:
       collection: Whistles
     Weh:
@@ -40,7 +40,7 @@
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Gasp:
-      path: /Audio/Corvax/Voice/Tajaran/gasp.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/gasp.ogg # Reserve new sounds
     DefaultDeathgasp:
       collection: MaleDeathGasp
     Gulp: # Goob
@@ -62,9 +62,9 @@
     Scream:
       collection: FelinidScreams
     Laugh:
-      path: /Audio/Corvax/Voice/Tajaran/laugh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/laugh.ogg # Reserve new sounds
     Sneeze:
-      path: /Audio/Corvax/Voice/Tajaran/sneeze.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sneeze.ogg # Reserve new sounds
     Cough:
       collection: FemaleCoughs
     Yawn:
@@ -74,9 +74,9 @@
     Honk:
       collection: CluwneHorn
     Sigh:
-      path: /Audio/Corvax/Voice/Tajaran/sigh.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/sigh.ogg # Reserve new sounds
     Crying:
-      path: /Audio/Corvax/Voice/Tajaran/cry.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/cry.ogg # Reserve new sounds
     Whistle:
       collection: Whistles
     Weh:
@@ -94,7 +94,7 @@
     CatMeow:
       collection: CatMeows # Goobstation - effect standardization
     Gasp:
-      path: /Audio/Corvax/Voice/Tajaran/gasp.ogg # Reserve new sounds
+      path: /Audio/_Reserve/Voice/Tajaran/gasp.ogg # Reserve new sounds
     DefaultDeathgasp:
       collection: FemaleDeathGasp
     Gulp: # Goob

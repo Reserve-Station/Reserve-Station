@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: localizedDataset
+  id: OCGLeaderNamesFirst
+  values:
+    prefix: names-ocg-leader-first-
+    count: 5
+
+- type: localizedDataset
+  id: OCGNamesFirst
+  values:
+    prefix: names-ocg-first-
+    count: 5
+
+- type: localizedDataset
+  id: OCGNamesLast
+  values:
+    prefix: names-ocg-last-
+    count: 334

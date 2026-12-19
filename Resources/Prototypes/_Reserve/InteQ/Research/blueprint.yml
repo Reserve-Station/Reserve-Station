@@ -1,0 +1,23 @@
+# Исходный чертёж Интек и связанные с ним рецепты.
+
+- type: entity
+  parent: BaseBlueprint
+  id: BlueprintInteQ
+  name: InteQ blueprint
+  description: A blueprint with a schematic of a InteQ contraband. It can be inserted into an autolathe.
+  components:
+  - type: ScannableForPoints
+    points: 3
+  - type: Blueprint
+    providedRecipes:
+    - CaseInteQ
+    - MagazineBoxPistolInteQ
+    - MagazineBoxRifleInteQ
+    - MagazineBoxShotgunInteQ
+    - ClothingEyesGogglessInteQ
+    - PlasmaSword
+    - PlasmaSwordAlt
+    - ExGrenade
+    - WhiteholeGrenade
+    - C4
+    - EmpGrenade

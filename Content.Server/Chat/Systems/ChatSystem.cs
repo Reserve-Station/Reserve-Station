@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Content.Server._Goobstation.Wizard.Systems;
+using Content.Server._Reserve.ServerProtection.Chat; // Reserve edit: chat protection
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
@@ -79,6 +80,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly ScryingOrbSystem _scrying = default!; // Goobstation Change
     [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
     [Dependency] private readonly LanguageSystem _language = default!; // Einstein Engines - Language
+    [Dependency] private readonly ChatProtectionSystem _chatProtection = default!; // Reserve edit: chat protection
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -351,6 +353,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (player?.AttachedEntity is not { Valid: true } entity || source != entity)
             return;
 
+        // Reserve edit: chat protection, LOOC and dead chat banned words (chat.ooc_protection_enabled)
+        if (_chatProtection.CheckOOCMessage(message, player))
+            return;
+
         message = SanitizeInGameOOCMessage(message);
 
         var sendType = type;
@@ -471,6 +477,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (_mobStateSystem.IsDead(source) || collectiveMind == null || message == "" || !TryComp<CollectiveMindComponent>(source, out var sourseCollectiveMindComp) || !sourseCollectiveMindComp.Minds.ContainsKey(collectiveMind.ID))
             return;
 
+        // Reserve edit start: cmdlink protection
+        var escapedMessage = FormattedMessage.EscapeText(message);
+        var sourceName = FormattedMessage.EscapeText(Name(source));
+        // Reserve edit end
+
         var clients = Filter.Empty();
         var clientsSeeNames = Filter.Empty();
         var mindQuery = EntityQueryEnumerator<CollectiveMindComponent, ActorComponent>();
@@ -494,16 +505,16 @@ public sealed partial class ChatSystem : SharedChatSystem
             .Select(p => p.Channel);
 
         string messageWrap = Loc.GetString("collective-mind-chat-wrap-message",
-            ("message", message),
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName),
             ("number", number));
         string namedMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-named",
-            ("source", source),
-            ("message", message),
+            ("source", sourceName), // Reserve edit: cmdlink protection
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName));
         string adminMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-admin",
-            ("source", source),
-            ("message", message),
+            ("source", sourceName), // Reserve edit: cmdlink protection
+            ("message", escapedMessage), // Reserve edit: cmdlink protection
             ("channel", collectiveMind.LocalizedName),
             ("number", number));
 
@@ -818,7 +829,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // Goob - Fix (malformed markup throws)
+            ("message", FormattedMessage.EscapeText(FormattedMessage.RemoveMarkupPermissive(action)))); // Goob - Fix (malformed markup throws) // Reserve edit: cmdlink protection - RemoveMarkupPermissive turns "\[" back into "["
 
         if (checkEmote && !TryEmoteChatInput(source, action))
             return;

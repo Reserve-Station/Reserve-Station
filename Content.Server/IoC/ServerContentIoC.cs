@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server._Goobstation.Antag;
-using Content.Server._Orion.ServerProtection;
-using Content.Server._Orion.ServerProtection.Chat;
-using Content.Server._Orion.ServerProtection.Emoting;
 using Content.Server._Reserve.LenaApi;
 using Content.Server._RMC14.LinkAccount; // RMC - Patreon
 using Content.Server.Administration;
@@ -100,11 +97,6 @@ internal static class ServerContentIoC
         deps.Register<IBanGuardManager, BanGuardManager>();
         deps.Register<IAdminGuardManager, AdminGuardManager>();
         // Reserve edit end: Reserve Red - BanGuard / AdminGuard
-        // Orion-Start
-        deps.Register<ServerProtectionPunishmentSystem>();
-        deps.Register<ChatProtectionSystem>();
-        deps.Register<EmoteProtectionSystem>();
-        // Orion-End
         deps.Register<LenaApiManager>(); // Reserve-LenaApi
     }
 }

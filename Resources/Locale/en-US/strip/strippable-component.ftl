@@ -18,7 +18,13 @@ strippable-component-item-slot-free-message = {CAPITALIZE(THE($owner))} has noth
 strippable-component-cannot-unequip-message = {CAPITALIZE(THE($owner))} cannot unequip that!
 strippable-component-cannot-drop-message = {CAPITALIZE(THE($owner))} cannot drop that!
 strippable-component-alert-owner = {CAPITALIZE(THE($user))} is removing your {$item}!
-strippable-component-alert-owner-hidden = You feel someone fumbling in your {$slot}!
+strippable-component-alert-owner-hidden = You feel someone fumbling in your {$slot ->
+        [pocket1] pocket
+        [pocket2] pocket
+        [pocket3] pocket
+        [pocket4] pocket
+       *[other] belongings
+    }!
 strippable-component-alert-owner-insert = {CAPITALIZE(THE($user))} is putting {INDEFINITE($item)} {$item} on you!
 strippable-component-alert-owner-insert-hand = {CAPITALIZE(THE($user))} is putting {INDEFINITE($item)} {$item} in your hand!
 

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Felinid
+
+- type: soundCollection
+  id: FelinidBark
+  files:
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew1.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_mew2.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow1.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow2.ogg
+    - /Audio/Nyanotrasen/Voice/Felinid/cat_meow3.ogg
+
+- type: bark
+  id: Felinid
+  name: Felinid
+  volume: 1
+  frequency: 0.5
+  soundCollection:
+    collection: FelinidBark
+  speciesWhitelist:
+    - Felinid
+    - Tajaran
+
+# endregion Felinid

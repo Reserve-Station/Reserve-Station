@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ ClothingNeckBase, BaseSyndicateContraband ] # TODO: Make it ClothingNeckUnbutcherableBase once upstream happens
+  parent: [ Clothing, BaseSyndicateContraband ] #Reserve edit: BombCollarFix
   id: ClothingNeckBombCollar
   name: bomb collar
   description: A bomb collar, it explodes.
@@ -8,7 +8,11 @@
     size: Tiny
   - type: Sprite
     sprite: _Trauma/Clothing/Neck/bombcollar.rsi
+    state: icon #Reserve edit: BombCollarFix
   - type: Clothing
+    quickEquip: true #Reserve edit: BombCollarFix
+    slots: #Reserve edit: BombCollarFix
+    - neck #Reserve edit: BombCollarFix
     sprite: _Trauma/Clothing/Neck/bombcollar.rsi
     stripDelay: 10
     equipDelay: 5
@@ -24,6 +28,9 @@
   - type: DeviceLinkSink
     ports:
     - Trigger
+  - type: Tag #Reserve edit: BombCollarFix
+    tags: #Reserve edit: BombCollarFix
+    - WhitelistChameleon #Reserve edit: BombCollarFix
 
 - type: entity
   parent: [ ClothingNeckBase, SurveillanceWirelessCameraBodyEntertainment, BaseSyndicateContraband ] # TODO: Make it ClothingNeckUnbutcherableBase once upstream happens

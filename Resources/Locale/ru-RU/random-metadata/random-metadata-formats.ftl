@@ -28,7 +28,7 @@ name-format-ert-officer = Офицер { $part0 }
 
 name-format-ert-rifle = Стрелок { $part0 }
 
-name-format-ert-grenade = Гренадер { $part0 }
+name-format-ert-grenade = Гренадёр { $part0 }
 
 name-format-ert-vanguard = Авангард { $part0 }
 

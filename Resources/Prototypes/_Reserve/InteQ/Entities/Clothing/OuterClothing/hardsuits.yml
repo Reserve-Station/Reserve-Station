@@ -1,0 +1,13 @@
+- type: entity
+  parent: [ BaseMajorContraband, ClothingOuterHardsuitSyndie ]
+  id: ClothingOuterHardsuitInteQ
+  name: InteQ hardsuit
+  description: An upgraded version of the syndicate hardsuit that features enhanced fireproofing, pressure resist, and superior armor.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Hardsuits/inteq_hardsuit.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Hardsuits/inteq_hardsuit.rsi
+  - type: ToggleableClothing
+    clothingPrototypes: #Изменение Goobstation
+      head: ClothingHeadHelmetHardsuitInteQ

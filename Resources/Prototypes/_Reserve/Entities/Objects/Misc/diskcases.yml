@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: DiskCase
+  id: BluespaceDiskCase
+  components:
+  - type: Sprite
+    color: "#6fb4ff"
+  - type: Storage
+    grid:
+    - 0,0,3,4
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 100
+      Plasma: 25
+      BSCrystal: 10
+
+- type: entity
+  parent: BluespaceDiskCase
+  id: BluespaceDiskCaseFilled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomCDDisk
+        rolls: !type:RangeNumberSelector
+          range: 4, 10

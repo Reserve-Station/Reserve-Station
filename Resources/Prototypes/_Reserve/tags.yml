@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: Tag
@@ -11,3 +13,18 @@
 
 - type: Tag
   id: Disposal  # For mapping editor
+
+- type: Tag
+  id: CondimentBottle  # Chef belt whitelist
+
+- type: Tag
+  id: Towel  # Janitor belt whitelist
+
+- type: Tag
+  id: CassettePlayer  # Janitor belt whitelist
+
+- type: Tag
+  id: VeteranSecurityMantle
+
+- type: Tag
+  id: SecurityBodycam

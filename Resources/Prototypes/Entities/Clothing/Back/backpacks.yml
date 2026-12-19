@@ -258,6 +258,9 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertmed.rsi
+  - type: Storage  # Reserve edit: Better trinket loadout - kit and survival box don't fit in 9x4
+    grid:
+    - 0,0,9,3
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -294,6 +297,9 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertchaplain.rsi
+  - type: Storage  # Reserve edit: Better trinket loadout - kit and survival box don't fit in 9x4
+    grid:
+    - 0,0,9,3
 
 - type: entity
   parent: ClothingBackpackERTSecurity

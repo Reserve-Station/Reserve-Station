@@ -13,9 +13,9 @@ condition-body-bleeding = - У { $entity } кровотечение.
 condition-body-low-blood = • У { $entity } [color=red]опасно низкий[/color] уровень крови.
 
 condition-organ-damage-Normal = • { $organ } в порядке.
-condition-organ-damage-Damaged = • { $organ } поврежден.
+condition-organ-damage-Damaged = • { $organ } повреждён.
 condition-organ-damage-Destroyed = • { $organ } разрушен...
-condition-organ-rotting = • { $organ } гниет!
+condition-organ-rotting = • { $organ } гниёт!
 condition-none = • Никаких условий не обнаружено.
 
 group-organ-status = { $organ } работоспособен на { $capacity }%
@@ -39,3 +39,5 @@ health-analyzer-window-conditions-text = Состояние
 health-analyzer-solution-bloodstream = Кровоток
 health-analyzer-solution-chemicals = Химикаты
 health-analyzer-solution-stomach = Желудок
+condition-body-trauma-Shrapnel = • В { $woundable } застряла шрапнель.
+condition-body-trauma-Braindeath = • [color=red]Мозг мёртв.[/color] Перед оживлением его нужно восстановить хирургически.

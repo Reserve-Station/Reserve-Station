@@ -56,7 +56,7 @@ public sealed partial class GoobAdminVerbSystem
         {
             Text = "061. " + Loc.GetString("admin-verb-text-make-blob"), // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Blob"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Blob"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 EnsureComp<BlobCarrierComponent>(args.Target).HasMind = HasComp<ActorComponent>(args.Target);
@@ -72,7 +72,7 @@ public sealed partial class GoobAdminVerbSystem
         {
             Text = "004. " + Loc.GetString("admin-verb-text-make-devil"), // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Devil"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Devil"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<DevilRuleComponent>(targetPlayer, "Devil");
@@ -88,7 +88,7 @@ public sealed partial class GoobAdminVerbSystem
             Text = "005. " + Loc.GetString("admin-verb-text-make-shadowling"), // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
             Icon = new SpriteSpecifier.Rsi(
-                new("/Textures/Interface/Misc/job_icons.rsi"), "Shadowling"), // Reserve edit: Fix antag verbs
+                new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Shadowling"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<ShadowlingRuleComponent>(targetPlayer, "Shadowling");
@@ -104,7 +104,7 @@ public sealed partial class GoobAdminVerbSystem
         {
             Text = "006. " + slasherName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Slasher"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Slasher"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");

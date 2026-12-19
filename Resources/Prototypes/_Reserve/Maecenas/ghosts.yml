@@ -1,0 +1,153 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Level 2+
+
+- type: personalGhost
+  id: MaecenasGhostSoul
+  name: maecenas-ghost-soul
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: heart
+
+- type: personalGhost
+  id: MaecenasGhostPylon
+  name: maecenas-ghost-pylon
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: pylon
+
+- type: personalGhost
+  id: MaecenasGhostVolt
+  name: maecenas-ghost-volt
+  tiers: [ Maecenas2, Maecenas3, Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: volt
+
+# Level 4+
+
+- type: personalGhost
+  id: MaecenasGhostSpook
+  name: maecenas-ghost-spook
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Goobstation/Mobs/Demons/spookyghost/ghost1.rsi
+    state: spookyghost
+
+- type: personalGhost
+  id: MaecenasGhostRevenant
+  name: maecenas-ghost-revenant
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: revenant
+
+- type: personalGhost
+  id: MaecenasGhostRevenantDark
+  name: maecenas-ghost-revenant-dark
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: revenant_dark
+
+- type: personalGhost
+  id: MaecenasGhostLuminousEntity
+  name: maecenas-ghost-luminous-entity
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_entity
+
+- type: personalGhost
+  id: MaecenasGhostLuminousObject
+  name: maecenas-ghost-luminous-object
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_object
+
+- type: personalGhost
+  id: MaecenasGhostLuminousPerson
+  name: maecenas-ghost-luminous-person
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: luminous_person
+
+- type: personalGhost
+  id: MaecenasGhostScurret
+  name: maecenas-ghost-scurret
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative_nc.rsi
+    state: scurret
+
+- type: personalGhost
+  id: MaecenasGhostBrullbar
+  name: maecenas-ghost-brullbar
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: brullbar
+
+- type: personalGhost
+  id: MaecenasGhostLootbug
+  name: maecenas-ghost-lootbug
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative.rsi
+    state: lootbug
+
+- type: personalGhost
+  id: MaecenasGhostFerret
+  name: maecenas-ghost-ferret
+  tiers: [ Maecenas4, Maecenas5, MaecenasX ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/derivative_nc.rsi
+    state: ferret
+
+# Event winners
+
+- type: personalGhost
+  id: MaecenasGhostPumpkin
+  name: maecenas-ghost-pumpkin
+  tiers: [ EventHalloween2026 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: pumpkin
+
+- type: personalGhost
+  id: MaecenasGhostPresent
+  name: maecenas-ghost-present
+  tiers: [ EventChristmas2026 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: present
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg1
+  name: maecenas-ghost-easter-egg-1
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg2
+  name: maecenas-ghost-easter-egg-2
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg_present
+
+- type: personalGhost
+  id: MaecenasGhostEasterEgg3
+  name: maecenas-ghost-easter-egg-3
+  tiers: [ EventEaster2027 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Tiers/Ghosts/custom.rsi
+    state: egg_present_2

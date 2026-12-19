@@ -1,9 +1,14 @@
 - type: gameMap
   id: Snowball
   mapName: 'Snowball Station'
-  mapPath: /Maps/snowball.yml
-  minPlayers: 15
-  maxPlayers: 50
+  mapPath: /Maps/_Goobstation/snowball.yml # Goobstation new map path
+  minPlayers: 20
+  maxPlayers: 65
+  # Reserve edit start: Christmas on Reserve
+  conditions:
+  - !type:HolidayMapCondition
+    holidays: [ FestiveSeason ]
+  # Reserve edit end: Christmas on Reserve
   stations:
     Snowball:
       stationProto: StandardNanotrasenStation
@@ -25,6 +30,8 @@
             ChiefEngineer: [ 1, 1 ]
             ResearchDirector: [ 1, 1 ]
             Quartermaster: [ 1, 1 ]
+            NanotrasenRepresentative: [ 1, 1 ] # Reserve edit: Christmas on Reserve
+            BlueshieldOfficer: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             #service (10 - 13)
             Bartender: [ 1, 2 ]
             Botanist: [ 2, 2 ]
@@ -33,6 +40,7 @@
             Chaplain: [ 1, 1 ]
             Librarian: [ 1, 1 ]
             ServiceWorker: [ 2, 2 ]
+            Zookeeper: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             #engineering (5 - 7)
             AtmosphericTechnician: [ 2, 2 ]
             StationEngineer: [ 3, 5 ]
@@ -42,23 +50,38 @@
             MedicalDoctor: [ 3, 5 ]
             MedicalIntern: [ 3, 3 ] #intern, not counted
             Paramedic: [ 1, 1 ]
+            Virologist: [ 1, 1 ] # Reserve edit: Christmas on Reserve
+            Psychologist: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             #science (3 - 5)
             Scientist: [ 3, 5 ]
+            Roboticist: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             ResearchAssistant: [ 3, 3 ] #intern, not counted
             #security (6 - 8)
             Warden: [ 1, 1 ]
             SecurityOfficer: [ 3, 5 ]
             Detective: [ 1, 1 ]
+            Brigmedic: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             SecurityCadet: [ 4, 4 ] #intern, not counted
             Lawyer: [ 1, 1 ]
             #supply (6-8)
             SalvageSpecialist: [ 3, 3 ]
+            ShaftMiner: [ 2, 2 ] # Reserve edit: Christmas on Reserve
             CargoTechnician: [ 3, 5 ]
             #civilian (3+)
             Passenger: [ -1, -1 ] #infinite, not counted
             Clown: [ 1, 1 ]
             Mime: [ 1, 1 ]
             Musician: [ 1, 1 ]
+            Reporter: [ 1, 1 ] # Reserve edit: Christmas on Reserve
+            RadioHost: [ 1, 1 ] # Reserve edit: Christmas on Reserve
+            Boxer: [ 1, 1 ] # Reserve edit: Christmas on Reserve
             #silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+
+        # Goobstation blob-config-start SMALL+
+        - type: StationBlobConfig
+          stageBegin: 25
+          stageCritical: 350
+          stageTheEnd: 700
+        # Goobstation blob-config-end

@@ -1,0 +1,30 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="{Loc 'ghost-target-window-title'}"
+               MinSize="460 450"
+               SetSize="580 620">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4">
+            <LineEdit Name="SearchBar" PlaceHolder="{Loc 'ghost-warp-menu-search'}" HorizontalExpand="True" />
+            <Button Name="RefreshButton" Text="{Loc 'ghost-warp-menu-refresh'}" Margin="4 0 0 0" />
+        </BoxContainer>
+        <Button Name="GhostnadoButton" Text="{Loc 'ghost-target-window-warp-to-most-followed'}" HorizontalExpand="True" Margin="0 0 0 4" />
+        <TabContainer Name="Tabs" VerticalExpand="True" HorizontalExpand="True">
+            <ScrollContainer Name="LocationsScroll" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="LocationsList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
+            </ScrollContainer>
+            <ScrollContainer Name="CrewScroll" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="CrewList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
+            </ScrollContainer>
+            <ScrollContainer Name="AntagsScroll" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="AntagsList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
+            </ScrollContainer>
+            <ScrollContainer Name="GhostRolesScroll" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="GhostRolesList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
+            </ScrollContainer>
+        </TabContainer>
+    </BoxContainer>
+</DefaultWindow>

@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Server.Revenant.EntitySystems;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Revenant.Components;

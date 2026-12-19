@@ -1,0 +1,47 @@
+<Document>
+  # Сад Орхидей
+  [italic]Вы нашли секретную страницу.[/italic]
+
+  [color=#ffa8e8][bold]Orchid Garden[/bold][/color] (или [color=#ffa8e8][bold]Сад Орхидей[/bold][/color]) — небольшая компания, работающая в секторе [color=#F7C430][bold][textlink="Тау Кита" link="TauCeti"][/bold][/color]. Это местное отделение [bold]альтовской[/bold] компании — [bold]альты[/bold] являются расой бионических гуманоидов из отдалённой галактики. Среди самих альт компания носит то же название, только на их родном языке — [bold]алкее[/bold].
+
+  ## Семейное дело
+  Местным отделением владеет мама [bold]Орхи Деи[/bold] — отсюда и название компании, и названия некоторых её линеек продукции, вроде [bold]Бармании Орхидеи[/bold].
+
+  ## Солнце В Бокале
+  Самый известный продукт компании — прохладительный чайный напиток [bold]"Солнце В Бокале"[/bold]. Его главный ингредиент — [color=#ffa8e8][bold]орхито[/bold][/color], освежающий безалкогольный мохито на чайной основе, который придумала сама Орхи Дея.
+  <Box>
+    <GuideEntityEmbed Entity="DrinkOrchitoGlass" Caption="Орхито"/>
+    <GuideEntityEmbed Entity="DrinkOrchitoCan" Caption="Солнце В Бокале"/>
+  </Box>
+
+  Орхито можно найти не только в банках: компания также выпускает орхито-драже и леденцы.
+  <Box>
+    <GuideEntityEmbed Entity="FoodSnackOrchito" Caption="Орхито-драже"/>
+    <GuideEntityEmbed Entity="FoodSnackLollypopOrchito" Caption="Леденец с орхито"/>
+  </Box>
+
+  ## Бармания Орхидеи
+  Линейка безалкогольных напитков и торговых автоматов компании: от больших бутылок до полезных соков в коробках.
+  <Box>
+    <GuideEntityEmbed Entity="VendingMachineBottles" Caption="Большие Напитки Бармании"/>
+    <GuideEntityEmbed Entity="VendingMachineCartons" Caption="Соковый Рай"/>
+  </Box>
+
+  ## Ягодный Взрыв
+  Линейка негазированных напитков "Бум" — от классических вишнёвого и ягодного до тропического, тыквенного и даже картофельного вкусов.
+  <Box>
+    <GuideEntityEmbed Entity="VendingMachineBoom" Caption="Ягодный Взрыв"/>
+    <GuideEntityEmbed Entity="DrinkBerryBoomCan" Caption="Ягодный бум"/>
+    <GuideEntityEmbed Entity="DrinkBungoBoomCan" Caption="Тропический бум"/>
+    <GuideEntityEmbed Entity="DrinkPotatoBoomCan" Caption="Картофельный бум"/>
+  </Box>
+
+  ## Плюшевые Орхи
+  Мама Орхи Деи также шьёт линейку плюшевых игрушек в честь своей дочери.
+  <Box>
+    <GuideEntityEmbed Entity="PlushieCeteraiOrchiDea" Caption="Плюшевая Орхи"/>
+    <GuideEntityEmbed Entity="PlushieCeteraiOrchiDeaMime" Caption="Плюшевая Орхи-мим"/>
+  </Box>
+
+  <!-- Подробнее об альтах: ceterai.github.io/MyEnternia -->
+</Document>

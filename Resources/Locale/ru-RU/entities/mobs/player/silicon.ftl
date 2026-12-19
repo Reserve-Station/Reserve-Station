@@ -44,7 +44,7 @@ ent-PlayerBorgDerelict = { ent-BorgChassisDerelict }
 ent-PlayerBorgDerelictGhostRole = { ent-PlayerBorgDerelict }
     .suffix = Роль призрака
     .desc = { ent-PlayerBorgDerelict.desc }
-ent-PlayerBorgSyndicateInvasionGhostRoleSpawner = борг вторжения Синдиката
+ent-PlayerBorgSyndicateInvasionGhostRoleSpawner = спавнер - случайный борг вторжения Синдиката
     .desc = { ent-MarkerBase.desc }
     .suffix = Роль призрака
 

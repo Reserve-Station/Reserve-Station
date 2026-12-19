@@ -36,3 +36,21 @@ rmc-ui-shoutout-nt = [bold]Nanotrasen funded by: [color=green]{$name}[/color]![/
 
 rmc-ui-discord = Discord
 rmc-ui-patreon = Patreon
+
+rmc-ui-ghost-color-save = Save
+
+rmc-ui-lobby-main = Tiers
+rmc-ui-lobby-main-description = Thank you for supporting Reserve!
+rmc-ui-lobby-main-credits = - A mention in "Credits" [color=#909090](bottom left in the lobby)[/color]
+rmc-ui-lobby-main-shoutout = - A "Reserve funded by" line in the manifest with a custom name
+rmc-ui-lobby-main-lobby-message = - A custom lobby message [color=#909090](bottom left in the lobby)[/color]
+rmc-ui-lobby-main-ghost-color = - Ghost color selection
+rmc-ui-lobby-main-ghost-cosmetics = - Ghost cosmetics selection
+rmc-ui-lobby-main-ghost-particles = - Ghost effect selection
+rmc-ui-lobby-main-ooc-color = - OOC chat name color selection
+rmc-ui-lobby-main-ooc-icons = - OOC chat icon selection
+rmc-ui-lobby-main-sprite-export = - Export any sprite in the round [color=#909090](RMB -> Maecenas actions -> Export sprite)[/color]
+
+rmc-ui-lobby-main-locked-perks = {"\u000A"}[bold]Available on other tiers[/bold]
+rmc-ui-lobby-main-ooc-icons-more = - More OOC chat icons
+rmc-ui-lobby-main-ghost-cosmetics-more = - More ghost cosmetics

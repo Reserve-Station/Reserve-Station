@@ -13,6 +13,7 @@ ent-ClothingHeadsetAltWarden = полноразмерная гарнитура �
     .desc = Модифицированный модульный интерком, позволяющий быстро связываться с командным составом.
 ent-ClothingHeadsetDeathsquad = полноразмерная гарнитура эскадрона смерти
     .desc = { ent-ClothingHeadsetAlt.desc }
+    .suffix = ОБР
 ent-ClothingHeadsetAltSecurityRegular = полноразмерная гарнитура службы безопасности
     .desc = { ent-ClothingHeadsetAlt.desc }
 ent-ClothingHeadsetAltBlueshield = полноразмерная гарнитура офицера Синего Щита

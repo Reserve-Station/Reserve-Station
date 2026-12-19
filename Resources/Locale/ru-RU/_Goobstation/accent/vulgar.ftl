@@ -5,7 +5,7 @@
 accent-vulgar-words-1 = дерьмо
 accent-vulgar-words-2 = дерьмо
 accent-vulgar-words-3 = черт
-accent-vulgar-words-4 = черт возьми
+accent-vulgar-words-4 = чёрт возьми
 accent-vulgar-words-5 = ублюдок
 accent-vulgar-words-6 = СЫН СКУБА
 accent-vulgar-words-7 = кусок дерьма

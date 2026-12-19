@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: patronTier
   id: Staff
   databaseId: 0
@@ -14,7 +18,7 @@
 - type: patronTier
   id: Maecenas1
   databaseId: 1
-  name: maecenas-tier-1
+  name: maecenas
   discordRole: 1367602820106162197
   priority: 50
   icon: OocIconMaecenas
@@ -138,7 +142,7 @@
   databaseId: 8
   name: maecenas-tier-pride
   discordRole: 1325464315909771365
-  priority: 52
+  priority: 53
   icon: OocIconReservePride
   showOnCredits: true
   oocIconTiers:
@@ -149,7 +153,7 @@
   databaseId: 9
   name: maecenas-tier-booster
   discordRole: 1317919938626977874
-  priority: 51
+  priority: 52
   icon: OocIconBooster
   showOnCredits: true
   ghostColor: true
@@ -210,6 +214,30 @@
   name: maecenas-tier-event-halloween-2026
   discordRole: 1561567627032264734
   priority: 102
+  icon: OocIconMC
+  showOnCredits: true
+  ghostCosmetics: true
+  oocIconTiers:
+  - EventWinner
+
+- type: patronTier
+  id: EventChristmas2026
+  databaseId: 103
+  name: maecenas-tier-event-christmas-2026
+  discordRole: 1583127112515068094
+  priority: 103
+  icon: OocIconMC
+  showOnCredits: true
+  ghostCosmetics: true
+  oocIconTiers:
+  - EventWinner
+
+- type: patronTier
+  id: EventEaster2027
+  databaseId: 104
+  name: maecenas-tier-event-easter-2027
+  discordRole: 1371382208983601212
+  priority: 104
   icon: OocIconMC
   showOnCredits: true
   ghostCosmetics: true
@@ -364,3 +392,19 @@
   showOnCredits: false
   oocIconTiers:
   - SentryCadet
+
+- type: patronTier
+  id: MaecenasCoins
+  databaseId: 73
+  name: maecenas-tier-coins
+  discordRole: 1580260022695370903
+  priority: 51
+  icon: OocIconMaecenas
+  showOnCredits: true
+  ghostColor: false
+  ghostCosmetics: false
+  ghostParticles: false
+  lobbyMessage: false
+  roundEndShoutout: false
+  oocIconTiers:
+  - Maecenas1

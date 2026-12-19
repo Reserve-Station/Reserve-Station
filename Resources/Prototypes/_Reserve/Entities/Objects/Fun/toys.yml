@@ -71,3 +71,29 @@
       deconstructionTarget: null
       graph: DoubleToySwordGraph
       node: desword
+
+- type: entity
+  parent: BoxCardboardSmall
+  id: BoxD6Dice
+  components:
+  - type: Sprite
+    scale: 0.75, 0.75
+    layers:
+    - state: box
+    - sprite: Objects/Fun/dice.rsi
+      state: d6_6
+  - type: Item
+    shape:
+    - 0,0,1,0
+  - type: Storage
+    grid:
+    - 0,0,2,1
+    whitelist:
+      tags:
+      - Dice
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomD6DiceTable
+        rolls: !type:RangeNumberSelector
+          range: 3, 6

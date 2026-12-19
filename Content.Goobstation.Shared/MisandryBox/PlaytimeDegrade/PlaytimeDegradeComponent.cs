@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 
 namespace Content.Goobstation.Shared.MisandryBox.PlaytimeDegrade;
 

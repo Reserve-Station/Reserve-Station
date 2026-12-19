@@ -22,7 +22,7 @@
 
 - type: emote
   id: Caw
-  name: Caw
+  name: chat-emote-name-caw  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/caw.png
   whitelist:
@@ -31,17 +31,28 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [caws.]
+  chatMessages: ["chat-emote-msg-caw"]  # Reserve-Localization
   chatTriggers:
     - caws
     - caw
     - cawing
     - cawed
+    # Reserve-Localization-Start
+    - каркает
+    - каркнул
+    - каркнула
+    - каркнули
+    - каркнуло
+    - закаркал
+    - закаркала
+    - закаркали
+    - закаркало
+    # Reserve-Localization-End
 
 #Vulpkanin
 - type: emote
   id: Bark
-  name: Bark
+  name: chat-emote-name-bark  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/bark.png
   whitelist:
@@ -50,16 +61,28 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [barks.]
+  chatMessages: ["chat-emote-msg-bark"]  # Reserve-Localization
   chatTriggers:
     - bark
     - barks
     - barked
     - barking
+    # Reserve-Localization-Start
+    - лает
+    - гавкает
+    - гавкнул
+    - гавкнула
+    - гавкнули
+    - гавкнуло
+    - залаял
+    - залаяла
+    - залаяли
+    - залаяло
+    # Reserve-Localization-End
 
 - type: emote
   id: Snarl
-  name: Snarl
+  name: chat-emote-name-snarl  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/snarl.png
   whitelist:
@@ -68,16 +91,28 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [snarls.]
+  chatMessages: ["chat-emote-msg-snarl"]  # Reserve-Localization
   chatTriggers:
     - snarl
     - snarls
     - snarled
     - snarling
+    # Reserve-Localization-Start
+    - огрызается
+    - скалится
+    - огрызнулся
+    - огрызнулась
+    - огрызнулись
+    - огрызнулось
+    - оскалился
+    - оскалилась
+    - оскалились
+    - оскалилось
+    # Reserve-Localization-End
 
 - type: emote
   id: Whine
-  name: Whine
+  name: chat-emote-name-whine  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/whine.png
   whitelist:
@@ -86,16 +121,23 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [whines.]
+  chatMessages: ["chat-emote-msg-whine"]  # Reserve-Localization
   chatTriggers:
     - whine
     - whines
     - whined
     - whining
+    # Reserve-Localization-Start
+    - скулит
+    - заскулил
+    - заскулила
+    - заскулили
+    - заскулило
+    # Reserve-Localization-End
 
 - type: emote
   id: Howl
-  name: Howl
+  name: chat-emote-name-howl  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/howl.png
   whitelist:
@@ -104,16 +146,23 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [howls.]
+  chatMessages: ["chat-emote-msg-howl"]  # Reserve-Localization
   chatTriggers:
     - howl
     - howls
     - howling
     - howled
+    # Reserve-Localization-Start
+    - воет
+    - завыл
+    - завыла
+    - завыли
+    - завыло
+    # Reserve-Localization-End
 
 - type: emote
   id: Awoo
-  name: Awoo
+  name: chat-emote-name-awoo  # Reserve-Localization
   category: Vocal
   icon: _Goobstation/Interface/Emotes/awoo.png
   whitelist:
@@ -122,12 +171,17 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [awoos.]
+  chatMessages: ["chat-emote-msg-awoo"]  # Reserve-Localization
   chatTriggers:
     - awoo
     - awoos
     - awooing
     - awooed
+    # Reserve-Localization-Start
+    - ауу
+    - аууу
+    - ауууу
+    # Reserve-Localization-End
 
 # Feroxi
 - type: emote
@@ -141,7 +195,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [gnashes.]
+  chatMessages: ["chat-emote-msg-gnash"]  # Reserve-Localization
   chatTriggers:
     - gnash
     - gnashes
@@ -163,3 +217,11 @@
     - gnashed her teeth
     - gnashed his teeth
     - gnashed its teeth
+    # Reserve-Localization-Start
+    - скрежещет зубами
+    - скрипит зубами
+    - заскрежетал зубами
+    - заскрежетала зубами
+    - заскрежетали зубами
+    - заскрежетало зубами
+    # Reserve-Localization-End

@@ -14,7 +14,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: PC-Luxury
+      name: PC-Люкс  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.50006104,-0.5
       parent: invalid

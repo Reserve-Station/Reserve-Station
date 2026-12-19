@@ -11,3 +11,4 @@ ent-ContrabandDetectorFrame = рамка детектора контрабанд
     .desc = Деталь детектора.
 ent-ContrabandDetectorCircuitboard = плата детектора контрабанды
     .desc = Электронная плата, используемая в детекторе контрабанды.
+    .suffix = { ent-BaseElectronics.suffix }

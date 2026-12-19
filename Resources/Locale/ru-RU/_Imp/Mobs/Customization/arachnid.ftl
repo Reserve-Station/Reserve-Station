@@ -1,34 +1,34 @@
 # Chest
 
-marking-ArachnidOverlayFluffy = Пушистый
+marking-ArachnidOverlayFluffy = Арахнид - пушок (пушистый)
 
 marking-ArachnidOverlayFluffy-fluffy = Пушистик
 
-marking-ArachnidTorsoSegments = Сегментированная грудь
+marking-ArachnidTorsoSegments = Арахнид - грудь (сегментированная)
 
 marking-ArachnidTorsoSegments-segments1 = Грудь
 
 marking-ArachnidTorsoSegments-segments2 = Живот
 
-marking-SpiderMirror = Зеркало
+marking-SpiderMirror = Арахнид - грудь (зеркало)
 
 marking-SpiderMirror-mirror = Зеркало
 
-marking-ArachnidHeadSegments = Сегментированная голова
+marking-ArachnidHeadSegments = Арахнид - голова (сегментированная)
 
 marking-ArachnidHeadSegments-segments1 = Голова
 
 marking-ArachnidHeadSegments-segments2 = Полоса
 
-marking-WhipSpiderMouth = Хелицеры (Кнут)
+marking-WhipSpiderMouth = Арахнид - ротовые части (кнут)
 
 marking-WhipSpiderMouth-whipspidermouth = Хелицеры
 
 marking-ArachnidEyesDefault = Глаза
 
-marking-ArachnidEyesDefault-eyes = Глаза (По умолчанию)
+marking-ArachnidEyesDefault-eyes = Глаза (по умолчанию)
 
-marking-ArachnidEyesJumper = Глаза прыгуна
+marking-ArachnidEyesJumper = Арахнид - глаза (прыгуна)
 
 marking-ArachnidEyesJumper-jumper1 = Внешний правый
 
@@ -38,7 +38,7 @@ marking-ArachnidEyesJumper-jumper3 = Внутренний левый
 
 marking-ArachnidEyesJumper-jumper4 = Внешний левый
 
-marking-ArachnidEyesJumperGlowing = Светящиеся глаза прыгуна
+marking-ArachnidEyesJumperGlowing = Арахнид - глаза (светящиеся прыгуна)
 
 marking-ArachnidEyesJumperGlowing-jumper1 = Внешний правый
 
@@ -48,7 +48,7 @@ marking-ArachnidEyesJumperGlowing-jumper3 = Внутренний левый
 
 marking-ArachnidEyesJumperGlowing-jumper4 = Внешний левый
 
-marking-ArachnidEyesRound = Круглые глаза
+marking-ArachnidEyesRound = Арахнид - глаза (круглые)
 
 marking-ArachnidEyesRound-round1 = Внутренний
 
@@ -58,7 +58,7 @@ marking-ArachnidEyesRound-round3 = Внешний
 
 marking-ArachnidEyesRound-round4 = Боковые
 
-marking-ArachnidEyesRoundGlowing = Светящиеся круглые глаза
+marking-ArachnidEyesRoundGlowing = Арахнид - глаза (светящиеся круглые)
 
 marking-ArachnidEyesRoundGlowing-round1 = Внутренний
 
@@ -68,7 +68,7 @@ marking-ArachnidEyesRoundGlowing-round3 = Внешний
 
 marking-ArachnidEyesRoundGlowing-round4 = Боковые
 
-marking-SpiderEyesMulti = Многоцветные глаза
+marking-SpiderEyesMulti = Арахнид - глаза (многоцветные)
 
 marking-SpiderEyesMulti-multi1 = Верх
 
@@ -78,35 +78,35 @@ marking-SpiderEyesMulti-multi3 = Нижний средний
 
 marking-SpiderEyesMulti-multi4 = Низ
 
-marking-SpiderGlowEyes = Светящиеся глаза
+marking-SpiderGlowEyes = Арахнид - глаза (светящиеся)
 
 marking-SpiderGlowEyes-glow = Светящиеся глаза
 
-marking-ArachnidRArmSegments = Сегментированная рука (правая)
+marking-ArachnidRArmSegments = Арахнид - правая рука (сегментированная)
 
 marking-ArachnidRArmSegments-segments1 = Плечо
 
 marking-ArachnidRArmSegments-segments2 = Предплечье
 
-marking-ArachnidLArmSegments = Сегментированная рука (левая)
+marking-ArachnidLArmSegments = Арахнид - левая рука (сегментированная)
 
 marking-ArachnidLArmSegments-segments1 = Плечо
 
 marking-ArachnidLArmSegments-segments2 = Предплечье
 
-marking-ArachnidRLegSegments = Сегментированная нога (правая)
+marking-ArachnidRLegSegments = Арахнид - правая нога (сегментированная)
 
 marking-ArachnidRLegSegments-segments1 = Бедро
 
 marking-ArachnidRLegSegments-segments2 = Голень
 
-marking-ArachnidLLegSegments = Сегментированная нога (левая)
+marking-ArachnidLLegSegments = Арахнид - левая нога (сегментированная)
 
 marking-ArachnidLLegSegments-segments1 = Бедро
 
 marking-ArachnidLLegSegments-segments2 = Голень
 
-marking-UndergarmentTopBinderA = Биндер
+marking-UndergarmentTopBinderA = Утягивающий топ
 
 marking-UndergarmentTopBinderA-binder = Биндер
 
@@ -144,22 +144,22 @@ marking-SpiderHair2 = Длинные рожки
 
 marking-SpiderHair3 = Пряди
 
-marking-ArachnidCheliceraeSmall = Малые хелицеры
+marking-ArachnidCheliceraeSmall = Арахнид - ротовые части (малые)
 
 marking-ArachnidCheliceraeSmall-small = Хелицеры
 
-marking-AbdomenBasic = Брюшко (базовое)
+marking-AbdomenBasic = Арахнид - брюшко (базовое)
 
 marking-AbdomenBasic-abdomenbasic1 = Ноги
 
 marking-AbdomenBasic-abdomenbasic2 = Брюшко
 
-marking-AbdomenWidow = Брюшко (вдовы)
+marking-AbdomenWidow = Арахнид - брюшко (вдовы)
 
 marking-AbdomenWidow-widow1 = Брюшко и руки
 
 marking-AbdomenWidow-widow2 = Узоры
 
-marking-CreepyArms = Жуткие руки
+marking-CreepyArms = Арахнид - руки (жуткие)
 
 marking-CreepyArms-creepy = Жуткие руки

@@ -12,3 +12,7 @@ ent-RogueAscendedInfectionObjective = { ent-BaseRogueAscendedObjective }
     .desc = { ent-BaseRogueAscendedObjective.desc }
 ent-RogueAscendedSurviveObjective = Выжить
     .desc = Выжить до конца всего сущего.
+ent-ColossusSurviveObjective = ВЫСТОЯТЬ
+    .desc = Выстойте до конца всего сущего.
+ent-ColossusEffigyObjective = ПРИЗВАТЬ
+    .desc = Призовите энтропийное изваяние.

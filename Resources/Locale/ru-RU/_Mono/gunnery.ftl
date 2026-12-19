@@ -6,6 +6,7 @@ gunnery-unselect-all = Снять выделение
 gunnery-guns = Орудия
 
 gunnery-server-examine-detail = Сервер использует [color={ $valueColor }]{ $usedProcessingPower }/{ $processingPower }[/color] своей вычислительной мощности.
+ship-gun-class-component-examine-detail = Этому орудию требуется [color=yellow]{ $processingPower }[/color] вычислительной мощности для работы.
 
 gunnery-select-ballistics = Баллистика
 gunnery-select-energy = Энергия

@@ -8,6 +8,7 @@
   startingGear: PassengerGear
   icon: "JobIconPassenger"
   supervisors: job-supervisors-everyone
+  guides: [ Passenger, Games, FitnessAndSports, Painting ] # Reserve
   goobcoins: 20 #Goob content
   weight: 1  # Reserve edit: Fix Service Department job order
   access:
@@ -19,10 +20,11 @@
       factions:
       - NanoTrasen
       - Assistant
-  - !type:PlaytimeDegrade # MisandryBox - tider main syndrome
-    since: 600
-    until: 24600
-    disarmMalus: true
+  # Reserve edit: Remove assistant playtime degradation
+  # - !type:PlaytimeDegrade # MisandryBox - tider main syndrome
+  #   since: 600
+  #   until: 24600
+  #   disarmMalus: true
   alternateTitles: # Reserve - alternate titles
   - AssistantPassenger
   - AssistantVisitor

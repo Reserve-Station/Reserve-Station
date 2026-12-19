@@ -1,7 +1,7 @@
 - type: breed
   id: BaseMutation
   abstract: true
-  breedName: base mutation
+  breedName: xenobio-breed-undetermined # Reserve edit: localization-fix
   components:
   - type: Slime
     breed: GreyMutation

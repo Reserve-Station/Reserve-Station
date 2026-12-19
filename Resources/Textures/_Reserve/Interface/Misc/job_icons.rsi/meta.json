@@ -1,0 +1,89 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-4.0",
+    "copyright": "Made by Ceterai on GitHub. Ninja, NukeOpsClown, NukeOps, NukeOpsMedic, NukeOpsCommander, Pirate, DemonSlaughter, CorporateAgent, Blob and Shadowling made by OplotVoobrajeniya on GitHub.",
+    "size": {
+        "x": 8,
+        "y": 8
+    },
+    "states": [
+        {
+            "name": "Abductor"
+        },
+        {
+            "name": "AbductorVictim"
+        },
+        {
+            "name": "ChaplainDark"
+        },
+        {
+            "name": "ClownTunnel"
+        },
+        {
+            "name": "Contractor"
+        },
+        {
+            "name": "ChosenOne"
+        },
+        {
+            "name": "DarkLord"
+        },
+        {
+            "name": "DemonLaughter"
+        },
+        {
+            "name": "Devil"
+        },
+        {
+            "name": "Heretic"
+        },
+        {
+            "name": "MimeAssassin"
+        },
+        {
+            "name": "PirateCaptain"
+        },
+        {
+            "name": "SingulothKnight"
+        },
+        {
+            "name": "Slasher"
+        },
+        {
+            "name": "Thief"
+        },
+        {
+            "name": "Vampire"
+        },
+        {
+            "name": "Ninja"
+        },
+        {
+            "name": "NukeOpsClown"
+        },
+        {
+            "name": "NukeOps"
+        },
+        {
+            "name": "NukeOpsMedic"
+        },
+        {
+            "name": "NukeOpsCommander"
+        },
+        {
+            "name": "Pirate"
+        },
+        {
+            "name": "DemonSlaughter"
+        },
+        {
+            "name": "CorporateAgent"
+        },
+        {
+            "name": "Blob"
+        },
+        {
+            "name": "Shadowling"
+        }
+    ]
+}

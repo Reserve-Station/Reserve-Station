@@ -15,26 +15,31 @@
       - !type:Polymorph
         prototype: ForcedCarpSentient
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 50
       - !type:SpaceAdaptation
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 20
       - !type:GenericStatusEffect
         key: Stutter
         component: StutteringAccent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 15
       - !type:Jitter
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 15
       - !type:Drunk
         boozePower: 2
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 15
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSeeingRainbow
@@ -46,32 +51,33 @@
         walkSpeedModifier: 0.6
         sprintSpeedModifier: 0.6
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: Carpozine
           min: 15
       - !type:ModifyParalysis
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
+          reagent: Carpozine
           min: 15
         probability: 0.5
         time: 4
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: Carpozine
           min: 50
         reagent: Carpozine
         amount: -20
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: Carpozine
           min: 15
         reagent: UnstableMutagen
         amount: 0.5
       - !type:AdjustReagent
         conditions:
-        - !type:ReagentThresholdCondition
+        - !type:ReagentCondition
           reagent: Carpozine
           min: 15
         reagent: Pendetide

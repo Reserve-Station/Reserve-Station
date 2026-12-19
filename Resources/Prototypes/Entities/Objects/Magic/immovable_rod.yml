@@ -40,7 +40,7 @@
         - MidImpassable
   - type: WarpPoint
     follow: true
-    location: immovable rod
+    location: Неподвижный жезл  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

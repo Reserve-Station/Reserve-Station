@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.NTR;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.NTR;
 using Content.Goobstation.Shared.NTR.Documents;
 using Content.Goobstation.Shared.NTR.Events;
@@ -45,11 +45,6 @@ public sealed partial class NtrTaskSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
 
     private const string NameIdentifierGroup = "Task";
-
-    // Reserve start: update throttle
-    private const float UpdateInterval = 1f;
-    private float _updateTimer = UpdateInterval;
-    // Reserve end
 
     public override void Initialize()
     {
@@ -157,16 +152,6 @@ public sealed partial class NtrTaskSystem : EntitySystem
     #region Task Lifecycle
     public override void Update(float frameTime)
     {
-        // Reserve start: update throttle
-        base.Update(frameTime);
-
-        _updateTimer += frameTime;
-        if (_updateTimer < UpdateInterval)
-            return;
-
-        _updateTimer -= UpdateInterval;
-        // Reserve end
-
         var query = EntityQueryEnumerator<NtrTaskDatabaseComponent>();
         while (query.MoveNext(out var uid, out var db))
         {

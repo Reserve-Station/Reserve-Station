@@ -54,4 +54,4 @@ job-name-navy-captain = капитан ВКФ
 
 job-name-navy-officer = офицер ЦК
 
-job-name-outercommander = офицер ТСФ
+job-name-outercommander = офицер ВнешКома

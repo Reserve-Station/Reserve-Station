@@ -12857,7 +12857,7 @@ entities:
   - uid: 13386
     components:
     - type: MetaData
-      name: SEC "Patrule-2"
+      name: SEC "Патруль-2"  # Reserve edit: Ghost warp menu
     - type: Transform
       rot: 4.71238898038469 rad
       pos: 80.81577,-15.422404
@@ -13102,7 +13102,7 @@ entities:
   - uid: 21114
     components:
     - type: MetaData
-      name: CMD "Rainy day"
+      name: CMD "Дождливый день"  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -17.420502,10.4385195
       parent: 1
@@ -13257,7 +13257,7 @@ entities:
   - uid: 30902
     components:
     - type: MetaData
-      name: MED "First aid"
+      name: MED "Первая помощь"  # Reserve edit: Ghost warp menu
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 40.83828,68.43776
@@ -13679,7 +13679,7 @@ entities:
   - uid: 37842
     components:
     - type: MetaData
-      name: SUP "Based taxi"
+      name: SUP "Базированное такси"  # Reserve edit: Ghost warp menu
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 28.874403,-77.32722
@@ -217353,105 +217353,105 @@ entities:
       pos: 83.5,65.5
       parent: 2
     - type: WarpPoint
-      location: Brig - HoS
+      location: 'Бриг: кабинет ГСБ'  # Reserve edit: Ghost warp menu
   - uid: 16953
     components:
     - type: Transform
       pos: 0.5,0.5
       parent: 13386
     - type: WarpPoint
-      location: Brig - Shuttle
+      location: 'Бриг: шаттл'  # Reserve edit: Ghost warp menu
   - uid: 36102
     components:
     - type: Transform
       pos: 3.5,1.5
       parent: 21114
     - type: WarpPoint
-      location: Command - Shuttle
+      location: 'Командование: шаттл'  # Reserve edit: Ghost warp menu
   - uid: 39148
     components:
     - type: Transform
       pos: -91.5,155.5
       parent: 2
     - type: WarpPoint
-      location: Sci - Servers
+      location: 'Научный: серверная'  # Reserve edit: Ghost warp menu
   - uid: 39149
     components:
     - type: Transform
       pos: -110.5,33.5
       parent: 2
     - type: WarpPoint
-      location: Eng - storage
+      location: 'Инженерный: склад'  # Reserve edit: Ghost warp menu
   - uid: 39150
     components:
     - type: Transform
       pos: -40.5,81.5
       parent: 2
     - type: WarpPoint
-      location: Center - Gateways
+      location: 'Центр: врата'  # Reserve edit: Ghost warp menu
   - uid: 39151
     components:
     - type: Transform
       pos: -127.5,47.5
       parent: 2
     - type: WarpPoint
-      location: Eng - AME
+      location: 'Инженерный: ДАМ'  # Reserve edit: Ghost warp menu
   - uid: 39152
     components:
     - type: Transform
       pos: -40.5,106.5
       parent: 2
     - type: WarpPoint
-      location: Center - Bridge
+      location: 'Центр: мостик'  # Reserve edit: Ghost warp menu
   - uid: 39153
     components:
     - type: Transform
       pos: -76.5,104.5
       parent: 2
     - type: WarpPoint
-      location: Center - Bathhouse
+      location: 'Центр: баня'  # Reserve edit: Ghost warp menu
   - uid: 39154
     components:
     - type: Transform
       pos: -25.5,200.5
       parent: 2
     - type: WarpPoint
-      location: Med - Cryo
+      location: 'Медотсек: криокапсулы'  # Reserve edit: Ghost warp menu
   - uid: 39155
     components:
     - type: Transform
       pos: -11.5,77.5
       parent: 2
     - type: WarpPoint
-      location: Center - EVA
+      location: 'Центр: EVA'  # Reserve edit: Ghost warp menu
   - uid: 39162
     components:
     - type: Transform
       pos: 61.5,59.5
       parent: 2
     - type: WarpPoint
-      location: Brig - Armory
+      location: 'Бриг: оружейная'  # Reserve edit: Ghost warp menu
   - uid: 41501
     components:
     - type: Transform
       pos: -25.5,-12.5
       parent: 2
     - type: WarpPoint
-      location: Cargo - QM
+      location: 'Карго: кабинет КМ'  # Reserve edit: Ghost warp menu
   - uid: 42887
     components:
     - type: Transform
       pos: 1.5,-0.5
       parent: 30902
     - type: WarpPoint
-      location: Med - Shuttle
+      location: 'Медотсек: шаттл'  # Reserve edit: Ghost warp menu
   - uid: 42888
     components:
     - type: Transform
       pos: 0.5,-1.5
       parent: 37842
     - type: WarpPoint
-      location: Cargo - Taxi Shuttle
+      location: 'Карго: шаттл-такси'  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 454

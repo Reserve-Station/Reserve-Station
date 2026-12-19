@@ -9,10 +9,6 @@ admin-guard-title-perms-updated = Admin permissions changed
 admin-guard-title-perms-removed = Admin permissions removed
 admin-guard-title-discord-linked = Discord account linked
 admin-guard-title-discord-unlinked = Discord account unlinked
-admin-guard-title-currency-added = Admin gave coins
-admin-guard-title-currency-removed = Admin took coins
-admin-guard-title-currency-set = Admin set balance
-admin-guard-title-currency-transfer = Coins transferred between players
 admin-guard-title-perms-violation = :rotating_light: Blocked permission change attempt
 admin-guard-title-session-login = Admin session started
 admin-guard-title-session-reload = Admin session permissions changed
@@ -28,10 +24,6 @@ admin-guard-field-rank = Group
 admin-guard-field-flags = Flags
 admin-guard-field-suspended = Suspended
 admin-guard-field-discord = Discord
-admin-guard-field-amount = Amount
-admin-guard-field-balance = Balance
-admin-guard-field-from = Sender
-admin-guard-field-to = Recipient
 admin-guard-field-reason = Reason
 admin-guard-field-suppressed = Repeats
 admin-guard-field-source = Source
@@ -75,3 +67,24 @@ admin-guard-watchlist-joined = **Watchlisted player:** { $player } joined the se
 admin-guard-watchlist-message = **Text:** { $message }
 admin-guard-watchlist-expiry = **Expires:** { $expiry }
 admin-guard-userid-mismatch = { $name } is attempting to connect with a userid from { $main }.
+
+# Coin log: one line per event, like the Discord bot's (admin.coin_discord_channel_id)
+# Used when admin.coin_discord_label isn't set
+admin-guard-coin = GC
+admin-guard-coin-add = admin: give
+admin-guard-coin-remove = admin: take
+admin-guard-coin-set = admin: set balance
+admin-guard-coin-transfer = transfer
+admin-guard-coin-token = purchase
+admin-guard-coin-token-refund = purchase failed: refund
+admin-guard-coin-round = round #{ $round } results
+admin-guard-coin-round-players = { $count } { $count ->
+    [one] player
+   *[other] players
+}
+admin-guard-coin-round-total = total { $total }
+admin-guard-coin-round-unpaid = ⚠️ { $count } not paid
+admin-guard-coin-round-failed = not paid
+admin-guard-coin-round-shift = 💼 shift { $amount }
+admin-guard-coin-round-shift-job = 💼 shift ({ $job }) { $amount }
+admin-guard-coin-round-objectives = 🎯 objectives { $amount }

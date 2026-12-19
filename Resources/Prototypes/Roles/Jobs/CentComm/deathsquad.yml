@@ -50,6 +50,10 @@
     - WelderExperimental
     - BlueShieldShieldEvilFilled # Goobstation
     - DeterrentCaseFilled
+    # Reserve edit start: Better trinket loadout
+    - TowelColorDeathSquad
+    - LighterDeathSquad
+    # Reserve edit end: Better trinket loadout
   inhand:
   - WeaponPulseRifle
     # Goobstation End

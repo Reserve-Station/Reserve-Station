@@ -74,7 +74,7 @@ ent-SpawnPointBoxer = { ent-SpawnPointJobBase }
 
 ent-SpawnPointBorg = { ent-SpawnPointJobBase }
     .desc = { ent-SpawnPointJobBase.desc }
-    .suffix = Киборг
+    .suffix = Борг
 
 ent-SpawnPointCaptain = { ent-SpawnPointJobBase }
     .desc = { ent-SpawnPointJobBase.desc }

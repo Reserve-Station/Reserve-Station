@@ -19,7 +19,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: SRV-Gymnasium
+      name: SRV-Спортзал  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.5416667,-0.47916666
       parent: invalid

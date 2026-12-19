@@ -11727,7 +11727,7 @@ entities:
   - uid: 21128
     components:
     - type: MetaData
-      name: Unknown shuttle
+      name: Неизвестный шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 71.68206,24.228188
       parent: 17546
@@ -65013,9 +65013,9 @@ entities:
       pos: -18.5,27.5
       parent: 2
     - type: NavMapBeacon
-      text: Interrogation
+      text: Допросная  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Interrogation
+      location: Допросная  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconDisposals
   entities:
   - uid: 14853
@@ -65029,9 +65029,9 @@ entities:
       pos: 14.5,24.5
       parent: 2
     - type: NavMapBeacon
-      text: Bathroom
+      text: Уборная  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Bathroom
+      location: Уборная  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconDorms
   entities:
   - uid: 20840
@@ -65054,9 +65054,9 @@ entities:
       pos: -66.5,-31.5
       parent: 2
     - type: NavMapBeacon
-      text: Secondary Shuttle Dock
+      text: Второй док шаттлов  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Secondary Shuttle Dock
+      location: Второй док шаттлов  # Reserve edit: Ghost warp menu
   - uid: 7059
     components:
     - type: Transform
@@ -65083,9 +65083,9 @@ entities:
       pos: 66.5,20.5
       parent: 2
     - type: NavMapBeacon
-      text: Tertiary Shuttle Dock
+      text: Третий док шаттлов  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Tertiary Shuttle Dock
+      location: Третий док шаттлов  # Reserve edit: Ghost warp menu
   - uid: 21053
     components:
     - type: Transform
@@ -65099,9 +65099,9 @@ entities:
       pos: -47.5,1.5
       parent: 2
     - type: NavMapBeacon
-      text: Evacuation
+      text: Зал эвакуации  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Evacuation
+      location: Зал эвакуации  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEVAStorage
   entities:
   - uid: 20843
@@ -65143,7 +65143,7 @@ entities:
       pos: -33.5,-28.5
       parent: 2
     - type: NavMapBeacon
-      text: Boxing Ring
+      text: Боксёрский ринг  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconKitchen
   entities:
   - uid: 20848
@@ -65269,9 +65269,9 @@ entities:
       pos: -47.5,12.5
       parent: 2
     - type: NavMapBeacon
-      text: Arcade
+      text: Аркадный зал  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Arcade
+      location: Аркадный зал  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSingularity
   entities:
   - uid: 17163
@@ -65313,9 +65313,9 @@ entities:
       pos: 9.5,-39.5
       parent: 2
     - type: NavMapBeacon
-      text: Boards
+      text: Хранилище плат  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Boards
+      location: Хранилище плат  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconTelecoms
   entities:
   - uid: 20861
@@ -65329,9 +65329,9 @@ entities:
       pos: 14.5,-46.5
       parent: 2
     - type: NavMapBeacon
-      text: Cameras
+      text: Камеры наблюдения  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Cameras
+      location: Камеры наблюдения  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconTheater
   entities:
   - uid: 20874
@@ -78347,7 +78347,7 @@ entities:
     - type: Transform
       pos: -45.10429,-48.580776
       parent: 2
-- proto: FloraTreeChristmas02
+- proto: FloraTreeChristmas03
   entities:
   - uid: 21377
     components:
@@ -152104,7 +152104,7 @@ entities:
       pos: 8.5,-3.5
       parent: 21128
     - type: WarpPoint
-      location: Unknown shuttle
+      location: Неизвестный шаттл  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 3471

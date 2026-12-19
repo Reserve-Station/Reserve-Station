@@ -8,6 +8,7 @@
   startingGear: PsychologistGear
   icon: "JobIconPsychologist"
   supervisors: job-supervisors-cmo
+  guides: [ Psychologist ] # Reserve
   goobcoins: 15 #Goob content
   weight: 7  # Reserve edit: Fix Assistant job order
   access:
