@@ -80,6 +80,7 @@
   - TapeDeckCircuitboard
   - StationRadioServerCircuitboard
   - StationRadioRigCircuitboard
+  - BluespaceDiskCase  # Reserve edit: Bluespace CD cases
   position: 2,6
   technologyPrerequisites:
   - ExtendedCommunications

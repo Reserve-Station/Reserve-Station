@@ -86,3 +86,32 @@
   result: BluespaceDrinkKettleAdvanced
 
 # endregion
+
+# region Static, Music
+
+- type: latheRecipePack
+  id: DiskCasesStatic
+  recipes:
+  - DiskCase
+
+- type: latheRecipe
+  id: DiskCase
+  result: DiskCase
+  completetime: 1
+  materials:
+    Plastic: 200
+
+# endregion
+
+# region Dynamic, Music
+
+- type: latheRecipe
+  id: BluespaceDiskCase
+  result: BluespaceDiskCase
+  completetime: 3
+  materials:
+    Plastic: 400
+    Plasma: 100
+    BSCrystal: 40
+
+# endregion
