@@ -12,9 +12,10 @@ ent-SpiderWebPassage = плотная паутина
 ent-ActionWebPassage = Паутинный проход
     .desc = Сплести плотную паутину, сквозь которую могут пролезть только пауки.
 web-passage-action-blocked = Здесь уже есть паутина!
+maint-spider-population-cap = Пауков вокруг и так слишком много!
 
 ghost-role-information-maint-spider-name = Паук техтоннелей
-ghost-role-information-maint-spider-desc = Ешьте, растите, созидайте и разрушайте. Вы — настоящая машина для убийств: откладывайте яйца и выводите новых пауков. Используйте +i для общения с другими пауками.
-ghost-role-information-maint-spider-rules = Вы — [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде со всеми остальными пауками техтоннелей. Размножайтесь.
+ghost-role-information-maint-spider-desc = Ешьте, растите, созидайте и разрушайте. Вы - настоящая машина для убийств: откладывайте яйца и выводите новых пауков. Используйте +i для общения с другими пауками.
+ghost-role-information-maint-spider-rules = Вы - [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде со всеми остальными пауками техтоннелей. Размножайтесь.
 
 collective-mind-spider = Паучий разум

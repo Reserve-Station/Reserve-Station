@@ -12,6 +12,7 @@ ent-SpiderWebPassage = dense web
 ent-ActionWebPassage = Web passage
     .desc = Weave a dense web that only spiders can crawl through.
 web-passage-action-blocked = There is already a web here!
+maint-spider-population-cap = There are too many spiders around already!
 
 ghost-role-information-maint-spider-name = Maintenance Spider
 ghost-role-information-maint-spider-desc = Eat, grow, create and destroy. You are a true killing machine: lay eggs and make more spiders. Use +i to talk to other spiders.

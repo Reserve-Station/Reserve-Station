@@ -3,22 +3,25 @@
 using Content.Goobstation.Shared._Reserve.Spider;
 using Content.Server.Popups;
 using Content.Shared.DoAfter;
-using Content.Shared.Maps;
 using Content.Shared.Spider;
+using Robust.Shared.Map.Components;
 
 namespace Content.Goobstation.Server._Reserve.Spider;
 
-public sealed partial class WebPassageActionSystem : SharedWebPassageActionSystem
+public sealed partial class WebPassageActionSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private PopupSystem _popup = default!;
-    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
-    private readonly HashSet<EntityUid> _tileEntities = [];
+    private EntityQuery<SpiderWebObjectComponent> _webQuery;
 
     public override void Initialize()
     {
         base.Initialize();
+
+        _webQuery = GetEntityQuery<SpiderWebObjectComponent>();
+
         SubscribeLocalEvent<WebPassageActionComponent, WebPassageActionEvent>(OnAction);
         SubscribeLocalEvent<WebPassageActionComponent, WebPassageDoAfterEvent>(OnDoAfter);
     }
@@ -28,7 +31,7 @@ public sealed partial class WebPassageActionSystem : SharedWebPassageActionSyste
         if (args.Handled || !CanPlaceWeb(ent))
             return;
 
-        var doAfterArgs = new DoAfterArgs(EntityManager, ent, TimeSpan.FromSeconds(ent.Comp.DoAfter), new WebPassageDoAfterEvent(), ent)
+        var doAfterArgs = new DoAfterArgs(EntityManager, ent, ent.Comp.DoAfter, new WebPassageDoAfterEvent(), ent)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
@@ -52,17 +55,19 @@ public sealed partial class WebPassageActionSystem : SharedWebPassageActionSyste
     private bool CanPlaceWeb(EntityUid uid)
     {
         var xform = Transform(uid);
-        if (xform.GridUid == null || xform.ParentUid != xform.GridUid)
+        if (xform.GridUid is not { } gridUid
+            || xform.ParentUid != gridUid
+            || !TryComp<MapGridComponent>(gridUid, out var grid))
         {
             _popup.PopupEntity(Loc.GetString("spider-web-action-nogrid"), uid, uid);
             return false;
         }
 
-        _tileEntities.Clear();
-        _turf.GetEntitiesInTile(xform.Coordinates, _tileEntities);
-        foreach (var entity in _tileEntities)
+        var tile = _map.TileIndicesFor(gridUid, grid, xform.Coordinates);
+        var anchored = _map.GetAnchoredEntities((gridUid, grid), tile);
+        while (anchored.MoveNext(out var entity))
         {
-            if (!HasComp<SpiderWebObjectComponent>(entity))
+            if (!_webQuery.HasComp(entity.Value))
                 continue;
 
             _popup.PopupEntity(Loc.GetString("web-passage-action-blocked"), uid, uid);

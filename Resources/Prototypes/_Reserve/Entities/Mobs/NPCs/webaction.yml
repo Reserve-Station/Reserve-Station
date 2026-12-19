@@ -8,5 +8,6 @@
   components:
   - type: Action
     icon: { sprite: _Reserve/Objects/Fun/SpecialSpiders/specialweb.rsi, state: webpassage }
+    useDelay: 15
   - type: InstantAction
     event: !type:WebPassageActionEvent

@@ -65,10 +65,7 @@
     - id: EggMaintSpiderFertilized
     hungerUsage: 20
     hungerRequired: true
-    # Only player-controlled spiders multiply (via the action). Without this, unpossessed
-    # spiders lay eggs on their own and the population grows exponentially.
-    eggLayCooldownMin: 999999
-    eggLayCooldownMax: 999999
+    # population is capped by MaintSpider, so unpossessed spiders may lay eggs too
   - type: Hunger
     startingHunger: 19
     thresholds:
@@ -78,7 +75,11 @@
       Starving: 1
       Dead: 0
     baseDecayRate: -0.1 # i dont want it to be like a ratking, the only purpose of these spiders is to make maints more unsafe
+  - type: MaintSpider
   - type: WebPassageAction
+  - type: ActionGrant
+    actions:
+    - ActionWebPassage
   - type: Appearance
 
 - type: entity
@@ -129,6 +130,7 @@
     damage:
       types:
         Piercing: 3
+  - type: MaintSpider
   - type: TimedDespawn # grows up into an adult spider
     lifetime: 150
   - type: SpawnOnDespawn # also one of the reasons why it isnt a ghostrole, it wipes mind

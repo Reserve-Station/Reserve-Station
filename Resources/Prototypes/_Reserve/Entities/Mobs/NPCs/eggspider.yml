@@ -4,6 +4,7 @@
   id: EggMaintSpiderFertilized
   parent: EggSpiderFertilized
   components:
+  - type: MaintSpider
   - type: TimedSpawner
     prototypes:
     - MobMaintSpiderling

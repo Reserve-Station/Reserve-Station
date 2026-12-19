@@ -52,6 +52,14 @@
         - TableMask
         layer:
         - TableLayer
+      # Small mobs and crawlers pass under the hard fixture, so this sensor is what slows them down
+      slow:
+        hard: false
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.40,-0.30,0.40,0.45"
+        layer:
+        - LowImpassable
   - type: SpriteFade
   - type: RequireProjectileTarget # Goobstation - Crawling
     ignoreThrow: true
