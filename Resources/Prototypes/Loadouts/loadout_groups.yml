@@ -2114,6 +2114,7 @@
   loadouts:
   - BookJobMassMedia
   - BookJobRadio
+  - DiskCaseFilledRadioHost
   - VinylDiskGreenRadioHost
   - GlowsticksRave
   - DrinkMugDJ
@@ -2121,6 +2122,7 @@
   - MegaphoneRadioHost
   - PlushieJvneRadioHost
   - DiscoBeachBallRadioHost
+  - BluespaceDiskCaseFilledRadioHost
 
 - type: loadoutGroup
   id: BoxerJobTrinkets

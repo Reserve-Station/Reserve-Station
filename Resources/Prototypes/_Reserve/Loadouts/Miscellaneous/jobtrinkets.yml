@@ -2334,6 +2334,12 @@
 # region Radio Host
 
 - type: loadout
+  id: DiskCaseFilledRadioHost
+  storage:
+    back:
+    - DiskCaseFilled
+
+- type: loadout
   id: VinylDiskGreenRadioHost
   storage:
     back:
@@ -2483,6 +2489,18 @@
   storage:
     back:
     - DiscoBeachBall
+
+- type: loadout
+  id: BluespaceDiskCaseFilledRadioHost
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 45h
+  storage:
+    back:
+    - BluespaceDiskCaseFilled
 
 # endregion Radio Host
 
