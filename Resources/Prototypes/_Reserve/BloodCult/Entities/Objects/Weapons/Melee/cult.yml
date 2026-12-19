@@ -1,0 +1,312 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseSword, BaseBloodContraband ]
+  id: EldritchLongsword
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/Weapons/cult_blade.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    range: 1.65
+    damage:
+      types:
+        Slash: 20
+    heavyStaminaCost: 10
+    angle: 90
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Huge
+  - type: Clothing
+    # TODO: sprite...
+    slots:
+    - back
+    - suitStorage
+  - type: DisarmMalus
+  - type: CultItem
+  - type: PointLight
+    color: Red
+    radius: 2
+    softness: 1
+
+- type: entity
+  parent: [ BaseItem, SolutionSpear, BaseBloodContraband ]
+  id: BloodSpear
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    state: icon
+  - type: EmbeddableProjectile
+    offset: -0.15,0.0
+  - type: ThrowingAngle
+    angle: 225
+  - type: LandAtCursor
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PolygonShape
+          vertices:
+          - -0.08,-0.06
+          - -0.06,-0.08
+          - 0.40,0.30
+          - 0.30,0.40
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  - type: Sharp
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Piercing: 30
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+    range: 2
+    attackRate: 0.7
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 30
+  - type: Item
+    sprite: _Reserve/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    storedRotation: 44
+    size: Huge
+    shape:
+    - 0,0,5,0
+  - type: Clothing
+    slots:
+    - back
+    - suitStorage
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 10
+  - type: UseDelay
+  - type: DisarmMalus
+  - type: CultItem
+  - type: RecallableItem
+    actionId: ActionBloodSpearRecall
+    userWhitelist:
+      components:
+      - BloodCultist
+  - type: EntityEffectOnThrowDoHit
+    targetConditions:
+    - !type:ProtectedByNullRodCondition
+      inverted: true
+    - !type:WhitelistCondition
+      whitelist:
+        components:
+        - MobState
+      blacklist:
+        components:
+        - BloodCultMember
+    targetEffects:
+    - !type:ModifyParalysis
+      time: 4
+    effects:
+    - !type:PlaySoundEffect
+      sound:
+        collection: GlassBreak
+    - !type:Delete
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodOrb
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/summoning_orb.rsi
+    state: icon
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: Red
+  - type: BloodOrb
+
+- type: entity
+  parent: [ ArcaneBarrage, BaseBloodContraband ]
+  id: BloodBoltBarrage
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/arcane_barrage.rsi
+    state: icon
+  - type: PointLight
+    color: Red
+  - type: BasicEntityAmmoProvider
+    proto: BloodBoltProjectile
+    capacity: 25
+  - type: Gun
+    fireRate: 2
+    soundGunshot:
+      path: /Audio/_Goobstation/Wizard/wand_teleport.ogg
+  - type: CultItem
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: BloodRitesAura
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/rites.rsi
+    state: icon
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 0
+    resetOnHandSelected: false
+    canWideSwing: false
+    canMiss: false
+    canBeParried: false
+  - type: Unremoveable
+  - type: DeleteOnDropAttempt
+  - type: TouchSpell # Handles healing cultists/constructs
+    deleteOnInvoke: false
+    canUseOnSelf: true
+    speech: blood-cult-action-blood-rites
+    sound:
+      path: /Audio/_DV/CosmicCult/ability_siphon.ogg
+      params:
+        volume: -3
+    targetWhitelist:
+      components:
+      - BloodCultMember
+  - type: BloodRitesAura
+    crafts:
+      BloodOrb: 50
+      BloodSpear: 300
+      BloodBoltBarrage: 500
+      # TODO: blood beam
+  - type: UserInterface
+    interfaces:
+      enum.BloodRitesUiKey.Key:
+        type: BloodRitesBUI
+  - type: ActivatableUI
+    key: enum.BloodRitesUiKey.Key
+    inHandsOnly: true
+    requireActiveHand: false
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: Red
+  - type: UseDelay
+    delay: 0.5
+  - type: CultItem
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: StunningAura
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/disintegrate.rsi
+    state: icon
+  - type: Unremoveable
+  - type: DeleteOnDropAttempt
+  - type: TouchSpell
+    speech: blood-cult-action-stun
+    targetBlacklist:
+      components:
+      - BloodCultMember
+    targetWhitelist:
+      components:
+      - MobState
+  - type: BlockContextMenu
+    whitelist:
+      components:
+      - MobState
+  - type: TouchSpellEffects
+    conditions:
+    - !type:WhitelistCondition
+      blacklist:
+        components:
+        - Stunned
+    effects:
+    - !type:IfElse
+      # Borgs get hardstunned, other mobs are knocked down and marked
+      condition: !type:WhitelistCondition
+        whitelist:
+          components:
+          - BorgChassis
+      trueEffects:
+      - !type:ModifyParalysis
+        time: 16
+      falseEffects:
+      - !type:TakeStaminaDamage
+        amount: 40
+        immediate: true
+      - !type:ModifyKnockdown
+        drop: true
+        time: 5
+      - !type:GenericStatusEffect
+        key: Muted
+        component: Muted
+        time: 16
+      - !type:AddComponents
+        replaceExisting: true
+        components:
+        - type: BloodCultCombatMark
+      - !type:RelayUser
+        effects:
+        - !type:ChatMessage
+          channel: Server
+          message: cult-stun-mark-applied
+          localized: true
+          color: red
+    - !type:SpawnEntity
+      entity: SanguineFlashEffect
+  - type: MeleeWeapon
+    clickAttackWhitelist:
+      components:
+      - MobState
+    resetOnHandSelected: false
+    canWideSwing: false
+    canMiss: false
+    canBeParried: false
+    damage:
+      types:
+        Heat: 0
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: Red
+  - type: CultItem
+
+# Reserve: real blood cult dagger, separate from ordinary station and event loot.
+- type: entity
+  parent: [ RitualDagger, BaseBloodContraband ]
+  id: BloodCultRitualDagger
+  name: ritual dagger
+  description: A strange dagger used by sinister groups for rituals and sacrifices.
+  components:
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/bladeslice.ogg
+    offset: -0.15,0.0
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 12
+  - type: ThrowingAngle
+    angle: 225
+  - type: LandAtCursor
+  - type: CultItem
+  - type: RuneDrawer
+  - type: ActivatableUI
+    key: enum.RuneDrawerBuiKey.Key
+    inHandsOnly: true
+  - type: ActivatableUiUserWhitelist
+    whitelist:
+      components:
+      - BloodCultMember
+  - type: UserInterface
+    interfaces:
+      enum.RuneDrawerBuiKey.Key:
+        type: RuneDrawerBUI

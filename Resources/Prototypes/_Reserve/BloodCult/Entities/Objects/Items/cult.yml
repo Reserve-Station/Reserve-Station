@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: ShuttleCurse
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/shuttle_curse.rsi
+    state: icon
+  - type: CultItem
+  - type: ShuttleCurse
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: WhetstoneCult
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/whetstone_cult.rsi
+    layers:
+    - state: icon
+  - type: Item
+    storedRotation: -90
+  - type: CultItem
+  - type: CultWhetstone
+    maxFlatBonus: 4
+    maxMultiplier: 1.3
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: VeilShifter
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/veil_shifter.rsi
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: CultItem
+  - type: VeilShifter
+  - type: LimitedCharges
+    maxCharges: 3
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VeilShifterVisuals.HasCharges:
+        base:
+          True: { state: icon }
+          False: { state: icon_off }
+
+- type: entity
+  parent: [ BaseItem, BaseBloodContraband ]
+  id: ShadowShackles
+  components:
+  - type: Item
+    size: Small
+    storedRotation: 90
+  - type: Handcuff
+    breakoutTime: 5
+    breakOnRemove: true
+    cuffedRSI: Objects/Misc/cablecuffs.rsi
+    bodyIconState: body-overlay
+    color: black
+  - type: Sprite
+    sprite: _Reserve/BloodCult/actions.rsi
+    state: cuff
+
+- type: entity
+  parent: [ BaseShield, BaseBloodContraband ]
+  id: MirrorShieldCult
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/mirror_shield.rsi
+    state: icon
+  - type: Item
+    sprite: _Reserve/BloodCult/Entities/Items/mirror_shield.rsi
+    heldPrefix: mirror
+    size: Ginormous
+  - type: CultItem
+  - type: Parry
+    reflectExhaustionCost: 0.15
+    reflects:
+    - Energy
+  - type: Blocking
+    passiveBlockModifier:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+    activeBlockModifier:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.8
+        Piercing: 0.8
+        Heat: 0.8
+      flatReductions:
+        Blunt: 1
+        Slash: 1
+        Piercing: 1
+        Heat: 1
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak

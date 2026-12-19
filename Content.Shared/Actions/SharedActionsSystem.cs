@@ -46,6 +46,8 @@ public abstract partial class SharedActionsSystem : EntitySystem
     [Dependency] private readonly INetManager _net = default!; // Goobstation
     [Dependency] private readonly SharedPopupSystem _popup = default!; // Shitmed Change
 
+    [Dependency] private readonly SharedMindSystem _reserveMind = default!; // Reserve edit: Blood Cult
+
     private EntityQuery<ActionComponent> _actionQuery;
     private EntityQuery<ActionsComponent> _actionsQuery;
     private EntityQuery<MindComponent> _mindQuery;
@@ -619,8 +621,14 @@ public abstract partial class SharedActionsSystem : EntitySystem
         ev.Action = action;
 
         // TODO: This is where we'd add support for event lists
-        if (!action.Comp.RaiseOnUser && action.Comp.Container is {} container && !_mindQuery.HasComp(container))
+        // Reserve edit start: Blood Cult
+        if (action.Comp.RaiseOnAction)
+            target = action.Owner;
+        else if (action.Comp.RaiseOnMind && _reserveMind.GetMind(performer.Owner) is { } mind)
+            target = mind;
+        else if (!action.Comp.RaiseOnUser && action.Comp.Container is {} container && !_mindQuery.HasComp(container))
             target = container;
+        // Reserve edit end: Blood Cult
 
         RaiseLocalEvent(target, (object) ev, broadcast: true);
         handled = ev.Handled;
@@ -901,7 +909,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
     /// <summary>
     ///     Remove any actions that were enabled by some other entity. Useful when unequiping items that grant actions.
     /// </summary>
-    public void RemoveProvidedActions(EntityUid performer, EntityUid container, ActionsComponent? comp = null)
+    public void RemoveProvidedActions(EntityUid performer, EntityUid container, ActionsComponent? comp = null, bool retainDetached = false) // Reserve edit: Blood Cult
     {
         if (!Resolve(performer, ref comp, false))
             return;
@@ -911,7 +919,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
             if (GetAction(actionId) is not {} ent)
                 return;
 
-            if (ent.Comp.Container == container)
+            if (ent.Comp.Container == container && !(retainDetached && ent.Comp.DetachedItemAction)) // Reserve edit: Blood Cult
                 RemoveAction((performer, comp), (ent, ent));
         }
     }
@@ -1102,7 +1110,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
         }
         // Goobstation end
 
-        RemoveProvidedActions(uid, args.Equipment, component);
+        RemoveProvidedActions(uid, args.Equipment, component, retainDetached: true); // Reserve edit: Blood Cult
     }
 
     private void OnHandUnequipped(EntityUid uid, ActionsComponent component, DidUnequipHandEvent args)
@@ -1121,7 +1129,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
         }
         // Goobstation end
 
-        RemoveProvidedActions(uid, args.Unequipped, component);
+        RemoveProvidedActions(uid, args.Unequipped, component, retainDetached: true); // Reserve edit: Blood Cult
     }
     #endregion
 

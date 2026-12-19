@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseAction
+  id: BaseActionBloodCult
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/actions.rsi
+  - type: Action
+    itemIconStyle: BigAction
+
+- type: entity
+  abstract: true
+  parent: BaseActionBloodCult
+  id: BaseBloodCultSpell
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/actions.rsi
+  - type: Action
+    itemIconStyle: BigAction
+    raiseOnAction: true
+  - type: LimitedCharges
+    maxCharges: 1 # single use by default
+  - type: CultSpell
+  - type: Magic
+    requiresSpeech: true
+  - type: SpeakOnAction
+    chatType: Whisper
+  - type: SelfRemovingAction
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionBloodCultSpells
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_spells
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: blood_spells
+    raiseOnMind: true # the mind has BloodCultSpells
+  - type: InstantAction
+    event: !type:OpenUiActionEvent
+      key: enum.CultSpellsUiKey.Key
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultStun
+  components:
+  - type: Sprite
+    layers:
+    - state: stun
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: stun
+  - type: InstantAction
+    event: !type:EffectInstantActionEvent
+  - type: EffectAction
+    effects:
+    - !type:SpawnHeldItems
+      items: [ StunningAura ]
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultTeleport
+  components:
+  - type: Sprite
+    layers:
+    - state: teleport
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: teleport
+    raiseOnAction: true
+  - type: TargetAction
+    checkCanAccess: false
+    interactOnMiss: false
+    range: 3
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - BloodCultist
+    event: !type:BloodCultTeleportEvent
+  - type: CultTeleportAction
+  - type: UserInterface
+    interfaces:
+      enum.WizardTeleportUiKey.Key:
+        type: WizardTeleportBoundUserInterface
+        requireInputValidation: false
+        interactionRange: 0 # action does its own validating, this would break it
+  - type: SpeakOnAction
+    sentence: blood-cult-action-teleport
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultEmp
+  components:
+  - type: Sprite
+    layers:
+    - state: create_emp
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: create_emp
+  - type: InstantAction
+    event: !type:EffectInstantActionEvent
+  - type: EffectAction
+    effects:
+    - !type:Emp
+      rangeModifier: 4
+      energyConsumption: 1000
+      duration: 20
+  - type: SpeakOnAction
+    sentence: blood-cult-action-emp
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultShadowShackles
+  components:
+  - type: Sprite
+    layers:
+    - state: shackles
+  - type: LimitedCharges
+    maxCharges: 4
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: shackles
+  - type: TargetAction
+    checkCanAccess: false
+    range: 3
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      requireAll: true
+      components:
+      - Body
+      - Stunned # can't driveby instacuff someone
+    event: !type:BloodCultShacklesEvent
+  - type: SpeakOnAction
+    sentence: blood-cult-action-shadow-shackles
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultTwistedConstruction
+  components:
+  - type: Sprite
+    layers:
+    - state: transmute
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: transmute
+  - type: TargetAction
+    checkCanAccess: false
+    interactOnMiss: false
+    range: 3
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - TwistedConstructionTarget
+    event: !type:BloodCultTwistedConstructionEvent
+  - type: SpeakOnAction
+    sentence: blood-cult-action-twisted-construction
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultSummonRitualDagger
+  components:
+  - type: Sprite
+    layers:
+    - state: summon_dagger
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: summon_dagger
+  - type: InstantAction
+    event: !type:EffectInstantActionEvent
+  - type: EffectAction
+    effects:
+    - !type:SpawnHeldItems
+      items: [ BloodCultRitualDagger ]
+    - !type:PopupMessage
+      type: Pvs
+      messages: [ entity-effect-popup-blood-cult-summon-dagger ]
+  - type: SpeakOnAction
+    sentence: blood-cult-action-summon-equipment
+
+- type: entity
+  parent: BaseBloodCultSpell
+  id: ActionBloodCultBloodRites
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_rites
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: blood_rites
+    useDelay: 3
+  - type: InstantAction
+    event: !type:EffectInstantActionEvent
+  - type: EffectAction
+    effects:
+    - !type:SpawnHeldItems
+      items: [ BloodRitesAura ]
+  - type: LimitedCharges
+    maxCharges: 5

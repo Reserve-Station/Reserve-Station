@@ -29,6 +29,8 @@ public sealed class WizardTeleportState(List<WizardWarp> warps, NetEntity? actio
     public List<WizardWarp> Warps = warps;
 
     public NetEntity? Action = action;
+
+    public bool CloseOnSelection = true; // Reserve edit: Blood Cult group teleport
 }
 
 [Serializable, NetSerializable]

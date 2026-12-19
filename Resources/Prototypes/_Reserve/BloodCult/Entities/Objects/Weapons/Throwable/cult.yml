@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ BaseBola, BaseBloodContraband]
+  id: CultBola
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/bola.rsi
+    state: icon
+  - type: CultItem
+  - type: Ensnaring
+    freeTime: 2.0
+    breakoutTime: 3.5
+    walkSpeed: 0.7
+    sprintSpeed: 0.7
+    staminaDamage: 55
+    canThrowTrigger: true
+    canMoveBreakout: true
+    destroyOnRemove: true
+    ignoredTargets:
+      components:
+      - BloodCultMember

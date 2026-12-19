@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: construction
+  id: CultPylon
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultPylon
+  targetNode: pylon
+
+- type: construction
+  id: CultFactoryAltar
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultFactoryAltar
+  targetNode: altar
+
+- type: construction
+  id: CultFactoryForge
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultFactoryForge
+  targetNode: forge
+
+- type: construction
+  id: CultFactoryArchives
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultFactoryArchives
+  targetNode: archives
+
+- type: construction
+  id: CultDoor
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultDoor
+  targetNode: door
+
+- type: construction
+  id: CultGirder
+  objectType: Structure
+  placementMode: SnapgridCenter
+  category: construction-category-antagonist
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+  entityWhitelist: # if skills are disabled, prevents randoms making cult shit
+    components:
+    - BloodCultist
+  graph: CultGirder
+  targetNode: girder

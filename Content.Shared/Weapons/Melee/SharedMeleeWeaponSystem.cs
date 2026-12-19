@@ -658,7 +658,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         }
 
         // Goobstation start
-        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
+        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm, meleeUid); // Reserve edit: Blood Cult
         RaiseLocalEvent(target.Value, beforeEvent);
         if (beforeEvent.Cancelled)
             return;
@@ -832,7 +832,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
                 continue;
 
             // Goobstation start
-            var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
+            var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm, meleeUid); // Reserve edit: Blood Cult
             RaiseLocalEvent(entity, beforeEvent);
             if (beforeEvent.Cancelled)
                 continue;
