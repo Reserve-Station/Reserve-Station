@@ -514,4 +514,6 @@ public enum LogType
     SiliconLaws = 10005, // Goobstation
 
     Paint = 10006, // Goobstation
+
+    ChemiCompiler = 20005, // Reserve edit: ChemiCompiler port
 }
