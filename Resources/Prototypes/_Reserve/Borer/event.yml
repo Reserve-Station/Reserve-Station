@@ -1,0 +1,22 @@
+- type: entity
+  id: BorerSpawn
+  parent: BaseStationEventShortDelay
+  components:
+  - type: StationEvent
+    earliestStart: 20
+    minimumPlayers: 15
+    weight: 5
+    duration: 60
+    startAnnouncement: borer-event-announcement
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+    chaos:
+      Hostile: 20
+      Medical: 15
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 200
+  - type: VentCrittersRule
+    playerRatio: 15
+    table:
+      id: SpawnPointGhostBorer
