@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared._Reserve.BloodCult;
-using Content.Goobstation.Shared._Reserve.BloodCult.Gamerule;
+using Content.Goobstation.Shared._Reserve.BloodCult; // Reserve edit: Blood Cult
+using Content.Goobstation.Shared._Reserve.BloodCult.Gamerule; // Reserve edit: Blood Cult
 using Content.Goobstation.Shared.Pirates.Roles; // Reserve edit: Fix antag verbs
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
@@ -68,7 +68,7 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultChosenOneRule = "ChosenOneMidround";
     // Reserve edit end: Fix antag verbs
 
-    // Reserve: Blood cult. Only join an active cult on the target's station.
+    // Reserve edit start: Blood Cult
     private void ForceBloodCultist(ICommonSession player)
     {
         if (player.AttachedEntity is not { } target || HasComp<BloodCultMemberComponent>(target))
@@ -98,6 +98,7 @@ public sealed partial class AdminVerbSystem
 
         _antag.MakeAntag((rule, antag), player, antag.Definitions[0]);
     }
+    // Reserve edit end: Blood Cult
 
     // All antag verbs have names so invokeverb works.
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
@@ -343,7 +344,7 @@ public sealed partial class AdminVerbSystem
         args.Verbs.Add(cosmiccult);
         // End DeltaV Additions
 
-        // Reserve: Blood cult. Reuse an existing cult or create one through the native antag selector.
+        // Reserve edit start: Blood Cult
         if (!HasComp<BloodCultMemberComponent>(args.Target))
         {
             var bloodCultName = Loc.GetString("admin-verb-text-make-bloodcultist");
@@ -361,6 +362,7 @@ public sealed partial class AdminVerbSystem
                 Message = Loc.GetString("admin-verb-make-bloodcultist"),
             });
         }
+        // Reserve edit end: Blood Cult
 
         // Harmony start
         var conspiratorName = Loc.GetString("admin-verb-text-make-conspirator");

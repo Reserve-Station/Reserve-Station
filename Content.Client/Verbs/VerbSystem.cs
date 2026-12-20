@@ -4,8 +4,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Client.Examine;
 using Content.Goobstation.Shared._Reserve.Items; // Reserve edit: Blood Cult
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Whitelist;
+using Content.Shared.Hands.EntitySystems; // Reserve edit: Blood Cult
+using Content.Shared.Whitelist; // Reserve edit: Blood Cult
 using Content.Client.Gameplay;
 using Content.Client.Popups;
 using Content.Shared.CCVar;
