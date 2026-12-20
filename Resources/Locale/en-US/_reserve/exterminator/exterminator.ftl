@@ -33,8 +33,42 @@ ent-SpawnPointGhostTerminator = exterminator spawn point
 ent-MindRoleTerminator = Exterminator role
 ent-TerminatorSpawn = exterminator event
 ent-GroinTerminator = NT-800 pelvis
+    .desc = { ent-BasePartInorganic.desc }
 
 admin-smite-exterminator-name = Terminate
 admin-smite-exterminator-prompt = I'll be back.
 admin-smite-exterminator-description = Creates an exterminator ghost role targeting this character.
 ghost-role-information-exterminator-rules = You are an antagonist and may kill anyone that tries to stop you, but killing the target is always your top priority.
+
+ent-PartTerminator = NT-800 body part
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-TorsoTerminator = NT-800 torso
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-HeadTerminator = NT-800 skull
+    .desc = Its red eyes have powered down... for now.
+
+ent-LeftArmTerminator = left NT-800 arm
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-RightArmTerminator = right NT-800 arm
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-LeftHandTerminator = left NT-800 hand
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-RightHandTerminator = right NT-800 hand
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-LeftLegTerminator = left NT-800 leg
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-RightLegTerminator = right NT-800 leg
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-LeftFootTerminator = left NT-800 foot
+    .desc = { ent-BasePartInorganic.desc }
+
+ent-RightFootTerminator = right NT-800 foot
+    .desc = { ent-BasePartInorganic.desc }

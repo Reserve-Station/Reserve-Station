@@ -74,6 +74,7 @@ public sealed class ExterminatorTest
     }
 
 
+    [TestCase("MobHuman")]
     [TestCase("MobHumanTerminator")]
     [TestCase("MobTerminatorEndoskeleton")]
     public async Task ThrownItemsSurviveThrowerDeletion(string prototype)

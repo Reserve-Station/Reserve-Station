@@ -2,7 +2,6 @@
   abstract: true
   parent: BasePartInorganic
   id: PartTerminator
-  name: nt-800 body part
   components:
   - type: Sprite
     sprite: _Reserve/Exterminator/parts.rsi
@@ -21,7 +20,6 @@
 - type: entity
   parent: [PartTerminator, BaseChestInorganic]
   id: TorsoTerminator
-  name: nt-800 torso
   components:
   - type: Sprite
     state: torso_m
@@ -33,8 +31,6 @@
 - type: entity
   parent: [PartTerminator, BaseHead]
   id: HeadTerminator
-  name: nt-800 skull
-  description: Its red eyes have powered down... for now.
   components:
   - type: Sprite
     state: skull_icon
@@ -55,7 +51,6 @@
 - type: entity
   parent: [PartTerminator, BaseLeftArm]
   id: LeftArmTerminator
-  name: left nt-800 arm
   components:
   - type: Sprite
     state: l_arm
@@ -68,7 +63,6 @@
 - type: entity
   parent: [PartTerminator, BaseRightArm]
   id: RightArmTerminator
-  name: right nt-800 arm
   components:
   - type: Sprite
     state: r_arm
@@ -81,7 +75,6 @@
 - type: entity
   parent: [PartTerminator, BaseLeftHand]
   id: LeftHandTerminator
-  name: left nt-800 hand
   components:
   - type: Sprite
     state: l_hand
@@ -94,7 +87,6 @@
 - type: entity
   parent: [PartTerminator, BaseRightHand]
   id: RightHandTerminator
-  name: right nt-800 hand
   components:
   - type: Sprite
     state: r_hand
@@ -107,7 +99,6 @@
 - type: entity
   parent: [PartTerminator, BaseLeftLeg]
   id: LeftLegTerminator
-  name: left nt-800 leg
   components:
   - type: Sprite
     state: l_leg
@@ -121,7 +112,6 @@
 - type: entity
   parent: [PartTerminator, BaseRightLeg]
   id: RightLegTerminator
-  name: right nt-800 leg
   components:
   - type: Sprite
     state: r_leg
@@ -135,7 +125,6 @@
 - type: entity
   parent: [PartTerminator, BaseLeftFoot]
   id: LeftFootTerminator
-  name: left nt-800 foot
   components:
   - type: Sprite
     state: l_foot
@@ -148,7 +137,6 @@
 - type: entity
   parent: [PartTerminator, BaseRightFoot]
   id: RightFootTerminator
-  name: right nt-800 foot
   components:
   - type: Sprite
     state: r_foot
