@@ -17,6 +17,7 @@
   - ClothingHandsGlovesBotanistAdvanced
   - ClothingMaskBreathBotanistAdvanced
   - ClothingEyesGogglesBotanistAdvanced
+  - ClothingBeltBotanistAdvanced
   position: -2,8
   technologyPrerequisites:
   - Hydroponics
