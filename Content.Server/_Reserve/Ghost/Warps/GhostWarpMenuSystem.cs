@@ -110,6 +110,8 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     private bool _showAntags;
     private bool _showCrewAntags;
     private bool _showDead;
+    private bool _showGhosts;
+    private bool _showAdminGhosts;
 
     public override void Initialize()
     {
@@ -142,6 +144,8 @@ public sealed class GhostWarpMenuSystem : EntitySystem
         Subs.CVar(_cfg, CCCVars.GhostWarpMenuShowAntags, value => _showAntags = value, true);
         Subs.CVar(_cfg, CCCVars.GhostWarpMenuShowCrewAntags, value => _showCrewAntags = value, true);
         Subs.CVar(_cfg, CCCVars.GhostWarpMenuShowDead, value => _showDead = value, true);
+        Subs.CVar(_cfg, CCCVars.GhostWarpMenuShowGhosts, value => _showGhosts = value, true);
+        Subs.CVar(_cfg, CCCVars.GhostWarpMenuShowAdminGhosts, value => _showAdminGhosts = value, true);
 
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
     }
@@ -214,7 +218,30 @@ public sealed class GhostWarpMenuSystem : EntitySystem
     {
         var showAntags = admin || _showAntags;
         var players = GetPlayers(ghost, showAntags, admin || _showCrewAntags, admin || _showDead);
-        return new GhostWarpMenuStateEvent(GetLocations(showAntags), players, showAntags);
+        var showGhosts = admin || _showGhosts;
+        var ghosts = showGhosts ? GetGhosts(ghost, admin || _showAdminGhosts) : new List<GhostWarpMenuGhost>();
+        return new GhostWarpMenuStateEvent(GetLocations(showAntags), players, ghosts, showAntags, showGhosts);
+    }
+
+    /// <summary>
+    /// Ghosts of players who are online. Admin ghosts are told apart by being able to interact.
+    /// </summary>
+    private List<GhostWarpMenuGhost> GetGhosts(EntityUid except, bool showAdminGhosts)
+    {
+        var ghosts = new List<GhostWarpMenuGhost>();
+        var query = EntityQueryEnumerator<GhostComponent, ActorComponent>();
+        while (query.MoveNext(out var uid, out var ghost, out _))
+        {
+            if (uid == except || TerminatingOrDeleted(uid))
+                continue;
+
+            if (ghost.CanGhostInteract && !showAdminGhosts)
+                continue;
+
+            ghosts.Add(new GhostWarpMenuGhost(GetNetEntity(uid), Name(uid), ghost.CanGhostInteract));
+        }
+
+        return ghosts;
     }
 
     private List<GhostWarpMenuLocation> GetLocations(bool showAntags)

@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <DefaultWindow xmlns="https://spacestation14.io"
                Title="{Loc 'ghost-target-window-title'}"
                MinSize="460 450"
-               SetSize="580 620">
+               SetSize="640 620">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 4">
             <LineEdit Name="SearchBar" PlaceHolder="{Loc 'ghost-warp-menu-search'}" HorizontalExpand="True" />
@@ -24,6 +24,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </ScrollContainer>
             <ScrollContainer Name="GhostRolesScroll" HScrollEnabled="False" VerticalExpand="True">
                 <BoxContainer Name="GhostRolesList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
+            </ScrollContainer>
+            <ScrollContainer Name="GhostsScroll" HScrollEnabled="False" VerticalExpand="True">
+                <BoxContainer Name="GhostsList" Orientation="Vertical" SeparationOverride="4" Margin="4" />
             </ScrollContainer>
         </TabContainer>
     </BoxContainer>

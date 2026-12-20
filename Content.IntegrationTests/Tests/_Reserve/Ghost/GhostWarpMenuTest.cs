@@ -14,6 +14,7 @@ using Content.Server.Station.Systems;
 using Content.Shared._Lavaland.Shuttles.Components;
 using Content.Shared._Reserve.CCCVars;
 using Content.Shared._Reserve.Ghost.Warps;
+using Content.Shared.Ghost;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Shuttles.Components;
@@ -225,6 +226,73 @@ public sealed class GhostWarpMenuTest
                 Assert.That(state.Locations.Any(l => l.Points.Any(p => p.Name == "Antag Outpost")), Is.True,
                     "Active admins always see antag rule grids");
             });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task GhostsTabListsOnlineGhosts()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true, Connected = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var cfg = server.ResolveDependency<IConfigurationManager>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid requester = default, online = default, offline = default;
+
+        await server.WaitPost(() =>
+        {
+            requester = entMan.SpawnAttachedTo("MobObserver", map.GridCoords);
+            online = entMan.SpawnAttachedTo("MobObserver", map.GridCoords);
+            offline = entMan.SpawnAttachedTo("MobObserver", map.GridCoords);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, online);
+
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowGhosts, true);
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowAdminGhosts, false);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var system = entMan.System<GhostWarpMenuSystem>();
+            var state = system.BuildState(requester);
+            var ghosts = state.Ghosts.Select(g => entMan.GetEntity(g.Entity)).ToList();
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(state.ShowGhosts, Is.True);
+                Assert.That(ghosts, Is.EqualTo(new[] { online }), "Only ghosts with a player are listed");
+                Assert.That(state.Ghosts.Single().Admin, Is.False);
+                Assert.That(state.Players.Select(p => entMan.GetEntity(p.Entity)), Does.Not.Contain(online),
+                    "Ghosts are not players of the other tabs");
+            });
+
+            // Admin ghosts are the ones able to interact.
+            entMan.System<SharedGhostSystem>().SetCanGhostInteract(online, true);
+            state = system.BuildState(requester);
+            Assert.That(state.Ghosts, Is.Empty, "Admin ghosts are hidden by default");
+
+            state = system.BuildState(requester, admin: true);
+            Assert.That(state.Ghosts.Single().Admin, Is.True, "Active admins always see admin ghosts");
+
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowAdminGhosts, true);
+            state = system.BuildState(requester);
+            Assert.That(state.Ghosts.Single().Admin, Is.True);
+
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowGhosts, false);
+            state = system.BuildState(requester);
+            Assert.Multiple(() =>
+            {
+                Assert.That(state.ShowGhosts, Is.False);
+                Assert.That(state.Ghosts, Is.Empty, "No ghost may be sent while the ghosts tab is hidden");
+            });
+
+            state = system.BuildState(requester, admin: true);
+            Assert.That(state.ShowGhosts, Is.True, "Active admins always get the ghosts tab");
+
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowGhosts, true);
+            cfg.SetCVar(CCCVars.GhostWarpMenuShowAdminGhosts, false);
         });
 
         await pair.CleanReturnAsync();

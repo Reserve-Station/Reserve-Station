@@ -26,6 +26,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         Crew,
         Antags,
         GhostRoles,
+        Ghosts,
     }
 
     private static readonly StringComparer NameComparer = StringComparer.CurrentCultureIgnoreCase;
@@ -57,7 +58,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         RefreshButton.OnPressed += _ => RefreshClicked?.Invoke();
         GhostnadoButton.OnPressed += _ => GhostnadoClicked?.Invoke();
 
-        SetTabTitles(0, 0, 0, 0);
+        SetTabTitles(0, 0, 0, 0, 0);
     }
 
     public void UpdateState(GhostWarpMenuStateEvent state)
@@ -67,17 +68,21 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         CrewList.RemoveAllChildren();
         AntagsList.RemoveAllChildren();
         GhostRolesList.RemoveAllChildren();
+        GhostsList.RemoveAllChildren();
 
         var locations = BuildLocations(state.Locations);
         var crew = BuildCrew(state.Players);
         var antags = BuildAntags(state.Players);
         var ghostRoles = BuildGhostRoles(state.Players);
+        var ghosts = BuildGhosts(state.Ghosts);
 
         Tabs.SetTabVisible((int) Tab.Antags, state.ShowAntags);
-        if (!state.ShowAntags && Tabs.CurrentTab == (int) Tab.Antags)
+        Tabs.SetTabVisible((int) Tab.Ghosts, state.ShowGhosts);
+        if (!state.ShowAntags && Tabs.CurrentTab == (int) Tab.Antags
+            || !state.ShowGhosts && Tabs.CurrentTab == (int) Tab.Ghosts)
             Tabs.CurrentTab = (int) Tab.Locations;
 
-        SetTabTitles(locations, crew, antags, ghostRoles);
+        SetTabTitles(locations, crew, antags, ghostRoles, ghosts);
         ApplySearch();
     }
 
@@ -256,6 +261,23 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         return FinishTab(GhostRolesList, roles.Count);
     }
 
+    private int BuildGhosts(List<GhostWarpMenuGhost> ghosts)
+    {
+        foreach (var admin in new[] { false, true })
+        {
+            var title = Loc.GetString(admin ? "ghost-warp-menu-admin-ghosts" : "ghost-warp-menu-ghosts");
+            var entries = ghosts
+                .Where(g => g.Admin == admin)
+                .OrderBy(g => g.Name, NameComparer)
+                .Select(g => new WarpEntry(g.Entity, OrUnknown(g.Name)))
+                .ToList();
+
+            AddGroup(Tab.Ghosts, GhostsList, admin ? "admin" : "ghost", title, true, entries, folded: true);
+        }
+
+        return FinishTab(GhostsList, ghosts.Count);
+    }
+
     private static int FinishTab(BoxContainer list, int count)
     {
         if (count == 0)
@@ -390,6 +412,7 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         CrewScroll.SetScrollValue(Vector2.Zero);
         AntagsScroll.SetScrollValue(Vector2.Zero);
         GhostRolesScroll.SetScrollValue(Vector2.Zero);
+        GhostsScroll.SetScrollValue(Vector2.Zero);
     }
 
     private static Color Readable(Color color)
@@ -404,12 +427,13 @@ public sealed partial class GhostWarpMenuWindow : DefaultWindow
         return text.Contains(_search, StringComparison.CurrentCultureIgnoreCase);
     }
 
-    private void SetTabTitles(int locations, int crew, int antags, int ghostRoles)
+    private void SetTabTitles(int locations, int crew, int antags, int ghostRoles, int ghosts)
     {
         Tabs.SetTabTitle((int) Tab.Locations, Loc.GetString("ghost-warp-menu-tab-locations", ("count", locations)));
         Tabs.SetTabTitle((int) Tab.Crew, Loc.GetString("ghost-warp-menu-tab-crew", ("count", crew)));
         Tabs.SetTabTitle((int) Tab.Antags, Loc.GetString("ghost-warp-menu-tab-antags", ("count", antags)));
         Tabs.SetTabTitle((int) Tab.GhostRoles, Loc.GetString("ghost-warp-menu-tab-ghost-roles", ("count", ghostRoles)));
+        Tabs.SetTabTitle((int) Tab.Ghosts, Loc.GetString("ghost-warp-menu-tab-ghosts", ("count", ghosts)));
 
         // Tab titles are only read on layout.
         Tabs.InvalidateMeasure();
