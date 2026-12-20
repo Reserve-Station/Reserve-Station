@@ -22,6 +22,7 @@
   - PlushieMrSamuelGoose
   - PlushieNazrinNyaCap
   - PlushieSvarshikEva
+  - BoxTwentysecondcorpse
   # - HalloweenCandyBucket  # Uncomment on Halloween
   # - FestivePresent  # Uncomment on Christmas
 
@@ -67,6 +68,19 @@
     - PlushieCeteraiOrchiDea
 
 # endregion Ceterai
+
+# region lesbianscissors
+
+- type: loadout
+  id: BoxTwentysecondcorpse
+  effects:
+  - !type:CkeyRequirementLoadoutEffect
+    ckey: [ lesbianscissors ]
+  storage:
+    back:
+    - BoxTwentysecondcorpse
+
+# endregion lesbianscissors
 
 # region Artizzi
 
