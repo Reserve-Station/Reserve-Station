@@ -12,6 +12,19 @@
   - type: GuardianCreator
     guardianProto: MobHoloparasiteGuardian
   # Reserve edit start: Holoparasite classes
+    guardianChoices:
+      MobHoloparasiteGuardianStandard:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: standard
+      MobHoloparasiteGuardianAssassin:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: assassin
+      MobHoloparasiteGuardianCharger:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: charger
+      MobHoloparasiteGuardianLightning:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: lightning
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:

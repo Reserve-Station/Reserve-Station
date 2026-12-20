@@ -1,7 +1,5 @@
-# Port of CaypenNow (withcodevz), White Dream PR #948.
-
 - type: entity
-  id: MobHoloparasiteGuardianStandart
+  id: MobHoloparasiteGuardianStandard
   parent: MobHoloparasiteGuardian
   components:
   - type: RandomSprite
@@ -11,7 +9,7 @@
       enum.DamageStateVisualLayers.BaseUnshaded:
         tech_flare: ""
   - type: Sprite
-    sprite: _Reserve/Holoparasites/guardian.rsi
+    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -19,18 +17,6 @@
       map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
       color: "#707070"
       shader: unshaded
-  - type: Guardian
-    damageShare: 0.5
-    distanceAllowed: 6
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4.5
-    baseSprintSpeed: 6
-  - type: MeleeWeapon
-    attackRate: 2.2
-    damage:
-      types:
-        Blunt: 24
-        Structural: 24
   - type: HoloparasitePower
     kind: Classic
   - type: Puller
@@ -41,7 +27,7 @@
     - ActionTelepathyGuardian
 
 - type: entity
-  id: MobHoloparasiteGuardianAssasin
+  id: MobHoloparasiteGuardianAssassin
   parent: MobHoloparasiteGuardian
   components:
   - type: RandomSprite
@@ -51,7 +37,7 @@
       enum.DamageStateVisualLayers.BaseUnshaded:
         tech_flare: ""
   - type: Sprite
-    sprite: _Reserve/Holoparasites/guardian.rsi
+    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -91,7 +77,7 @@
       enum.DamageStateVisualLayers.BaseUnshaded:
         tech_flare: ""
   - type: Sprite
-    sprite: _Reserve/Holoparasites/guardian.rsi
+    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -121,7 +107,7 @@
     - ActionTelepathyGuardian
 
 - type: entity
-  id: MobHoloparasiteGuardianLighting
+  id: MobHoloparasiteGuardianLightning
   parent: MobHoloparasiteGuardian
   components:
   - type: RandomSprite
@@ -131,7 +117,7 @@
       enum.DamageStateVisualLayers.BaseUnshaded:
         tech_flare: ""
   - type: Sprite
-    sprite: _Reserve/Holoparasites/guardian.rsi
+    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -150,6 +136,7 @@
     damage:
       types:
         Blunt: 5
+        Shock: 15
         Structural: 5
   - type: HoloparasitePower
     kind: Lightning

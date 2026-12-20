@@ -1,9 +1,13 @@
 #nullable enable
 using System.Collections.Generic;
+using System.Numerics;
 using Content.Server.Guardian;
 using Content.Shared._Reserve.Holoparasites;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.CombatMode;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Weapons.Melee;
 using Content.Shared.Hands.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -17,10 +21,10 @@ namespace Content.IntegrationTests.Tests._Reserve.Holoparasites;
 [TestFixture]
 public sealed class HoloparasiteTest
 {
-    [TestCase("MobHoloparasiteGuardianStandart", HoloparasiteKind.Classic, 6f, .5f)]
-    [TestCase("MobHoloparasiteGuardianAssasin", HoloparasiteKind.Assassin, 10f, 1f)]
+    [TestCase("MobHoloparasiteGuardianStandard", HoloparasiteKind.Classic, 5f, .65f)]
+    [TestCase("MobHoloparasiteGuardianAssassin", HoloparasiteKind.Assassin, 10f, 1f)]
     [TestCase("MobHoloparasiteGuardianCharger", HoloparasiteKind.Charger, 5f, .65f)]
-    [TestCase("MobHoloparasiteGuardianLighting", HoloparasiteKind.Lightning, 5f, .65f)]
+    [TestCase("MobHoloparasiteGuardianLightning", HoloparasiteKind.Lightning, 5f, .65f)]
     public async Task ClassConfiguration(string prototype, HoloparasiteKind kind, float range, float share)
     {
         await using var pair = await PoolManager.GetServerClient();
@@ -56,7 +60,7 @@ public sealed class HoloparasiteTest
         await server.WaitAssertion(() =>
         {
             var host = entities.SpawnEntity("MobHuman", map.GridCoords);
-            var guardian = entities.SpawnEntity("MobHoloparasiteGuardianAssasin", map.GridCoords);
+            var guardian = entities.SpawnEntity("MobHoloparasiteGuardianAssassin", map.GridCoords);
             var hostComp = entities.AddComponent<GuardianHostComponent>(host);
             hostComp.HostedGuardian = guardian;
             var guardianComp = entities.GetComponent<GuardianComponent>(guardian);
@@ -74,6 +78,67 @@ public sealed class HoloparasiteTest
             Assert.That(guardianComp.DistanceAllowed, Is.EqualTo(10f));
         });
         await pair.RunTicksSync(5);
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task AssassinPhaseExpiresAndRecalls()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var containers = server.System<SharedContainerSystem>();
+        var guardians = server.System<GuardianSystem>();
+        EntityUid guardian = default;
+        await server.WaitAssertion(() =>
+        {
+            var host = entities.SpawnEntity("MobHuman", map.GridCoords);
+            guardian = entities.SpawnEntity("MobHoloparasiteGuardianAssassin", map.GridCoords);
+            var hostComp = entities.AddComponent<GuardianHostComponent>(host);
+            hostComp.HostedGuardian = guardian;
+            var guardianComp = entities.GetComponent<GuardianComponent>(guardian);
+            guardianComp.Host = host;
+            Assert.That(containers.Insert(guardian, hostComp.GuardianContainer), Is.True);
+            entities.EventBus.RaiseLocalEvent(guardian, new HoloparasitePowerActionEvent(), true);
+            guardians.ToggleGuardian(host, hostComp);
+            Assert.That(guardianComp.GuardianLoose, Is.True);
+        });
+        await pair.RunTicksSync(660);
+        await server.WaitAssertion(() =>
+        {
+            var power = entities.GetComponent<HoloparasitePowerComponent>(guardian);
+            var link = entities.GetComponent<GuardianComponent>(guardian);
+            Assert.That(power.Active, Is.False);
+            Assert.That(link.GuardianLoose, Is.False);
+            Assert.That(link.DistanceAllowed, Is.EqualTo(10f));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task LightningAttackDealsShockToLivingTarget()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var combat = server.System<SharedCombatModeSystem>();
+        var melee = server.System<SharedMeleeWeaponSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var host = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0f, 1f)));
+            var guardian = entities.SpawnEntity("MobHoloparasiteGuardianLightning", map.GridCoords);
+            var target = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0.75f, 0f)));
+            var link = entities.GetComponent<GuardianComponent>(guardian);
+            link.Host = host;
+            link.GuardianLoose = true;
+            combat.SetInCombatMode(guardian, true);
+            var weapon = entities.GetComponent<MeleeWeaponComponent>(guardian);
+            Assert.That(melee.AttemptLightAttack(guardian, guardian, weapon, target), Is.True);
+            var damage = entities.GetComponent<DamageableComponent>(target).Damage.DamageDict;
+            Assert.That(damage.TryGetValue("Shock", out var shock) && shock.Float() > 0f, Is.True);
+        });
         await pair.CleanReturnAsync();
     }
 
@@ -99,7 +164,8 @@ public sealed class HoloparasiteTest
             entities.EventBus.RaiseLocalEvent(injector, use);
             Assert.That(use.Handled, Is.True);
             Assert.That(entities.HasComponent<HoloparasiteSelectionComponent>(injector), Is.True);
-            // Arbitrary prototypes cannot be selected by a crafted UI message.
+            Assert.That(entities.GetComponent<GuardianCreatorComponent>(injector).GuardianChoices.Count, Is.EqualTo(4));
+            // The configured choices are authoritative.
             entities.EventBus.RaiseLocalEvent(injector, new RadialSelectorSelectedMessage("MobHoloClownGuardian") { Actor = host });
             Assert.That(entities.GetComponent<GuardianCreatorComponent>(injector).Used, Is.False);
             entities.EventBus.RaiseLocalEvent(injector, new RadialSelectorSelectedMessage("MobHoloparasiteGuardianCharger") { Actor = host });

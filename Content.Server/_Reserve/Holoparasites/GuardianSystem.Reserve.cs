@@ -1,4 +1,3 @@
-// Adapted from White Dream's Holo Update by CaypenNow (withcodevz), PR #948.
 using System.Linq;
 using Content.Server.Lightning;
 using Content.Shared._Reserve.Holoparasites;
@@ -13,7 +12,7 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Utility;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Guardian;
 
@@ -26,13 +25,7 @@ public sealed partial class GuardianSystem
     [Dependency] private readonly SharedStealthSystem _holoStealth = default!;
     [Dependency] private readonly MovementSpeedModifierSystem _holoMovement = default!;
 
-    private static readonly Dictionary<string, string> HoloparasiteChoices = new()
-    {
-        ["MobHoloparasiteGuardianStandart"] = "standart",
-        ["MobHoloparasiteGuardianAssasin"] = "assasin",
-        ["MobHoloparasiteGuardianCharger"] = "charger",
-        ["MobHoloparasiteGuardianLighting"] = "lighting",
-    };
+    [Dependency] private readonly IGameTiming _holoTiming = default!;
 
     private const string AssassinAction = "ActionReserveHoloparasiteAssassin";
     private const string ChargerAction = "ActionReserveHoloparasiteCharger";
@@ -47,7 +40,7 @@ public sealed partial class GuardianSystem
         SubscribeLocalEvent<HoloparasitePowerComponent, RefreshMovementSpeedModifiersEvent>(OnHoloparasiteSpeed);
     }
 
-    private void OpenHoloparasiteSelector(EntityUid user, EntityUid target, EntityUid injector)
+    private void OpenHoloparasiteSelector(EntityUid user, EntityUid target, EntityUid injector, GuardianCreatorComponent component)
     {
         if (!_handsSystem.IsHolding(user, injector, out _))
             return;
@@ -55,10 +48,10 @@ public sealed partial class GuardianSystem
         var pending = EnsureComp<HoloparasiteSelectionComponent>(injector);
         pending.User = user;
         pending.Target = target;
-        var entries = HoloparasiteChoices.Select(pair => new RadialSelectorEntry
+        var entries = component.GuardianChoices.Select(pair => new RadialSelectorEntry
         {
-            Prototype = pair.Key,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Reserve/Holoparasites/guardianselector.rsi"), pair.Value)
+            Prototype = pair.Key.Id,
+            Icon = pair.Value
         }).ToList();
         _holoUi.SetUiState(injector, RadialSelectorUiKey.Key, new RadialSelectorState(entries, true));
         _holoUi.TryOpenUi(injector, RadialSelectorUiKey.Key, user);
@@ -66,8 +59,7 @@ public sealed partial class GuardianSystem
 
     private void OnHoloparasiteSelected(EntityUid uid, GuardianCreatorComponent component, RadialSelectorSelectedMessage args)
     {
-        if (component.Used || component.GuardianProto.Id != "MobHoloparasiteGuardian"
-            || !HoloparasiteChoices.ContainsKey(args.SelectedItem)
+        if (component.Used || !component.GuardianChoices.ContainsKey(args.SelectedItem)
             || !TryComp<HoloparasiteSelectionComponent>(uid, out var pending)
             || args.Actor != pending.User
             || TerminatingOrDeleted(pending.Target)
@@ -127,6 +119,7 @@ public sealed partial class GuardianSystem
             return;
 
         component.Active = true;
+        component.PhaseEndsAt = _holoTiming.CurTime + component.PhaseDuration;
         component.OriginalDistance = guardian.DistanceAllowed;
         guardian.DistanceAllowed = 25f;
         foreach (var (key, fixture) in fixtures.Fixtures)
@@ -137,10 +130,32 @@ public sealed partial class GuardianSystem
         }
         component.AddedStealth = !HasComp<StealthComponent>(uid);
         var stealth = EnsureComp<StealthComponent>(uid);
+        component.OriginalVisibility = _holoStealth.GetVisibility(uid, stealth);
         _holoStealth.SetVisibility(uid, -1, stealth);
         _holoMovement.RefreshMovementSpeedModifiers(uid);
         _actionSystem.SetToggled(component.Action, true);
         args.Handled = true;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<HoloparasitePowerComponent, GuardianComponent>();
+        while (query.MoveNext(out var uid, out var power, out var guardian))
+        {
+            if (power.PhaseEndsAt is not {} endsAt || endsAt > _holoTiming.CurTime)
+                continue;
+
+            if (guardian.GuardianLoose && guardian.Host is {} host
+                && TryComp<GuardianHostComponent>(host, out var hostComp) && hostComp.HostedGuardian == uid)
+            {
+                RetractGuardian(host, hostComp, uid, guardian);
+                continue;
+            }
+
+            ResetHoloparasitePower(uid);
+        }
     }
 
     private void OnHoloparasiteSpeed(EntityUid uid, HoloparasitePowerComponent component, RefreshMovementSpeedModifiersEvent args)
@@ -156,6 +171,7 @@ public sealed partial class GuardianSystem
             return;
 
         component.Active = false;
+        component.PhaseEndsAt = null;
         if (TryComp<GuardianComponent>(uid, out var guardian))
             guardian.DistanceAllowed = component.OriginalDistance;
         if (TryComp<FixturesComponent>(uid, out var fixtures))
@@ -171,8 +187,11 @@ public sealed partial class GuardianSystem
         component.OriginalFixtures.Clear();
         if (component.AddedStealth)
             RemComp<StealthComponent>(uid);
+        else if (TryComp<StealthComponent>(uid, out var stealth))
+            _holoStealth.SetVisibility(uid, component.OriginalVisibility, stealth);
         _holoMovement.RefreshMovementSpeedModifiers(uid);
         _actionSystem.SetToggled(component.Action, false);
+        _actionSystem.SetCooldown(component.Action, component.PhaseCooldown);
     }
 
     private void OnHoloparasiteHit(EntityUid uid, HoloparasitePowerComponent component, MeleeHitEvent args)

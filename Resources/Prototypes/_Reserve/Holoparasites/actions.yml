@@ -5,7 +5,7 @@
   - type: Action
     icon:
       sprite: _Reserve/Holoparasites/guardianselector.rsi
-      state: assasin
+      state: assassin
     checkCanInteract: false
     checkConsciousness: false
   - type: InstantAction

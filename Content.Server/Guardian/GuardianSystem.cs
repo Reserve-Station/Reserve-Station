@@ -225,9 +225,9 @@ namespace Content.Server.Guardian
             }
 
             // Reserve edit start: Holoparasite classes
-            if (component.GuardianProto.Id == "MobHoloparasiteGuardian" && selectedGuardian == null)
+            if (component.GuardianChoices.Count != 0 && selectedGuardian == null)
             {
-                OpenHoloparasiteSelector(user, target, injector);
+                OpenHoloparasiteSelector(user, target, injector, component);
                 return;
             }
 
