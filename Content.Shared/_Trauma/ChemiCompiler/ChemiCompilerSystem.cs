@@ -39,6 +39,7 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
         SubscribeLocalEvent<ChemiCompilerComponent, EntRemovedFromContainerMessage>(OnReservoirChanged);
         SubscribeLocalEvent<ChemiCompilerComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<ChemiCompilerComponent, ChemiCompilerSaveMessage>(OnSave);
+        SubscribeLocalEvent<ChemiCompilerComponent, ChemiCompilerLoadMessage>(OnLoad);
         SubscribeLocalEvent<ChemiCompilerComponent, ChemiCompilerRunMessage>(OnRun);
         SubscribeLocalEvent<ChemiCompilerComponent, ChemiCompilerReservoirMessage>(OnReservoir);
         SubscribeLocalEvent<ChemiCompilerComponent, ChemiCompilerHaltMessage>(OnHalt);
@@ -51,7 +52,8 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
 
     private void OnUiOpened(Entity<ChemiCompilerComponent> ent, ref BoundUIOpenedEvent args)
     {
-        UpdateUi(ent);
+        if (Equals(args.UiKey, ChemiCompilerUiKey.Key))
+            UpdateUi(ent);
     }
 
     private void OnReservoirChanged(Entity<ChemiCompilerComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -73,7 +75,8 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
 
     private void OnSave(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerSaveMessage args)
     {
-        if (_net.IsClient || HasComp<ActiveChemiCompilerComponent>(ent) || !ValidSlot(ent, args.Slot))
+        if (_net.IsClient || !ValidUiMessage(args) || !_power.IsPowered(ent.Owner)
+            || HasComp<ActiveChemiCompilerComponent>(ent) || !ValidSlot(ent, args.Slot))
             return;
 
         if (args.Code == null)
@@ -93,12 +96,20 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnRun(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerRunMessage args)
+    private void OnLoad(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerLoadMessage args)
     {
-        if (_net.IsClient || HasComp<ActiveChemiCompilerComponent>(ent) || !ValidSlot(ent, args.Slot))
+        if (_net.IsClient || !ValidUiMessage(args) || !_power.IsPowered(ent.Owner)
+            || HasComp<ActiveChemiCompilerComponent>(ent) || !ValidSlot(ent, args.Slot))
             return;
 
-        if (!_power.IsPowered(ent.Owner))
+        var code = ent.Comp.Locked[args.Slot] ? string.Empty : ent.Comp.Programs[args.Slot] ?? string.Empty;
+        _ui.ServerSendUiMessage(ent.Owner, ChemiCompilerUiKey.Key, new ChemiCompilerProgramLoadedMessage(code), args.Actor);
+    }
+
+    private void OnRun(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerRunMessage args)
+    {
+        if (_net.IsClient || !ValidUiMessage(args) || !_power.IsPowered(ent.Owner)
+            || HasComp<ActiveChemiCompilerComponent>(ent) || !ValidSlot(ent, args.Slot))
             return;
 
         var program = ent.Comp.Programs[args.Slot];
@@ -135,7 +146,7 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
 
     private void OnReservoir(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerReservoirMessage args)
     {
-        if (HasComp<ActiveChemiCompilerComponent>(ent))
+        if (!ValidUiMessage(args) || !_power.IsPowered(ent.Owner) || HasComp<ActiveChemiCompilerComponent>(ent))
             return;
 
         if (args.Reservoir < 1 || args.Reservoir > ChemiCompilerComponent.Reservoirs)
@@ -152,7 +163,7 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
 
     private void OnHalt(Entity<ChemiCompilerComponent> ent, ref ChemiCompilerHaltMessage args)
     {
-        if (_net.IsServer)
+        if (_net.IsServer && ValidUiMessage(args))
             Halt(ent, "chemicompiler-halted-manual");
     }
 
@@ -162,8 +173,12 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
     /// </summary>
     public void Halt(Entity<ChemiCompilerComponent> ent, string? reason = null)
     {
-        if (!TryComp<ActiveChemiCompilerComponent>(ent, out var active))
+        if (_net.IsClient || !TryComp<ActiveChemiCompilerComponent>(ent, out var active))
             return;
+
+        ent.Comp.LastSource = active.Source;
+        ent.Comp.LastTarget = active.Target;
+        ent.Comp.LastAmount = active.Amount;
 
         RemComp<ActiveChemiCompilerComponent>(ent);
         SetReservoirsLocked(ent, false);
@@ -171,7 +186,7 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.IdleSound, ent);
 
         // the registers stay on screen after halting so you can see where a program got to
-        UpdateUi(ent, active);
+        UpdateUi(ent);
 
         if (reason != null)
             _popup.PopupEntity(Loc.GetString(reason), ent);
@@ -180,26 +195,20 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
     /// <summary>
     /// Pushes the current state of the machine to whoever has the interface open.
     /// </summary>
-    public void UpdateUi(Entity<ChemiCompilerComponent> ent, ActiveChemiCompilerComponent? active = null)
+    public void UpdateUi(Entity<ChemiCompilerComponent> ent)
     {
         // Programs only exist on the server, so a client running this would push a state full of empty slots and
         // blank out the interface. Container replication can also reach this method on a client.
         if (_net.IsClient)
             return;
 
-        active ??= CompOrNull<ActiveChemiCompilerComponent>(ent);
-
-        var programs = new string?[ChemiCompilerComponent.CodeSlots];
         var filled = new bool[ChemiCompilerComponent.CodeSlots];
         for (var i = 0; i < ChemiCompilerComponent.CodeSlots; i++)
         {
             if (!ValidSlot(ent, i))
                 continue;
 
-            var program = ent.Comp.Programs[i];
-            filled[i] = !string.IsNullOrEmpty(program);
-            // locked programs still light their button up, they just can't be read back out
-            programs[i] = ent.Comp.Locked[i] ? null : program;
+            filled[i] = !string.IsNullOrEmpty(ent.Comp.Programs[i]);
         }
 
         var reservoirs = new bool[ChemiCompilerComponent.Reservoirs];
@@ -209,13 +218,12 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
         }
 
         var state = new ChemiCompilerState(
-            programs,
             filled,
             reservoirs,
             HasComp<ActiveChemiCompilerComponent>(ent),
-            active?.Source ?? 0,
-            active?.Target ?? 0,
-            active?.Amount ?? 0);
+            ent.Comp.LastSource,
+            ent.Comp.LastTarget,
+            ent.Comp.LastAmount);
 
         _ui.SetUiState(ent.Owner, ChemiCompilerUiKey.Key, state);
     }
@@ -227,6 +235,9 @@ public sealed partial class ChemiCompilerSystem : EntitySystem
             _slots.SetLock(ent, ent.Comp.SlotId(i), locked);
         }
     }
+
+    private static bool ValidUiMessage(BoundUserInterfaceMessage message)
+        => Equals(message.UiKey, ChemiCompilerUiKey.Key);
 
     /// <summary>
     /// Checks a slot index the client sent is one this machine actually has.

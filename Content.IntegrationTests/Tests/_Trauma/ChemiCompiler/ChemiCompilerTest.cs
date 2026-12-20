@@ -14,6 +14,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.FixedPoint;
 using Content.Shared.Guidebook;
 using Content.Shared.Materials;
+using Content.Shared.Power;
 using Content.Shared.Speech;
 using Content.Client._Trauma.ChemiCompiler.UI;
 using Content.Shared._Trauma.ChemiCompiler;
@@ -841,6 +842,183 @@ public sealed class ChemiCompilerTest : InteractionTest
         await RunTicks(15);
 
         await AssertSlotFilled("after inserting a beaker");
+    }
+
+    [Test]
+    public async Task ManualHaltUnlocksReservoirs()
+    {
+        var (uid, _) = await SetupMachine(new() { [1] = new Solution() });
+        await Start(uid, "**********");
+
+        await Server.WaitAssertion(() => AssertReservoirLocked(uid, true));
+
+        await SendBui(new ChemiCompilerHaltMessage());
+        await RunTicks(15);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(IsRunning(uid), Is.False);
+            AssertReservoirLocked(uid, false);
+        });
+    }
+
+    [Test]
+    public async Task PowerLossOnlyHaltsOnServer()
+    {
+        var (uid, _) = await SetupMachine(new() { [1] = new Solution() });
+        await Start(uid, "**********");
+        await RunTicks(15);
+
+        await Client.WaitAssertion(() =>
+        {
+            var clientUid = CEntMan.GetEntity(_machine);
+            Assert.That(CEntMan.HasComponent<ActiveChemiCompilerComponent>(clientUid), Is.True);
+
+            var ev = new PowerChangedEvent(false, 0f);
+            CEntMan.EventBus.RaiseLocalEvent(clientUid, ref ev);
+
+            Assert.That(CEntMan.HasComponent<ActiveChemiCompilerComponent>(clientUid), Is.True);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            AssertReservoirLocked(uid, true);
+            var ev = new PowerChangedEvent(false, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(uid, ref ev);
+
+            Assert.That(IsRunning(uid), Is.False);
+            AssertReservoirLocked(uid, false);
+        });
+
+        await RunTicks(15);
+        await Client.WaitAssertion(() =>
+        {
+            var clientUid = CEntMan.GetEntity(_machine);
+            Assert.That(CEntMan.HasComponent<ActiveChemiCompilerComponent>(clientUid), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task SavedProgramsLoadOnlyWhenUnlocked()
+    {
+        var (uid, _) = await SetupMachine(new());
+        const string program = "+~*";
+
+        await SendBui(new ChemiCompilerSaveMessage(0, program));
+        await RunTicks(15);
+        await SendBui(new ChemiCompilerLoadMessage(0));
+        await RunTicks(15);
+        await Client.WaitAssertion(() => Assert.That(GetCompilerWindow().Code, Is.EqualTo(program)));
+
+        await Run(uid, program);
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<ChemiCompilerComponent>(uid);
+            Assert.That(comp.Locked[0], Is.True);
+            Assert.That(comp.Programs[0], Is.EqualTo(program));
+        });
+
+        await AssertSlotFilled("after locking a program");
+        await Client.WaitAssertion(() => GetCompilerWindow().Code = "sentinel");
+        await SendBui(new ChemiCompilerLoadMessage(0));
+        await RunTicks(15);
+        await Client.WaitAssertion(() => Assert.That(GetCompilerWindow().Code, Is.Empty));
+
+        await SendBui(new ChemiCompilerSaveMessage(0, "++++"));
+        await RunTicks(15);
+        await SendBui(new ChemiCompilerLoadMessage(0));
+        await RunTicks(15);
+
+        await Client.WaitAssertion(() => Assert.That(GetCompilerWindow().Code, Is.EqualTo("++++")));
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<ChemiCompilerComponent>(uid).Locked[0], Is.False));
+    }
+
+    [Test]
+    public async Task RegistersSurviveUiRefresh()
+    {
+        var (uid, _) = await SetupMachine(new());
+
+        await Run(uid, "+}>++)>+++'");
+        await RunTicks(15);
+        await AssertRegisters(1, 2, 3);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<ChemiCompilerComponent>(uid);
+            var beaker = SEntMan.SpawnEntity(Beaker.Id, SEntMan.GetComponent<TransformComponent>(uid).Coordinates);
+            Assert.That(Slots.TryInsert(uid, comp.SlotId(1), beaker, null));
+        });
+
+        await RunTicks(15);
+        await AssertRegisters(1, 2, 3);
+
+        await Server.WaitPost(() => SUiSys.CloseUi(uid, ChemiCompilerUiKey.Key, SPlayer));
+        await RunTicks(15);
+        await Server.WaitPost(() => SUiSys.OpenUi(uid, ChemiCompilerUiKey.Key, SPlayer));
+        await RunTicks(15);
+        await AssertRegisters(1, 2, 3);
+    }
+
+    [Test]
+    public async Task InvalidMessagesDoNotChangeMachine()
+    {
+        var (uid, _) = await SetupMachine(new());
+        await SendBui(new ChemiCompilerSaveMessage(0, "+++"));
+        await RunTicks(15);
+
+        foreach (var slot in new[] { -1, ChemiCompilerComponent.CodeSlots })
+        {
+            await SendBui(new ChemiCompilerSaveMessage(slot, "-"));
+            await SendBui(new ChemiCompilerRunMessage(slot));
+            await SendBui(new ChemiCompilerLoadMessage(slot));
+        }
+
+        await SendBui(new ChemiCompilerSaveMessage(0, "["));
+        await SendBui(new ChemiCompilerSaveMessage(0, new string('+', 8193)));
+        await SendBui(new ChemiCompilerReservoirMessage(0));
+        await SendBui(new ChemiCompilerReservoirMessage(ChemiCompilerComponent.Reservoirs + 1));
+        await RunTicks(15);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<ChemiCompilerComponent>(uid);
+            Assert.That(comp.Programs[0], Is.EqualTo("+++"));
+            Assert.That(IsRunning(uid), Is.False);
+        });
+    }
+
+    private void AssertReservoirLocked(EntityUid uid, bool locked)
+    {
+        var comp = SEntMan.GetComponent<ChemiCompilerComponent>(uid);
+        Assert.That(Slots.TryGetSlot(uid, comp.SlotId(1), out var slot));
+        Assert.That(slot!.Locked, Is.EqualTo(locked));
+    }
+
+    private ChemiCompilerWindow GetCompilerWindow()
+    {
+        var clientUid = CEntMan.GetEntity(_machine);
+        Assert.That(CEntMan.TryGetComponent<UserInterfaceComponent>(clientUid, out var ui));
+        Assert.That(ui!.ClientOpenInterfaces.TryGetValue(ChemiCompilerUiKey.Key, out var bui));
+        Assert.That(bui, Is.TypeOf<ChemiCompilerBUI>());
+        var window = ((ChemiCompilerBUI)bui!).Window;
+        Assert.That(window, Is.Not.Null);
+        return window!;
+    }
+
+    private async Task AssertRegisters(int source, int target, int amount)
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var clientUid = CEntMan.GetEntity(_machine);
+            Assert.That(CUiSys.TryGetUiState<ChemiCompilerState>(clientUid, ChemiCompilerUiKey.Key, out var state));
+            Assert.Multiple(() =>
+            {
+                Assert.That(state!.Source, Is.EqualTo(source));
+                Assert.That(state!.Target, Is.EqualTo(target));
+                Assert.That(state!.Amount, Is.EqualTo(amount));
+            });
+        });
     }
 
     private async Task AssertSlotFilled(string when)

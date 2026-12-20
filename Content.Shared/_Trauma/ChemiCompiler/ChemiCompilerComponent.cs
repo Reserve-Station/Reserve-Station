@@ -115,7 +115,7 @@ public sealed partial class ChemiCompilerComponent : Component
 
     /// <summary>
     /// The saved programs, one per code slot. Empty string means the slot is empty.
-    /// Not networked, these are sent to whoever has the UI open instead.
+    /// Not networked; an unlocked program is sent only in response to a load request.
     /// </summary>
     [DataField(serverOnly: true)]
     public string[] Programs = new string[CodeSlots];
@@ -126,6 +126,16 @@ public sealed partial class ChemiCompilerComponent : Component
     /// </summary>
     [DataField(serverOnly: true)]
     public bool[] Locked = new bool[CodeSlots];
+
+    // Registers from the last completed or halted run.
+    [DataField(serverOnly: true)]
+    public int LastSource;
+
+    [DataField(serverOnly: true)]
+    public int LastTarget;
+
+    [DataField(serverOnly: true)]
+    public int LastAmount;
 
     /// <summary>
     /// Item slot ids are this followed by the 1-based reservoir number, e.g. "reservoir1".
@@ -298,11 +308,10 @@ public enum ChemiCompilerUiKey : byte
 
 /// <summary>
 /// State for the ChemiCompiler BUI.
-/// Programs and memory are far too big to network to everyone, so this only goes to whoever is using it.
+/// Program contents are not part of replicated state.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class ChemiCompilerState(
-    string?[] programs,
     bool[] filled,
     bool[] reservoirs,
     bool running,
@@ -311,11 +320,6 @@ public sealed class ChemiCompilerState(
     int amount
 ) : BoundUserInterfaceState
 {
-    /// <summary>
-    /// Code for each slot, null when the slot is empty or has been locked.
-    /// </summary>
-    public readonly string?[] Programs = programs;
-
     /// <summary>
     /// Whether each slot holds a program, including locked ones that can't be read back.
     /// </summary>
@@ -346,6 +350,24 @@ public sealed class ChemiCompilerState(
 public sealed class ChemiCompilerSaveMessage(int slot, string code) : BoundUserInterfaceMessage
 {
     public readonly int Slot = slot;
+    public readonly string Code = code;
+}
+
+/// <summary>
+/// Request the contents of a saved program.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class ChemiCompilerLoadMessage(int slot) : BoundUserInterfaceMessage
+{
+    public readonly int Slot = slot;
+}
+
+/// <summary>
+/// Return the requested program to the player who loaded it.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class ChemiCompilerProgramLoadedMessage(string code) : BoundUserInterfaceMessage
+{
     public readonly string Code = code;
 }
 

@@ -515,5 +515,5 @@ public enum LogType
 
     Paint = 10006, // Goobstation
 
-    ChemiCompiler = 20005, // Trauma: ChemiCompiler port
+    ChemiCompiler = 20005, // Reserve edit: ChemiCompiler port
 }

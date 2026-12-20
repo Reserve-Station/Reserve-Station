@@ -8,7 +8,7 @@ namespace Content.Client._Trauma.ChemiCompiler.UI;
 
 public sealed class ChemiCompilerBUI : BoundUserInterface
 {
-    private ChemiCompilerWindow? _window;
+    public ChemiCompilerWindow? Window { get; private set; }
 
     public ChemiCompilerBUI(EntityUid owner, Enum key) : base(owner, key)
     {
@@ -18,18 +18,28 @@ public sealed class ChemiCompilerBUI : BoundUserInterface
     {
         base.Open();
 
-        _window = this.CreateWindow<ChemiCompilerWindow>();
+        var window = this.CreateWindow<ChemiCompilerWindow>();
+        Window = window;
 
         // the material list reads the machine's storage itself, it isn't part of the ui state
-        _window.SetOwner(Owner);
+        window.SetOwner(Owner);
 
         // programs only exist on the server, so none of these can be predicted
-        _window.OnSave += (slot, code) => SendMessage(new ChemiCompilerSaveMessage(slot, code));
-        _window.OnRun += slot => SendMessage(new ChemiCompilerRunMessage(slot));
-        _window.OnHalt += () => SendMessage(new ChemiCompilerHaltMessage());
+        window.OnSave += (slot, code) => SendMessage(new ChemiCompilerSaveMessage(slot, code));
+        window.OnLoad += slot => SendMessage(new ChemiCompilerLoadMessage(slot));
+        window.OnRun += slot => SendMessage(new ChemiCompilerRunMessage(slot));
+        window.OnHalt += () => SendMessage(new ChemiCompilerHaltMessage());
 
         // inserting and ejecting beakers goes through item slots, which are predicted
-        _window.OnReservoir += reservoir => SendPredictedMessage(new ChemiCompilerReservoirMessage(reservoir));
+        window.OnReservoir += reservoir => SendPredictedMessage(new ChemiCompilerReservoirMessage(reservoir));
+    }
+
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        if (message is ChemiCompilerProgramLoadedMessage loaded && Window is { } window)
+            window.Code = loaded.Code;
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -37,6 +47,6 @@ public sealed class ChemiCompilerBUI : BoundUserInterface
         base.UpdateState(state);
 
         if (state is ChemiCompilerState cast)
-            _window?.UpdateState(cast);
+            Window?.UpdateState(cast);
     }
 }

@@ -23,6 +23,7 @@ public sealed partial class ChemiCompilerWindow : FancyWindow
     private static readonly Color FilledReservoirColor = Color.FromHex("#4A7AA8");
 
     public event Action<int, string>? OnSave;
+    public event Action<int>? OnLoad;
     public event Action<int>? OnRun;
     public event Action<int>? OnReservoir;
     public event Action? OnHalt;
@@ -30,11 +31,11 @@ public sealed partial class ChemiCompilerWindow : FancyWindow
     private readonly Button[] _slots = new Button[ChemiCompilerComponent.CodeSlots];
     private readonly Button[] _reservoirs = new Button[ChemiCompilerComponent.Reservoirs];
 
-    /// <summary>
-    /// The code held in each slot, or null for slots that are empty or locked.
-    /// Kept so the Load button can fill the editor without another round trip to the server.
-    /// </summary>
-    private string?[] _programs = new string?[ChemiCompilerComponent.CodeSlots];
+    public string Code
+    {
+        get => Rope.Collapse(CodeEdit.TextRope);
+        set => CodeEdit.TextRope = new Rope.Leaf(value);
+    }
 
     private bool _running;
 
@@ -99,7 +100,6 @@ public sealed partial class ChemiCompilerWindow : FancyWindow
 
     public void UpdateState(ChemiCompilerState state)
     {
-        _programs = state.Programs;
         _running = state.Running;
 
         for (var i = 0; i < _slots.Length; i++)
@@ -139,7 +139,7 @@ public sealed partial class ChemiCompilerWindow : FancyWindow
 
         if (SaveButton.Pressed)
         {
-            OnSave?.Invoke(slot, Rope.Collapse(CodeEdit.TextRope));
+            OnSave?.Invoke(slot, Code);
             SaveButton.Pressed = false;
             UpdateMode();
             return;
@@ -147,8 +147,7 @@ public sealed partial class ChemiCompilerWindow : FancyWindow
 
         if (LoadButton.Pressed)
         {
-            // a locked program reads back as nothing, which is the whole point of locking it
-            CodeEdit.TextRope = new Rope.Leaf(_programs[slot] ?? string.Empty);
+            OnLoad?.Invoke(slot);
             LoadButton.Pressed = false;
             UpdateMode();
             return;
