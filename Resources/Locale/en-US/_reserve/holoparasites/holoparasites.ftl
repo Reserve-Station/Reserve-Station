@@ -12,3 +12,5 @@ ent-ActionReserveHoloparasiteCharger = Charged strike
     .desc = Charge your next strike to knock items from the target's hands.
 ent-ActionReserveHoloparasiteManifest = Manifest or recall
     .desc = Manifest outside your host or return to their body.
+ent-ActionReserveHoloparasiteTelepathy = Guardian's telepathy
+    .desc = Send a private telepathic message to another player.

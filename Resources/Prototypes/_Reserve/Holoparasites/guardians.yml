@@ -1,6 +1,6 @@
 - type: entity
   id: MobHoloparasiteGuardianStandard
-  parent: MobHoloparasiteGuardian
+  parent: MobHoloparasiteGuardianCore
   components:
   - type: RandomSprite
     available:
@@ -24,11 +24,11 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+    - ActionReserveHoloparasiteTelepathy
 
 - type: entity
   id: MobHoloparasiteGuardianAssassin
-  parent: MobHoloparasiteGuardian
+  parent: MobHoloparasiteGuardianCore
   components:
   - type: RandomSprite
     available:
@@ -64,11 +64,11 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+    - ActionReserveHoloparasiteTelepathy
 
 - type: entity
   id: MobHoloparasiteGuardianCharger
-  parent: MobHoloparasiteGuardian
+  parent: MobHoloparasiteGuardianCore
   components:
   - type: RandomSprite
     available:
@@ -104,11 +104,11 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+    - ActionReserveHoloparasiteTelepathy
 
 - type: entity
   id: MobHoloparasiteGuardianLightning
-  parent: MobHoloparasiteGuardian
+  parent: MobHoloparasiteGuardianCore
   components:
   - type: RandomSprite
     available:
@@ -145,4 +145,4 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+    - ActionReserveHoloparasiteTelepathy

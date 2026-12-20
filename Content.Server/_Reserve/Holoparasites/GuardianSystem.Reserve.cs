@@ -111,7 +111,7 @@ public sealed partial class GuardianSystem
             return;
         if (component.Active)
         {
-            ResetHoloparasitePower(uid);
+            EndHoloparasitePhase(uid, guardian);
             args.Handled = true;
             return;
         }
@@ -147,15 +147,20 @@ public sealed partial class GuardianSystem
             if (power.PhaseEndsAt is not {} endsAt || endsAt > _holoTiming.CurTime)
                 continue;
 
-            if (guardian.GuardianLoose && guardian.Host is {} host
-                && TryComp<GuardianHostComponent>(host, out var hostComp) && hostComp.HostedGuardian == uid)
-            {
-                RetractGuardian(host, hostComp, uid, guardian);
-                continue;
-            }
-
-            ResetHoloparasitePower(uid);
+            EndHoloparasitePhase(uid, guardian);
         }
+    }
+
+    private void EndHoloparasitePhase(EntityUid uid, GuardianComponent guardian)
+    {
+        if (guardian.GuardianLoose && guardian.Host is {} host
+            && TryComp<GuardianHostComponent>(host, out var hostComp) && hostComp.HostedGuardian == uid)
+        {
+            RetractGuardian(host, hostComp, uid, guardian);
+            return;
+        }
+
+        ResetHoloparasitePower(uid);
     }
 
     private void OnHoloparasiteSpeed(EntityUid uid, HoloparasitePowerComponent component, RefreshMovementSpeedModifiersEvent args)

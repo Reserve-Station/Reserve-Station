@@ -92,7 +92,11 @@ namespace Content.Server.Guardian
             if (args.Handled)
                 return;
 
-            if (_container.IsEntityInContainer(uid))
+            // Reserve edit start: Holoparasite classes
+            var canRecallHoloparasite = TryComp<GuardianComponent>(component.HostedGuardian, out var guardian)
+                && guardian.GuardianLoose && HasComp<HoloparasitePowerComponent>(component.HostedGuardian);
+            if (_container.IsEntityInContainer(uid) && !canRecallHoloparasite)
+            // Reserve edit end: Holoparasite classes
             {
                 _popupSystem.PopupEntity(Loc.GetString("guardian-inside-container"), uid, uid);
                 return;

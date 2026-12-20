@@ -28,9 +28,19 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionReserveHoloparasiteManifest
+  name: Manifest or recall
+  description: Step out of your host or return to their body.
   components:
   - type: Action
     icon: Interface/Actions/manifest.png
     useDelay: 2
+    checkCanInteract: false
+    checkConsciousness: false
   - type: InstantAction
     event: !type:HoloparasiteManifestActionEvent
+
+- type: entity
+  parent: ActionTelepathyGuardian
+  id: ActionReserveHoloparasiteTelepathy
+  name: Guardian's telepathy
+  description: Send a private telepathic message to another player.

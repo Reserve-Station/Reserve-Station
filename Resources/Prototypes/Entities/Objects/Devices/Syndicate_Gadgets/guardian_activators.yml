@@ -1,14 +1,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Reserve edit start: Holoparasite classes
 - type: entity
-  name: holoparasite injector
-  id: HoloparasiteInjector
+  abstract: true
+  id: BaseHoloparasiteInjector
   parent: [BaseItem, BaseSyndicateContraband]
-  description: A complex artwork of handheld machinery allowing the user to host a holoparasite guardian.
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/hypospray.rsi
     state: combat_hypo
+# Reserve edit end: Holoparasite classes
+
+- type: entity
+  name: holoparasite injector
+  id: HoloparasiteInjector
+  parent: BaseHoloparasiteInjector # Reserve edit: Holoparasite classes
+  description: A complex artwork of handheld machinery allowing the user to host a holoparasite guardian.
+  components:
   - type: GuardianCreator
     guardianProto: MobHoloparasiteGuardian
   # Reserve edit start: Holoparasite classes
@@ -33,7 +41,7 @@
 
 - type: entity
   name: holoclown injector
-  parent: HoloparasiteInjector
+  parent: BaseHoloparasiteInjector # Reserve edit: Holoparasite classes
   id: HoloClownInjector
   description: A complex artwork of handheld machinery allowing the user to host a holoclown guardian.
   components:
