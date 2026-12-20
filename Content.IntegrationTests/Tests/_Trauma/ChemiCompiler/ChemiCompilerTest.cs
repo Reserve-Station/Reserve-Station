@@ -15,8 +15,8 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Guidebook;
 using Content.Shared.Materials;
 using Content.Shared.Speech;
-using Content.Client._Reserve.ChemiCompiler.UI;
-using Content.Shared._Reserve.ChemiCompiler;
+using Content.Client._Trauma.ChemiCompiler.UI;
+using Content.Shared._Trauma.ChemiCompiler;
 using Robust.Shared.Audio;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
@@ -25,7 +25,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Robust.Shared.Utility;
 
-namespace Content.IntegrationTests.Tests._Reserve;
+namespace Content.IntegrationTests.Tests._Trauma;
 
 /// <summary>
 /// Tests the ChemiCompiler actually runs ChemFuck programs and does what they say.
@@ -995,7 +995,7 @@ public sealed class ChemiCompilerTest : InteractionTest
         await Client.WaitAssertion(() =>
         {
             var proto = Client.ResolveDependency<IPrototypeManager>().Index(GuideEntry);
-            foreach (var path in new[] { proto.Text, new ResPath("/ServerInfo/_Reserve/Guidebook/Medical/ChemiCompilerRu.xml") })
+            foreach (var path in new[] { proto.Text, new ResPath("/ServerInfo/_Trauma/Guidebook/Medical/ChemiCompilerRu.xml") })
             {
                 using var reader = ClientResources.ContentFileReadText(path);
                 var text = reader.ReadToEnd();

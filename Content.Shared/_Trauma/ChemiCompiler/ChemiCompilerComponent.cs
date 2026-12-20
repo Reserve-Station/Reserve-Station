@@ -7,7 +7,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Reserve.ChemiCompiler;
+namespace Content.Shared._Trauma.ChemiCompiler;
 
 /// <summary>
 /// A chemistry machine programmed in ChemFuck, a Brainfuck derivative with extra instructions for moving,
