@@ -4,7 +4,6 @@ using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Targeting.Events;
-using Content.Shared.Body.Components; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Humanoid;
@@ -290,14 +289,6 @@ public sealed partial class WoundSystem
 
     private void ApplyWoundBleeding(EntityUid wound, float amount = 20f)
     {
-        // Reserve edit start: Bloodless plasmaman wounds and surgery
-        if (TryComp<WoundComponent>(wound, out var woundComp)
-            && TryComp<BodyPartComponent>(woundComp.HoldingWoundable, out var part)
-            && TryComp<BloodstreamComponent>(part.Body, out var bloodstream)
-            && bloodstream.MaxBleedAmount <= 0)
-            return;
-        // Reserve edit end: Bloodless plasmaman wounds and surgery
-
         var bleedInflicter = EnsureComp<BleedInflicterComponent>(wound);
         bleedInflicter.BleedingAmountRaw += amount;
         bleedInflicter.Scaling = FixedPoint2.Max(bleedInflicter.Scaling, 1);

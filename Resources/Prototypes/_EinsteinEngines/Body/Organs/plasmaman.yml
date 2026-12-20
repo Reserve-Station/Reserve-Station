@@ -69,6 +69,7 @@
       tags:
       - SheetPlasma
     isSpecialDigestibleExclusive: false
+    digestionEffectDose: 0.5
     digestionEffects:
       Plasma:
       - !type:HealthChange

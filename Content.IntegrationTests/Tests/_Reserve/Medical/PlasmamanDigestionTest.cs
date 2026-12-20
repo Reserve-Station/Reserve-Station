@@ -74,7 +74,21 @@ public sealed class PlasmamanDigestionTest
             Assert.That(ingestion.TryIngest(drinker, glass), Is.True);
         });
 
-        await server.WaitRunTicks(3600);
+        var previousHealing = FixedPoint2.Zero;
+        var healingSteps = 0;
+        for (var i = 0; i < 30; i++)
+        {
+            await server.WaitRunTicks(120);
+            await server.WaitAssertion(() =>
+            {
+                var healing = Amount(control, "Heat") - Amount(sheetEater, "Heat");
+                if (healing > previousHealing)
+                    healingSteps++;
+                previousHealing = healing;
+            });
+        }
+
+        Assert.That(healingSteps, Is.GreaterThan(1), "A full sheet should be digested in smaller doses.");
         await server.WaitAssertion(() =>
         {
             TestContext.Out.WriteLine($"Heat: sheet={Amount(sheetEater, "Heat")}; drink and goliath heart={Amount(drinker, "Heat")}; control={Amount(control, "Heat")}; poison: sheet={Amount(sheetEater, "Poison")}; drink={Amount(drinker, "Poison")}; control={Amount(control, "Poison")}.");

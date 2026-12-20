@@ -4,6 +4,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.EntityEffects; // Reserve edit: Plasmaman plasma digestion
+using Content.Shared.FixedPoint; // Reserve edit: Plasmaman plasma digestion
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
@@ -74,6 +75,9 @@ namespace Content.Shared.Body.Components
         [DataField] // Reserve edit: Plasmaman plasma digestion
         public Dictionary<ProtoId<ReagentPrototype>, EntityEffect[]>? DigestionEffects;
 
+        [DataField] // Reserve edit: Plasmaman plasma digestion
+        public FixedPoint2 DigestionEffectDose;
+
         /// <summary>
         ///     Used to track how long each reagent has been in the stomach
         /// </summary>
@@ -85,7 +89,7 @@ namespace Content.Shared.Body.Components
         /// </summary>
         public sealed class ReagentDelta
         {
-            public readonly ReagentQuantity ReagentQuantity;
+            public ReagentQuantity ReagentQuantity { get; set; } // Reserve edit: Plasmaman plasma digestion
             public TimeSpan Lifetime { get; private set; }
 
             public ReagentDelta(ReagentQuantity reagentQuantity)

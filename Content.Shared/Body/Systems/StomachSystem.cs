@@ -6,6 +6,7 @@ using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Chemistry.Reagent; // Reserve edit: Plasmaman plasma digestion
 using Content.Shared.FixedPoint;
 using Content.Shared.EntityEffects; // Reserve edit: Plasmaman plasma digestion
 using Robust.Shared.Containers;
@@ -84,6 +85,31 @@ namespace Content.Shared.Body.Systems
                         {
                             if (reagent.Quantity > delta.ReagentQuantity.Quantity)
                                 reagent = new(reagent.Reagent, delta.ReagentQuantity.Quantity);
+
+                            // Reserve edit start: Plasmaman plasma digestion
+                            if (stomach.DigestionEffectDose > FixedPoint2.Zero
+                                && stomach.DigestionEffects?.ContainsKey(reagent.Reagent.Prototype) == true)
+                            {
+                                var remainingDose = stomach.DigestionEffectDose;
+                                foreach (var transferred in transferSolution.Contents)
+                                {
+                                    if (transferred.Reagent.Prototype == reagent.Reagent.Prototype)
+                                        remainingDose -= transferred.Quantity;
+                                }
+
+                                if (remainingDose <= FixedPoint2.Zero)
+                                    continue;
+
+                                if (remainingDose < reagent.Quantity)
+                                {
+                                    var dose = new ReagentQuantity(reagent.Reagent, remainingDose);
+                                    stomachSolution.RemoveReagent(dose);
+                                    transferSolution.AddReagent(dose);
+                                    delta.ReagentQuantity = new(reagent.Reagent, reagent.Quantity - remainingDose);
+                                    continue;
+                                }
+                            }
+                            // Reserve edit end: Plasmaman plasma digestion
 
                             stomachSolution.RemoveReagent(reagent);
                             transferSolution.AddReagent(reagent);

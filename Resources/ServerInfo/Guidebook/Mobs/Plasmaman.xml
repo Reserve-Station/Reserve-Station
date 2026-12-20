@@ -35,7 +35,7 @@
   - The plasma internals tank lasts roughly an hour before needing to be replaced or refilled.
 
   <!-- Reserve edit start: Plasmaman plasma digestion -->
-  - Plasmamen can eat solid plasma sheets. Ingested plasma heals them as it digests.
+  - Plasmamen can eat solid plasma sheets. Ingested plasma heals them gradually as it digests.
   <!-- Reserve edit end: Plasmaman plasma digestion -->
 
   ### Stasis Medical Treatment
@@ -43,10 +43,10 @@
     <GuideEntityEmbed Entity="StasisBed" />
   </Box>
 
-  <!-- Reserve edit start: Изменения Плазмолюда -->
+  <!-- Reserve edit start: Bloodless plasmaman wounds and surgery -->
   - Surgery can be performed through envirosuits, including armored variants, as well as envirogloves and envirohelms. Other species can wear this equipment too, and do not need to remove it for surgery. Ordinary armor still blocks surgical access.
   - If protective clothing needs to be removed, a [bold]stasis bed[/bold] prevents self-ignition.
-  <!-- Reserve edit end: Изменения Плазмолюда -->
+  <!-- Reserve edit end: Bloodless plasmaman wounds and surgery -->
 
   <Box HorizontalAlignment="Stretch">
     - Their envirosuit helmets prevents them from eating pills, but their envirosuits allow chemicals to be injected through them.
