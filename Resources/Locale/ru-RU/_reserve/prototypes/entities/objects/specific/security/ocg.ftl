@@ -215,9 +215,13 @@ ent-RandomHumanoidSpawnerOCGMedic = медик ОКГ
     .desc = Создаёт случайного гуманоида - медика ОКГ.
     .suffix = ОКГ, Роль призрака, Адмем
 
-ghost-role-information-ocg-operative-name = Оперативник ОКГ
+job-name-ocg-operative = Оперативник ОКГ
+job-name-ocg-leader = Лидер ОКГ
+job-name-ocg-medic = Медик ОКГ
+
+ghost-role-information-ocg-operative-name = { job-name-ocg-operative }
 ghost-role-information-ocg-operative-description = Вы - оперативник группы, которая занимается подавлением мятежей.
-ghost-role-information-ocg-leader-name = Лидер ОКГ
+ghost-role-information-ocg-leader-name = { job-name-ocg-leader }
 ghost-role-information-ocg-leader-description = Вы - боец Полицейского Спецназа НаноТрейзен, командир отряда ОКГ.
-ghost-role-information-ocg-medic-name = Медик ОКГ
+ghost-role-information-ocg-medic-name = { job-name-ocg-medic }
 ghost-role-information-ocg-medic-description = Вы - медик группы, которая занимается подавлением мятежей.

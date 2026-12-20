@@ -34,7 +34,7 @@
       tableId: RandomVinylSleeve
       weight: 2.0
     - !type:NestedSelector
-      tableId: RandomCDDisk
+      tableId: RandomCDDiskWithMusic
       weight: 1.0
     - id: DiskCaseFilled
       weight: 1.0

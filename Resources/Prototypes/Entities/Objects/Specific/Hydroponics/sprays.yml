@@ -10,6 +10,7 @@
   - type: Tag
     tags:
     - PlantBGone
+    - Spray  # Reserve edit: Orchid's Barmania - Service Heaven
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/sprays.rsi
     state: plantbgone

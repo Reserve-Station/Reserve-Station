@@ -24,6 +24,21 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:NestedSelector
-        tableId: RandomCDDisk
+        tableId: RandomCDDiskWithMusic
         rolls: !type:RangeNumberSelector
           range: 4, 10
+
+# Random CD disks from all sources, RandomCDDisk is for ads only.
+- type: entityTable
+  id: RandomCDDiskWithMusic
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: RandomCDDisk
+      weight: 10
+    - !type:NestedSelector
+      tableId: RandomCDDiskTwentysecondcorpse
+      weight: 4
+    - !type:NestedSelector
+      tableId: RandomCDDiskALittleStar
+      weight: 0.5

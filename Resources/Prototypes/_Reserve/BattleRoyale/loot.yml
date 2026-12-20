@@ -230,13 +230,6 @@
       - id: ClothingOuterVestWeb
       - id: ClothingOuterVestWebDurathread
       - id: ClothingOuterVestWebMerc
-      # Reserve edit start: Battle Royale enhanced
-      - !type:GroupSelector
-        children:
-        - id: ClothingOuterArmorHeavy
-        - id: ClothingOuterArmorHeavyGreen
-        - id: ClothingOuterArmorHeavyRed
-      # Reserve edit end: Battle Royale enhanced
       - id: ClothingOuterHardsuitSyndie
       - id: ClothingOuterHardsuitMaxim
       - id: ClothingOuterArmorRaid
@@ -254,14 +247,19 @@
         - id: ClothingOuterArmorHereticCosmos
         - id: ClothingOuterArmorHereticFlesh
         - id: ClothingOuterArmorHereticVoid
-      - id: ClothingOuterArmorCombineEliteAdmin
       # Reserve edit end: Battle Royale enhanced
     # Reserve edit start: Battle Royale enhanced
     # Tier 5 - Legendary (best: 80% protection to everything)
     - !type:GroupSelector
-      weight: 0.25
+      weight: 0.5
       children:
       - id: ClothingOuterHardsuitJuggernaut
+      - !type:GroupSelector
+        children:
+        - id: ClothingOuterArmorHeavy
+        - id: ClothingOuterArmorHeavyGreen
+        - id: ClothingOuterArmorHeavyRed
+      # - id: ClothingOuterArmorCombineEliteAdmin # Too OP: 90% stun/knockdown/slowdown reduction on top of top-tier resists
     # Reserve edit end: Battle Royale enhanced
 
 - type: entity
