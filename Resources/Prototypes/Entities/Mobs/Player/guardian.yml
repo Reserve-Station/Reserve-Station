@@ -3,7 +3,7 @@
 - type: entity
   abstract: true
   name: GuardianBase
-  id: MobGuardianCore
+  id: MobGuardianCore # Reserve edit: Holoparasite classes
   description: guardian
   save: false
   components:

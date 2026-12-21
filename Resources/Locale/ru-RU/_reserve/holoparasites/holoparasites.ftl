@@ -12,5 +12,5 @@ ent-ActionReserveHoloparasiteCharger = Заряженный удар
     .desc = Зарядите следующий удар, чтобы выбить предметы из рук противника.
 ent-ActionReserveHoloparasiteManifest = Материализоваться или вернуться
     .desc = Выйти из тела носителя или вернуться в него.
-ent-ActionReserveHoloparasiteTelepathy = Телепатия стража
+ent-ActionTelepathyGuardian = Телепатия стража
     .desc = Отправьте личное телепатическое сообщение другому игроку.

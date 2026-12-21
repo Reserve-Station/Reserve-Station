@@ -50,9 +50,8 @@ public sealed class HoloparasiteTest
 
             var actionsForGuardian = ActionIds(guardian);
             Assert.That(actionsForGuardian.Count(x => x == "ActionReserveHoloparasiteManifest"), Is.EqualTo(1));
-            Assert.That(actionsForGuardian.Count(x => x == "ActionReserveHoloparasiteTelepathy"), Is.EqualTo(1));
+            Assert.That(actionsForGuardian.Count(x => x == "ActionTelepathyGuardian"), Is.EqualTo(1));
             Assert.That(actionsForGuardian, Does.Not.Contain("ActionSelfToggleGuardian"));
-            Assert.That(actionsForGuardian, Does.Not.Contain("ActionTelepathyGuardian"));
 
             var host = entities.SpawnEntity("MobHuman", map.GridCoords);
             var hosting = entities.AddComponent<GuardianHostComponent>(host);

@@ -24,7 +24,7 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionReserveHoloparasiteTelepathy
+    - ActionTelepathyGuardian
 
 - type: entity
   id: MobHoloparasiteGuardianAssassin
@@ -64,7 +64,7 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionReserveHoloparasiteTelepathy
+    - ActionTelepathyGuardian
 
 - type: entity
   id: MobHoloparasiteGuardianCharger
@@ -104,7 +104,7 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionReserveHoloparasiteTelepathy
+    - ActionTelepathyGuardian
 
 - type: entity
   id: MobHoloparasiteGuardianLightning
@@ -145,4 +145,4 @@
   - type: ActionGrant
     actions:
     - ActionReserveHoloparasiteManifest
-    - ActionReserveHoloparasiteTelepathy
+    - ActionTelepathyGuardian
