@@ -1,6 +1,7 @@
 ghost-role-information-borer-name = Космическая аскарида
 ghost-role-information-borer-description = Мелкий паразит, который выживает, укрываясь в мозгу другого существа.
 ghost-role-information-borer-rules = Вы - [color={ role-type-solo-antagonist-color }][bold]{ role-type-solo-antagonist-name }[/bold][/color]. Выберите носителя, берегите свой выводок и постарайтесь оставить потомство.
+guide-entry-cortical-borer = Космическая аскарида
 borer-entity-description = Мягкотелый паразит. Своё убежище он выбирает не там, где хотелось бы.
 
 borer-ui-scan-title = Кровь носителя

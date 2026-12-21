@@ -1,6 +1,7 @@
 ghost-role-information-borer-name = Cortical borer
 ghost-role-information-borer-description = A small parasite that survives by taking shelter in another creature's brain.
 ghost-role-information-borer-rules = You are a [color={ role-type-solo-antagonist-color }][bold]{ role-type-solo-antagonist-name }[/bold][/color]. Choose a host, preserve your brood, and stay alive long enough to leave offspring.
+guide-entry-cortical-borer = Cortical borer
 borer-entity-description = A soft-bodied parasite. Its choice of shelter is unsettling.
 
 borer-ui-scan-title = Host bloodstream
