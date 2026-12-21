@@ -122,7 +122,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = explodeName,
             Category = VerbCategory.Smite,
-            Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/smite.svg.192dpi.png")),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Goobstation/Wizard/actions.rsi"), "corpse_explosion"),  // Reserve edit: Fix smites
             Act = () =>
             {
                 var coords = _transformSystem.GetMapCoordinates(args.Target);
@@ -842,8 +842,13 @@ public sealed partial class AdminVerbSystem
 
                 Dirty(args.Target, movementSpeed);
 
-                _popupSystem.PopupEntity(Loc.GetString("admin-smite-run-walk-swap-prompt"), args.Target,
+                // Reserve edit start: Fix smites - respect the target's "walk by default" setting
+                var defaultSprinting = !TryComp<InputMoverComponent>(args.Target, out var mover) || mover.DefaultSprinting;
+                var shiftToRun = defaultSprinting == movementSpeed.BaseSprintSpeed < movementSpeed.BaseWalkSpeed;
+                var prompt = shiftToRun ? "admin-smite-run-walk-swap-prompt" : "admin-smite-run-walk-swap-prompt-walk";
+                _popupSystem.PopupEntity(Loc.GetString(prompt), args.Target,
                     args.Target, PopupType.LargeCaution);
+                // Reserve edit end: Fix smites
             },
             Impact = LogImpact.Extreme,
             Message = string.Join(": ", runWalkSwapName, Loc.GetString("admin-smite-run-walk-swap-description"))
@@ -1082,7 +1087,7 @@ public sealed partial class AdminVerbSystem
         // Reserve edit start: Exterminator
         if (_exterminator.CanTarget(args.Target))
         {
-            var terminateName = Loc.GetString("admin-smite-exterminator-name");
+            var terminateName = Loc.GetString("admin-smite-exterminator-name").ToLowerInvariant();
             args.Verbs.Add(new Verb
             {
                 Text = terminateName,
@@ -1095,7 +1100,7 @@ public sealed partial class AdminVerbSystem
                             args.Target, PopupType.LargeCaution);
                 },
                 Impact = LogImpact.Extreme,
-                Message = Loc.GetString("admin-smite-exterminator-description")
+                Message = string.Join(": ", terminateName, Loc.GetString("admin-smite-exterminator-description"))
             });
         }
         // Reserve edit end: Exterminator

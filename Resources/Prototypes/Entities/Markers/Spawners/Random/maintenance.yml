@@ -375,6 +375,10 @@
         weight: 0.05
       - id: ToolboxCakeFilled
       # Reserve edit end: Random maints
+      # Reserve edit start: Antag loadouts
+      - id: BoxStampsEvilFilled
+        weight: 0.05
+      # Reserve edit end: Antag loadouts
       # Rare Group
     - !type:GroupSelector
       weight: 2

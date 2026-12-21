@@ -139,7 +139,7 @@
   table: !type:GroupSelector
     children:
     - !type:NestedSelector
-      tableId: RandomCDDisk
+      tableId: RandomCDDiskWithMusic
       weight: 1
     - id: DiskCaseFilled
       weight: 0.6

@@ -990,7 +990,7 @@
       - id: InquisitorChainSword
       - id: RatvarianSpear
       - id: CarvingKnife
-      - id: ReverbScythe
+      # - id: ReverbScythe # Too OP: way too much damage for any tier
       - id: SwordCosmicCult
       - id: ScytheCosmicCult
       - id: SpearCosmicCult
@@ -1027,11 +1027,11 @@
       - id: Justice
       - id: BlueshieldMace
       - id: Terminus
-      - id: CutlassSabrePirateCaptainJollyRogerAlabaster
+      # - id: CutlassSabrePirateCaptainJollyRogerAlabaster # Too OP: 48 damage per second plus 60% reflect on everything
       - id: SingulothsHammer
       - id: WeaponAlmanacBlade
       - id: Spellblade
-      - id: HighFrequencyBlade
+      # - id: HighFrequencyBlade # Too OP: auto-attacks 8 times per second with tripled light hits, about 120 damage per second
       - id: EchoKatana
       # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (1%)
@@ -1045,7 +1045,7 @@
       - id: Mjollnir
       - id: SingularityHammer
       # Reserve edit start: Battle Royale enhanced
-      - id: Throngler
+      # - id: Throngler # Too OP: 10 attacks per second at 90 damage each
       - id: SupermatterHalberd
       - id: LavalandHierophantClub
       - id: RealBananiumSword

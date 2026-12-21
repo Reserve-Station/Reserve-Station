@@ -17,6 +17,7 @@
 # Disclaimer:
 #
 # - This is a personal item, so all dependent prototypes are not meant to be mapped (with exceptions).
+# - The songs are all rights reserved, used in Reserve Station with the author's permission.
 
 
 
@@ -76,6 +77,14 @@
   - type: Storage
     grid:
     - 0,0,0,2
+
+- type: entityTable
+  id: RandomCDDiskALittleStar
+  table: !type:GroupSelector
+    children:
+    - id: CdDiskALittleStar1OrchidsTears
+    - id: CdDiskALittleStar2Mira
+    - id: CdDiskALittleStar3Verest
 
 # endregion CD disks
 

@@ -900,8 +900,8 @@
   packetPrototype: ChanterelleSeeds
   productPrototypes:
     - FoodMushroom
-  mutationPrototypes: # Reserve edit
-    - plumphelmet # Reserve edit
+  mutationPrototypes: # Reserve edit: PlumpHelmet
+    - plumphelmet # Reserve edit: PlumpHelmet
   lifespan: 35
   maturation: 10
   production: 7

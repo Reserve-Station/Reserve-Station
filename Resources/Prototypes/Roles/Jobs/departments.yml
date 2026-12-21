@@ -64,7 +64,7 @@
   - SpecialOperationsOfficer
   - Diplomat
   - GovernmentMan # Goobstation - End
-  editorHidden: false
+  editorHidden: true  # Reserve edit
   weight: 120
 
 - type: department

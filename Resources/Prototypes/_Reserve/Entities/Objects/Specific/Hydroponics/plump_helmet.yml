@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: Made by Artizzi on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Plump Helmet
+#
+# A purple underground mushroom (a Dwarf Fortress reference) that can mutate from chanterelles.
+# The plant, its spores and produce, the helmet carved out of it and the plump pie recipe.
+
+# region Plant
+
+- type: seed
+  id: plumphelmet
+  name: seeds-plumphelmet-name
+  noun: seeds-noun-spores
+  displayName: seeds-plumphelmet-display-name
+  plantRsi: _Reserve/Objects/Specific/Hydroponics/plump_helmet.rsi
+  packetPrototype: PlumpHelmetSeeds
+  productPrototypes:
+    - FoodPlumpHelmet
+  lifespan: 40
+  maturation: 10
+  production: 7
+  yield: 4
+  potency: 10
+  growthStages: 3
+  # underground mushroom - likes it dark and cool
+  idealLight: 3
+  lightTolerance: 6
+  waterConsumption: 0.60
+  nutrientConsumption: 0.50
+  idealHeat: 288
+  chemicals:
+    Nutriment:
+      Min: 2
+      Max: 20
+      PotencyDivisor: 5
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: entity
+  parent: SeedBase
+  id: PlumpHelmetSeeds
+  components:
+  - type: Seed
+    seedId: plumphelmet
+  - type: Sprite
+    sprite: _Reserve/Objects/Specific/Hydroponics/plump_helmet.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodPlumpHelmet
+  components:
+  - type: FlavorProfile
+    flavors:
+      - mushroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 1
+  - type: Sprite
+    sprite: _Reserve/Objects/Specific/Hydroponics/plump_helmet.rsi
+  - type: Item
+    size: Tiny
+    heldPrefix: produce
+  - type: Produce
+    seedId: plumphelmet
+  - type: Construction
+    graph: PlumpHelmetHelmet
+    node: start
+  - type: Tag
+    tags:
+    - Vegetable
+    - Mushroom
+
+# endregion Plant
+
+# region Helmet
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHelmetPlump
+  components:
+  - type: Sprite
+    sprite: &plump_helmet_sprite _Reserve/Clothing/Head/Helmets/plump_helmet.rsi
+  - type: Clothing
+    sprite: *plump_helmet_sprite
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+  # it's still a mushroom - anyone can eat it, not just moths
+  - type: Edible
+    requiresSpecialDigestion: false
+  - type: FlavorProfile
+    flavors:
+      - mushroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+      stain:
+        maxVol: 5
+  - type: Construction
+    graph: PlumpHelmetHelmet
+    node: helmet
+  - type: Tag
+    tags:
+    - Mushroom
+    - WhitelistChameleon
+
+# hollow out a plump helmet with a knife to get a wearable helmet
+- type: constructionGraph
+  id: PlumpHelmetHelmet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: helmet
+      steps:
+      - tool: Slicing
+        doAfter: 2
+
+  - node: helmet
+    entity: ClothingHeadHelmetPlump
+
+# endregion Helmet
+
+# region Recipes
+
+- type: microwaveMealRecipe
+  id: RecipeFoodPiePlump
+  name: plump pie recipe
+  result: FoodPiePlump
+  time: 15
+  group: Pie
+  solids:
+    FoodDoughPie: 1
+    FoodPlumpHelmet: 3
+    FoodPlateTin: 1
+
+# endregion Recipes

@@ -215,9 +215,13 @@ ent-RandomHumanoidSpawnerOCGMedic = OCG medic
     .desc = Spawns a random humanoid OCG medic.
     .suffix = OCG, Ghost Role, Admeme
 
-ghost-role-information-ocg-operative-name = OCG Operative
+job-name-ocg-operative = OCG Operative
+job-name-ocg-leader = OCG Leader
+job-name-ocg-medic = OCG Medic
+
+ghost-role-information-ocg-operative-name = { job-name-ocg-operative }
 ghost-role-information-ocg-operative-description = You are an operative of a riot suppression group.
-ghost-role-information-ocg-leader-name = OCG Leader
+ghost-role-information-ocg-leader-name = { job-name-ocg-leader }
 ghost-role-information-ocg-leader-description = You are a NanoTrasen police special forces officer, the commander of an OCG squad.
-ghost-role-information-ocg-medic-name = OCG Medic
+ghost-role-information-ocg-medic-name = { job-name-ocg-medic }
 ghost-role-information-ocg-medic-description = You are the medic of a riot suppression group.
