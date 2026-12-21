@@ -28,7 +28,9 @@ public sealed class GhostWarpMenuGridWarpRequestEvent(NetEntity grid) : EntityEv
 public sealed class GhostWarpMenuStateEvent(
     List<GhostWarpMenuLocation> locations,
     List<GhostWarpMenuPlayer> players,
-    bool showAntags)
+    List<GhostWarpMenuGhost> ghosts,
+    bool showAntags,
+    bool showGhosts)
     : EntityEventArgs
 {
     public readonly List<GhostWarpMenuLocation> Locations = locations;
@@ -42,6 +44,16 @@ public sealed class GhostWarpMenuStateEvent(
     /// Every listed player is sent once; the client sorts them into the crew, antag and ghost role tabs.
     /// </summary>
     public readonly List<GhostWarpMenuPlayer> Players = players;
+
+    /// <summary>
+    /// Whether the ghosts tab is shown. If false, no ghost is sent.
+    /// </summary>
+    public readonly bool ShowGhosts = showGhosts;
+
+    /// <summary>
+    /// Other players who are ghosts right now, admin ghosts only if they are shown.
+    /// </summary>
+    public readonly List<GhostWarpMenuGhost> Ghosts = ghosts;
 }
 
 /// <summary>
@@ -77,3 +89,6 @@ public readonly record struct GhostWarpMenuPlayer(
     bool IsAntag,
     ProtoId<AntagPrototype>? Antag,
     string? GhostRole);
+
+[Serializable, NetSerializable]
+public readonly record struct GhostWarpMenuGhost(NetEntity Entity, string Name, bool Admin);

@@ -49,4 +49,17 @@ public sealed class CCCVars
     /// </summary>
     public static readonly CVarDef<bool> GhostWarpMenuShowDead =
         CVarDef.Create("ghost.better_warp_menu_show_dead", false, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Whether non-admins see the ghosts tab of the ghost warp menu, listing other ghosts.
+    /// Active admins always see it.
+    /// </summary>
+    public static readonly CVarDef<bool> GhostWarpMenuShowGhosts =
+        CVarDef.Create("ghost.better_warp_menu_show_ghosts", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// If true, the ghosts tab of the ghost warp menu also lists admin ghosts. Active admins always see them.
+    /// </summary>
+    public static readonly CVarDef<bool> GhostWarpMenuShowAdminGhosts =
+        CVarDef.Create("ghost.better_warp_menu_show_admin_ghosts", false, CVar.SERVERONLY);
 }
