@@ -1,4 +1,5 @@
 using Content.Server.Body.Components;
+using Content.Server.NPC.HTN;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared.Nutrition.Components;
 
@@ -17,5 +18,9 @@ public sealed class ExterminatorSystem : EntitySystem
         RemComp<HungerComponent>(uid);
         RemComp<ThirstComponent>(uid);
         RemComp<ConsciousnessComponent>(uid);
+
+        // AI-controlled exterminators would otherwise be examined as catatonic.
+        if (HasComp<HTNComponent>(uid))
+            RemComp<MindExaminableComponent>(uid);
     }
 }

@@ -8,6 +8,7 @@ terminator-role-greeting =
 terminator-role-briefing = Уничтожьте назначенную цель любой ценой, затем отключитесь.
 terminator-endoskeleton-gib-popup = Израненная плоть разваливается, обнажая титановый эндоскелет!
 terminator-endoskeleton-burn-popup = Обугленная плоть осыпается, обнажая титановый эндоскелет!
+terminator-target-unavailable-popup = Цель сейчас недоступна. Попробуйте позже.
 objective-terminate-title = Уничтожить {$targetName}, {CAPITALIZE($job)}
 roles-antag-terminator-name = Экстерминатор
 roles-antag-terminator-objective = Уничтожьте назначенную цель, затем отключитесь.
@@ -17,17 +18,50 @@ ghost-role-information-exterminator-description = Андроид-инфильт�
 species-name-terminator = Экстерминатор
 ent-MobHumanTerminator = экстерминатор
     .desc = { ent-MobHuman.desc }
+    .suffix = Маскировка
 ent-MobTerminatorEndoskeleton = эндоскелет NT-800 "Экстерминатор"
     .desc = Основа андроидов-инфильтраторов Саснет. Прочный сплав внутри, непримечательная плоть снаружи.
+    .suffix = Без маскировки
+ent-SpawnMobHumanTerminator = спавнер - { ent-MobHumanTerminator }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobHumanTerminator.suffix }
+ent-SpawnMobTerminatorEndoskeleton = спавнер - { ent-MobTerminatorEndoskeleton }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobTerminatorEndoskeleton.suffix }
+ent-MobHumanTerminatorHostile = { ent-MobHumanTerminator }
+    .desc = { ent-MobHumanTerminator.desc }
+    .suffix = { ent-MobHumanTerminator.suffix }, Злой, AI
+ent-MobTerminatorEndoskeletonHostile = { ent-MobTerminatorEndoskeleton }
+    .desc = { ent-MobTerminatorEndoskeleton.desc }
+    .suffix = { ent-MobTerminatorEndoskeleton.suffix }, Злой, AI
+ent-MobHumanTerminatorFriendly = { ent-MobHumanTerminator }
+    .desc = { ent-MobHumanTerminator.desc }
+    .suffix = { ent-MobHumanTerminator.suffix }, Дружелюбный, AI
+ent-MobTerminatorEndoskeletonFriendly = { ent-MobTerminatorEndoskeleton }
+    .desc = { ent-MobTerminatorEndoskeleton.desc }
+    .suffix = { ent-MobTerminatorEndoskeleton.suffix }, Дружелюбный, AI
+ent-SpawnMobHumanTerminatorHostile = спавнер - { ent-MobHumanTerminatorHostile }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobHumanTerminatorHostile.suffix }
+ent-SpawnMobTerminatorEndoskeletonHostile = спавнер - { ent-MobTerminatorEndoskeletonHostile }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobTerminatorEndoskeletonHostile.suffix }
+ent-SpawnMobHumanTerminatorFriendly = спавнер - { ent-MobHumanTerminatorFriendly }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobHumanTerminatorFriendly.suffix }
+ent-SpawnMobTerminatorEndoskeletonFriendly = спавнер - { ent-MobTerminatorEndoskeletonFriendly }
+    .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MobTerminatorEndoskeletonFriendly.suffix }
 ent-TerminateObjective = Уничтожить цель
     .desc = Следуйте программе и уничтожьте цель.
 ent-ShutDownObjective = Отключиться
     .desc = После выполнения задания погибните, чтобы наши технологии не достались противнику.
 ent-SpawnPointGhostTerminator = точка появления экстерминатора
+    .desc = { ent-BaseAntagSpawner.desc }
 ent-MindRoleTerminator = роль экстерминатора
-ent-TerminatorSpawn = событие экстерминатора
-ent-GroinTerminator = таз NT-800
-    .desc = { ent-BasePartInorganic.desc }
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-TerminatorSpawn = Экстерминатор
+    .desc = { ent-BaseGameRule.desc }
 
 admin-smite-exterminator-name = Ликвидировать
 admin-smite-exterminator-prompt = Я вернусь.
@@ -36,33 +70,25 @@ ghost-role-information-exterminator-rules = Вы - антагонист. Вы м
 
 ent-PartTerminator = часть тела NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-TorsoTerminator = торс NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-HeadTerminator = череп NT-800
     .desc = Красные глаза погасли... пока что.
-
+ent-GroinTerminator = таз NT-800
+    .desc = { ent-BasePartInorganic.desc }
 ent-LeftArmTerminator = левая рука NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-RightArmTerminator = правая рука NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-LeftHandTerminator = левая кисть NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-RightHandTerminator = правая кисть NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-LeftLegTerminator = левая нога NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-RightLegTerminator = правая нога NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-LeftFootTerminator = левая стопа NT-800
     .desc = { ent-BasePartInorganic.desc }
-
 ent-RightFootTerminator = правая стопа NT-800
     .desc = { ent-BasePartInorganic.desc }

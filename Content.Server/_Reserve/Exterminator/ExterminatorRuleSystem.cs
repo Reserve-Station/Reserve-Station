@@ -4,11 +4,13 @@ using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Objectives.Components;
+using Content.Server.Popups;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Popups;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Utility;
 using Robust.Shared.Random;
@@ -22,6 +24,7 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly AntagSelectionSystem _selection = default!;
     [Dependency] private readonly SharedJobSystem _jobs = default!;
+    [Dependency] private readonly PopupSystem _popup = default!;
 
     public override void Initialize()
     {
@@ -128,15 +131,15 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
             return;
 
         args.Cancelled = true;
-        if (ent.Comp.TargetMind is { } fixedTarget)
+        var targetMayReturn = ent.Comp.TargetMind is { } fixedTarget
+            ? TryComp<MindComponent>(fixedTarget, out var mind) &&
+              mind.OwnedEntity is { } body && HasComp<HumanoidAppearanceComponent>(body) &&
+              (_mobState.IsAlive(body) || _mobState.IsCritical(body))
+            : GetTargets(includeCritical: true).Count != 0;
+
+        if (targetMayReturn)
         {
-            if (TryComp<MindComponent>(fixedTarget, out var mind) &&
-                mind.OwnedEntity is { } body && HasComp<HumanoidAppearanceComponent>(body) &&
-                (_mobState.IsAlive(body) || _mobState.IsCritical(body)))
-                return;
-        }
-        else if (GetTargets(includeCritical: true).Count != 0)
-        {
+            _popup.PopupCursor(Loc.GetString("terminator-target-unavailable-popup"), args.Player, PopupType.Medium);
             return;
         }
 
