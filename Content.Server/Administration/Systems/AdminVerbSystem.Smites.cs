@@ -1087,7 +1087,7 @@ public sealed partial class AdminVerbSystem
         // Reserve edit start: Exterminator
         if (_exterminator.CanTarget(args.Target))
         {
-            var terminateName = Loc.GetString("admin-smite-exterminator-name");
+            var terminateName = Loc.GetString("admin-smite-exterminator-name").ToLowerInvariant();
             args.Verbs.Add(new Verb
             {
                 Text = terminateName,
@@ -1100,7 +1100,7 @@ public sealed partial class AdminVerbSystem
                             args.Target, PopupType.LargeCaution);
                 },
                 Impact = LogImpact.Extreme,
-                Message = Loc.GetString("admin-smite-exterminator-description")
+                Message = string.Join(": ", terminateName, Loc.GetString("admin-smite-exterminator-description"))
             });
         }
         // Reserve edit end: Exterminator
