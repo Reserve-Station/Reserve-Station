@@ -1,6 +1,7 @@
 using Content.Server.Body.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
+using Content.Shared.Mind.Components;
 using Content.Shared.Nutrition.Components;
 
 namespace Content.Server._Reserve.Exterminator;
