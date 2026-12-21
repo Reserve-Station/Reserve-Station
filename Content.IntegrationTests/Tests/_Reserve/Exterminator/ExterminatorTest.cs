@@ -22,6 +22,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mind;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
 using Robust.Shared.GameObjects;
@@ -106,9 +107,10 @@ public sealed class ExterminatorTest
         await pair.CleanReturnAsync();
     }
 
-    [TestCase("Heat", 100)]
-    [TestCase("Blunt", 200)]
-    public async Task FleshRevealsEndoskeletonAndPreservesMind(string damageType, int threshold)
+    [TestCase("Heat", 100, 1, true)]
+    [TestCase("Blunt", 200, 1, true)]
+    [TestCase("Blunt", 1000, 5, false)]
+    public async Task FleshRevealsEndoskeletonAndPreservesMind(string damageType, int threshold, int hit, bool ignoreResistances)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
         var server = pair.Server;
@@ -139,10 +141,12 @@ public sealed class ExterminatorTest
             Assert.That(states.IsAlive(flesh), Is.True);
 
             var type = prototypes.Index<DamageTypePrototype>(damageType);
-            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(threshold - 1)), true);
+            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(threshold - hit)), ignoreResistances);
+            if (!ignoreResistances)
+                Assert.That(entities.GetComponent<DamageableComponent>(flesh).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(199)));
             Assert.That(states.IsAlive(flesh), Is.True);
             Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(flesh));
-            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(1)), true);
+            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(hit)), ignoreResistances);
         });
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
@@ -164,7 +168,13 @@ public sealed class ExterminatorTest
             Assert.That(entities.HasComponent<HandsComponent>(endo), Is.False);
             Assert.That(mind.Objectives, Has.Count.EqualTo(2));
             var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
-            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(200)), true);
+            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(200)), ignoreResistances);
+            if (!ignoreResistances)
+            {
+                Assert.That(entities.GetComponent<DamageableComponent>(endo).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(195)));
+                Assert.That(states.IsDead(endo), Is.False);
+                damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(10)));
+            }
         });
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
@@ -174,9 +184,10 @@ public sealed class ExterminatorTest
         });
         await pair.CleanReturnAsync();
     }
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task TargetedGhostRoleAssignsObjectiveOrCancels(bool removeTarget)
+    [TestCase(false, false)]
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    public async Task TargetedGhostRoleAssignsObjectiveOrCancels(bool removeTarget, bool recoverTarget)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -190,6 +201,7 @@ public sealed class ExterminatorTest
         var minds = server.System<SharedMindSystem>();
         var rules = server.System<ExterminatorRuleSystem>();
         var ghosts = server.System<GhostRoleSystem>();
+        var states = server.System<MobStateSystem>();
         var session = pair.Player!;
         EntityUid target = default;
         EntityUid targetMind = default;
@@ -210,6 +222,12 @@ public sealed class ExterminatorTest
             observer = entities.SpawnEntity("MobObserver", map.GridCoords);
             var playerMind = minds.GetOrCreateMind(session.UserId);
             minds.TransferTo(playerMind.Owner, observer, ghostCheckOverride: true);
+            Assert.That(rules.CanTarget(target), Is.True);
+            Assert.That(rules.CanTarget(observer), Is.False);
+            entities.AddComponent<AntagImmuneComponent>(target);
+            Assert.That(rules.CanTarget(target), Is.False);
+            Assert.That(rules.TryCreateTargetedSpawner(target, out _), Is.False);
+            entities.RemoveComponent<AntagImmuneComponent>(target);
             Assert.That(rules.TryCreateTargetedSpawner(target, out rule), Is.True);
             var comp = entities.GetComponent<ExterminatorRuleComponent>(rule);
             Assert.That(comp.TargetMind, Is.EqualTo(targetMind));
@@ -219,6 +237,17 @@ public sealed class ExterminatorTest
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
         {
+            if (recoverTarget)
+            {
+                states.ChangeMobState(target, MobState.HardCritical);
+                var roleId = entities.GetComponent<GhostRoleComponent>(spawner).Identifier;
+                Assert.That(ghosts.Takeover(session, roleId), Is.False);
+                Assert.That(session.AttachedEntity, Is.EqualTo(observer));
+                Assert.That(entities.HasComponent<EndedGameRuleComponent>(rule), Is.False);
+                Assert.That(entities.EntityExists(spawner), Is.True);
+                Assert.That(rules.CanTarget(target), Is.False);
+                states.ChangeMobState(target, MobState.Alive);
+            }
             if (removeTarget)
                 entities.DeleteEntity(target);
             var id = entities.GetComponent<GhostRoleComponent>(spawner).Identifier;

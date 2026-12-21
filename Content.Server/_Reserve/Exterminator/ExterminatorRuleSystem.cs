@@ -1,10 +1,13 @@
 using System.Linq;
+using Content.Goobstation.Common.Mind;
 using Content.Server.Antag;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Objectives.Components;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Humanoid;
 using Content.Shared.Mind;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles.Jobs;
 using Robust.Shared.Utility;
@@ -29,17 +32,17 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
         SubscribeLocalEvent<ExterminatorRuleComponent, BeforeTakeAntagGhostRoleEvent>(OnBeforeTakeRole);
     }
 
+    public bool CanTarget(EntityUid target) => TryGetTargetMind(target, out _) && Transform(target).MapUid is not null;
+
     /// <summary>Creates a ghost role whose objective is the specified living character.</summary>
     public bool TryCreateTargetedSpawner(EntityUid target, out EntityUid rule)
     {
         rule = default;
-        if (!_mind.TryGetMind(target, out var mindId, out var mind) ||
-            !GetTargets().Contains((mindId, mind)) ||
-            Transform(target).MapUid is null)
+        if (!TryGetTargetMind(target, out var mind) || Transform(target).MapUid is null)
             return false;
 
         rule = GameTicker.AddGameRule("TerminatorSpawn");
-        Comp<ExterminatorRuleComponent>(rule).TargetMind = mindId;
+        Comp<ExterminatorRuleComponent>(rule).TargetMind = mind.Owner;
         Comp<AntagRandomSpawnComponent>(rule).Coords = Transform(target).Coordinates;
         var selection = Comp<AntagSelectionComponent>(rule);
         // Explicit admin spawn: create exactly one spawner, even outside the normal selection phase.
@@ -54,20 +57,45 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
         GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
-        if (GetTargets().Count == 0)
+        if (GetTargets(includeCritical: true).Count == 0)
         {
             Comp<AntagSelectionComponent>(uid).AssignmentComplete = true;
             ForceEndSelf(uid, gameRule);
         }
     }
 
-    private HashSet<Entity<MindComponent>> GetTargets(EntityUid? exclude = null)
+    private bool TryGetTargetMind(EntityUid body, out Entity<MindComponent> target,
+        EntityUid? exclude = null, bool includeCritical = false)
     {
-        var targets = _mind.GetAliveHumans(exclude);
-        targets.RemoveWhere(target => target.Comp.OwnedEntity is not { } body ||
+        target = default;
+        if (!HasComp<HumanoidAppearanceComponent>(body) ||
+            (!_mobState.IsAlive(body) && !(includeCritical && _mobState.IsCritical(body))) ||
             HasComp<AntagImmuneComponent>(body) ||
             HasComp<ExterminatorFleshComponent>(body) ||
-            HasComp<ExterminatorEndoskeletonComponent>(body));
+            HasComp<ExterminatorEndoskeletonComponent>(body) ||
+            !_mind.TryGetMind(body, out var mindId, out var mind) ||
+            mindId == exclude || mind.OwnedEntity != body)
+            return false;
+
+        var blocker = new GetAntagSelectionBlockerEvent();
+        RaiseLocalEvent(body, ref blocker);
+        if (blocker.Blocked)
+            return false;
+
+        target = (mindId, mind);
+        return true;
+    }
+
+    private HashSet<Entity<MindComponent>> GetTargets(EntityUid? exclude = null, bool includeCritical = false)
+    {
+        var targets = new HashSet<Entity<MindComponent>>();
+        var query = EntityQueryEnumerator<HumanoidAppearanceComponent, MobStateComponent>();
+        while (query.MoveNext(out var body, out _, out _))
+        {
+            if (TryGetTargetMind(body, out var mind, exclude, includeCritical))
+                targets.Add(mind);
+        }
+
         return targets;
     }
 
@@ -76,7 +104,7 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
         if (args.Session == null && HasComp<GhostRoleAntagSpawnerComponent>(args.Entity))
         {
             ent.Comp.Spawner = args.Entity;
-            if (GetTargets().Count == 0 || HasComp<EndedGameRuleComponent>(ent))
+            if (GetTargets(includeCritical: true).Count == 0 || HasComp<EndedGameRuleComponent>(ent))
                 QueueDel(args.Entity);
         }
     }
@@ -100,10 +128,19 @@ public sealed class ExterminatorRuleSystem : GameRuleSystem<ExterminatorRuleComp
             return;
 
         args.Cancelled = true;
-        var allTargets = GetTargets();
-        if (allTargets.Count == 0 || (ent.Comp.TargetMind is { } fixedTarget &&
-            !allTargets.Any(candidate => candidate.Owner == fixedTarget)))
-            ForceEndSelf(ent, Comp<GameRuleComponent>(ent));
+        if (ent.Comp.TargetMind is { } fixedTarget)
+        {
+            if (TryComp<MindComponent>(fixedTarget, out var mind) &&
+                mind.OwnedEntity is { } body && HasComp<HumanoidAppearanceComponent>(body) &&
+                (_mobState.IsAlive(body) || _mobState.IsCritical(body)))
+                return;
+        }
+        else if (GetTargets(includeCritical: true).Count != 0)
+        {
+            return;
+        }
+
+        ForceEndSelf(ent, Comp<GameRuleComponent>(ent));
     }
 
     private void OnSelected(Entity<ExterminatorRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)

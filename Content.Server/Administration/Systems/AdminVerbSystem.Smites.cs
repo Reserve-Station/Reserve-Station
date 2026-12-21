@@ -69,10 +69,7 @@ namespace Content.Server.Administration.Systems;
 public sealed partial class AdminVerbSystem
 {
     [Dependency] private readonly SharedActionsSystem _actions = default!;
-    // Reserve edit start: Exterminator
-    [Dependency] private readonly ExterminatorRuleSystem _exterminator = default!;
-    [Dependency] private readonly MobStateSystem _exterminatorMobState = default!;
-    // Reserve edit end: Exterminator
+    [Dependency] private readonly ExterminatorRuleSystem _exterminator = default!; // Reserve edit: Exterminator
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
     [Dependency] private readonly BodySystem _bodySystem = default!;
@@ -1083,7 +1080,7 @@ public sealed partial class AdminVerbSystem
         args.Verbs.Add(homingRodSlow);
 
         // Reserve edit start: Exterminator
-        if (_mindSystem.TryGetMind(args.Target, out _, out _) && _exterminatorMobState.IsAlive(args.Target))
+        if (_exterminator.CanTarget(args.Target))
         {
             var terminateName = Loc.GetString("admin-smite-exterminator-name");
             args.Verbs.Add(new Verb
