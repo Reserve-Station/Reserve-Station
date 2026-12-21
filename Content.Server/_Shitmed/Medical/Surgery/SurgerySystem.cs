@@ -4,7 +4,7 @@ using System.Linq;
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
-using Content.Shared.Body.Components; // Reserve edit: Bloodless plasmaman wounds and surgery
+using Content.Shared._Reserve.Medical; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared.Body.Part;
 using Content.Server.Popups;
 using Content.Shared.Bed.Sleep;
@@ -136,8 +136,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
 
         // Reserve edit start: Bloodless plasmaman wounds and surgery
         // Surgery bypasses damage modifiers.
-        if (TryComp<BloodstreamComponent>(body, out var bloodstream)
-            && bloodstream.MaxBleedAmount <= 0
+        if (HasComp<PlasmamanBloodlessComponent>(body)
             && damage.DamageDict.TryGetValue("Bloodloss", out var bloodloss)
             && bloodloss > 0)
         {
