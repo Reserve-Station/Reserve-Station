@@ -2158,6 +2158,18 @@
     back:
     - PlushieHolocarp
 
+- type: loadout
+  id: BoxBuildABuddySpecimanScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 100h
+  storage:
+    back:
+    - BoxBuildABuddySpeciman
+
 # endregion Scientist
 
 # region Reporter

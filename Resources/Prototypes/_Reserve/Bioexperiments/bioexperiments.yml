@@ -1,0 +1,113 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Bioexperiments
+#
+# Experimental xenobiology shared by all lab-made species.
+
+# region Biocubes
+
+- type: latheRecipe
+  id: SlimeCube
+  result: SlimeCube
+  completetime: 30
+  materials:
+    Biomass: 16
+
+- type: latheRecipePack
+  id: BasicCubesStatic
+  recipes:
+  - MonkeyCube
+  - KoboldCube
+
+- type: latheRecipePack
+  id: LivestockCubes
+  recipes:
+  - CowCube
+  - GoatCube
+  - MothroachCube
+  - MouseCube
+  - CockroachCube
+
+- type: latheRecipePack
+  id: ExperimentCubes
+  recipes:
+  - SpecimanCube
+  - SlimeCube
+
+# endregion Biocubes
+
+# region Research
+
+- type: technology
+  id: ExperimentalXenobiology
+  name: research-technology-experimental-xenobiology
+  icon:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/Speciman/parts.rsi
+    state: full
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - BiofabricatorMachineCircuitboard
+  - SpecimanCube
+  position: -2,-2
+  technologyPrerequisites:
+  - AlternativeResearch
+
+- type: technology
+  id: AncestralExperiments
+  name: research-technology-ancestral-experiments
+  icon:
+    sprite: Objects/Misc/monkeycube.rsi
+    state: box_variant
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - SlimeCube
+  position: -2,-3
+  technologyPrerequisites:
+  - ExperimentalXenobiology
+
+- type: technology
+  id: AdvancedExperiments
+  name: research-technology-advanced-experiments
+  icon:
+    sprite: Objects/Misc/monkeycube.rsi
+    state: box
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - HumanCube
+  - DionaCube
+  - GingerbreadCube
+  - MothCube
+  - DwarfCube
+  - HarpyCube
+  - RodentiaCube
+  - ReptilianCube
+  - VulpkaninCube
+  - SlimePersonCube
+  - TajaranCube
+  - VoxCube
+  - YowieCube
+  - ShadowkinCube
+  - ChitinidCube
+  - FeroxiCube
+  position: -1,-3
+  technologyPrerequisites:
+  - AncestralExperiments
+
+# endregion Research
+
+# region Guidebook
+
+- type: guideEntry
+  id: ExperimentalXenobiology
+  name: guide-entry-experimental-xenobiology
+  text: "/ServerInfo/_Reserve/Guidebook/Science/ExperimentalXenobiology.xml"
+
+# endregion Guidebook

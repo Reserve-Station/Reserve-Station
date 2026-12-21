@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Scav experiment items
+
+# region Cubes
+
+- type: entity
+  parent: MonkeyCube
+  id: SpecimanCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobSpecimanAI
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: SpecimanCube
+  result: SpecimanCube
+  completetime: 30
+  materials:
+    Biomass: 70
+    Plasma: 250
+
+# endregion Cubes
+
+# region Build-a-Buddy kit
+
+- type: entity
+  parent: BoxBuildABuddyHuman
+  id: BoxBuildABuddySpeciman
+  components:
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadSpeciman
+        - id: ChestSpeciman
+        - id: GroinSpeciman
+        - id: LeftArmSpeciman
+        - id: RightArmSpeciman
+        - id: LeftHandSpeciman
+        - id: RightHandSpeciman
+        - id: LeftLegSpeciman
+        - id: RightLegSpeciman
+        - id: LeftFootSpeciman
+        - id: RightFootSpeciman
+
+- type: entity
+  parent: CrateScienceSecure
+  id: CrateScienceBuildABuddySpeciman
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: BoxBuildABuddySpeciman
+
+- type: cargoProduct
+  id: ScienceBuildABuddySpeciman
+  icon:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/Speciman/parts.rsi
+    state: full
+  product: CrateScienceBuildABuddySpeciman
+  cost: 1500
+  category: cargoproduct-category-name-science
+  group: market
+
+# endregion Build-a-Buddy kit
