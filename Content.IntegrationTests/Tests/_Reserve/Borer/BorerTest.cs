@@ -1,5 +1,9 @@
 #nullable enable
+using System.Numerics;
 using Content.Server._Reserve.Borer;
+using Content.Server.Gravity;
+using Content.Server.Ghost.Roles.Components;
+using Content.Shared.Ghost.Roles.Components;
 using Content.Shared._Reserve.Borer;
 using Content.Shared.Mind;
 using Content.Shared.Actions;
@@ -9,13 +13,45 @@ using System.Linq;
 using Robust.Server.GameObjects;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Stunnable;
+using Content.Shared.Gravity;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._Reserve.Borer;
 
 [TestFixture]
 public sealed class BorerTest
 {
+    [Test]
+    public async Task NativePrototypesProvideGhostSpawnAndBorerActions()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+
+        await server.WaitAssertion(() =>
+        {
+            var marker = entities.SpawnEntity("SpawnPointGhostBorer", map.GridCoords);
+            var spawner = entities.GetComponent<GhostRoleMobSpawnerComponent>(marker);
+            Assert.That(spawner.Prototype?.Id, Is.EqualTo("MobSimpleBorer"));
+
+            var worm = entities.SpawnEntity("MobSimpleBorer", map.GridCoords);
+            Assert.That(entities.HasComponent<GhostRoleComponent>(worm), Is.True);
+            var behavior = entities.GetComponent<ReserveBorerComponent>(worm);
+            Assert.That(behavior.ParalyzeSeconds, Is.LessThan(behavior.InfestSeconds));
+
+            var link = entities.GetComponent<BorerLinkComponent>(worm);
+            var actionIds = link.WormActions
+                .Select(action => entities.GetComponent<MetaDataComponent>(action).EntityPrototype?.ID);
+            Assert.That(actionIds, Is.EquivalentTo(new[] { "ActionBorerInfest", "ActionBorerStunVictim" }));
+        });
+
+        await pair.RunTicksSync(5);
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task InfestControlRelease()
     {
@@ -54,6 +90,53 @@ public sealed class BorerTest
             Assert.That(entities.HasComponent<BorerHostComponent>(host), Is.False);
         });
         await pair.RunTicksSync(5);
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task HostCanEscapeAfterParalysis(bool gravityEnabled)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var transform = server.System<SharedTransformSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        EntityUid worm = default;
+        EntityUid host = default;
+        await server.WaitAssertion(() =>
+        {
+            if (gravityEnabled)
+            {
+                var gravity = entities.EnsureComponent<GravityComponent>(map.Grid);
+                server.System<GravitySystem>().EnableGravity(map.Grid, gravity);
+            }
+
+            worm = entities.SpawnEntity("MobSimpleBorer", map.GridCoords.Offset(new Vector2(0.15f, 0.5f)));
+            host = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0.85f, 0.5f)));
+            var stun = new BorerStunActionEvent { Target = host };
+            entities.EventBus.RaiseLocalEvent(worm, stun, true);
+            Assert.That(stun.Handled, Is.True);
+            Assert.That(entities.HasComponent<StunnedComponent>(host), Is.EqualTo(gravityEnabled));
+
+            var infest = new BorerInfestActionEvent { Target = host };
+            entities.EventBus.RaiseLocalEvent(worm, infest, true);
+            Assert.That(infest.Handled, Is.True);
+        });
+        await pair.RunTicksSync(4 * timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.HasComponent<StunnedComponent>(host), Is.False);
+            Assert.That(entities.HasComponent<BorerHostComponent>(host), Is.False);
+            transform.SetCoordinates(host, map.GridCoords.Offset(new Vector2(6, 0)));
+        });
+        await pair.RunTicksSync(2 * timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.GetComponent<ReserveBorerComponent>(worm).Infested, Is.False);
+            Assert.That(entities.HasComponent<BorerHostComponent>(host), Is.False);
+        });
         await pair.CleanReturnAsync();
     }
 

@@ -1,96 +1,92 @@
-- type: entity
-  name: basic borer
-  id: MobBorerBase
-  parent: SimpleSpaceMobBase
-  abstract: true
-  description: It looks like it's making you lose your mind.
-  components:
-  - type: Sprite
-    drawdepth: SmallMobs
-    sprite: _Reserve/Borer/borer.rsi
-    layers:
-    - map: [ "enum.DamageStateVisualLayers.Base" ]
-      state: borer
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: borer
-      Dead:
-        Base: dead
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.2
-        density: 100
-        mask:
-        - SmallMobMask
-        layer:
-        - SmallMobLayer
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      20: Dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 2
-    baseSprintSpeed: 4
-  - type: Tag
-    tags:
-    - CannotSuicide
-  - type: Bloodstream
-    bloodReferenceSolution:
-      reagents:
-      - ReagentId: Slime
-        Quantity: 30
-    bloodlossDamage:
-      types:
-        Bloodloss:
-          1
-    bloodlossHealDamage:
-      types:
-        Bloodloss:
-          -0.25
-  - type: NoSlip
-  - type: GhostTakeoverAvailable
-  - type: GhostRole
-    makeSentient: true
-    name: ghost-role-information-borer-name
-    description: ghost-role-information-borer-description
-    rules: ghost-role-information-borer-rules
-    mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
-  - type: CombatMode
-  - type: Actions
-  - type: Speech
-    enabled: false
+# SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: MobBorerBase
+  parent: SimpleSpaceMobBase
   id: MobSimpleBorer
   components:
   - type: ReserveBorer
+    offspring: MobSimpleBorer
+    infestRange: 1.5
+    infestSeconds: 5
+    paralyzeSeconds: 3
+    controlSeconds: 30
+    resistSeconds: 30
+    reproduceSeconds: 3
+    leaveCooldownSeconds: 20
+    pointIntervalSeconds: 2
+    controlCost: 250
+    reproduceCost: 100
+    injectionAmount: 10
+    infestSugarLimit: 10
+    controlSugarLimit: 0
+    expelSugarLimit: 30
+    leaveVomitPenalty: 20
+    reproduceVomitPenalty: 30
+    reagentCosts: { Epinephrine: 30, Bicaridine: 30, Kelotane: 30, Dylovene: 30, Dexalin: 30, Ephedrine: 50, SpaceDrugs: 75, Leporazine: 75 }
   - type: UserInterface
     interfaces:
       enum.BorerUiKey.Key:
         type: BorerBoundUserInterface
-
-- type: entity
-  id: SpawnPointGhostBorer
-  suffix: cortical borer
-  parent: MarkerBase
-  components:
   - type: GhostRole
     name: ghost-role-information-borer-name
     description: ghost-role-information-borer-description
     rules: ghost-role-information-borer-rules
-    mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
+    makeSentient: true
+    mindRoles: [ MindRoleGhostRoleSoloAntagonist ]
+  - type: GhostTakeoverAvailable
+  - type: Actions
+  - type: CombatMode
+  - type: Speech
+    enabled: false
+  - type: Tag
+    tags: [ CannotSuicide ]
+  - type: NoSlip
+  - type: MovementSpeedModifier
+    baseSprintSpeed: 4
+    baseWalkSpeed: 2
+  - type: MobThresholds
+    thresholds: { 0: Alive, 20: Dead }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: 100
+        layer: [ SmallMobLayer ]
+        mask: [ SmallMobMask ]
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - { ReagentId: Slime, Quantity: 30 }
+    bloodlossDamage:
+      types: { Bloodloss: 1 }
+    bloodlossHealDamage:
+      types: { Bloodloss: -0.25 }
+  - type: Sprite
+    sprite: _Reserve/Borer/borer.rsi
+    drawdepth: SmallMobs
+    layers:
+    - state: borer
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: DamageStateVisuals
+    states:
+      Alive: { Base: borer }
+      Dead: { Base: dead }
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointGhostBorer
+  components:
   - type: GhostRoleMobSpawner
     prototype: MobSimpleBorer
+  - type: GhostRole
+    name: ghost-role-information-borer-name
+    description: ghost-role-information-borer-description
+    rules: ghost-role-information-borer-rules
+    mindRoles: [ MindRoleGhostRoleSoloAntagonist ]
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:
-      - state: green
-      - sprite: _Reserve/Borer/borer.rsi
-        state: borer
+    - state: green
+    - state: borer
+      sprite: _Reserve/Borer/borer.rsi

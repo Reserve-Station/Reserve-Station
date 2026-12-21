@@ -51,7 +51,7 @@ public sealed class BorerBoundUserInterface(EntityUid owner, Enum uiKey) : Bound
         {
             var button = new Button
             {
-                Text = Loc.GetString("borer-ui-secrete-inject-label", ("reagent", ReagentName(id)), ("cost", cost)),
+                Text = Loc.GetString("borer-ui-secrete-inject-label", ("reagent", ReagentName(id)), ("amount", state.Amount.ToString()), ("cost", cost)),
                 Disabled = state.Points < cost
             };
             button.OnPressed += _ => SendMessage(new BorerInjectMessage(id));

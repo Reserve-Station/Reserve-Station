@@ -1,8 +1,8 @@
-// Adapted from martell-gh, White Dream cortical borer PR #17 (frosty-dev/ss14-core).
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Shared.Changeling.Components;
 using Content.Server.Administration;
+using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
 using Content.Server.Damage.Systems;
 using Content.Server.Medical;
@@ -16,6 +16,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage.Components;
+using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
@@ -53,11 +54,9 @@ public sealed class BorerSystem : EntitySystem
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly IPrototypeManager _protos = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IAdminLogManager _adminLog = default!;
 
-    private const int ControlCost = 250;
-    private const int ReproduceCost = 100;
-    private const string WormPrototype = "MobSimpleBorer";
-    private const string InfestAction = "ActionInfest";
+    private const string InfestAction = "ActionBorerInfest";
     private const string StunAction = "ActionBorerStunVictim";
     private const string LeaveAction = "ActionBorerOut";
     private const string SpeakAction = "ActionBorerBrainSpeech";
@@ -67,12 +66,6 @@ public sealed class BorerSystem : EntitySystem
     private const string ResistAction = "ActionBorerBrainResist";
     private const string ReleaseAction = "ActionBorerBrainRelease";
     private const string ReproduceAction = "ActionBorerReproduce";
-    private static readonly Dictionary<string, int> ReagentCosts = new()
-    {
-        ["Epinephrine"] = 30, ["Bicaridine"] = 30, ["Kelotane"] = 30,
-        ["Dylovene"] = 30, ["Dexalin"] = 30, ["Ephedrine"] = 50,
-        ["SpaceDrugs"] = 75, ["Leporazine"] = 75
-    };
 
     public override void Initialize()
     {
@@ -128,14 +121,14 @@ public sealed class BorerSystem : EntitySystem
     private void SetInfestedActions(EntityUid uid, BorerLinkComponent link) =>
         SetWormActions(uid, link, LeaveAction, SpeakAction, InjectAction, ScanAction, TakeAction);
 
-    private bool CanInfest(EntityUid target) =>
+    private bool CanInfest(EntityUid target, ReserveBorerComponent comp) =>
         !TerminatingOrDeleted(target) && HasComp<HumanoidAppearanceComponent>(target)
         && HasComp<BloodstreamComponent>(target)
         && !HasComp<BorerHostComponent>(target)
         && !HasComp<ChangelingComponent>(target) && !HasComp<BorgChassisComponent>(target)
         && TryComp<MobStateComponent>(target, out var state) && state.CurrentState != MobState.Dead
         && _body.GetBodyOrganEntityComps<BrainComponent>(target).Count != 0
-        && Sugar(target) <= 10;
+        && Sugar(target) <= comp.InfestSugarLimit;
 
     private FixedPoint2 Sugar(EntityUid host)
     {
@@ -147,18 +140,20 @@ public sealed class BorerSystem : EntitySystem
 
     private void OnInfest(EntityUid uid, ReserveBorerComponent comp, BorerInfestActionEvent args)
     {
-        if (args.Handled || comp.Infested)
+        if (args.Handled || comp.Infested || !_interaction.InRangeUnobstructed(uid, args.Target, comp.InfestRange))
             return;
-        if (!CanInfest(args.Target))
+        if (!CanInfest(args.Target, comp))
         {
             var reason = HasComp<BorerHostComponent>(args.Target) ? "borer-popup-infest-occupied"
-                : Sugar(args.Target) > 10 ? "borer-popup-infest-sugar" : "borer-popup-infest-failed";
+                : Sugar(args.Target) > comp.InfestSugarLimit ? "borer-popup-infest-sugar" : "borer-popup-infest-failed";
             _popup.PopupEntity(Loc.GetString(reason), uid, uid);
             return;
         }
-        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(5),
+        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(comp.InfestSeconds),
             new BorerInfestDoAfterEvent(), uid, target: args.Target)
-            { BreakOnMove = true, BreakOnDamage = true, Hidden = true });
+            { BreakOnMove = true, BreakOnDamage = true, DistanceThreshold = comp.InfestRange, Hidden = true });
+        if (args.Handled)
+            _popup.PopupEntity(Loc.GetString("borer-popup-infest-warning"), args.Target, args.Target);
     }
 
     private void OnInfestFinished(EntityUid uid, ReserveBorerComponent comp, BorerInfestDoAfterEvent args)
@@ -170,7 +165,7 @@ public sealed class BorerSystem : EntitySystem
     public bool TryInfest(EntityUid uid, EntityUid target)
     {
         if (!TryComp<ReserveBorerComponent>(uid, out var comp) || comp.Infested
-            || !CanInfest(target) || !_interaction.InRangeUnobstructed(uid, target, 1.5f))
+            || !CanInfest(target, comp) || !_interaction.InRangeUnobstructed(uid, target, comp.InfestRange))
             return false;
 
         var link = EnsureComp<BorerLinkComponent>(uid);
@@ -183,7 +178,7 @@ public sealed class BorerSystem : EntitySystem
             return false;
         }
         link.Host = target;
-        link.NextPoint = _timing.CurTime + TimeSpan.FromSeconds(2);
+        link.NextPoint = _timing.CurTime + TimeSpan.FromSeconds(comp.PointIntervalSeconds);
         comp.Infested = true;
         link.AddedGodmode = !HasComp<GodmodeComponent>(uid);
         if (link.AddedGodmode)
@@ -195,12 +190,15 @@ public sealed class BorerSystem : EntitySystem
 
     private void OnStun(EntityUid uid, ReserveBorerComponent comp, BorerStunActionEvent args)
     {
-        if (args.Handled || comp.Infested || !_interaction.InRangeUnobstructed(uid, args.Target, 1.5f))
+        if (args.Handled || comp.Infested || !_interaction.InRangeUnobstructed(uid, args.Target, comp.InfestRange))
             return;
-        var duration = TimeSpan.FromSeconds(5.7);
-        _stun.TryKnockdown(args.Target, duration, force: true);
-        _stun.TryUpdateStunDuration(args.Target, duration);
+        TimeSpan? duration = TimeSpan.FromSeconds(comp.ParalyzeSeconds);
+        var autoStand = true;
+        var drop = true;
         args.Handled = true;
+        if (_stun.CanKnockdown(args.Target, ref duration, ref autoStand, ref drop)
+            && _stun.TryKnockdown(args.Target, TimeSpan.FromSeconds(comp.ParalyzeSeconds), autoStand: autoStand, drop: drop))
+            _stun.TryUpdateStunDuration(args.Target, duration);
     }
 
     private void OnLeave(EntityUid uid, ReserveBorerComponent comp, BorerLeaveActionEvent args)
@@ -225,7 +223,7 @@ public sealed class BorerSystem : EntitySystem
                 RemComp<BorerHostComponent>(host);
         }
         if (!hostTerminating)
-            _vomit.Vomit(host, -20, -20);
+            _vomit.Vomit(host, -comp.LeaveVomitPenalty, -comp.LeaveVomitPenalty);
         link.Host = null;
         comp.Infested = false;
         if (link.AddedGodmode && !wormTerminating)
@@ -235,31 +233,31 @@ public sealed class BorerSystem : EntitySystem
             _ui.CloseUi(uid, BorerUiKey.Key, uid);
             SetWormActions(uid, link, InfestAction, StunAction);
             foreach (var action in link.WormActions)
-                _actions.SetCooldown(action, TimeSpan.FromSeconds(20));
+                _actions.SetCooldown(action, TimeSpan.FromSeconds(comp.LeaveCooldownSeconds));
             Dirty(uid, comp);
         }
         link.Exiting = false;
         return true;
     }
 
-    private bool CanControl(EntityUid uid, ReserveBorerComponent comp, BorerLinkComponent link) =>
-        comp.Infested && !comp.Controlling && comp.Points >= ControlCost
+    private bool CanControl(ReserveBorerComponent comp, BorerLinkComponent link) =>
+        comp.Infested && !comp.Controlling && comp.Points >= comp.ControlCost
         && link.Host is {} host && !TerminatingOrDeleted(host)
         && TryComp<MobStateComponent>(host, out var state) && state.CurrentState == MobState.Alive
-        && Sugar(host) == FixedPoint2.Zero;
+        && Sugar(host) <= comp.ControlSugarLimit;
 
     private void OnTake(EntityUid uid, ReserveBorerComponent comp, BorerTakeActionEvent args)
     {
         if (args.Handled || !TryComp<BorerLinkComponent>(uid, out var link) || link.Host is not {} host)
             return;
-        if (!CanControl(uid, comp, link))
+        if (!CanControl(comp, link))
         {
-            var reason = comp.Points < ControlCost ? "borer-popup-lowchem"
-                : Sugar(host) > 0 ? "borer-popup-toomuchsugar" : "borer-popup-braintake-critical";
+            var reason = comp.Points < comp.ControlCost ? "borer-popup-lowchem"
+                : Sugar(host) > comp.ControlSugarLimit ? "borer-popup-toomuchsugar" : "borer-popup-braintake-critical";
             _popup.PopupEntity(Loc.GetString(reason), uid, uid);
             return;
         }
-        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(30),
+        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(comp.ControlSeconds),
             new BorerTakeDoAfterEvent(), uid) { Hidden = true });
     }
 
@@ -274,7 +272,7 @@ public sealed class BorerSystem : EntitySystem
     public bool TryTakeControl(EntityUid uid)
     {
         if (!TryComp<ReserveBorerComponent>(uid, out var comp)
-            || !TryComp<BorerLinkComponent>(uid, out var link) || !CanControl(uid, comp, link)
+            || !TryComp<BorerLinkComponent>(uid, out var link) || !CanControl(comp, link)
             || link.Host is not {} host || !_minds.TryGetMind(uid, out var wormMind, out var _))
             return false;
 
@@ -290,7 +288,7 @@ public sealed class BorerSystem : EntitySystem
         _minds.TransferTo(wormMind, host, ghostCheckOverride: true);
         if (hasHostMind)
             _minds.TransferTo(hostMind, uid, ghostCheckOverride: true);
-        comp.Points -= ControlCost;
+        comp.Points -= comp.ControlCost;
         comp.Controlling = true;
         SetWormActions(uid, link, ResistAction, SpeakAction);
         foreach (var proto in new[] { ReleaseAction, ReproduceAction, InjectAction })
@@ -340,7 +338,7 @@ public sealed class BorerSystem : EntitySystem
     private void OnResist(EntityUid uid, ReserveBorerComponent comp, BorerResistActionEvent args)
     {
         if (!args.Handled && comp.Controlling)
-            args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(30),
+            args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(comp.ResistSeconds),
                 new BorerResistDoAfterEvent(), uid) { Hidden = true });
     }
 
@@ -364,21 +362,21 @@ public sealed class BorerSystem : EntitySystem
     private void OnReproduce(EntityUid uid, BorerHostComponent host, BorerReproduceActionEvent args)
     {
         if (args.Handled || !TryComp<ReserveBorerComponent>(host.Worm, out var comp)
-            || !comp.Controlling || comp.Points < ReproduceCost)
+            || !comp.Controlling || comp.Points < comp.ReproduceCost)
             return;
-        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(3),
+        args.Handled = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(comp.ReproduceSeconds),
             new BorerReproduceDoAfterEvent(), uid) { Hidden = true });
     }
 
     private void OnReproduceFinished(EntityUid uid, BorerHostComponent host, BorerReproduceDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || !TryComp<ReserveBorerComponent>(host.Worm, out var comp)
-            || !comp.Controlling || comp.Points < ReproduceCost)
+            || !comp.Controlling || comp.Points < comp.ReproduceCost)
             return;
-        comp.Points -= ReproduceCost;
+        comp.Points -= comp.ReproduceCost;
         Dirty(host.Worm, comp);
-        _vomit.Vomit(uid, -30, -30);
-        Spawn(WormPrototype, Transform(uid).Coordinates);
+        _vomit.Vomit(uid, -comp.ReproduceVomitPenalty, -comp.ReproduceVomitPenalty);
+        Spawn(comp.Offspring, Transform(uid).Coordinates);
         args.Handled = true;
     }
 
@@ -401,6 +399,8 @@ public sealed class BorerSystem : EntitySystem
                     message = message[..256];
                 _popup.PopupEntity(message, uid, uid);
                 _popup.PopupEntity(message, host, host);
+                _adminLog.Add(LogType.Chat, LogImpact.Medium,
+                    $"Borer telepathy from {ToPrettyString(uid):player} to {ToPrettyString(host):player}: {message}");
             });
         args.Handled = true;
     }
@@ -463,8 +463,8 @@ public sealed class BorerSystem : EntitySystem
         if (scan && _solutions.TryGetSolution(host, BloodstreamComponent.DefaultBloodSolutionName, out _, out var solution))
             foreach (var reagent in solution.Contents)
                 blood[reagent.Reagent.Prototype] = blood.GetValueOrDefault(reagent.Reagent.Prototype) + reagent.Quantity;
-        var reagents = ReagentCosts.Where(kv => _protos.TryIndex<ReagentPrototype>(kv.Key, out _)).ToDictionary();
-        _ui.SetUiState(uid, BorerUiKey.Key, new BorerUiState(scan, comp.Points, reagents, blood));
+        var reagents = comp.ReagentCosts.ToDictionary(kv => kv.Key.Id, kv => kv.Value);
+        _ui.SetUiState(uid, BorerUiKey.Key, new BorerUiState(scan, comp.Points, comp.InjectionAmount, reagents, blood));
         return _ui.TryOpenUi(uid, BorerUiKey.Key, uid);
     }
 
@@ -485,11 +485,11 @@ public sealed class BorerSystem : EntitySystem
     public bool TryInject(EntityUid actor, string reagent)
     {
         if (!TryGetInjectionSource(actor, out var worm, out var comp, out var host)
-            || !ReagentCosts.TryGetValue(reagent, out var cost)
+            || !comp.ReagentCosts.TryGetValue(reagent, out var cost)
             || comp.Points < cost || !_protos.TryIndex<ReagentPrototype>(reagent, out _))
             return false;
         var solution = new Solution();
-        solution.AddReagent(reagent, 10);
+        solution.AddReagent(reagent, comp.InjectionAmount);
         if (!_blood.TryAddToBloodstream(host, solution))
             return false;
         comp.Points -= cost;
@@ -528,14 +528,14 @@ public sealed class BorerSystem : EntitySystem
             }
             if (_timing.CurTime < link.NextPoint)
                 continue;
-            if (Sugar(host) > 30 || _body.GetBodyOrganEntityComps<BrainComponent>(host).Count == 0)
+            if (Sugar(host) > comp.ExpelSugarLimit || _body.GetBodyOrganEntityComps<BrainComponent>(host).Count == 0)
             {
                 TryLeave(uid);
-                if (Sugar(host) > 30)
+                if (Sugar(host) > comp.ExpelSugarLimit)
                     _popup.PopupEntity(Loc.GetString("borer-popup-sugarleave"), uid, uid);
                 continue;
             }
-            link.NextPoint = _timing.CurTime + TimeSpan.FromSeconds(2);
+            link.NextPoint = _timing.CurTime + TimeSpan.FromSeconds(comp.PointIntervalSeconds);
             if (comp.Points < int.MaxValue)
                 comp.Points++;
             Dirty(uid, comp);
@@ -549,7 +549,7 @@ public sealed class BorerSystem : EntitySystem
                 continue;
             }
             if (_ui.TryGetUiState<BorerUiState>(actor, BorerUiKey.Key, out var menu) && !menu.Scan)
-                _ui.SetUiState(actor, BorerUiKey.Key, new BorerUiState(false, comp.Points, menu.Reagents, menu.Blood));
+                _ui.SetUiState(actor, BorerUiKey.Key, new BorerUiState(false, comp.Points, comp.InjectionAmount, menu.Reagents, menu.Blood));
         }
     }
 }
