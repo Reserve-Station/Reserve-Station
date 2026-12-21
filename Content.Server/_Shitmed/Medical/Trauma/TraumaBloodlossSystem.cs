@@ -1,4 +1,5 @@
 using Content.Server.Body.Systems;
+using Content.Shared._Reserve.Medical; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body.Components;
@@ -25,7 +26,8 @@ public sealed class TraumaBloodlossSystem : EntitySystem
 
     private void OnInduced(Entity<TraumaBloodlossComponent> ent, ref TraumaInducedEvent args)
     {
-        if (!TryGetBody(args.Trauma.Comp.HoldingWoundable, out var body))
+        if (!TryGetBody(args.Trauma.Comp.HoldingWoundable, out var body)
+            || HasComp<PlasmamanBloodlessComponent>(body)) // Reserve edit: Bloodless plasmaman wounds and surgery
             return;
 
         var bleed = EnsureComp<ConstantBleedComponent>(body);
