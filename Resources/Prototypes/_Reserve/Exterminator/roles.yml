@@ -1,0 +1,18 @@
+- type: antag
+  id: Terminator
+  name: roles-antag-terminator-name
+  antagonist: true
+  setPreference: false
+  objective: roles-antag-terminator-objective
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleTerminator
+  components:
+  - type: MindRole
+    antagPrototype: Terminator
+    subtype: role-subtype-terminator
+    exclusiveAntag: true
+  - type: TerminatorRole
+  - type: RoleBriefing
+    briefing: terminator-role-briefing

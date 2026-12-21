@@ -1,0 +1,157 @@
+- type: entity
+  abstract: true
+  parent: BasePartInorganic
+  id: PartTerminator
+  components:
+  - type: Sprite
+    sprite: _Reserve/Exterminator/parts.rsi
+  - type: Icon
+    sprite: _Reserve/Exterminator/parts.rsi
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: ExterminatorEndoskeleton
+  - type: BodyPart
+    species: Terminator
+    partComposition: Inorganic
+  - type: Gibbable
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: [PartTerminator, BaseChestInorganic]
+  id: TorsoTerminator
+  components:
+  - type: Sprite
+    state: torso_m
+  - type: Icon
+    state: torso_m
+  - type: BodyPart
+    partType: Chest
+
+- type: entity
+  parent: [PartTerminator, BaseHead]
+  id: HeadTerminator
+  components:
+  - type: Sprite
+    state: skull_icon
+    scale: 0.6, 0.6
+  - type: Icon
+    state: skull_icon
+  - type: BodyPart
+    partType: Head
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: ExterminatorEndoskeleton
+  # killing a terminators worth big bucks
+  - type: StaticPrice
+    price: 2000
+  - type: Tag
+    tags:
+    - Head
+
+- type: entity
+  parent: [PartTerminator, BaseLeftArm]
+  id: LeftArmTerminator
+  components:
+  - type: Sprite
+    state: l_arm
+  - type: Icon
+    state: l_arm
+  - type: BodyPart
+    partType: Arm
+    symmetry: Left
+
+- type: entity
+  parent: [PartTerminator, BaseRightArm]
+  id: RightArmTerminator
+  components:
+  - type: Sprite
+    state: r_arm
+  - type: Icon
+    state: r_arm
+  - type: BodyPart
+    partType: Arm
+    symmetry: Right
+
+- type: entity
+  parent: [PartTerminator, BaseLeftHand]
+  id: LeftHandTerminator
+  components:
+  - type: Sprite
+    state: l_hand
+  - type: Icon
+    state: l_hand
+  - type: BodyPart
+    partType: Hand
+    symmetry: Left
+
+- type: entity
+  parent: [PartTerminator, BaseRightHand]
+  id: RightHandTerminator
+  components:
+  - type: Sprite
+    state: r_hand
+  - type: Icon
+    state: r_hand
+  - type: BodyPart
+    partType: Hand
+    symmetry: Right
+
+- type: entity
+  parent: [PartTerminator, BaseLeftLeg]
+  id: LeftLegTerminator
+  components:
+  - type: Sprite
+    state: l_leg
+  - type: Icon
+    state: l_leg
+  - type: BodyPart
+    partType: Leg
+    symmetry: Left
+  - type: MovementBodyPart
+
+- type: entity
+  parent: [PartTerminator, BaseRightLeg]
+  id: RightLegTerminator
+  components:
+  - type: Sprite
+    state: r_leg
+  - type: Icon
+    state: r_leg
+  - type: BodyPart
+    partType: Leg
+    symmetry: Right
+  - type: MovementBodyPart
+
+- type: entity
+  parent: [PartTerminator, BaseLeftFoot]
+  id: LeftFootTerminator
+  components:
+  - type: Sprite
+    state: l_foot
+  - type: Icon
+    state: l_foot
+  - type: BodyPart
+    partType: Foot
+    symmetry: Left
+
+- type: entity
+  parent: [PartTerminator, BaseRightFoot]
+  id: RightFootTerminator
+  components:
+  - type: Sprite
+    state: r_foot
+  - type: Icon
+    state: r_foot
+  - type: BodyPart
+    partType: Foot
+    symmetry: Right
+
+- type: entity
+  parent: [PartTerminator, BaseGroinInorganic]
+  id: GroinTerminator
+  components:
+  - type: Sprite
+    state: torso_m
+  - type: Icon
+    state: torso_m

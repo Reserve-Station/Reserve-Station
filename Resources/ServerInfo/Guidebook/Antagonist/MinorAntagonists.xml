@@ -17,6 +17,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 They have no special abilities, but are identical in appearance, DNA, fingerprints, clothing, equipment and IDs, making it hard to figure out who is the original and who is the clone... unless you know your fellow crewmembers well!
 
+  # Exterminator
+
+  <Box>
+    <GuideEntityEmbed Entity="MobHumanTerminator"/>
+    <GuideEntityEmbed Entity="MobTerminatorEndoskeleton"/>
+  </Box>
+
+  Exterminators are Susnet infiltrator androids sent from the future to [color=red]kill one specific crewmember[/color] by any means and then shut down, so their technology isn't captured. They look like ordinary humans, right until someone damages them enough.
+  - Your [bold]flesh[/bold] barely feels punches, blades and bullets, and poisons don't affect it at all. You don't need to breathe or eat, and you are very hard to stun.
+  - [color=orange]Fire, lasers[/color] and [color=yellow]electricity[/color] still hurt the flesh. Once it takes enough damage, it falls apart and reveals the [bold]titanium endoskeleton[/bold].
+  - The endoskeleton is your [bold]last chance to finish the job[/bold]. It is slow, but hits harder, can pry open airlocks and is immune to blades, bullets, lasers and fire.
+  - To destroy an endoskeleton, use [color=yellow]electricity[/color] or [bold]heavy blunt weapons[/bold]. Bare fists won't do much.
+
   # Revenant
 
   <Box>
