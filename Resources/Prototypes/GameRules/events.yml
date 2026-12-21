@@ -33,6 +33,7 @@
     - id: MalignRiftSpawn # DeltaV
     - id: FloorGoblinMidRound # Goobstation
     - id: ClownGoblinMigration # Goobstation - New Midrounds
+    - id: MaintenanceSpiderSpawn # Reserve
     - !type:NestedSelector # Goobstation
       tableId: FestiveEventTable
 
