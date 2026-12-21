@@ -492,6 +492,8 @@ public sealed class BorerSystem : EntitySystem
         solution.AddReagent(reagent, comp.InjectionAmount);
         if (!_blood.TryAddToBloodstream(host, solution))
             return false;
+        _adminLog.Add(LogType.ForceFeed, LogImpact.Medium,
+            $"{ToPrettyString(actor):user} injected {ToPrettyString(host):target} with {comp.InjectionAmount}u of {reagent} as borer {ToPrettyString(worm):borer}");
         comp.Points -= cost;
         Dirty(worm, comp);
         _reactive.DoEntityReaction(host, solution, ReactionMethod.Injection);

@@ -1,6 +1,6 @@
 ghost-role-information-borer-name = Космическая аскарида
 ghost-role-information-borer-description = Мелкий паразит, который выживает, укрываясь в мозгу другого существа.
-ghost-role-information-borer-rules = Выберите носителя, берегите свой выводок и постарайтесь оставить потомство.
+ghost-role-information-borer-rules = Вы - [color={ role-type-solo-antagonist-color }][bold]{ role-type-solo-antagonist-name }[/bold][/color]. Выберите носителя, берегите свой выводок и постарайтесь оставить потомство.
 borer-entity-description = Мягкотелый паразит. Своё убежище он выбирает не там, где хотелось бы.
 
 borer-ui-scan-title = Кровь носителя
@@ -16,7 +16,7 @@ borer-popup-braintake-alert = Мышцы приходят в движение п
 borer-popup-braintake-success = Мышцы носителя теперь слушаются вас.
 borer-popup-braintake-critical = Носитель слишком тяжело ранен, чтобы двигаться под вашим управлением.
 borer-popup-toomuchsugar = Из-за сахара в крови носителя вы не можете подчинить его тело.
-borer-popup-lowchem = Химический запас почти исчерпан.
+borer-popup-lowchem = Не хватает химического запаса.
 borer-popup-sugarleave = С таким количеством сахара в крови оставаться внутри больше нельзя.
 borer-event-announcement = В вентиляции станции обнаружены паразиты. При обнаружении сообщите в медицинский отдел.
 borer-points-label = Химический запас: {$points}
