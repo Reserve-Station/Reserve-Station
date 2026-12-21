@@ -5,6 +5,7 @@ using Content.Shared._Trauma.Throwing;
 using Robust.Shared.Network;
 // </Trauma>
 using System.Numerics;
+using Content.Shared._Reserve.Throwing; // Reserve edit: Exterminator
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
@@ -200,6 +201,11 @@ public sealed class ThrowingSystem : EntitySystem
         comp.LandTime = comp.ThrownTime + TimeSpan.FromSeconds(flyTime);
         comp.PlayLandSound = playSound;
         AddComp(uid, comp, true);
+
+        // Reserve edit start: Exterminator
+        if (_net.IsServer && comp.Thrower is { } thrower)
+            EnsureComp<TrackedThrowerComponent>(thrower);
+        // Reserve edit end: Exterminator
 
         ThrowingAngleComponent? throwingAngle = null;
 

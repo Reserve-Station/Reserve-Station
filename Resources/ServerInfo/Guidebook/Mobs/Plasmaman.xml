@@ -34,15 +34,15 @@
 
   - The plasma internals tank lasts roughly an hour before needing to be replaced or refilled.
 
+  - Plasmamen can eat solid plasma sheets. Ingested plasma heals them gradually as it digests. Taking off the envirohelm to eat causes self-ignition in air with oxygen, so eat on a [bold]stasis bed[/bold] or in a plasma atmosphere. Stasis slows digestion, so put the envirohelm back on and leave the bed to heal faster.
+
   ### Stasis Medical Treatment
   <Box>
     <GuideEntityEmbed Entity="StasisBed" />
   </Box>
 
-  - Before performing surgery on a Plasmaman, their envirosuit needs to be unequipped first, which is disastrous in an oxygenated environment.
-
-  - To get around this, the Plasmaman can be buckled to a [bold]stasis bed[/bold] before removing their envirosuit
-  to prevent them from self-igniting throughout the surgical procedure.
+  - Surgery can be performed through envirosuits, including armored variants, as well as envirogloves and envirohelms. Other species can wear this equipment too, and do not need to remove it for surgery. Ordinary armor still blocks surgical access.
+  - If protective clothing needs to be removed, a [bold]stasis bed[/bold] prevents self-ignition.
 
   <Box HorizontalAlignment="Stretch">
     - Their envirosuit helmets prevents them from eating pills, but their envirosuits allow chemicals to be injected through them.

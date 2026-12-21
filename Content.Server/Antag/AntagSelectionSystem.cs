@@ -101,6 +101,13 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
         if (!Exists(rule) || !TryComp<AntagSelectionComponent>(rule, out var select))
             return;
 
+        // Reserve edit start: Exterminator
+        var beforeTake = new BeforeTakeAntagGhostRoleEvent(args.Player);
+        RaiseLocalEvent(rule, ref beforeTake);
+        if (beforeTake.Cancelled)
+            return;
+        // Reserve edit end: Exterminator
+
         MakeAntag((rule, select), args.Player, def, ignoreSpawner: true);
         args.TookRole = true;
         _ghostRole.UnregisterGhostRole((ent, Comp<GhostRoleComponent>(ent)));
@@ -796,3 +803,12 @@ public record struct AntagSelectLocationEvent(ICommonSession? Session, Entity<An
 /// </summary>
 [ByRefEvent]
 public readonly record struct AfterAntagEntitySelectedEvent(ICommonSession? Session, EntityUid EntityUid, Entity<AntagSelectionComponent> GameRule, AntagSelectionDefinition Def);
+
+// Reserve edit start: Exterminator
+/// <summary>Allows a rule to reject a ghost role takeover before changing the player's mind.</summary>
+[ByRefEvent]
+public record struct BeforeTakeAntagGhostRoleEvent(ICommonSession Player)
+{
+    public bool Cancelled;
+}
+// Reserve edit end: Exterminator

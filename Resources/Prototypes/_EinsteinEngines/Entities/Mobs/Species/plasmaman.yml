@@ -70,6 +70,7 @@
     prototype: Plasmaman
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg
+  - type: PlasmamanBloodless # Reserve edit: Bloodless plasmaman wounds and surgery
   - type: Bloodstream
     bloodlossThreshold: 0
     bleedReductionAmount: 0
