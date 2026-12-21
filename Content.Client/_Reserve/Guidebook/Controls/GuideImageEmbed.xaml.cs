@@ -70,7 +70,7 @@ public sealed partial class GuideImageEmbed : BoxContainer, IDocumentTag
 
         if (args.TryGetValue("HorizontalAlignment", out var alignStr))
         {
-            if (!Enum.TryParse<HAlignment>(alignStr, ignoreCase: true, out var align))
+            if (!Enum.TryParse<HAlignment>(alignStr, ignoreCase: true, out var align) || !Enum.IsDefined(align))
             {
                 _sawmill.Error($"GuideImageEmbed has invalid HorizontalAlignment '{alignStr}'.");
                 return false;

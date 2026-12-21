@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests._Reserve.Guidebook;
 [TestOf(typeof(GuideImageEmbed))]
 public sealed class GuideImageEmbedTest
 {
-    private const string TestGifPath = "/Textures/_Reserve/Guidebook/example_animation.gif";
+    private const string TestGifPath = "/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif";
     [Test]
     public async Task ParsePngImageWithCaptionAndScale()
     {
@@ -131,7 +131,7 @@ public sealed class GuideImageEmbedTest
             Assert.That(resCache.TryGetResource(TestGifPath, out gifRes!), Is.True);
         });
 
-        await WaitForGifReady(client, gifRes!);
+        Assert.That(await WaitForGifReady(client, gifRes!), Is.True);
 
         await client.WaitPost(() =>
         {
@@ -320,14 +320,14 @@ public sealed class GuideImageEmbedTest
         RobustIntegrationTest.ClientIntegrationInstance client,
         GuideGifResource gifRes)
     {
-        for (var i = 0; i < 200; i++)
+        for (var i = 0; i < 600; i++)
         {
             var ready = false;
             await client.WaitPost(() => ready = gifRes.TryGetTexture(out _));
             if (ready)
                 return true;
 
-            await Task.Delay(15);
+            await Task.Delay(25);
         }
 
         return false;

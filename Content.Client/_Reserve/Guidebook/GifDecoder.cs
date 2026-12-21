@@ -202,12 +202,12 @@ public static class GifDecoder
         if (framePixelCount * 4 > MaxDecodedBytes)
             throw new InvalidDataException($"GIF frame decoded size exceeds {MaxDecodedBytes / (1024 * 1024)} MB limit.");
 
-        var indices = DecodeLzw(compressed, minCodeSize, (int) framePixelCount);
+        var indices = DecodeLzw(compressed, minCodeSize, (int) framePixelCount, out var decodedCount);
 
         if (gce.DisposalMethod == 3)
             Array.Copy(canvas, previousCanvas, canvas.Length);
 
-        CompositeFrame(canvas, screenWidth, screenHeight, left, top, frameWidth, frameHeight, interlaced, indices, colorTable, gce);
+        CompositeFrame(canvas, screenWidth, screenHeight, left, top, frameWidth, frameHeight, interlaced, indices, decodedCount, colorTable, gce);
 
         var pixels = new Rgba32[canvas.Length];
         Array.Copy(canvas, pixels, canvas.Length);
@@ -227,6 +227,7 @@ public static class GifDecoder
         int frameHeight,
         bool interlaced,
         byte[] indices,
+        int decodedCount,
         Rgba32[] colorTable,
         GraphicControlState gce)
     {
@@ -236,7 +237,7 @@ public static class GifDecoder
         {
             for (var y = 0; y < frameHeight; y++)
             {
-                DrawRow(canvas, screenWidth, screenHeight, left, top + y, frameWidth, indices, ref pixelIndex, colorTable, gce);
+                DrawRow(canvas, screenWidth, screenHeight, left, top + y, frameWidth, indices, decodedCount, ref pixelIndex, colorTable, gce);
             }
 
             return;
@@ -246,7 +247,7 @@ public static class GifDecoder
         {
             for (var y = InterlaceStartRow[pass]; y < frameHeight; y += InterlaceRowStep[pass])
             {
-                DrawRow(canvas, screenWidth, screenHeight, left, top + y, frameWidth, indices, ref pixelIndex, colorTable, gce);
+                DrawRow(canvas, screenWidth, screenHeight, left, top + y, frameWidth, indices, decodedCount, ref pixelIndex, colorTable, gce);
             }
         }
     }
@@ -259,12 +260,16 @@ public static class GifDecoder
         int canvasY,
         int frameWidth,
         byte[] indices,
+        int decodedCount,
         ref int pixelIndex,
         Rgba32[] colorTable,
         GraphicControlState gce)
     {
         for (var x = 0; x < frameWidth; x++)
         {
+            if (pixelIndex >= decodedCount)
+                return;
+
             var colorIndex = indices[pixelIndex++];
             if (gce.HasTransparency && colorIndex == gce.TransparentColorIndex)
                 continue;
@@ -358,7 +363,7 @@ public static class GifDecoder
         }
     }
 
-    private static byte[] DecodeLzw(byte[] data, int minCodeSize, int pixelCount)
+    private static byte[] DecodeLzw(byte[] data, int minCodeSize, int pixelCount, out int decodedCount)
     {
         if (minCodeSize is < 2 or > 8)
             throw new InvalidDataException($"Invalid GIF LZW minimum code size: {minCodeSize}.");
@@ -469,6 +474,7 @@ public static class GifDecoder
             oldCode = inCode;
         }
 
+        decodedCount = outputIndex;
         return output;
     }
 }

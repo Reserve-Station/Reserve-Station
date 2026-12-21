@@ -138,6 +138,60 @@ public sealed class GifDecoderTest
     }
 
     [Test]
+    public void DecodeTruncatedFramePreservesPreviousPixels()
+    {
+        // 2x1 GIF89a: frame 1 is blue, blue; frame 2 has data for only the first pixel (green)
+        using var ms = new MemoryStream();
+        using (var bw = new BinaryWriter(ms, Encoding.ASCII, leaveOpen: true))
+        {
+            bw.Write(Encoding.ASCII.GetBytes("GIF89a"));
+            bw.Write((ushort) 2);
+            bw.Write((ushort) 1);
+            bw.Write((byte) 0x81);
+            bw.Write((byte) 0);
+            bw.Write((byte) 0);
+
+            // Palette: red, green, blue, black
+            bw.Write(new byte[] { 255, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0 });
+
+            // Frame 1: codes 4, 2, 2, 5
+            bw.Write((byte) 0x2C);
+            bw.Write((ushort) 0);
+            bw.Write((ushort) 0);
+            bw.Write((ushort) 2);
+            bw.Write((ushort) 1);
+            bw.Write((byte) 0);
+            bw.Write((byte) 2);
+            bw.Write((byte) 2);
+            bw.Write((byte) 0x94);
+            bw.Write((byte) 0x0A);
+            bw.Write((byte) 0);
+
+            // Frame 2: codes 4, 1, 5 (one pixel instead of two)
+            bw.Write((byte) 0x2C);
+            bw.Write((ushort) 0);
+            bw.Write((ushort) 0);
+            bw.Write((ushort) 2);
+            bw.Write((ushort) 1);
+            bw.Write((byte) 0);
+            bw.Write((byte) 2);
+            bw.Write((byte) 2);
+            bw.Write((byte) 0x4C);
+            bw.Write((byte) 0x01);
+            bw.Write((byte) 0);
+
+            bw.Write((byte) 0x3B);
+        }
+
+        var gif = GifDecoder.Decode(ms.ToArray());
+
+        Assert.That(gif.Frames, Has.Count.EqualTo(2));
+        Assert.That(gif.Frames[0].Pixels[1], Is.EqualTo(new Rgba32(0, 0, 255, 255)));
+        Assert.That(gif.Frames[1].Pixels[0], Is.EqualTo(new Rgba32(0, 255, 0, 255)));
+        Assert.That(gif.Frames[1].Pixels[1], Is.EqualTo(new Rgba32(0, 0, 255, 255)));
+    }
+
+    [Test]
     public void DecodeInvalidHeaderThrows()
     {
         var bytes = Encoding.ASCII.GetBytes("PNG1234567");
