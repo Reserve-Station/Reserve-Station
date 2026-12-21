@@ -1,5 +1,4 @@
-// SPDX-FileCopyrightText: 2026 echonyte/echotry
-// SPDX-FileCopyrightText: 2026 Reserve Station
+// SPDX-FileCopyrightText: Made by echonyte/echotry on GitHub for Reserve Station.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #nullable enable
