@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using Content.Server.Atmos.Components;
 using Content.Server.Guardian;
 using Content.Shared.Actions;
 using Content.Shared.Guardian;
@@ -200,18 +201,21 @@ public sealed class HoloparasiteTest
             var host = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0f, 1f)));
             var guardian = entities.SpawnEntity("MobHoloparasiteGuardianLightning", map.GridCoords);
             target = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0.75f, 0f)));
+            // Keep the unarmored target from taking pressure damage on the empty test map.
+            entities.AddComponent<PressureImmunityComponent>(target);
             var link = entities.GetComponent<GuardianComponent>(guardian);
             link.Host = host;
             link.GuardianLoose = true;
             combat.SetInCombatMode(guardian, true);
             var weapon = entities.GetComponent<MeleeWeaponComponent>(guardian);
             Assert.That(melee.AttemptLightAttack(guardian, guardian, weapon, target), Is.True);
+            var damage = entities.GetComponent<DamageableComponent>(target).Damage.DamageDict;
+            Assert.That(damage["Blunt"].Float(), Is.EqualTo(5f));
         });
         await pair.RunTicksSync(20);
         await server.WaitAssertion(() =>
         {
             var damage = entities.GetComponent<DamageableComponent>(target).Damage.DamageDict;
-            Assert.That(damage["Blunt"].Float(), Is.EqualTo(5f));
             Assert.That(damage["Shock"].Float(), Is.GreaterThan(15f), "The discharge must add shock beyond the melee hit.");
         });
         await pair.CleanReturnAsync();
