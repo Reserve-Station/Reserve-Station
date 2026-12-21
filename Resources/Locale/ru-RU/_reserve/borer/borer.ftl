@@ -22,11 +22,14 @@ borer-popup-sugarleave = С таким количеством сахара в к
 borer-event-announcement = В вентиляции станции обнаружены паразиты. При обнаружении сообщите в медицинский отдел.
 borer-points-label = Химический запас: {$points}
 
-ent-MobSimpleBorer = Космическая аскарида
+ent-MobSimpleBorer = космическая аскарида
     .desc = { borer-entity-description }
-ent-SpawnPointGhostBorer = Точка появления космической аскариды
-    .desc = { ent-MarkerBase.desc }
+    .suffix = Роль призрака
+ent-SpawnPointGhostBorer = { ent-BaseAntagSpawner }
+    .desc = { ent-BaseAntagSpawner.desc }
     .suffix = Космическая аскарида
+ent-BorerSpawn = Космическая аскарида
+    .desc = { ent-BaseGameRule.desc }
 
 borer-abilities-infest-name = Забраться в носителя
 borer-abilities-infest-description = Вцепитесь в живую цель и попытайтесь добраться до её мозга.

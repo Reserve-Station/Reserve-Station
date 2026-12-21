@@ -27,6 +27,8 @@ ent-MobSimpleBorer = Cortical borer
 ent-SpawnPointGhostBorer = Cortical borer spawn point
     .desc = { ent-MarkerBase.desc }
     .suffix = Cortical borer
+ent-BorerSpawn = Cortical borer
+    .desc = { ent-BaseGameRule.desc }
 
 borer-abilities-infest-name = Enter the host
 borer-abilities-infest-description = Latch onto a living target and attempt to reach its brain.
