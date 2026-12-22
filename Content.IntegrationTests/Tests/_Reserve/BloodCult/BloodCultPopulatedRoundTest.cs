@@ -8,6 +8,7 @@ using Content.Server.Antag.Components;
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Presets;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
@@ -150,6 +151,7 @@ public sealed class BloodCultPopulatedRoundTest
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
         });
         await pair.RunTicksSync(10);
+        await server.WaitPost(() => ticker.SetGamePreset((GamePresetPrototype?) null));
         await pair.CleanReturnAsync();
     }
 
@@ -218,6 +220,7 @@ public sealed class BloodCultPopulatedRoundTest
             Assert.That(rivalState.WinCondition, Is.EqualTo(CultWinCondition.Draw),
                 "A living recruit can also bring a midround cult back into contention");
         });
+        await server.WaitPost(() => ticker.SetGamePreset((GamePresetPrototype?) null));
         await pair.CleanReturnAsync();
     }
 
@@ -282,6 +285,7 @@ public sealed class BloodCultPopulatedRoundTest
             }
         });
         await pair.RunTicksSync(10);
+        await server.WaitPost(() => ticker.SetGamePreset((GamePresetPrototype?) null));
         await pair.CleanReturnAsync();
     }
 }
