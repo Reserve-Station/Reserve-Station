@@ -2,6 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Client._Reserve.Guidebook; // Reserve edit: Guidebook lazy loading
 using Content.Client.Guidebook;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Message;
@@ -88,7 +89,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
 
         RepresentedPrototype = entity;
 
-        IconContainer.AddChild(new GuideEntityEmbed(recipe.Result, false, false, registerAsGuideAnchor: false)); // Reserve edit: guide-book #320
+        IconContainer.AddChild(new GuidebookPrototypeIcon(recipe.Result)); // Reserve edit: guide-book #320, Guidebook lazy loading
         ResultName.SetMarkup(entity.Name);
         ResultDescription.SetMarkup(entity.Description);
     }
@@ -99,7 +100,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
         {
             var ingredient = _prototype.Index<EntityPrototype>(product);
 
-            IngredientsGrid.AddChild(new GuideEntityEmbed(product, false, false, registerAsGuideAnchor: false)); // Reserve edit: guide-book #320
+            IngredientsGrid.AddChild(new GuidebookPrototypeIcon(product)); // Reserve edit: guide-book #320, Guidebook lazy loading
 
             var solidNameMsg = new FormattedMessage();
             solidNameMsg.AddMarkupOrThrow(Loc.GetString("guidebook-microwave-solid-name-display", ("ingredient", ingredient.Name)));
