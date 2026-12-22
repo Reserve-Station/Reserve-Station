@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Actions;
+using Content.Shared.Body.Systems; // Reserve edit: Cursed Heart blood recovery
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Interaction.Events;
@@ -25,7 +26,7 @@ public sealed class CursedHeartSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     // [Dependency] private readonly MobStateSystem _mobState = default!; // Reserve edit: Fix warnings
     [Dependency] private readonly DamageableSystem _damage = default!;
-    //[Dependency] private readonly BloodstreamSystem _bloodstream = default!;
+    [Dependency] private readonly SharedBloodstreamSystem _bloodstream = default!; // Reserve edit: Cursed Heart blood recovery
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
 
@@ -67,8 +68,7 @@ public sealed class CursedHeartSystem : EntitySystem
 
     private void Damage(EntityUid uid)
     {
-        // TODO: WHY BLOODSTREAM IS NOT IN SHARED RAAAAAGH
-        //_bloodstream.TryModifyBloodLevel(uid, -50, spill: false);
+        _bloodstream.TryModifyBloodLevel(uid, -40); // Reserve edit: Cursed Heart blood recovery
         _damage.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageGroupPrototype>(AirlossDamageType), 50), true, false);
         _popup.PopupEntity(Loc.GetString("popup-cursed-heart-damage"), uid, uid, PopupType.MediumCaution);
     }
@@ -93,7 +93,7 @@ public sealed class CursedHeartSystem : EntitySystem
         _damage.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageGroupPrototype>(BruteDamageType), -5), true, false, targetPart: TargetBodyPart.All, splitDamage: SplitDamageBehavior.SplitEnsureAll); // Shitmed Change
         _damage.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageGroupPrototype>(AirlossDamageType), -5), true, false, targetPart: TargetBodyPart.All, splitDamage: SplitDamageBehavior.SplitEnsureAll); // Shitmed Change
         _damage.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageGroupPrototype>(BurnDamageType), -8), true, false, targetPart: TargetBodyPart.All, splitDamage: SplitDamageBehavior.SplitEnsureAll); // Shitmed Change
-        //_bloodstream.TryModifyBloodLevel(uid, 17);
+        _bloodstream.TryModifyBloodLevel(uid, 10); // Reserve edit: Cursed Heart blood recovery
         comp.LastPump = _timing.CurTime;
     }
 
