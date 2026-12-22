@@ -43,6 +43,11 @@ public sealed partial class LatheMenu : DefaultWindow
 
     public EntityUid Entity;
 
+    // Reserve edit start: UI performance
+    private readonly Dictionary<ProtoId<LatheRecipePrototype>, RecipeControl> _recipeRows = new();
+    private ProtoId<LatheRecipePrototype>? _fabricatingRecipe;
+    // Reserve edit end: UI performance
+
     public LatheMenu()
     {
         RobustXamlLoader.Load(this);
@@ -103,10 +108,13 @@ public sealed partial class LatheMenu : DefaultWindow
     public void PopulateRecipes()
     {
         var recipesToShow = new List<LatheRecipePrototype>();
+        var allRecipes = new List<LatheRecipePrototype>(); // Reserve edit: UI performance
         foreach (var recipe in Recipes)
         {
             if (!_prototypeManager.Resolve(recipe, out var proto))
                 continue;
+
+            allRecipes.Add(proto); // Reserve edit: UI performance
 
             // Category filtering
             if (CurrentCategory != null)
@@ -136,52 +144,46 @@ public sealed partial class LatheMenu : DefaultWindow
 
         RecipeCount.Text = Loc.GetString("lathe-menu-recipe-count", ("count", recipesToShow.Count));
 
-        var sortedRecipesToShow = recipesToShow.OrderBy(_lathe.GetRecipeName);
-
-        // Get the existing list of queue controls
-        var oldChildCount = RecipeList.ChildCount;
+        // Reserve edit start: UI performance
+        // Rows are kept per recipe and hidden when filtered out, so that their icon entities aren't respawned.
         _entityManager.TryGetComponent(Entity, out LatheComponent? lathe);
 
-        int idx = 0;
-        foreach (var prototype in sortedRecipesToShow)
+        var available = allRecipes.Select(r => new ProtoId<LatheRecipePrototype>(r.ID)).ToHashSet();
+        foreach (var (id, row) in _recipeRows.ToArray())
         {
-            var canProduce = _lathe.CanProduce(Entity, prototype, quantity, component: lathe);
-            var tooltipFunction = () => GenerateTooltipText(prototype);
+            if (available.Contains(id))
+                continue;
 
-            if (idx >= oldChildCount)
+            RecipeList.RemoveChild(row);
+            _recipeRows.Remove(id);
+        }
+
+        var visible = recipesToShow.ToHashSet();
+        var idx = 0;
+        foreach (var prototype in allRecipes.OrderBy(_lathe.GetRecipeName))
+        {
+            if (!_recipeRows.TryGetValue(prototype.ID, out var control))
             {
-                var control = new RecipeControl(_lathe, prototype, tooltipFunction, canProduce, GetRecipeDisplayControl(prototype));
+                control = new RecipeControl(_lathe, prototype, () => GenerateTooltipText(prototype), false, GetRecipeDisplayControl(prototype));
                 control.OnButtonPressed += s =>
                 {
                     if (!int.TryParse(AmountLineEdit.Text, out var amount) || amount <= 0)
                         amount = 1;
                     RecipeQueueAction?.Invoke(s, amount);
                 };
+                _recipeRows.Add(prototype.ID, control);
                 RecipeList.AddChild(control);
             }
-            else
-            {
-                var child = RecipeList.GetChild(idx) as RecipeControl;
 
-                if (child == null)
-                {
-                    DebugTools.Assert($"Lathe menu recipe control at {idx} is not of type RecipeControl"); // Something's gone terribly wrong.
-                    continue;
-                }
-
-                child.SetRecipe(prototype);
-                child.SetTooltipSupplier(tooltipFunction);
-                child.SetCanProduce(canProduce);
-                child.SetDisplayControl(GetRecipeDisplayControl(prototype));
-            }
+            if (RecipeList.GetChild(idx) != control)
+                control.SetPositionInParent(idx);
             idx++;
-        }
 
-        // Shrink list if new list is shorter than old list.
-        for (var childIdx = oldChildCount - 1; idx <= childIdx; childIdx--)
-        {
-            RecipeList.RemoveChild(childIdx);
+            control.Visible = visible.Contains(prototype);
+            if (control.Visible)
+                control.SetCanProduce(_lathe.CanProduce(Entity, prototype, quantity, component: lathe));
         }
+        // Reserve edit end: UI performance
     }
 
     private string GenerateTooltipText(LatheRecipePrototype prototype)
@@ -294,6 +296,7 @@ public sealed partial class LatheMenu : DefaultWindow
             if (idx >= oldChildCount)
             {
                 var queuedRecipeBox = new QueuedRecipeControl(displayText, idx, GetRecipeDisplayControl(recipe));
+                queuedRecipeBox.DisplayedRecipe = batch.Recipe; // Reserve edit: UI performance
                 queuedRecipeBox.OnDeletePressed += s => QueueDeleteAction?.Invoke(s);
                 queuedRecipeBox.OnMoveUpPressed += s => QueueMoveUpAction?.Invoke(s);
                 queuedRecipeBox.OnMoveDownPressed += s => QueueMoveDownAction?.Invoke(s);
@@ -311,7 +314,13 @@ public sealed partial class LatheMenu : DefaultWindow
 
                 child.SetDisplayText(displayText);
                 child.SetIndex(idx);
-                child.SetDisplayControl(GetRecipeDisplayControl(recipe));
+                // Reserve edit start: UI performance
+                if (child.DisplayedRecipe != batch.Recipe)
+                {
+                    child.DisplayedRecipe = batch.Recipe;
+                    child.SetDisplayControl(GetRecipeDisplayControl(recipe));
+                }
+                // Reserve edit end: UI performance
             }
             idx++;
         }
@@ -326,9 +335,10 @@ public sealed partial class LatheMenu : DefaultWindow
     public void SetQueueInfo(ProtoId<LatheRecipePrototype>? recipeProto)
     {
         FabricatingContainer.Visible = recipeProto != null;
-        if (recipeProto == null)
+        if (recipeProto == null || recipeProto == _fabricatingRecipe) // Reserve edit: UI performance
             return;
 
+        _fabricatingRecipe = recipeProto; // Reserve edit: UI performance
         var recipe = _prototypeManager.Index(recipeProto.Value);
 
         FabricatingDisplayContainer.Children.Clear();
