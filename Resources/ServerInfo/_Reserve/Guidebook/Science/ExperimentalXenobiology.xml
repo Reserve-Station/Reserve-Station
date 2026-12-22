@@ -1,0 +1,78 @@
+<!--
+SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Биоэксперименты
+<Box>
+<GuideEntityEmbed Entity="Biofabricator"/>
+<GuideEntityEmbed Entity="ScavExperimentCube"/>
+</Box>
+[color=#a4885c]Экспериментальная ксенобиология[/color] позволяет учёным создавать новые виды живых существ из чистой биомассы и плазмы. Существо печатается в [color=#a4885c]фабрикаторе биокубов[/color] в виде сухого кубика, а оживает, когда его намочат.
+
+## Технологии
+[bold]Экспериментальная ксенобиология[/bold] предоставляет [color=#a4885c]кубик эксперимента SCAV-1[/color] - самый простой пример нового вида. [bold]Продвинутые биоэксперименты[/bold] добавляют кубики его родственников - экспериментов [color=#a4885c]SCAV-1A[/color] и [color=#a4885c]SCAV-2[/color], а также кубики слайма и слизнекота.
+
+<Box>
+<GuideTechnologyEmbed Technology="ExperimentalXenobiology"/>
+</Box>
+<Box>
+<GuideTechnologyEmbed Technology="AdvancedBioexperiments"/>
+</Box>
+<Box>
+<GuideTechnologyEmbed Technology="PrecisionBioexperiments"/>
+</Box>
+
+## Эксперименты
+
+### SCAV-1
+<Box>
+<GuideEntityEmbed Entity="MobScavExperiment" Caption="SCAV-1"/>
+</Box>
+Эксперимент SCAV-1, или просто скав, - выращенный в лаборатории савианец: смесь человека, лисы и крысы с тёмной шерстью, рыжим хвостом и светящимися в темноте глазами.
+- [bold]Когти.[/bold] SCAV-1 бьёт когтями без оружия и может разделывать ими туши.
+- [bold]Стойкость.[/bold] Получает меньше урона от ударов, порезов, уколов, ожогов, холода и яда, а от радиации - заметно меньше.
+- [bold]Восстановление.[/bold] Если ранения не слишком тяжёлые, понемногу заживляет их сам.
+- [bold]Температура.[/bold] Переносит жару и холод лучше остальных, но если всё же перегреется, обгорает быстрее.
+- [bold]Неприхотливость.[/bold] Голодает и хочет пить чуть медленнее остальных.
+- [bold]Жёлтая кровь.[/bold] Она ядовита для всех, кроме самих экспериментов. В центрифуге распадается на воду, сахар, фенол, белок и углекислый газ.
+<Box>
+<GuideReagentEmbed Reagent="YellowBlood"/>
+</Box>
+
+Иногда на станцию может забрести беглый эксперимент SCAV-1, в основном через вентиляцию.
+
+### SCAV-1A
+<Box>
+<GuideEntityEmbed Entity="MobAlbinoExperiment" Caption="SCAV-1A"/>
+<GuideEntityEmbed Entity="AlbinoExperimentCube"/>
+</Box>
+Эксперимент SCAV-1A - бледный родственник SCAV-1 с белой шерстью. Обычно пуглив и тревожен. Устроен так же, как SCAV-1, но на холоде замедляется позже, а глаза светятся чуть тусклее.
+
+### SCAV-2
+<Box>
+<GuideEntityEmbed Entity="MobOrangeExperiment" Caption="SCAV-2"/>
+<GuideEntityEmbed Entity="OrangeExperimentCube"/>
+</Box>
+Эксперимент SCAV-2 - крупный четырёхрукий родственник SCAV-1. Наивен, но верен. Кровь, органы и устойчивость к урону у него те же, что у SCAV-1, а в остальном он отличается:
+- [bold]Четыре руки.[/bold] Может держать сразу четыре предмета. Нижние руки можно отрезать и пришить, как обычные.
+- [bold]Когти.[/bold] Бьёт слабее, но вдвое чаще.
+- [bold]Живучесть.[/bold] Выдерживает больше урона, крови в нём больше, а лечится сам от более тяжёлых ран. Его сложнее вымотать.
+- [bold]Медлительность.[/bold] Ходит и бегает медленнее, но ранения замедляют его позже.
+- [bold]Глаза.[/bold] Не светятся в темноте.
+
+## Запасные части
+<Box>
+<GuideEntityEmbed Entity="BoxBuildABuddyScavExperiment"/>
+<GuideEntityEmbed Entity="BoxBuildABuddyAlbinoExperiment"/>
+<GuideEntityEmbed Entity="BoxBuildABuddyOrangeExperiment"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateScienceBuildABuddy"/>
+</Box>
+Если эксперимент потерял руку или ногу, хирурги могут пришить ему новую. Запасные части берутся из [color=#a4885c]наборов "Создай друга"[/color] для SCAV-1, SCAV-1A и SCAV-2: в каждом есть всё необходимое (кроме органов).
+- Ящик со всеми тремя наборами можно заказать в карго.
+- Опытные учёные могут взять набор SCAV-1 с собой на смену заранее.
+</Document>

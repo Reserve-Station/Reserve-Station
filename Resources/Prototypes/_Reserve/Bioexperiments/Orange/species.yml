@@ -1,0 +1,779 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Orange experiment species
+#
+# A big, four-armed kind of the Experiment.
+
+# region Species
+
+- type: species
+  id: OrangeExperiment
+  name: species-name-orange-experiment
+  roundStart: false
+  prototype: MobOrangeExperiment
+  sprites: MobOrangeExperimentSprites
+  markingLimits: MobOrangeExperimentMarkingLimits
+  dollPrototype: MobOrangeExperimentDummy
+  maleFirstNames: NamesScavExperiment
+  femaleFirstNames: NamesScavExperiment
+  naming: First
+  skinColoration: TintedHues
+  defaultSkinTone: "#FDD023"
+  minAge: 10
+  youngAge: 15
+  oldAge: 25
+  maxAge: 40
+  minHeight: 1.1
+  maxHeight: 1.1
+  defaultHeight: 1.1
+  minWidth: 1.1
+  maxWidth: 1.1
+  defaultWidth: 1.1
+
+# endregion Species
+
+# region Sprites
+
+- type: speciesBaseSprites
+  id: MobOrangeExperimentSprites
+  sprites:
+    Special: MobHumanoidAnyMarking
+    Head: MobOrangeExperimentHead
+    Face: MobHumanoidAnyMarking
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
+    UndergarmentBottom: MobHumanoidAnyMarking
+    UndergarmentTop: MobHumanoidAnyMarking
+    Chest: MobOrangeExperimentChest
+    Groin: MobOrangeExperimentGroin
+    Eyes: MobHumanoidAnyMarking
+    HeadTop: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    LArm: MobOrangeExperimentLArm
+    RArm: MobOrangeExperimentRArm
+    LHand: MobOrangeExperimentLHand
+    RHand: MobOrangeExperimentRHand
+    LLeg: MobOrangeExperimentLLeg
+    RLeg: MobOrangeExperimentRLeg
+    LFoot: MobOrangeExperimentLFoot
+    RFoot: MobOrangeExperimentRFoot
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentHead
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentHeadMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentHeadFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentChest
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentChestMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentChestFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: chest_f
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentGroin
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentGroinMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentGroinFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: groin_f
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentLArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentRArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentLHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentRHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentLLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentRLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentLFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobOrangeExperimentRFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: r_foot
+
+# endregion Sprites
+
+# region Markings
+
+- type: markingPoints
+  id: MobOrangeExperimentMarkingLimits
+  onlyWhitelisted: true
+  points:
+    Special:
+      points: 1
+      required: false
+    Hair:
+      points: 1
+      required: false
+    FacialHair:
+      points: 1
+      required: false
+    Snout:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentTailBase ]
+    HeadTop:
+      points: 8
+      required: false
+      defaultMarkings: [ OrangeExperimentEyesBase ]
+    HeadSide:
+      points: 8
+      required: false
+      defaultMarkings: [ OrangeExperimentEarsBase ]
+    Chest:
+      points: 10
+      required: false
+    LowerLeftArm:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowLeftArm ]
+    LowerRightArm:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowRightArm ]
+    LowerLeftHand:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowLeftHand ]
+    LowerRightHand:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowRightHand ]
+    UndergarmentBottom:
+      points: 1
+      required: false
+    UndergarmentTop:
+      points: 1
+      required: false
+    RightLeg:
+      points: 2
+      required: false
+    LeftLeg:
+      points: 2
+      required: false
+    RightFoot:
+      points: 2
+      required: false
+    LeftFoot:
+      points: 2
+      required: false
+    RightArm:
+      points: 2
+      required: false
+    LeftArm:
+      points: 2
+      required: false
+    RightHand:
+      points: 3
+      required: false
+    LeftHand:
+      points: 3
+      required: false
+
+- type: marking
+  id: OrangeExperimentEarsBase
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/orange_experiment_parts.rsi
+    state: ears_orange_experiment_base
+
+- type: marking
+  id: OrangeExperimentTailBase
+  bodyPart: Tail
+  markingCategory: Tail
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/orange_experiment_parts.rsi
+    state: tail_orange_experiment_base
+
+- type: marking
+  id: OrangeExperimentEyesBase
+  bodyPart: Eyes
+  markingCategory: HeadTop
+  speciesRestriction: [ OrangeExperiment ]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+    layers:
+      eyes_base:
+        type:
+          !type:SimpleColoring
+            color: "#FFFFFF"
+      eyes_eyelids:
+        type:
+          !type:SkinColoring
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: eyes_base
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: eyes_pupil
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: eyes_eyelids
+
+# Each lower limb is drawn by a chest marking in its own category, so it stays under clothing
+# and goes away with its part.
+- type: marking
+  id: OrangeExperimentLowLeftArm
+  bodyPart: Chest
+  markingCategory: LowerLeftArm
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: low_l_arm
+
+- type: marking
+  id: OrangeExperimentLowRightArm
+  bodyPart: Chest
+  markingCategory: LowerRightArm
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: low_r_arm
+
+- type: marking
+  id: OrangeExperimentLowLeftHand
+  bodyPart: Chest
+  markingCategory: LowerLeftHand
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: low_l_hand
+
+- type: marking
+  id: OrangeExperimentLowRightHand
+  bodyPart: Chest
+  markingCategory: LowerRightHand
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: low_r_hand
+
+- type: marking
+  id: OrangeExperimentLowLeftArmBandaged
+  bodyPart: Chest
+  markingCategory: LowerLeftArm
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/scars.rsi
+    state: bandaged_low_l_arm
+
+# endregion Markings
+
+# region Mobs
+
+- type: entity
+  save: false
+  parent: BaseMobSpeciesOrganic
+  id: MobOrangeExperiment
+  components:
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+    state: full
+  - type: HumanoidAppearance
+    species: OrangeExperiment
+    hideLayersOnEquip:
+    - HeadTop
+    - HeadSide
+  - type: Body
+    prototype: OrangeExperiment
+    requiredLegs: 2
+  - type: Vocal
+    sounds:
+      Male: MaleVulpkanin
+      Female: FemaleVulpkanin
+      Unsexed: MaleVulpkanin
+  - type: Speech
+    speechSounds: MaleAvali
+    allowedEmotes: [ 'Bark', 'Growl' ]
+  - type: Butcherable
+    butcheringType: Spike
+    spawned:
+    - id: FoodYellowMeat
+      amount: 6
+  # Claws, weaker but twice as fast with twice the arms
+  - type: Sharp
+  - type: MeleeWeapon
+    attackRate: 2
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 2
+        Slash: 3
+        Structural: 5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      130: SoftCritical
+      195: HardCritical
+      260: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      95: 0.7
+      115: 0.5
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.3
+    baseSprintSpeed: 4.05
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: YellowBlood
+        Quantity: 350
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: ScavExperiment
+  - type: TemperatureDamage
+    heatDamageThreshold: 335
+    coldDamageThreshold: 240
+    coldDamage:
+      types:
+        Cold: 0.1
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: TemperatureSpeed
+    thresholds:
+      273: 0.85
+      260: 0.75
+      240: 0.65
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 130
+    damage:
+      types:
+        Heat: -0.05
+        Cold: -0.06
+        Shock: -0.03
+      groups:
+        Brute: -0.08
+        Toxin: -0.05
+  - type: Stamina
+    critThreshold: 150
+    decay: 3.5
+  - type: Hunger
+    baseDecayRate: 0.037
+    starvationDamage:
+      types:
+        Bloodloss: 0.75
+        Cold: 0.05
+  - type: Thirst
+    baseDecayRate: 0.1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.38
+        density: 200
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Inventory
+    speciesId: OrangeExperiment
+    displacements: &orange_displacements
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: jumpsuit
+      back:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: back
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: outerwear
+      gloves:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: hand
+      belt:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: belt
+
+- type: entity
+  parent: BaseSpeciesDummy
+  id: MobOrangeExperimentDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HumanoidAppearance
+    species: OrangeExperiment
+  - type: Inventory
+    speciesId: OrangeExperiment
+    displacements: *orange_displacements
+
+# endregion Mobs
+
+# region Body
+
+- type: body
+  id: OrangeExperiment
+  name: orange
+  root: chest
+  slots:
+    head:
+      part: HeadOrangeExperiment
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    chest:
+      part: ChestOrangeExperiment
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head
+      - right arm lower
+      - left arm lower
+      organs:
+        heart: OrganScavExperimentHeart
+        lungs: OrganHumanLungs
+    groin:
+      part: GroinOrangeExperiment
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganScavExperimentStomach
+        liver: OrganScavExperimentLiver
+        kidneys: OrganHumanKidneys
+        butt: Butt
+    right arm:
+      part: RightArmOrangeExperiment
+      connections:
+      - right hand
+    right hand:
+      part: RightHandOrangeExperiment
+    left arm:
+      part: LeftArmOrangeExperiment
+      connections:
+      - left hand
+    left hand:
+      part: LeftHandOrangeExperiment
+    right leg:
+      part: RightLegOrangeExperiment
+      connections:
+      - right foot
+    right foot:
+      part: RightFootOrangeExperiment
+    left leg:
+      part: LeftLegOrangeExperiment
+      connections:
+      - left foot
+    left foot:
+      part: LeftFootOrangeExperiment
+    right arm lower:
+      part: LowRightArmOrangeExperiment
+      connections:
+      - right hand lower
+    right hand lower:
+      part: LowRightHandOrangeExperiment
+    left arm lower:
+      part: LowLeftArmOrangeExperiment
+      connections:
+      - left hand lower
+    left hand lower:
+      part: LowLeftHandOrangeExperiment
+
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BasePart ]
+  id: PartOrangeExperiment
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+  - type: BodyPart
+    species: OrangeExperiment
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#FFCC00"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseChest ]
+  id: ChestOrangeExperiment
+  components:
+  - type: Sprite
+    state: chest_m
+  - type: Icon
+    state: chest_m
+  - type: BodyPart
+    children:
+      groin:
+        id: groin
+        type: Groin
+      right arm:
+        id: right arm
+        type: Arm
+      left arm:
+        id: left arm
+        type: Arm
+      head:
+        id: head
+        type: Head
+      right arm lower:
+        id: right arm lower
+        type: Arm
+      left arm lower:
+        id: left arm lower
+        type: Arm
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseGroin ]
+  id: GroinOrangeExperiment
+  components:
+  - type: Sprite
+    state: groin_m
+  - type: Icon
+    state: groin_m
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseHead ]
+  id: HeadOrangeExperiment
+  components:
+  - type: Sprite
+    state: head_m
+  - type: Icon
+    state: head_m
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftArm ]
+  id: LeftArmOrangeExperiment
+  components:
+  - type: Sprite
+    state: l_arm
+  - type: Icon
+    state: l_arm
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightArm ]
+  id: RightArmOrangeExperiment
+  components:
+  - type: Sprite
+    state: r_arm
+  - type: Icon
+    state: r_arm
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftHand ]
+  id: LeftHandOrangeExperiment
+  components:
+  - type: Sprite
+    state: l_hand
+  - type: Icon
+    state: l_hand
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightHand ]
+  id: RightHandOrangeExperiment
+  components:
+  - type: Sprite
+    state: r_hand
+  - type: Icon
+    state: r_hand
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftLeg ]
+  id: LeftLegOrangeExperiment
+  components:
+  - type: Sprite
+    state: l_leg
+  - type: Icon
+    state: l_leg
+  - type: MovementBodyPart
+    walkSpeed: 2.3
+    sprintSpeed: 4.05
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightLeg ]
+  id: RightLegOrangeExperiment
+  components:
+  - type: Sprite
+    state: r_leg
+  - type: Icon
+    state: r_leg
+  - type: MovementBodyPart
+    walkSpeed: 2.3
+    sprintSpeed: 4.05
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftFoot ]
+  id: LeftFootOrangeExperiment
+  components:
+  - type: Sprite
+    state: l_foot
+  - type: Icon
+    state: l_foot
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightFoot ]
+  id: RightFootOrangeExperiment
+  components:
+  - type: Sprite
+    state: r_foot
+  - type: Icon
+    state: r_foot
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftArm ]
+  id: LowLeftArmOrangeExperiment
+  components:
+  - type: Sprite
+    state: low_l_arm
+  - type: Icon
+    state: low_l_arm
+  - type: BodyPart
+    children:
+      left hand lower:
+        id: left hand lower
+        type: Hand
+  - type: BodyPartAppearance
+    visLayers: LowLArm
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightArm ]
+  id: LowRightArmOrangeExperiment
+  components:
+  - type: Sprite
+    state: low_r_arm
+  - type: Icon
+    state: low_r_arm
+  - type: BodyPart
+    children:
+      right hand lower:
+        id: right hand lower
+        type: Hand
+  - type: BodyPartAppearance
+    visLayers: LowRArm
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseLeftHand ]
+  id: LowLeftHandOrangeExperiment
+  components:
+  - type: Sprite
+    state: low_l_hand
+  - type: Icon
+    state: low_l_hand
+  - type: BodyPartAppearance
+    visLayers: LowLHand
+
+- type: entity
+  parent: [ PartOrangeExperiment, BaseRightHand ]
+  id: LowRightHandOrangeExperiment
+  components:
+  - type: Sprite
+    state: low_r_hand
+  - type: Icon
+    state: low_r_hand
+  - type: BodyPartAppearance
+    visLayers: LowRHand
+
+# endregion Body

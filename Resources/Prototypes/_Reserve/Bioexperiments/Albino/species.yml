@@ -1,0 +1,620 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Albino experiment species
+#
+# A pale, frailer kind of the Experiment.
+
+# region Species
+
+- type: species
+  id: AlbinoExperiment
+  name: species-name-albino-experiment
+  roundStart: false
+  prototype: MobAlbinoExperiment
+  sprites: MobAlbinoExperimentSprites
+  markingLimits: MobAlbinoExperimentMarkingLimits
+  dollPrototype: MobAlbinoExperimentDummy
+  maleFirstNames: NamesScavExperiment
+  femaleFirstNames: NamesScavExperiment
+  naming: First
+  skinColoration: TintedHues
+  defaultSkinTone: "#FDD023"
+  minAge: 10
+  youngAge: 15
+  oldAge: 25
+  maxAge: 40
+  minHeight: 0.875
+  maxHeight: 0.875
+  defaultHeight: 0.875
+  minWidth: 0.875
+  maxWidth: 0.875
+  defaultWidth: 0.875
+
+# endregion Species
+
+# region Sprites
+
+- type: speciesBaseSprites
+  id: MobAlbinoExperimentSprites
+  sprites:
+    Special: MobHumanoidAnyMarking
+    Head: MobAlbinoExperimentHead
+    Face: MobHumanoidAnyMarking
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
+    UndergarmentBottom: MobHumanoidAnyMarking
+    UndergarmentTop: MobHumanoidAnyMarking
+    Chest: MobAlbinoExperimentChest
+    Groin: MobAlbinoExperimentGroin
+    Eyes: MobHumanoidAnyMarking
+    HeadTop: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    LArm: MobAlbinoExperimentLArm
+    RArm: MobAlbinoExperimentRArm
+    LHand: MobAlbinoExperimentLHand
+    RHand: MobAlbinoExperimentRHand
+    LLeg: MobAlbinoExperimentLLeg
+    RLeg: MobAlbinoExperimentRLeg
+    LFoot: MobAlbinoExperimentLFoot
+    RFoot: MobAlbinoExperimentRFoot
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentHead
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentHeadMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentHeadFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentChest
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentChestMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentChestFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: chest_f
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentGroin
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentGroinMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentGroinFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: groin_f
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentLArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentRArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentLHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentRHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentLLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentRLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentLFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobAlbinoExperimentRFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: r_foot
+
+# endregion Sprites
+
+# region Markings
+
+- type: markingPoints
+  id: MobAlbinoExperimentMarkingLimits
+  onlyWhitelisted: true
+  points:
+    Special:
+      points: 1
+      required: false
+    Hair:
+      points: 1
+      required: false
+    FacialHair:
+      points: 1
+      required: false
+    Snout:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: false
+      defaultMarkings: [ AlbinoExperimentTailBase ]
+    HeadTop:
+      points: 8
+      required: false
+      defaultMarkings: [ AlbinoExperimentEyesBase ]
+    HeadSide:
+      points: 8
+      required: false
+      defaultMarkings: [ AlbinoExperimentEarsBase ]
+    Chest:
+      points: 10
+      required: false
+    UndergarmentBottom:
+      points: 1
+      required: false
+    UndergarmentTop:
+      points: 1
+      required: false
+    RightLeg:
+      points: 2
+      required: false
+    LeftLeg:
+      points: 2
+      required: false
+    RightFoot:
+      points: 2
+      required: false
+    LeftFoot:
+      points: 2
+      required: false
+    RightArm:
+      points: 2
+      required: false
+    LeftArm:
+      points: 2
+      required: false
+    RightHand:
+      points: 3
+      required: false
+    LeftHand:
+      points: 3
+      required: false
+
+- type: marking
+  id: AlbinoExperimentEarsBase
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/albino_experiment_parts.rsi
+    state: ears_albino_experiment_primary
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/albino_experiment_parts.rsi
+    state: ears_albino_experiment_secondary
+
+- type: marking
+  id: AlbinoExperimentTailBase
+  bodyPart: Tail
+  markingCategory: Tail
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/albino_experiment_parts.rsi
+    state: tail_albino_experiment_base
+
+- type: marking
+  id: AlbinoExperimentEyesBase
+  bodyPart: Eyes
+  markingCategory: HeadTop
+  speciesRestriction: [ AlbinoExperiment ]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+    layers:
+      eyes_base:
+        type:
+          !type:SimpleColoring
+            color: "#FFFFFF"
+      eyes_eyelids:
+        type:
+          !type:SkinColoring
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: eyes_base
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: eyes_pupil
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: eyes_eyelids
+
+- type: marking
+  id: AlbinoExperimentTailSmall
+  bodyPart: Tail
+  markingCategory: Tail
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/tails.rsi
+    state: small_tail
+
+- type: marking
+  id: AlbinoExperimentEarScarRight
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: albino_experiment_primaryears_scar_right
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/albino_experiment_parts.rsi
+    state: ears_albino_experiment_secondary
+
+- type: marking
+  id: AlbinoExperimentEarScarLeft
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: albino_experiment_primaryears_scar_left
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/albino_experiment_parts.rsi
+    state: ears_albino_experiment_secondary
+
+- type: marking
+  id: AlbinoExperimentScarChestDiagonal
+  bodyPart: Chest
+  markingCategory: Chest
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: scar_chest_diagonal
+
+- type: marking
+  id: AlbinoExperimentScarChestVertical
+  bodyPart: Chest
+  markingCategory: Chest
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: scar_chest_vertical
+
+- type: marking
+  id: AlbinoExperimentScarLeftEye
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: scar_lefteye
+
+- type: marking
+  id: AlbinoExperimentScarRightEye
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/scars.rsi
+    state: scar_righteye
+
+- type: marking
+  id: GauzeLeftEyeAlbinoExperiment
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_lefteye
+
+- type: marking
+  id: GauzeRightEyeAlbinoExperiment
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_righteye
+
+- type: marking
+  id: GauzeShoulderAlbinoExperiment
+  bodyPart: Chest
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_shoulder
+
+- type: marking
+  id: GauzeLeftArmAlbinoExperiment
+  bodyPart: LArm
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_leftarm
+
+- type: marking
+  id: GauzeRightArmAlbinoExperiment
+  bodyPart: RArm
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ AlbinoExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_rightarm
+
+# endregion Markings
+
+# region Mobs
+
+- type: entity
+  save: false
+  parent: MobScavExperiment
+  id: MobAlbinoExperiment
+  components:
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: full
+  - type: HumanoidAppearance
+    species: AlbinoExperiment
+  - type: Body
+    prototype: AlbinoExperiment
+  - type: TemperatureSpeed
+    thresholds:
+      273: 0.85
+      260: 0.75
+      240: 0.65
+  # Glowing eyes
+  - type: PointLight
+    energy: 0.4
+    color: "#ff9927"
+
+- type: entity
+  parent: MobScavExperimentDummy
+  id: MobAlbinoExperimentDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HumanoidAppearance
+    species: AlbinoExperiment
+
+# endregion Mobs
+
+# region Body
+
+- type: body
+  id: AlbinoExperiment
+  name: albino
+  root: chest
+  slots:
+    head:
+      part: HeadAlbinoExperiment
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    chest:
+      part: ChestAlbinoExperiment
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head
+      organs:
+        heart: OrganScavExperimentHeart
+        lungs: OrganHumanLungs
+    groin:
+      part: GroinAlbinoExperiment
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganScavExperimentStomach
+        liver: OrganScavExperimentLiver
+        kidneys: OrganHumanKidneys
+        butt: Butt
+    right arm:
+      part: RightArmAlbinoExperiment
+      connections:
+      - right hand
+    right hand:
+      part: RightHandAlbinoExperiment
+    left arm:
+      part: LeftArmAlbinoExperiment
+      connections:
+      - left hand
+    left hand:
+      part: LeftHandAlbinoExperiment
+    right leg:
+      part: RightLegAlbinoExperiment
+      connections:
+      - right foot
+    right foot:
+      part: RightFootAlbinoExperiment
+    left leg:
+      part: LeftLegAlbinoExperiment
+      connections:
+      - left foot
+    left foot:
+      part: LeftFootAlbinoExperiment
+
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BasePart ]
+  id: PartAlbinoExperiment
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+  - type: BodyPart
+    species: AlbinoExperiment
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#FFCC00"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseChest ]
+  id: ChestAlbinoExperiment
+  components:
+  - type: Sprite
+    state: chest_m
+  - type: Icon
+    state: chest_m
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseGroin ]
+  id: GroinAlbinoExperiment
+  components:
+  - type: Sprite
+    state: groin_m
+  - type: Icon
+    state: groin_m
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseHead ]
+  id: HeadAlbinoExperiment
+  components:
+  - type: Sprite
+    state: head_m
+  - type: Icon
+    state: head_m
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseLeftArm ]
+  id: LeftArmAlbinoExperiment
+  components:
+  - type: Sprite
+    state: l_arm
+  - type: Icon
+    state: l_arm
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseRightArm ]
+  id: RightArmAlbinoExperiment
+  components:
+  - type: Sprite
+    state: r_arm
+  - type: Icon
+    state: r_arm
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseLeftHand ]
+  id: LeftHandAlbinoExperiment
+  components:
+  - type: Sprite
+    state: l_hand
+  - type: Icon
+    state: l_hand
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseRightHand ]
+  id: RightHandAlbinoExperiment
+  components:
+  - type: Sprite
+    state: r_hand
+  - type: Icon
+    state: r_hand
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseLeftLeg ]
+  id: LeftLegAlbinoExperiment
+  components:
+  - type: Sprite
+    state: l_leg
+  - type: Icon
+    state: l_leg
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseRightLeg ]
+  id: RightLegAlbinoExperiment
+  components:
+  - type: Sprite
+    state: r_leg
+  - type: Icon
+    state: r_leg
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseLeftFoot ]
+  id: LeftFootAlbinoExperiment
+  components:
+  - type: Sprite
+    state: l_foot
+  - type: Icon
+    state: l_foot
+
+- type: entity
+  parent: [ PartAlbinoExperiment, BaseRightFoot ]
+  id: RightFootAlbinoExperiment
+  components:
+  - type: Sprite
+    state: r_foot
+  - type: Icon
+    state: r_foot
+
+# endregion Body

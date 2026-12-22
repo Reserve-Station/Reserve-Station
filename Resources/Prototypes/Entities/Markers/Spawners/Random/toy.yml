@@ -28,7 +28,14 @@
     - id: PlushieNuke
     - id: PlushieSlime
     - id: PlushieSnake
-    - id: PlushieExperiment
+    # Reserve edit start: Scav experiment
+    # - id: PlushieExperiment
+    - !type:GroupSelector
+      children:
+      - id: PlushieExperiment
+      - id: PlushieAlbinoExperiment
+      - id: PlushieOrangeExperiment
+    # Reserve edit end: Scav experiment
     - id: PlushieVox
     - id: PlushieRouny
     - id: PlushieAtmosian

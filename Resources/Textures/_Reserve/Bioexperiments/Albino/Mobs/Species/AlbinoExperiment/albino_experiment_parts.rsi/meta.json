@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made by inksansik(Discord) for Space Prototype",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "ears_albino_experiment_primary",
+            "directions": 4
+        },
+        {
+            "name": "ears_albino_experiment_secondary",
+            "directions": 4
+        },
+        {
+            "name": "tail_albino_experiment_base",
+            "directions": 4
+        }
+    ]
+}

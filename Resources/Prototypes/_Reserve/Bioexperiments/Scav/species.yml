@@ -1,0 +1,1026 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Scav experiment species
+#
+# The Experiment from Casualties: Unknown.
+
+# region Species
+
+- type: species
+  id: ScavExperiment
+  name: species-name-scav-experiment
+  roundStart: false
+  prototype: MobScavExperiment
+  sprites: MobScavExperimentSprites
+  markingLimits: MobScavExperimentMarkingLimits
+  dollPrototype: MobScavExperimentDummy
+  maleFirstNames: NamesScavExperiment
+  femaleFirstNames: NamesScavExperiment
+  naming: First
+  skinColoration: TintedHues
+  defaultSkinTone: "#FDD023"
+  minAge: 10
+  youngAge: 15
+  oldAge: 25
+  maxAge: 40
+  minHeight: 0.875
+  maxHeight: 0.875
+  defaultHeight: 0.875
+  minWidth: 0.875
+  maxWidth: 0.875
+  defaultWidth: 0.875
+
+- type: localizedDataset
+  id: NamesScavExperiment
+  values:
+    prefix: names-scav-experiment-dataset-
+    count: 25
+
+- type: damageModifierSet
+  id: ScavExperiment
+  coefficients:
+    Blunt: 0.8
+    Slash: 0.9
+    Piercing: 0.9
+    Heat: 0.9
+    Cold: 0.8
+    Poison: 0.9
+    Radiation: 0.6
+    Bloodloss: 1.3
+
+# endregion Species
+
+# region Sprites
+
+- type: speciesBaseSprites
+  id: MobScavExperimentSprites
+  sprites:
+    Special: MobHumanoidAnyMarking
+    Head: MobScavExperimentHead
+    Face: MobHumanoidAnyMarking
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
+    UndergarmentBottom: MobHumanoidAnyMarking
+    UndergarmentTop: MobHumanoidAnyMarking
+    Chest: MobScavExperimentChest
+    Groin: MobScavExperimentGroin
+    Eyes: MobHumanoidAnyMarking
+    HeadTop: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    LArm: MobScavExperimentLArm
+    RArm: MobScavExperimentRArm
+    LHand: MobScavExperimentLHand
+    RHand: MobScavExperimentRHand
+    LLeg: MobScavExperimentLLeg
+    RLeg: MobScavExperimentRLeg
+    LFoot: MobScavExperimentLFoot
+    RFoot: MobScavExperimentRFoot
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentHead
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentHeadMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: head_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentHeadFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: head_f
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentChest
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentChestMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: chest_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentChestFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: chest_f
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentGroin
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentGroinMale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: groin_m
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentGroinFemale
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: groin_f
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentLArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: l_arm
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentRArm
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: r_arm
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentLHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: l_hand
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentRHand
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: r_hand
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentLLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: l_leg
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentRLeg
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: r_leg
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentLFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: l_foot
+
+- type: humanoidBaseSprite
+  id: MobScavExperimentRFoot
+  baseSprite:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: r_foot
+
+# endregion Sprites
+
+# region Markings
+
+- type: markingPoints
+  id: MobScavExperimentMarkingLimits
+  onlyWhitelisted: true
+  points:
+    Special:
+      points: 1
+      required: false
+    Hair:
+      points: 1
+      required: false
+    FacialHair:
+      points: 1
+      required: false
+    Snout:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: false
+      defaultMarkings: [ ScavExperimentTailBase ]
+    HeadTop:
+      points: 8
+      required: false
+      defaultMarkings: [ ScavExperimentEyesBase ]
+    HeadSide:
+      points: 8
+      required: false
+      defaultMarkings: [ ScavExperimentEarsBase ]
+    Chest:
+      points: 10
+      required: false
+    UndergarmentBottom:
+      points: 1
+      required: false
+    UndergarmentTop:
+      points: 1
+      required: false
+    RightLeg:
+      points: 2
+      required: false
+    LeftLeg:
+      points: 2
+      required: false
+    RightFoot:
+      points: 2
+      required: false
+    LeftFoot:
+      points: 2
+      required: false
+    RightArm:
+      points: 2
+      required: false
+    LeftArm:
+      points: 2
+      required: false
+    RightHand:
+      points: 3
+      required: false
+    LeftHand:
+      points: 3
+      required: false
+
+- type: marking
+  id: ScavExperimentEarsBase
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scav_experiment_parts.rsi
+    state: ears_scav_experiment_primary
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scav_experiment_parts.rsi
+    state: ears_scav_experiment_secondary
+
+- type: marking
+  id: ScavExperimentTailBase
+  bodyPart: Tail
+  markingCategory: Tail
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scav_experiment_parts.rsi
+    state: tail_scav_experiment_base
+
+- type: marking
+  id: ScavExperimentEyesBase
+  bodyPart: Eyes
+  markingCategory: HeadTop
+  speciesRestriction: [ ScavExperiment ]
+  coloring:
+    default:
+      type:
+        !type:EyeColoring
+    layers:
+      eyes_base:
+        type:
+          !type:SimpleColoring
+            color: "#FFFFFF"
+      eyes_eyelids:
+        type:
+          !type:SkinColoring
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: eyes_base
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: eyes_pupil
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: eyes_eyelids
+
+- type: marking
+  id: ScavExperimentTailSmall
+  bodyPart: Tail
+  markingCategory: Tail
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/tails.rsi
+    state: small_tail
+
+- type: marking
+  id: ScavExperimentEarScarRight
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scav_experiment_primaryears_scar_right
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scav_experiment_parts.rsi
+    state: ears_scav_experiment_secondary
+
+- type: marking
+  id: ScavExperimentEarScarLeft
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scav_experiment_primaryears_scar_left
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scav_experiment_parts.rsi
+    state: ears_scav_experiment_secondary
+
+- type: marking
+  id: ScavExperimentScarChestDiagonal
+  bodyPart: Chest
+  markingCategory: Chest
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scar_chest_diagonal
+
+- type: marking
+  id: ScavExperimentScarChestVertical
+  bodyPart: Chest
+  markingCategory: Chest
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scar_chest_vertical
+
+- type: marking
+  id: ScavExperimentScarLeftEye
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scar_lefteye
+
+- type: marking
+  id: ScavExperimentScarRightEye
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/scars.rsi
+    state: scar_righteye
+
+- type: marking
+  id: GauzeLeftEyeScavExperiment
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_lefteye
+
+- type: marking
+  id: GauzeRightEyeScavExperiment
+  bodyPart: HeadTop
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_righteye
+
+- type: marking
+  id: GauzeShoulderScavExperiment
+  bodyPart: Chest
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_shoulder
+
+- type: marking
+  id: GauzeLeftArmScavExperiment
+  bodyPart: LArm
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_leftarm
+
+- type: marking
+  id: GauzeRightArmScavExperiment
+  bodyPart: RArm
+  markingCategory: Overlay
+  forcedColoring: true
+  speciesRestriction: [ ScavExperiment ]
+  sprites:
+  - sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/gauze.rsi
+    state: gauze_rightarm
+
+# endregion Markings
+
+# region Mobs
+
+- type: entity
+  save: false
+  parent: BaseMobSpeciesOrganic
+  id: MobScavExperiment
+  components:
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: full
+  - type: HumanoidAppearance
+    species: ScavExperiment
+    hideLayersOnEquip:
+    - HeadTop
+    - HeadSide
+  - type: Body
+    prototype: ScavExperiment
+    requiredLegs: 2
+  - type: Vocal
+    sounds:
+      Male: MaleVulpkanin
+      Female: FemaleVulpkanin
+      Unsexed: MaleVulpkanin
+  - type: Speech
+    speechSounds: MaleAvali
+    allowedEmotes: [ 'Bark', 'Growl' ]
+  - type: Butcherable
+    butcheringType: Spike
+    spawned:
+    - id: FoodYellowMeat
+      amount: 5
+  # Claws
+  - type: Sharp
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 3
+        Slash: 5
+        Structural: 7
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: YellowBlood
+        Quantity: 300
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: ScavExperiment
+  - type: TemperatureDamage
+    heatDamageThreshold: 335
+    coldDamageThreshold: 240
+    coldDamage:
+      types:
+        Cold: 0.1
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: TemperatureSpeed
+    thresholds:
+      283: 0.85
+      270: 0.75
+      250: 0.65
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 100
+    damage:
+      types:
+        Heat: -0.05
+        Cold: -0.06
+        Shock: -0.03
+      groups:
+        Brute: -0.08
+        Toxin: -0.05
+  - type: Hunger
+    baseDecayRate: 0.035
+    starvationDamage:
+      types:
+        Bloodloss: 0.75
+        Cold: 0.05
+  - type: Thirst
+    baseDecayRate: 0.1
+  # Glowing eyes
+  - type: PointLight
+    radius: 1.4
+    energy: 0.45
+    color: "#ff8227"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.315
+        density: 120
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Inventory
+    speciesId: ScavExperiment
+    displacements: &scav_experiment_displacements
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: jumpsuit
+      back:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: back
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: outerwear
+      gloves:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: hand
+      belt:
+        sizeMaps:
+          32:
+            sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/displacement.rsi
+            state: belt
+
+- type: entity
+  parent: BaseSpeciesDummy
+  id: MobScavExperimentDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HumanoidAppearance
+    species: ScavExperiment
+  - type: Inventory
+    speciesId: ScavExperiment
+    displacements: *scav_experiment_displacements
+
+# endregion Mobs
+
+# region Body
+
+- type: body
+  id: ScavExperiment
+  name: scav experiment
+  root: chest
+  slots:
+    head:
+      part: HeadScavExperiment
+      connections:
+      - chest
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    chest:
+      part: ChestScavExperiment
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head
+      organs:
+        heart: OrganScavExperimentHeart
+        lungs: OrganHumanLungs
+    groin:
+      part: GroinScavExperiment
+      connections:
+      - right leg
+      - left leg
+      organs:
+        stomach: OrganScavExperimentStomach
+        liver: OrganScavExperimentLiver
+        kidneys: OrganHumanKidneys
+        butt: Butt
+    right arm:
+      part: RightArmScavExperiment
+      connections:
+      - right hand
+    right hand:
+      part: RightHandScavExperiment
+    left arm:
+      part: LeftArmScavExperiment
+      connections:
+      - left hand
+    left hand:
+      part: LeftHandScavExperiment
+    right leg:
+      part: RightLegScavExperiment
+      connections:
+      - right foot
+    right foot:
+      part: RightFootScavExperiment
+    left leg:
+      part: LeftLegScavExperiment
+      connections:
+      - left foot
+    left foot:
+      part: LeftFootScavExperiment
+
+- type: entity
+  abstract: true
+  parent: [ BaseItem, BasePart ]
+  id: PartScavExperiment
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+  - type: Icon
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+  - type: BodyPart
+    species: ScavExperiment
+  - type: WoundableVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#FFCC00"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+
+- type: entity
+  parent: [ PartScavExperiment, BaseChest ]
+  id: ChestScavExperiment
+  components:
+  - type: Sprite
+    state: chest_m
+  - type: Icon
+    state: chest_m
+
+- type: entity
+  parent: [ PartScavExperiment, BaseGroin ]
+  id: GroinScavExperiment
+  components:
+  - type: Sprite
+    state: groin_m
+  - type: Icon
+    state: groin_m
+
+- type: entity
+  parent: [ PartScavExperiment, BaseHead ]
+  id: HeadScavExperiment
+  components:
+  - type: Sprite
+    state: head_m
+  - type: Icon
+    state: head_m
+
+- type: entity
+  parent: [ PartScavExperiment, BaseLeftArm ]
+  id: LeftArmScavExperiment
+  components:
+  - type: Sprite
+    state: l_arm
+  - type: Icon
+    state: l_arm
+
+- type: entity
+  parent: [ PartScavExperiment, BaseRightArm ]
+  id: RightArmScavExperiment
+  components:
+  - type: Sprite
+    state: r_arm
+  - type: Icon
+    state: r_arm
+
+- type: entity
+  parent: [ PartScavExperiment, BaseLeftHand ]
+  id: LeftHandScavExperiment
+  components:
+  - type: Sprite
+    state: l_hand
+  - type: Icon
+    state: l_hand
+
+- type: entity
+  parent: [ PartScavExperiment, BaseRightHand ]
+  id: RightHandScavExperiment
+  components:
+  - type: Sprite
+    state: r_hand
+  - type: Icon
+    state: r_hand
+
+- type: entity
+  parent: [ PartScavExperiment, BaseLeftLeg ]
+  id: LeftLegScavExperiment
+  components:
+  - type: Sprite
+    state: l_leg
+  - type: Icon
+    state: l_leg
+
+- type: entity
+  parent: [ PartScavExperiment, BaseRightLeg ]
+  id: RightLegScavExperiment
+  components:
+  - type: Sprite
+    state: r_leg
+  - type: Icon
+    state: r_leg
+
+- type: entity
+  parent: [ PartScavExperiment, BaseLeftFoot ]
+  id: LeftFootScavExperiment
+  components:
+  - type: Sprite
+    state: l_foot
+  - type: Icon
+    state: l_foot
+
+- type: entity
+  parent: [ PartScavExperiment, BaseRightFoot ]
+  id: RightFootScavExperiment
+  components:
+  - type: Sprite
+    state: r_foot
+  - type: Icon
+    state: r_foot
+
+- type: entity
+  parent: OrganAnimalStomach
+  id: OrganScavExperimentStomach
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      stomach:
+        maxVol: 40
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: YellowBlood
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Metabolizer
+    metabolizerTypes: [ Animal, ScavExperiment ]
+
+- type: entity
+  parent: OrganAnimalLiver
+  id: OrganScavExperimentLiver
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: YellowBlood
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Metabolizer
+    metabolizerTypes: [ Animal, ScavExperiment ]
+
+- type: entity
+  parent: OrganAnimalHeart
+  id: OrganScavExperimentHeart
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: YellowBlood
+          Quantity: 5
+  - type: FlavorProfile
+    flavors:
+    - bitter
+  - type: Metabolizer
+    metabolizerTypes: [ Animal, ScavExperiment ]
+
+# endregion Body
+
+# region Blood
+
+- type: metabolizerType
+  id: ScavExperiment
+  name: metabolizer-type-scav-experiment
+
+- type: reagent
+  id: YellowBlood
+  name: reagent-name-yellow-blood
+  group: Biological
+  desc: reagent-desc-yellow-blood
+  flavor: acid
+  color: "#FFCC00"
+  recognizable: true
+  standsout: true
+  physicalDesc: reagent-physical-desc-acidic
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 0.25
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ ScavExperiment ]
+    Food:
+      effects:
+      - !type:AdjustReagent
+        reagent: UncookedAnimalProteins
+        amount: 0.1
+    Poison:
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ ScavExperiment ]
+          inverted: true
+        damage:
+          types:
+            Caustic: 0.5
+            Poison: 1
+  footstepSound:
+    collection: FootstepBlood
+    params:
+      volume: 6
+
+- type: reaction
+  id: YellowBloodBreakdown
+  source: true
+  requiredMixerCategories:
+  - Centrifuge
+  reactants:
+    YellowBlood:
+      amount: 30
+  products:
+    Water: 15.5
+    Phenol: 1
+    Sugar: 2
+    CarbonDioxide: 5.5
+    Protein: 6
+
+# endregion Blood
+
+# region Meat
+
+- type: entity
+  parent: FoodMeat
+  id: FoodYellowMeat
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: Item
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 7
+        - ReagentId: YellowBlood
+          Quantity: 6
+        - ReagentId: Fat
+          Quantity: 6
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - bitter
+    - terrible
+  - type: SliceableFood
+    count: 3
+    slice: FoodYellowMeatCutlet
+  - type: Construction
+    graph: YellowMeatSteak
+    node: start
+    defaultTarget: meat steak
+
+- type: entity
+  parent: FoodMeatCooked
+  id: FoodYellowMeatCooked
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: Item
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: YellowBlood
+          Quantity: 3
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - terrible
+  - type: SliceableFood
+    count: 3
+    slice: FoodYellowMeatCutletCooked
+  - type: Construction
+    graph: YellowMeatSteak
+    node: meat steak
+
+- type: entity
+  parent: FoodMeatCutlet
+  id: FoodYellowMeatCutlet
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: Item
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 2
+        - ReagentId: Fat
+          Quantity: 1
+        - ReagentId: YellowBlood
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - bitter
+    - terrible
+  - type: Construction
+    graph: YellowCutlet
+    node: start
+    defaultTarget: cutlet
+
+- type: entity
+  parent: FoodMeatCutletCooked
+  id: FoodYellowMeatCutletCooked
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: Item
+    sprite: _Reserve/Bioexperiments/Scav/Objects/Consumable/Food/meat.rsi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - terrible
+  - type: Construction
+    graph: YellowCutlet
+    node: cutlet
+
+- type: constructionGraph
+  id: YellowMeatSteak
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: meat steak
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+  - node: meat steak
+    entity: FoodYellowMeatCooked
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+
+- type: constructionGraph
+  id: YellowCutlet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: cutlet
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+  - node: cutlet
+    entity: FoodYellowMeatCutletCooked
+    edges:
+    - to: burnt
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 550
+  - node: burnt
+    entity: FoodBadRecipe
+
+# endregion Meat

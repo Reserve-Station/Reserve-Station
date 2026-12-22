@@ -202,6 +202,10 @@ public sealed class HungerSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
+        // Reserve edit: Scav experiment - the client may not have the body parts of other mobs
+        if (_net.IsClient)
+            return;
+
         if (component.CurrentThreshold <= HungerThreshold.Starving &&
             component.StarvationDamage is { } damage &&
             !_mobState.IsDead(uid))
