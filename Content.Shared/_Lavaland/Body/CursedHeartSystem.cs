@@ -68,8 +68,7 @@ public sealed class CursedHeartSystem : EntitySystem
 
     private void Damage(EntityUid uid)
     {
-        // TODO: WHY BLOODSTREAM IS NOT IN SHARED RAAAAAGH
-        //_bloodstream.TryModifyBloodLevel(uid, -50, spill: false);
+        _bloodstream.TryModifyBloodLevel(uid, -40); // Reserve edit: Cursed Heart blood recovery
         _damage.TryChangeDamage(uid, new DamageSpecifier(_proto.Index<DamageGroupPrototype>(AirlossDamageType), 50), true, false);
         _popup.PopupEntity(Loc.GetString("popup-cursed-heart-damage"), uid, uid, PopupType.MediumCaution);
     }
