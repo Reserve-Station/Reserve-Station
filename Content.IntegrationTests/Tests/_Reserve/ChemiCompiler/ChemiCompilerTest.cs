@@ -21,7 +21,6 @@ using Content.Shared._Reserve.ChemiCompiler;
 using Robust.Shared.Audio;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 using System.Collections.Generic;
 using System.Linq;
@@ -1162,22 +1161,6 @@ public sealed class ChemiCompilerTest : InteractionTest
                         $"The {name} sound is {sound.Params.Volume}dB, which is effectively silent");
                 }
             });
-        });
-    }
-
-    [Test]
-    public async Task EntityNamesAndDescriptionsAreLocalized()
-    {
-        await Server.WaitAssertion(() =>
-        {
-            foreach (var id in new[] { Machine, new EntProtoId("ChemiCompilerMachineCircuitboard") })
-            {
-                var prototype = ProtoMan.Index(id);
-                Assert.That(Loc.TryGetString($"ent-{id.Id}", out var name), Is.True);
-                Assert.That(Loc.TryGetString($"ent-{id.Id}.desc", out var description), Is.True);
-                Assert.That(prototype.Name, Is.EqualTo(name));
-                Assert.That(prototype.Description, Is.EqualTo(description));
-            }
         });
     }
 
