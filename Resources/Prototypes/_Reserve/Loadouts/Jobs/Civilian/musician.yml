@@ -7,7 +7,7 @@
     requirement:
       !type:RoleTimeRequirement
       role: JobMusician
-      time: 108000 # 30 hours
+      time: 30h
   storage:
     back:
     - SuperSynthesizerInstrument
