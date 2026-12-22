@@ -76,7 +76,7 @@ public sealed partial class BodySystem : SharedBodySystem // Shitmed change: mad
         // TODO: Predict this probably.
         base.AddPart(bodyEnt, partEnt, slotId);
 
-        var layer = partEnt.Comp.ToHumanoidLayers();
+        var layer = CompOrNull<BodyPartAppearanceComponent>(partEnt)?.Type ?? partEnt.Comp.ToHumanoidLayers(); // Reserve edit: Scav experiment
         if (layer != null)
         {
             var layers = HumanoidVisualLayersExtension.Sublayers(layer.Value);
@@ -96,7 +96,7 @@ public sealed partial class BodySystem : SharedBodySystem // Shitmed change: mad
         if (!TryComp<HumanoidAppearanceComponent>(bodyEnt, out var humanoid))
             return;
 
-        var layer = partEnt.Comp.ToHumanoidLayers();
+        var layer = CompOrNull<BodyPartAppearanceComponent>(partEnt)?.Type ?? partEnt.Comp.ToHumanoidLayers(); // Reserve edit: Scav experiment
 
         if (layer is null)
             return;

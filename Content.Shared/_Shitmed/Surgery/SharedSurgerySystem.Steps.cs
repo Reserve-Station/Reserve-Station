@@ -267,6 +267,7 @@ public abstract partial class SharedSurgerySystem
         var slotName = removedComp.Symmetry != null
                 ? $"{removedComp.Symmetry?.ToString().ToLower()} {removedComp.Part.ToString().ToLower()}"
                 : removedComp.Part.ToString().ToLower();
+        slotName = GetFreePartSlot(args.Part, slotName) ?? slotName; // Reserve edit: Scav experiment
         _body.TryCreatePartSlot(args.Part, slotName, partComp.PartType, partComp.Symmetry, out var _);
         _body.AttachPart(args.Part, slotName, args.Tool);
         EnsureComp<BodyPartReattachedComponent>(args.Tool);
@@ -293,7 +294,7 @@ public abstract partial class SharedSurgerySystem
         if (!TryComp(args.Surgery, out SurgeryPartRemovedConditionComponent? removedComp))
             return;
 
-        var targetPart = _body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).FirstOrDefault();
+        var targetPart = _body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).OrderByDescending(p => HasComp<BodyPartReattachedComponent>(p.Id)).FirstOrDefault(); // Reserve edit: Scav experiment - pick the reattached one
 
         if (targetPart != default)
         {
@@ -309,7 +310,7 @@ public abstract partial class SharedSurgerySystem
         if (!TryComp(args.Surgery, out SurgeryPartRemovedConditionComponent? removedComp))
             return;
 
-        var targetPart = _body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).FirstOrDefault();
+        var targetPart = _body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).OrderByDescending(p => HasComp<BodyPartReattachedComponent>(p.Id)).FirstOrDefault(); // Reserve edit: Scav experiment - pick the reattached one
 
         if (targetPart != default
             && HasComp<BodyPartReattachedComponent>(targetPart.Id))

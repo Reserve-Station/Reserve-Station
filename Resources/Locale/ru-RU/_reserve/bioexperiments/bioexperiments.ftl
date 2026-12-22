@@ -17,9 +17,9 @@ ent-ScurretCube = кубик слизнекота
 
 ## Наборы для создания приятелей
 
-ent-CrateScienceBuildABuddy = { ent-CrateScienceSecure } с наборами для создания приятелей
-    .desc = Содержит наборы для создания приятелей "SCAV-1", "SCAV-1A" и "SCAV-2". Чтобы открыть, необходим уровень доступа Научный.
-    .suffix = { ent-CrateScienceSecure.suffix }
+ent-CrateScienceBuildABuddy = { ent-CrateScienceSecure } с наборами "Создай друга"
+    .desc = Содержит наборы "Создай друга" для SCAV-1, SCAV-1A и SCAV-2. Чтобы открыть, необходим уровень доступа Научный.
+    .suffix = { ent-CrateScienceSecure.suffix }, Эксперимент, Савианец SCAV
 
 ## Справочник
 
