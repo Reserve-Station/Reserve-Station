@@ -12,7 +12,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Reserve.Guidebook;
 
-public readonly record struct GuidebookIconLayer(Texture Texture, Color Color, Vector2 Scale);
+/// <param name="Size">Size in virtual pixels, with layer and sprite scale applied.</param>
+/// <param name="Offset">Layer offset in virtual pixels, Y pointing down.</param>
+public readonly record struct GuidebookIconLayer(Texture Texture, Color Color, Vector2 Size, Vector2 Offset);
 
 /// <summary>
 /// Caches the first frame of every visible sprite layer of an entity prototype,
@@ -60,8 +62,16 @@ public sealed class GuidebookIconSystem : EntitySystem
                         texture = state.GetFrame(RsiDirection.South, 0);
                 }
 
-                if (texture != null)
-                    layers.Add(new GuidebookIconLayer(texture, layer.Color * sprite.Color, layer.Scale));
+                if (texture == null)
+                    continue;
+
+                // Like SpriteView, keep layer offsets but not the sprite's own offset, which centering removes anyway.
+                var offset = layer is SpriteComponent.Layer spriteLayer ? spriteLayer.Offset : Vector2.Zero;
+                layers.Add(new GuidebookIconLayer(
+                    texture,
+                    layer.Color * sprite.Color,
+                    Vector2.Abs((Vector2) texture.Size * layer.Scale * sprite.Scale),
+                    offset * sprite.Scale * EyeManager.PixelsPerMeter * new Vector2(1, -1)));
             }
         }
 
@@ -77,16 +87,26 @@ public sealed class GuidebookPrototypeIcon : Control
 {
     private readonly IReadOnlyList<GuidebookIconLayer> _layers;
     private readonly Vector2 _size;
+    private readonly Vector2 _center;
 
     public GuidebookPrototypeIcon(EntProtoId id)
     {
         _layers = IoCManager.Resolve<IEntityManager>().System<GuidebookIconSystem>().GetLayers(id);
         Margin = new Thickness(5);
 
+        if (_layers.Count == 0)
+            return;
+
+        var min = new Vector2(float.MaxValue);
+        var max = new Vector2(float.MinValue);
         foreach (var layer in _layers)
         {
-            _size = Vector2.Max(_size, (Vector2) layer.Texture.Size * layer.Scale);
+            min = Vector2.Min(min, layer.Offset - layer.Size / 2);
+            max = Vector2.Max(max, layer.Offset + layer.Size / 2);
         }
+
+        _size = max - min;
+        _center = (min + max) / 2;
     }
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)
@@ -98,8 +118,8 @@ public sealed class GuidebookPrototypeIcon : Control
     {
         foreach (var layer in _layers)
         {
-            var size = (Vector2) layer.Texture.Size * layer.Scale * UIScale;
-            handle.DrawTextureRect(layer.Texture, UIBox2.FromDimensions((PixelSize - size) / 2, size), layer.Color);
+            var topLeft = (Vector2) PixelSize / 2 + (layer.Offset - _center - layer.Size / 2) * UIScale;
+            handle.DrawTextureRect(layer.Texture, UIBox2.FromDimensions(topLeft, layer.Size * UIScale), layer.Color);
         }
     }
 }

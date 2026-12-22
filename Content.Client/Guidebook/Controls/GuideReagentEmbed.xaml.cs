@@ -348,12 +348,14 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
                     text.AppendLine(entitySource.SourceEntProto.Name);
                     foreach (var quantity in entitySource.Solution.Contents)
                         AppendReagentName(text, quantity.Reagent.Prototype);
+                    AppendMixingVerbs(text, entitySource.MixingType);
                     break;
                 case ReagentReactionSourceData reactionSource:
                     AppendReactionText(text, reactionSource.ReactionPrototype);
                     break;
                 case ReagentGasSourceData gasSource:
                     text.AppendLine(Loc.GetString(gasSource.GasPrototype.Name));
+                    AppendMixingVerbs(text, gasSource.MixingType);
                     break;
             }
         }
@@ -390,7 +392,12 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
         foreach (var product in reaction.Products.Keys)
             AppendReagentName(text, product);
 
-        foreach (var category in reaction.MixingCategories ?? DefaultMixingCategories)
+        AppendMixingVerbs(text, reaction.MixingCategories ?? DefaultMixingCategories);
+    }
+
+    private void AppendMixingVerbs(StringBuilder text, IEnumerable<ProtoId<MixingCategoryPrototype>> categories)
+    {
+        foreach (var category in categories)
         {
             if (_prototype.TryIndex(category, out var categoryProto))
                 text.AppendLine(Loc.GetString(categoryProto.VerbText));
