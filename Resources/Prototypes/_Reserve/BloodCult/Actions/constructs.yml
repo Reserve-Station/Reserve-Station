@@ -1,0 +1,236 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseActionBloodCult
+  id: BaseActionBloodCultSpawnEnt
+  components:
+  - type: Action
+    useDelay: 180
+    checkCanInteract: false
+    raiseOnAction: true
+    startDelay: true
+  - type: InstantAction
+    event: !type:EffectInstantActionEvent
+
+# artificer
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionArtificerSummonReviveRune
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: revive
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+      state: revive
+  - type: EffectAction
+    effects:
+    - !type:SpawnCultRune
+      rune: CultRuneRevive
+
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionArtificerSummonCultFloor
+  components:
+  - type: Sprite
+    layers:
+    - state: create_cult_floor
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: create_cult_floor
+    useDelay: 5
+    startDelay: false
+  - type: EffectAction
+    effects:
+    - !type:SpawnTile
+      tile: CultFloor
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionArtificerSummonCultWall
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/cult.rsi
+    layers:
+    - state: full
+  - type: Action
+    icon:
+      sprite: Structures/Walls/cult.rsi
+      state: full
+    useDelay: 30
+    raiseOnUser: true
+    checkCanInteract: false
+  - type: InstantAction
+    event: !type:InstantSpawnSpellEvent
+      prototype: WallCult
+      preventCollideWithCaster: false
+      posData: !type:TargetInFrontSingle
+
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionArtificerGreaterConjuration
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/actionsTG.rsi
+    layers:
+    - state: artificer
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actionsTG.rsi
+      state: artificer
+  - type: EffectAction
+    effects:
+    - !type:SpawnEntity
+      entity: ConstructShell
+
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionArtificerSummonSoulstone
+  components:
+  - type: Sprite
+    layers:
+    - state: create_soul_stone
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: create_soul_stone
+  - type: EffectAction
+    effects:
+    - !type:SpawnBloodCultShard
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionArtificerLesserMagicMissile
+  components:
+  - type: Sprite
+    layers:
+    - state: blood_barrage
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: blood_barrage
+    useDelay: 15
+    checkCanInteract: false
+    raiseOnUser: true
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_Goobstation/Wizard/magic_missile.ogg
+  - type: TargetAction
+    range: 60
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileMagicMissile
+      projectileSpeed: 6
+
+# wraith
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionWraithJaunt
+  components:
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: phase_shift
+    useDelay: 41 # 35 cooldown + 6 while active
+    checkCanInteract: false
+    itemIconStyle: NoItem
+  - type: Sprite
+    layers:
+    - state: phase_shift
+  - type: InstantAction
+    event: !type:PolymorphSpellEvent
+      protoId: WraithJaunt
+      makeWizard: false
+
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionWraithSummonTeleportRune
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: teleport
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+      state: teleport
+  - type: EffectAction
+    effects:
+    - !type:SpawnCultRune
+      rune: CultRuneTeleport
+
+# juggernaut
+
+- type: entity
+  parent: BaseActionBloodCultSpawnEnt
+  id: ActionJuggernautSummonBarrierRune
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+    layers:
+    - state: barrier
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+      state: barrier
+  - type: EffectAction
+    effects:
+    - !type:SpawnCultRune
+      rune: CultRuneBarrier
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionJuggernautShield
+  components:
+  - type: Sprite
+    layers:
+    - state: summon_force_wall
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: summon_force_wall
+    useDelay: 40
+    raiseOnUser: true
+    checkCanInteract: false
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Magic/forcewall.ogg
+  - type: InstantAction
+    event: !type:InstantSpawnSpellEvent
+      prototype: WallForceCult
+      preventCollideWithCaster: false
+      posData: !type:TargetInFront
+
+- type: entity
+  parent: BaseActionBloodCult
+  id: ActionJuggernautGauntletEcho
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/actionsTG.rsi
+    layers:
+    - state: cult_fist
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actionsTG.rsi
+      state: cult_fist
+    useDelay: 35
+    checkCanInteract: false
+    raiseOnUser: true
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_Goobstation/Wizard/magic_missile.ogg
+  - type: TargetAction
+    range: 60
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+  - type: WorldTargetAction
+    event: !type:ProjectileSpellEvent
+      prototype: ProjectileGauntletEcho
+      projectileSpeed: 6
+
+# harvester

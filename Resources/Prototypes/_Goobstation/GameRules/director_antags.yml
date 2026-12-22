@@ -11,6 +11,7 @@
     Revolutionary: 4
     Zombie: 4
     CosmicCult: 3
+    BloodCult: 3 # Reserve edit: Blood Cult
     Shadowling: 5
     BlobGameMode: 10
     Wizard: 8
@@ -104,6 +105,10 @@
     weight: 3
   - id: CosmicCult
     weight: 3
+  # Reserve edit start: Blood Cult
+  - id: BloodCult
+    weight: 3
+  # Reserve edit end: Blood Cult
   - id: Shadowling
     weight: 1
     max: 1

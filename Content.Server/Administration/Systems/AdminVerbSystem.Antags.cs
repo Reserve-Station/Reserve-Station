@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._Reserve.BloodCult; // Reserve edit: Blood Cult
+using Content.Goobstation.Shared._Reserve.BloodCult.Gamerule; // Reserve edit: Blood Cult
 using Content.Goobstation.Shared.Pirates.Roles; // Reserve edit: Fix antag verbs
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
 using Content.Server._Harmony.GameTicking.Rules.Components; // Harmony
 using Content.Server._Reserve.GameTicking.Rules.Components;  // Reserve edit: Vampires
 using Content.Server.Antag;
+using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Zombies;
@@ -64,6 +67,38 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultDarkLordRule = "DarkLordMidround";
     private static readonly EntProtoId DefaultChosenOneRule = "ChosenOneMidround";
     // Reserve edit end: Fix antag verbs
+
+    // Reserve edit start: Blood Cult
+    private void ForceBloodCultist(ICommonSession player)
+    {
+        if (player.AttachedEntity is not { } target || HasComp<BloodCultMemberComponent>(target))
+            return;
+
+        var station = _stations.GetOwningStation(target);
+        var query = EntityQueryEnumerator<BloodCultRuleComponent, AntagSelectionComponent>();
+        while (query.MoveNext(out var uid, out var cult, out var selection))
+        {
+            if (!_gameTicker.IsGameRuleActive(uid) || cult.Station != station)
+                continue;
+
+            _antag.MakeAntag((uid, selection), player, selection.Definitions[cult.LeaderSelected ? 1 : 0]);
+            return;
+        }
+
+        if (station == null)
+            return;
+
+        var rule = _gameTicker.AddGameRule("BloodCultMidround");
+        var antag = Comp<AntagSelectionComponent>(rule);
+        antag.AssignmentComplete = true;
+        // Select the target station before Started picks ritual areas and a sacrifice.
+        Comp<BloodCultRuleComponent>(rule).Station = station.Value;
+        if (!_gameTicker.StartGameRule(rule))
+            return;
+
+        _antag.MakeAntag((rule, antag), player, antag.Definitions[0]);
+    }
+    // Reserve edit end: Blood Cult
 
     // All antag verbs have names so invokeverb works.
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
@@ -308,6 +343,27 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(cosmiccult);
         // End DeltaV Additions
+
+        // Reserve edit start: Blood Cult
+        if (!HasComp<BloodCultMemberComponent>(args.Target))
+        {
+            var bloodCultName = Loc.GetString("admin-verb-text-make-bloodcultist");
+            args.Verbs.Add(new Verb
+            {
+                Text = "063. " + bloodCultName,
+                Category = VerbCategory.Antag,
+                Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/BloodCult/cult_verb.rsi"), "cult_member"),
+                Act = () =>
+                {
+                    if (!HasComp<BloodCultMemberComponent>(args.Target))
+                        ForceBloodCultist(targetPlayer);
+                },
+                Impact = LogImpact.High,
+                Message = Loc.GetString("admin-verb-make-bloodcultist"),
+            });
+        }
+        // Reserve edit end: Blood Cult
+
         // Harmony start
         var conspiratorName = Loc.GetString("admin-verb-text-make-conspirator");
         Verb conspirator = new()

@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using System.Numerics;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
+using Robust.Shared.Serialization;
+using Content.Shared.Damage;
+
+namespace Content.Goobstation.Shared._Reserve.BloodCult.Runes.Offering;
+
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CultRuneOfferingComponent : Component
+{
+    /// <summary>
+    ///     The lookup range for offering targets
+    /// </summary>
+    [DataField]
+    public float OfferingRange = 0.5f;
+
+    /// <summary>
+    ///     The amount of cultists require to convert a living target.
+    /// </summary>
+    [DataField]
+    public int ConvertInvokersAmount = 2;
+
+    /// <summary>
+    ///     The amount of cultists required to sacrifice a living target.
+    /// </summary>
+    [DataField]
+    public int AliveSacrificeInvokersAmount = 3;
+
+    /// <summary>
+    /// Damage done to the target after converting them.
+    /// Values must be negative to heal.
+    /// </summary>
+    [DataField]
+    public DamageSpecifier ConvertHealing = new()
+    {
+        DamageDict = new()
+        {
+            ["Blunt"] = -40,
+            ["Slash"] = -40,
+            ["Piercing"] = -40,
+            ["Heat"] = -40,
+            ["Cold"] = -40,
+            ["Shock"] = -40,
+            ["Caustic"] = -40
+        }
+    };
+}

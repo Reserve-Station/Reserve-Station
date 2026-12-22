@@ -1,0 +1,38 @@
+<Document>
+  # Заклинания культа крови
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultBloodRites"/>
+  </Box>
+  Создаёт в руке источник кровавой магии. Для заклинаний нужна кровь, которую можно получить из живых существ или луж. Позволяет лечить культистов, конструктов и самого себя; самолечение менее эффективно.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultTwistedConstruction"/>
+  </Box>
+  Преобразует некоторые предметы и постройки в культовые аналоги, в том числе пласталь в [color=#dc143c]рунический металл[/color]. Также позволяет превращать киборгов в конструктов.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultShadowShackles"/>
+  </Box>
+  Сковывает и лишает голоса уже оглушённую цель. Теневые оковы исчезают при снятии.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultStun"/>
+  </Box>
+  Сбивает цель с ног, лишает голоса и оставляет метку. Удары культовым оружием по отмеченной цели вызывают оглушение. Киборгов оглушает напрямую.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultTeleport"/>
+  </Box>
+  Перемещает вас или другого культиста к выбранной руне телепортации своего культа после завершения подготовки.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultEmp"/>
+  </Box>
+  Создаёт электромагнитный импульс, выводящий из строя электронное оборудование.
+
+  <Box>
+    <GuideEntityEmbed Entity="ActionBloodCultSummonRitualDagger"/>
+  </Box>
+  Призывает новый ритуальный кинжал взамен потерянного.
+</Document>

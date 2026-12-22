@@ -105,7 +105,7 @@ namespace Content.Client.Verbs.UI
             if (_playerManager.LocalEntity is not {Valid: true} user)
                 return;
 
-            if (!force && _combatMode.IsInCombatMode(user))
+            if (!force && (_combatMode.IsInCombatMode(user) || _verbSystem.CultBlocksContextMenu(user, target))) // Reserve edit: Blood Cult
                 return;
 
             Close();

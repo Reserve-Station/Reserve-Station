@@ -376,6 +376,60 @@
 
 # endregion
 
+# region Blood Cult
+
+# A chapel donations stamp, tinted red.
+- type: entity
+  parent: BaseAntagTrinketStamp
+  id: RubberStampBloodCultist
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-blood-cultist
+    stampedColor: "#7a0010"
+  - type: Sprite
+    state: stamp-chaplain
+    color: "#d08080"
+
+- type: loadout
+  id: RubberStampBloodCultist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 40h
+  storage:
+    back:
+    - RubberStampBloodCultist
+  groupBy: "stamps"
+
+- type: entity
+  parent: BaseAntagSignetRing
+  id: RingSignetBloodCultist
+  components:
+  - type: Sprite
+    layers:
+      - state: ring
+        color: "#3a3a3a"
+      - state: gem
+        color: "#8a0a1a"
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-blood-cultist
+    stampedColor: "#7a0010"
+
+- type: loadout
+  id: RingSignetBloodCultist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:OverallPlaytimeRequirement
+      time: 70h
+  storage:
+    back:
+    - RingSignetBloodCultist
+  groupBy: "stamps"
+
+# endregion
+
 # region Evil stamp box
 
 - type: entityTable
@@ -388,6 +442,7 @@
     - id: RubberStampThief
     - id: RubberStampDevil
     - id: RubberStampWizard
+    - id: RubberStampBloodCultist
 
 - type: entityTable
   id: RandomAntagSignetRingTable
@@ -400,6 +455,7 @@
     - id: RingSignetThief
     - id: RingSignetDevil
     - id: RingSignetWizard
+    - id: RingSignetBloodCultist
 
 # Holds 4 at most: the box has 4 cells, stamps and rings take 1 each.
 - type: entity

@@ -8,6 +8,7 @@ ent-MailAlternativeDimensionSpam = Отправьте подкрепление!
     .desc = Официальное уведомление из... альтернативной временной линии?
 ent-MailNarsieCultSpam = Дети Нар'Си
     .desc = Местный культ ищет новобранцев.
+    .suffix = Культ крови
 ent-MailRageCageSpam = Хочешь сразиться?!
     .desc = Реклама местного бойцовского клуба.
 ent-MailVoyageAdvertisementSpam = Присоединяйтесь к нам на первом рейсе!

@@ -1,0 +1,20 @@
+cult-examine-offering = Offers a noncultist above it to Nar'Sie, either converting them or sacrificing them.
+cult-examine-empower = Allows cultists to prepare greater amounts of blood magic at far less of a cost.
+cult-examine-teleport = Warps everything above it to another chosen teleport rune.
+cult-examine-revive = Requires a dead, mindless, or inactive cultist placed upon the rune.
+    For each three bodies sacrificed to the dark patron, one body will be mended and their mind awoken.
+cult-examine-barrier = Makes a temporary invisible wall to block passage. Single use.
+cult-examine-summoning = Summons a single cultist to the rune. Requires { $invokers } invokers.
+cult-examine-blood-boil = Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires { $invokers } invokers.
+cult-examine-apocalypse = A harbinger of the end times. Grows in strength with the cult's desperation - but at the risk of... side effects.
+cult-examine-dimensional-rending = Tears apart dimensional barriers, calling forth the Geometer. Requires { $invokers } invokers.
+cult-examine-barrier-object = Can be dispelled by using a ritual dagger.
+cult-dispel-barrier = You tap the barrier with your dagger and it vanishes.
+cult-deconvert-taunt-blood = Your blood is your bond - you are nothing without it
+cult-deconvert-taunt-place = Do not forget your place
+cult-deconvert-taunt-failure = All that power, and you still fail?
+cult-deconvert-taunt-poison = If you cannot scour this poison, I shall scour your meager life!
+cult-stun-mark-applied = Stun mark applied! Stab them with a dagger, sword or blood spear to stun them fully!
+cult-target-sacrificed-announcement = Nar'Sie's target has been sacrificed! Summon her to your realm and elevate your cult to godhood!
+cult-target-assigned-announcement = Nar'Sie demands the sacrifice of { $name }!
+cult-ritual-area-fallback = Emergency site (any suitable floor on the station; one use)

@@ -219,6 +219,11 @@ public sealed partial class MeleeWeaponComponent : Component
     [DataField, AutoNetworkedField]
     public bool CanWideSwing = true;
 
+    // Reserve edit start: Blood Cult - touch spells bypass physical parries.
+    [DataField]
+    public bool CanBeParried = true;
+    // Reserve edit end: Blood Cult
+
     // Goobstation
     [DataField, AutoNetworkedField]
     public float HeavyAttackWoundMultiplier = 0.5f;

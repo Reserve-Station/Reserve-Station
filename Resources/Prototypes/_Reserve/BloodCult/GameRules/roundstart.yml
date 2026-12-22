@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseBloodCultRule
+  components:
+  - type: GameRule
+    minPlayers: 25
+  - type: BloodCultRule
+    # TODO: base it off map areas with a habitable blacklist for maints and stuff
+    areaPool:
+    - DefaultStationBeaconAICore
+    - DefaultStationBeaconBar
+    - DefaultStationBeaconBotany
+    - DefaultStationBeaconBridge
+    - DefaultStationBeaconBrig
+    - DefaultStationBeaconCargoBay
+    - DefaultStationBeaconChemistry
+    - DefaultStationBeaconEngineering
+    - DefaultStationBeaconKitchen
+    - DefaultStationBeaconMedical
+    - DefaultStationBeaconPermaBrig
+    - DefaultStationBeaconSecurity
+    - DefaultStationBeaconScience
+  - type: AntagObjectives
+    objectives:
+    - KillTargetCultObjective
+    - SummonNarSieCultObjective
+  - type: AntagSelection
+    definitions:
+    - prefRoles: [ BloodCultist ]
+      min: 1
+      max: 1
+      playerRatio: 15
+      jobBlacklist: [ Chaplain, Mime ]
+      blacklist:
+        components: [ AntagImmune, BibleUser, CommandStaff ]
+      startingGear: BloodCultistGear
+      roleLoadout:
+      - AntagBloodCultist
+      mindRoles: [ MindRoleBloodCultLeader ]
+      briefing:
+        text: blood-cult-role-greeting
+        color: Red
+        sound: "/Audio/_Goobstation/Ambience/Antag/bloodcult_gain.ogg"
+    - prefRoles: [ BloodCultist ]
+      min: 1
+      max: 3
+      playerRatio: 15
+      jobBlacklist: [ Chaplain, Mime ]
+      blacklist:
+        components: [ AntagImmune, BibleUser, CommandStaff ]
+      startingGear: BloodCultistGear
+      roleLoadout:
+      - AntagBloodCultist
+      mindRoles: [ MindRoleBloodCultist ]
+      briefing:
+        text: blood-cult-role-greeting
+        color: Red
+        sound: "/Audio/_Goobstation/Ambience/Antag/bloodcult_gain.ogg"
+  - type: DynamicRuleCost
+    cost: 150
+
+- type: entity
+  parent: BaseBloodCultRule
+  id: BloodCult
+  components:
+  - type: GameRule
+    chaosScore: 150 # Match the existing Dynamic rule cost.
+  - type: Tag
+    tags: [ LoneRunRule ]
+
+- type: entity
+  parent: BaseBloodCultRule
+  id: BloodCultMidround
+  components:
+  - type: AntagSelection
+    selectionTime: PostPlayerSpawn
+
+# Identifier only: used when a station has no eligible ritual-area beacons.
+- type: entity
+  abstract: true
+  id: BloodCultFallbackRitualArea

@@ -90,7 +90,7 @@ public sealed partial class GameDirectorSystem
 
             foreach (var purchase in scheduler.Purchases)
             {
-                if (!purchase.Roundstart || !TryComp<AntagSelectionComponent>(purchase.Rule, out var selection))
+                if (!purchase.Roundstart || purchase.Proto.Id == "BloodCult" || !TryComp<AntagSelectionComponent>(purchase.Rule, out var selection)) // Reserve edit: Blood Cult
                     continue;
 
                 var count = Math.Clamp((int) MathF.Round(purchase.Count * scale), purchase.MinCount, purchase.MaxCount);
