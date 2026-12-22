@@ -89,6 +89,12 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
     }
     // Reserve edit end: guide-book #320
 
+    // Reserve edit: Guidebook lazy loading
+    public void ActivateCrossReferences(Control root)
+    {
+        _crossReferences.ActivateReferences(root);
+    }
+
     private void OnSelectionChanged(TreeItem? item)
     {
         if (item != null && item.Metadata is GuideEntry entry)
