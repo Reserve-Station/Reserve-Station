@@ -291,7 +291,7 @@ public sealed partial class GameDirectorSystem
         if (TryComp<GameRuleComponent>(rule, out var gameRule))
             gameRule.CancelPresetOnTooFewPlayers = false;
 
-        if (TryComp<AntagSelectionComponent>(rule, out var selection))
+        if (pick.Proto.Id != "BloodCult" && TryComp<AntagSelectionComponent>(rule, out var selection)) // Reserve edit: Blood Cult
             ApplyAntagCount((rule, selection), pick.Count);
 
         scheduler.Purchases.Add(new ThreatPurchase

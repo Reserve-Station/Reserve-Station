@@ -83,7 +83,8 @@ public sealed partial class CultRuneSystem : EntitySystem
 
         _cult.CopyMember(user, uid); // set member immediately so it counts against rune limits
 
-        _popup.PopupEntity(Loc.GetString("cult-rune-carve-hint"), ent, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-rune-carve-hint"), ent, user);
     }
 
     [SubscribeLocalEvent]
@@ -178,7 +179,8 @@ public sealed partial class CultRuneSystem : EntitySystem
         }
 
         if (!TerminatingOrDeleted(ent))
-            _popup.PopupEntity(msg, ent, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(msg, ent, user);
     }
 
     [SubscribeLocalEvent]
@@ -263,7 +265,8 @@ public sealed partial class CultRuneSystem : EntitySystem
 
     public void EraseRune(EntityUid rune, EntityUid user)
     {
-        _popup.PopupEntity(Loc.GetString("cult-rune-erased"), rune, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-rune-erased"), rune, user);
         QueueDel(rune);
     }
 
@@ -274,8 +277,8 @@ public sealed partial class CultRuneSystem : EntitySystem
             return;
 
         args.Handled = true;
-        // The summoning list contains entities outside client PVS; only the server can invoke it.
-        if (_net.IsClient && HasComp<Content.Goobstation.Shared._Reserve.BloodCult.Runes.Summon.CultRuneSummonComponent>(ent))
+        // Only the server knows the other cultists' minds and can validate the invocation.
+        if (_net.IsClient)
             return;
 
         if (InvokeRune(ent, args.User) is { } reason)
@@ -356,13 +359,15 @@ public sealed partial class CultRuneSystem : EntitySystem
         var xform = Transform(uid);
         if (xform.GridUid is not {} gridUid || !_gridQuery.TryComp(gridUid, out var grid))
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), uid, uid);
             return false;
         }
 
         if (_cult.GetRule(uid) is not { } rule)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-not-cultist"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-not-cultist"), uid, uid);
             return false;
         }
 
@@ -370,7 +375,8 @@ public sealed partial class CultRuneSystem : EntitySystem
         var tile = _map.GetTileRef(gridEnt, xform.Coordinates);
         if (tile == TileRef.Zero || tile.Tile.IsEmpty)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), uid, uid);
             return false;
         }
 
@@ -380,7 +386,8 @@ public sealed partial class CultRuneSystem : EntitySystem
         var box = Box2.CenteredAround(coords.Position, new(rune.Size));
         if (_lookup.AnyComponentsIntersecting(typeof(CultRuneDrawingComponent), map, box))
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-other-runes"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-other-runes"), uid, uid);
             return false;
         }
 
@@ -392,13 +399,15 @@ public sealed partial class CultRuneSystem : EntitySystem
             station != rule.Comp.Station ||
             _station.GetOwningStation(gridUid) != station)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-station-only"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-station-only"), uid, uid);
             return false;
         }
 
         if (rune.RequireTarget && !rule.Comp.TargetSacrificed)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-target-required"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-target-required"), uid, uid);
             return false;
         }
 
@@ -406,7 +415,8 @@ public sealed partial class CultRuneSystem : EntitySystem
         {
             if (GetRuneCount(rule, rune) >= rune.Limit)
             {
-                _popup.PopupEntity(Loc.GetString("cult-rune-limit"), uid, uid);
+                if (_net.IsServer)
+                    _popup.PopupEntity(Loc.GetString("cult-rune-limit"), uid, uid);
                 return false;
             }
         }
@@ -415,7 +425,8 @@ public sealed partial class CultRuneSystem : EntitySystem
             (_area.GetArea(uid, rule) is not { } areaId ||
             !rule.Comp.RitualAreas.Contains(areaId)))
         {
-            _popup.PopupEntity(Loc.GetString("cult-rune-area-required"), uid, uid);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-area-required"), uid, uid);
             return false;
         }
 
@@ -435,13 +446,15 @@ public sealed partial class CultRuneSystem : EntitySystem
                 var position = center.GridIndices + new Vector2i(x, y);
                 if (!_map.TryGetTileRef(grid, grid.Comp, position, out var tile) || tile.Tile.IsEmpty)
                 {
-                    _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), user, user);
+                    if (_net.IsServer)
+                        _popup.PopupEntity(Loc.GetString("cult-rune-cant-draw"), user, user);
                     return false;
                 }
 
                 if (!_anchorable.TileFree(grid, position, (int) CollisionGroup.WallLayer))
                 {
-                    _popup.PopupEntity(Loc.GetString("cult-rune-obstacles"), user, user);
+                    if (_net.IsServer)
+                        _popup.PopupEntity(Loc.GetString("cult-rune-obstacles"), user, user);
                     return false;
                 }
             }

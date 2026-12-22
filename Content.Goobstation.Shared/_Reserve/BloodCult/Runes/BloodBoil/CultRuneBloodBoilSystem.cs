@@ -57,7 +57,7 @@ public sealed partial class CultRuneBloodBoilSystem : EntitySystem
             Shoot(ent, target);
         }
 
-        _audio.PlayPredicted(ent.Comp.ActivationSound, ent, user, AudioParams.Default.WithMaxDistance(2f));
+        _audio.PlayPvs(ent.Comp.ActivationSound, ent, AudioParams.Default.WithMaxDistance(2f));
         args.Handled = true;
     }
 

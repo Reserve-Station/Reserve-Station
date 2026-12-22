@@ -23,6 +23,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Constructs.SoulShard;
 
 public abstract partial class SoulShardSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -48,7 +49,8 @@ public abstract partial class SoulShardSystem : EntitySystem
 
         args.Handled = true;
 
-        _popup.PopupEntity(Loc.GetString("cult-shard-purified"), shard, PopupType.Medium);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-shard-purified"), shard, PopupType.Medium);
         _audio.PlayPredicted(bible.HealSoundPath, user, user);
         _appearance.SetData(shard.Owner, SoulShardVisualState.Blessed, true);
         _light.SetColor(shard.Owner, shard.Comp.BlessedLightColor);

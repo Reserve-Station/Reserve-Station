@@ -18,6 +18,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Constructs.ArtificerHeal
 /// </summary>
 public sealed partial class ArtificerHealSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
@@ -32,7 +33,8 @@ public sealed partial class ArtificerHealSystem : EntitySystem
             return;
 
         if (_damageable.TryChangeDamage(ent.Owner, artificer.Damage, true, false))
-            _popup.PopupEntity(Loc.GetString("cult-construct-healed"), ent.Owner, args.User);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-construct-healed"), ent.Owner, args.User);
 
         args.Cancel();
     }

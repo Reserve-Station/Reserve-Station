@@ -61,6 +61,11 @@
 - type: entity
   parent: BaseBloodCultRule
   id: BloodCult
+  components:
+  - type: GameRule
+    chaosScore: 150 # Match the existing Dynamic rule cost.
+  - type: Tag
+    tags: [ LoneRunRule ]
 
 - type: entity
   parent: BaseBloodCultRule

@@ -32,7 +32,7 @@
   Создаёт электромагнитный импульс, выводящий из строя электронное оборудование.
 
   <Box>
-    <GuideEntityEmbed Entity="ActionBloodCultSummonBloodCultRitualDagger"/>
+    <GuideEntityEmbed Entity="ActionBloodCultSummonRitualDagger"/>
   </Box>
   Призывает новый ритуальный кинжал взамен потерянного.
 </Document>

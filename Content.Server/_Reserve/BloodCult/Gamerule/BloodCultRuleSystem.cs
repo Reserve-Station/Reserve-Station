@@ -193,7 +193,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
         rule.Comp.NarSieSummoned = true;
         DirtyField(rule, rule.Comp, nameof(BloodCultRuleComponent.NarSieSummoned));
         rule.Comp.WinCondition = CultWinCondition.Win;
-        if (GameTicker.CurrentPreset?.ID == "BloodCult")
+        if (EndsBloodCultRound(rule))
             _roundEnd.EndRound();
 
         var cultists = rule.Comp.Cultists;
@@ -365,10 +365,10 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
         if (GameTicker.RunLevel != GameRunLevel.InRound)
             return;
 
-        var hasDefeatedCult = false;
+        var hasDefeatedMainCult = false;
         var hasSurvivingCult = false;
         var query = QueryActiveRules();
-        while (query.MoveNext(out _, out var cult, out _))
+        while (query.MoveNext(out var uid, out _, out var cult, out _))
         {
             // Summoners become harvesters after a victory, leaving no ordinary cultists.
             if (cult.NarSieSummoned)
@@ -383,12 +383,21 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
                 continue;
             }
 
-            hasDefeatedCult = true;
+            hasDefeatedMainCult |= EndsBloodCultRound(uid);
             cult.WinCondition = CultWinCondition.Failure;
         }
 
-        if (hasDefeatedCult && !hasSurvivingCult && GameTicker.CurrentPreset?.ID == "BloodCult")
+        if (hasDefeatedMainCult && !hasSurvivingCult)
             _roundEnd.EndRound();
+    }
+
+    private bool EndsBloodCultRound(EntityUid rule)
+    {
+        if (MetaData(rule).EntityPrototype?.ID != "BloodCult")
+            return false;
+
+        return GameTicker.CurrentPreset?.ID is "BloodCult" or "Secret"
+            or "SecretPlusMid" or "SecretPlusHigh" or "SecretPlusLowpop";
     }
 
     private void PickTarget(Entity<BloodCultRuleComponent> rule)

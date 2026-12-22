@@ -26,6 +26,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Items.VeilShifter;
 
 public sealed partial class VeilShifterSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -55,7 +56,8 @@ public sealed partial class VeilShifterSystem : EntitySystem
         if (!_cult.IsCultist(user))
         {
             args.Handled = true;
-            _popup.PopupEntity(Loc.GetString("cult-veil-failed", ("name", Name(veil))), veil, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-veil-failed", ("name", Name(veil))), veil, user);
             _hands.TryDrop(user, veil.Owner);
             return;
         }
@@ -101,14 +103,16 @@ public sealed partial class VeilShifterSystem : EntitySystem
 
         if (!foundPos)
         {
-            _popup.PopupEntity(Loc.GetString("veil-shifter-cant-teleport"), veil, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("veil-shifter-cant-teleport"), veil, user);
             return false;
         }
 
         var oldCoords = xform.Coordinates;
         if (!_teleport.Teleport(user, coords, user: user, pulled: true))
         {
-            _popup.PopupEntity(Loc.GetString("veil-shifter-teleport-blocked"), veil, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("veil-shifter-teleport-blocked"), veil, user);
             return false;
         }
 

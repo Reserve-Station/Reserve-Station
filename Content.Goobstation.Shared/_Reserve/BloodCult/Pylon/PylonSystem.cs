@@ -88,7 +88,8 @@ public sealed partial class PylonSystem : EntitySystem
         if (!_cult.IsCultist(user))
         {
             _audio.PlayPredicted(pylon.Comp.BurnHandSound, pylon, user);
-            _popup.PopupEntity(Loc.GetString("powered-light-component-burn-hand"), pylon, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("powered-light-component-burn-hand"), pylon, user);
             _damage.ChangeDamage(user, pylon.Comp.DamageOnInteract, targetPart: TargetBodyPart.Hands, canMiss: false);
             return;
         }
@@ -134,7 +135,8 @@ public sealed partial class PylonSystem : EntitySystem
         {
             if (!Transform(pylon).Anchored)
             {
-                _popup.PopupEntity(Loc.GetString("cult-pylon-anchor-required"), pylon, user);
+                if (_net.IsServer)
+                    _popup.PopupEntity(Loc.GetString("cult-pylon-anchor-required"), pylon, user);
                 return false;
             }
 
@@ -143,7 +145,8 @@ public sealed partial class PylonSystem : EntitySystem
             _lookup.GetEntitiesInRange(coords, PylonLookupRange, _pylons);
             if (_pylons.Count > 0)
             {
-                _popup.PopupEntity(Loc.GetString("cult-pylon-too-close", ("range", PylonLookupRange)), pylon, user, PopupType.MediumCaution);
+                if (_net.IsServer)
+                    _popup.PopupEntity(Loc.GetString("cult-pylon-too-close", ("range", PylonLookupRange)), pylon, user, PopupType.MediumCaution);
                 return false;
             }
         }
@@ -158,7 +161,8 @@ public sealed partial class PylonSystem : EntitySystem
 
         var suffix = enabling ? "on" : "off";
         var msg = Loc.GetString($"pylon-toggle-{suffix}");
-        _popup.PopupEntity(msg, pylon, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(msg, pylon, user);
         return true;
     }
 

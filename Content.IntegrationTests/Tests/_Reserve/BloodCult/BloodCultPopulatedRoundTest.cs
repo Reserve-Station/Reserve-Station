@@ -25,8 +25,19 @@ namespace Content.IntegrationTests.Tests._Reserve.BloodCult;
 [Category("GameRuleTests")]
 public sealed class BloodCultPopulatedRoundTest
 {
-    [Test]
-    public async Task BloodCultStartsWithThirtyPlayersAndAdminCanAssignAdditionalCultist()
+    private const string TestSecretWeights = "TestBloodCultSecretWeights";
+
+    [TestPrototypes]
+    private const string Prototypes = """
+        - type: weightedRandom
+          id: TestBloodCultSecretWeights
+          weights:
+            BloodCult: 1
+        """;
+
+    [TestCase("BloodCult")]
+    [TestCase("Secret")]
+    public async Task BloodCultStartsWithThirtyPlayersAndAdminCanAssignAdditionalCultist(string preset)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -44,6 +55,8 @@ public sealed class BloodCultPopulatedRoundTest
         server.CfgMan.SetCVar(CCVars.GameMap, "Atlas");
         // Fresh integration accounts do not have two hours of playtime. Only this test disables that gate.
         server.CfgMan.SetCVar(CCVars.GameRoleTimers, false);
+        if (preset == "Secret")
+            server.CfgMan.SetCVar(CCVars.SecretWeightPrototype, TestSecretWeights);
 
         var dummies = await server.AddBloodCultTestPlayers(29);
         await pair.RunTicksSync(5);
@@ -54,7 +67,7 @@ public sealed class BloodCultPopulatedRoundTest
 
         await server.WaitPost(() =>
         {
-            ticker.SetGamePreset("BloodCult");
+            ticker.SetGamePreset(preset);
             ticker.ToggleReadyAll(true);
             Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay), Is.EqualTo(30));
             // Exercise the non-forced normal start path, with the production minimum player count.
@@ -65,7 +78,7 @@ public sealed class BloodCultPopulatedRoundTest
         await server.WaitAssertion(() =>
         {
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
-            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo("BloodCult"));
+            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(preset));
             Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.JoinedGame), Is.EqualTo(30));
             var rule = ticker.GetActiveGameRules().Single(x => em.HasComponent<BloodCultRuleComponent>(x));
             var state = em.GetComponent<BloodCultRuleComponent>(rule);

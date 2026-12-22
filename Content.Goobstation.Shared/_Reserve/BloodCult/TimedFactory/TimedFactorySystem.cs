@@ -19,6 +19,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.TimedFactory;
 
 public sealed partial class TimedFactorySystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -63,7 +64,8 @@ public sealed partial class TimedFactorySystem : EntitySystem
 
         var cooldown = Math.Ceiling((ent.Comp.NextProduce - now).TotalSeconds);
         if (!args.Silent)
-            _popup.PopupEntity(Loc.GetString("timed-factory-cooldown", ("cooldown", cooldown)), ent, args.User);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("timed-factory-cooldown", ("cooldown", cooldown)), ent, args.User);
         args.Cancel();
     }
 

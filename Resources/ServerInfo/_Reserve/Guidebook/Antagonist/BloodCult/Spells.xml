@@ -55,7 +55,7 @@
   Creates a 20 second EMP instantly, taking out sec's batongs and such.
 
   <Box>
-    <GuideEntityEmbed Entity="ActionBloodCultSummonBloodCultRitualDagger"/>
+    <GuideEntityEmbed Entity="ActionBloodCultSummonRitualDagger"/>
   </Box>
 
   Gives you another ritual dagger incase you lost the one you spawned with.

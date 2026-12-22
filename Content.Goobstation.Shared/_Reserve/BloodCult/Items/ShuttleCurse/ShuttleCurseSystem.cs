@@ -14,6 +14,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Items;
 
 public abstract partial class ShuttleCurseSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
 
@@ -28,13 +29,15 @@ public abstract partial class ShuttleCurseSystem : EntitySystem
         var user = args.User;
         if (_cult.GetRule(user) is not { } rule)
         {
-            Popup.PopupEntity(Loc.GetString("shuttle-curse-cant-activate"), ent, user, PopupType.MediumCaution);
+            if (_net.IsServer)
+                Popup.PopupEntity(Loc.GetString("shuttle-curse-cant-activate"), ent, user, PopupType.MediumCaution);
             return;
         }
 
         if (rule.Comp.ShuttleDelays <= 0)
         {
-            Popup.PopupEntity(Loc.GetString("shuttle-curse-max-charges"), ent, user, PopupType.MediumCaution);
+            if (_net.IsServer)
+                Popup.PopupEntity(Loc.GetString("shuttle-curse-max-charges"), ent, user, PopupType.MediumCaution);
             return;
         }
 

@@ -35,6 +35,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Spells;
 
 public sealed partial class BloodCultSpellsSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private SharedMindSystem _mind = default!;
@@ -69,7 +70,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         if (args.Cancelled || _blocker.CanSpeak(user))
             return;
 
-        _popup.PopupEntity(Loc.GetString("cult-spell-cannot-speak"), user, user, PopupType.MediumCaution);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-spell-cannot-speak"), user, user, PopupType.MediumCaution);
         args.Cancelled = true;
     }
 
@@ -88,7 +90,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         if (HasComp<BloodCultDeconvertComponent>(args.User))
         {
             args.Invalid = true;
-            _popup.PopupEntity(Loc.GetString("cult-spell-holy-water"), args.User, args.User, PopupType.MediumCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-spell-holy-water"), args.User, args.User, PopupType.MediumCaution);
             return;
         }
 
@@ -136,7 +139,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         // can't do blood magic in a robot or pai
         if (!_bloodQuery.HasComp(user))
         {
-            _popup.PopupEntity(Loc.GetString("cult-spell-no-blood"), user, user, PopupType.LargeCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-spell-no-blood"), user, user, PopupType.LargeCaution);
             return;
         }
 
@@ -154,12 +158,14 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         {
             if (GetActiveSpell(ent, id) is { } action)
             {
-                _popup.PopupEntity(Loc.GetString("cult-spell-forgotten"), user, user);
+                if (_net.IsServer)
+                    _popup.PopupEntity(Loc.GetString("cult-spell-forgotten"), user, user);
                 _actions.RemoveAction(user, action);
                 return;
             }
 
-            _popup.PopupEntity(Loc.GetString("cult-spell-limit"), user, user, PopupType.MediumCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-spell-limit"), user, user, PopupType.MediumCaution);
             return;
         }
 
@@ -175,7 +181,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         };
 
         if (_doAfter.TryStartDoAfter(doAfter))
-            _popup.PopupEntity(Loc.GetString("cult-spell-prepare-start"), user, user, PopupType.MediumCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-spell-prepare-start"), user, user, PopupType.MediumCaution);
     }
 
     [SubscribeLocalEvent]
@@ -211,7 +218,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         var targetArm = ChooseTargetArm(user);
         _damage.ChangeDamage(user, damageSpec, targetPart: targetArm, canMiss: false);
 
-        _popup.PopupEntity(Loc.GetString("cult-spell-prepared", ("name", Name(action))), user, user, PopupType.Medium);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-spell-prepared", ("name", Name(action))), user, user, PopupType.Medium);
         _actions.SetTemporary(action, true); // can't be temp in the prototype or AddAction will queue del it :D
         ent.Comp.ActiveSpells.Add(action);
         args.Handled = true;

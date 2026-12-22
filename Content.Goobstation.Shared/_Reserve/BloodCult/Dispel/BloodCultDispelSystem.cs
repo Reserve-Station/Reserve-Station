@@ -14,6 +14,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Dispel;
 
 public sealed partial class BloodCultDispelSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private EntityQuery<RuneDrawerComponent> _drawerQuery = default!;
@@ -25,7 +26,8 @@ public sealed partial class BloodCultDispelSystem : EntitySystem
         if (args.Handled || !_drawerQuery.HasComp(args.Used) || !_cult.IsCultist(user))
             return;
 
-        _popup.PopupEntity(Loc.GetString(ent.Comp.Text), user, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString(ent.Comp.Text), user, user);
         QueueDel(ent);
         args.Handled = true;
     }

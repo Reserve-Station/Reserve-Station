@@ -296,7 +296,7 @@ public sealed partial class ParrySystem : EntitySystem
 
         if (ent.Comp.ParryExhaustionCost <= 0f)
         {
-            args.PushMarkup("parry-component-examine-unlimited");
+            args.PushMarkup(Loc.GetString("parry-component-examine-unlimited"));
             return;
         }
 

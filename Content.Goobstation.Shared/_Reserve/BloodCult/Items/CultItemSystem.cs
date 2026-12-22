@@ -22,6 +22,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.Items;
 
 public sealed partial class CultItemSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -84,7 +85,8 @@ public sealed partial class CultItemSystem : EntitySystem
 
     private void KnockdownAndDropItem(Entity<CultItemComponent> item, EntityUid user, LocId message)
     {
-        _popup.PopupEntity(Loc.GetString(message), item, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString(message), item, user);
         _stun.TryKnockdown(user, item.Comp.KnockdownDuration, true);
         _hands.TryDrop(user, item.Owner);
     }

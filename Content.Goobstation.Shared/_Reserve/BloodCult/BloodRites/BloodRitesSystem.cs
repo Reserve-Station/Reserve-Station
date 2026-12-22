@@ -40,6 +40,7 @@ namespace Content.Goobstation.Shared._Reserve.BloodCult.BloodRites;
 
 public sealed partial class BloodRitesSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
     [Dependency] private UseDelaySystem _delay = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -104,7 +105,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
             return;
 
         args.Handled = true;
-        _popup.PopupEntity(Loc.GetString("cult-rites-puddle", ("amount", amount.ToString())), user, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-rites-puddle", ("amount", amount.ToString())), user, user);
         PlayExtractSound(rites, user);
         rites.Comp.StoredBlood += amount;
         Dirty(rites);
@@ -151,7 +153,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
         if (amount <= FixedPoint2.Zero)
             return;
 
-        _popup.PopupEntity(Loc.GetString("cult-rites-orb", ("amount", amount.ToString())), user, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-rites-orb", ("amount", amount.ToString())), user, user);
         PlayExtractSound(rites, user);
         ent.Comp.StoredBlood -= amount;
         rites.Comp.StoredBlood += amount;
@@ -213,13 +216,15 @@ public sealed partial class BloodRitesSystem : EntitySystem
         var blood = DrainBlood(target);
         if (blood <= FixedPoint2.Zero)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rites-drain-failed", ("name", name)), user, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rites-drain-failed", ("name", name)), user, user);
             return;
         }
 
         rites.Comp.StoredBlood += blood;
         Dirty(rites);
-        _popup.PopupEntity(Loc.GetString("cult-rites-drain", ("amount", blood.ToString()), ("name", name)), user, user);
+        if (_net.IsServer)
+            _popup.PopupEntity(Loc.GetString("cult-rites-drain", ("amount", blood.ToString()), ("name", name)), user, user);
         PlayExtractSound(rites, user);
     }
 
@@ -280,7 +285,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
     {
         if (rites.Comp.StoredBlood <= FixedPoint2.Zero)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rites-empty"), rites, user, PopupType.SmallCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rites-empty"), rites, user, PopupType.SmallCaution);
             return false;
         }
 
@@ -336,7 +342,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
 
         if (_mob.IsDead(target))
         {
-            _popup.PopupEntity(Loc.GetString("blood-rites-heal-dead"), target, user);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("blood-rites-heal-dead"), target, user);
             return false;
         }
 
@@ -358,7 +365,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
 
         if (rites.Comp.StoredBlood <= FixedPoint2.Zero)
         {
-            _popup.PopupEntity(Loc.GetString("cult-rites-empty"), rites, user, PopupType.SmallCaution);
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rites-empty"), rites, user, PopupType.SmallCaution);
             return false;
         }
 
