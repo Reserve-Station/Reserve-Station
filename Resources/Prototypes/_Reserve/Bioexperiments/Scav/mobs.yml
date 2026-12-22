@@ -7,21 +7,21 @@
 # region Mobs
 
 - type: entity
-  parent: MobSpeciman
-  id: MobSpecimanGhostRole
+  parent: MobScavExperiment
+  id: MobScavExperimentGhostRole
   components:
   - type: RandomHumanoidAppearance
   - type: GhostRole
-    name: ghost-role-information-speciman-name
-    description: ghost-role-information-speciman-description
+    name: ghost-role-information-scav-experiment-name
+    description: ghost-role-information-scav-experiment-description
     rules: ghost-role-information-nonantagonist-rules
     raffle:
       settings: short
   - type: GhostTakeoverAvailable
 
 - type: entity
-  parent: [ MobSpecimanGhostRole, MobCombat ]
-  id: MobSpecimanAI
+  parent: [ MobScavExperimentGhostRole, MobCombat ]
+  id: MobScavExperimentAI
   components:
   - type: NpcFactionMember
     factions:
@@ -38,23 +38,23 @@
 
 - type: entity
   parent: MarkerBase
-  id: SpawnMobSpeciman
+  id: SpawnMobScavExperiment
   components:
   - type: Sprite
     layers:
     - state: green
     - state: full
-      sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/Speciman/parts.rsi
+      sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
   - type: ConditionalSpawner
     prototypes:
-    - MobSpecimanAI
+    - MobScavExperimentAI
 
 - type: entity
-  parent: SpawnMobSpeciman
-  id: SpawnMobSpecimanGhostRole
+  parent: SpawnMobScavExperiment
+  id: SpawnMobScavExperimentGhostRole
   components:
   - type: ConditionalSpawner
     prototypes:
-    - MobSpecimanGhostRole
+    - MobScavExperimentGhostRole
 
 # endregion Spawners

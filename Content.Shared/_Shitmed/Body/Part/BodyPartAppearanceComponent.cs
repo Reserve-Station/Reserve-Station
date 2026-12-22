@@ -15,7 +15,7 @@ public sealed partial class BodyPartAppearanceComponent : Component
     ///     HumanoidVisualLayer type for this body part.
     /// </summary>
     [DataField("visLayers"), AutoNetworkedField] // Goobstation - added visLayers
-    public HumanoidVisualLayers Type { get; set; }
+    public HumanoidVisualLayers? Type { get; set; } // Reserve edit: Scav experiment
 
     /// <summary>
     ///     Relevant markings for this body part that will be applied on attachment.

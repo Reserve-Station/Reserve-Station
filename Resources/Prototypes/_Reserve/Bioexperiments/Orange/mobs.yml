@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Orange experiment mobs
+
+# region Mobs
+
+- type: entity
+  parent: MobOrangeExperiment
+  id: MobOrangeExperimentGhostRole
+  components:
+  - type: RandomHumanoidAppearance
+  - type: GhostRole
+    name: ghost-role-information-orange-experiment-name
+    description: ghost-role-information-orange-experiment-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: [ MobOrangeExperimentGhostRole, MobCombat ]
+  id: MobOrangeExperimentAI
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: NPCRetaliation
+  - type: FactionException
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+
+# endregion Mobs
+
+# region Spawners
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobOrangeExperiment
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobOrangeExperimentAI
+
+- type: entity
+  parent: SpawnMobOrangeExperiment
+  id: SpawnMobOrangeExperimentGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobOrangeExperimentGhostRole
+
+# endregion Spawners

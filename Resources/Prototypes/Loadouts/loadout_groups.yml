@@ -1528,9 +1528,10 @@
   # Reserve edit start: Better trinket loadout
   - BookScientistsGuidebook
   - PlushieExperimentScientist
+  - PlushieAlbinoExperimentScientist
   - VinylDiskWantYouGoneScientist
   - PlushieHolocarpScientist
-  - BoxBuildABuddySpecimanScientist
+  - BoxBuildABuddyScavExperimentScientist
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup

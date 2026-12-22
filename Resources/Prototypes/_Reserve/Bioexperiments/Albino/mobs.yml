@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Albino experiment mobs
+
+# region Mobs
+
+- type: entity
+  parent: MobAlbinoExperiment
+  id: MobAlbinoExperimentGhostRole
+  components:
+  - type: RandomHumanoidAppearance
+  - type: GhostRole
+    name: ghost-role-information-albino-experiment-name
+    description: ghost-role-information-albino-experiment-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: [ MobAlbinoExperimentGhostRole, MobCombat ]
+  id: MobAlbinoExperimentAI
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: NPCRetaliation
+  - type: FactionException
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+
+# endregion Mobs
+
+# region Spawners
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobAlbinoExperiment
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAlbinoExperimentAI
+
+- type: entity
+  parent: SpawnMobAlbinoExperiment
+  id: SpawnMobAlbinoExperimentGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobAlbinoExperimentGhostRole
+
+# endregion Spawners

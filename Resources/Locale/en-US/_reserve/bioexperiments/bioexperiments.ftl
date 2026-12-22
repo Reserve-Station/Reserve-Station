@@ -7,8 +7,18 @@
 ## Research
 
 research-technology-experimental-xenobiology = Experimental Xenobiology
-research-technology-ancestral-experiments = Ancestral Experiments
-research-technology-advanced-experiments = Advanced Experiments
+research-technology-advanced-bioexperiments = Advanced Bioexperiments
+research-technology-precision-bioexperiments = Precision Bioexperiments
+
+## Biocubes
+
+ent-ScurretCube = scurret cube
+    .desc = { ent-MonkeyCube.desc }
+
+## Build-a-Buddy kits
+
+ent-CrateScienceBuildABuddy = Build-a-Buddy kits crate
+    .desc = Contains the "Expie the Experiment", "Albie the Albino" and "Orrie the Orange" Build-a-Buddy kits. Requires Science access to open.
 
 ## Guidebook
 

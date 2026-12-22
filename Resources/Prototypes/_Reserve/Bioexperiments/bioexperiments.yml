@@ -8,6 +8,25 @@
 
 # region Biocubes
 
+- type: entity
+  parent: RehydratableAnimalCube
+  id: ScurretCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobScurret
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: ScurretCube
+  result: ScurretCube
+  completetime: 30
+  materials:
+    Biomass: 40
+    Plasma: 250
+
 - type: latheRecipe
   id: SlimeCube
   result: SlimeCube
@@ -33,8 +52,11 @@
 - type: latheRecipePack
   id: ExperimentCubes
   recipes:
-  - SpecimanCube
+  - ScavExperimentCube
   - SlimeCube
+  - AlbinoExperimentCube
+  - OrangeExperimentCube
+  - ScurretCube
 
 # endregion Biocubes
 
@@ -44,39 +66,42 @@
   id: ExperimentalXenobiology
   name: research-technology-experimental-xenobiology
   icon:
-    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/Speciman/parts.rsi
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
     state: full
   discipline: Experimental
   tier: 1
   cost: 2500
   recipeUnlocks:
   - BiofabricatorMachineCircuitboard
-  - SpecimanCube
+  - ScavExperimentCube
   position: -2,-2
   technologyPrerequisites:
   - AlternativeResearch
 
 - type: technology
-  id: AncestralExperiments
-  name: research-technology-ancestral-experiments
+  id: AdvancedBioexperiments
+  name: research-technology-advanced-bioexperiments
   icon:
-    sprite: Objects/Misc/monkeycube.rsi
-    state: box_variant
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: full
   discipline: Experimental
   tier: 1
   cost: 2500
   recipeUnlocks:
   - SlimeCube
+  - ScurretCube
+  - AlbinoExperimentCube
+  - OrangeExperimentCube
   position: -2,-3
   technologyPrerequisites:
   - ExperimentalXenobiology
 
 - type: technology
-  id: AdvancedExperiments
-  name: research-technology-advanced-experiments
+  id: PrecisionBioexperiments
+  name: research-technology-precision-bioexperiments
   icon:
-    sprite: Objects/Misc/monkeycube.rsi
-    state: box
+    sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+    state: full
   discipline: Experimental
   tier: 1
   cost: 2500
@@ -99,9 +124,35 @@
   - FeroxiCube
   position: -1,-3
   technologyPrerequisites:
-  - AncestralExperiments
+  - AdvancedBioexperiments
 
 # endregion Research
+
+# region Build-a-Buddy kits
+
+- type: entity
+  parent: CrateScienceSecure
+  id: CrateScienceBuildABuddy
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: BoxBuildABuddyScavExperiment
+        - id: BoxBuildABuddyAlbinoExperiment
+        - id: BoxBuildABuddyOrangeExperiment
+
+- type: cargoProduct
+  id: ScienceBuildABuddy
+  icon:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: full
+  product: CrateScienceBuildABuddy
+  cost: 4500
+  category: cargoproduct-category-name-science
+  group: market
+
+# endregion Build-a-Buddy kits
 
 # region Guidebook
 

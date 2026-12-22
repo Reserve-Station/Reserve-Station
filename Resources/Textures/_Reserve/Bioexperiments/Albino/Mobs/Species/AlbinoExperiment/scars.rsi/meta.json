@@ -1,18 +1,18 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Made by Lev008 & resprited by inksansik(Discord) for Space Prototype",
+    "copyright": "Made by inksansik(Discord) for Space Prototype",
     "size": {
         "x": 32,
         "y": 32
     },
     "states": [
         {
-            "name": "speciman_primaryears_scar_left",
+            "name": "albino_experiment_primaryears_scar_left",
             "directions": 4
         },
         {
-            "name": "speciman_primaryears_scar_right",
+            "name": "albino_experiment_primaryears_scar_right",
             "directions": 4
         },
         {

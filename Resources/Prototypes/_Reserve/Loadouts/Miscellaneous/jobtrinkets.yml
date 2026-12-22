@@ -2133,6 +2133,20 @@
   storage:
     back:
     - PlushieExperiment
+  groupBy: "plushies"
+
+- type: loadout
+  id: PlushieAlbinoExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 10h
+  storage:
+    back:
+    - PlushieAlbinoExperiment
+  groupBy: "plushies"
 
 - type: loadout
   id: VinylDiskWantYouGoneScientist
@@ -2159,7 +2173,7 @@
     - PlushieHolocarp
 
 - type: loadout
-  id: BoxBuildABuddySpecimanScientist
+  id: BoxBuildABuddyScavExperimentScientist
   effects:
   - !type:JobRequirementLoadoutEffect
     requirement:
@@ -2168,7 +2182,7 @@
       time: 100h
   storage:
     back:
-    - BoxBuildABuddySpeciman
+    - BoxBuildABuddyScavExperiment
 
 # endregion Scientist
 

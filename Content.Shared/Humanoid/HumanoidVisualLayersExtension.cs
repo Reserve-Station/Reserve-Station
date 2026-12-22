@@ -93,6 +93,22 @@ namespace Content.Shared.Humanoid
                     yield return HumanoidVisualLayers.RFoot;
                     break;
                 // Shitmed Change End
+                // Reserve edit start: Scav experiment
+                case HumanoidVisualLayers.LowLArm:
+                    yield return HumanoidVisualLayers.LowLArm;
+                    yield return HumanoidVisualLayers.LowLHand;
+                    break;
+                case HumanoidVisualLayers.LowRArm:
+                    yield return HumanoidVisualLayers.LowRArm;
+                    yield return HumanoidVisualLayers.LowRHand;
+                    break;
+                case HumanoidVisualLayers.LowLHand:
+                    yield return HumanoidVisualLayers.LowLHand;
+                    break;
+                case HumanoidVisualLayers.LowRHand:
+                    yield return HumanoidVisualLayers.LowRHand;
+                    break;
+                // Reserve edit end: Scav experiment
                 default:
                     yield break;
             }
