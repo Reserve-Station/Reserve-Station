@@ -2,7 +2,7 @@ blood-cult-title = The Blood Cult
 blood-cult-description = The oldest and strongest emotion of mankind is fear, and the oldest and strongest kind of fear is fear of the unknown.
 
 roles-antag-blood-cultist-name = Blood cultist
-roles-antag-blood-cultist-objective = Summon the Old God Nar'Sie.
+roles-antag-blood-cultist-objective = Spread the word of the Geometer of Blood. Draw runes in blood, convert the crew and sacrifice the chosen target, then gather the cult at a ritual site to summon Nar'Sie.
 
 blood-cult-role-greeting = The Geometer of Blood, Nar-Sie, has sent a number of her followers to Space Station.
     As a cultist, you have an abundance of cult magics at your disposal, something for all situations.

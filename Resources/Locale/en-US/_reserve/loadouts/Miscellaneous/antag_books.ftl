@@ -134,6 +134,14 @@ ent-DiskGuideCosmicCultist = observatory data disk
     .desc = A data disk of telescope readings. Every reading points at the same empty spot.
     .suffix = Loadout, Trinkets, Cosmic Cultist, Guidebook
 
+ent-BookAntagBloodCultCalligraphy = calligraphy for beginners
+    .desc = A beginner's guide to calligraphy. Every exercise at the back is a large circle, and the recommended ink is never named.
+    .suffix = Loadout, Trinkets, Blood Cultist, Guidebook
+
+ent-PamphletGuideBloodCultist = "Children of Nar'Sie" flyer
+    .desc = A recruitment flyer for some local cult. Someone has circled the meeting address in something red.
+    .suffix = Loadout, Trinkets, Blood Cultist, Guidebook
+
 ent-BookAntagShadowlingLight = living with light sensitivity
     .desc = A guide to coping with sensitivity to light. It recommends keeping the lights off. All of them.
     .suffix = Loadout, Trinkets, Shadowling, Guidebook

@@ -6,8 +6,9 @@
   antagonist: true
   setPreference: true
   icon:
-    sprite: /Textures/_Reserve/BloodCult/cult_hud.rsi
-    state: cult_member
+    sprite: Objects/Fun/Plushies/narsie.rsi
+    state: icon
+  category: Team
   guides: [ BloodCult ]
   objective: roles-antag-blood-cultist-objective
   requirements:

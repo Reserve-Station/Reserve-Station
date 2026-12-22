@@ -37,6 +37,8 @@
       blacklist:
         components: [ AntagImmune, BibleUser, CommandStaff ]
       startingGear: BloodCultistGear
+      roleLoadout:
+      - AntagBloodCultist
       mindRoles: [ MindRoleBloodCultLeader ]
       briefing:
         text: blood-cult-role-greeting
@@ -50,6 +52,8 @@
       blacklist:
         components: [ AntagImmune, BibleUser, CommandStaff ]
       startingGear: BloodCultistGear
+      roleLoadout:
+      - AntagBloodCultist
       mindRoles: [ MindRoleBloodCultist ]
       briefing:
         text: blood-cult-role-greeting

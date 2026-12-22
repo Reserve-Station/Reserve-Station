@@ -352,7 +352,7 @@ public sealed partial class AdminVerbSystem
             {
                 Text = "063. " + bloodCultName,
                 Category = VerbCategory.Antag,
-                Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/BloodCult/cult_hud.rsi"), "cult_member"),
+                Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/BloodCult/cult_verb.rsi"), "cult_member"),
                 Act = () =>
                 {
                     if (!HasComp<BloodCultMemberComponent>(args.Target))
