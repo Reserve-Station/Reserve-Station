@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace Content.Shared._Trauma.ChemiCompiler;
+namespace Content.Shared._Reserve.ChemiCompiler;
 
 /// <summary>
 /// Every instruction the ChemiCompiler understands.

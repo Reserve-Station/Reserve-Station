@@ -1,8 +1,0 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
-- type: guideEntry
-  id: ChemiCompiler
-  name: guide-entry-chemicompiler
-  text: "/ServerInfo/_Trauma/Guidebook/Medical/ChemiCompiler.xml"
-  localizedText:
-    ru-RU: "/ServerInfo/_Trauma/Guidebook/Medical/ChemiCompilerRu.xml"

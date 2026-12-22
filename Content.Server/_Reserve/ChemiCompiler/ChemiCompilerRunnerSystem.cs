@@ -16,7 +16,7 @@ using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Materials;
 using Content.Shared.Power.EntitySystems;
-using Content.Shared._Trauma.ChemiCompiler;
+using Content.Shared._Reserve.ChemiCompiler;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -25,7 +25,7 @@ using System.Linq;
 using System.Text;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server._Trauma.ChemiCompiler;
+namespace Content.Server._Reserve.ChemiCompiler;
 
 /// <summary>
 /// Runs ChemFuck programs on a <see cref="ChemiCompilerComponent"/>, a few instructions per tick.

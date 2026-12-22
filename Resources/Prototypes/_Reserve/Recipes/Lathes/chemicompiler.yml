@@ -5,5 +5,5 @@
   id: ChemiCompilerMachineCircuitboard
   result: ChemiCompilerMachineCircuitboard
   icon:
-    sprite: _Trauma/Structures/Machines/chemicompiler.rsi
+    sprite: _Reserve/Structures/Machines/chemicompiler.rsi
     state: chemicompiler_base

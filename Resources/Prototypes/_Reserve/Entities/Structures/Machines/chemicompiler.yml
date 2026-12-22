@@ -6,13 +6,11 @@
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
   id: ChemiCompiler
-  name: ChemiCompiler M7
-  description: A programmable chemical workbench with ten reservoir slots. Does exactly what your program says, which is rarely what you meant.
   placement:
     mode: SnapgridCenter
   components:
   - type: Sprite
-    sprite: _Trauma/Structures/Machines/chemicompiler.rsi
+    sprite: _Reserve/Structures/Machines/chemicompiler.rsi
     snapCardinals: true
     layers:
     - state: chemicompiler_base
@@ -21,7 +19,7 @@
       shader: unshaded
       map: ["enum.PowerDeviceVisualLayers.Powered"]
   - type: Icon
-    sprite: _Trauma/Structures/Machines/chemicompiler.rsi
+    sprite: _Reserve/Structures/Machines/chemicompiler.rsi
     state: chemicompiler_base
   - type: ChemiCompiler
   # lets the . instruction put a speech bubble over the machine.

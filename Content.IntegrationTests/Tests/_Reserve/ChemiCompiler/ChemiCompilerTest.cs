@@ -16,17 +16,18 @@ using Content.Shared.Guidebook;
 using Content.Shared.Materials;
 using Content.Shared.Power;
 using Content.Shared.Speech;
-using Content.Client._Trauma.ChemiCompiler.UI;
-using Content.Shared._Trauma.ChemiCompiler;
+using Content.Client._Reserve.ChemiCompiler.UI;
+using Content.Shared._Reserve.ChemiCompiler;
 using Robust.Shared.Audio;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 using System.Collections.Generic;
 using System.Linq;
 using Robust.Shared.Utility;
 
-namespace Content.IntegrationTests.Tests._Trauma;
+namespace Content.IntegrationTests.Tests._Reserve;
 
 /// <summary>
 /// Tests the ChemiCompiler actually runs ChemFuck programs and does what they say.
@@ -1164,6 +1165,22 @@ public sealed class ChemiCompilerTest : InteractionTest
         });
     }
 
+    [Test]
+    public async Task EntityNamesAndDescriptionsAreLocalized()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var id in new[] { Machine, new EntProtoId("ChemiCompilerMachineCircuitboard") })
+            {
+                var prototype = ProtoMan.Index(id);
+                Assert.That(Loc.TryGetString($"ent-{id.Id}", out var name), Is.True);
+                Assert.That(Loc.TryGetString($"ent-{id.Id}.desc", out var description), Is.True);
+                Assert.That(prototype.Name, Is.EqualTo(name));
+                Assert.That(prototype.Description, Is.EqualTo(description));
+            }
+        });
+    }
+
     /// <summary>
     /// The upstream test that checks every guide entry is disabled, and this document is full of brackets.
     /// </summary>
@@ -1173,7 +1190,7 @@ public sealed class ChemiCompilerTest : InteractionTest
         await Client.WaitAssertion(() =>
         {
             var proto = Client.ResolveDependency<IPrototypeManager>().Index(GuideEntry);
-            foreach (var path in new[] { proto.Text, new ResPath("/ServerInfo/_Trauma/Guidebook/Medical/ChemiCompilerRu.xml") })
+            foreach (var path in new[] { proto.Text, new ResPath("/ServerInfo/_Reserve/Guidebook/Medical/ChemiCompilerRu.xml") })
             {
                 using var reader = ClientResources.ContentFileReadText(path);
                 var text = reader.ReadToEnd();

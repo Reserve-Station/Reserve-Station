@@ -12,7 +12,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using Robust.Shared.Network;
 
-namespace Content.Shared._Trauma.ChemiCompiler;
+namespace Content.Shared._Reserve.ChemiCompiler;
 
 /// <summary>
 /// Handles the ChemiCompiler's interface: saving programs, loading beakers, and starting and stopping runs.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 chemicompiler-slot-reservoir = Reservoir
 
 chemicompiler-window-title = ChemiCompiler M7
@@ -27,8 +29,3 @@ chemicompiler-halted-timeout = The ChemiCompiler abandons a program that has run
 chemicompiler-halted-manual = The ChemiCompiler stops what it was doing.
 
 guide-entry-chemicompiler = ChemiCompiler
-
-ent-ChemiCompiler = ChemiCompiler M7
-    .desc = A programmable chemical workbench with ten reservoir slots.
-ent-ChemiCompilerMachineCircuitboard = ChemiCompiler M7 machine board
-    .desc = A machine printed circuit board for a ChemiCompiler M7.

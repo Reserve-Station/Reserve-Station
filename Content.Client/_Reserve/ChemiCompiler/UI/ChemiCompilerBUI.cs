@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared._Trauma.ChemiCompiler;
+using Content.Shared._Reserve.ChemiCompiler;
 using Robust.Client.UserInterface;
 using Robust.Client.GameObjects;
 
-namespace Content.Client._Trauma.ChemiCompiler.UI;
+namespace Content.Client._Reserve.ChemiCompiler.UI;
 
 public sealed class ChemiCompilerBUI : BoundUserInterface
 {

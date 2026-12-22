@@ -4,7 +4,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using System.Text;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Trauma.ChemiCompiler;
+namespace Content.Shared._Reserve.ChemiCompiler;
 
 /// <summary>
 /// Added to a <see cref="ChemiCompilerComponent"/> while it is running a program, and holds everything

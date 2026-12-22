@@ -29,8 +29,3 @@ chemicompiler-halted-timeout = Хемикомпилятор останавлив
 chemicompiler-halted-manual = Хемикомпилятор останавливает программу.
 
 guide-entry-chemicompiler = Хемикомпилятор
-
-ent-ChemiCompiler = хемикомпилятор M7
-    .desc = Программируемая химическая установка с десятью резервуарами.
-ent-ChemiCompilerMachineCircuitboard = машинная плата хемикомпилятора M7
-    .desc = Печатная плата для хемикомпилятора M7.
