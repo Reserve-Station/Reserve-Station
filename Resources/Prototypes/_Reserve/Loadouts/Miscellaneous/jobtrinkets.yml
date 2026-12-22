@@ -2149,6 +2149,19 @@
   groupBy: "plushies"
 
 - type: loadout
+  id: PlushieOrangeExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 10h
+  storage:
+    back:
+    - PlushieOrangeExperiment
+  groupBy: "plushies"
+
+- type: loadout
   id: VinylDiskWantYouGoneScientist
   effects:
   - !type:JobRequirementLoadoutEffect

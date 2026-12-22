@@ -84,3 +84,6 @@ ent-OrangeExperimentCube = orange cube
 ent-BoxBuildABuddyOrangeExperiment = Build-a-Buddy kit
     .desc = "Orrie the Orange" Build-a-Buddy kit. Mostly spare parts.
     .suffix = { species-name-orange-experiment }
+
+ent-PlushieOrangeExperiment = orange plushie
+    .desc = Seems like publishers were a bit lazy. It's missing two more arms.

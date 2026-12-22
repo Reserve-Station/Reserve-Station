@@ -101,3 +101,7 @@ ent-OrangeExperimentCube = кубик эксперимента SCAV-2
 ent-BoxBuildABuddyOrangeExperiment = { ent-BoxBuildABuddyHuman }
     .desc = Набор для создания приятеля "SCAV-2". В основном запасные части.
     .suffix = { species-name-orange-experiment }
+
+ent-PlushieOrangeExperiment = { ent-PlushieExperiment }
+    .desc = Похоже, издатели слегка поленились. Двух рук не хватает.
+    .suffix = { ent-BasePlushie.suffix }, { species-name-orange-experiment }

@@ -62,3 +62,29 @@
     - 0,0,7,3
 
 # endregion Build-a-Buddy kit
+
+# region Plushies
+
+- type: entity
+  parent: PlushieAlbinoExperiment
+  id: PlushieOrangeExperiment
+  components:
+  - type: Sprite
+    color: &orange_experiment_fur "#F4C48E"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        shader: shaded
+        color: *orange_experiment_fur
+      right:
+      - state: inhand-right
+        shader: shaded
+        color: *orange_experiment_fur
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: *orange_experiment_fur
+
+# endregion Plushies
