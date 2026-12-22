@@ -4,10 +4,10 @@ cult-examine-teleport = Warps everything above it to another chosen teleport run
 cult-examine-revive = Requires a dead, mindless, or inactive cultist placed upon the rune.
     For each three bodies sacrificed to the dark patron, one body will be mended and their mind awoken.
 cult-examine-barrier = Makes a temporary invisible wall to block passage. Single use.
-cult-examine-summoning = Summons a single cultist to the rune. Requires 2 invokers.
-cult-examine-blood-boil = Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires 3 invokers.
+cult-examine-summoning = Summons a single cultist to the rune. Requires { $invokers } invokers.
+cult-examine-blood-boil = Boils the blood of non-believers who can see the rune, rapidly dealing extreme amounts of damage. Requires { $invokers } invokers.
 cult-examine-apocalypse = A harbinger of the end times. Grows in strength with the cult's desperation - but at the risk of... side effects.
-cult-examine-dimensional-rending = Tears apart dimensional barriers, calling forth the Geometer. Requires 10 invokers.
+cult-examine-dimensional-rending = Tears apart dimensional barriers, calling forth the Geometer. Requires { $invokers } invokers.
 cult-examine-barrier-object = Can be dispelled by using a ritual dagger.
 cult-dispel-barrier = You tap the barrier with your dagger and it vanishes.
 cult-deconvert-taunt-blood = Your blood is your bond - you are nothing without it

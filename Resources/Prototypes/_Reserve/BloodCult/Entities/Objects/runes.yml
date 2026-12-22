@@ -207,7 +207,7 @@
     - state: rending
       map: [ "enum.RendingRuneVisuals.Layer" ]
   - type: CultRune
-    requiredInvokers: 10
+    requiredInvokers: 7
     invokeChatType: Speak
     invokePhrase: "TOK-LYR RQA-NAP G'OLT-ULOFT!!!"
   - type: CultRuneRending

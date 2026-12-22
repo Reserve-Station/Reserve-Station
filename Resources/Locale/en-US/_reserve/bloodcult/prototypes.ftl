@@ -68,11 +68,13 @@ ent-BloodBoltBarrage = blood bolt barrage
     .desc = A crackling orb of blood-red energy, straining for the chance to kill. Simply point at the target, and let it loose.
 
 ent-BloodBoltProjectile = blood bolt
+    .desc = A bolt of hardened blood.
 
 ent-BloodCultBarrier = cult barrier
     .desc = An eldritch cultist barrier.
 
 ent-BloodCultFallbackRitualArea = emergency ritual area
+    .desc = Lets the cult perform the ritual anywhere on the station when there are too few ritual sites.
 
 ent-BloodOrb = blood orb
     .desc = A solid orb of crystalized blood, likely taken unwillingly. The orb can be used to transfer vitae between the faithful.
@@ -108,11 +110,13 @@ ent-ConstructHarvester = harvester
     .desc = A long, thin construct built to herald Nar'Sie's rise. It'll be all over soon.
 
 ent-ConstructJuggernaut = juggernaut
+    .desc = { ent-ConstructJuggernautBase.desc }
 
 ent-ConstructJuggernautBase = juggernaut
     .desc = A massive, armored construct built to spearhead attacks and soak up enemy fire.
 
 ent-ConstructJuggernautHoly = purified juggernaut
+    .desc = { ent-ConstructJuggernautBase.desc }
 
 ent-ConstructShell = construct shell
     .desc = An empty construct shell awaiting a soulstone to whirr to life.
@@ -124,6 +128,7 @@ ent-ConstructWraithBase =
     .desc = A wicked, clawed shell constructed to assassinate enemies and sow chaos behind enemy lines.
 
 ent-ConstructWraithHoly = purified wraith
+    .desc = { ent-ConstructWraithBase.desc }
 
 ent-CultBola = nar'sien bola
     .desc = A strong bola, bound with dark magic that allows it to pass harmlessly through Nar'Sien cultists. Throw it to trip and slow your victim.
@@ -147,22 +152,31 @@ ent-CultPylon = cult pylon
     .desc = A floating crystal that slowly heals those faithful to Nar'Sie.
 
 ent-CultRuneApocalypse = rune of apocalypse
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneBarrier = rune of barrier
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneBloodBoil = rune of boiling blood
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneDimensionalRending = rune of dimensional rending
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneEmpower = rune of empower
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneOffering = rune of offering
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneRevive = rune of rejuvenation
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneSummoning = rune of summoning
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneTeleport = rune of teleportation
+    .desc = { ent-BaseCultRune.desc }
 
 ent-CultRuneUnfinishedLarge = large blood ring
     .desc = A huge smearing of blood in a circle, it's distinctly evil and unnatural.
@@ -171,10 +185,13 @@ ent-CultRuneUnfinishedRegular = blood ring
     .desc = A sizeable smearing of blood, it definitely isn't red crayon.
 
 ent-CultTeleportInEffect = Teleport in
+    .desc = A flash of blood where a cultist arrives.
 
 ent-CultTeleportOutEffect = Teleport out
+    .desc = A flash of blood where a cultist vanished.
 
 ent-CultTileSpawnEffect = cult tile effect
+    .desc = Runed flooring seeps up through the plating.
 
 ent-EldritchLongsword = eldritch longsword
     .desc = A sword humming with unholy energy. It glows with a dim red light.
@@ -183,29 +200,37 @@ ent-KillTargetCultObjective = Sacrifice someone
     .desc = Our Goddess Nar'Sie demands we sacrifice this fool for Her glory.
 
 ent-MindRoleBloodCultConstruct = Blood Cult Construct Role
+    .desc = { ent-BaseMindRoleAntag.desc }
 
 ent-MindRoleBloodCultLeader = Blood Cult Leader Role
+    .desc = { ent-BaseMindRoleAntag.desc }
 
 ent-MindRoleBloodCultist = Blood Cultist Role
+    .desc = { ent-BaseMindRoleAntag.desc }
 
 ent-MindRolePurifiedConstruct = Purified Construct Role
+    .desc = { ent-BaseMindRole.desc }
 
 ent-MirrorShieldCult = mirror shield
     .desc = An infamous shield used by Nar'Sien sects to confuse and disorient their enemies.
 
 ent-ProjectileGauntletEcho = gauntlet echo
+    .desc = The echo of a juggernaut's gauntlet strike.
 
 ent-RunedMetal = runic metal
     .desc = An unusual sheet of metal with a pulsating rune.
     .suffix = Full
 
 ent-RunedMetal1 =
+    .desc = { ent-RunedMetal.desc }
     .suffix = Single
 
 ent-RunedMetal20 =
+    .desc = { ent-RunedMetal.desc }
     .suffix = 20
 
 ent-RunedMetal4 =
+    .desc = { ent-RunedMetal.desc }
     .suffix = 4
 
 ent-ShadowShackles = shadow shackles
@@ -233,3 +258,4 @@ ent-WhetstoneCult = eldritch whetstone
     .desc = A block, empowered by dark magic. Sharp weapons will be enhanced when used on the stone.
 
 ent-WraithJaunt = jaunt
+    .desc = A wraith slipping through the veil.

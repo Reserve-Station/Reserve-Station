@@ -33,7 +33,7 @@ public sealed class BloodCultFinalRitualTest
 
     [TestCase(false)]
     [TestCase(true)]
-    public async Task FinalRitualRequiresTenAndTransformsCultists(bool instantFinalAttempt)
+    public async Task FinalRitualRequiresInvokersAndTransformsCultists(bool instantFinalAttempt)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -53,7 +53,11 @@ public sealed class BloodCultFinalRitualTest
         var stations = server.System<StationSystem>();
         var area = server.System<BloodCultAreaSystem>();
         var transform = server.System<SharedTransformSystem>();
-        var sessions = await server.AddBloodCultTestPlayers(11);
+        Assert.That(server.ProtoMan.Index<EntityPrototype>(Rending.Id)
+            .TryGetComponent<CultRuneComponent>(out var rendingRune, em.ComponentFactory), Is.True);
+        var required = rendingRune!.RequiredInvokers;
+        // The sacrifice victim, then one cultist short of the ritual, then the last invoker.
+        var sessions = await server.AddBloodCultTestPlayers(required + 1);
         EntityUid rule = default;
         EntityUid rune = default;
         EntityUid invoker = default;
@@ -74,7 +78,7 @@ public sealed class BloodCultFinalRitualTest
             Assert.That(state.RitualAreas, Does.Contain(Beacon));
             Assert.That(area.GetArea(map.GridCoords, (rule, state)), Is.EqualTo(Beacon));
 
-            for (var i = 1; i <= 9; i++)
+            for (var i = 1; i < required; i++)
             {
                 var member = Spawn(sessions[i]);
                 Assert.That(rules.Convert(rule, member), Is.True);
@@ -93,14 +97,13 @@ public sealed class BloodCultFinalRitualTest
             transform.SetCoordinates(sessions[0].AttachedEntity!.Value, map.GridCoords.Offset(new Vector2(6, 0)));
             rune = runes.TrySpawnRune(invoker, map.GridCoords, Rending)!.Value;
             var runeComp = em.GetComponent<CultRuneComponent>(rune);
-            Assert.That(runeComp.RequiredInvokers, Is.EqualTo(10));
             Assert.That(state.RitualAreas, Does.Not.Contain(Beacon));
             Assert.That(runes.TrySpawnRune(invoker, map.GridCoords, Rending), Is.Null);
             Assert.That(runes.InvokeRune((rune, runeComp), invoker), Is.Not.Null);
             Assert.That(state.NarSieSummoned, Is.False);
 
-            var tenth = Spawn(sessions[10]);
-            Assert.That(rules.Convert(rule, tenth), Is.True);
+            var last = Spawn(sessions[required]);
+            Assert.That(rules.Convert(rule, last), Is.True);
             var abandoned = rune;
             Assert.That(runes.InvokeRune((abandoned, em.GetComponent<CultRuneComponent>(abandoned)), invoker), Is.Null,
                 "Failing the headcount must not start a cooldown");
@@ -149,10 +152,10 @@ public sealed class BloodCultFinalRitualTest
             }
             else
             {
-                for (var i = 2; i <= 10; i++)
+                for (var i = 2; i <= required; i++)
                     transform.SetCoordinates(sessions[i].AttachedEntity!.Value, map.GridCoords.Offset(new Vector2(6, 0)));
                 Assert.That(runes.CanCompleteRune(rune, invoker), Is.True,
-                    "The nine helpers can leave to defend the area once the ritual has begun");
+                    "The other invokers can leave to defend the area once the ritual has begun");
             }
         });
 
@@ -162,7 +165,7 @@ public sealed class BloodCultFinalRitualTest
             Assert.That(state.NarSieSummoned, Is.True);
             Assert.That(state.WinCondition, Is.EqualTo(CultWinCondition.Win));
             Assert.That(state.Cultists, Is.Empty);
-            for (var i = 1; i <= 10; i++)
+            for (var i = 1; i <= required; i++)
             {
                 var harvester = sessions[i].AttachedEntity!.Value;
                 Assert.That(em.GetComponent<MetaDataComponent>(harvester).EntityPrototype?.ID, Is.EqualTo("ConstructHarvester"));

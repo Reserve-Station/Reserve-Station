@@ -6,7 +6,7 @@
   id: BaseBloodCultRule
   components:
   - type: GameRule
-    minPlayers: 30
+    minPlayers: 25
   - type: BloodCultRule
     # TODO: base it off map areas with a habitable blacklist for maints and stuff
     areaPool:

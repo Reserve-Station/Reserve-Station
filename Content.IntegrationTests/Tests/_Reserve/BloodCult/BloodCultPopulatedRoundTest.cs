@@ -10,6 +10,7 @@ using Content.Shared.Administration;
 using Content.Server.GameTicking;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
+using Content.Shared.GameTicking.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
@@ -18,6 +19,7 @@ using Content.Shared.Storage;
 using Content.Shared.Verbs;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Reserve.BloodCult;
 
@@ -37,7 +39,7 @@ public sealed class BloodCultPopulatedRoundTest
 
     [TestCase("BloodCult")]
     [TestCase("Secret")]
-    public async Task BloodCultStartsWithThirtyPlayersAndAdminCanAssignAdditionalCultist(string preset)
+    public async Task BloodCultStartsAtMinimumPlayersAndAdminCanAssignAdditionalCultist(string preset)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -58,7 +60,11 @@ public sealed class BloodCultPopulatedRoundTest
         if (preset == "Secret")
             server.CfgMan.SetCVar(CCVars.SecretWeightPrototype, TestSecretWeights);
 
-        var dummies = await server.AddBloodCultTestPlayers(29);
+        Assert.That(server.ProtoMan.Index<EntityPrototype>("BloodCult")
+            .TryGetComponent<GameRuleComponent>(out var cultRule, em.ComponentFactory), Is.True);
+        var players = cultRule!.MinPlayers;
+        // The connected test client is one of the players.
+        var dummies = await server.AddBloodCultTestPlayers(players - 1);
         await pair.RunTicksSync(5);
         var volunteers = dummies.Take(5).ToArray();
         foreach (var volunteer in volunteers)
@@ -69,7 +75,7 @@ public sealed class BloodCultPopulatedRoundTest
         {
             ticker.SetGamePreset(preset);
             ticker.ToggleReadyAll(true);
-            Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay), Is.EqualTo(30));
+            Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay), Is.EqualTo(players));
             // Exercise the non-forced normal start path, with the production minimum player count.
             ticker.StartRound();
         });
@@ -79,7 +85,7 @@ public sealed class BloodCultPopulatedRoundTest
         {
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
             Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(preset));
-            Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.JoinedGame), Is.EqualTo(30));
+            Assert.That(ticker.PlayerGameStatuses.Values.Count(x => x == PlayerGameStatus.JoinedGame), Is.EqualTo(players));
             var rule = ticker.GetActiveGameRules().Single(x => em.HasComponent<BloodCultRuleComponent>(x));
             var state = em.GetComponent<BloodCultRuleComponent>(rule);
             Assert.That(state.RitualAreas, Has.Count.EqualTo(3));
@@ -114,7 +120,7 @@ public sealed class BloodCultPopulatedRoundTest
             Assert.That(em.GetComponent<AntagSelectionComponent>(rule).AssignedMinds.Count, Is.EqualTo(oldCount + 1));
             Assert.That(verbs.GetLocalVerbs(target, admin, typeof(Verb), force: true).Any(x => x.Text == expected), Is.False);
             Assert.That(state.Cultists.Count(x => em.HasComponent<BloodCultLeaderComponent>(x)), Is.EqualTo(1));
-            TestContext.Out.WriteLine($"ROUND_QA preset=BloodCult players=30 natural={oldCount} adminAssigned={state.Cultists.Count} zones={state.RitualAreas.Count}");
+            TestContext.Out.WriteLine($"ROUND_QA preset=BloodCult players={players} natural={oldCount} adminAssigned={state.Cultists.Count} zones={state.RitualAreas.Count}");
 
             var rules = server.System<BloodCultRuleSystem>();
             var mobs = server.System<MobStateSystem>();

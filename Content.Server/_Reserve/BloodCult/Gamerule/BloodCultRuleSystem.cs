@@ -393,11 +393,7 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
 
     private bool EndsBloodCultRound(EntityUid rule)
     {
-        if (MetaData(rule).EntityPrototype?.ID != "BloodCult")
-            return false;
-
-        return GameTicker.CurrentPreset?.ID is "BloodCult" or "Secret"
-            or "SecretPlusMid" or "SecretPlusHigh" or "SecretPlusLowpop";
+        return MetaData(rule).EntityPrototype?.ID == "BloodCult";
     }
 
     private void PickTarget(Entity<BloodCultRuleComponent> rule)
