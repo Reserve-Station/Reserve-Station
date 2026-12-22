@@ -24,3 +24,7 @@ ent-CrateScienceBuildABuddy = { ent-CrateScienceSecure } с наборами "С
 ## Справочник
 
 guide-entry-experimental-xenobiology = Биоэксперименты
+
+## Хирургия
+
+surgery-ui-window-steps-error-no-limb-slot = Здесь нет свободного места для этой конечности.

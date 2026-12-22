@@ -11,8 +11,16 @@ species-name-orange-experiment = Савианец SCAV-2
 marking-OrangeExperimentEarsBase = Уши эксперимента SCAV-2
 marking-OrangeExperimentTailBase = Хвост эксперимента SCAV-2
 marking-OrangeExperimentEyesBase = Глаза эксперимента SCAV-2
-marking-OrangeExperimentLowArmsBase = Нижние руки эксперимента SCAV-2
-marking-OrangeExperimentLowArmsBandageLeft = Нижние руки эксперимента SCAV-2 (перевязана левая)
+marking-OrangeExperimentLowLeftArm = Нижняя левая рука эксперимента SCAV-2
+marking-OrangeExperimentLowRightArm = Нижняя правая рука эксперимента SCAV-2
+marking-OrangeExperimentLowLeftHand = Нижняя левая кисть эксперимента SCAV-2
+marking-OrangeExperimentLowRightHand = Нижняя правая кисть эксперимента SCAV-2
+marking-OrangeExperimentLowLeftArmBandaged = Нижняя левая рука эксперимента SCAV-2 (перевязана)
+
+markings-category-LowerLeftArm = Нижняя левая рука
+markings-category-LowerRightArm = Нижняя правая рука
+markings-category-LowerLeftHand = Нижняя левая кисть
+markings-category-LowerRightHand = Нижняя правая кисть
 
 ## Мобы
 

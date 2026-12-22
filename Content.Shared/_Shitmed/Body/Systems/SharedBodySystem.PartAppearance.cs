@@ -152,6 +152,11 @@ public partial class SharedBodySystem
         if (partAppearance.ID != null && partAppearance.Type is { } type) // Reserve edit: Scav experiment
             _humanoid.SetBaseLayerId(uid, type, partAppearance.ID, sync: true, bodyAppearance); // Reserve edit: Scav experiment
 
+        // Reserve edit start: Scav experiment - a fresh extra limb gets the species' default markings
+        if (IsExtraLimb(args.Part, partAppearance) && partAppearance.Markings.Count == 0)
+            partAppearance.Markings = GetDefaultExtraLimbMarkings(partAppearance.Type!.Value, bodyAppearance);
+        // Reserve edit end: Scav experiment
+
         UpdateAppearance(uid, partAppearance);
     }
 
@@ -168,6 +173,21 @@ public partial class SharedBodySystem
         // have one, and their part is gibbed, the markings will not be removed or applied properly.
         if (!TryComp<BodyPartAppearanceComponent>(args.Part, out partAppearance))
             partAppearance = EnsureComp<BodyPartAppearanceComponent>(args.Part);
+
+        // Reserve edit start: Scav experiment - extra limbs start before the markings load, so take what is drawn now
+        if (IsExtraLimb(args.Part, partAppearance) && partAppearance.Type is { } extraLayer)
+        {
+            partAppearance.Markings.Clear();
+            foreach (var layer in HumanoidVisualLayersExtension.Sublayers(extraLayer))
+            {
+                var category = MarkingCategoriesConversion.FromHumanoidVisualLayers(layer);
+                if (bodyAppearance.MarkingSet.Markings.TryGetValue(category, out var markingList))
+                    partAppearance.Markings[layer] = markingList.Select(m => new Marking(m.MarkingId, m.MarkingColors.ToList())).ToList();
+            }
+
+            Dirty(args.Part, partAppearance);
+        }
+        // Reserve edit end: Scav experiment
 
         RemoveAppearance(uid, partAppearance, args.Part);
     }
@@ -219,6 +239,41 @@ public partial class SharedBodySystem
         }
         RemoveBodyMarkings(entity, component, bodyAppearance);
     }
+
+    // Reserve edit start: Scav experiment
+    /// <summary>
+    /// Whether the part is drawn on its own layer instead of the usual one for its type, like the lower arms of SCAV-2.
+    /// </summary>
+    public bool IsExtraLimb(EntityUid part, BodyPartAppearanceComponent? appearance = null, BodyPartComponent? partComp = null)
+    {
+        return Resolve(part, ref appearance, false)
+            && Resolve(part, ref partComp, false)
+            && appearance.Type is { } type
+            && type != partComp.ToHumanoidLayers();
+    }
+
+    private Dictionary<HumanoidVisualLayers, List<Marking>> GetDefaultExtraLimbMarkings(HumanoidVisualLayers layer, HumanoidAppearanceComponent bodyAppearance)
+    {
+        var result = new Dictionary<HumanoidVisualLayers, List<Marking>>();
+        var category = MarkingCategoriesConversion.FromHumanoidVisualLayers(layer);
+        var species = Prototypes.Index(bodyAppearance.Species);
+        if (!Prototypes.Index(species.MarkingPoints).Points.TryGetValue(category, out var points))
+            return result;
+
+        var markings = new List<Marking>();
+        foreach (var markingId in points.DefaultMarkings)
+        {
+            if (!_markingManager.Markings.TryGetValue(markingId, out var prototype))
+                continue;
+
+            var colors = MarkingColoring.GetMarkingLayerColors(prototype, bodyAppearance.SkinColor, bodyAppearance.EyeColor, bodyAppearance.MarkingSet);
+            markings.Add(new Marking(markingId, colors));
+        }
+
+        result[layer] = markings;
+        return result;
+    }
+    // Reserve edit end: Scav experiment
 
     protected abstract void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component);
 

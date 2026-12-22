@@ -197,7 +197,22 @@
     Chest:
       points: 10
       required: false
-      defaultMarkings: [ OrangeExperimentLowArmsBase ]
+    LowerLeftArm:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowLeftArm ]
+    LowerRightArm:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowRightArm ]
+    LowerLeftHand:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowLeftHand ]
+    LowerRightHand:
+      points: 1
+      required: false
+      defaultMarkings: [ OrangeExperimentLowRightHand ]
     UndergarmentBottom:
       points: 1
       required: false
@@ -276,40 +291,62 @@
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
     state: eyes_eyelids
 
-# The lower arms are drawn by a chest marking, so they stay under clothing.
+# Each lower limb is drawn by a chest marking in its own category, so it stays under clothing
+# and goes away with its part.
 - type: marking
-  id: OrangeExperimentLowArmsBase
+  id: OrangeExperimentLowLeftArm
   bodyPart: Chest
-  markingCategory: Chest
+  markingCategory: LowerLeftArm
   forcedColoring: true
   followSkinColor: true
   speciesRestriction: [ OrangeExperiment ]
   sprites:
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
     state: low_l_arm
+
+- type: marking
+  id: OrangeExperimentLowRightArm
+  bodyPart: Chest
+  markingCategory: LowerRightArm
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
     state: low_r_arm
+
+- type: marking
+  id: OrangeExperimentLowLeftHand
+  bodyPart: Chest
+  markingCategory: LowerLeftHand
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
     state: low_l_hand
+
+- type: marking
+  id: OrangeExperimentLowRightHand
+  bodyPart: Chest
+  markingCategory: LowerRightHand
+  forcedColoring: true
+  followSkinColor: true
+  speciesRestriction: [ OrangeExperiment ]
+  sprites:
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
     state: low_r_hand
 
 - type: marking
-  id: OrangeExperimentLowArmsBandageLeft
+  id: OrangeExperimentLowLeftArmBandaged
   bodyPart: Chest
-  markingCategory: Chest
+  markingCategory: LowerLeftArm
   forcedColoring: true
   followSkinColor: true
   speciesRestriction: [ OrangeExperiment ]
   sprites:
   - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/scars.rsi
     state: bandaged_low_l_arm
-  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
-    state: low_r_arm
-  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
-    state: low_l_hand
-  - sprite: _Reserve/Bioexperiments/Orange/Mobs/Species/OrangeExperiment/parts.rsi
-    state: low_r_hand
 
 # endregion Markings
 

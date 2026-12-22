@@ -267,7 +267,13 @@ public abstract partial class SharedSurgerySystem
         var slotName = removedComp.Symmetry != null
                 ? $"{removedComp.Symmetry?.ToString().ToLower()} {removedComp.Part.ToString().ToLower()}"
                 : removedComp.Part.ToString().ToLower();
-        slotName = GetFreePartSlot(args.Part, slotName) ?? slotName; // Reserve edit: Scav experiment
+        // Reserve edit start: Scav experiment - normal limbs go to normal slots, extra limbs to extra slots
+        var extra = _body.IsExtraLimb(args.Tool);
+        var freeSlot = GetFreePartSlot(args.Part, slotName, extra);
+        if (extra && freeSlot == null)
+            return;
+        slotName = freeSlot ?? slotName;
+        // Reserve edit end: Scav experiment
         _body.TryCreatePartSlot(args.Part, slotName, partComp.PartType, partComp.Symmetry, out var _);
         _body.AttachPart(args.Part, slotName, args.Tool);
         EnsureComp<BodyPartReattachedComponent>(args.Tool);
@@ -319,9 +325,11 @@ public abstract partial class SharedSurgerySystem
 
     private void OnAddPartCheck(Entity<SurgeryAddPartStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
+        // Reserve edit start: Scav experiment - done once a part was attached, not when any part of the type is there
         if (!TryComp(args.Surgery, out SurgeryPartRemovedConditionComponent? removedComp)
-            || !_body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).Any())
+            || !_body.GetBodyChildrenOfType(args.Body, removedComp.Part, symmetry: removedComp.Symmetry).Any(p => HasComp<BodyPartReattachedComponent>(p.Id)))
             args.Cancelled = true;
+        // Reserve edit end: Scav experiment
     }
 
     private void OnRemovePartStep(Entity<SurgeryRemovePartStepComponent> ent, ref SurgeryStepEvent args)
@@ -1047,6 +1055,17 @@ public abstract partial class SharedSurgerySystem
 
         var check = new SurgeryCanPerformStepEvent(user, body, tool, slot);
         RaiseLocalEvent(step, ref check);
+
+        // Reserve edit start: Scav experiment - a limb needs a free slot of its kind
+        if (check.IsValid
+            && HasComp<SurgeryAddPartStepComponent>(step)
+            && _partQuery.TryComp(tool, out var toolPart)
+            && GetFreePartSlot(part, GetLimbSlotName(toolPart), _body.IsExtraLimb(tool)) == null)
+        {
+            check.Invalid = StepInvalidReason.ToolInvalid;
+            check.Popup = Loc.GetString("surgery-ui-window-steps-error-no-limb-slot");
+        }
+        // Reserve edit end: Scav experiment
         if (check.IsValid) // if the step doesn't stop it check the body after
             RaiseLocalEvent(body, ref check);
 
@@ -1062,6 +1081,15 @@ public abstract partial class SharedSurgerySystem
 
         return false;
     }
+
+    // Reserve edit start: Scav experiment
+    private static string GetLimbSlotName(BodyPartComponent part)
+    {
+        return part.Symmetry != BodyPartSymmetry.None
+            ? $"{part.Symmetry.ToString().ToLower()} {part.PartType.ToString().ToLower()}"
+            : part.PartType.ToString().ToLower();
+    }
+    // Reserve edit end: Scav experiment
 
     private bool CanPerformStep(EntityUid user, EntityUid body, EntityUid part, EntityUid step, EntityUid tool, bool doPopup)
     {

@@ -23,3 +23,7 @@ ent-CrateScienceBuildABuddy = Build-a-Buddy kits crate
 ## Guidebook
 
 guide-entry-experimental-xenobiology = { research-technology-experimental-xenobiology }
+
+## Surgery
+
+surgery-ui-window-steps-error-no-limb-slot = There's no free place for this limb here.

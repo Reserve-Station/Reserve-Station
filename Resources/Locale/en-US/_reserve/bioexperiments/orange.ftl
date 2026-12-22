@@ -11,8 +11,16 @@ species-name-orange-experiment = Orange
 marking-OrangeExperimentEarsBase = Orange Ears
 marking-OrangeExperimentTailBase = Orange Tail
 marking-OrangeExperimentEyesBase = Orange Eyes
-marking-OrangeExperimentLowArmsBase = Orange Lower Arms
-marking-OrangeExperimentLowArmsBandageLeft = Orange Lower Arms (Left Bandaged)
+marking-OrangeExperimentLowLeftArm = Orange Lower Left Arm
+marking-OrangeExperimentLowRightArm = Orange Lower Right Arm
+marking-OrangeExperimentLowLeftHand = Orange Lower Left Hand
+marking-OrangeExperimentLowRightHand = Orange Lower Right Hand
+marking-OrangeExperimentLowLeftArmBandaged = Orange Lower Left Arm (Bandaged)
+
+markings-category-LowerLeftArm = Lower Left Arm
+markings-category-LowerRightArm = Lower Right Arm
+markings-category-LowerLeftHand = Lower Left Hand
+markings-category-LowerRightHand = Lower Right Hand
 
 ## Mobs
 

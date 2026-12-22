@@ -348,8 +348,11 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnPartRemovedConditionValid(Entity<SurgeryPartRemovedConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (GetFreePartSlot(args.Part, ent.Comp.Connection) != null) // Reserve edit: Scav experiment
+        // Reserve edit start: Scav experiment
+        if (GetFreePartSlot(args.Part, ent.Comp.Connection, false) != null
+            || GetFreePartSlot(args.Part, ent.Comp.Connection, true) != null)
             return;
+        // Reserve edit end: Scav experiment
 
         if (!_body.CanAttachToSlot(args.Part, ent.Comp.Connection))
         {
@@ -367,16 +370,17 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     // Reserve edit start: Scav experiment - extra limbs use slots like "left arm lower"
     /// <summary>
-    /// Returns an empty child slot of the part named <paramref name="slotId"/> or starting with it, the exact name first.
+    /// Returns an empty child slot of the part: the one named <paramref name="slotId"/>,
+    /// or for <paramref name="extra"/> limbs one whose name starts with it.
     /// </summary>
-    private string? GetFreePartSlot(EntityUid part, string slotId)
+    private string? GetFreePartSlot(EntityUid part, string slotId, bool extra)
     {
         if (!_partQuery.TryComp(part, out var partComp))
             return null;
 
-        foreach (var slot in partComp.Children.Keys.OrderBy(s => s != slotId))
+        foreach (var slot in partComp.Children.Keys)
         {
-            if (slot != slotId && !slot.StartsWith(slotId + " "))
+            if (extra ? !slot.StartsWith(slotId + " ") : slot != slotId)
                 continue;
 
             if (!_container.TryGetContainer(part, SharedBodySystem.GetPartSlotContainerId(slot), out var container)
