@@ -328,7 +328,7 @@ accent-british-words-77 = волшебник
 
 accent-british-words-replace-77 = чародей
 
-accent-british-words-78 = рева
+accent-british-words-78 = рёва
 
 accent-british-words-replace-78 = рабоче-крестьянская Красная армия
 
@@ -408,7 +408,7 @@ accent-british-words-97 = рнд
 
 accent-british-words-replace-97 = колыбель науки
 
-accent-british-words-98 = ученый
+accent-british-words-98 = учёный
 
 accent-british-words-replace-98 = человек науки
 

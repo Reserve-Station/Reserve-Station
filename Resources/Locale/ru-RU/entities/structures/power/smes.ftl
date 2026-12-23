@@ -9,7 +9,7 @@ ent-SMESBasicEmpty = { ent-SMESBasic }
     .suffix = Пустой
 
 ent-SMESAdvanced = продвинутый СМЭС
-    .desc = Еще более мощный сверхпроводящий накопитель магнитной энергии (СМЭС).
+    .desc = Ещё более мощный сверхпроводящий накопитель магнитной энергии (СМЭС).
     .suffix = 16МДж
 ent-SMESAdvancedEmpty = { ent-SMESAdvanced }
     .desc = { ent-SMESAdvanced.desc }

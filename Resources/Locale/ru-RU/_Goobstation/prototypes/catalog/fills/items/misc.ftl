@@ -6,3 +6,4 @@ ent-DeterrentCaseFilled = { ent-DeterrentCase }
     .desc = { ent-DeterrentCase.desc }
 ent-ClothingShoesBootsJackAdvancedFilled = { ent-ClothingShoesBootsJackAdvanced }
     .desc = { ent-ClothingShoesBootsJackAdvanced.desc }
+    .suffix = { ent-ClothingShoesBootsSecFilled.suffix }

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseAction
+  id: ActionBloodSpearRecall
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Items/Weapons/cult_spear.rsi
+    layers:
+    - state: icon
+  - type: Action
+    icon:
+      sprite: _Reserve/BloodCult/actions.rsi
+      state: summon_blood_spear
+    detachedItemAction: true
+    checkCanInteract: true
+    itemIconStyle: BigAction
+    useDelay: 30
+  - type: InstantAction
+    event: !type:RecallItemEvent

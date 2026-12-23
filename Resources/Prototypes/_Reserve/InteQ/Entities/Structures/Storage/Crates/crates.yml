@@ -1,0 +1,23 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateInteQ
+  name: inteq crate
+  description: A brown steel crate with the signature orange shield of the InteQ PMC.
+  components:
+  - type: Icon
+    sprite: _Reserve/InteQ/Structures/Storage/Crates/inteq.rsi
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Storage/Crates/inteq.rsi
+
+- type: entity
+  parent: CrateBaseSecure
+  id: CrateInteQSecure
+  name: secure inteq crate
+  description: A brown steel crate with the signature orange shield of the InteQ PMC.
+  components:
+  - type: Icon
+    sprite: _Reserve/InteQ/Structures/Storage/Crates/inteq_secure.rsi
+  - type: Sprite
+    sprite: _Reserve/InteQ/Structures/Storage/Crates/inteq_secure.rsi
+  - type: AccessReader
+    access: [["InteQVanguardLeader"], ["InteQVanguard"]]

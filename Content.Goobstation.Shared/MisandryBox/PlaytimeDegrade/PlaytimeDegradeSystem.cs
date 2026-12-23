@@ -6,7 +6,7 @@
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.CombatMode;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;

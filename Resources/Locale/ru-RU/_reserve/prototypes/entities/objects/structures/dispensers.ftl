@@ -10,9 +10,13 @@ ent-LaughterDispenser = раздатчик смеха
 
 ent-EnergyDrinkDispenser = энерго-раздатчик напитков
     .desc = { ent-EnergyChemDispenser.desc }
+    .suffix = Энергетический
 ent-EnergySodaDispenser = энерго-раздатчик газировки
     .desc = { ent-EnergyChemDispenser.desc }
+    .suffix = Энергетический
 ent-EnergyBoozeDispenser = энерго-раздатчик алкоголя
     .desc = { ent-EnergyChemDispenser.desc }
+    .suffix = Энергетический
 ent-EnergySauceDispenser = энерго-раздатчик соусов
     .desc = { ent-EnergyChemDispenser.desc }
+    .suffix = Энергетический

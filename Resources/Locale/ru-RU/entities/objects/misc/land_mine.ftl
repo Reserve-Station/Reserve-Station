@@ -1,11 +1,14 @@
-ent-BaseLandMine = { "" }
-    .desc = { "" }
+ent-BaseLandMine = мина
+    .desc = Напольная мина.
 ent-LandMineKick = кикающая мина
     .desc = { ent-BaseLandMine.desc }
+    .suffix = Взведённая
 ent-LandMineModular = модульная мина
     .desc = Этот плохиш может скрывать в себе множество опасностей. Или велосипедный клаксон.
+    .suffix = Взведённая
 ent-LandMineExplosive = взрывная мина
     .desc = { ent-BaseLandMine.desc }
+    .suffix = Взведённая
 
 ent-LandMineKickUnarmed = { ent-LandMineKick }
     .desc = { ent-LandMineKick.desc }

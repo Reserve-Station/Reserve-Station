@@ -7,7 +7,13 @@ strippable-component-item-slot-free-message = { CAPITALIZE($owner) } не име
 strippable-component-cannot-unequip-message = { CAPITALIZE($owner) } не может экипировать это!
 strippable-component-cannot-drop-message = { CAPITALIZE($owner) } не может отпустить это!
 strippable-component-alert-owner = { CAPITALIZE($user) } снимает с вас { $item }!
-strippable-component-alert-owner-hidden = Вы чувствуете, как кто-то копается в вашем { $slot }!
+strippable-component-alert-owner-hidden = Вы чувствуете, как кто-то копается в { $slot ->
+        [pocket1] вашем кармане
+        [pocket2] вашем кармане
+        [pocket3] вашем кармане
+        [pocket4] вашем кармане
+       *[other] ваших вещах
+    }!
 strippable-component-alert-owner-insert = { CAPITALIZE($user) } надевает на вас { $item }!
 strippable-component-alert-owner-insert-hand = { CAPITALIZE($user) } вкладывает { $item } в вашу руку!
 # generic warning for when a user interacts with your equipped items.

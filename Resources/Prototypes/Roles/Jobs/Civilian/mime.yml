@@ -11,6 +11,7 @@
   startingGear: MimeGear
   icon: "JobIconMime"
   supervisors: job-supervisors-hop
+  guides: [ Entertainment, MimeSOP ] # Reserve
   goobcoins: 10 #Goob content
   weight: 5  # Reserve edit: Fix Service Department job order
   access:

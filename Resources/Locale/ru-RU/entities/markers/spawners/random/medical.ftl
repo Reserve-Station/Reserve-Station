@@ -1,4 +1,6 @@
-ent-LootSpawnerMedicalMinor = спавнер лечебные припасы
+ent-LootSpawnerMedicalMinor = спавнер - добыча
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerMedicalClassy = спавнер лут медицинский
+    .suffix = Медицинская, Лечебные припасы
+ent-LootSpawnerMedicalClassy = спавнер - добыча
     .desc = { ent-MarkerBase.desc }
+    .suffix = Медицинская

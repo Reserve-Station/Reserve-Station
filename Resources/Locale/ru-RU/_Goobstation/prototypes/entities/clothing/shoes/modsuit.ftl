@@ -16,3 +16,5 @@ ent-ClothingModsuitBootsResearchDirector = ботинки MOD «Минерва»
     .desc = Не спасут от скольжения по собственной крови, когда голокарп летит за тобой.
 ent-ClothingModsuitBootsCaptain = ботинки MOD «Магнат»
     .desc = Эти ботинки разработаны самим МАЙКЛОМ ДЖОРДАНОМ и выкованы из древних сплавов, чувак.
+ent-ClothingModsuitBootsBrigMed = ботинки MOD «Травматолог»
+    .desc = Крутые ботинки.

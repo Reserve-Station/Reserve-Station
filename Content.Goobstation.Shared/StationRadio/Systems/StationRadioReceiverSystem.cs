@@ -4,6 +4,7 @@
 
 using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Goobstation.Shared.StationRadio.Events;
+using Content.Shared._Reserve.Audio; // Reserve edit: Jukebox Volume
 using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
@@ -27,10 +28,9 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     private void OnPowerChanged(EntityUid uid, StationRadioReceiverComponent comp, PowerChangedEvent args)
     {
         ClearStaleSound(comp);
-        if(comp.SoundEntity != null && args.Powered)
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
-        else if(comp.SoundEntity != null)
-            _audio.SetGain(comp.SoundEntity, 0);
+        // Reserve edit: Jukebox Volume - SetGain was given dB
+        if (comp.SoundEntity != null)
+            _audio.SetVolume(comp.SoundEntity, args.Powered && comp.Active ? comp.DefaultParams.Volume : float.NegativeInfinity);
     }
 
     private void OnRadioToggle(EntityUid uid, StationRadioReceiverComponent comp, ActivateInWorldEvent args)
@@ -38,7 +38,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         comp.Active = !comp.Active;
         ClearStaleSound(comp);
         if (comp.SoundEntity != null && _power.IsPowered(uid))
-            _audio.SetGain(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : 0f);
+            _audio.SetVolume(comp.SoundEntity, comp.Active ? comp.DefaultParams.Volume : float.NegativeInfinity); // Reserve edit: Jukebox Volume
     }
 
     private void ClearStaleSound(StationRadioReceiverComponent comp)
@@ -50,13 +50,15 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     private void OnMediaPlayed(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaPlayedEvent args)
     {
         var audio = _audio.PlayPredicted(args.MediaPlayed, uid, uid, comp.DefaultParams);
-        if (audio != null && _power.IsPowered(uid) && comp.Active)
-            comp.SoundEntity = audio.Value.Entity;
-        else if (audio != null && !_power.IsPowered(uid) || !comp.Active && audio != null)
-        {
-            comp.SoundEntity = audio.Value.Entity;
-            _audio.SetGain(comp.SoundEntity, 0);
-        }
+        // Reserve edit start: Jukebox Volume
+        if (audio is not { } playing)
+            return;
+
+        comp.SoundEntity = playing.Entity;
+        EnsureComp<ReserveJukeboxAudioComponent>(playing.Entity);
+        if (!_power.IsPowered(uid) || !comp.Active)
+            _audio.SetVolume(comp.SoundEntity, float.NegativeInfinity);
+        // Reserve edit end: Jukebox Volume
     }
 
     private void OnMediaStopped(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaStoppedEvent args)

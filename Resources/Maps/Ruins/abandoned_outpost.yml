@@ -26,7 +26,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: grid
+      name: Заброшенный аванпост  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 6.7773275,4.1394477
       parent: invalid

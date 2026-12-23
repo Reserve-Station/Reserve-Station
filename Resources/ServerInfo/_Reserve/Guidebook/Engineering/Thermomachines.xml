@@ -32,7 +32,7 @@
 
   Он также имеет три настройки мощности, которые определяют, насколько быстро он нагревает или охлаждает атмосферу.
 
-  Ботаники или учёныеп часто запрашивают их для поддержания температуры на своих лотках или в отделе.
+  Ботаники или учёные часто запрашивают их для поддержания температуры на своих лотках или в отделе.
 
   ## Термомашины сети труб (охладитель и нагреватель)
   Термомашины сети труб - это более мощные стационарные устройства контроля температуры, которые можно использовать для нагрева или охлаждения газа в [textlink="сети труб" link="PipeNetworks"]
@@ -67,7 +67,7 @@
     <GuideEntityEmbed Entity="GasThermoMachineHellfireFreezer"/>
   </Box>
 
- Эти машины получают [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="HeatCapacity" format="N0"/] Ватт[/color] мощности и может нагревать или охлаждать газ в сети труб до [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="MaxTemperature"/] K[/color] or as low as [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="MinTemperature"/] K[/color].
+ Эти машины получают [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="HeatCapacity" format="N0"/] Ватт[/color] мощности и может нагревать или охлаждать газ в сети труб до [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="MaxTemperature"/] K[/color] или охлаждать до [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="MinTemperature"/] K[/color].
 
   Однако они также теряют [color=orange][protodata="GasThermoMachineHellfireFreezer" comp="GasThermoMachine" member="EnergyLeakPercentage" format="P0"/][/color] энергии и воздействуют на окружающую среду, нагревая или охлаждая открытую атмосферу соответственно.
   Это может быть опасно, если не принимать надлежащих мер.

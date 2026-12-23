@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Damage;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -218,6 +218,11 @@ public sealed partial class MeleeWeaponComponent : Component
     // Goobstation
     [DataField, AutoNetworkedField]
     public bool CanWideSwing = true;
+
+    // Reserve edit start: Blood Cult - touch spells bypass physical parries.
+    [DataField]
+    public bool CanBeParried = true;
+    // Reserve edit end: Blood Cult
 
     // Goobstation
     [DataField, AutoNetworkedField]

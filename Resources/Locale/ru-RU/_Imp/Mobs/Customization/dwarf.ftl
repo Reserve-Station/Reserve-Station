@@ -1,73 +1,73 @@
 # Chest
 
-marking-DwarfConstellationChest = Созвездие на груди
+marking-DwarfConstellationChest = Грудь (созвездие)
 
 marking-DwarfConstellationChest-constellation = Созвездие на груди
 
-marking-DwarfMarkBear = Знак Медведя
+marking-DwarfMarkBear = Грудь (знак медведя)
 
-marking-DwarfMarkBear-markbear = Знак Медведя
+marking-DwarfMarkBear-markbear = Знак медведя
 
-marking-DwarfMarkCobra = Знак Кобры
+marking-DwarfMarkCobra = Грудь (знак кобры)
 
-marking-DwarfMarkCobra-markcobra = Знак Кобры
+marking-DwarfMarkCobra-markcobra = Знак кобры
 
-marking-DwarfMarkSpider = Знак Паука
+marking-DwarfMarkSpider = Грудь (знак паука)
 
-marking-DwarfMarkSpider-markspider = Знак Паука
+marking-DwarfMarkSpider-markspider = Знак паука
 
-marking-DwarfTattooShootingStar = Татуировка Падающая Звезда
+marking-DwarfTattooShootingStar = Грудь (татуировка "Падающая звезда")
 
-marking-DwarfTattooShootingStar-shootingstar = Татуировка Падающая Звезда
+marking-DwarfTattooShootingStar-shootingstar = Татуировка падающая звезда
 
-marking-DwarfBearCheeks = Светящиеся щеки
+marking-DwarfBearCheeks = Щёки (светящиеся)
 
-marking-DwarfBearCheeks-bearcheeks = Светящиеся щеки
+marking-DwarfBearCheeks-bearcheeks = Светящиеся щёки
 
-marking-DwarfConstellationHead = Созвездие на голове
+marking-DwarfConstellationHead = Голова (созвездие)
 
 marking-DwarfConstellationHead-constellation = Созвездие на голове
 
-marking-DwarfHeadGlow = Светящаяся звезда
+marking-DwarfHeadGlow = Голова (светящаяся звезда)
 
 marking-DwarfHeadGlow-glow = Светящаяся звезда
 
-marking-DwarfConstellationRArm = Созвездие на руке (правая)
+marking-DwarfConstellationRArm = Правая рука (созвездие)
 
 marking-DwarfConstellationRArm-constellation = Созвездие на руке (правая)
 
-marking-DwarfConstellationLArm = Созвездие на руке (левая)
+marking-DwarfConstellationLArm = Левая рука (созвездие)
 
 marking-DwarfConstellationLArm-constellation = Созвездие на руке (левая)
 
-marking-DwarfConstellationRLeg = Созвездие на ноге (правая)
+marking-DwarfConstellationRLeg = Правая нога (созвездие)
 
 marking-DwarfConstellationRLeg-constellation = Созвездие на ноге (правая)
 
-marking-DwarfConstellationLLeg = Созвездие на ноге (левая)
+marking-DwarfConstellationLLeg = Левая нога (созвездие)
 
 marking-DwarfConstellationLLeg-constellation = Созвездие на ноге (левая)
 
-marking-DwarfConstellationLFoot = Созвездие на стопе (левая)
+marking-DwarfConstellationLFoot = Левая стопа (созвездие)
 
 marking-DwarfConstellationLFoot-constellation = Созвездие на стопе (левая)
 
-marking-DwarfConstellationRFoot = Созвездие на стопе (правая)
+marking-DwarfConstellationRFoot = Правая стопа (созвездие)
 
 marking-DwarfConstellationRFoot-constellation = Созвездие на стопе (правая)
 
-marking-DwarfConstellationLHand = Созвездие на руке (левая)
+marking-DwarfConstellationLHand = Левая кисть (созвездие)
 
 marking-DwarfConstellationLHand-constellation = Созвездие на руке (левая)
 
-marking-DwarfMarkKangarooLHand = Знак Кенгуру (левая)
+marking-DwarfMarkKangarooLHand = Левая кисть (знак кенгуру)
 
-marking-DwarfMarkKangarooLHand-markkangaroo = Знак Кенгуру (левая)
+marking-DwarfMarkKangarooLHand-markkangaroo = Знак кенгуру (левая)
 
-marking-DwarfConstellationRHand = Созвездие на руке (правая)
+marking-DwarfConstellationRHand = Правая кисть (созвездие)
 
 marking-DwarfConstellationRHand-constellation = Созвездие на руке (правая)
 
-marking-DwarfMarkKangarooRHand = Знак Кенгуру (правая)
+marking-DwarfMarkKangarooRHand = Правая кисть (знак кенгуру)
 
-marking-DwarfMarkKangarooRHand-markkangaroo = Знак Кенгуру (правая)
+marking-DwarfMarkKangarooRHand-markkangaroo = Знак кенгуру (правая)

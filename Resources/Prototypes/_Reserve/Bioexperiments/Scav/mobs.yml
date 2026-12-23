@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Scav experiment mobs
+
+# region Mobs
+
+- type: entity
+  parent: MobScavExperiment
+  id: MobScavExperimentGhostRole
+  components:
+  - type: RandomHumanoidAppearance
+  - type: GhostRole
+    name: ghost-role-information-scav-experiment-name
+    description: ghost-role-information-scav-experiment-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: [ MobScavExperimentGhostRole, MobCombat ]
+  id: MobScavExperimentAI
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: NPCRetaliation
+  - type: FactionException
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+
+# endregion Mobs
+
+# region Spawners
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobScavExperiment
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobScavExperimentAI
+
+- type: entity
+  parent: SpawnMobScavExperiment
+  id: SpawnMobScavExperimentGhostRole
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - MobScavExperimentGhostRole
+
+# endregion Spawners

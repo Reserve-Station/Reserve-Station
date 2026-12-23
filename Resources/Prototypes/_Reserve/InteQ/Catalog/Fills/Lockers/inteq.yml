@@ -1,0 +1,60 @@
+- type: entity
+  parent: GunSafe
+  id: GunSafeInteQFilled
+  suffix: Sizo, Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: InteQSecretDocument
+    - id: BlueprintInteQ
+    - id: ManualOldFastCodes
+    - id: ClothingBackpackChameleonFill
+    - id: SecurityTechFabCircuitboard
+    - id: AngleGrinder
+  - type: AccessReader
+    access: [["InteQVanguardLeader"]]
+
+- type: entity
+  parent: LockerInteQVanguardLeader
+  id: LockerInteQVanguardLeaderSizoFilled
+  suffix: Sizo, Leader, Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: CombatKnife
+    - id: CrowbarOrange
+    - id: ManualOldFastCodes
+      prob: 0.25
+    - id: MagazineBoxPistolInteQ
+    - id: FlashlightSeclite
+    - id: Emag
+    - id: PlasmaScythe
+
+- type: entity
+  parent: LockerInteQVanguard
+  id: LockerInteQVanguardMedicSizoFilled
+  suffix: Sizo, Medic, Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: CombatKnife
+    - id: CrowbarOrange
+    - id: ManualOldFastCodes
+      prob: 0.25
+    - id: MagazineBoxPistolInteQ
+    - id: FlashlightSeclite
+    - id: MedkitCombatFilled
+
+- type: entity
+  parent: LockerInteQVanguard
+  id: LockerInteQVanguardSizoFilled
+  suffix: Sizo, Vanguard, Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: CombatKnife
+    - id: CrowbarOrange
+    - id: ManualOldFastCodes
+      prob: 0.25
+    - id: MagazineBoxPistolInteQ
+    - id: FlashlightSeclite

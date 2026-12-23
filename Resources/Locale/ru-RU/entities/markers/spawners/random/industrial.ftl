@@ -1,6 +1,6 @@
-ent-LootSpawnerIndustrial = спавнер промышленный лут
+ent-LootSpawnerIndustrial = спавнер - добыча
     .desc = { ent-MarkerBase.desc }
-    .suffix = Инструменты + Материалы
-ent-LootSpawnerIndustrialFluff = { ent-LootSpawnerIndustrial }
+    .suffix = Промышленная, Инструменты, Материалы
+ent-LootSpawnerIndustrialFluff = спавнер - добыча
     .desc = { ent-LootSpawnerIndustrial.desc }
-    .suffix = Штуки
+    .suffix = Промышленная, Штуки

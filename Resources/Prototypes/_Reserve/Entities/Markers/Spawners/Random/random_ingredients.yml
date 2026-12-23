@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Condiment Bottles
@@ -127,3 +129,22 @@
     state: packet-empty
 
 # endregion
+
+# region Donk pocket boxes
+
+- type: entityTable
+  id: AllDonkpocketBoxesTable
+  table: !type:GroupSelector
+    children:
+    - id: FoodBoxDonkpocket
+    - id: FoodBoxDonkpocketSpicy
+    - id: FoodBoxDonkpocketTeriyaki
+    - id: FoodBoxDonkpocketPizza
+    - id: FoodBoxDonkpocketStonk
+    - id: FoodBoxDonkpocketCarp
+    - id: FoodBoxDonkpocketBerry
+    - id: FoodBoxDonkpocketHonk
+    - id: FoodBoxDonkpocketDink
+    - id: FoodBoxDonkpocketMoth
+
+# endregion Donk pocket boxes

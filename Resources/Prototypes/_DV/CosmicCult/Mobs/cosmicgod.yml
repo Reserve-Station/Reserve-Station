@@ -95,7 +95,7 @@
     blacklist:
       tags:
       - GhostOnlyWarp
-    location: The Unknown
+    location: Неизвестность  # Reserve edit: Ghost warp menu
   - type: CosmicGod
   - type: CosmicCultExamine
     cultistText: cosmic-examine-text-god

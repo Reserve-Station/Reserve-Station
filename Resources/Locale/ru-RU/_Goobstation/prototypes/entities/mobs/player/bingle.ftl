@@ -1,5 +1,6 @@
 ent-MobBingle = бингл
     .desc = бингл
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobBinglePrime = { ent-MobBingle }
     .suffix = Прайм
     .desc = { ent-MobBingle.desc }
@@ -11,6 +12,7 @@ ent-MobBingleRandom = { ent-MobBingle }
     .desc = { ent-MobBingle.desc }
 ent-MobTurkle = тюркл
     .desc = Бингл из далёких земель, затерянных во времени. Кажется, очень гордится своей родиной.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobTurkleUpgraded = { ent-MobTurkle }
     .suffix = Улучшенный
     .desc = { ent-MobTurkle.desc }

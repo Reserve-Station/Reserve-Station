@@ -2238,21 +2238,23 @@
     state: icon
 
 - type: entity
-  parent: DrinkGlass
+  parent: [DrinkBaseMaterialPlastic, DrinkBase]  # Reserve edit
   id: DrinkWaterJug
   name: water jug
   description: Stay hydrated.
   components:
+  - type: Sprite  # Reserve edit
+    sprite: Objects/Consumable/Drinks/water.rsi
+    state: icon
   - type: SolutionContainerManager
     solutions:
       drink:
-        maxVol: 30
+        maxVol: 100  # Reserve edit
         reagents:
         - ReagentId: Water
-          Quantity: 30
-  - type: Icon
-    sprite: Objects/Consumable/Drinks/water.rsi
-    state: icon
+          Quantity: 100  # Reserve edit
+  - type: FitsInDispenser  # Reserve edit
+    solution: drink
 
 - type: entity
   parent: DrinkGlass

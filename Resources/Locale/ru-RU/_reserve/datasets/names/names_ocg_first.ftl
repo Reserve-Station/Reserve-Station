@@ -1,0 +1,10 @@
+names-ocg-leader-first-1 = Полковник
+names-ocg-leader-first-2 = Подполковник
+names-ocg-leader-first-3 = Майор
+names-ocg-leader-first-4 = Капитан
+names-ocg-leader-first-5 = Лейтенант
+names-ocg-first-1 = Прапорщик
+names-ocg-first-2 = Старшина
+names-ocg-first-3 = Сержант
+names-ocg-first-4 = Ефрейтор
+names-ocg-first-5 = Рядовой

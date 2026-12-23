@@ -48,10 +48,16 @@
     species: SlimePerson
   - type: Speech
     speechVerb: Slime
-    # speechSounds: Slime Reserve edit
+    speechSounds: Slime
     allowedEmotes: ['Squish', 'Bubble', 'Pop'] # Imp: add Bubble, Pop
   - type: TypingIndicator
     proto: slime
+  - type: Jiggle # Goobstation
+  - type: SlimeRegrowth # Goobstation
+    parts: [ Arm, Hand, Leg, Foot, Head ] # Reserve edit: Slimeperson head regrowth
+    damage:
+      types:
+        Blunt: 35
   - type: Vocal
     sounds:
       Male: MaleSlime

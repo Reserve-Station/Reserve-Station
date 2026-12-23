@@ -1,4 +1,4 @@
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
@@ -11,6 +11,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Goobstation.Common.Medical;
+using Content.Shared._Reserve.Medical; // Reserve edit: Slimeperson head regrowth
 using Robust.Shared.Audio;
 using Robust.Shared.Random;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
@@ -61,7 +62,9 @@ public sealed partial class WoundSystem
             _audio.PlayPvs(woundableComp.WoundableDestroyedSound, body);
             UpdateWoundableAppearance(woundableEntity);
 
-            if (TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
+            // Reserve edit: Slimeperson head regrowth
+            if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity) &&
+                TryInduceWound(parentWoundableEntity, "Blunt", 0f, out var woundInduced))
             {
                 var traumaInflicter = EnsureComp<TraumaInflicterComponent>(woundInduced.Value.Owner);
 
@@ -156,7 +159,8 @@ public sealed partial class WoundSystem
 
         AmputateWoundableSafely(parentWoundableEntity, woundableEntity);
 
-        ApplyDismembermentBleeding(parentWoundableEntity);
+        if (!HasComp<SelfSealingStumpComponent>(parentWoundableEntity)) // Reserve edit: Slimeperson head regrowth
+            ApplyDismembermentBleeding(parentWoundableEntity);
 
         if (!_net.IsServer)
             return;
@@ -165,7 +169,8 @@ public sealed partial class WoundSystem
             woundableEntity,
             _random.NextAngle().ToWorldVec() * _random.NextFloat(0.8f, 5f),
             _random.NextFloat(0.5f, 1f),
-            pushbackRatio: 0.3f
+            pushbackRatio: 0.3f,
+            predicted: false // Trauma - server only
         );
     }
 

@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseAction
+  id: ActionBorerInfest
+  components:
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    event: !type:BorerInfestActionEvent
+    canTargetSelf: false
+    whitelist:
+      components: [ HumanoidAppearance ]
+  - type: Action
+    useDelay: 15
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_infest }
+
+- type: entity
+  parent: BaseAction
+  id: ActionBorerStunVictim
+  components:
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    event: !type:BorerStunActionEvent
+    canTargetSelf: false
+    whitelist:
+      components: [ HumanoidAppearance ]
+  - type: Action
+    useDelay: 40
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_stun }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerOut
+  components:
+  - type: InstantAction
+    event: !type:BorerLeaveActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_out }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerBrainSpeech
+  components:
+  - type: InstantAction
+    event: !type:BorerSpeakActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_brainspeech }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerInjectWindowOpen
+  components:
+  - type: InstantAction
+    event: !type:BorerInjectMenuActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_inject }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerScan
+  components:
+  - type: InstantAction
+    event: !type:BorerScanActionEvent
+  - type: Action
+    useDelay: 5
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_scanreagents }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerBrainTake
+  components:
+  - type: InstantAction
+    event: !type:BorerTakeActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_braintake }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerReproduce
+  components:
+  - type: InstantAction
+    event: !type:BorerReproduceActionEvent
+  - type: Action
+    useDelay: 30
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_reproduce }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerBrainRelease
+  components:
+  - type: InstantAction
+    event: !type:BorerReleaseActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_brainrelease }
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionBorerBrainResist
+  components:
+  - type: InstantAction
+    event: !type:BorerResistActionEvent
+  - type: Action
+    useDelay: 4
+    icon: { sprite: _Reserve/Borer/borer.rsi, state: action_brainrelease }

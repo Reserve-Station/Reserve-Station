@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Document Printer
+#
+# A lathe that prints official Nanotrasen documents on printer paper.
+
+# region Machine
+
+- type: entity
+  parent: BaseLathe
+  id: PrinterDoc
+  components:
+  - type: Sprite
+    sprite: _Reserve/DocumentPrinter/printer.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: idle
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Transform
+    noRot: false
+  - type: Machine
+    board: PrinterDocMachineCircuitboard
+  - type: Lathe
+    producingSound: /Audio/Machines/scanning.ogg
+    idleState: icon
+    runningState: building
+    staticPacks:
+      - PaperFormsStatic
+  - type: EmagLatheRecipes # Goobstation
+    emagStaticPacks:
+    - PaperFormsSyndicateStatic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.4"
+        density: 25
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Document
+    storage:
+      SheetPrinter: 1000 #10 sheets as default
+
+- type: entity
+  id: PrinterDocMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  components:
+    - type: MachineBoard
+      prototype: PrinterDoc
+      stackRequirements:
+        Manipulator: 1
+        Glass: 1
+
+- type: latheRecipe
+  id: PrinterDocMachineCircuitboard
+  parent: BaseCircuitboardRecipe
+  result: PrinterDocMachineCircuitboard
+
+- type: entity
+  parent: BaseFlatpack
+  id: PrinterDocFlatpack
+  components:
+  - type: Flatpack
+    entity: PrinterDoc
+
+# endregion Machine
+
+# region Paper
+
+- type: entity
+  parent: Paper
+  id: SheetPrinter
+  abstract: true
+  components:
+  - type: Stack
+    stackType: SheetPrinter
+    count: 1
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      SheetPrinter: 100
+  - type: Sprite
+    state: paper
+    layers:
+    - state: paper
+      map: ["base"]
+  - type: Tag
+    tags:
+    - Document
+
+- type: entity
+  parent: SheetPrinter
+  id: SheetPrinter1
+  categories: [ HideSpawnMenu ] #That's basically a duplicate
+
+- type: stack
+  id: SheetPrinter
+  name: stack-paper
+  icon: { sprite: Objects/Misc/bureaucracy.rsi, state: paper }
+  spawn: SheetPrinter1
+  maxCount: 1
+
+- type: material
+  id: SheetPrinter
+  stackEntity: SheetPrinter1
+  name: materials-paper
+  icon: { sprite: Objects/Misc/bureaucracy.rsi, state: paper }
+  color: "#ffffff"
+  price: 0.05
+
+# endregion Paper
+
+# region Recipe Categories
+
+- type: latheCategory
+  id: Reports
+  name: lathe-category-reports
+
+- type: latheCategory
+  id: Statements
+  name: lathe-category-statements
+
+- type: latheCategory
+  id: InquiriesAndAppeals
+  name: lathe-category-inquiries-and-appeals
+
+- type: latheCategory
+  id: Complaintst
+  name: lathe-category-complaints
+
+- type: latheCategory
+  id: Permissions
+  name: lathe-category-permissions
+
+- type: latheCategory
+  id: OrdersAndInstructions
+  name: lathe-category-orders-and-instructions
+
+- type: latheCategory
+  id: Orders
+  name: lathe-category-orders
+
+- type: latheCategory
+  id: Evidence
+  name: lathe-category-evidence
+
+- type: latheCategory
+  id: ConclusionsAndDecisions
+  name: lathe-category-conclusions-and-decisions
+
+- type: latheCategory
+  id: ErrorDocument
+  name: lathe-category-error
+
+# endregion Recipe Categories

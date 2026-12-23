@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Pain;
@@ -21,6 +21,7 @@ using Robust.Shared.Utility;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Goobstation.Common.SecondSkin;
+using Content.Shared._Reserve.Medical; // Reserve edit: Slimeperson head regrowth
 
 namespace Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
 
@@ -656,7 +657,8 @@ public partial class TraumaSystem
     public bool TryInflictTrauma(Entity<WoundableComponent> woundable, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity)
     {
         if (_net.IsClient
-            || Comp<BodyPartComponent>(woundable).Body == null
+            || Comp<BodyPartComponent>(woundable).Body is not { } body
+            || AtBodyLimit(body, traumaType)
             || !_wound.TryInduceWound(woundable, "Blunt", 0f, out var hostWound))
             return false;
 
@@ -695,7 +697,8 @@ public partial class TraumaSystem
     /// </summary>
     private void ApplyTrauma(Entity<WoundableComponent> target, Entity<TraumaInflicterComponent> inflicter, ProtoId<TraumaTypePrototype> traumaType, FixedPoint2 severity)
     {
-        if (!_prototype.TryIndex(traumaType, out var proto))
+        if (!_prototype.TryIndex(traumaType, out var proto)
+            || Comp<BodyPartComponent>(target).Body is { } body && AtBodyLimit(body, proto))
             return;
 
         var targetChosen = SelectTraumaTarget(target, proto.Target);
@@ -722,6 +725,18 @@ public partial class TraumaSystem
         //        ? $"A new trauma (Raw Severity: {severity}) was created on target: {target} of type Vein damage"
         //        : $"Tried to create a trauma on target: {target}, but no trauma was applied. Type: Vein damage.");
         //}
+    }
+
+    private bool AtBodyLimit(EntityUid body, ProtoId<TraumaTypePrototype> traumaType)
+    {
+        return _prototype.TryIndex(traumaType, out var proto) && AtBodyLimit(body, proto);
+    }
+
+    private bool AtBodyLimit(EntityUid body, TraumaTypePrototype proto)
+    {
+        return proto.MaxPerBody is { } max
+            && TryGetBodyTraumas(body, out var traumas, proto.ID)
+            && traumas.Count >= max;
     }
 
     private EntityUid? SelectTraumaTarget(Entity<WoundableComponent> woundable, TraumaTarget target)
@@ -810,6 +825,15 @@ public partial class TraumaSystem
         }
         else if (args.TraumaType == Dismemberment)
         {
+            // Reserve edit start: Slimeperson head regrowth
+            if (!_wound.IsWoundableRoot(target) && HasComp<SelfSealingStumpComponent>(targetChosen))
+            {
+                _wound.AmputateWoundable(targetChosen, target, target);
+                args.Handled = true;
+                return;
+            }
+            // Reserve edit end: Slimeperson head regrowth
+
             if (!_wound.IsWoundableRoot(target)
                 && _wound.TryInduceWound(targetChosen, "Blunt", 0f, out var woundInduced)) // We need this to add the trauma into.
             {

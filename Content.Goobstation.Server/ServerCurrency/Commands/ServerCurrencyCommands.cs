@@ -126,8 +126,8 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
                 return;
             }
 
-            _currencyMan.TransferCurrency(player.UserId, resolved.UserId, amount);
-            _adminGuard.CurrencyTransferred(player.UserId, resolved.UserId, _currencyMan.Stringify(amount)); // Reserve edit: Reserve Red - AdminGuard
+            var (senderBalance, targetBalance) = _currencyMan.TransferCurrency(player.UserId, resolved.UserId, amount);
+            _adminGuard.CurrencyTransferred(player.UserId, resolved.UserId, amount, senderBalance, targetBalance); // Reserve edit: Reserve Red - AdminGuard
 
             var giver = Loc.GetString("server-currency-gift-command-giver", ("player", resolved.Name), ("amount", _currencyMan.Stringify(amount)));
             var reciever = Loc.GetString("server-currency-gift-command-reciever", ("player", player.Name), ("amount", _currencyMan.Stringify(amount)));
@@ -186,7 +186,7 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
 
             var newBalance = _currencyMan.AddCurrency(resolved.UserId, currency);
             var newCurrency = _currencyMan.Stringify(newBalance);
-            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Add, _currencyMan.Stringify(currency), newCurrency, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
+            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Add, newBalance - currency, newBalance, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
 
             CurrencyCommandHelper.NotifyIfOnline(resolved.UserId,
                 Loc.GetString("server-currency-admin-add-target", ("amount", _currencyMan.Stringify(currency)), ("balance", newCurrency)));
@@ -244,7 +244,7 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
 
             var newBalance = _currencyMan.RemoveCurrency(resolved.UserId, currency);
             var newCurrency = _currencyMan.Stringify(newBalance);
-            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Remove, _currencyMan.Stringify(currency), newCurrency, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
+            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Remove, newBalance + currency, newBalance, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
 
             CurrencyCommandHelper.NotifyIfOnline(resolved.UserId,
                 Loc.GetString("server-currency-admin-remove-target", ("amount", _currencyMan.Stringify(currency)), ("balance", newCurrency)));
@@ -300,9 +300,9 @@ namespace Content.Goobstation.Server.ServerCurrency.Commands
             if (target is not { } resolved)
                 return;
 
-            _currencyMan.SetBalance(resolved.UserId, currency);
+            var oldBalance = _currencyMan.SetBalance(resolved.UserId, currency);
             var newCurrency = _currencyMan.Stringify(currency);
-            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Set, newCurrency, newCurrency, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
+            _adminGuard.AdminCurrencyChanged(resolved.UserId, AdminCurrencyAction.Set, oldBalance, currency, DiscordLogActor.From(shell.Player)); // Reserve edit: Reserve Red - AdminGuard
 
             CurrencyCommandHelper.NotifyIfOnline(resolved.UserId,
                 Loc.GetString("server-currency-admin-set-target", ("balance", newCurrency)));

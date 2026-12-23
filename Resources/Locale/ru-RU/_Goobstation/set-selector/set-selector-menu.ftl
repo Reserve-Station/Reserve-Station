@@ -1,4 +1,4 @@
-set-selector-window-title = неопределенный набор
+set-selector-window-title = неопределённый набор
 set-selector-window-description =
     Внутри находятся ваши инструменты для работы, и они будут готовы, как только вы выберете их.
     Выберите { $maxCount ->

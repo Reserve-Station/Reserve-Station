@@ -4,6 +4,6 @@ bloodtrak-no-dna = Раствор не содержит действительн
 bloodtrak-cooldown-active = Подзарядка устройства. Пожалуйста подождите { $num } секунд.
 bloodtrak-no-target = Неверное отслеживание цели.
 bloodtrak-target-lost = Неверное отслеживание цели.
-bloodtrak-tracking-expired = Цикл отслеживания завершен.
+bloodtrak-tracking-expired = Цикл отслеживания завершён.
 bloodtrak-no-match = Последовательности ДНК нет в записях!
 bloodtrak-sample-expired = Образец крови слишком сухой.

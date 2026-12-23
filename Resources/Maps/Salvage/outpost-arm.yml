@@ -19,7 +19,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Рукав аванпоста  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -6.1930037,0.9843712
 

@@ -1,4 +1,4 @@
-wraith-skeleton-rally-howl = { $user } издает сплоченный вой!
+wraith-skeleton-rally-howl = { $user } издаёт сплочённый вой!
 
 # Unused
 

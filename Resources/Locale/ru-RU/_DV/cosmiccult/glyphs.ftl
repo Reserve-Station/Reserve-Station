@@ -17,3 +17,4 @@ cult-glyph-description-cessation = Прекращение. Превращает 
 cult-glyph-name-truth = Согласие истины
 cult-glyph-description-truth = Истина. Проповедует чистую, неизгладимую истину. Способен привлечь в свои ряды абсолютно любого.
 cult-glyph-target-rotting = Влияние глифа не действует на гниющих.
+cult-glyph-target-mindless = Глиф не срабатывает: у цели сейчас нет разума.

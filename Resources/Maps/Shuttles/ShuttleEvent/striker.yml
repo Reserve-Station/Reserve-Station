@@ -18,6 +18,7 @@ entities:
   - uid: 325
     components:
     - type: MetaData
+      name: Страйкер Синдиката  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5638949,0.47865233
 

@@ -238,11 +238,29 @@ public sealed class DiscordLink : IPostInjectInit
     }
 
     // Reserve edit start: Full discord bot integration
-    private async ValueTask OnInteractionCreate(DiscordInteraction interaction)
+    private ValueTask OnInteractionCreate(DiscordInteraction interaction)
     {
         if (interaction is not SlashCommandInteraction command)
-            return;
+            return default;
 
+        // Handle it in the background, so a slow command (or a burst of them) doesn't hold up the gateway's other events.
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await HandleSlashCommand(command);
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"Failed to handle Discord command /{command.Data.Name}: {e}");
+            }
+        });
+
+        return default;
+    }
+
+    private async Task HandleSlashCommand(SlashCommandInteraction command)
+    {
         if (command.Data.Name == "link")
         {
             await HandleLinkCommand(command);
@@ -254,17 +272,19 @@ public sealed class DiscordLink : IPostInjectInit
             return;
         }
 
-        if (_profileCog == null || command.Data.Name is not ("profile" or "balance" or "characters" or "inventory"))
+        if (_profileCog == null || command.Data.Name is not ("profile" or "balance" or "characters" or "inventory" or "playtime"))
             return;
 
         var player = command.Data.Options.FirstOrDefault(option => option.Name == "player")?.Value;
+        var member = command.Data.Options.FirstOrDefault(option => option.Name == "member")?.Value;
+        ulong? memberId = ulong.TryParse(member, out var parsedMember) ? parsedMember : null;
         var privately = command.Data.Options.FirstOrDefault(option => option.Name == "privately")?.Value;
         var ephemeral = privately is not null && bool.TryParse(privately, out var parsedPrivately)
             ? parsedPrivately
             : _configuration.GetCVar(CCVars.DiscordProfilePrivatelyDefault);
 
-        var response = await HandleProfileOnMainThread(command.Data.Name, player, command.User.Id, ephemeral);
-        await interaction.SendResponseAsync(response);
+        var response = await HandleProfileOnMainThread(command.Data.Name, player, memberId, command.User.Id, ephemeral);
+        await command.SendResponseAsync(response);
     }
 
     // Reserve edit start: Discord bot account linking
@@ -326,7 +346,7 @@ public sealed class DiscordLink : IPostInjectInit
     }
     // Reserve edit end: Discord bot account linking
 
-    private Task<InteractionCallback> HandleProfileOnMainThread(string command, string? player, ulong discordUserId, bool ephemeral)
+    private Task<InteractionCallback> HandleProfileOnMainThread(string command, string? player, ulong? memberId, ulong discordUserId, bool ephemeral)
     {
         var completion = new TaskCompletionSource<InteractionCallback>(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -334,7 +354,7 @@ public sealed class DiscordLink : IPostInjectInit
         {
             try
             {
-                completion.SetResult(await _profileCog!.HandleAsync(command, player, discordUserId, ephemeral, _client!.Rest, _guildId));
+                completion.SetResult(await _profileCog!.HandleAsync(command, player, memberId, discordUserId, ephemeral, _client!.Rest, _guildId));
             }
             catch (Exception e)
             {
@@ -358,6 +378,7 @@ public sealed class DiscordLink : IPostInjectInit
                 CreateProfileCommand("balance", "Show a player's coin balance."),
                 CreateProfileCommand("characters", "Show a player's characters."),
                 CreateProfileCommand("inventory", "Show a player's bought tokens."),
+                CreateProfileCommand("playtime", "Show a player's playtime on all roles and departments."),
                 CreateLinkCommand(),
                 CreateUnlinkCommand(),
             };
@@ -393,9 +414,13 @@ public sealed class DiscordLink : IPostInjectInit
                     "player",
                     "Player CKey or UID (defaults to your own linked account)"),
                 new ApplicationCommandOptionProperties(
+                    ApplicationCommandOptionType.User,
+                    "member",
+                    "Discord server member (ignored if player is set)"),
+                new ApplicationCommandOptionProperties(
                     ApplicationCommandOptionType.Boolean,
                     "privately",
-                    "Only show the response to you. Always true if you specify a player."));
+                    "Only show the response to you. Always true for someone else's profile."));
     }
     // Reserve edit end: Full discord bot integration
 

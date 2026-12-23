@@ -39,6 +39,7 @@ entities:
   - uid: 768
     components:
     - type: MetaData
+      name: Шаттл волшебника  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.3842575,0.4217209
 

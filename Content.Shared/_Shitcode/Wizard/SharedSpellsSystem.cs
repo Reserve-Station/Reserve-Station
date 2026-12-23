@@ -31,7 +31,7 @@ using Content.Shared.Cluwne;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Eye.Blinding.Components;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Lavaland.Movement;
 using Content.Shared.Ghost;
 using Content.Shared.Gibbing.Events;
@@ -183,7 +183,7 @@ public abstract class SharedSpellsSystem : EntitySystem
         SubscribeAllEvent<SetSwapSecondaryTarget>(OnSwapSecondaryTarget);
     }
 
-    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev)
+    private void OnSwapSecondaryTarget(SetSwapSecondaryTarget ev, EntitySessionEventArgs args) // Reserve edit: Network input validation
     {
         var action = GetEntity(ev.Action);
         var target = GetEntity(ev.Target);
@@ -191,8 +191,22 @@ public abstract class SharedSpellsSystem : EntitySystem
         if (!TryComp(action, out SwapSpellComponent? swap))
             return;
 
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } user
+            || Actions.GetAction(action, false) is not { } actionEnt
+            || actionEnt.Comp.AttachedEntity != user)
+            return;
+        // Reserve edit end
+
         if (!swap.AllowSecondaryTarget)
             return;
+
+        // Reserve edit start: Network input validation
+        if (target != null
+            && (!TryComp(action, out EntityTargetActionComponent? entityTarget)
+                || !Actions.ValidateEntityTarget(user, target.Value, (action, entityTarget))))
+            return;
+        // Reserve edit end
 
         swap.SecondaryTarget = target;
         Dirty(action, swap);
@@ -1028,7 +1042,9 @@ public abstract class SharedSpellsSystem : EntitySystem
             var secondaryTargetXform = Transform(secondaryTarget);
 
             if (secondaryTargetXform.MapID == userXform.MapID &&
-                TransformSystem.InRange((ev.Performer, userXform), (secondaryTarget, secondaryTargetXform), ev.Range))
+                TransformSystem.InRange((ev.Performer, userXform), (secondaryTarget, secondaryTargetXform), ev.Range)
+                && TryComp(ev.Action, out EntityTargetActionComponent? entityTarget) // Reserve edit: Network input validation
+                && Actions.ValidateEntityTarget(ev.Performer, secondaryTarget, (ev.Action.Owner, entityTarget))) // Reserve edit: Network input validation
                 Swap(secondaryTarget, secondaryTargetXform, ev.Target, targetXform, ev.Sound, ev.Effect, false);
         }
 

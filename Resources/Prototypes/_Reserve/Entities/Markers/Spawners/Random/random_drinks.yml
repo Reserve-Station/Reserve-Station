@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Cans
@@ -197,6 +199,23 @@
       - DrinkNettleSoup
     rareChance: 0.05
 
+- type: entityTable
+  id: AllMugsTable
+  table: !type:GroupSelector
+    children:
+    - id: DrinkMug
+    - id: DrinkMugBlack
+    - id: DrinkMugBlue
+    - id: DrinkMugGreen
+    - id: DrinkMugRed
+    - id: DrinkMugDog
+    - id: DrinkMugHeart
+    - id: DrinkMugMetal
+    - id: DrinkMugMoebius
+    - id: DrinkMugOne
+    - id: DrinkMugRainbow
+      weight: 0.5
+
 - type: entity
   id: RandomDrinkCupEmpty
   name: random drink spawner
@@ -212,22 +231,11 @@
       - state: green
       - sprite: Objects/Consumable/Drinks/mug_rainbow.rsi
         state: icon
-  - type: RandomSpawner
-    prototypes:
-      - DrinkMug
-      - DrinkMugBlack
-      - DrinkMugBlue
-      - DrinkMugGreen
-      - DrinkMugHeart
-      - DrinkMugMetal
-      - DrinkMugMoebius
-      - DrinkMugOne
-      - DrinkMugRed
-    chance: 0.8
+  - type: EntityTableSpawner
     offset: 0.0
-    rarePrototypes:
-      - DrinkMugRainbow
-    rareChance: 0.05
+    table: !type:NestedSelector
+      tableId: AllMugsTable
+      prob: 0.8
 
 # endregion
 
@@ -392,5 +400,86 @@
       - DrinkMilkSpoiledGlass
       - DrinkPilkGlass
     rareChance: 0.05
+
+# endregion
+
+# region Bottles
+
+- type: entity
+  parent: MarkerBase
+  id: RandomDrinkBottleNonAlcohol
+  name: random drink spawner
+  suffix: Bottle, Non-Alcoholic
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Transform
+    anchored: false
+  - type: Sprite
+    layers:
+      - state: green
+      - sprite: Objects/Consumable/Drinks/colabottle.rsi
+        state: icon
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RandomAllNonAlcoholTable
+      prob: 0.8
+
+- type: entityTable
+  id: RandomAllNonAlcoholTable
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: RandomCommonNonAlcoholTable
+      weight: 0.95
+    - !type:NestedSelector
+      tableId: RandomRareNonAlcoholTable
+      weight: 0.05
+
+- type: entityTable
+  id: RandomCommonNonAlcoholTable
+  table: !type:GroupSelector
+    children:
+    - id: DrinkJuiceBluePumpkinBottleFull
+    - id: DrinkJuiceMultifruitBottleFull
+    - id: DrinkBlueBoomBottleFull
+    - id: DrinkMangoBoomBottleFull
+    - id: DrinkLemonLimeStillBottleFull
+    - id: DrinkSupermaxBottleFull
+
+- type: entityTable
+  id: RandomRareNonAlcoholTable
+  table: !type:GroupSelector
+    children:
+    - id: DrinkPoisonBoomBottleFull
+    - id: DrinkJuicePumpkinBottleFull
+
+- type: entity
+  parent: RandomDrinkBottleNonAlcohol
+  id: RandomDrinkBottleAll
+  name: random drink spawner
+  suffix: Bottle, All
+  components:
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RandomAllBottleTable
+      prob: 0.8
+
+- type: entityTable
+  id: RandomAllBottleTable
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: RandomCommonNonAlcoholTable
+      weight: 0.95
+    - !type:NestedSelector
+      tableId: RandomRareNonAlcoholTable
+      weight: 0.05
+    - !type:NestedSelector
+      tableId: RandomCommonAlcoholTable
+      weight: 0.95
+    - !type:NestedSelector
+      tableId: RandomRareAlcoholTable
+      weight: 0.05
 
 # endregion

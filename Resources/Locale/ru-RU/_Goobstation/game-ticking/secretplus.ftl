@@ -14,3 +14,13 @@ hermitplus-description = Игровой режим, в котором основ
 secretplus-lowpop-description = Активнее, но менее опасно. Для не спящих членов экипажа.
 
 secretplus-lowpop-title = Секрет+ лоупоп
+
+## Сообщения в админ-логе и админ-чате
+
+secretplus-admin-announcement = Секрет+: {$message}
+secretplus-log-chaos-multiplier = Множитель изменения хаоса: {NATURALFIXED($multiplier, 2)}
+secretplus-log-started = Запущен, первое событие через {$seconds} сек.
+secretplus-log-next-event = Уровень хаоса: {NATURALFIXED($chaos, 1)}, следующее событие в {$time} (ускорение {NATURALFIXED($ramp, 2)})
+secretplus-log-no-events = Нет доступных событий
+secretplus-log-roundstart-attempt = Подбор стартовых правил, всего игроков: {$count}
+secretplus-log-roundstart-chosen = Выбрано стартовое правило: {$rule}, очки хаоса: {NATURALFIXED($score, 1)}

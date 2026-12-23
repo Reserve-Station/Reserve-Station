@@ -39,7 +39,7 @@ chat-manager-entity-me-wrap-message = [italic]{ CAPITALIZE($entityName) } { $mes
 chat-manager-entity-looc-wrap-message = LOOC: [bold]{ $entityName }:[/bold] { $message }
 chat-manager-send-ooc-wrap-message = OOC: [bold]{ $playerName }:[/bold] { $message }
 chat-manager-send-dead-chat-wrap-message = { $deadChannelName }: [bold][BubbleHeader]{ $playerName }[/BubbleHeader][/bold] {$verb}: [BubbleContent]{ $message }[/BubbleContent]
-chat-manager-send-ooc-patron-wrap-message = OOC: [bold][color={ $patronColor }]{ $playerName }[/color]:[/bold] { $message }
+chat-manager-send-ooc-patron-wrap-message = OOC: [icon src="{ $tierIcon }"/] [bold][color={ $patronColor }]{ $playerName }[/color]:[/bold] { $message }
 chat-manager-send-admin-dead-chat-wrap-message = { $adminChannelName }: [bold]([BubbleHeader]{ $userName }[/BubbleHeader])[/bold] {$verb}: [BubbleContent]{ $message }[/BubbleContent]
 chat-manager-send-admin-chat-wrap-message = { $adminChannelName }: [bold]{ $playerName }:[/bold] { $message }
 chat-manager-send-admin-announcement-wrap-message = [bold]{ $adminChannelName }: { $message }[/bold]
@@ -99,7 +99,7 @@ chat-speech-verb-name-skeleton = Скелет
 chat-speech-verb-skeleton-1 = гремит
 chat-speech-verb-skeleton-2 = клацает
 chat-speech-verb-skeleton-3 = скрежещет
-chat-speech-verb-skeleton-4 = щелкает
+chat-speech-verb-skeleton-4 = щёлкает
 chat-speech-verb-skeleton-5 = трещит
 chat-speech-verb-name-canine = Собака
 chat-speech-verb-canine-1 = гавкает
@@ -142,6 +142,7 @@ chat-speech-verb-wawa-3 = обьявляет
 chat-speech-verb-wawa-4 = размышляет
 
 chat-manager-send-ooc-patron-wrap-message-no-icon = OOC: [bold][color={ $patronColor }]{ $playerName }[/color]:[/bold] { $message }
+chat-manager-send-ooc-personal-wrap-message = OOC: [icon src="{ $tierIcon }"/] [bold]{ $playerName }:[/bold] { $message }
 
 chat-speech-verb-name-goat = Коза
 chat-speech-verb-goat-1 = блеет

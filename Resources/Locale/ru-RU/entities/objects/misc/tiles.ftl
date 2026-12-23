@@ -182,6 +182,7 @@ ent-FloorTileItemGrassJungle = плитка травы джунглей
     .desc = { ent-FloorTileItemBase.desc }
 ent-FloorTileItemSnow = плитка снега
     .desc = { ent-FloorTileItemBase.desc }
+    .suffix = Зима
 ent-FloorTileItemWoodPattern = деревянный узорчатый пол
     .desc = { ent-FloorTileItemBase.desc }
 ent-FloorTileItemFlesh = пол из плоти
@@ -192,6 +193,8 @@ ent-FloorTileItemGratingMaint = решётчатый технический по
     .desc = { ent-FloorTileItemBase.desc }
 ent-FloorTileItemWeb = паутинный пол
     .desc = { ent-FloorTileItemBase.desc }
+    .suffix = Хэллоуин
+
 ent-FloorTileItemAstroGrass = астро-трава
     .desc = Искусственная трава, отлично прячущая провода, поставляется с реалистичными НаноТравинками!
 ent-FloorTileItemMowedAstroGrass = астро-газон
@@ -206,8 +209,11 @@ ent-FloorTileItemAstroAsteroidSandBorderless = { ent-FloorTileItemAstroAsteroidS
     .desc = { ent-FloorTileItemAstroAsteroidSand.desc }
 ent-FloorTileItemAstroSnow = астро-снег
     .desc = Искусственный снег, такой же пушистый, как настоящий, и при этом легко снимается!
+    .suffix = Зима
+
 ent-FloorTileItemWoodLarge = большой деревянный пол
     .desc = { ent-FloorTileItemBase.desc }
+
 ent-FloorTileItemWhiteMarble = белая мраморная плитка
     .desc = Вырезанный и отполированный квадрат из лучшего космического мрамора. Лучше не терять.
 ent-FloorTileItemDarkMarble = тёмная мраморная плитка

@@ -18,6 +18,7 @@ entities:
   - uid: 166
     components:
     - type: MetaData
+      name: Разбившийся шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

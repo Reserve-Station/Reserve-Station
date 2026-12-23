@@ -1,5 +1,7 @@
 <!--
 SPDX-License-Identifier: AGPL-3.0-or-later
+
+Reserve edit: Update antagonists guide
 -->
 
 <Document>
@@ -8,17 +10,65 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   They are the catalysts for chaos, conflict and mystery in Space Station 14 that also serve to provide a challenge to Nanotrasen and its [color=#cb0000]Security[/color] force.
   You can expect them to act in violation of Space Law and they're often tasked with objectives that include theft, subterfuge and murder.
 
-  These bad actors are more often than not employed or backed by the [color=#ff0000]Syndicate[/color], a rival organization to Nanotrasen that wants nothing more than to see it burn.
+  Many of them are employed or backed by the [color=#ff0000]Syndicate[/color], a rival organization to Nanotrasen that wants nothing more than to see it burn. The rest have goals of their own, from profit and revenge to the end of all things.
 
-  ## Various Antagonists
-  Antagonists can take many forms, like:
-  - [textlink="Nuclear operatives" link="Nuclear Operatives"], with the goal of infiltrating and destroying the station.
-  - [textlink="Traitors" link="Traitors"] amongst the crew who must assassinate, steal and decieve.
-  - [textlink="Revolutionaries" link="Revolutionaries"] who are intent on taking control of the station from the inside.
-  - [textlink="Zombies" link="Zombies"] that crave the flesh of every crew member and creature on board.
-  - [textlink="Space Ninjas" link="SpaceNinja"], masters of espionage and sabotage with special gear.
-  - [textlink="Thieves" link="Thieves"] driven by kleptomania, determined to get their fix using their special gloves.
-  - [textlink="The Cosmic Cult" link="CosmicCult"], who seek to usher in the end of all things. <!-- DeltaV -->
-  - [textlink="Entropic Colossi" link="CosmicColossus"], towering monstrosities of malign plating. <!-- DeltaV -->
-  - [textlink="Various non-humanoid creatures" link="MinorAntagonists"] that generally attack anything that moves.
+  ## Hidden Among the Crew
+  They look like ordinary crewmembers, but each of them has a secret agenda.
+  - [textlink="Traitors" link="Traitors"] are Syndicate agents who assassinate, steal and deceive using gear from their uplink.
+  - [textlink="Corporate Agents" link="CorporateAgents"] are department heads planted by corporations to quietly sabotage, acquire items and remove those who know too much.
+  - [textlink="Thieves" link="Thieves"] are pacifist kleptomaniacs who grow their collection with other people's belongings.
+  - [textlink="Blood Bound" link="BloodBrothers"] are two accomplices who work together on a shared list of objectives.
+  - [textlink="Conspirators" link="Conspirators"] are a group of crewmembers with a common sinister plot and a secret radio channel.
+  - [textlink="Changelings" link="Changelings"] are alien creatures who absorb people and take on their appearance.
+  - [textlink="Heretics" link="Heretics"] are seekers of forbidden knowledge who make sacrifices and perform rituals to ascend.
+  - [textlink="Vampires" link="Vampire"] are predators who grow stronger from the blood they drink.
+  - [textlink="The Devil" link="Devil"] is a tempter who makes unbreakable contracts with the crew.
+
+  ## Growing Threats
+  They convert the crew or multiply, and the longer they go unnoticed, the harder they are to stop.
+  - [textlink="Revolutionaries" link="Revolutionaries"] convert the crew to their cause to take control of the station from the inside.
+  - [textlink="The Cosmic Cult" link="CosmicCult"] seeks to usher in the end of all things.
+  - [textlink="Entropic Colossi" link="CosmicColossus"] are towering armored monstrosities who share the cult's goal.
+  - [textlink="The Blood Cult" link="BloodCult"] converts the crew and makes sacrifices to summon the goddess Nar'Sie.
+  - [textlink="Shadowlings" link="Shadowlings"] are light-fearing aliens who enslave the minds of the crew.
+  - [textlink="Gang Wars" link="GangWars"] are fought over territory by gangs formed from the crew.
+  - [textlink="Zombies" link="Zombies"] are victims of a deadly virus that spreads through bites.
+  - [textlink="Xenomorphs" link="Xenomorphs"] are alien predators who build a nest and use hosts to reproduce.
+  - [textlink="Xenoborgs" link="Xenoborgs"] are machines that extract brains to create more of their kind.
+  - [textlink="The Blob" link="Blob"] is a fast-growing organism that consumes the station for as long as its core survives.
+  - [textlink="Bingles" link="Bingle"] are creatures who throw everything they can into their pit to increase their numbers.
+  - [textlink="Cortical Borers" link="CorticalBorer"] are parasites who settle in the brains of the crew, take control of their hosts and multiply.
+
+  ## Outside Threats
+  They arrive at the station with plans of their own and usually come well prepared.
+  - [textlink="Nuclear Operatives" link="NuclearOperatives"] are a Syndicate squad sent to blow up the station with a nuclear bomb.
+  - [textlink="Pirates" link="Pirates"] are debt collectors who want to haul away and sell everything valuable.
+  - [textlink="Wizards" link="Wizard"] are envoys of the Space Wizard Federation who spread magical chaos.
+  - [textlink="Space Ninjas" link="SpaceNinja"] are Spider Clan mercenaries, masters of espionage and sabotage.
+  - [textlink="Abductors" link="Abductors"] are aliens who kidnap the crew for their experiments.
+
+  ## Otherworldly Beings
+  - [textlink="Revenants" link="Revenant"] are ethereal beings who steal life essence from the crew.
+  - [textlink="Wraiths" link="Wraith"] are unseen spirits who draw power from corpses and turn the station itself against the crew.
+  - [textlink="The Slasher" link="Slasher"] hunts those who are alone and grows stronger with every soul taken.
+  - [textlink="Slaughter Demons" link="SlaughterDemon"] are monsters who travel through blood and devour the fallen.
+
+  ## Minor Antagonists
+  They are spawned by random events, and most of them are controlled by ghosts. Read more about them on [textlink="their shared page" link="MinorAntagonists"].
+  - Paradox Clones are exact copies of crewmembers who must kill their original.
+  - Exterminators are androids disguised as humans, sent from the future to kill a specific crewmember.
+  - Rat Kings are huge rodents who raise an army of rats.
+  - Space Dragons are giant fish who devour the crew and open carp rifts.
+  - Slimes, Spiders and Vampire Bats are creatures who infest the station from time to time.
+  - Maintenance Spiders are small spiders who weave dense webs and lay eggs in the maintenance tunnels.
+  - Mime Assassins are silent Syndicate killers who hunt the heads of staff.
+  - The Dark Lord and the Chosen One are a Syndicate agent with a double-bladed energy sword and the Nanotrasen agent sent to kill them.
+  - Dark Priests are servants of the dark gods who seek a victim, a ward and an apprentice.
+  - Tunnel Clowns are maintenance dwellers who defend their home with a fire axe.
+  - Knights of Singuloth are former engineers who worship the singularity.
+  - Contractors are bounty hunters who kidnap the crew for ransom.
+  - The Bone Carnival is a crowd of costumed skeletons, and not all of them are friendly.
+  - Arachnageddon is an invasion of terrifying spiders led by the Black Death.
+  - Krampus is a Christmas beast who punishes those who misbehaved.
+  - Evil Plants are killer tomatoes, killer pumpkins, their mutants and kudzu.
 </Document>

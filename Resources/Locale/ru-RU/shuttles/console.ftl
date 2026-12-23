@@ -12,6 +12,7 @@ shuttle-console-orientation = Азимут:
 shuttle-console-linear-velocity = Линейная скорость:
 shuttle-console-angular-velocity = Угловая скорость:
 shuttle-console-unknown = Неизвестно
+shuttle-console-unnamed-grid = Обломок
 shuttle-console-iff-label = { $name } ({ $distance } м)
 shuttle-console-exclusion = Зона отчуждения
 shuttle-console-nav-settings = Настройки

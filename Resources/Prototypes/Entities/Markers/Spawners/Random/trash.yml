@@ -45,11 +45,15 @@
       # Cloth and paper
       - id: RagItem  # Generic rag item for trash
       - id: MysteryFigureBoxTrash
+      - id: FoodPacketMRETrash
       - id: PaperScrap
         weight: 2
       - id: PaperScrapPink
+        weight: 0.3
       - id: PaperScrapRainbow
-        weight: 0.25
+        weight: 0.1
+      # - id: PresentTrash  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
+      #   weight: 2
       # Cartridges
       - id: CartridgePistolSpent
       - id: LightBulbBroken
@@ -60,11 +64,11 @@
       - id: DrinkCan
       - id: DrinkBrepsiCanEmpty
       - id: DrinkCanGold
-        weight: 0.5
+        weight: 0.2
       - id: DrinkBottle
         weight: 0.75
       - id: DrinkBottlePink
-        weight: 0.5
+        weight: 0.2
       # Reserve edit end: Trashmaxxing
     - !type:GroupSelector
       weight: 5
@@ -154,6 +158,8 @@
     - id: FoodPizzaMoldySlice
       weight: 0.5
     - id: FoodMeatRotten
+      weight: 0.5
+    - id: FoodBadRecipe
       weight: 0.5
     - id: EggshellsVox
       weight: 0.5

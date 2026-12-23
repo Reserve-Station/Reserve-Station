@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Albino experiment items
+
+# region Cubes
+
+- type: entity
+  parent: MonkeyCube
+  id: AlbinoExperimentCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobAlbinoExperimentAI
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: AlbinoExperimentCube
+  result: AlbinoExperimentCube
+  completetime: 30
+  materials:
+    Biomass: 50
+    Plasma: 250
+
+# endregion Cubes
+
+# region Build-a-Buddy kit
+
+- type: entity
+  parent: BoxBuildABuddyHuman
+  id: BoxBuildABuddyAlbinoExperiment
+  components:
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+  - type: Label
+    currentLabel: species-name-albino-experiment
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadAlbinoExperiment
+        - id: ChestAlbinoExperiment
+        - id: GroinAlbinoExperiment
+        - id: LeftArmAlbinoExperiment
+        - id: RightArmAlbinoExperiment
+        - id: LeftHandAlbinoExperiment
+        - id: RightHandAlbinoExperiment
+        - id: LeftLegAlbinoExperiment
+        - id: RightLegAlbinoExperiment
+        - id: LeftFootAlbinoExperiment
+        - id: RightFootAlbinoExperiment
+
+# endregion Build-a-Buddy kit
+
+# region Plushies
+
+- type: entity
+  parent: PlushieExperiment
+  id: PlushieAlbinoExperiment
+  components:
+  - type: Sprite
+    sprite: _Reserve/Bioexperiments/Albino/Objects/Fun/albino_experiment_plushie.rsi
+  - type: Item
+    sprite: _Reserve/Bioexperiments/Albino/Objects/Fun/albino_experiment_plushie.rsi
+  - type: Clothing
+    sprite: _Reserve/Bioexperiments/Albino/Objects/Fun/albino_experiment_plushie.rsi
+
+# endregion Plushies

@@ -136,6 +136,7 @@ ent-MobCatCalico = calico cat
     .desc = Feline pet, very funny.
 ent-MobCatSyndy = syndicat
     .desc = Explosive kitten.
+    .suffix = Cat, AI, Ghost role
 ent-MobCatSpace = space cat
     .desc = Feline pet, prepared for the worst.
 ent-MobCatCaracal = caracal cat

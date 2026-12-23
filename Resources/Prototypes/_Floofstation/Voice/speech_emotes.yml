@@ -9,13 +9,19 @@
   whitelist:
     tags:
     - ReptilianEmotes
-    - HarpyEmotes
   blacklist:
     components:
       - BorgChassis
   chatTriggers:
   - yip
   - yips
+  # Reserve-Localization-Start
+  - тявкает
+  - тявкнул
+  - тявкнула
+  - тявкнули
+  - тявкнуло
+  # Reserve-Localization-End
 
 - type: emote
   id: Coo
@@ -31,3 +37,10 @@
   chatTriggers:
   - coo
   - coos
+  # Reserve-Localization-Start
+  - воркует
+  - проворковал
+  - проворковала
+  - проворковали
+  - проворковало
+  # Reserve-Localization-End

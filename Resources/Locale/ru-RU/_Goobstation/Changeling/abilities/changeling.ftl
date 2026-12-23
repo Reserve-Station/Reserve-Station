@@ -8,7 +8,7 @@ changeling-biomass-warn-second = Наш голод вызывает боль...
 changeling-biomass-warn-third = Наш голод вызывает сильную боль...
 changeling-biomass-warn-death = Наши клетки начинают разрушать сами себя. Пути назад нет...
 
-changeling-action-fail-absorbed = Нужно поглотить на { $number } больше органики, чтобы использовать ее!
+changeling-action-fail-absorbed = Нужно поглотить на { $number } больше органики, чтобы использовать её!
 changeling-absorb-start = { CAPITALIZE($user) } начинает поглощать ДНК { CAPITALIZE($target) }!
 changeling-absorb-fail-incapacitated = Мы не можем поглотить это существо, пока оно не потеряет сознание.
 changeling-absorb-fail-absorbed = Мы уже поглотили его.
@@ -19,7 +19,7 @@ changeling-absorb-end-self-ling-incompatible = Поглощён ещё один 
 changeling-absorb-end-partial = Ещё одно поглощение. Мы не смогли извлечь ничего, что могло бы помочь нашей эволюции.
 changeling-absorb-onexamine = [color=red]Тело кажется полым[/color].
 changeling-absorb-fail-nograb = Мы не схватили достаточно сильно.
-changeling-absorb-fail-onfire = Цель горит, потушите ее cперва!
+changeling-absorb-fail-onfire = Цель горит, потушите её cперва!
 
 changeling-absorbbiomatter-start = { $user } начинает поглощать пищу!
 changeling-absorbbiomatter-bad-food = Эта пища не усваивается.
@@ -42,12 +42,12 @@ changeling-sting-fail-hollow = Мы не можем ужалить пустую 
 changeling-sting-extract-fail-duplicate = Мы уже извлекли это ДНК раньше.
 changeling-sting-extract-fail-lesser = Мы не можем извлечь ДНК из низшего существа!
 changeling-sting-extract-fail = Невозможно извлечь ДНК.
-changeling-sting-extract-max = Необходимо предварительно избавиться от сохраненной ДНК.
+changeling-sting-extract-max = Необходимо предварительно избавиться от сохранённой ДНК.
 
 changeling-dartgun-no-stings = У нас не развито ни одно жало!
 changeling-stasis-enter = Мы входим в регенеративный стазис...
 changeling-stasis-enter-damaged = Мы входим в регенеративный стазис. Полученные травмы будет сложно залечить...
-changeling-stasis-enter-catastrophic = Мы входим в регенеративный стазис. На заживление наших катастрофических повреждений уйдет огромное количество времени...
+changeling-stasis-enter-catastrophic = Мы входим в регенеративный стазис. На заживление наших катастрофических повреждений уйдёт огромное количество времени...
 changeling-stasis-enter-fail = Не можем войти в стазис!
 changeling-stasis-exit = Мы выходим из регенеративного стазиса, очищаемся от ран и повреждений...
 changeling-stasis-exit-fail = Мы не в стазисе!
@@ -69,7 +69,7 @@ changeling-passive-activate = Пассивная способность акти
 changeling-passive-activate-fail = Не удалось активировать пассивную способность.
 changeling-passive-active = Уже активно!
 
-changeling-fleshmend = Наше тело скручивается, затягивая раны и регенерируя мертвые клетки.
+changeling-fleshmend = Наше тело скручивается, затягивая раны и регенерируя мёртвые клетки.
 changeling-panacea = Мы мутируем и изменяем свою ДНК для лучшей регенерации клеток.
 changeling-adrenaline = Мы вводим в наш организм сильнодействующий адреналин.
 

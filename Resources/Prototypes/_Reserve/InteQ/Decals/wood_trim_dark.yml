@@ -1,0 +1,34 @@
+- type: decal
+  id: WoodTrimThinInnerNeDark
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_dark.rsi
+    state: thin_inner_ne
+
+- type: decal
+  id: WoodTrimThinInnerNwDark
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_dark.rsi
+    state: thin_inner_nw
+
+- type: decal
+  id: WoodTrimThinLineEDark
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_dark.rsi
+    state: thin_line_e
+
+- type: decal
+  id: WoodTrimThinLineNDark
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_dark.rsi
+    state: thin_line_n
+
+- type: decal
+  id: WoodTrimThinLineWDark
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_dark.rsi
+    state: thin_line_w

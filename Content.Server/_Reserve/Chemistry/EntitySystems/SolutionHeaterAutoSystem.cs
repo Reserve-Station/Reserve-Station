@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Ceterai <ceterai@protonmail.com>
+// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -13,9 +13,19 @@ public sealed class SolutionHeaterAutoSystem : EntitySystem
 {
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
 
+    private const float UpdateInterval = 1f;
+    private float _updateTimer;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        _updateTimer += frameTime;
+        if (_updateTimer < UpdateInterval)
+            return;
+
+        var dt = _updateTimer;
+        _updateTimer = 0f;
 
         var query = EntityQueryEnumerator<SolutionHeaterAutoComponent, SolutionContainerManagerComponent>();
         while (query.MoveNext(out var uid, out var heater, out var container))
@@ -27,11 +37,10 @@ public sealed class SolutionHeaterAutoSystem : EntitySystem
                 continue;
 
             var solution = soln.Value.Comp.Solution;
-            if (solution.Temperature >= heater.MaxHeat)
+            if (solution.Volume == 0 || solution.Temperature >= heater.MaxHeat)
                 continue;
 
-            var energy = heater.HeatPerSecond * frameTime;
-            _solutionContainer.AddThermalEnergy(soln.Value, energy);
+            _solutionContainer.AddThermalEnergyClamped(soln.Value, heater.HeatPerSecond * dt, 0f, heater.MaxHeat);
         }
     }
 }

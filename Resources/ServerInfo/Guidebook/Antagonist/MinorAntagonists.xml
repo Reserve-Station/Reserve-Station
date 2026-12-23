@@ -17,6 +17,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 They have no special abilities, but are identical in appearance, DNA, fingerprints, clothing, equipment and IDs, making it hard to figure out who is the original and who is the clone... unless you know your fellow crewmembers well!
 
+  # Exterminator
+
+  <Box>
+    <GuideEntityEmbed Entity="MobHumanTerminator"/>
+    <GuideEntityEmbed Entity="MobTerminatorEndoskeleton"/>
+  </Box>
+
+  Exterminators are Susnet infiltrator androids sent from the future to [color=red]kill one specific crewmember[/color] by any means and then shut down, so their technology isn't captured. They look like ordinary humans, right until someone damages them enough.
+  - Your [bold]flesh[/bold] barely feels punches, blades and bullets, and poisons don't affect it at all. You don't need to breathe or eat, and you are very hard to stun.
+  - [color=orange]Fire, lasers[/color] and [color=yellow]electricity[/color] still hurt the flesh. Once it takes enough damage, it falls apart and reveals the [bold]titanium endoskeleton[/bold].
+  - The endoskeleton is your [bold]last chance to finish the job[/bold]. It is slow, but hits harder, can pry open airlocks and is immune to blades, bullets, lasers and fire.
+  - To destroy an endoskeleton, use [color=yellow]electricity[/color] or [bold]heavy blunt weapons[/bold]. Bare fists won't do much.
+
   # Revenant
 
   <Box>
@@ -67,14 +80,152 @@ They have no special abilities, but are identical in appearance, DNA, fingerprin
   - If a period of five minutes passes since your spawn or since the last time a rift was charging, [bold]you'll disappear.[/bold]
   - Dragons who have the maximum of 3 fully charged rifts will [bold]never disappear[/bold], but they are still mortal.
 
-  # Slimes and Spiders
+  # Slimes, Spiders and Vampire Bats
 
   <Box>
     <GuideEntityEmbed Entity="MobAdultSlimesBlueAngry" Caption=""/>
     <GuideEntityEmbed Entity="MobGiantSpiderAngry" Caption=""/>
+    <GuideEntityEmbed Entity="MobBatVampire" Caption=""/>
   </Box>
 
   Slimes and spiders have no remarkable features, but will [color=cyan]infest the station[/color] from time to time regardless. Both will give chase and attack anything they see.
   - Slimes may [bold]deal extra cellular or poison damage[/bold], based upon their color. Water hurts them just as it would hurt a slime person.
   - Spiders have a venomous bite and can [bold]create webs[/bold] that are hard to move through, but are easily destroyed with a blade. They can also pry open doors, windoors, and airlocks.
+  - Vampire Bats are large bats who rarely arrive along with a rat migration. They are tougher than regular bats and [bold]can speak[/bold]. Not all of them are hostile, and some are controlled by ghosts.
+
+  # Maintenance Spiders
+
+  <Box>
+    <GuideEntityEmbed Entity="EggMaintSpiderFertilized" Caption=""/>
+    <GuideEntityEmbed Entity="MobMaintSpiderling" Caption=""/>
+    <GuideEntityEmbed Entity="MobMaintSpider"/>
+    <GuideEntityEmbed Entity="SpiderWebPassage" Caption=""/>
+  </Box>
+
+  Maintenance spiders are small, ghost-controlled spiders that crawl out of the vents and [color=#8c8c8c]infest the maintenance tunnels[/color]. They work as a team with every other maintenance spider on the station.
+  - Your bite is weak, but it injects [color=#b0d8ff]chloral hydrate[/color], which puts your victims to sleep.
+  - You are small enough to crawl [bold]under tables[/bold] and [bold]through vents[/bold], but you can't open doors just by walking into them.
+  - Your hunger slowly refills on its own. Once you have enough, use [color=yellow][italic]Lay Egg[/italic][/color] to lay an egg. After a minute it hatches into a [bold]spiderling[/bold], which grows into a new maintenance spider for another ghost to take over after a few more minutes. [bold]Spiderlings are fragile[/bold], and a dead spiderling never grows up. No more than [bold]8[/bold] maintenance spiders can be alive at once, eggs and spiderlings included.
+  - Use [color=#8c8c8c][italic]Web Passage[/italic][/color] to spend 10 seconds weaving a [bold]dense web[/bold] on your tile. It blocks the way for anyone bigger than a small critter, and slows down every non-spider that does squeeze through. It is much tougher than a regular web. Moving or taking damage interrupts the weaving.
+  - Talk to all other spiders on the station through the [color=#8c8c8c]Spidermind[/color] by starting your message with [bold]+i[/bold].
+
+  # Mime Assassin
+
+  <Box>
+    <GuideEntityEmbed Entity="ClothingMaskMime" Caption=""/>
+    <GuideEntityEmbed Entity="WeaponPistolCobra" Caption=""/>
+    <GuideEntityEmbed Entity="ClothingHeadHatBeretFrench" Caption=""/>
+  </Box>
+
+  The Mime Assassin is a [color=#ff0000]Syndicate[/color] killer sent to [bold]assassinate three heads of staff[/bold] and escape alive.
+  - They carry a silenced [bold]Cobra[/bold] pistol and a syringe pistol with a sedative, and hide with a chameleon projector.
+  - Like any mime, they can create invisible walls.
+  - Their body dissolves after death, leaving no evidence behind.
+
+  # Dark Lord and the Chosen One
+
+  <Box>
+    <GuideEntityEmbed Entity="EnergySwordDoubleRed" Caption=""/>
+    <GuideEntityEmbed Entity="EnergySwordBlue" Caption=""/>
+  </Box>
+
+  The [color=#880808]Dark Lord[/color] is a [color=#ff0000]Syndicate[/color] agent with a double-bladed energy sword and lightning at their fingertips. Their goals are to kill a head of staff, hijack the evacuation shuttle and win an epic duel against a worthy opponent.
+  - The [color=#0087FF]Chosen One[/color] may arrive with them: a Nanotrasen agent whose only goal is to kill the Dark Lord. They have a blue energy sword, a pinpointer that tracks the Dark Lord, and abilities that repulse and blind enemies.
+  - The Chosen One is [bold]not an antagonist[/bold] and is no enemy of the crew.
+  - Right now the Dark Lord doesn't appear on their own, only with the help of admins.
+
+  # Dark Priest
+
+  <Box>
+    <GuideEntityEmbed Entity="BlessingOfTheReaper" Caption=""/>
+  </Box>
+
+  The Dark Priest is an envoy of the dark gods. They must [color=red]kill[/color] one crewmember, [color=cyan]keep another alive[/color], [bold]hire an apprentice[/bold] and escape alive.
+  - Their armblade, the [bold]Blessing of the Reaper[/bold], is very dangerous up close and can't be disarmed.
+
+  # Tunnel Clown
+
+  <Box>
+    <GuideEntityEmbed Entity="ClothingMaskClown" Caption=""/>
+    <GuideEntityEmbed Entity="FireAxe" Caption=""/>
+  </Box>
+
+  The Tunnel Clown has lived in the maintenance tunnels their whole life and considers them home. They are ready to [color=red]take a fire axe[/color] to anyone who comes in.
+  - They also carry a stun prod.
+  - They are protecting their tunnels, so the easiest solution is to stay out. Or at least not to go in alone.
+  - They are clumsy, like all clowns.
+
+  # Knights of Singuloth
+
+  <Box>
+    <GuideEntityEmbed Entity="ClothingSingulothArmor" Caption=""/>
+    <GuideEntityEmbed Entity="SingulothsHammer" Caption=""/>
+  </Box>
+
+  The Knights of Singuloth are former engineers who worship the singularity. They arrive as a [bold]group of three[/bold], in adamantium armor and with singularity hammers.
+  - They preach in Engineering and deal with those who refuse to believe.
+  - They feed the singularity, but [bold]must not let it loose[/bold].
+  - They destroy any [color=yellow]tesla[/color] on the station, as it is an affront to Lord Singuloth.
+  - The knights are [bold]free agents[/bold], so it is possible to come to terms with them.
+
+  # Syndicate Contractor
+
+  <Box>
+    <GuideEntityEmbed Entity="ContractorBaton" Caption=""/>
+    <GuideEntityEmbed Entity="WeaponDisablerSyndicate" Caption=""/>
+  </Box>
+
+  The Contractor is a bounty hunter who arrives on their own shuttle to [bold]kidnap crewmembers[/bold] and hold them for ransom.
+  - Their baton and disabler exhaust the victim, while their tools and jetpack help them get away quickly.
+  - Don't walk alone near the edge of the station, and report unfamiliar shuttles.
+  - Right now the Contractor only arrives through an antag token or with the help of admins.
+
+  # Bone Carnival
+
+  <Box>
+    <GuideEntityEmbed Entity="MobSkeletonPerson" Caption=""/>
+  </Box>
+
+  The Bone Carnival is a crowd of costumed skeletons: gladiators, cossacks, witches, knights, ninjas, rappers and many more.
+  - Some of the skeletons are friendly, some [color=red]attack everyone in sight[/color], and some are controlled by ghosts.
+  - The carnival only comes to town with the help of admins, usually on Halloween.
+
+  # Arachnageddon
+
+  <Box>
+    <GuideEntityEmbed Entity="MobBloodmotherSpider" Caption=""/>
+    <GuideEntityEmbed Entity="MobBlackDeathSpider" Caption="" Scale="1"/>
+    <GuideEntityEmbed Entity="MobXenorantulaSpider" Caption=""/>
+  </Box>
+
+  Arachnageddon is an invasion of especially terrifying spiders. Some of them also show up among the regular ones:
+  - The [color=#cc3333][bold]Bloodmother[/bold][/color] weaves bloody webs.
+  - The [bold]Brutemother[/bold] is bigger and tougher than a regular tarantula.
+  - The [color=#77b58e][bold]Xenorantula[/bold][/color] is tougher still, and its webs leave a puddle of acid when destroyed.
+
+  The [color=red][bold]Black Death[/bold][/color] is a colossal spider that only admins can unleash. It devours people, breaks through doors and walls and gives birth to small angry spiders, and six more crawl out when it dies. Nobody can handle it alone.
+
+  # Krampus
+
+  <Box>
+    <GuideEntityEmbed Entity="MobKrampus" Caption=""/>
+  </Box>
+
+  Krampus is a huge dark goat-like beast who punishes those who misbehaved. He usually comes only at Christmas.
+  - He is tough, hits hard and runs as fast as a human.
+  - His carcass can be butchered for meat and presents full of coal.
+
+  # Evil Plants
+
+  <Box>
+    <GuideEntityEmbed Entity="MobTomatoKiller" Caption=""/>
+    <GuideEntityEmbed Entity="Kudzu" Caption=""/>
+    <GuideEntityEmbed Entity="MobPumpkinKiller" Caption=""/>
+  </Box>
+
+  Not everything that grows on the station wants to be eaten.
+  - [color=red][bold]Killer tomatoes[/bold][/color] and [color=orange][bold]killer pumpkins[/bold][/color] grow from mutated tomatoes and pumpkins. Water and blood heal them, and [bold]Robust Harvest[/bold] works best of all.
+  - [bold]Mutant tomatoes[/bold] and huge [bold]mutant pumpkins[/bold] are far more dangerous, but are rarely seen without the help of admins.
+  - [color=#5fa84d][bold]Kudzu[/bold][/color] is a vine that quickly spreads across the station and heavily slows anyone caught in it. It is easy to cut down, but if even a small piece is left, it will grow back. Kudzu burns well, but the fire can spread to you too.
+  - Weed killer and [bold]Plant-B-Gone[/bold] harm all of these plants.
 </Document>

@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Shared.Warps;
+using Content.Server.Popups;
+using Content.Shared.Ghost;
+using Content.Shared.Interaction;
+using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Player;
+using System.Numerics;
+
+namespace Content.Server._Reserve.Warper;
+
+public sealed partial class WarperSystem : EntitySystem
+{
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private WarpPointSystem _warpPointSystem = default!;
+    private ISawmill _sawmill = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<WarperComponent, InteractHandEvent>(OnInteractHand);
+        _sawmill = Logger.GetSawmill("warper");
+    }
+
+    private void OnInteractHand(EntityUid uid, WarperComponent component, InteractHandEvent args)
+    {
+        if (component.ID is null)
+        {
+            _sawmill.Debug("Warper has no destination");
+            _popupSystem.PopupEntity(Loc.GetString("warper-goes-nowhere", ("warper", args.Target)), args.User, Filter.Entities(args.User), true);
+            return;
+        }
+
+        var dest = _warpPointSystem.FindWarpPoint(component.ID);
+        if (dest is null)
+        {
+            _sawmill.Debug(String.Format("Warp destination '{0}' not found", component.ID));
+            _popupSystem.PopupEntity(Loc.GetString("warper-goes-nowhere", ("warper", args.Target)), args.User, Filter.Entities(args.User), true);
+            return;
+        }
+
+        var entMan = IoCManager.Resolve<IEntityManager>();
+        TransformComponent? destXform;
+        entMan.TryGetComponent<TransformComponent>(dest.Value, out destXform);
+        if (destXform is null)
+        {
+            _sawmill.Debug(String.Format("Warp destination '{0}' has no transform", component.ID));
+            _popupSystem.PopupEntity(Loc.GetString("warper-goes-nowhere", ("warper", args.Target)), args.User, Filter.Entities(args.User), true);
+            return;
+        }
+
+        // Check that the destination map is initialized and return unless in aghost mode.
+        var mapMgr = IoCManager.Resolve<SharedMapSystem>();
+        var destMap = destXform.MapID;
+        if (!mapMgr.IsInitialized(destMap) || mapMgr.IsPaused(destMap))
+        {
+            if (!entMan.HasComponent<GhostComponent>(args.User))
+            {
+                // Normal ghosts cannot interact, so if we're here this is already an admin ghost.
+                _sawmill.Debug("warper", String.Format("Player tried to warp to '{0}', which is not on a running map", component.ID));
+                _popupSystem.PopupEntity(Loc.GetString("warper-goes-nowhere", ("warper", args.Target)), args.User, Filter.Entities(args.User), true);
+                return;
+            }
+        }
+
+        var xform = entMan.GetComponent<TransformComponent>(args.User);
+        xform.Coordinates = destXform.Coordinates;
+        xform.AttachToGridOrMap();
+        if (entMan.TryGetComponent(uid, out PhysicsComponent? phys))
+        {
+            _physics.SetLinearVelocity(uid, Vector2.Zero);
+        }
+    }
+}

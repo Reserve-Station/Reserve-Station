@@ -19,7 +19,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Малый грузовой обломок  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -3.9375,-2.390625
 

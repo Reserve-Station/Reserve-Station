@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Goobstation.Shared._Reserve.BloodCult; // Reserve edit: Blood Cult
+using Content.Goobstation.Shared._Reserve.BloodCult.Gamerule; // Reserve edit: Blood Cult
 using Content.Goobstation.Shared.Pirates.Roles; // Reserve edit: Fix antag verbs
 using Content.Server._Goobstation.Wizard.Components;
 using Content.Server._DV.CosmicCult.Components; // DeltaV
 using Content.Server._Harmony.GameTicking.Rules.Components; // Harmony
 using Content.Server._Reserve.GameTicking.Rules.Components;  // Reserve edit: Vampires
 using Content.Server.Antag;
+using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Zombies;
@@ -64,6 +67,38 @@ public sealed partial class AdminVerbSystem
     private static readonly EntProtoId DefaultDarkLordRule = "DarkLordMidround";
     private static readonly EntProtoId DefaultChosenOneRule = "ChosenOneMidround";
     // Reserve edit end: Fix antag verbs
+
+    // Reserve edit start: Blood Cult
+    private void ForceBloodCultist(ICommonSession player)
+    {
+        if (player.AttachedEntity is not { } target || HasComp<BloodCultMemberComponent>(target))
+            return;
+
+        var station = _stations.GetOwningStation(target);
+        var query = EntityQueryEnumerator<BloodCultRuleComponent, AntagSelectionComponent>();
+        while (query.MoveNext(out var uid, out var cult, out var selection))
+        {
+            if (!_gameTicker.IsGameRuleActive(uid) || cult.Station != station)
+                continue;
+
+            _antag.MakeAntag((uid, selection), player, selection.Definitions[cult.LeaderSelected ? 1 : 0]);
+            return;
+        }
+
+        if (station == null)
+            return;
+
+        var rule = _gameTicker.AddGameRule("BloodCultMidround");
+        var antag = Comp<AntagSelectionComponent>(rule);
+        antag.AssignmentComplete = true;
+        // Select the target station before Started picks ritual areas and a sacrifice.
+        Comp<BloodCultRuleComponent>(rule).Station = station.Value;
+        if (!_gameTicker.StartGameRule(rule))
+            return;
+
+        _antag.MakeAntag((rule, antag), player, antag.Definitions[0]);
+    }
+    // Reserve edit end: Blood Cult
 
     // All antag verbs have names so invokeverb works.
     private void AddAntagVerbs(GetVerbsEvent<Verb> args)
@@ -131,7 +166,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "013. " + nukeOpName, // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "NukeOps"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "NukeOps"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<NukeopsRuleComponent>(targetPlayer, DefaultNukeOpRule);
@@ -146,7 +181,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "052. " + pirateName, // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Pirate"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Pirate"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 // // pirates just get an outfit because they don't really have logic associated with them
@@ -178,7 +213,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "001. " + thiefName, // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "Thief"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Thief"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<ThiefRuleComponent>(targetPlayer, DefaultThiefRule);
@@ -231,7 +266,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "002. " + ninjaName, // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Ninja"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Ninja"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<NinjaRoleComponent>(targetPlayer, DefaultNinjaRule);
@@ -250,7 +285,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "003. " + hereticName, // Reserve edit: Fix antag verbs
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/job_icons.rsi"), "Heretic"), // Reserve edit: Fix antag verbs
+            Icon = new SpriteSpecifier.Rsi(new ResPath("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Heretic"), // Reserve edit: Fix antag verbs
             Act = () =>
             {
                 _antag.ForceMakeAntag<HereticRuleComponent>(targetPlayer, "Heretic");
@@ -282,7 +317,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "071. " + vampireName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Vampire"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Vampire"),
             Act = () =>
             {
                 _antag.ForceMakeAntag<VampireRuleComponent>(targetPlayer, DefaultVampireRule);
@@ -308,6 +343,27 @@ public sealed partial class AdminVerbSystem
         };
         args.Verbs.Add(cosmiccult);
         // End DeltaV Additions
+
+        // Reserve edit start: Blood Cult
+        if (!HasComp<BloodCultMemberComponent>(args.Target))
+        {
+            var bloodCultName = Loc.GetString("admin-verb-text-make-bloodcultist");
+            args.Verbs.Add(new Verb
+            {
+                Text = "063. " + bloodCultName,
+                Category = VerbCategory.Antag,
+                Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/BloodCult/cult_verb.rsi"), "cult_member"),
+                Act = () =>
+                {
+                    if (!HasComp<BloodCultMemberComponent>(args.Target))
+                        ForceBloodCultist(targetPlayer);
+                },
+                Impact = LogImpact.High,
+                Message = Loc.GetString("admin-verb-make-bloodcultist"),
+            });
+        }
+        // Reserve edit end: Blood Cult
+
         // Harmony start
         var conspiratorName = Loc.GetString("admin-verb-text-make-conspirator");
         Verb conspirator = new()
@@ -345,7 +401,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "019. " + corporateAgentName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "CorporateAgent"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "CorporateAgent"),
             Act = () =>
             {
                 _antag.ForceMakeAntag<CorporateAgentRuleComponent>(targetPlayer, DefaultCorporateAgentRule);
@@ -375,7 +431,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "012. " + contractorName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Contractor"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Contractor"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");
@@ -391,7 +447,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "014. " + nukeOpCommandName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "NukeOpsCommander"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "NukeOpsCommander"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");
@@ -407,7 +463,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "015. " + nukeOpHonkName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "NukeOpsClown"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "NukeOpsClown"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");
@@ -423,7 +479,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "051. " + pirateCaptainName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "PirateCaptain"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "PirateCaptain"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");
@@ -439,7 +495,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "007. " + mimeAssassinName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "MimeAssassin"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "MimeAssassin"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "MimeAssassinGear");
@@ -455,7 +511,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "008. " + tunnelClownName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "ClownTunnel"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "ClownTunnel"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "TunnelClownAntagGear");
@@ -471,7 +527,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "050. " + darkPriestName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "ChaplainDark"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "ChaplainDark"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "DarkPriestAntagGear");
@@ -487,7 +543,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "009. " + abductorName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "Abductor"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "Abductor"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "EmptyNudeGear");
@@ -503,7 +559,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "010. " + abductorVictimName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "AbductorVictim"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "AbductorVictim"),
             Act = () =>
             {
                 _antag.ForceMakeAntag<AbductorVictimRoleComponent>(targetPlayer, DefaultAbductorVictimRule);
@@ -518,7 +574,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "072. " + singulothKnightName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "SingulothKnight"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "SingulothKnight"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "SingulothKnightsAntagGear");
@@ -534,7 +590,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "073. " + darkLordName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "DarkLord"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "DarkLord"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "DarkLordAntagGear");
@@ -550,7 +606,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = "074. " + chosenOneName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/Interface/Misc/job_icons.rsi"), "ChosenOne"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Reserve/Interface/Misc/job_icons.rsi"), "ChosenOne"),
             Act = () =>
             {
                 _outfit.SetOutfit(args.Target, "ChosenOneProtagGear");

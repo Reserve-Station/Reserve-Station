@@ -25,7 +25,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Убежище  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.5,-0.5
       parent: invalid

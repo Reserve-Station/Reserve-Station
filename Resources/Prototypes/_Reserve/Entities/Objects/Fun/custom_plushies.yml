@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -19,12 +19,19 @@
 # region Artizzi
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieArtizziKasya
   components:
   - type: Sprite
     sprite: &PlushieArtizziSprite _Reserve/Objects/Fun/Plushies/kasya.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.02, 0.7
+      offset: 0.09, 0.39
   - type: Item
     sprite: *PlushieArtizziSprite
   - type: Clothing
@@ -67,12 +74,19 @@
 # region AwareFoxy
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieAwareFoxy
   components:
   - type: Sprite
     sprite: &PlushieAwareFoxySprite _Reserve/Objects/Fun/Plushies/awarefoxy.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 0.85, 0.5
+      offset: 0.09, 0.32
   - type: Item
     sprite: *PlushieAwareFoxySprite
   - type: Clothing
@@ -111,12 +125,20 @@
 # region Ceterai
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieCeteraiOrchiDea
   components:
   - type: Sprite
     sprite: &PlushieOrchiDeaSprite _Reserve/Objects/Fun/Plushies/orchi.rsi
-    state: icon
+    layers:
+    - state: icon
+    # Christmas on Reserve: placeholder Santa hat until orchi.rsi gets its own festive state.
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.1, 0.7
+      offset: 0.08, 0.33
   - type: Item
     sprite: *PlushieOrchiDeaSprite
   - type: Clothing
@@ -165,12 +187,19 @@
 # region Dotusaru
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieDotusaruTaipan
   components:
   - type: Sprite
     sprite: &PlushieTaipanSprite _Reserve/Objects/Fun/Plushies/taipan.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 0.95, 0.7
+      offset: 0.08, 0.33
   - type: Item
     sprite: *PlushieTaipanSprite
   - type: Clothing
@@ -267,12 +296,19 @@
 # region Floppa
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieFloppaGeoffroyKrisp
   components:
   - type: Sprite
     sprite: &PlushieGeoffroySprite _Reserve/Objects/Fun/Plushies/geoffroy.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.1, 0.65
+      offset: 0.11, 0.34
   - type: Item
     sprite: *PlushieGeoffroySprite
   - type: Clothing
@@ -305,12 +341,19 @@
 # region MrSamuel
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieMrSamuelGoose
   components:
   - type: Sprite
     sprite: &PlushieMrSamuelSprite _Reserve/Objects/Fun/Plushies/mr_samuel.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.0, 0.7
+      offset: -0.16, 0.32
   - type: Item
     sprite: *PlushieMrSamuelSprite
     size: Normal
@@ -344,12 +387,19 @@
 # region NazrinNya
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieNazrinNya
   components:
   - type: Sprite
     sprite: &PlushieNazrinNyaSprite _Reserve/Objects/Fun/Plushies/nazrinnya.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.1, 0.7
+      offset: 0.06, 0.4
   - type: Item
     sprite: *PlushieNazrinNyaSprite
   - type: Clothing
@@ -379,6 +429,14 @@
   components:
   - type: Sprite
     sprite: &PlushieNazrinNyaCapSprite _Reserve/Objects/Fun/Plushies/nazrinnya_cap.rsi
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.25, 0.75
+      offset: 0.1, 0.41
   - type: Item
     sprite: *PlushieNazrinNyaCapSprite
   - type: Clothing
@@ -389,12 +447,19 @@
 # region Svarshik
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseFestiveHolidayVisuals]
   id: PlushieSvarshikEva
   components:
   - type: Sprite
     sprite: &PlushieSvarshikSprite _Reserve/Objects/Fun/Plushies/eva_lindemann.rsi
-    state: icon
+    layers:
+    - state: icon
+    - sprite: Clothing/Head/Hats/santahat.rsi
+      state: icon-nobeard
+      map: [ "festive" ]
+      visible: false
+      scale: 1.0, 0.65
+      offset: 0.04, 0.38
   - type: Item
     sprite: *PlushieSvarshikSprite
   - type: Clothing

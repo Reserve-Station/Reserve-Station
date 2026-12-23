@@ -1,0 +1,10 @@
+- type: entity
+  parent: DeathRattleImplant
+  id: DeathRattleImplantInteQ
+  name: InteQ death rattle implant
+  description: Reports the user's critical condition or death over the InteQ channel.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RattleOnTrigger
+    radioChannel: InteQ
+    reportCoordinates: true

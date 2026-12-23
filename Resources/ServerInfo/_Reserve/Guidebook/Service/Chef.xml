@@ -2,6 +2,8 @@
 # Шеф-повар
 Каждый человек должен есть, и работа шеф-повара заключается в том, чтобы убедиться, что у людей есть что-то, кроме мусора.
 
+[textlink="Нажмите сюда, чтобы открыть список рецептов блюд." link="FoodRecipes"]
+
 Прежде всего, вам необходимо ознакомиться с кухней и имеющимися в вашем распоряжении инструментами.
 
 <Box>
@@ -29,7 +31,69 @@
 
 Когда вы станете немного опытнее и будете знать, что вы можете приготовить, возможно, лучше составить несколько меню или "шпаргалку", чтобы вы могли дать список ингредиентов ботанику.
 
-## Замешивание теста:
+## Форма повара
+Колпак и фартук - классика жанра, их можно найти в ШефШкафу. [color=#9fed58]Рукава-прихватки[/color] позволяют безопасно брать горячие предметы. [color=#9fed58]Бездонный поварской колпак[/color] - блюспейс-версия колпака, которая внутри больше, чем снаружи: в нём можно хранить вещи.
+<Box>
+<GuideEntityEmbed Entity="ClothingHeadHatChef"/>
+<GuideEntityEmbed Entity="ClothingHeadHatChefBluespace"/>
+<GuideEntityEmbed Entity="ClothingOuterApronChef"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesMitts"/>
+</Box>
+
+## Кухонные инструменты
+- [bold]Кухонный нож[/bold] - для нарезки продуктов: хлеба, сыра, пиццы, овощей.
+- [bold]Мясницкий секач[/bold] - большой тесак для разделки туш. Разделывает и режет так же, как кухонный нож, но бьёт заметно сильнее - пригодится, если кто-то решит покуситься на вашу кухню.
+- [bold]Скалка[/bold] - раскатывает тесто в лепёшки для пиццы, лаваша и прочего.
+<Box>
+<GuideEntityEmbed Entity="KitchenKnife"/>
+<GuideEntityEmbed Entity="ButchCleaver"/>
+<GuideEntityEmbed Entity="RollingPin"/>
+</Box>
+
+## Оборудование кухни
+Микроволновка - основной способ приготовления блюд. На электрогриле можно жарить мясо и другие продукты прямо на решётке. Измельчитель и ручная соковыжималка превращают ингредиенты в реагенты.
+<Box>
+<GuideEntityEmbed Entity="KitchenMicrowave"/>
+<GuideEntityEmbed Entity="KitchenElectricGrill"/>
+<GuideEntityEmbed Entity="KitchenReagentGrinder"/>
+<GuideEntityEmbed Entity="HandheldJuicer"/>
+</Box>
+
+Не забывайте про гриль: мясо, которое передержали на решётке, сгорит в [color=#9fed58]горелое месиво[/color]. Чем жёстче мясо, тем дольше его можно жарить. Мороженое и прочие замороженные десерты тают в микроволновке - туда их лучше не класть.
+<Box>
+<GuideEntityEmbed Entity="FoodMeatCooked"/>
+<GuideEntityEmbed Entity="FoodBadRecipe"/>
+<GuideEntityEmbed Entity="FoodFrozenSundae"/>
+</Box>
+
+## Соусы и приправы
+Кетчуп, майонез, горчица и другие соусы можно взять в [color=#9fed58]раздатчике соусов[/color] или в [color=#9fed58]СоусоМате[/color]. [color=#9fed58]Энерго-раздатчик соусов[/color] синтезирует соусы из энергии станции и не требует пополнения. А [color=#9fed58]Островок соусов[/color] стоит поставить в столовой, чтобы экипаж мог сам приправить свою еду.
+<Box>
+<GuideEntityEmbed Entity="VendingMachineCondiments"/>
+<GuideEntityEmbed Entity="SauceDispenser"/>
+<GuideEntityEmbed Entity="EnergySauceDispenser"/>
+<GuideEntityEmbed Entity="VendingMachineSauces"/>
+</Box>
+
+## Нарезка
+Ножом (или секачом) можно нарезать очень многое - просто используйте его на продукте. Многие рецепты требуют именно нарезанные ингредиенты:
+- [bold]Фрукты и овощи[/bold]: помидоры, картофель, лук, морковь, яблоки, лимоны, ананасы, арбузы и другие.
+- [bold]Ингредиенты[/bold]: сыр, масло, мясо, тесто.
+- [bold]Готовые блюда[/bold]: пиццу, торты, пироги и хлеб - так одно блюдо можно разделить на порции для нескольких человек.
+<Box>
+<GuideEntityEmbed Entity="FoodTomato"/>
+<GuideEntityEmbed Entity="FoodWatermelon"/>
+<GuideEntityEmbed Entity="FoodCheese"/>
+<GuideEntityEmbed Entity="FoodButter"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FoodPizzaMargherita"/>
+<GuideEntityEmbed Entity="FoodCakePlain"/>
+<GuideEntityEmbed Entity="FoodPieApple"/>
+<GuideEntityEmbed Entity="FoodBreadPlain"/>
+</Box>
+
+## Замешивание теста
 Добавьте муку и воду в мензурку. (Используйте раковину для воды!)
 <Box>
 <GuideEntityEmbed Entity="LargeBeaker"/>
@@ -37,7 +101,7 @@
 <GuideEntityEmbed Entity="DrinkWaterBottleFull" Caption="вода"/>
 <GuideEntityEmbed Entity="FoodDough"/>
 </Box>
-## Изготовление муки:
+## Изготовление муки
 Поместите пшеницу в измельчитель (не забудьте вставить мензурку) и измельчите её!
 <Box>
 <GuideEntityEmbed Entity="KitchenReagentGrinder"/>
@@ -45,28 +109,108 @@
 <GuideEntityEmbed Entity="WheatBushel"/>
 <GuideEntityEmbed Entity="ReagentContainerFlour"/>
 </Box>
-## Получение растений:
+## Получение растений
 Обратитесь в гидропонику за тем, что вам нужно. Без ботаника вам, возможно, придется выращивать растения самостоятельно.
 <Box>
 <GuideEntityEmbed Entity="SignHydro1" Caption=" "/>
 <GuideEntityEmbed Entity="hydroponicsTray"/>
 <GuideEntityEmbed Entity="WheatBushel"/>
 </Box>
-## Сбор молока:
-Alt+ЛКМ на корове с контейнером в руке. (мензурка, ведро, кувшин для молока и т.д.).
+## Сбор молока
+Alt+ЛКМ на корове с контейнером в руке. (мензурка, ведро, кувшин для молока и т.д.). Точно так же можно подоить [color=#9fed58]козу[/color] - она даёт козье молоко.
 <Box>
 <GuideEntityEmbed Entity="Bucket"/>
 <GuideEntityEmbed Entity="MobCow"/>
-<GuideEntityEmbed Entity="DrinkMilkCarton"/>
+<GuideEntityEmbed Entity="MobGoat"/>
 </Box>
-## Разделка туш:
-В большинстве случаев, вы можете использовать нож на мёртвом существе. Лучше всего делать это в холодильнике, так как в результате будет... грязно.
+
+Если коровы нет, молоко можно найти в Шефвенде и холодильнике. Кроме обычного, бывает соевое и овсяное молоко - некоторые рецепты требуют именно их.
+<Box>
+<GuideEntityEmbed Entity="DrinkMilkCarton"/>
+<GuideEntityEmbed Entity="DrinkSoyMilkCarton"/>
+<GuideEntityEmbed Entity="DrinkOatMilkCarton"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkMilkCartonMini"/>
+<GuideEntityEmbed Entity="DrinkSoyMilkCartonMini"/>
+<GuideEntityEmbed Entity="DrinkOatMilkCartonMini"/>
+</Box>
+## Разделка туш
+В большинстве случаев, вы можете использовать нож или секач на мёртвом существе. Лучше всего делать это в холодильнике, так как в результате будет... грязно.
 
 Однако обезьян (и других гуманоидов) нужно перетащить на мясной крюк для разделки.
 <Box>
 <GuideEntityEmbed Entity="KitchenSpike"/>
-<GuideEntityEmbed Entity="KitchenKnife"/>
+<GuideEntityEmbed Entity="ButchCleaver"/>
 <GuideEntityEmbed Entity="MobMonkey"/>
 <GuideEntityEmbed Entity="FoodMeat"/>
 </Box>
+
+## Посуда и приборы
+Подавайте блюда красиво! Тарелки, миски и столовые приборы можно взять в ПосудоМате или распечатать в сервисном ТехФабе.
+<Box>
+<GuideEntityEmbed Entity="FoodPlate"/>
+<GuideEntityEmbed Entity="FoodPlateLarge"/>
+<GuideEntityEmbed Entity="FoodPlateSmall"/>
+<GuideEntityEmbed Entity="FoodPlateTiny"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FoodPlatePlastic"/>
+<GuideEntityEmbed Entity="FoodPlateSmallPlastic"/>
+<GuideEntityEmbed Entity="FoodPlateTin"/>
+<GuideEntityEmbed Entity="FoodPlateMuffinTin"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FoodBowlBig"/>
+<GuideEntityEmbed Entity="FoodBowlFancy"/>
+<GuideEntityEmbed Entity="Fork"/>
+<GuideEntityEmbed Entity="Spoon"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ForkPlastic"/>
+<GuideEntityEmbed Entity="SpoonPlastic"/>
+<GuideEntityEmbed Entity="KnifePlastic"/>
+</Box>
+
+Самые опытные повара могут взять в снаряжение набор [color=#ffd700]золотых столовых приборов[/color] - вилку, ложку и нож. Идеально для подачи блюд важным гостям.
+<Box>
+<GuideEntityEmbed Entity="ForkGold"/>
+<GuideEntityEmbed Entity="SpoonGold"/>
+<GuideEntityEmbed Entity="KnifeGold"/>
+</Box>
+
+Обычные тарелки бьются, если их уронить. [color=#9fed58]Небьющиеся[/color] тарелки переживут даже самую шумную вечеринку:
+<Box>
+<GuideEntityEmbed Entity="FoodPlateSturdy"/>
+<GuideEntityEmbed Entity="FoodPlateLargeSturdy"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FoodPlateSmallSturdy"/>
+<GuideEntityEmbed Entity="FoodPlateTinySturdy"/>
+</Box>
+
+Найти их можно в основном в [color=#9fed58]техтоннелях[/color].
+
+## Мясо из ничего
+Если мяса не хватает, отдел науки может изучить технологию [color=#9fed58]«Манипулирование мясом»[/color]. Она открывает три машины:
+- [bold]Экстрактор жира[/bold] превращает лишнюю сытость в сырое мясо. Положите внутрь (добровольца!) хорошо поевшего члена экипажа - машина будет делать мясо, пока он не станет просто сытым.
+- [bold]Переработчик биомассы[/bold] перерабатывает трупы в биомассу. Жутковато, но эффективно - согласуйте это с медиками.
+- [bold]Фабрикатор биокубов[/bold] делает из биомассы кубики животных: обезьян, кобольдов, коров, коз, мышей и других. Добавьте воды - и у вас живое животное. Кубик коровы или козы - это ещё и источник молока.
+<Box>
+<GuideEntityEmbed Entity="FatExtractor"/>
+<GuideEntityEmbed Entity="BiomassReclaimer"/>
+<GuideEntityEmbed Entity="Biofabricator"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MonkeyCube"/>
+<GuideEntityEmbed Entity="CowCube"/>
+<GuideEntityEmbed Entity="GoatCube"/>
+</Box>
+
+## Исследования
+Отдел науки может открыть для кухни новое оборудование:
+<GuideTechnologyEmbed Technology="Cooking"/>
+<GuideTechnologyEmbed Technology="AdvancedCooking"/>
+<GuideTechnologyEmbed Technology="BluespaceCooking"/>
+<GuideTechnologyEmbed Technology="MeatManipulation"/>
 </Document>

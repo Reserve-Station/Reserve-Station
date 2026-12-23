@@ -31,3 +31,4 @@ head-rev-role-greeting-consent-only =
 head-rev-briefing-consent-only =
     Завербуйте членов экипажа на свою сторону при помощи контекстного меню.
     Избавьтесь от всех глав, чтобы захватить станцию.
+rev-conversion-failed = Вербовка не удалась!

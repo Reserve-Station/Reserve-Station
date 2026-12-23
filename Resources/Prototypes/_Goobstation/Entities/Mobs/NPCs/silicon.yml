@@ -188,6 +188,24 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/mateba.ogg
+  # Reserve edit start: Better spawners
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+  - type: GhostRole
+    prob: 0.05
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-nukebot-name
+    description: ghost-role-information-nukebot-description
+    rules: ghost-role-information-syndicate-mob-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+  # Reserve edit end: Better spawners
   - type: StaticPrice
     price: 3000
   - type: CombatPower # Goobstation

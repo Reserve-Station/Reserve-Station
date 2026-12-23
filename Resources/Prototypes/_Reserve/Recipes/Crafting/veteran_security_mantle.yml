@@ -1,0 +1,30 @@
+- type: constructionGraph
+  id: VeteranSecurityMantleBodycam
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: mantleBodycam
+      steps:
+      - tag: VeteranSecurityMantle
+        name: construction-graph-tag-veteran-security-mantle
+        icon:
+          sprite: _Goobstation/Clothing/Neck/Mantle/veteran_security.rsi
+          state: icon
+        doAfter: 2
+      - tag: SecurityBodycam
+        name: construction-graph-tag-security-bodycam
+        icon:
+          sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
+          state: icon
+        doAfter: 3
+  - node: mantleBodycam
+    entity: ClothingNeckMantleVeteranSecurityBodycam
+
+- type: construction
+  id: ClothingNeckMantleVeteranSecurityBodycam
+  graph: VeteranSecurityMantleBodycam
+  startNode: start
+  targetNode: mantleBodycam
+  category: construction-category-clothing
+  objectType: Item

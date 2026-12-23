@@ -16,3 +16,5 @@ ent-ClothingModsuitGauntletsResearchDirector = перчатки MOD «Минер
     .desc = Чтобы сохранить пальцы целыми, когда артефакт термоядерит тебя.
 ent-ClothingModsuitGauntletsCaptain = перчатки MOD «Магнат»
     .desc = С особыми канавками и вырезами, чтобы удобнее держать этот чёртов диск.
+ent-ClothingModsuitGauntletsBrigMed = перчатки MOD «Травматолог»
+    .desc = Крутые перчатки.

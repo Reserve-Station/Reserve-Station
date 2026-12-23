@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-4.0",
+    "copyright": "Made by Ceterai on GitHub for Reserve Station.",
+    "size": {
+        "x": 8,
+        "y": 8
+    },
+    "states": [
+        {
+            "name": "cetereye"
+        },
+        {
+            "name": "stardust"
+        }
+    ]
+}

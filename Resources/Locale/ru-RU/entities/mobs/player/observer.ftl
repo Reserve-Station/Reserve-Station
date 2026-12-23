@@ -1,5 +1,5 @@
-ent-Incorporeal = { "" }
-    .desc = Мобы без физических тел
+ent-Incorporeal = бессущностный
+    .desc = Сущность без физического тела.
 ent-MobObserverBase = наблюдатель
     .desc = Буу!
 ent-MobObserver = { ent-MobObserverBase }
@@ -14,3 +14,5 @@ ent-ActionToggleGhosts = Переключить видимость призра�
     .desc = Переключить видимость других призраков.
 ent-ActionToggleGhostHearing = Переключить слышимость призраком
     .desc = Переключить между прослушиванием всех сообщений и прослушиванием рации и сообщений поблизости.
+ent-ActionGhostShowRadar = Интерфейс сканера массы
+    .desc = Открыть интерфейс сканера массы.

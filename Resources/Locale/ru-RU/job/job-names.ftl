@@ -4,7 +4,7 @@ job-name-cadet = Кадет СБ
 job-name-hos = Глава службы безопасности
 job-name-detective = Детектив
 job-name-brigmedic = Бригмедик
-job-name-borg = Киборг
+job-name-borg = Борг
 job-name-scientist = Учёный
 job-name-research-assistant = Научный ассистент
 job-name-rd = Научный руководитель
@@ -67,7 +67,7 @@ job-title-universal = Универсальная
 # Role timers - Make these alphabetical or I cut you
 JobAtmosphericTechnician = Атмосферный техник
 JobBartender = Бармен
-JobBorg = Киборг
+JobBorg = Борг
 JobBotanist = Ботаник
 JobCaptain = Капитан
 JobCargoTechnician = Грузчик

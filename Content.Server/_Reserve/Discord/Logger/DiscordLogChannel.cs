@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 namespace Content.Server._Reserve.Discord.Logger;
@@ -24,4 +26,15 @@ public enum DiscordLogChannel
     ///     Админ-чат: бот (канал админ-чата), иначе вебхук админ-чата.
     /// </summary>
     AdminChat = 1 << 2,
+
+    /// <summary>
+    ///     Admin security: bot (security channel), otherwise the security webhook. No fallback, since it may contain IPs.
+    /// </summary>
+    AdminSecurity = 1 << 5,
+
+    /// <summary>
+    ///     Coin log: bot (coin channel, otherwise the admin logs channel, otherwise admin chat), otherwise the coin
+    ///     webhook, otherwise the admin logs webhook, otherwise the admin chat webhook.
+    /// </summary>
+    AdminCoins = 1 << 6,
 }

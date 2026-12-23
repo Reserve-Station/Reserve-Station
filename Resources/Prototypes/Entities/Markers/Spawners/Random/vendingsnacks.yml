@@ -31,4 +31,19 @@
       - VendingMachineJellyDonuts  # Reserve
       - VendingMachineSoups  # Reserve
       # Reserve: Orchid's Barmania - Vendichaos end
+      # Reserve edit start: Halloween on Reserve  # Uncomment on Halloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # - RandomVendingMachineHalloween
+      # Reserve edit end: Halloween on Reserve
+      # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
+      # - VendingMachineSolsnack
+      # - VendingMachineSolsnack
+      # - VendingMachineSolsnack
+      # Reserve edit end: Christmas on Reserve
     chance: 1

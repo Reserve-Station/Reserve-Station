@@ -15,7 +15,7 @@ entities:
   - uid: 29
     components:
     - type: MetaData
-      name: NT Escape Pod
+      name: Спасательная капсула NT  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: ProtectedGrid

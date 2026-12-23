@@ -1,5 +1,5 @@
 ent-ClothingHeadHatHoodHeretic = зловещий капюшон
-    .desc = Порванный, запыленный капюшон. Странные глаза выстроились внутри.
+    .desc = Порванный, запылённый капюшон. Странные глаза выстроились внутри.
     .suffix = Еретик
 ent-ClothingHeadHatHoodHereticVoid = { ent-ClothingHeadHatHoodHeretic }
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
@@ -17,4 +17,4 @@ ent-ClothingHeadHatHoodHereticCosmos = { ent-ClothingHeadHatHoodHeretic }
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
     .suffix = Еретик, Космос
 ent-ClothingHeadHatHoodVoidCloakHeretic = пустой капюшон
-    .desc = Чёрные, как смола, они не отражают свет. Снаружи они покрыты руническими символами. С каждой вспышкой вы перестаете понимать, что видите.
+    .desc = Чёрные, как смола, они не отражают свет. Снаружи они покрыты руническими символами. С каждой вспышкой вы перестаёте понимать, что видите.

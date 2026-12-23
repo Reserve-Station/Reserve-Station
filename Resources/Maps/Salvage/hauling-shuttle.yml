@@ -23,7 +23,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Буксировочный шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 3.713037,4.5250416
 

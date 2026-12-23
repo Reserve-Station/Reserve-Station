@@ -12,7 +12,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Мясной шар  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.5156174,-0.46875
 

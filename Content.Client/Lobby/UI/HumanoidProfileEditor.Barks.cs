@@ -1,4 +1,7 @@
-/* Reserve edit - use the other barks
+// SPDX-FileCopyrightText: 2025 GoobBot <uristmchands@proton.me>
+// SPDX-FileCopyrightText: 2025 Zekins <zekins3366@gmail.com>
+// SPDX-FileCopyrightText: 2025 pheenty <fedorlukin2006@gmail.com>
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using Content.Goobstation.Common.Barks;
 using System.Linq;
@@ -32,8 +35,11 @@ public sealed partial class HumanoidProfileEditor
             .Where(o => o.RoundStart &&
                         (o.SpeciesWhitelist is null ||
                          o.SpeciesWhitelist.Contains(Profile.Species)))
-            .OrderBy(o => Loc.GetString(o.ID))
+            .OrderBy(GetBarkName) // Reserve edit: Localization
             .ToList();
+
+        if (_barkPrototypes.Count == 0)
+            return;
 
         BarkVoiceButton.Clear();
 
@@ -44,15 +50,29 @@ public sealed partial class HumanoidProfileEditor
             if (bark == Profile.BarkVoice)
                 selectedBarkId = i;
 
-            BarkVoiceButton.AddItem(Loc.GetString(bark.Name), i);
+            BarkVoiceButton.AddItem(GetBarkName(bark), i); // Reserve edit: Localization
         }
 
         if (selectedBarkId == -1)
+        {
             selectedBarkId = 0;
-
-        BarkVoiceButton.SelectId(selectedBarkId);
-        SetBarkVoice(_barkPrototypes[selectedBarkId]);
+            BarkVoiceButton.SelectId(selectedBarkId);
+            SetBarkVoice(_barkPrototypes[selectedBarkId]);
+        }
+        else
+        {
+            BarkVoiceButton.SelectId(selectedBarkId);
+        }
     }
+
+    // Reserve edit start: Localization
+    private readonly ILocalizationManager _loc = IoCManager.Resolve<ILocalizationManager>();
+
+    private string GetBarkName(BarkPrototype bark)
+    {
+        return _loc.TryGetString($"bark-voice-{bark.ID}", out var name) ? name : bark.Name;
+    }
+    // Reserve edit end
 
     private void PlayPreviewBark()
     {
@@ -63,4 +83,3 @@ public sealed partial class HumanoidProfileEditor
         _entManager.EventBus.RaiseEvent(EventSource.Local, ref ev);
     }
 }
-*/

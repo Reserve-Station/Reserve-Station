@@ -39,6 +39,12 @@
   - type: DnaSubstanceTrace
   - type: Item
     size: Small
+  # Reserve edit start - janitor belt whitelist
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - Towel
+  # Reserve edit end
 
 - type: entity
   id: TowelColorWhite

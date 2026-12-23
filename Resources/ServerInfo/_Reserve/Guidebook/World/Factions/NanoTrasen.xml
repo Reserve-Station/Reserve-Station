@@ -1,0 +1,37 @@
+<Document>
+  # NanoTrasen
+  <Box>
+    <GuideEntityEmbed Entity="BannerNanotrasen" Caption="Логотип NanoTrasen"/>
+  </Box>
+  Мультимиллиардная корпорация, занимающаяся космическими аномальными исследованиями и разработкой технологий.
+
+  NanoTrasen владеет множеством космических станций в секторе [color=#F7C430][bold][textlink="Тау Кита" link="TauCeti"][/bold][/color], на которых проводятся эксперименты и исследования в различных областях науки.
+
+  ## Персонал
+  Корпорация нанимает специалистов самых разных профилей и [textlink="рас" link="Species"]: учёных, инженеров, врачей, офицеров службы безопасности, грузчиков, поваров и многих других. Каждый из них занимает определённую должность в одном из отделов станции — подробнее о них можно узнать в разделе [textlink="Должности" link="Jobs"].
+
+  Интересы корпорации на станции представляет [bold]Представитель NanoTrasen[/bold], следящий за соблюдением корпоративных стандартов и докладывающий о происходящем руководству.
+
+  ## Центральное Командование
+  Станции [color=#004787]NanoTrasen[/color] управляются из [color=#29722e][bold][textlink="Центрального Командования" link="CentralCommand"][/bold][/color] (или просто "[color=#29722e][bold]ЦентКом[/bold][/color]"), расположенного на нескольких отдельных станциях.
+
+  [color=#29722e][bold]ЦентКом[/bold][/color] координирует деятельность всех станций и обеспечивает соблюдение законов и правил, установленных на них.
+
+  Больше информации можно узнать тут: [color=#29722e][bold][textlink="Центральное Командование" link="CentralCommand"][/bold][/color].
+
+  ## Символика и снаряжение
+  Логотип корпорации можно встретить повсюду: на флагах, плакатах, униформе и даже на зажигалках.
+  <Box>
+    <GuideEntityEmbed Entity="NTFlag" Caption="Флаг NanoTrasen"/>
+    <GuideEntityEmbed Entity="PosterLegitNanotrasenLogo" Caption="Плакат"/>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitNanotrasen" Caption="Комбинезон"/>
+    <GuideEntityEmbed Entity="NanotrasenFlippo" Caption="Флиппо"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ClothingUniformJumpsuitNanotrasenRepresentative" Caption="Костюм представителя"/>
+    <GuideEntityEmbed Entity="NanotrasenRepresentativeIDCard" Caption="ID карта представителя"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ShippingContainerNanotrasen" Caption="Контейнер NanoTrasen"/>
+  </Box>
+</Document>

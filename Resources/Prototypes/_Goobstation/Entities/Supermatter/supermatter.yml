@@ -70,7 +70,7 @@
       guides: [ Supermatter, Power ]
     - type: WarpPoint
       follow: true
-      location: supermatter
+      location: Суперматерия  # Reserve edit: Ghost warp menu
     - type: StealTarget
       stealGroup: SupermatterSliver # uses to verify sm existense on map
     - type: PhysicsGunBlacklist

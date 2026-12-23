@@ -1,0 +1,37 @@
+- type: entity
+  parent: ClothingModsuitHelmetStandard
+  id: ClothingModsuitHelmetSuspicious
+  name: suspicious hardsuit helmet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Head/Modsuits/suspicious.rsi
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HEAD
+      head-resomi:
+      - state: equipped-HEAD-resomi
+      head-vox:
+      - state: equipped-HEAD
+      head-vulpkanin:
+      - state: equipped-HEAD
+      head-feroxi:
+      - state: equipped-HEAD
+      head-hydrakin:
+      - state: equipped-HEAD
+  - type: ModSuitSealedVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      head:
+      - state: equipped-HEAD-sealed
+      head-resomi:
+      - state: equipped-HEAD-sealed-resomi
+      head-vox:
+      - state: equipped-HEAD-sealed
+      head-vulpkanin:
+      - state: equipped-HEAD-sealed
+      head-feroxi:
+      - state: equipped-HEAD-sealed
+      head-hydrakin:
+      - state: equipped-HEAD-sealed

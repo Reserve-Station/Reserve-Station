@@ -162,6 +162,7 @@
       unequipOldGear: true
       chaosScore: 300
       roleLoadout:
+      - AntagNukeopsCommander  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       components:
       - type: NukeOperative
@@ -181,6 +182,7 @@
       unequipOldGear: true
       chaosScore: 300 # Goobstation
       roleLoadout:
+      - AntagNukeopsMedic  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       components:
       - type: NukeOperative
@@ -204,6 +206,7 @@
       startingGear: SyndicateOperativeGearFull
       unequipOldGear: true
       roleLoadout:
+      - AntagNukeops  # Reserve edit: Antag loadouts
       - RoleSurvivalNukie
       components:
       - type: NukeOperative
@@ -264,6 +267,8 @@
         - CommandStaff
       mindRoles:
       - MindRoleTraitorReinforcement
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagTraitor
 
 - type: entity
   parent: BaseTraitorRule
@@ -313,6 +318,8 @@
     selectionTime: IntraPlayerSpawn # Goobstation
     definitions:
     - prefRoles: [ HeadRev ]
+      roleLoadout:  # Reserve edit: Antag loadouts
+      - AntagHeadRev
       max: 3
       playerRatio: 15
       blacklist:

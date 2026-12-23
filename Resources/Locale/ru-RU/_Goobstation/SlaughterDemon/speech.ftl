@@ -49,7 +49,7 @@ accent-demonic-suffix-3 = РВИ И ТЕРЗАЙ.
 accent-demonic-suffix-4 = УМРИ В МУКАХ.
 accent-demonic-suffix-5 = Я СЛЫШУ ТВОЁ СЕРДЦЕБИЕНИЕ.
 accent-demonic-suffix-6 = РАСПОТРОШУ.
-accent-demonic-suffix-7 = ТЫ ЗАХЛЕБНЕШЬСЯ В КРОВИ.
+accent-demonic-suffix-7 = ТЫ ЗАХЛЕБНЁШЬСЯ В КРОВИ.
 
 # speech verbs
 chat-speech-verb-name-demon = демон резни

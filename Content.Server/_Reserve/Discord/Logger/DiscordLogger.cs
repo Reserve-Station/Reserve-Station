@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
@@ -21,7 +23,7 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
     [Dependency] private DiscordLink _link = default!;
     [Dependency] private DiscordWebhook _webhook = default!;
 
-    private const int TextLimit = 1900;
+    public const int TextLimit = 1900;
 
     private ISawmill _sawmill = default!;
 
@@ -72,6 +74,8 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
         {
             DiscordLogChannel.AdminChat => GetChannelId(CCVars.AdminChatDiscordChannelId) != null,
             DiscordLogChannel.AdminLogs => (GetChannelId(CCVars.AdminLogsDiscordChannelId) ?? GetChannelId(CCVars.AdminChatDiscordChannelId)) != null,
+            DiscordLogChannel.AdminSecurity => GetChannelId(CCVars.AdminSecurityDiscordChannelId) != null,
+            DiscordLogChannel.AdminCoins => CoinsChannelId() != null,
             _ => false,
         };
     }
@@ -83,7 +87,9 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
 
         return !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordBansWebhook))
                || !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordAdminLogsWebhook))
-               || !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordAdminchatWebhook));
+               || !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordAdminchatWebhook))
+               || !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordAdminSecurityWebhook))
+               || !string.IsNullOrWhiteSpace(_cfg.GetCVar(CCVars.DiscordAdminCoinWebhook));
     }
     public DiscordLogMessage NewMessage(string titleKey, int color, int? id = null, params (string, object)[] titleArgs)
     {
@@ -197,7 +203,7 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
 
     private Task SendTo(DiscordLogChannel channels, Func<WebhookPayload> payload, Func<DiscordLink, ulong, Task> viaBot)
     {
-        var tasks = new List<Task>(3);
+        var tasks = new List<Task>(5);
 
         if (channels.HasFlag(DiscordLogChannel.Bans))
             tasks.Add(Safe(() => PostWebhook(_cfg.GetCVar(CCVars.DiscordBansWebhook), payload())));
@@ -216,6 +222,24 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
             tasks.Add(Safe(() => SendVia(
                 GetChannelId(CCVars.AdminChatDiscordChannelId),
                 [CCVars.DiscordAdminchatWebhook],
+                payload,
+                viaBot)));
+        }
+
+        if (channels.HasFlag(DiscordLogChannel.AdminSecurity))
+        {
+            tasks.Add(Safe(() => SendVia(
+                GetChannelId(CCVars.AdminSecurityDiscordChannelId),
+                [CCVars.DiscordAdminSecurityWebhook],
+                payload,
+                viaBot)));
+        }
+
+        if (channels.HasFlag(DiscordLogChannel.AdminCoins))
+        {
+            tasks.Add(Safe(() => SendVia(
+                CoinsChannelId(),
+                [CCVars.DiscordAdminCoinWebhook, CCVars.DiscordAdminLogsWebhook, CCVars.DiscordAdminchatWebhook],
                 payload,
                 viaBot)));
         }
@@ -243,6 +267,13 @@ public sealed partial class DiscordLogger : IDiscordLogger, IPostInjectInit
             await PostWebhook(url, payload());
             return;
         }
+    }
+
+    private ulong? CoinsChannelId()
+    {
+        return GetChannelId(CCVars.AdminCoinDiscordChannelId)
+               ?? GetChannelId(CCVars.AdminLogsDiscordChannelId)
+               ?? GetChannelId(CCVars.AdminChatDiscordChannelId);
     }
 
     private ulong? GetChannelId(CVarDef<string> cvar)

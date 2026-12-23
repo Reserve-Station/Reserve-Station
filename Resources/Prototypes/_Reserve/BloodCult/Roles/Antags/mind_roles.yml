@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseMindRoleAntag
+  id: BaseMindRoleBloodCult
+  components:
+  - type: MindRole
+    roleType: TeamAntagonist
+    exclusiveAntag: true
+  - type: BloodCultistRole
+- type: entity
+  parent: BaseMindRoleBloodCult
+  id: MindRoleBloodCultist
+  components:
+  - type: MindRole
+    subtype: role-subtype-blood-cultist
+    antagPrototype: BloodCultist
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-short
+- type: entity
+  parent: MindRoleBloodCultist
+  id: MindRoleBloodCultLeader
+- type: entity
+  parent: BaseMindRoleBloodCult
+  id: MindRoleBloodCultConstruct
+  components:
+  - type: MindRole
+    subtype: role-subtype-construct
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-construct
+- type: entity
+  parent: BaseMindRole
+  id: MindRolePurifiedConstruct
+  components:
+  - type: MindRole
+    subtype: role-subtype-purified-construct
+  - type: RoleBriefing
+    briefing: blood-cult-role-briefing-purified-construct

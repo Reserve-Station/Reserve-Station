@@ -1,19 +1,25 @@
-ent-BaseMobAdultSlimes = базовый слайм
+ent-BaseMobAdultSlimes = слайм
     .desc = Он так похож на желе. Интересно, каков он на вкус?
-ent-MobAdultSlimes = базовый слайм
+ent-MobAdultSlimes = слайм
     .desc = Он так похож на желе. Интересно, каков он на вкус?
+
 ent-MobAdultSlimesBlue = синий слайм
     .desc = { ent-MobAdultSlimes.desc }
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobAdultSlimesBlueAngry = синий слайм
-    .suffix = Злой
     .desc = { ent-MobAdultSlimesBlue.desc }
+    .suffix = Злой, { ent-SimpleMobBase.suffix }
+
 ent-MobAdultSlimesGreen = зелёный слайм
     .desc = { ent-MobAdultSlimes.desc }
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobAdultSlimesGreenAngry = зелёный слайм
-    .suffix = Злой
     .desc = { ent-MobAdultSlimesGreen.desc }
+    .suffix = Злой, { ent-SimpleMobBase.suffix }
+
 ent-MobAdultSlimesYellow = жёлтый слайм
     .desc = { ent-MobAdultSlimes.desc }
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobAdultSlimesYellowAngry = жёлтый слайм
-    .suffix = Злой
     .desc = { ent-MobAdultSlimesYellow.desc }
+    .suffix = Злой, { ent-SimpleMobBase.suffix }

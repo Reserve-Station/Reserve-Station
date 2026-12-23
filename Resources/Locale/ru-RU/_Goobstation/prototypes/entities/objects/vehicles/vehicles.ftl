@@ -1,5 +1,5 @@
-ent-BaseVehicle = { "" }
-    .desc = { "" }
+ent-BaseVehicle = транспортное средство
+    .desc = Базовое транспортное средство.
 ent-VehicleSecway = секвей
     .desc = Будущее транспорта. Популяризирован святым Джеймсом, покровителем сотрудников службы безопасности и модераторов интернет-форумов..
 ent-VehicleSyndicateSegway = сегвей Синдиката
@@ -9,7 +9,7 @@ ent-VehicleATV = квадроцикл
 ent-VehicleJanicart = уборочная машина
     .desc = Верный конь уборщика.
 ent-VehicleWheelchair = инвалидная коляска
-    .desc = Кресло с большими колесами. Похоже, вы можете двигаться в них самостоятельно.
+    .desc = Кресло с большими колёсами. Похоже, вы можете двигаться в них самостоятельно.
 ent-VehicleWheelchairFolded = { ent-VehicleWheelchair }
     .suffix = сложенный
     .desc = { ent-VehicleWheelchair.desc }

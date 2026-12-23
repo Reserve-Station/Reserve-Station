@@ -1,9 +1,9 @@
 fentanyl-effect-lostsomething = Где это?
 fentanyl-effect-fakepresence = Вы чувствуете, что кто-то заглядывает вам через плечо.
-fentanyl-effect-skincrawl = Ваша кожа как будто ползет.
+fentanyl-effect-skincrawl = Ваша кожа как будто ползёт.
 fentanyl-effect-rushing = Все движется так быстро...
 fentanyl-effect-giddy = Вы почти начинаете смеяться
 fentanyl-effect-skinworms = Они у меня под кожей, они ползают по моим костям!
-fentanyl-effect-breathingrazors = Вы чувствуете резкую боль в легких
-fentanyl-effect-lungstight = Ваши легкие отказываются вдыхать
+fentanyl-effect-breathingrazors = Вы чувствуете резкую боль в лёгких
+fentanyl-effect-lungstight = Ваши лёгкие отказываются вдыхать
 fentanyl-effect-observed = Они все смотрят прямо на вас

@@ -240,7 +240,7 @@ names-plasmaman-dataset-119 = Металлоид
 
 names-plasmaman-dataset-120 = Щелочной
 
-names-plasmaman-dataset-121 = Щелочноземельный
+names-plasmaman-dataset-121 = Щёлочноземельный
 
 names-plasmaman-dataset-122 = Триел
 
@@ -578,9 +578,9 @@ names-plasmaman-dataset-288 = Заплюсна
 
 names-plasmaman-dataset-289 = Заплюсна
 
-names-plasmaman-dataset-290 = Слезная кость
+names-plasmaman-dataset-290 = Слёзная кость
 
-names-plasmaman-dataset-291 = Слезная кость
+names-plasmaman-dataset-291 = Слёзная кость
 
 names-plasmaman-dataset-292 = Кость
 

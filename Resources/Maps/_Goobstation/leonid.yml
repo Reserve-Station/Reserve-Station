@@ -105177,9 +105177,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       color: '#D411D493'
-      text: Xenobio
+      text: Ксенобиология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Xenobio
+      location: Ксенобиология  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAI
   entities:
   - uid: 9024
@@ -105278,9 +105278,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Captain's Room
+      text: Каюта капитана  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Captain's Room
+      location: Каюта капитана  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCargoBay
   entities:
   - uid: 16930
@@ -105297,9 +105297,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Cargo Reception
+      text: Приёмная карго  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Cargo Reception
+      location: Приёмная карго  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCentcommOffice
   entities:
   - uid: 16932
@@ -105316,9 +105316,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: CE's Room
+      text: Кабинет СИ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: CE's Room
+      location: Кабинет СИ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconChapel
   entities:
   - uid: 16934
@@ -105342,9 +105342,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: CMO's Room
+      text: Кабинет главрача  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: CMO's Room
+      location: Кабинет главрача  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCourtroom
   entities:
   - uid: 16937
@@ -105424,9 +105424,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: HOS' Room
+      text: Кабинет ГСБ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: HOS' Room
+      location: Кабинет ГСБ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconJanitorsCloset
   entities:
   - uid: 16948
@@ -105464,9 +105464,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Medbay
+      text: Медотсек  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Medbay
+      location: Медотсек  # Reserve edit: Ghost warp menu
   - uid: 16953
     components:
     - type: Transform
@@ -105480,9 +105480,9 @@ entities:
       pos: -61.5,-20.5
       parent: 2
     - type: NavMapBeacon
-      text: 'Cloning '
+      text: Клонирование  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: 'Cloning '
+      location: Клонирование  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMorgue
   entities:
   - uid: 16955
@@ -105506,9 +105506,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: QM's Room
+      text: Кабинет КМ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: QM's Room
+      location: Кабинет КМ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconRDRoom
   entities:
   - uid: 16958
@@ -105518,9 +105518,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: RD's Room
+      text: Кабинет НР  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: RD's Room
+      location: Кабинет НР  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconRobotics
   entities:
   - uid: 16959
@@ -105556,9 +105556,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Security
+      text: Служба безопасности  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Security
+      location: Служба безопасности  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconServerRoom
   entities:
   - uid: 16963
@@ -105568,9 +105568,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Research Server Room
+      text: Серверная  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Research Server Room
+      location: Серверная  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSolars
   entities:
   - uid: 15121
@@ -105584,27 +105584,27 @@ entities:
       pos: -40.5,-87.5
       parent: 2
     - type: NavMapBeacon
-      text: Solar
+      text: Солнечные панели  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Solar
+      location: Солнечные панели  # Reserve edit: Ghost warp menu
   - uid: 16966
     components:
     - type: Transform
       pos: -40.5,98.5
       parent: 2
     - type: NavMapBeacon
-      text: Solar
+      text: Солнечные панели  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Solar
+      location: Солнечные панели  # Reserve edit: Ghost warp menu
   - uid: 16967
     components:
     - type: Transform
       pos: -122.5,-8.5
       parent: 2
     - type: NavMapBeacon
-      text: Solar
+      text: Солнечные панели  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Solar
+      location: Солнечные панели  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSurgery
   entities:
   - uid: 16968
@@ -105625,9 +105625,9 @@ entities:
       pos: -42.5,82.5
       parent: 2
     - type: NavMapBeacon
-      text: TEG
+      text: ТЭГ  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: TEG
+      location: ТЭГ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconTelecoms
   entities:
   - uid: 16971
@@ -105665,9 +105665,9 @@ entities:
       parent: 2
     - type: NavMapBeacon
       enabled: False
-      text: Warden's Office
+      text: Смотритель  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Warden's Office
+      location: Смотритель  # Reserve edit: Ghost warp menu
 - proto: DefibrillatorCabinet
   entities:
   - uid: 16344

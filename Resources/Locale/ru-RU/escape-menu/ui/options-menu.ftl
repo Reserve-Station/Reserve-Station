@@ -56,7 +56,7 @@ ui-options-highlights-color-example = Это выделенный текст!
 ui-options-show-held-item = Показать удерживаемый элемент рядом с курсором
 ui-options-show-combat-mode-indicators = Показать индикатор боевого режима рядом с курсором
 ui-options-opaque-storage-window = Непрозрачность окна хранилища
-ui-options-show-ooc-patron-color = Цветной ник в OOC для патронов с Patreon
+ui-options-show-ooc-patron-color = Иконка и цветной ник в OOC для меценатов
 ui-options-show-looc-on-head = Показывать LOOC-чат над головами персонажей
 ui-options-fancy-speech = Показывать имена в облачках с текстом
 ui-options-fancy-name-background = Добавить фон облачкам с текстом
@@ -102,12 +102,14 @@ ui-options-vp-vertical-fit-tooltip =
 ui-options-vp-low-res = Изображение низкого разрешения
 ui-options-parallax-low-quality = Низкокачественный параллакс (фон)
 ui-options-ambient-occlusion = Показывать Ambient Occlusion
-ui-options-light-glow = Включить шейдеры свечения света
 ui-options-fps-counter = Показать счётчик FPS
 ui-options-vp-width = Ширина окна игры:
 ui-options-hud-layout = Тип HUD:
 
 ## Controls menu
+
+ui-options-hold-to-attack-melee = Удерживать для атаки (ближний бой)
+ui-options-hold-to-attack-ranged = Удерживать для атаки (дальний бой)
 
 ui-options-binds-reset-all = Сбросить ВСЕ привязки
 ui-options-binds-explanation = ЛКМ — изменить кнопку, ПКМ — убрать кнопку
@@ -294,11 +296,11 @@ ui-options-function-text-cut = Вырезать
 ui-options-function-text-paste = Вставить
 ui-options-function-text-history-prev = Предыдущее с истории
 ui-options-function-text-history-next = Следующее с истории
-ui-options-function-text-release-focus = Release focus
+ui-options-function-text-release-focus = Снять фокус
 ui-options-function-text-scroll-to-bottom = Пролистать вниз
-ui-options-function-text-tab-complete = Tab completion
-ui-options-function-text-complete-next = Complete next
-ui-options-function-text-complete-prev = Complete previous
+ui-options-function-text-tab-complete = Автодополнение по Tab
+ui-options-function-text-complete-next = Следующее дополнение
+ui-options-function-text-complete-prev = Предыдущее дополнение
 ui-options-net-interp-ratio = Сетевое сглаживание
 ui-options-net-predict = Предугадывание на стороне клиента
 ui-options-net-interp-ratio-tooltip =

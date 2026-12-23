@@ -1,0 +1,599 @@
+- type: decal
+  id: ADTAstWarnBox
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_box
+
+- type: decal
+  id: ADTAstWarnCornerNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_ne
+
+- type: decal
+  id: ADTAstWarnCornerNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_nw
+
+- type: decal
+  id: ADTAstWarnCornerSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_se
+
+- type: decal
+  id: ADTAstWarnCornerSmallNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_small_ne
+
+- type: decal
+  id: ADTAstWarnCornerSmallNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_small_nw
+
+- type: decal
+  id: ADTAstWarnCornerSmallSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_small_se
+
+- type: decal
+  id: ADTAstWarnCornerSmallSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_small_sw
+
+- type: decal
+  id: ADTAstWarnCornerSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_corner_sw
+
+- type: decal
+  id: ADTAstWarnEnd
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_end
+
+- type: decal
+  id: ADTAstWarnEndW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_end_w
+
+- type: decal
+  id: ADTAstWarnLineE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_line_e
+
+- type: decal
+  id: ADTAstWarnLineN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_line_n
+
+- type: decal
+  id: ADTAstWarnLineS
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_line_s
+
+- type: decal
+  id: ADTAstWarnLineW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: ast_warn_line_w
+
+- type: decal
+  id: ADTBambooBox
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_box
+
+- type: decal
+  id: ADTBambooCornerNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_ne
+
+- type: decal
+  id: ADTBambooCornerNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_nw
+
+- type: decal
+  id: ADTBambooCornerSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_se
+
+- type: decal
+  id: ADTBambooCornerSmallNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_small_ne
+
+- type: decal
+  id: ADTBambooCornerSmallNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_small_nw
+
+- type: decal
+  id: ADTBambooCornerSmallSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_small_se
+
+- type: decal
+  id: ADTBambooCornerSmallSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_small_sw
+
+- type: decal
+  id: ADTBambooCornerSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_corner_sw
+
+- type: decal
+  id: ADTBambooLineE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_line_e
+
+- type: decal
+  id: ADTBambooLineN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_line_n
+
+- type: decal
+  id: ADTBambooLineS
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_line_s
+
+- type: decal
+  id: ADTBambooLineW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: bamboo_line_w
+
+- type: decal
+  id: ADTGoldenStripesBox
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_box
+
+- type: decal
+  id: ADTGoldenStripesCornerNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_ne
+
+- type: decal
+  id: ADTGoldenStripesCornerNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_nw
+
+- type: decal
+  id: ADTGoldenStripesCornerSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_se
+
+- type: decal
+  id: ADTGoldenStripesCornerSmallNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_small_ne
+
+- type: decal
+  id: ADTGoldenStripesCornerSmallNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_small_nw
+
+- type: decal
+  id: ADTGoldenStripesCornerSmallSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_small_se
+
+- type: decal
+  id: ADTGoldenStripesCornerSmallSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_small_sw
+
+- type: decal
+  id: ADTGoldenStripesCornerSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_corner_sw
+
+- type: decal
+  id: ADTGoldenStripesEnd
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_end
+
+- type: decal
+  id: ADTGoldenStripesEndE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_end_e
+
+- type: decal
+  id: ADTGoldenStripesEndN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_end_n
+
+- type: decal
+  id: ADTGoldenStripesEndW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_end_w
+
+- type: decal
+  id: ADTGoldenStripesLineE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_line_e
+
+- type: decal
+  id: ADTGoldenStripesLineN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_line_n
+
+- type: decal
+  id: ADTGoldenStripesLineS
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_line_s
+
+- type: decal
+  id: ADTGoldenStripesLineW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: golden_stripes_line_w
+
+- type: decal
+  id: ADTSerialStripBox
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_box
+
+- type: decal
+  id: ADTSerialStripCornerNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_corner_ne
+
+- type: decal
+  id: ADTSerialStripCornerNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_corner_nw
+
+- type: decal
+  id: ADTSerialStripCornerSmallSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_corner_small_se
+
+- type: decal
+  id: ADTSerialStripCornerSmallSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_corner_small_sw
+
+- type: decal
+  id: ADTSerialStripEnd
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_end
+
+- type: decal
+  id: ADTSerialStripEndE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_end_e
+
+- type: decal
+  id: ADTSerialStripEndN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_end_n
+
+- type: decal
+  id: ADTSerialStripEndW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_end_w
+
+- type: decal
+  id: ADTSerialStripLineE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_line_e
+
+- type: decal
+  id: ADTSerialStripLineN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_line_n
+
+- type: decal
+  id: ADTSerialStripLineS
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_line_s
+
+- type: decal
+  id: ADTSerialStripLineW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: serial_strip_line_w
+
+- type: decal
+  id: ADTSidingThinplatingBox
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_box
+
+- type: decal
+  id: ADTSidingThinplatingCornerNe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_ne
+
+- type: decal
+  id: ADTSidingThinplatingCornerNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_nw
+
+- type: decal
+  id: ADTSidingThinplatingCornerSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_se
+
+- type: decal
+  id: ADTSidingThinplatingCornerSmallNw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_small_nw
+
+- type: decal
+  id: ADTSidingThinplatingCornerSmallSe
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_small_se
+
+- type: decal
+  id: ADTSidingThinplatingCornerSmallSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_small_sw
+
+- type: decal
+  id: ADTSidingThinplatingCornerSw
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_corner_sw
+
+- type: decal
+  id: ADTSidingThinplatingEnd
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_end
+
+- type: decal
+  id: ADTSidingThinplatingEndE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_end_e
+
+- type: decal
+  id: ADTSidingThinplatingEndN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_end_n
+
+- type: decal
+  id: ADTSidingThinplatingEndW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_end_w
+
+- type: decal
+  id: ADTSidingThinplatingLineE
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_line_e
+
+- type: decal
+  id: ADTSidingThinplatingLineN
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_line_n
+
+- type: decal
+  id: ADTSidingThinplatingLineS
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_line_s
+
+- type: decal
+  id: ADTSidingThinplatingLineW
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: siding_thinplating_line_w
+
+- type: decal
+  id: ADTWarnFullWhitescale
+  tags: ["station", "markings"]
+  defaultCustomColor: true
+  sprite:
+    sprite: _Reserve/InteQ/Decals/markings.rsi
+    state: warn_full_whitescale

@@ -1,2 +1,2 @@
-ent-RandomLandmineSpawner = случайный источник наземных мин
+ent-RandomLandmineSpawner = спавнер - случайная наземная мина
     .desc = { ent-MarkerBase.desc }

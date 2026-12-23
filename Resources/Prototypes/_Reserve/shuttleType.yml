@@ -56,6 +56,6 @@
   defaultIsAnnounce: true
   forcedAnnounce: true
   announcementText: shuttle-send-denial-announcement
-  audioPath: /Audio/_Reserve/announcement/ertno.ogg
+  audioPath: /Audio/_Reserve/Adminbuse/noert.ogg
   isLoadGrid: false
   hintText: send-shuttle-hint-type-ertdenial

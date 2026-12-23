@@ -7,7 +7,6 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
-using Content.Shared._White.CustomGhostSystem;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
@@ -55,8 +54,6 @@ namespace Content.Server.Database
         Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot);
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
-
-        Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto); // WWDP EDIT
 
         Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites);
 
@@ -348,18 +345,24 @@ namespace Content.Server.Database
 
         Task SetOocIcon(Guid player, string? icon);
 
+        Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel); // Reserve edit: Maecenas System
+
+        Task SetPersonalGhost(Guid player, string? ghost); // Reserve edit: Maecenas System
+
         Task SyncPatronTiers(List<RMCPatronTier> tiers);
 
         Task<bool> SetPatron(Guid player, int? tierId);
+
+        Task SetPatronTiers(Guid player, List<int> tierIds);  // Reserve edit: Maecenas System
         // Goob end
 
         Task SetLobbyMessage(Guid player, string message);
 
         Task SetNTShoutout(Guid player, string name);
 
-        Task<List<(string Message, string User, int TierId)>> GetLobbyMessages(); // Goob - tier perks from prototypes
+        Task<List<(string Message, string User, List<int> TierIds)>> GetLobbyMessages(); // Goob - tier perks from prototypes
 
-        Task<List<(string Name, int TierId)>> GetShoutouts(); // Goob - tier perks from prototypes
+        Task<List<(string Name, List<int> TierIds)>> GetShoutouts(); // Goob - tier perks from prototypes
 
         #endregion
 
@@ -538,14 +541,6 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color));
         }
-
-        // WWDP EDIT START
-        public Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto)
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveGhostTypeAsync(userId, proto));
-        }
-        // WWDP EDIT END
 
         public Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
         {
@@ -1153,6 +1148,20 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.SetOocIcon(player, icon));
         }
 
+        // Reserve edit start: Maecenas System
+        public Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetMaecenasPersonal(player, cancel));
+        }
+
+        public Task SetPersonalGhost(Guid player, string? ghost)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetPersonalGhost(player, ghost));
+        }
+        // Reserve edit end: Maecenas System
+
         public Task SyncPatronTiers(List<RMCPatronTier> tiers)
         {
             DbWriteOpsMetric.Inc();
@@ -1163,6 +1172,12 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SetPatron(player, tierId));
+        }
+
+        public Task SetPatronTiers(Guid player, List<int> tierIds)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetPatronTiers(player, tierIds));
         }
         // Goob end
 
@@ -1178,13 +1193,13 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.SetNTShoutout(player, name));
         }
 
-        public Task<List<(string Message, string User, int TierId)>> GetLobbyMessages() // Goob - tier perks from prototypes
+        public Task<List<(string Message, string User, List<int> TierIds)>> GetLobbyMessages() // Goob - tier perks from prototypes
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetLobbyMessages());
         }
 
-        public Task<List<(string Name, int TierId)>> GetShoutouts() // Goob - tier perks from prototypes
+        public Task<List<(string Name, List<int> TierIds)>> GetShoutouts() // Goob - tier perks from prototypes
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetShoutouts());

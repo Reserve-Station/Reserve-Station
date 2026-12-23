@@ -1,2 +1,2 @@
-ent-RandomBoard = случайный спавнер машинная плата
+ent-RandomBoard = спавнер - случайная машинная плата
     .desc = { ent-MarkerBase.desc }

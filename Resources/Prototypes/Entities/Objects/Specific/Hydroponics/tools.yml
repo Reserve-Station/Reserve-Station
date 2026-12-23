@@ -82,6 +82,13 @@
     damage:
       types:
         Slash: 10
+  # Reserve edit start: Orchid's Barmania - Service Heaven
+  - type: Wieldable
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Slash: 5
+  # Reserve edit end: Orchid's Barmania - Service Heaven
   - type: Item
     size: Normal
   - type: Clothing

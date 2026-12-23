@@ -101,7 +101,7 @@
     guides:
     - CosmicCult
   - type: WarpPoint
-    location: The Monument
+    location: Монумент  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

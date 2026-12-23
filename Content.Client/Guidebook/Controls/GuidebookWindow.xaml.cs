@@ -69,7 +69,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
             Tree.SetSelectedIndex(index);
         }
         else
+        {
+            // Reserve edit start: Guidebook - hidden entries - keep page state bound to the page actually shown
+            SaveCurrentPageState();
+            Tree.SetSelectedIndex(null); // so the previous page can be reselected from the tree
+            _currentGuideEntry = entry;
+            // Reserve edit end: Guidebook - hidden entries
             ShowGuide(entry);
+        }
     }
 
     // Reserve edit start: guide-book #320
@@ -81,6 +88,12 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
         _crossReferences.TryRevealAndScroll(target, Scroll, UserInterfaceManager);
     }
     // Reserve edit end: guide-book #320
+
+    // Reserve edit: Guidebook lazy loading
+    public void ActivateCrossReferences(Control root)
+    {
+        _crossReferences.ActivateReferences(root);
+    }
 
     private void OnSelectionChanged(TreeItem? item)
     {
@@ -110,16 +123,34 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
         Placeholder.Visible = true;
         EntryContainer.Visible = false;
         SearchContainer.Visible = false;
-        EntryContainer.RemoveAllChildren();
+        ClearPage(); // Reserve edit: UI performance
         // Reserve edit start: guide-book #320
         _crossReferences.Clear();
         _currentGuideEntry = null;
         // Reserve edit end: guide-book #320
     }
 
+    // Reserve edit start: UI performance
+    /// <summary>
+    /// Removing controls doesn't dispose them, so entities spawned by the page have to be deleted explicitly.
+    /// Not done on tree exit, because the page is kept while the window is closed.
+    /// </summary>
+    private void ClearPage()
+    {
+        foreach (var embed in EntryContainer.GetControlOfType<GuideEntityEmbed>())
+        {
+            embed.DeleteEntity();
+        }
+
+        EntryContainer.RemoveAllChildren();
+    }
+    // Reserve edit end: UI performance
+
     // Reserve edit start: guide-book #320, #323
     public void SaveCurrentPageState()
     {
+        SaveTreeState(); // Reserve edit: guide-book tree state
+
         if (_currentGuideEntry == null)
             return;
 
@@ -137,7 +168,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
             : GuidebookPageStateStorage.States.GetValueOrDefault(entry.Id, GuidebookPageStateStorage.Empty);
         Placeholder.Visible = false;
         EntryContainer.Visible = true;
-        EntryContainer.RemoveAllChildren();
+        ClearPage(); // Reserve edit: UI performance
         // using var file = _resourceManager.ContentFileReadText(entry.Text); // Reserve localized guidebook begin
         // Get localized path
         var textPath = entry.GetLocalizedTextPath(_localization.GetCurrentCultureName());
@@ -166,6 +197,49 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
         _crossReferences.BuildFromPage(EntryContainer);
         ApplyPageState(pageState);
     }
+
+    // Reserve edit start: guide-book tree state
+    private bool IsFullTree => _treeRootEntries == null && _treeForceRoot == null;
+
+    private void SaveTreeState()
+    {
+        if (!IsFullTree || Tree.Items.Count == 0)
+            return;
+
+        var expanded = new HashSet<string>();
+        foreach (var item in Tree.Items)
+        {
+            if (item.Expanded && item.Metadata is GuideEntry entry)
+                expanded.Add(entry.Id);
+        }
+
+        GuidebookPageStateStorage.ExpandedTreeEntries = expanded;
+    }
+
+    public void ApplyTreeState()
+    {
+        if (!IsFullTree)
+        {
+            Tree.SetAllExpanded(false);
+            Tree.SetAllExpanded(true, 1);
+            return;
+        }
+
+        Tree.SetAllExpanded(false);
+
+        if (GuidebookPageStateStorage.ExpandedTreeEntries is { } expanded)
+        {
+            foreach (var item in Tree.Items)
+            {
+                if (item.Metadata is GuideEntry entry && expanded.Contains(entry.Id))
+                    item.SetExpanded(true);
+            }
+        }
+
+        if (Tree.SelectedIndex is { } selected)
+            Tree.ExpandParentEntries(selected);
+    }
+    // Reserve edit end: guide-book tree state
 
     // Reserve edit: guide-book #323
     private void ApplyPageState(GuidebookPageState state)
@@ -493,7 +567,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
             AddEntry(entry.Id, parent, addedEntries);
         }
 
-        Tree.SetAllExpanded(true);
+        Tree.SetAllExpanded(false); // Reserve edit: guide-book tree state
     }
 
     private TreeItem? AddEntry(ProtoId<GuideEntryPrototype> id,
@@ -513,6 +587,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
 
         var rulesProto = UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry();
         if (entry.RuleEntry && entry.Id != rulesProto.Id)
+            return null;
+
+        if (entry.Hidden) // Reserve edit: Guidebook - hidden entries
             return null;
 
         var item = Tree.AddItem(parent);

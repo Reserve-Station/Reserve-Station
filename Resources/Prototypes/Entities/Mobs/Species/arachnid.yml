@@ -66,8 +66,8 @@
 #        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
   - type: Speech
     speechVerb: Arachnid
-    # speechSounds: Arachnid Reserve edit
-    allowedEmotes: ['Click', 'Chitter']
+    speechSounds: Arachnid
+    allowedEmotes: ['Click', 'Chitter', 'Hiss'] # Goob
   - type: Vocal
     sounds:
       Male: UnisexArachnid

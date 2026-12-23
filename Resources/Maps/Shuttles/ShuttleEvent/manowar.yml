@@ -17,7 +17,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Man-O-War
+      name: Мановар  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.59375,-0.17708331
       parent: invalid

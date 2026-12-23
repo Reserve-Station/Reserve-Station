@@ -8,6 +8,7 @@
   startingGear: LibrarianGear
   icon: "JobIconLibrarian"
   supervisors: job-supervisors-hop
+  guides: [ Writing, LibrarianSOP, Games ] # Reserve
   goobcoins: 10 #Goob content
   weight: 3  # Reserve edit: Fix Service Department job order
   access:

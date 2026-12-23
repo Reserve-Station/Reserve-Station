@@ -18,6 +18,7 @@ entities:
   - uid: 289
     components:
     - type: MetaData
+      name: Ветеринарная клиника  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -7,5.5
 

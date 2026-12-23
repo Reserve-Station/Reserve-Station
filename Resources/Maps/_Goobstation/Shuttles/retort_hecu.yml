@@ -27,7 +27,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: NT-152 Drop-ship "Retort"
+      name: NT-152 Десантный шаттл "Реторта"  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.060707748,-0.65287584
       parent: invalid

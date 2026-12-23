@@ -83,6 +83,10 @@
   parent: UnsensoredClothingUniformBase
   id: UnsensoredClothingUniformEnvirosuitBase
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Bloodless plasmaman wounds and surgery
+  - type: PressureProtection # Goob
+    highPressureMultiplier: 0.6
+    lowPressureMultiplier: 1000
   - type: IgniteFromGasImmunity
     parts:
     - Chest
@@ -118,6 +122,8 @@
     whitelist:
       tags:
       - GasTank
+  - type: GlowShielding # Goobstation - envirosuit strongly dims the plasmaman body glow
+    reduction: 0.6
 
 - type: entity
   abstract: true

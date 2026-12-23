@@ -17,3 +17,4 @@ ent-MobVoxRaider = роль призрака - вокс-рейдер
     .desc = { ent-MobVox.desc }
 ent-SantaClaus = роль призрака - Санта Клаус
     .desc = { ent-BaseMobHuman.desc }
+    .suffix = Рождество

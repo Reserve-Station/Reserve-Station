@@ -196,8 +196,6 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
         if (!Resolve(contraband, ref component))
             return true;
 
-        var jobs = component.AllowedJobs.Select(p => _prototypeMan.Index(p).LocalizedName).ToArray();
-
         var job = "";
         List<ProtoId<DepartmentPrototype>> departments = new();
         if (_idCardSystem.TryFindIdCard(user, out var id))
@@ -209,7 +207,8 @@ public abstract partial class SharedContrabandDetectorSystem : EntitySystem
             }
         }
 
-        if (departments.Intersect(component.AllowedDepartments).Any() || jobs.Contains(job))
+        if (departments.Intersect(component.AllowedDepartments).Any()
+            || component.AllowedJobs.Any(p => _prototypeMan.Index(p).MatchesJobTitle(job, _prototypeMan))) // Reserve: Alternate Job Titles
             return true;
 
         return false;

@@ -1,4 +1,4 @@
-ent-BorgChassisDerelictSyndicateAssault = старый киборг Синдиката
+ent-BorgChassisDerelictSyndicateAssault = старый борг Синдиката
     .desc = Худощавый, смертоносный механизм с доступом к разнообразным смертоносным модулям. Этот находится в состоянии сильного износа.
 ent-BorgChassisUrist = Урист МакБорг
     .desc = Отродье, которое якобы помогает в работе станции.
@@ -88,3 +88,5 @@ ent-BorgChassisServiceRover = борг-официант "ровер"
 
 ent-BorgChassisSEC = борг СБ
     .desc = Синтет службы безопасности, созданный для обеспечения соблюдения космического законодательства.
+ent-BorgChassisGenericClaptrap = киборг-стюард
+    .desc = { ent-BorgChassisGeneric.desc }

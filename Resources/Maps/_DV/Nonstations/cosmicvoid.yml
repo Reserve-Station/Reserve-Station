@@ -29,7 +29,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Map Entity
+      name: Космическая пустота  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: Map
       mapPaused: True
@@ -41,7 +41,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: Cosmic Void Pocket Dimension
+      name: Карманное измерение космической пустоты  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -5.5451565,-0.26048148
       parent: 1

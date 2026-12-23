@@ -15,12 +15,30 @@
     components:
     - BorgChassis
   chatMessages: ["chat-emote-msg-bubble"]
+  event: !type:JiggleEmoteEvent # Goobstation
+    pulses:
+    - impulse: 8,10
+    - delay: 0.12
+      impulse: -14,-6
+    - delay: 0.24
+      impulse: 14,10
+    - delay: 0.36
+      impulse: -14,-6
+    - delay: 0.48
+      impulse: 8,8
   chatTriggers:
     # Frontier: emote consistency
     - bubble
     - bubbles
     - bubbling
     - bubbled
+    # Reserve-Localization-Start
+    - пузырится
+    - запузырился
+    - запузырилась
+    - запузырились
+    - запузырилось
+    # Reserve-Localization-End
     # End Frontier: emote consistency
 
 - type: emote
@@ -37,12 +55,24 @@
     components:
     - BorgChassis
   chatMessages: ["chat-emote-msg-pop"]
+  event: !type:JiggleEmoteEvent # Goobstation
+    pulses:
+    - impulse: 0,45
+    - delay: 0.12
+      impulse: 0,-40
   chatTriggers:
     # Frontier: emote consistency
     - pop
     - pops
     - popping
     - popped
+    # Reserve-Localization-Start
+    - лопается
+    - лопнул
+    - лопнула
+    - лопнули
+    - лопнуло
+    # Reserve-Localization-End
     # End Frontier: emote consistency
 
 # hand emotes
@@ -67,3 +97,15 @@
     - cracks her knuckles
     - cracks his knuckles
     - cracks its knuckles
+    # Reserve-Localization-Start
+    - хрустит костяшками
+    - хрустит пальцами
+    - хрустнул костяшками
+    - хрустнула костяшками
+    - хрустнули костяшками
+    - хрустнуло костяшками
+    - хрустнул пальцами
+    - хрустнула пальцами
+    - хрустнули пальцами
+    - хрустнуло пальцами
+    # Reserve-Localization-End

@@ -1,0 +1,15 @@
+- type: entity
+  parent: ClothingModsuitBootsStandard
+  id: ClothingModsuitBootsSuspicious
+  name: suspicious hardsuit boots
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/Shoes/Modsuits/suspicious.rsi
+  - type: ModSuitSealedVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      shoes:
+      - state: equipped-FEET-sealed
+      shoes-reptilian:
+      - state: equipped-FEET-sealed-reptilian

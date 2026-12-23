@@ -1,5 +1,5 @@
-ent-ShowHealthRelatedIcons = { "" }
-    .desc = { "" }
+ent-ShowHealthRelatedIcons = Показывать индикаторы здоровья
+    .desc = Показывать индикаторы здоровья на визоре.
 ent-ClothingEyesHudChrono = футуристичный визор
     .desc = Визор из будущего, способный отображать практически всё.
     .suffix = Хронолегионер
@@ -9,7 +9,7 @@ ent-ClothingEyesHudChronoUnremoveable = { ent-ClothingEyesHudChrono }
 ent-ClothingEyesHudDiagnosticMedical = меддиагностический визор
     .desc = Визор, содержащий как медицинскую, так и диагностическую информацию.
 ent-ClothingEyesHudViro = вирусологический визор
-    .desc = Медицинский визор, оснащенный усовершенствованным сканером заболеваний.
+    .desc = Медицинский визор, оснащённый усовершенствованным сканером заболеваний.
 ent-ClothingEyesHudContractor = визор контрактника
     .desc = Профессиональный проекционный дисплей Гильдии, разработанный для более эффективного обнаружения гуманоидов и их последующего захвата.
     .suffix = Синдикат

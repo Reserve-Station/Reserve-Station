@@ -1,11 +1,11 @@
 ent-WallCosmicCult = зловещая стена
     .suffix = Космический культ
-    .desc = Стена странного вида. Если смотреть на нее слишком долго, возникает чувство дискомфорта.
+    .desc = Стена странного вида. Если смотреть на неё слишком долго, возникает чувство дискомфорта.
 ent-WallCosmicCultTrimmed = { ent-WallCosmicCult }
     .suffix = Урезанный, Космический культ
     .desc = { ent-WallCosmicCult.desc }
 ent-WindowCosmicCult = зловещее окно
-    .desc = Странное на вид окно. Что-то в нем тебя нервирует.
+    .desc = Странное на вид окно. Что-то в нём тебя нервирует.
     .suffix = Космический культ
 ent-WindowCosmicCultDark = { ent-WindowCosmicCult }
     .suffix = Тонированное, Космический культ

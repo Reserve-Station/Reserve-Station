@@ -1,3 +1,6 @@
 ent-ClothingOuterHasturRobes = жёлтые одеяния
     .desc = Оно зовёт тебя...
-    .suffix = Адмем, Хастур, Король в Жёлтом
+    .suffix = Адмем, Хастур, Король в Жёлтом, Хэллоуин
+ent-ClothingHeadHasturRobes = жёлтый капюшон
+    .desc = Под ним трудно разглядеть, кто его носит...
+    .suffix = { ent-ClothingOuterHasturRobes.suffix }

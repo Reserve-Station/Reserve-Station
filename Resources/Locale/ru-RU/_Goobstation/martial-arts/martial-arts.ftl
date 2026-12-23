@@ -28,7 +28,7 @@ carp-saying-banzai = БАНЗАИИИ!
 carp-saying-kiya = КЬЯЯЯЯ!
 carp-saying-omae = ОМАЕ ВО МОУ ШИНДЕИРУ!
 carp-saying-see = ТЫ МЕНЯ НЕ ВИДИШЬ!
-carp-saying-time = МОЕ ВРЕМЯ ПРИШЛО!!
+carp-saying-time = МОЁ ВРЕМЯ ПРИШЛО!!
 carp-saying-cowabunga = КОВАБУНГА!
 
 krav-maga-ready = Вы готовы к { $action }

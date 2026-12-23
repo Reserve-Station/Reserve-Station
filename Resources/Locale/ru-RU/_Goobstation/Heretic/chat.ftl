@@ -7,7 +7,7 @@ influence-gain-message-1 =
     ПОТЕНЦИАЛ...
     СИЛА.
 influence-gain-message-2 =
-    ШЕПОТ.
+    ШЁПОТ.
 influence-gain-message-3 =
     ПОКРЫТЫЙ И ЗАБЫТЫЙ.
 influence-gain-message-4 =
@@ -23,7 +23,7 @@ influence-gain-message-7 =
     Я ОПАЗДЫВАЮ К СВОЕЙ СУДЬБЕ.
 influence-gain-message-8 =
     ЖИЗНЬ БЫСТРОТЕЧНА,
-    НО ЧТО ЖЕ ВСЁ-ТАКИ ОСТАЕТСЯ?
+    НО ЧТО ЖЕ ВСЁ-ТАКИ ОСТАЁТСЯ?
 influence-gain-message-9 =
     КРОВАВЫЙ ДОЖДЬ.
     ЦАРСТВО КРОВИ.
@@ -39,7 +39,7 @@ influence-gain-message-12 =
 influence-gain-message-13 =
     ЗАВЕСА РАЗРУШЕНА.
 influence-gain-message-14 =
-    ИХ РУКА НА МОЕМ БОКУ.
+    ИХ РУКА НА МОЁМ БОКУ.
 influence-gain-message-15 =
     ОНИ ХОДЯТ ПО МИРУ.
     НЕЗАМЕЧЕНЫ.

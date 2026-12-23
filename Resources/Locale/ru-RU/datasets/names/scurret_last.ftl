@@ -50,7 +50,7 @@ names-scurret-last-dataset-29 = Орхидеи
 names-scurret-last-dataset-30 = Камыш
 names-scurret-last-dataset-31 = Лилии
 names-scurret-last-dataset-32 = Фиалки
-names-scurret-last-dataset-33 = Клены
+names-scurret-last-dataset-33 = Клёны
 names-scurret-last-dataset-34 = Дубы
 names-scurret-last-dataset-35 = Лещины
 # AND SIR GIDEON OFNIR

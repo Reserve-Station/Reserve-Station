@@ -397,6 +397,7 @@
   - type: Tag
     tags:
       - DrinkBottle
+      - CondimentBottle # Chef belt
   # Reserve: Orchid's Barmania - Vendichaos end
 
 - type: entity
@@ -424,6 +425,7 @@
   - type: Tag
     tags:
       - DrinkBottle  # Reserve: Orchid's Barmania - Vendichaos
+      - CondimentBottle # Reserve - chef belt
       - Coldsauce
 
 - type: entity
@@ -451,6 +453,7 @@
   - type: Tag
     tags:
       - DrinkBottle  # Reserve: Orchid's Barmania - Vendichaos
+      - CondimentBottle # Reserve - chef belt
       - Enzyme
 
 - type: entity
@@ -501,6 +504,7 @@
   - type: Tag
     tags:
       - DrinkBottle  # Reserve: Orchid's Barmania - Vendichaos
+      - CondimentBottle # Reserve - chef belt
       - Hotsauce
 
 - type: entity
@@ -528,6 +532,7 @@
   - type: Tag
     tags:
       - DrinkBottle  # Reserve: Orchid's Barmania - Vendichaos
+      - CondimentBottle # Reserve - chef belt
       - Ketchup
 
 - type: entity
@@ -556,6 +561,7 @@
   - type: Tag
     tags:
       - DrinkBottle  # Reserve: Orchid's Barmania - Vendichaos
+      - CondimentBottle # Reserve - chef belt
       - BBQsauce
 
 # Shakers

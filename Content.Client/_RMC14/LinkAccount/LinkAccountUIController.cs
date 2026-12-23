@@ -9,6 +9,7 @@ using Content.Goobstation.Shared.Patrons; // Goob - ooc icon selection
 using Content.Goobstation.Shared.GhostCosmetics; // Goob - ghost cosmetics
 using Content.Shared._RMC14.GhostColor; // Goob - ghost cosmetics
 using Content.Shared._RMC14.LinkAccount;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
@@ -140,27 +141,97 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             var tier = _linkAccount.Tier;
 
             // Reserve edit start: Maecenas System
+            var ckey = _linkAccount.Ckey ?? string.Empty;
+            var personalLines = MaecenasPersonal.GetPersonalLines(_prototype, ckey);
+            var personalIcons = MaecenasPersonal.GetPersonalOocIcons(_prototype, ckey);
+            var tierIds = _linkAccount.Tiers.Select(currentTier => currentTier.Id).ToList();
+            var availableGhosts = MaecenasPersonal.GetAvailableGhosts(_prototype, ckey, tierIds);
+            var mainText = string.Empty;
+
             SetTabTitle(_patronPerksWindow.MainTab, Loc.GetString("rmc-ui-lobby-main"));
-            SetTabVisible(_patronPerksWindow.MainTab, tier is not null);
-            var tierName = "";
+            SetTabVisible(_patronPerksWindow.MainTab, tier is not null || personalLines.Count > 0);
+            var tierName = string.Join(", ", _linkAccount.Tiers.Select(currentTier => currentTier.Tier));
+            var tiersWithIconSelection = new[] {  // No easy way to check how many icons are in a tier, so we list them manually
+                "Maecenas2",
+                "Maecenas3",
+                "Maecenas4",
+                "Maecenas5",
+                "MaecenasX",
+                "Staff",
+            };
+            var maxTier = "MaecenasX";
             if (tier != null)
             {
-                tierName = tier.Tier;
+                if (string.IsNullOrEmpty(tierName))
+                    tierName = tier.Tier;
+
                 var mainDescription = Loc.GetString("rmc-ui-lobby-main-description", ("tier", tierName));
+                var lockedPerksDescription = "";
+
+                if (tier.OocIcons && tiersWithIconSelection.Contains(tier.Id))
+                    mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ooc-icons");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ooc-icons");
                 if (tier.ShowOnCredits)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-credits");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-credits");
                 if (tier.LobbyMessage)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-lobby-message");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-lobby-message");
                 if (tier.RoundEndShoutout)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-shoutout");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-shoutout");
+
+                // Event-only ghosts can't be bought, so only ghosts of the max tier count as locked
+                var unlockedTierGhosts = _prototype.EnumeratePrototypes<PersonalGhostPrototype>().Count(ghost => ghost.Tiers.Any(tierIds.Contains));
+                var buyableGhosts = _prototype.EnumeratePrototypes<PersonalGhostPrototype>().Where(ghost => ghost.Tiers.Contains(maxTier)).ToList();
+                var lockedBuyableGhosts = buyableGhosts.Count(ghost => !ghost.Tiers.Any(tierIds.Contains));
+                if (unlockedTierGhosts > 0)
+                    mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts");
+                else if (buyableGhosts.Count > 0)
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts");
+
                 if (tier.GhostColor)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-color");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-color");
                 if (tier.GhostCosmetics)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-cosmetics");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-cosmetics");
                 if (tier.GhostParticles)
                     mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-particles");
-                _patronPerksWindow.MainTabLabel.SetMarkupPermissive(mainDescription);
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-particles");
+                if (tier.GhostCosmetics)
+                    mainDescription = mainDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-sprite-export");
+                else
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-sprite-export");
+
+                if (!string.IsNullOrEmpty(lockedPerksDescription) && tiersWithIconSelection.Contains(tier.Id) && tier.Id != maxTier)
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ooc-icons-more");
+                if (unlockedTierGhosts > 0 && lockedBuyableGhosts > 0)
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghosts-more");
+                if (!string.IsNullOrEmpty(lockedPerksDescription) && tier.GhostCosmetics && tier.Id != maxTier)
+                    lockedPerksDescription = lockedPerksDescription + "\n" + Loc.GetString("rmc-ui-lobby-main-ghost-cosmetics-more");
+
+                if (!string.IsNullOrEmpty(lockedPerksDescription))
+                    lockedPerksDescription = "\n" + Loc.GetString("rmc-ui-lobby-main-locked-perks") + lockedPerksDescription;
+                mainText = mainDescription + lockedPerksDescription;
             }
+
+            if (personalLines.Count > 0)
+            {
+                if (mainText.Length > 0)
+                    mainText += "\n\n";
+                mainText += $"[bold]{Loc.GetString("maecenas-personal-title")}[/bold]\n"
+                    + string.Join("\n", personalLines.Select(FormattedMessage.EscapeText));
+            }
+
+            _patronPerksWindow.MainTabLabel.SetMarkupPermissive(mainText);
             // Reserve edit end: Maecenas System
 
             SetTabTitle(_patronPerksWindow.LobbyMessageTab, Loc.GetString("rmc-ui-lobby-message"));
@@ -178,7 +249,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
                 _patronPerksWindow.NTShoutout.Text = ntShoutout;
 
             SetTabTitle(_patronPerksWindow.GhostColorTab, Loc.GetString("rmc-ui-ghost-color"));
-            SetTabVisible(_patronPerksWindow.GhostColorTab, tier is { GhostColor: true } or { GhostCosmetics: true } or { GhostParticles: true });  // Reserve edit: Maecenas System
+            SetTabVisible(_patronPerksWindow.GhostColorTab, tier is { GhostColor: true } or { GhostCosmetics: true } or { GhostParticles: true } || availableGhosts.Count > 0);  // Reserve edit: Maecenas System
             _patronPerksWindow.GhostColorSliders.Color = _linkAccount.GhostColor ?? Color.White;
             _patronPerksWindow.GhostColorSliders.OnColorChanged += OnGhostColorChanged;
             _patronPerksWindow.GhostColorClearButton.OnPressed += OnGhostColorClear;
@@ -197,7 +268,9 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             _patronPerksWindow.GhostParticlesRow.Visible = tier is { GhostParticles: true };
             _patronPerksWindow.GhostHatRow.Visible = tier is { GhostCosmetics: true };
             _patronPerksWindow.GhostMaskRow.Visible = tier is { GhostCosmetics: true };
-            _patronPerksWindow.GhostCosmeticsSaveButton.Visible = tier is { GhostCosmetics: true } or { GhostParticles: true };  // Reserve edit: Maecenas System
+            _patronPerksWindow.GhostCosmeticsSaveButton.Visible = tier is { GhostCosmetics: true } or { GhostParticles: true } || availableGhosts.Count > 0;  // Reserve edit: Maecenas System
+            _patronPerksWindow.PersonalGhostRow.Visible = availableGhosts.Count > 0;  // Reserve edit: Maecenas System
+            PopulatePersonalGhosts(availableGhosts, tierIds);  // Reserve edit: Maecenas System
             PopulateGhostCosmetics(_patronPerksWindow.GhostParticlesButton, GhostCosmeticCategory.Particles, cosmetics?.Particles);
             PopulateGhostCosmetics(_patronPerksWindow.GhostHatButton, GhostCosmeticCategory.Hat, cosmetics?.Hat);
             PopulateGhostCosmetics(_patronPerksWindow.GhostMaskButton, GhostCosmeticCategory.Mask, cosmetics?.Mask);
@@ -223,9 +296,9 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
             // Goob start - ooc icon selection
             SetTabTitle(_patronPerksWindow.OocIconTab, Loc.GetString("goob-ui-ooc-icon"));
-            SetTabVisible(_patronPerksWindow.OocIconTab, tier is { OocIcons: true });
-            if (tier is { OocIcons: true })
-                PopulateOocIcons(tier);
+            SetTabVisible(_patronPerksWindow.OocIconTab, tier is { OocIcons: true } || personalIcons.Count > 0);  // Reserve edit: Maecenas System
+            if (tier is { OocIcons: true } || personalIcons.Count > 0)  // Reserve edit: Maecenas System
+                PopulateOocIcons(personalIcons);  // Reserve edit: Maecenas System
             // Goob end
 
             UpdateExamples();
@@ -349,6 +422,15 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             Hat = ToCosmeticProto(_patronPerksWindow.GhostHatButton.SelectedMetadata as string),
             Mask = ToCosmeticProto(_patronPerksWindow.GhostMaskButton.SelectedMetadata as string),
         });
+
+        // Reserve edit start: Maecenas System
+        _entityManager.RemoveComponent<PersonalGhostComponent>(ghost);
+        if (_patronPerksWindow.PersonalGhostRow.Visible &&
+            _patronPerksWindow.PersonalGhostButton.SelectedMetadata is string personalGhost)
+        {
+            _entityManager.AddComponent(ghost, new PersonalGhostComponent { Ghost = personalGhost });
+        }
+        // Reserve edit end: Maecenas System
     }
 
     private void DeleteGhostCosmeticsPreview()
@@ -363,7 +445,9 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         if (_cosmeticsPreviewGhost != null)
             DeleteGhostCosmeticsPreview();
 
-        if (_patronPerksWindow != null && _linkAccount.Tier is { GhostCosmetics: true } or { GhostParticles: true } or { GhostColor: true })
+        if (_patronPerksWindow != null &&
+            (_linkAccount.Tier is { GhostCosmetics: true } or { GhostParticles: true } or { GhostColor: true } ||
+             _patronPerksWindow.PersonalGhostRow.Visible))
         {
             _cosmeticsPreviewGhost = _entityManager.SpawnEntity("GhostCosmeticsPreviewDummy", MapCoordinates.Nullspace);
             if (_entityManager.TryGetComponent(_cosmeticsPreviewGhost.Value, out GhostColorComponent? previewColor))
@@ -381,12 +465,60 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
 
         _patronPerksWindow.GhostCosmeticsSaveButton.Disabled = false;
     }
+
+    private void PopulatePersonalGhosts(List<PersonalGhostPrototype> ghosts, List<ProtoId<PatronTierPrototype>> tiers)
+    {
+        if (_patronPerksWindow == null)
+            return;
+
+        var button = _patronPerksWindow.PersonalGhostButton;
+        button.Clear();
+        if (ghosts.Count == 0)
+            return;
+
+        button.AddItem(Loc.GetString("maecenas-personal-ghost-default"), 0);
+        var current = MaecenasPersonal.ResolveGhost(_prototype, _linkAccount.Ckey ?? string.Empty, tiers, _linkAccount.PersonalGhost);
+
+        for (var i = 0; i < ghosts.Count; i++)
+        {
+            var ghost = ghosts[i];
+            button.AddItem(Loc.GetString(ghost.Name), i + 1);
+            button.SetItemMetadata(button.ItemCount - 1, ghost.ID);
+
+            if (ghost.ID == current?.ID)
+                button.Select(button.ItemCount - 1);
+        }
+
+        button.OnItemSelected += args =>
+        {
+            button.SelectId(args.Id);
+            UpdateGhostCosmeticsPreview();
+            if (_patronPerksWindow != null)
+                _patronPerksWindow.GhostCosmeticsSaveButton.Disabled = false;
+        };
+    }
     // Reserve edit end: Maecenas System
 
     private void OnGhostCosmeticsSave(ButtonEventArgs args)
     {
         if (_patronPerksWindow is not { IsOpen: true })
             return;
+
+        // Reserve edit start: Maecenas System
+        _patronPerksWindow.GhostCosmeticsSaveButton.Disabled = true;
+        if (_patronPerksWindow.PersonalGhostRow.Visible)
+        {
+            var personalGhost = _patronPerksWindow.PersonalGhostButton.SelectedMetadata as string;
+            _entityNet.SendSystemNetworkMessage(new ChangePersonalGhostEvent
+            {
+                Ghost = personalGhost == null ? null : (ProtoId<PersonalGhostPrototype>?) personalGhost,
+            });
+            _linkAccount.PersonalGhost = personalGhost ?? MaecenasPersonal.DefaultGhost;
+        }
+
+        if (_linkAccount.Tier is not ({ GhostCosmetics: true } or { GhostParticles: true }))
+            return;
+        // Reserve edit end: Maecenas System
 
         _entityNet.SendSystemNetworkMessage(new ChangeGhostCosmeticsEvent
         {
@@ -401,9 +533,9 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         );
     }
 
-    private void PopulateOocIcons(SharedRMCPatronTier tier)
+    private void PopulateOocIcons(List<OocIconPrototype> personalIcons)  // Reserve edit: Maecenas System
     {
-        if (_patronPerksWindow == null || !_prototype.TryIndex(tier.Id, out var tierProto))
+        if (_patronPerksWindow == null)  // Reserve edit: Maecenas System
             return;
 
         var window = _patronPerksWindow;
@@ -412,56 +544,45 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
         _selectedOocIcon = _linkAccount.OocIcon;
 
         var group = new ButtonGroup();
-        var icons = _prototype.GetAvailableOocIcons(tierProto).ToList();
+        // Reserve edit start: Maecenas System
+        PatronTierPrototype? tierProto = null;
+        if (_linkAccount.Tier is { } tier)
+            _prototype.TryIndex(tier.Id, out tierProto);
 
-        foreach (var iconTier in tierProto.OocIconTiers)
+        var defaultIcon = personalIcons.FirstOrDefault()?.ID ?? tierProto?.Icon?.Id;
+
+        var allowedIconTiers = new List<ProtoId<PatronTierPrototype>>();
+        foreach (var currentTier in _linkAccount.Tiers)
+        {
+            if (!_prototype.TryIndex(currentTier.Id, out var currentTierProto))
+                continue;
+
+            foreach (var iconTier in currentTierProto.OocIconTiers)
+            {
+                if (!allowedIconTiers.Contains(iconTier))
+                    allowedIconTiers.Add(iconTier);
+            }
+        }
+
+        var icons = _prototype.EnumeratePrototypes<OocIconPrototype>()
+            .Where(icon => icon.Tier is { } iconTier && allowedIconTiers.Contains(iconTier))
+            .ToList();
+
+        AddOocIconCategory(Loc.GetString("maecenas-personal-ooc-icons-category"), personalIcons, group, defaultIcon);
+        // Reserve edit end: Maecenas System
+
+        foreach (var iconTier in allowedIconTiers)  // Reserve edit: Maecenas System
         {
             var tierIcons = icons
                 .Where(icon => icon.Tier == iconTier)
                 .OrderBy(icon => Loc.GetString(icon.Name))
                 .ToList();
 
-            if (tierIcons.Count == 0)
-                continue;
-
             var heading = _prototype.TryIndex(iconTier, out var iconTierProto)
                 ? Loc.GetString(iconTierProto.Name)
                 : iconTier.Id;
 
-            window.OocIconList.AddChild(new Label { Text = heading, StyleClasses = { "LabelHeading" }, Margin = new Thickness(0, 5, 0, 2) });
-            var grid = new GridContainer { Columns = 12 };
-            window.OocIconList.AddChild(grid);
-
-            foreach (var icon in tierIcons)
-            {
-                var button = new Button
-                {
-                    ToggleMode = true,
-                    Group = group,
-                    SetSize = new System.Numerics.Vector2(40, 40),
-                    ToolTip = Loc.GetString(icon.Name),
-                    Pressed = icon.ID == _selectedOocIcon,
-                };
-
-                var iconRect = new AnimatedTextureRect
-                {
-                    SetSize = new System.Numerics.Vector2(24, 24),
-                    HorizontalAlignment = Control.HAlignment.Center,
-                    VerticalAlignment = Control.VAlignment.Center,
-                };
-                iconRect.DisplayRect.Stretch = TextureRect.StretchMode.Scale;
-                iconRect.SetFromSpriteSpecifier(icon.Icon);
-                button.AddChild(iconRect);
-
-                var id = icon.ID;
-                button.OnPressed += _ =>
-                {
-                    _selectedOocIcon = id;
-                    UpdateOocIconPreview(tierProto);
-                };
-
-                grid.AddChild(button);
-            }
+            AddOocIconCategory(heading, tierIcons, group, defaultIcon);  // Reserve edit: Maecenas System
         }
 
         window.OocIconDefaultButton.OnPressed += _ =>
@@ -472,7 +593,7 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
                 button.Pressed = false;
             }
 
-            UpdateOocIconPreview(tierProto);
+            UpdateOocIconPreview(defaultIcon);  // Reserve edit: Maecenas System
         };
 
         window.OocIconSaveButton.OnPressed += _ =>
@@ -481,18 +602,63 @@ public sealed class LinkAccountUIController : UIController, IOnSystemChanged<Lin
             {
                 Icon = _selectedOocIcon == null ? null : (ProtoId<OocIconPrototype>?) _selectedOocIcon,
             });
+            _linkAccount.OocIcon = _selectedOocIcon;  // Reserve edit: Maecenas System
             window.OocIconSaveButton.Disabled = true;
         };
 
-        UpdateOocIconPreview(tierProto, false);
+        UpdateOocIconPreview(defaultIcon, false);  // Reserve edit: Maecenas System
     }
 
-    private void UpdateOocIconPreview(PatronTierPrototype tier, bool changed = true)
+    // Reserve edit start: Maecenas System
+    private void AddOocIconCategory(string heading, List<OocIconPrototype> categoryIcons, ButtonGroup group, string? defaultIcon)
+    {
+        if (_patronPerksWindow == null || categoryIcons.Count == 0)
+            return;
+
+        var window = _patronPerksWindow;
+        window.OocIconList.AddChild(new Label { Text = heading, StyleClasses = { "LabelHeading" }, Margin = new Thickness(0, 5, 0, 2) });
+        var grid = new GridContainer { Columns = 12 };
+        window.OocIconList.AddChild(grid);
+
+        foreach (var icon in categoryIcons)
+        {
+            var button = new Button
+            {
+                ToggleMode = true,
+                Group = group,
+                SetSize = new System.Numerics.Vector2(40, 40),
+                ToolTip = Loc.GetString(icon.Name),
+                Pressed = icon.ID == _selectedOocIcon,
+            };
+
+            var iconRect = new AnimatedTextureRect
+            {
+                SetSize = new System.Numerics.Vector2(24, 24),
+                HorizontalAlignment = Control.HAlignment.Center,
+                VerticalAlignment = Control.VAlignment.Center,
+            };
+            iconRect.DisplayRect.Stretch = TextureRect.StretchMode.Scale;
+            iconRect.SetFromSpriteSpecifier(icon.Icon);
+            button.AddChild(iconRect);
+
+            var id = icon.ID;
+            button.OnPressed += _ =>
+            {
+                _selectedOocIcon = id;
+                UpdateOocIconPreview(defaultIcon);
+            };
+
+            grid.AddChild(button);
+        }
+    }
+    // Reserve edit end: Maecenas System
+
+    private void UpdateOocIconPreview(string? defaultIcon, bool changed = true)  // Reserve edit: Maecenas System
     {
         if (_patronPerksWindow == null)
             return;
 
-        var iconId = _selectedOocIcon ?? tier.Icon?.Id;
+        var iconId = _selectedOocIcon ?? defaultIcon;  // Reserve edit: Maecenas System
         if (iconId != null && _prototype.TryIndex<OocIconPrototype>(iconId, out var icon))
         {
             _patronPerksWindow.OocIconPreview.Visible = true;

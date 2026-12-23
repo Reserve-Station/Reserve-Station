@@ -5,7 +5,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.Patrons; // Goob
 using Content.Server.Database;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
 using Content.Shared._RMC14.LinkAccount;
+using Robust.Server.Player; // Reserve edit: Maecenas System
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes; // Goob
@@ -19,6 +21,7 @@ public sealed class LinkAccountManager : IPostInjectInit
 {
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IPlayerManager _player = default!; // Reserve edit: Maecenas System
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!; // Goob
     [Dependency] private readonly ILogManager _log = default!; // Goob
@@ -29,6 +32,8 @@ public sealed class LinkAccountManager : IPostInjectInit
     private readonly TimeSpan _minimumWait = TimeSpan.FromSeconds(0.5);
     private readonly Dictionary<NetUserId, SharedRMCPatronFull> _connected = new();
     private readonly Dictionary<NetUserId, ProtoId<PatronTierPrototype>> _fauxPatronAssignments = new(); // Goob
+    private readonly Dictionary<NetUserId, TimeSpan> _lastPersonalSave = new();  // Reserve edit: Maecenas System
+    private readonly TimeSpan _personalSaveWait = TimeSpan.FromSeconds(1);  // Reserve edit: Maecenas System
     private bool _tiersSynced; // Goob
     private readonly List<SharedRMCPatron> _allPatrons = [];
     private readonly List<(string Message, string User)> _lobbyMessages = [];
@@ -41,9 +46,12 @@ public sealed class LinkAccountManager : IPostInjectInit
     {
         var patron = await _db.GetPatron(player.UserId, cancel);
         var linked = await _db.HasLinkedAccount(player.UserId, cancel);
+        var personal = await _db.GetMaecenasPersonal(player.UserId, cancel);  // Reserve edit: Maecenas System
         cancel.ThrowIfCancellationRequested();
 
-        var sharedTier = patron == null ? null : GetSharedTier(patron.TierId); // Goob - patron tier prototypes
+        var tiers = GetPatronTierPrototypes(patron);  // Reserve edit: Maecenas System
+        var sharedTiers = tiers.Select(GetSharedTier).ToList();  // Reserve edit: Maecenas System
+        var sharedTier = tiers.Count == 0 ? null : GetCombinedTier(tiers); // Goob - patron tier prototypes  // Reserve edit: Maecenas System
 
         SharedRMCLobbyMessage? lobbyMessage = null;
         if (patron?.LobbyMessage is { Message.Length: > 0 } patronMsg)
@@ -67,7 +75,7 @@ public sealed class LinkAccountManager : IPostInjectInit
             ghostCosmetics = new SharedRMCGhostCosmetics(p.GhostParticles, p.GhostHat, p.GhostMask);
         // Goob end
 
-        _connected[player.UserId] = new SharedRMCPatronFull(sharedTier, linked, ghostColor, ghostCosmetics, patron?.OocIcon, lobbyMessage, shoutouts); // Goob - ghost cosmetics, ooc icon
+        _connected[player.UserId] = new SharedRMCPatronFull(sharedTier, linked, ghostColor, ghostCosmetics, patron != null ? patron.OocIcon : personal?.OocIcon, lobbyMessage, shoutouts, sharedTiers, personal?.Ghost); // Goob - ghost cosmetics, ooc icon  // Reserve edit: Maecenas System
     }
 
     private void FinishLoad(ICommonSession player)
@@ -78,6 +86,7 @@ public sealed class LinkAccountManager : IPostInjectInit
     private void ClientDisconnected(ICommonSession player)
     {
         _connected.Remove(player.UserId);
+        _lastPersonalSave.Remove(player.UserId);  // Reserve edit: Maecenas System
     }
 
     public void SendPatronStatus(ICommonSession player) // Goob - public
@@ -161,7 +170,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { GhostColor = color };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
@@ -194,20 +203,28 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { GhostCosmetics = cosmetics };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
     public void SetOocIcon(NetUserId user, string? icon)
     {
-        if (GetPatronTier(user) is not { } tier)
+        // Reserve edit start: Maecenas System
+        var tiers = GetPatronTiers(user);
+        var personalIcons = GetPersonalOocIcons(user);
+        if (tiers.Count == 0 && personalIcons.Count == 0)
             return;
 
         if (icon != null &&
-            (!_prototypes.TryIndex<OocIconPrototype>(icon, out var iconProto) || !tier.CanUse(iconProto)))
+            (!_prototypes.TryIndex<OocIconPrototype>(icon, out var iconProto) ||
+             !CanUseOocIcon(tiers, personalIcons, iconProto)))
         {
             return;
         }
+
+        if (GetPatron(user)?.OocIcon == icon || !TryStartPersonalSave(user))
+            return;
+        // Reserve edit end: Maecenas System
 
         _db.SetOocIcon(user, icon);
 
@@ -215,33 +232,87 @@ public sealed class LinkAccountManager : IPostInjectInit
         {
             connected = connected with { OocIcon = icon };
             _connected[user] = connected;
-            PatronUpdated?.Invoke((user, connected));
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));  // Reserve edit: Maecenas System
         }
     }
 
     public string? GetOocIcon(NetUserId user)
     {
-        if (GetPatronTier(user) is not { } tier)
+        // Reserve edit start: Maecenas System
+        var tiers = GetPatronTiers(user);
+        var personalIcons = GetPersonalOocIcons(user);
+        if (tiers.Count == 0 && personalIcons.Count == 0)
             return null;
+        // Reserve edit end: Maecenas System
 
         if (GetPatron(user)?.OocIcon is { } selected &&
             _prototypes.TryIndex<OocIconPrototype>(selected, out var icon) &&
-            tier.CanUse(icon))
+            CanUseOocIcon(tiers, personalIcons, icon))  // Reserve edit: Maecenas System
         {
             return icon.ID;
         }
 
-        return tier.Icon;
+        return personalIcons.Count > 0 ? personalIcons[0].ID : tiers[0].Icon;  // Reserve edit: Maecenas System
     }
 
-    public PatronTierPrototype? GetPatronTier(NetUserId user)
+    // Reserve edit start: Maecenas System
+    private List<OocIconPrototype> GetPersonalOocIcons(NetUserId user)
     {
-        if (GetPatron(user)?.Tier is not { } tier)
-            return null;
-
-        return _prototypes.TryIndex(tier.Id, out var proto) ? proto : null;
+        return _player.TryGetSessionById(user, out var session)
+            ? MaecenasPersonal.GetPersonalOocIcons(_prototypes, session.Name)
+            : [];
     }
 
+    /// <summary>
+    /// Rate limits personal setting writes, so spammed saves can't race to create the same maecenas_personal row.
+    /// </summary>
+    private bool TryStartPersonalSave(NetUserId user)
+    {
+        var time = _timing.RealTime;
+        if (_lastPersonalSave.TryGetValue(user, out var last) && last + _personalSaveWait > time)
+            return false;
+
+        _lastPersonalSave[user] = time;
+        return true;
+    }
+
+    private static bool CanUseOocIcon(IReadOnlyList<PatronTierPrototype> tiers, List<OocIconPrototype> personalIcons, OocIconPrototype icon)
+    {
+        return tiers.Any(tier => tier.CanUse(icon)) || personalIcons.Contains(icon);
+    }
+
+    /// <summary>
+    /// Saves the player's personal ghost choice: a personal ghost id or <see cref="MaecenasPersonal.DefaultGhost"/>.
+    /// </summary>
+    public void SetPersonalGhost(NetUserId user, string ghost)
+    {
+        if (GetPatron(user)?.PersonalGhost == ghost || !TryStartPersonalSave(user))
+            return;
+
+        _db.SetPersonalGhost(user, ghost);
+
+        if (_connected.TryGetValue(user, out var connected))
+        {
+            connected = connected with { PersonalGhost = ghost };
+            _connected[user] = connected;
+            PatronUpdated?.Invoke((user, GetPatron(user) ?? connected));
+        }
+    }
+    // Reserve edit end: Maecenas System
+
+    public IReadOnlyList<PatronTierPrototype> GetPatronTiers(NetUserId user)  // Reserve edit: Maecenas System
+    {
+        if (GetPatron(user) is not { } patron)  // Reserve edit: Maecenas System
+            return [];  // Reserve edit: Maecenas System
+
+        return patron.Tiers  // Reserve edit: Maecenas System
+            .Select(tier => _prototypes.TryIndex(tier.Id, out var proto) ? proto : null)
+            .Where(proto => proto != null)
+            .Cast<PatronTierPrototype>()
+            .ToList();
+    }
+
+    /* Reserve edit: Maecenas System
     private SharedRMCPatronTier? GetSharedTier(int databaseId)
     {
         if (_prototypes.GetPatronTierByDatabaseId(databaseId) is not { } proto)
@@ -249,6 +320,7 @@ public sealed class LinkAccountManager : IPostInjectInit
 
         return GetSharedTier(proto);
     }
+    */
 
     private static SharedRMCPatronTier GetSharedTier(PatronTierPrototype proto)
     {
@@ -265,6 +337,43 @@ public sealed class LinkAccountManager : IPostInjectInit
             proto.Icon
         );
     }
+
+    // Reserve edit start: Maecenas System
+    private static SharedRMCPatronTier GetCombinedTier(IReadOnlyCollection<PatronTierPrototype> tiers)
+    {
+        var primary = tiers.OrderBy(tier => tier.Priority).ThenBy(tier => tier.ID).First();
+        var shared = GetSharedTier(primary);
+
+        return shared with
+        {
+            ShowOnCredits = tiers.Any(tier => tier.ShowOnCredits),
+            GhostColor = tiers.Any(tier => tier.GhostColor),
+            GhostCosmetics = tiers.Any(tier => tier.GhostCosmetics),
+            GhostParticles = tiers.Any(tier => tier.GhostParticles),
+            LobbyMessage = tiers.Any(tier => tier.LobbyMessage),
+            RoundEndShoutout = tiers.Any(tier => tier.RoundEndShoutout),
+            OocIcons = tiers.Any(tier => tier.OocIconTiers.Count > 0),
+        };
+    }
+
+    private List<PatronTierPrototype> GetPatronTierPrototypes(RMCPatron? patron)
+    {
+        if (patron == null)
+            return [];
+
+        IEnumerable<int> tierIds = patron.TierAssignments.Count > 0
+            ? patron.TierAssignments.Select(assignment => assignment.TierId)
+            : new[] { patron.TierId };
+
+        return tierIds
+            .Select(_prototypes.GetPatronTierByDatabaseId)
+            .Where(tier => tier != null)
+            .Cast<PatronTierPrototype>()
+            .OrderBy(tier => tier.Priority)
+            .ThenBy(tier => tier.ID)
+            .ToList();
+    }
+    // Reserve edit end: Maecenas System
 
     private async Task SyncTiers()
     {
@@ -310,7 +419,7 @@ public sealed class LinkAccountManager : IPostInjectInit
         SendPatronStatus(player);
 
         if (_connected.TryGetValue(player.UserId, out var connected))
-            PatronUpdated?.Invoke((player.UserId, connected));
+            PatronUpdated?.Invoke((player.UserId, GetPatron(player.UserId) ?? connected));  // Reserve edit: Maecenas System
     }
     // Goob end
 
@@ -330,21 +439,21 @@ public sealed class LinkAccountManager : IPostInjectInit
         // Goob start - patron tier prototypes
         foreach (var patron in patrons)
         {
-            if (_prototypes.GetPatronTierByDatabaseId(patron.TierId) is not { ShowOnCredits: true } tier)
-                continue;
-
-            _allPatrons.Add(new SharedRMCPatron(patron.Player.LastSeenUserName, tier.ID));
+            foreach (var tier in GetPatronTierPrototypes(patron).Where(tier => tier.ShowOnCredits))  // Reserve edit: Maecenas System
+            {
+                _allPatrons.Add(new SharedRMCPatron(patron.Player.LastSeenUserName, tier.ID));  // Reserve edit: Maecenas System
+            }
         }
 
-        foreach (var (message, user, tierId) in messages)
+        foreach (var (message, user, tierIds) in messages)  // Reserve edit: Maecenas System
         {
-            if (_prototypes.GetPatronTierByDatabaseId(tierId) is { LobbyMessage: true })
+            if (tierIds.Any(tierId => _prototypes.GetPatronTierByDatabaseId(tierId) is { LobbyMessage: true }))  // Reserve edit: Maecenas System
                 _lobbyMessages.Add((message, user));
         }
 
-        foreach (var (name, tierId) in shoutouts)
+        foreach (var (name, tierIds) in shoutouts)  // Reserve edit: Maecenas System
         {
-            if (_prototypes.GetPatronTierByDatabaseId(tierId) is { RoundEndShoutout: true })
+            if (tierIds.Any(tierId => _prototypes.GetPatronTierByDatabaseId(tierId) is { RoundEndShoutout: true }))  // Reserve edit: Maecenas System
                 _shoutouts.Add(name);
         }
         // Goob end
@@ -399,7 +508,9 @@ public sealed class LinkAccountManager : IPostInjectInit
                 GhostCosmetics: connected?.GhostCosmetics,
                 OocIcon: connected?.OocIcon,
                 LobbyMessage: connected?.LobbyMessage,
-                RoundEndShoutout: connected?.RoundEndShoutout
+                RoundEndShoutout: connected?.RoundEndShoutout,
+                Tiers: [GetSharedTier(tier)],  // Reserve edit: Maecenas System
+                PersonalGhost: connected?.PersonalGhost  // Reserve edit: Maecenas System
             );
             // Goob end
         }

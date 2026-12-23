@@ -14,6 +14,7 @@ using Content.Shared.Mobs.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Robust.Shared.Utility; // Reserve edit: cmdlink protection
 using System.Linq;
 using System.Text;
 
@@ -67,11 +68,13 @@ public sealed partial class TelepathicChatSystem : EntitySystem
         string messageWrap;
         string adminMessageWrap;
 
+        var escapedMessage = FormattedMessage.EscapeText(message); // Reserve edit: cmdlink protection
+
         messageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message",
-            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", message));
+            ("telepathicChannelName", Loc.GetString("chat-manager-telepathic-channel-name")), ("message", escapedMessage)); // Reserve edit: cmdlink protection
 
         adminMessageWrap = Loc.GetString("chat-manager-send-telepathic-chat-wrap-message-admin",
-            ("source", source), ("message", message));
+            ("source", FormattedMessage.EscapeText(Name(source))), ("message", escapedMessage)); // Reserve edit: cmdlink protection
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Telepathic chat from {ToPrettyString(source):Player}: {message}");
 

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -101,32 +103,124 @@
       - state: green
       - sprite: Clothing/Multiple/towel.rsi
         state: icon
-  - type: RandomSpawner
-    prototypes:
-      - TowelColorWhite
-      - TowelColorPurple
-      - TowelColorRed
-      - TowelColorBlue
-      - TowelColorDarkBlue
-      - TowelColorLightBlue
-      - TowelColorTeal
-      - TowelColorBrown
-      - TowelColorLightBrown
-      - TowelColorGray
-      - TowelColorGreen
-      - TowelColorDarkGreen
-      - TowelColorGold
-      - TowelColorOrange
-      - TowelColorBlack
-      - TowelColorPink
-      - TowelColorYellow
-      - TowelColorMaroon
-      - TowelColorSilver
-      - TowelColorMime
-      - TowelColorNT
-    chance: 0.8
+  - type: EntityTableSpawner
     offset: 0.0
-    rarePrototypes:
-      - TowelColorCentcom
-      - TowelColorSyndicate
-    rareChance: 0.02
+    table: !type:NestedSelector
+      tableId: RandomTowelTable
+      prob: 0.8
+
+- type: entityTable
+  id: RandomTowelTable
+  table: !type:GroupSelector
+    children:
+    - id: TowelColorWhite
+    - id: TowelColorPurple
+    - id: TowelColorRed
+    - id: TowelColorBlue
+    - id: TowelColorDarkBlue
+    - id: TowelColorLightBlue
+    - id: TowelColorTeal
+    - id: TowelColorBrown
+    - id: TowelColorLightBrown
+    - id: TowelColorGray
+    - id: TowelColorGreen
+    - id: TowelColorDarkGreen
+    - id: TowelColorOrange
+    - id: TowelColorBlack
+    - id: TowelColorPink
+    - id: TowelColorYellow
+    - id: TowelColorMaroon
+    - !type:GroupSelector # Elite towels
+      weight: 2
+      children:
+      - id: TowelColorNT
+        weight: 2
+      - id: TowelColorSilver
+        weight: 1
+      - id: TowelColorGold
+        weight: 0.5
+    - !type:GroupSelector # Job towels
+      weight: 1
+      children:
+      - id: TowelColorMime
+      - id: TowelColorLibrarian
+      - id: TowelColorMusician
+      - id: TowelColorAtmosphericTechnician
+      - id: TowelColorPsychologist
+      - id: TowelColorVirologist
+      - id: TowelColorParamedic
+      - id: TowelColorReporter
+      - id: TowelColorRadioHost
+      - id: TowelColorBoxer
+      - id: TowelColorZookeeper
+      - id: TowelColorChemist
+      - id: TowelColorBotanist
+      - id: TowelColorBotanistAdvanced
+      - id: TowelColorBrigmedic
+      - id: TowelColorJanitor
+      - id: TowelColorRoboticist
+      - id: TowelColorBorgNT
+      - id: TowelColorCaptain
+    - !type:GroupSelector # ERT, death squad and army towels
+      weight: 0.2
+      children:
+      - id: TowelColorCentcom
+      - id: TowelColorERTLeader
+      - id: TowelColorERTChaplain
+      - id: TowelColorERTEngineer
+      - id: TowelColorERTSecurity
+      - id: TowelColorERTMedical
+      - id: TowelColorERTJanitor
+      - id: TowelColorCBURN
+      - id: TowelColorDeathSquad
+      - id: TowelColorArmy
+      - id: TowelColorOCG
+      - id: TowelColorOCGLeader
+      - id: TowelColorOCGMedic
+      - id: TowelColorOuterCommand
+      - id: TowelColorChristmas
+      - id: TowelColorSanta
+    - !type:GroupSelector # Antagonist towels
+      weight: 0.05
+      children:
+      - id: TowelColorSyndicate
+      - id: TowelColorPirate
+      - id: TowelColorBloodBrother
+      - id: TowelColorConspirator
+      - id: TowelColorCorporate
+      - id: TowelColorCosmicCultist
+      - id: TowelColorDevil
+      - id: TowelColorHeretic
+      - id: TowelColorHeadRev
+      - id: TowelColorVampire
+      - id: TowelColorWizard
+
+- type: entityTable
+  id: AllScarvesTable
+  table: !type:GroupSelector
+    children:
+    - id: ClothingNeckScarfStripedRed
+    - id: ClothingNeckScarfStripedBlue
+    - id: ClothingNeckScarfStripedGreen
+    - id: ClothingNeckScarfStripedBlack
+    - id: ClothingNeckScarfStripedBrown
+    - id: ClothingNeckScarfStripedLightBlue
+    - id: ClothingNeckScarfStripedOrange
+    - id: ClothingNeckScarfStripedPurple
+    - id: ClothingNeckScarfStripedZebra
+      weight: 0.5
+    - !type:GroupSelector
+      weight: 3
+      children:
+      - id: ClothingNeckScarfStripedAce
+      - id: ClothingNeckScarfStripedAro
+      - id: ClothingNeckScarfStripedAroace
+      - id: ClothingNeckScarfStripedBiSexual
+      - id: ClothingNeckScarfStripedGay
+      - id: ClothingNeckScarfStripedInter
+      - id: ClothingNeckScarfStripedLesbian
+      - id: ClothingNeckScarfStripedLesbianLong
+      - id: ClothingNeckScarfStripedPan
+      - id: ClothingNeckScarfStripedNonBinary
+      - id: ClothingNeckScarfStripedRainbow
+      - id: ClothingNeckScarfStripedTrans

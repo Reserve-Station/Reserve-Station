@@ -23,7 +23,7 @@ ent-MobCatException = Эксепшен
 ent-MobCatFloppa = Шлёпа
     .desc = Он здесь.
     .suffix = Кошка, AI
-ent-MobBingus = бингус
+ent-MobBingus = Бингус
     .desc = Бингус, мой любимый...
     .suffix = Кошка, AI
 

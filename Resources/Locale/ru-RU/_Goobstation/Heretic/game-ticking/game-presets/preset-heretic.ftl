@@ -1,12 +1,12 @@
 heretic-roundend-name = еретик
-roundend-prepend-heretic-ascension-success = { $name }, [color=green] вознесся![/color]
+roundend-prepend-heretic-ascension-success = { $name }, [color=green] вознёсся![/color]
 roundend-prepend-heretic-ascension-fail = { $name }, [color=red] не удалось![/color]
 roundend-prepend-heretic-knowledge-named = [color=white]{ $name }[/color] исследовал в общей сложности [color=purple]{ $number }[/color] знаний.
 roundend-prepend-heretic-ascension-fail-owls = { $name }, [color=red] отказался от своего вознесения и, таким образом, потерпел неудачу![/color]
 heretic-gamemode-title = Еретики
 heretic-gamemode-description = На станции обнаружена пространственная аномалия. Дополнительных данных нет.
 heretic-role-greeting-fluff =
-    Еще один день на бессмысленной работе. Вы чувствуете мерцание вокруг себя, когда осознаете, что в воздухе витает нечто странное. Вы заглядываете внутрь себя и обнаруживаете нечто, что изменит вашу жизнь.
+    Ещё один день на бессмысленной работе. Вы чувствуете мерцание вокруг себя, когда осознаете, что в воздухе витает нечто странное. Вы заглядываете внутрь себя и обнаруживаете нечто, что изменит вашу жизнь.
 
     Врата Мансуса открываются перед вашим разумом.
 heretic-role-greeting =
@@ -22,7 +22,7 @@ heretic-role-greeting-short =
 heretic-ghoul-greeting =
     Вы были призваны в этот мир { CAPITALIZE(THE($ent)) }!
     Вы должны помочь ему в путешествии к вознесению и защитить его любой ценой.
-    Вы можете последовать за другими еретиками, если ваш хозяин не может быть воскрешен.
+    Вы можете последовать за другими еретиками, если ваш хозяин не может быть воскрешён.
 heretic-ghoul-greeting-noname =
     Вы были призваны в этот мир Жуткими силами.
     Выполняйте приказы своих хозяев, несмотря ни на что.
@@ -32,7 +32,7 @@ ghostrole-prophet-name = Сырой пророк
 ghostrole-stalker-name = Сталкер
 ghostrole-fire-shark-name = Палящая акула
 ghostrole-rustwalker-name = Ржавый ходок
-ghostrole-stargazer-name = Звездный наблюдатель
+ghostrole-stargazer-name = Звёздный наблюдатель
 ghostrole-ghoul-desc = Помогите своему призывателю в достижении вознесения.
 ghostrole-prophet-desc = Помогите своему призывателю в достижении вознесения. Подключать других верующих к Связи Мансуса.
 ghostrole-stalker-desc = Помогите своему призывателю в достижении вознесения. Охотьтесь на экипаж станции.

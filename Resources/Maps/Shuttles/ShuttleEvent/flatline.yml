@@ -27,7 +27,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: EMS-Flatline
+      name: EMS-Флэтлайн  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -0.47916666,-0.47916666
       parent: invalid

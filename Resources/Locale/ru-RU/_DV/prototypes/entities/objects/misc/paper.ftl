@@ -1,4 +1,4 @@
 ent-PaperStationWarrant = ордер на станцию
     .desc = Ордер на обыск, выданный министерством юстиции.
-ent-PaperFugitiveReport = отчет о беглеце
+ent-PaperFugitiveReport = отчёт о беглеце
     .desc = Ордер на арест космического беглеца, выданный ГАЛПОЛ.

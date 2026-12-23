@@ -91,6 +91,7 @@
   # - Glasses  # Reserve edit: Orchid's Barmania - Service Heaven
   - Survival
   - Trinkets
+  - RoboticistJobTrinkets  # Reserve edit: Better trinket loadout
   - GroupSpeciesBreathTool
   # Plasmaman
   - ScientistEnvirohelm
@@ -108,6 +109,7 @@
   - MedicalGloves
   - BrigmedicBackpack
   - SecurityMelee # EE parity, make corpsman able to carry weapons like the rest of security
+  - TrinketsSecurity
   - SecurityShoes
   - SecurityNeck
   - SurvivalSecurity
@@ -128,6 +130,7 @@
   - CommonBackpack
   - Survival
   - Trinkets
+  - RadioHostJobTrinkets  # Reserve edit: Better trinket loadout
   - Animals
   - GroupSpeciesBreathTool
   - Glasses

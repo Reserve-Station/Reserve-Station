@@ -1,10 +1,10 @@
-marking-RobotAntennaTv = Тв
-marking-RobotAntennaTesla = Тесла
+marking-RobotAntennaTv = КПБ - антенны (тв)
+marking-RobotAntennaTesla = КПБ - антенны (тесла)
 marking-RobotAntennaLightb = Свет (альтернативный)
 marking-RobotAntennaLight = Свет
-marking-RobotAntennaCyberhead = Киберголова
+marking-RobotAntennaCyberhead = КПБ - антенны (киберголова)
 marking-RobotAntennaSidelights = Боковые фонарики
-marking-RobotAntennaAntlers = Рога
-marking-RobotAntennaDroneeyes = Глаза дрона
-marking-RobotAntennaCrowned = Корона
-marking-RobotAntennaTowers = Башни
+marking-RobotAntennaAntlers = КПБ - рога
+marking-RobotAntennaDroneeyes = КПБ - глаза (дрона)
+marking-RobotAntennaCrowned = КПБ - антенны (корона)
+marking-RobotAntennaTowers = КПБ - антенны (башни)

@@ -10,13 +10,14 @@ using Content.Server.Temperature.Systems;
 using Content.Shared._Reserve.Antags.Vampires;
 using Content.Shared._Reserve.Antags.Vampires.Components;
 using Content.Shared._Reserve.Antags.Vampires.Components.Classes;
+using Content.Shared._Reserve.Examine;
 using Content.Shared.Alert;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
@@ -59,6 +60,10 @@ public sealed class UmbraeSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
 
+    private const float CloakUpdateInterval = 0.25f;
+    private float _cloakUpdateTimer;
+    private readonly HashSet<Entity<HumanoidAppearanceComponent>> _cloakNearby = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -81,13 +86,22 @@ public sealed class UmbraeSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        _cloakUpdateTimer += frameTime;
+        if (_cloakUpdateTimer < CloakUpdateInterval)
+            return;
+
+        _cloakUpdateTimer = 0f;
+
         var query = EntityQueryEnumerator<UmbraeComponent, TransformComponent, StealthComponent>();
         while (query.MoveNext(out var uid, out var umbrae, out var xform, out var stealth))
         {
             if (!umbrae.CloakOfDarknessActive)
                 continue;
 
-            var visibility = GetCloakOfDarknessVisibility(uid, xform, umbrae);
+            var visibility = Math.Clamp(GetCloakOfDarknessVisibility(uid, xform, umbrae), stealth.MinVisibility, stealth.MaxVisibility);
+            if (MathHelper.CloseTo(_stealth.GetVisibility(uid, stealth), visibility, 0.01f))
+                continue;
+
             _stealth.SetVisibility(uid, visibility, stealth);
         }
     }
@@ -193,12 +207,14 @@ public sealed class UmbraeSystem : EntitySystem
         var center = _transform.GetWorldPosition(xform);
         var closest = range;
 
-        foreach (var ent in _lookup.GetEntitiesInRange(xform.Coordinates, range))
+        _cloakNearby.Clear();
+        _lookup.GetEntitiesInRange(xform.Coordinates, range, _cloakNearby);
+        foreach (var (ent, _) in _cloakNearby)
         {
             if (ent == uid)
                 continue;
 
-            if (!HasComp<HumanoidAppearanceComponent>(ent) || HasComp<VampireComponent>(ent))
+            if (HasComp<VampireComponent>(ent))
                 continue;
 
             if (TryComp<MobStateComponent>(ent, out var mob)
@@ -591,6 +607,10 @@ public sealed class UmbraeSystem : EntitySystem
 
         _popup.PopupEntity(Loc.GetString("action-vampire-shadow-anchor-installed"), uid, uid);
 
+        // The same action is used to return, so let it be pressed right away. The cooldown starts after returning
+        if (comp.ActionEntities.TryGetValue("ActionVampireShadowAnchor", out var actionEntity))
+            _actions.ClearCooldown(actionEntity);
+
         Timer.Spawn(args.AutoReturnDelay, () => AutoReturnToShadowAnchor(uid, expectedLoopId));
     }
 
@@ -760,6 +780,8 @@ public sealed class UmbraeSystem : EntitySystem
     private void OnFullPower(EntityUid uid, UmbraeComponent umbrae, VampireFullPowerAchievedEvent args)
     {
         _eye.SetDrawFov(uid, false);
+        // Without FOV the vampire sees through walls, so let it examine what it sees
+        EnsureComp<ExamineThroughWallsComponent>(uid);
         _popup.PopupEntity(Loc.GetString("vampire-umbrae-full-power-fov"), uid, uid, PopupType.Large);
     }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Threading;
+using Content.Server._Reserve.Exterminator; // Reserve edit: Exterminator
 using Content.Goobstation.Common.Speech;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
@@ -68,6 +69,7 @@ namespace Content.Server.Administration.Systems;
 public sealed partial class AdminVerbSystem
 {
     [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly ExterminatorRuleSystem _exterminator = default!; // Reserve edit: Exterminator
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
     [Dependency] private readonly BodySystem _bodySystem = default!;
@@ -120,7 +122,7 @@ public sealed partial class AdminVerbSystem
         {
             Text = explodeName,
             Category = VerbCategory.Smite,
-            Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/smite.svg.192dpi.png")),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Goobstation/Wizard/actions.rsi"), "corpse_explosion"),  // Reserve edit: Fix smites
             Act = () =>
             {
                 var coords = _transformSystem.GetMapCoordinates(args.Target);
@@ -840,8 +842,13 @@ public sealed partial class AdminVerbSystem
 
                 Dirty(args.Target, movementSpeed);
 
-                _popupSystem.PopupEntity(Loc.GetString("admin-smite-run-walk-swap-prompt"), args.Target,
+                // Reserve edit start: Fix smites - respect the target's "walk by default" setting
+                var defaultSprinting = !TryComp<InputMoverComponent>(args.Target, out var mover) || mover.DefaultSprinting;
+                var shiftToRun = defaultSprinting == movementSpeed.BaseSprintSpeed < movementSpeed.BaseWalkSpeed;
+                var prompt = shiftToRun ? "admin-smite-run-walk-swap-prompt" : "admin-smite-run-walk-swap-prompt-walk";
+                _popupSystem.PopupEntity(Loc.GetString(prompt), args.Target,
                     args.Target, PopupType.LargeCaution);
+                // Reserve edit end: Fix smites
             },
             Impact = LogImpact.Extreme,
             Message = string.Join(": ", runWalkSwapName, Loc.GetString("admin-smite-run-walk-swap-description"))
@@ -1076,6 +1083,27 @@ public sealed partial class AdminVerbSystem
             Message = string.Join(": ", homingRodSlowName, Loc.GetString("admin-smite-homing-rod-slow-description"))
         };
         args.Verbs.Add(homingRodSlow);
+
+        // Reserve edit start: Exterminator
+        if (_exterminator.CanTarget(args.Target))
+        {
+            var terminateName = Loc.GetString("admin-smite-exterminator-name").ToLowerInvariant();
+            args.Verbs.Add(new Verb
+            {
+                Text = terminateName,
+                Category = VerbCategory.Smite,
+                Icon = new SpriteSpecifier.Rsi(new("_Reserve/Exterminator/parts.rsi"), "skull_icon"),
+                Act = () =>
+                {
+                    if (_exterminator.TryCreateTargetedSpawner(args.Target, out _))
+                        _popupSystem.PopupEntity(Loc.GetString("admin-smite-exterminator-prompt"), args.Target,
+                            args.Target, PopupType.LargeCaution);
+                },
+                Impact = LogImpact.Extreme,
+                Message = string.Join(": ", terminateName, Loc.GetString("admin-smite-exterminator-description"))
+            });
+        }
+        // Reserve edit end: Exterminator
     }
 
     public void HomingLaunchSequence(EntityUid target, EntProtoId proto, float distance, float speed)

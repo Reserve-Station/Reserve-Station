@@ -13,7 +13,7 @@ uplink-reinforcement-radio-cyborg-saboteur-name = Телепорт подкре�
 uplink-reinforcement-radio-cyborg-saboteur-desc = Вызывает слабо бронированного борга, специализирующегося на саботаже и убийствах.
 
 uplink-reinforcement-radio-cyborg-medical-name = Телепорт подкрепления: Медицинский борг
-uplink-reinforcement-radio-cyborg-medical-desc = Вызывает слабо бронированного борга, специализирующегося на всем, что связано с медициной.
+uplink-reinforcement-radio-cyborg-medical-desc = Вызывает слабо бронированного борга, специализирующегося на всём, что связано с медициной.
 
 uplink-magic-carp-dehydrated-name = Обезвоженный магический карп
 uplink-magic-carp-dehydrated-desc = Выглядит как плюшевый карп, но добавьте воды, и он превратится в настоящего магического карпа!

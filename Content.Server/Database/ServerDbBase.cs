@@ -11,8 +11,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
-using Content.Shared._White.CustomGhostSystem;
-using Content.Shared._White.Bark;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
@@ -27,6 +25,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Goobstation.Common.Barks;
 
 namespace Content.Server.Database
 {
@@ -76,9 +75,7 @@ namespace Content.Server.Database
             foreach (var favorite in prefs.ConstructionFavorites)
                 constructionFavorites.Add(new ProtoId<ConstructionPrototype>(favorite));
 
-            var ghostProto = new ProtoId<CustomGhostPrototype>(prefs.GhostId ?? "");
-
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), ghostProto, constructionFavorites);
+            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor), constructionFavorites);
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -158,7 +155,6 @@ namespace Content.Server.Database
                 UserId = userId.UserId,
                 SelectedCharacterSlot = 0,
                 AdminOOCColor = Color.Red.ToHex(),
-                GhostId = "", // WWDP EDIT
                 ConstructionFavorites = [],
             };
 
@@ -168,7 +164,7 @@ namespace Content.Server.Database
 
             await db.DbContext.SaveChangesAsync();
 
-            return new PlayerPreferences(new[] { new KeyValuePair<int, ICharacterProfile>(0, defaultProfile) }, 0, Color.FromHex(prefs.AdminOOCColor), new ProtoId<CustomGhostPrototype>(""), []);
+            return new PlayerPreferences(new[] { new KeyValuePair<int, ICharacterProfile>(0, defaultProfile) }, 0, Color.FromHex(prefs.AdminOOCColor), []);
         }
 
         public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
@@ -193,20 +189,6 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
 
         }
-
-        // WWDP EDIT START
-        public async Task SaveGhostTypeAsync(NetUserId userId, ProtoId<CustomGhostPrototype> proto)
-        {
-            await using var db = await GetDb();
-            var prefs = await db.DbContext
-                .Preference
-                .Include(p => p.Profiles)
-                .SingleAsync(p => p.UserId == userId.UserId);
-            prefs.GhostId = proto.Id;
-
-            await db.DbContext.SaveChangesAsync();
-        }
-        // WWDP EDIT END
 
         public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
         {
@@ -292,7 +274,7 @@ namespace Content.Server.Database
                 loadouts[role.RoleName] = loadout;
             }
 
-            // var barkVoice = profile.BarkVoice ?? SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks // Reserve - use other barks
+            ProtoId<BarkPrototype> barkVoice = string.IsNullOrEmpty(profile.BarkVoice) ? SharedHumanoidAppearanceSystem.DefaultBarkVoice : profile.BarkVoice;
 
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
@@ -320,14 +302,7 @@ namespace Content.Server.Database
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts,
-                profile.BarkVoice,
-                new BarkPercentageApplyData()
-                {
-                    Pause = profile.BarkPause,
-                    Pitch = profile.BarkPitch,
-                    PitchVariance = profile.BarkPitchVariance,
-                    Volume = profile.BarkVolume,
-                }
+                barkVoice
             );
         }
 
@@ -349,11 +324,6 @@ namespace Content.Server.Database
             profile.Width = humanoid.Width; // Goobstation: port EE height/width sliders
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
-            profile.BarkVoice = humanoid.BarkVoice;
-            profile.BarkPause = humanoid.BarkSettings.Pause;
-            profile.BarkPitch = humanoid.BarkSettings.Pitch;
-            profile.BarkPitchVariance = humanoid.BarkSettings.PitchVariance;
-            profile.BarkVolume = humanoid.BarkSettings.Volume;
             profile.Gender = humanoid.Gender.ToString();
             profile.HairName = appearance.HairStyleId;
             profile.HairColor = appearance.HairColor.ToHex();
@@ -365,6 +335,7 @@ namespace Content.Server.Database
             profile.Markings = markings;
             profile.Slot = slot;
             profile.PreferenceUnavailable = (DbPreferenceUnavailableMode) humanoid.PreferenceUnavailable;
+            profile.BarkVoice = string.IsNullOrEmpty(humanoid.BarkVoice) ? SharedHumanoidAppearanceSystem.DefaultBarkVoice : humanoid.BarkVoice;
 
             profile.Jobs.Clear();
             profile.Jobs.AddRange(
@@ -427,11 +398,6 @@ namespace Content.Server.Database
 
                 profile.Loadouts.Add(dz);
             }
-
-            profile.BarkPause = humanoid.BarkSettings.Pause;
-            profile.BarkPitch = humanoid.BarkSettings.Pitch;
-            profile.BarkPitchVariance = humanoid.BarkSettings.PitchVariance;
-            profile.BarkVolume = humanoid.BarkSettings.Volume;
 
             return profile;
         }
@@ -1858,6 +1824,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             await using var db = await GetDb(cancel);
             var patron = await db.DbContext.RMCPatrons
                 .Include(p => p.Tier)
+                .Include(p => p.TierAssignments)  // Reserve edit: Maecenas System
+                .ThenInclude(a => a.Tier)  // Reserve edit: Maecenas System
                 .Include(p => p.LobbyMessage)
                 .Include(p => p.RoundEndNTShoutout)
                 .FirstOrDefaultAsync(p => p.PlayerId == player, cancellationToken: cancel);
@@ -1870,6 +1838,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return await db.DbContext.RMCPatrons
                 .Include(p => p.Player)
                 .Include(p => p.Tier)
+                .Include(p => p.TierAssignments)  // Reserve edit: Maecenas System
+                .ThenInclude(a => a.Tier)  // Reserve edit: Maecenas System
                 .ToListAsync();
         }
 
@@ -1903,11 +1873,47 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             await using var db = await GetDb();
             var patron = await db.DbContext.RMCPatrons.FirstOrDefaultAsync(p => p.PlayerId == player);
             if (patron == null)
+            {
+                // Reserve edit start: Maecenas System
+                var personal = await GetOrAddMaecenasPersonal(db.DbContext, player);
+                personal.OocIcon = icon;
+                await db.DbContext.SaveChangesAsync();
+                // Reserve edit end: Maecenas System
                 return;
+            }
 
             patron.OocIcon = icon;
             await db.DbContext.SaveChangesAsync();
         }
+
+        // Reserve edit start: Maecenas System
+        public async Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+            return await db.DbContext.MaecenasPersonalSettings
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.PlayerId == player, cancel);
+        }
+
+        public async Task SetPersonalGhost(Guid player, string? ghost)
+        {
+            await using var db = await GetDb();
+            var personal = await GetOrAddMaecenasPersonal(db.DbContext, player);
+            personal.Ghost = ghost;
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        private static async Task<MaecenasPersonalSettings> GetOrAddMaecenasPersonal(ServerDbContext db, Guid player)
+        {
+            var personal = await db.MaecenasPersonalSettings.FirstOrDefaultAsync(p => p.PlayerId == player);
+            if (personal != null)
+                return personal;
+
+            personal = new MaecenasPersonalSettings { PlayerId = player };
+            db.MaecenasPersonalSettings.Add(personal);
+            return personal;
+        }
+        // Reserve edit end: Maecenas System
 
         public async Task SyncPatronTiers(List<RMCPatronTier> tiers)
         {
@@ -1940,6 +1946,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             await using var db = await GetDb();
             var patron = await db.DbContext.RMCPatrons.FirstOrDefaultAsync(p => p.PlayerId == player);
+            var legacyTierId = patron?.TierId;  // Reserve edit: Maecenas System
 
             if (tierId == null)
             {
@@ -1951,20 +1958,123 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 return true;
             }
 
+            // Reserve edit start: Maecenas System
+            var tier = await db.DbContext.RMCPatronTiers.FirstOrDefaultAsync(t => t.Id == tierId.Value);
+            if (tier == null)
+                throw new InvalidOperationException($"Patron tier {tierId.Value} does not exist.");
+            // Reserve edit end: Maecenas System
+
             if (patron == null)
             {
-                patron = new RMCPatron { PlayerId = player, TierId = tierId.Value };
+                patron = new RMCPatron { PlayerId = player, TierId = tier.Id };  // Reserve edit: Maecenas System
                 db.DbContext.RMCPatrons.Add(patron);
             }
+            /* Reserve edit start: Maecenas System
             else
             {
                 patron.TierId = tierId.Value;
             }
+            */
+            // Reserve edit start: Maecenas System
+            var currentPatron = patron ?? throw new InvalidOperationException("Failed to create patron record.");
+            var assignedTierIds = await db.DbContext.RMCPatronTierAssignments
+                .Where(a => a.PlayerId == player)
+                .Select(a => a.TierId)
+                .ToListAsync();
+            if (assignedTierIds.Count == 0 && legacyTierId is { } existingTierId)
+            {
+                assignedTierIds.Add(existingTierId);
+                db.DbContext.RMCPatronTierAssignments.Add(new RMCPatronTierAssignment
+                {
+                    PlayerId = player,
+                    TierId = existingTierId,
+                    Patron = currentPatron,
+                });
+            }
+
+            if (!assignedTierIds.Contains(tier.Id))
+            {
+                assignedTierIds.Add(tier.Id);
+                db.DbContext.RMCPatronTierAssignments.Add(new RMCPatronTierAssignment
+                {
+                    PlayerId = player,
+                    TierId = tier.Id,
+                    Patron = currentPatron,
+                });
+            }
+
+            var primaryTierId = await db.DbContext.RMCPatronTiers
+                .Where(t => assignedTierIds.Contains(t.Id))
+                .OrderBy(t => t.Priority)
+                .ThenBy(t => t.Id)
+                .Select(t => t.Id)
+                .FirstAsync();
+            currentPatron.TierId = primaryTierId;
+            // Reserve edit end: Maecenas System
 
             await db.DbContext.SaveChangesAsync();
             return true;
         }
         // Goob end
+
+        // Reserve edit start: Maecenas System
+        public async Task SetPatronTiers(Guid player, List<int> tierIds)
+        {
+            await using var db = await GetDb();
+            var assignments = tierIds.Distinct().ToList();
+            if (assignments.Count == 0)
+            {
+                var existingPatron = await db.DbContext.RMCPatrons.FirstOrDefaultAsync(p => p.PlayerId == player);
+                if (existingPatron != null)
+                {
+                    db.DbContext.RMCPatrons.Remove(existingPatron);
+                    await db.DbContext.SaveChangesAsync();
+                }
+
+                return;
+            }
+
+            var tiers = await db.DbContext.RMCPatronTiers
+                .Where(t => assignments.Contains(t.Id))
+                .ToListAsync();
+            if (tiers.Count != assignments.Count)
+                throw new InvalidOperationException("One or more assigned patron tiers do not exist.");
+
+            var primaryTier = tiers.OrderBy(t => t.Priority).ThenBy(t => t.Id).First();
+            var patron = await db.DbContext.RMCPatrons.FirstOrDefaultAsync(p => p.PlayerId == player);
+            if (patron == null)
+            {
+                patron = new RMCPatron { PlayerId = player, TierId = primaryTier.Id };
+                db.DbContext.RMCPatrons.Add(patron);
+            }
+            else
+            {
+                patron.TierId = primaryTier.Id;
+            }
+
+            var desiredTierIds = assignments.ToHashSet();
+            var existingAssignments = await db.DbContext.RMCPatronTierAssignments
+                .Where(a => a.PlayerId == player)
+                .ToListAsync();
+            foreach (var existing in existingAssignments)
+            {
+                if (!desiredTierIds.Remove(existing.TierId))
+                    db.DbContext.RMCPatronTierAssignments.Remove(existing);
+            }
+
+            foreach (var tierId in desiredTierIds)
+            {
+                db.DbContext.RMCPatronTierAssignments.Add(new RMCPatronTierAssignment
+                {
+                    PlayerId = player,
+                    TierId = tierId,
+                    Patron = patron,
+                });
+            }
+
+            await db.DbContext.SaveChangesAsync();
+        }
+        // Reserve edit end: Maecenas System
 
         public async Task SetLobbyMessage(Guid player, string message)
         {
@@ -2003,29 +2113,44 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         }
 
         // Goob start - tier perks from prototypes
-        public async Task<List<(string Message, string User, int TierId)>> GetLobbyMessages()
+        public async Task<List<(string Message, string User, List<int> TierIds)>> GetLobbyMessages()  // Reserve edit: Maecenas System
         {
             await using var db = await GetDb();
             var messages = await db.DbContext.RMCPatronLobbyMessages
                 .Include(p => p.Patron)
                 .ThenInclude(p => p.Player)
+                .Include(p => p.Patron)  // Reserve edit: Maecenas System
+                .ThenInclude(p => p.TierAssignments)  // Reserve edit: Maecenas System
                 .Where(p => !string.IsNullOrWhiteSpace(p.Message))
-                .Select(p => new { p.Message, p.Patron.Player.LastSeenUserName, p.Patron.TierId })
                 .ToListAsync();
 
-            return messages.Select(p => (p.Message, p.LastSeenUserName, p.TierId)).ToList();
+            return messages.Select(p =>  // Reserve edit: Maecenas System
+            {
+                var tierIds = p.Patron.TierAssignments.Select(a => a.TierId).ToList();
+                if (tierIds.Count == 0)
+                    tierIds.Add(p.Patron.TierId);
+
+                return (p.Message, p.Patron.Player.LastSeenUserName, tierIds);
+            }).ToList();
         }
 
-        public async Task<List<(string Name, int TierId)>> GetShoutouts()
+        public async Task<List<(string Name, List<int> TierIds)>> GetShoutouts()
         {
             await using var db = await GetDb();
             var ntNames = await db.DbContext.RMCPatronRoundEndNTShoutouts
                 .Include(p => p.Patron)
+                .ThenInclude(p => p.TierAssignments)  // Reserve edit: Maecenas System
                 .Where(p => !string.IsNullOrWhiteSpace(p.Name))
-                .Select(p => new { p.Name, p.Patron.TierId })
                 .ToListAsync();
 
-            return ntNames.Select(p => (p.Name, p.TierId)).ToList();
+            return ntNames.Select(p =>  // Reserve edit: Maecenas System
+            {
+                var tierIds = p.Patron.TierAssignments.Select(a => a.TierId).ToList();
+                if (tierIds.Count == 0)
+                    tierIds.Add(p.Patron.TierId);
+
+                return (p.Name, tierIds);
+            }).ToList();
         }
         // Goob end
 

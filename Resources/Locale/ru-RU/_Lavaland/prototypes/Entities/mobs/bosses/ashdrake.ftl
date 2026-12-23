@@ -1,2 +1,3 @@
-ent-LavalandBossAshDrake = пепельный дрейк
+ent-MobMegafaunaAshDrake = пепельный дрейк
     .desc = Страж Некрополя.
+    .suffix = Лаваленд, Мегафауна, Злой, AI, НЕ МАППИТЬ, НЕЗАВЕРШЕНО

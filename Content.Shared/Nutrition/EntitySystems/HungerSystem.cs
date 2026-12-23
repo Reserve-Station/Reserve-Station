@@ -60,7 +60,7 @@ public sealed class HungerSystem : EntitySystem
         SetHunger(uid, amount, component);
     }
 
-    private void OnShutdown(EntityUid uid, HungerComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, HungerComponent component, ref ComponentShutdown args)
     {
         _alerts.ClearAlertCategory(uid, component.HungerAlertCategory);
         _movementSpeedModifier.RefreshMovementSpeedModifiers(uid); // Goob
@@ -200,6 +200,10 @@ public sealed class HungerSystem : EntitySystem
     private void DoContinuousHungerEffects(EntityUid uid, HungerComponent? component = null)
     {
         if (!Resolve(uid, ref component))
+            return;
+
+        // Reserve edit: Scav experiment - the client may not have the body parts of other mobs
+        if (_net.IsClient)
             return;
 
         if (component.CurrentThreshold <= HungerThreshold.Starving &&

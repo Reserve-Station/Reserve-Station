@@ -11,7 +11,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: NT-Arrivals 01
+      name: NT-Прибытие 01  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -2.203125,-0.5625
       parent: invalid

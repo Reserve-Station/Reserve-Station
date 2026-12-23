@@ -108,7 +108,7 @@
   - type: StarGazer
   - type: WarpPoint
     follow: true
-    location: star gazer
+    location: Звездочёт  # Reserve edit: Ghost warp menu
   - type: NightVision
     color: white
     activateSound: null

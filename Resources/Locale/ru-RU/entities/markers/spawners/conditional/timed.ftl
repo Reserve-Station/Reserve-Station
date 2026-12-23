@@ -1,8 +1,11 @@
-ent-AITimedSpawner = периодический спавнер ИИ
+ent-AITimedSpawner = спавнер - случайный ИИ-моб
     .desc = { ent-MarkerBase.desc }
+    .suffix = Периодический, Космопират, Гражданский
 ent-XenoAITimedSpawner = периодический спавнер ксено ИИ
     .desc = { ent-MarkerBase.desc }
-ent-MouseTimedSpawner = периодический спавнер мышь
+ent-MouseTimedSpawner = спавнер - { ent-MobMouse }
     .desc = { ent-MarkerBase.desc }
-ent-CockroachTimedSpawner = периодический спавнер таракан
+    .suffix = Периодический
+ent-CockroachTimedSpawner = спавнер - { ent-MobCockroach }
     .desc = { ent-MouseTimedSpawner.desc }
+    .suffix = Периодический

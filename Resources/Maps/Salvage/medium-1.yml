@@ -19,6 +19,7 @@ entities:
   - uid: 85
     components:
     - type: MetaData
+      name: Обломок станции  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

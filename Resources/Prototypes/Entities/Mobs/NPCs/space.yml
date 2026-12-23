@@ -216,6 +216,12 @@
   parent: MobSpaceBasic
   description: It's so glowing, it looks dangerous.
   components:
+  # Reserve edit start: Arachnageddon - spiders don't fight each other
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+    - Xeno
+  # Reserve edit end: Arachnageddon
   - type: VentCrawler # goobstation - Ventcrawl
   - type: Body # Shitmed Change
     prototype: SpaceSpider

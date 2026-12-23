@@ -65,6 +65,14 @@ public partial class GuideEntry
     /// </summary>
     [DataField] public int Priority = 0;
 
+    // Reserve edit start: Guidebook - hidden entries
+    /// <summary>
+    ///     If true, this guide is not shown in the tree / table of contents,
+    ///     but can still be opened through a textlink from another guide.
+    /// </summary>
+    [DataField] public bool Hidden;
+    // Reserve edit end: Guidebook - hidden entries
+
     // Reserve localized guidebook begin
 
     /// <summary>

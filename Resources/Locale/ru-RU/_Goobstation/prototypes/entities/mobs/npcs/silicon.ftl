@@ -1,5 +1,6 @@
 ent-MobNanites = рой нанитов
     .desc = Рой агрессивных нанитов.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-MobGunbotBase = пушкобот
     .desc = Робот охраны, но что-то в нём кажется странным.
 ent-GunBot = { ent-MobGunbotBase }

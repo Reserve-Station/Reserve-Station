@@ -8,6 +8,10 @@
   save: false
   abstract: true
   components:
+  # Reserve edit start: Blood Cult - Twisted Construction
+  - type: TwistedConstructionTarget
+    replacementProto: ConstructShell
+  # Reserve edit end: Blood Cult
   - type: VoiceChatEffect # Goobstation - Voice chat
     effect: Robot
   - type: Reactive
@@ -318,8 +322,8 @@
     penetrateDamage: 75 # It's harder to kill iron golem
     damagePenalty: 0.25
   - type: MiningPoints # goobstation borgs can claim mining points
-  # - type: SpeechSynthesis # Corvax-Frontier-Barks # Commented - Reserve
-  #   voice: Borg
+  - type: SpeechSynthesis # Corvax-Frontier-Barks
+    voice: Borg
 
 - type: entity
   abstract: true
@@ -460,8 +464,8 @@
   - type: ExplosionResistance #Goobstation - Ion Damage
     damageCoefficient: 0.5
   - type: FlashImmunity
-  # - type: SpeechSynthesis # Corvax-Frontier-Barks # Commented - Reserve
-  #   voice: BorgSyndie
+  - type: SpeechSynthesis # Corvax-Frontier-Barks
+    voice: BorgSyndie
 
 - type: entity
   id: BaseBorgChassisDerelict

@@ -27,7 +27,7 @@ ent-FoodSnackLollypopBaseSyndicate = леденец
 ent-FoodSnackLollypop = леденец
     .desc = Обычный леденец. Со вкусом вишни!
 ent-FoodSnackLollypopRainbow = радужный леденец
-    .desc = Радужный леденец. Со вкусом слез единорога.
+    .desc = Радужный леденец. Со вкусом слёз единорога.
 ent-FoodSnackLollypopCarp = леденец-карп
     .desc = Леденец в форме карпа. Осторожно, он кусается!
 ent-FoodSnackLollypopCarpEvil = { ent-FoodSnackLollypopCarp }
@@ -168,6 +168,7 @@ ent-FoodSnackLollypopWrappedMitotrophin = завёрнутый леденец с
     .desc = Леденец, наполненный митотропином. Всё ещё в обёртке.
 ent-FoodSnackLollypopWrappedCognizine = завёрнутый леденец с когнизином
     .desc = Леденец, наполненный когнизином. Всё ещё в обёртке.
+    .suffix = Когнизин
 
 ent-FoodSnackLollypopWrappedMystery = завёрнутый загадочный леденец
     .desc = Загадочный леденец. Идеален для врачебных нужд.

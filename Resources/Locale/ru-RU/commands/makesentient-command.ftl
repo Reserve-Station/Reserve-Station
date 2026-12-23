@@ -1,3 +1,3 @@
-cmd-makesentient-desc = Делает объект разумным (дает игрокам способность управления).
+cmd-makesentient-desc = Делает объект разумным (даёт игрокам способность управления).
 
 cmd-makesentient-help = Использование: makesentient <entityUid>

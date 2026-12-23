@@ -43,6 +43,7 @@
   - MothRecipes
   - PastaRecipes
   - DessertRecipes
+  - DonutRecipes  # Reserve edit: Fix recipe categories
   - SoupRecipes
   - PieRecipes
   - BarsAndCookiesRecipes
@@ -83,6 +84,14 @@
   text: "/ServerInfo/Guidebook/Service/FastfoodRecipes.xml"
   localizedText:
     ru-RU: "/ServerInfo/_Reserve/Guidebook/Service/FastfoodRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: DonutRecipes
+  name: guide-entry-donut-recipes
+  text: "/ServerInfo/Guidebook/Service/DonutRecipes.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Service/DonutRecipes.xml"
   filterEnabled: True
 # Reserve edit end: Fix recipe categories
 

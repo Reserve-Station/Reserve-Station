@@ -42,6 +42,6 @@ ent-CrateRPD = { ent-CrateEngineeringSecure } с РПД
     .desc = Ящик, содержащий одно быстродействующее трубопроводное устройство.
     .suffix = { ent-CrateEngineeringSecure.suffix }
 ent-CrateEngineeringFirefighterBackpackTank = { ent-CrateEngineering } пожаротушения
-    .desc = Содержит ранцевую емкость для воды для тушения пожаров.
+    .desc = Содержит ранцевую ёмкость для воды для тушения пожаров.
 ent-CrateAirGrenade = { ent-CrateEngineering } гранат с воздухом
     .desc = Ящик, содержащий три гранаты с воздухом.

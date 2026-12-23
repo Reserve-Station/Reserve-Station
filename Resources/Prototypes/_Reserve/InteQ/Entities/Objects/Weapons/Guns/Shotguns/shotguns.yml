@@ -1,0 +1,15 @@
+- type: entity
+  parent: [BaseMajorContraband, WeaponShotgunBulldog]
+  id: WeaponShotgunInteQBulldog
+  name: Bulldog
+  description: Magazine-fed shotgun designed for close quarters combat. Uses .12 shotgun shells. It is painted in the InteQ brand color.
+  suffix: Shotgun
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Objects/Weapons/Guns/Shotguns/inteq_bulldog.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Objects/Weapons/Guns/Shotguns/inteq_bulldog.rsi
+  - type: Gun
+    fireRate: 2
+  - type: GunSpreadModifier
+    spread: 1

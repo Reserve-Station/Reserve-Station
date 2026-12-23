@@ -1,0 +1,15 @@
+<Document>
+  # Игровой мир
+  Действия игры разворачиваются вокруг [bold]космических станций[/bold] [color=#004787][bold][textlink="NanoTrasen" link="NanoTrasen"][/bold][/color], занимающихся, в основном, исследованиями, а также другими мелкими заданиями.
+
+  Находятся они в своем большинстве в секторе [color=#F7C430][bold][textlink="Тау Кита" link="TauCeti"][/bold][/color], который является важным центром исследований, торговли и дипломатии в галактике.
+  <Box>
+    <GuideEntityEmbed Entity="BannerNanotrasen" Caption="Логотип NanoTrasen"/>
+  </Box>
+
+  ## Обитатели
+  Экипажи станций состоят из представителей самых разных разумных видов — от людей и унатхов до дион и КПБ. Подробнее о них можно узнать в разделе [textlink="Расы" link="Species"].
+
+  ## Силы сектора
+  Помимо NanoTrasen, в секторе действует множество государств, корпораций и организаций — от [color=#7B0DC1][bold][textlink="Федерации Тау Кита" link="TauCetiFederation"][/bold][/color] до враждебного NanoTrasen [color=#ff0000][bold][textlink="Синдиката" link="Syndicate"][/bold][/color]. Подробнее о них — в разделе [textlink="Корпорации и фракции" link="Factions"].
+</Document>

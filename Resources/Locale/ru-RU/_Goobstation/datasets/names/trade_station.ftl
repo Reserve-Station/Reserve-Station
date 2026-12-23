@@ -1,1 +1,1 @@
-trade-station-names-dataset-1 = Автоматическая Торговая Станция
+trade-station-names-dataset-1 = Торговая Станция

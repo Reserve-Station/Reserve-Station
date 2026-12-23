@@ -60,7 +60,7 @@
       tags:
       - GhostOnlyWarp
     - type: WarpPoint
-      location: powersink
+      location: Поглотитель энергии  # Reserve edit: Ghost warp menu
       blacklist:
         tags:
         - GhostOnlyWarp

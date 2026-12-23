@@ -24,6 +24,14 @@
     - id: Soap
     - id: SoapHomemade
     - id: SoapDeluxe
+    # Reserve edit start: Christmas on Reserve
+    - !type:GroupSelector # Edible soaps
+      children:
+      - id: EdibleSoap
+      - id: EdibleSoapCherry
+      - id: EdibleSoapBrepsi
+      - id: EdibleSoapLaughter
+    # Reserve edit end: Christmas on Reserve
     - !type:GroupSelector # Rare soaps
       weight: 0.02 # 1 in 250
       children:

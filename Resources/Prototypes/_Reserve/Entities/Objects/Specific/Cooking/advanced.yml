@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Advanced Chef Gear
+#
+# Chef clothing: cooking mitts and a bluespace chef's hat with storage.
+# Clothing and lathe recipes.
+
+# region Clothing
+
+- type: entity
+  parent: [ClothingHeadHatChef, BaseCivilianContraband]
+  id: ClothingHeadHatChefBluespace
+  components:
+  - type: Sprite
+    sprite: &chefs_hat_sprite _Reserve/Objects/Specific/Cooking/Advanced/Clothing/Head/Hats/chefhat.rsi
+  - type: Clothing
+    sprite: *chefs_hat_sprite
+  - type: Storage
+    grid:
+    - 0,0,1,2
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 50
+      BSCrystal: 5
+
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesMitts
+  components:
+  - type: Sprite
+    sprite: &mitts_sprite _Reserve/Objects/Specific/Cooking/Advanced/Clothing/Hands/Gloves/mitts.rsi
+  - type: Clothing
+    sprite: *mitts_sprite
+  - type: Fiber
+    fiberMaterial: fibers-durathread
+    fiberColor: fibers-black
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.5
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Caustic: 3
+        Heat: 10
+  - type: Armor
+    modifiers:
+      coefficients:
+        Heat: 0.6
+  - type: FingerprintMask
+
+# endregion Clothing
+
+# region Recipes
+
+- type: latheRecipe
+  id: ClothingHeadHatChefBluespace
+  result: ClothingHeadHatChefBluespace
+  completetime: 3
+  materials:
+    Cloth: 200
+    BSCrystal: 20
+
+- type: latheRecipe
+  id: ClothingHandsGlovesMitts
+  result: ClothingHandsGlovesMitts
+  completetime: 2
+  materials:
+    Cloth: 250
+
+# endregion Recipes

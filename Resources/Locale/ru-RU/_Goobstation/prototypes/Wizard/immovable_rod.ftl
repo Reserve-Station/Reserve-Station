@@ -1,8 +1,12 @@
 ent-ImmovableRodWizardII = { ent-ImmovableRodWizard }
     .desc = { ent-ImmovableRodWizard.desc }
+    .suffix = { ent-ImmovableRodWizard.suffix }
 ent-ImmovableRodWizardIII = { ent-ImmovableRodWizard }
     .desc = { ent-ImmovableRodWizard.desc }
+    .suffix = { ent-ImmovableRodWizard.suffix }
 ent-ImmovableRodWizardIV = { ent-ImmovableRodWizard }
     .desc = { ent-ImmovableRodWizard.desc }
+    .suffix = { ent-ImmovableRodWizard.suffix }
 ent-ImmovableRodWizardV = { ent-ImmovableRodWizard }
     .desc = { ent-ImmovableRodWizard.desc }
+    .suffix = { ent-ImmovableRodWizard.suffix }

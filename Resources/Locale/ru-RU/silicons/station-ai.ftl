@@ -53,3 +53,5 @@ station-ai-core-losing-power = Ваше ядро ИИ питается от ре
 station-ai-core-critical-power = Ваше ядро ИИ имеет критически низкий уровень энергии. Возобновите внешнее питание, иначе может произойти серьёзное повреждение данных!
 
 ai-device-no-access = У вас нет доступа к этому устройству
+station-ai-ghost-role-name = ИИ станции
+station-ai-ghost-role-description = Служите экипажу станции как его неусыпный ИИ.

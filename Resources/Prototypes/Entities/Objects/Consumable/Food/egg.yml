@@ -67,6 +67,7 @@
   # all below are for egg cooking/exploding
   - type: AtmosExposed
   - type: Temperature
+    specificHeat: 5 # Reserve edit: Overcooking
   - type: TemperatureDamage
   - type: InternalTemperature
     # ~1mm shell and ~1cm of albumen

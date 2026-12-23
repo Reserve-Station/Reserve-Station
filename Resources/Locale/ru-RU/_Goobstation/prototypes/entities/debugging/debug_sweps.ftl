@@ -1,9 +1,12 @@
 ent-MeleeDebugGibHoly100 = палочка святого урона 100дмг
     .desc = Узрите силу БОЖЬЮ!!
     .suffix = DEBUG
-ent-MeleeDebugGibHoly200 = палочка святого урона 100дмг
+ent-MeleeDebugGibHoly200 = палочка святого урона 200дмг
     .desc = Узрите силу БОЖЬЮ!!
     .suffix = DEBUG
-ent-MeleeDebugGibHoly200000 = святая ударная палочка
+ent-MeleeDebugGibHoly200000 = палочка святого мега-урона
     .desc = ПРОЧЬ, ГРЕШНИК
+    .suffix = DEBUG
+ent-WeaponContinuousBeamDebug = лазер-бабах
+    .desc = УБИТЬ УБИТЬ УБИТЬ
     .suffix = DEBUG

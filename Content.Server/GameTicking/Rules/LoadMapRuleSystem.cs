@@ -21,6 +21,7 @@ public sealed class LoadMapRuleSystem : StationEventSystem<LoadMapRuleComponent>
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly GridPreloaderSystem _gridPreloader = default!;
+    [Dependency] private readonly MetaDataSystem _metaData = default!; // Reserve edit: Ghost warp menu
 
     protected override void Added(EntityUid uid, LoadMapRuleComponent comp, GameRuleComponent rule, GameRuleAddedEvent args)
     {
@@ -76,6 +77,7 @@ public sealed class LoadMapRuleSystem : StationEventSystem<LoadMapRuleComponent>
             }
 
             grids = new List<EntityUid> {grid.Value.Owner};
+            _metaData.SetEntityName(_map.GetMap(mapId), Loc.GetString("reserve-map-name-rule", ("name", Name(grid.Value)))); // Reserve edit: Ghost warp menu
         }
         else if (comp.PreloadedGrid is {} preloaded)
         {
@@ -90,6 +92,7 @@ public sealed class LoadMapRuleSystem : StationEventSystem<LoadMapRuleComponent>
             var mapUid = _map.CreateMap(out mapId, runMapInit: false);
             _transform.SetParent(loadedShuttle.Value, mapUid);
             grids = new List<EntityUid>() { loadedShuttle.Value };
+            _metaData.SetEntityName(mapUid, Loc.GetString("reserve-map-name-rule", ("name", Name(loadedShuttle.Value)))); // Reserve edit: Ghost warp menu
             _map.InitializeMap(mapUid);
         }
         else

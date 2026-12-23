@@ -16,6 +16,7 @@
     CheapLighter: 4
     Lighter: 2
     FlippoLighter: 2
+    PackPaperRolling: 3  # Reserve edit
   contrabandInventory:
     GroundTobacco: 3
     CigarGold: 2
@@ -23,3 +24,4 @@
   emaggedInventory:
     CigPackSyndicate: 1 #Goob station
     CybersunFlippo: 1 # Goob
+    DonkcoLighter: 1  # Reserve edit

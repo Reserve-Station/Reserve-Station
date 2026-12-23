@@ -8,5 +8,5 @@ ent-PlantAnalyzerEmpty = { ent-PlantAnalyzer }
 ent-PlantAnalyzerDebug = { ent-BasePlantAnalyzer }
     .suffix = DEBUG
     .desc = { ent-BasePlantAnalyzer.desc }
-ent-PlantAnalyzerReportPaper = отчет анализатора растений
+ent-PlantAnalyzerReportPaper = отчёт анализатора растений
     .desc = Распечатка с анализатора растений.

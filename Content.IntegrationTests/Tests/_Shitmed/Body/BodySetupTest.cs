@@ -21,7 +21,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.GameObjects;
@@ -41,6 +41,7 @@ public sealed class BodySetupTest
     private readonly HashSet<string> _ignoredPrototypes = new()
     {
         "Skeleton",
+        "Terminator", // Reserve edit: Exterminator
         "Cyborg" // Since cyborgs are now a species just for appearance comps, we have to add em here.
     };
 
@@ -52,6 +53,7 @@ public sealed class BodySetupTest
         "Cyborg",
         "IPC",
         "Skeleton",
+        "Terminator", // Reserve edit: Exterminator
     };
 
     private readonly ProtoId<DamageTypePrototype> _dieTestDamageType = "Blunt";

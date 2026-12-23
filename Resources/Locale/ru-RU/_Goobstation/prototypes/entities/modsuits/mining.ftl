@@ -1,0 +1,10 @@
+ent-ClothingModsuitMining = контроллер MOD «Шахтёр»
+    .desc = Шахтёрский скафандр Nanotrasen для работы на месте добычи. Наращивает броню из пепла и умеет сворачиваться в сферу.
+ent-ClothingModsuitHelmetMining = шлем MOD «Шахтёр»
+    .desc = Шлем шахтёрского скафандра MOD. Визор расширен до системы из семи камер, словно глаза у паука.
+ent-ClothingModsuitChestplateMining = нагрудная пластина MOD «Шахтёр»
+    .desc = Нагрудная пластина шахтёрского скафандра MOD. Керамическое покрытие отлично защищает от взрывов, едких веществ и жара.
+ent-ClothingModsuitGauntletsMining = перчатки MOD «Шахтёр»
+    .desc = Перчатки шахтёрского скафандра MOD.
+ent-ClothingModsuitBootsMining = ботинки MOD «Шахтёр»
+    .desc = Ботинки шахтёрского скафандра MOD.

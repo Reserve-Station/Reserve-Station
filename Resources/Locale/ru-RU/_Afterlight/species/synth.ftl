@@ -4,3 +4,4 @@ synth-battery-emp = Внимание! Обнаружен электромагн�
 
 surgery-popup-procedure-SurgeryRemoveSynthPowerCell-step-SurgeryStepRemoveOrgan = {$user} удаляет энергетическую ячейку из {$part} у {$target}!
 surgery-popup-procedure-SurgeryInsertSynthPowerCell-step-SurgeryStepInsertOrgan = {$user} вставляет энергетическую ячейку в {$part} у {$target}!
+synth-injection-denied = У синтетической обшивки нет порта для инъекций!

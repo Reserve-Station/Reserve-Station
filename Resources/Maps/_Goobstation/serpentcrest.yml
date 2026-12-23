@@ -7773,7 +7773,7 @@ entities:
   - uid: 26470
     components:
     - type: MetaData
-      name: ruined pirate ship
+      name: Разрушенный пиратский корабль  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 25.398134,85.5353
       parent: 1
@@ -7830,7 +7830,7 @@ entities:
   - uid: 27950
     components:
     - type: MetaData
-      name: Warship stern
+      name: Корма военного корабля  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -96.9118,90.40223
       parent: 1
@@ -7887,7 +7887,7 @@ entities:
   - uid: 27997
     components:
     - type: MetaData
-      name: Warship bow
+      name: Нос военного корабля  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -104.84082,89.824104
       parent: 1
@@ -77471,18 +77471,18 @@ entities:
       pos: 10.5,50.5
       parent: 2
     - type: NavMapBeacon
-      text: Showroom
+      text: Выставочный зал  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Showroom
+      location: Выставочный зал  # Reserve edit: Ghost warp menu
   - uid: 26952
     components:
     - type: Transform
       pos: -5.5,51.5
       parent: 2
     - type: NavMapBeacon
-      text: Command meeting
+      text: Зал совещаний  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Command meeting
+      location: Зал совещаний  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCourtroom
   entities:
   - uid: 8030
@@ -77629,9 +77629,9 @@ entities:
       pos: -15.5,-56.5
       parent: 2
     - type: NavMapBeacon
-      text: Virology
+      text: Вирусология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Virology
+      location: Вирусология  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMorgue
   entities:
   - uid: 21920
@@ -133199,7 +133199,8 @@ entities:
       pos: -65.5,38.5
       parent: 2
     - type: PTL
-      active: True
+      inputEnabled: True
+      outputEnabled: True
 - proto: MagazineBoxPistolPractice
   entities:
   - uid: 4820

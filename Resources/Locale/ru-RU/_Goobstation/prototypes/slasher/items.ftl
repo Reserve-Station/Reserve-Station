@@ -152,7 +152,7 @@ ent-SlasherMeatSpikeClown = зловещая банановая башня
 
 # Clown Kit – Ascended variants
 
-ent-ClothingShoesSlasherClownAscended = клоунские туфли с блестками
+ent-ClothingShoesSlasherClownAscended = клоунские туфли с блёстками
     .desc = Сделаны из очищенного бананиума. Вы достигли чего-то поистине беспрецедентного.
     .suffix = Мясник
 
@@ -171,9 +171,21 @@ ent-ClothingMaskSlasherHockey = хоккейная маска
     .suffix = Мясник
 
 ent-ClothingUniformSlasherHockey = изношенный комбинезон
-    .desc = Потертый, грязный комбинезон. Пахнет лесом после дождя. И кровью.
+    .desc = Потёртый, грязный комбинезон. Пахнет лесом после дождя. И кровью.
     .suffix = Мясник
 
 ent-ClothingOuterSlasherHockey = плащ хоккейного мясника
-    .desc = Тяжелый, изношенный плащ. Что-то тёмное пачкает воротник, а швы выглядят грубо, как будто их делали в темноте.
+    .desc = Тяжёлый, изношенный плащ. Что-то тёмное пачкает воротник, а швы выглядят грубо, как будто их делали в темноте.
     .suffix = Мясник
+
+ent-SlasherKitchenKnife = { ent-KitchenKnife }
+    .desc = Универсальный поварской нож, нашедший гораздо более жестокое применение.
+    .suffix = Мясник, Бугимен
+
+ent-ClothingHeadHatSlasherMaskBoogeyman = маска бугимена
+    .desc = Эту маску без особых признаков носит существо из-под кровати. Оно наблюдает, и оно ждёт.
+    .suffix = Мясник, Бугимен
+
+ent-ClothingUniformSlasherBoogeyman = потрёпанный костюм
+    .desc = Тёмный, рваный наряд, который словно впитывает окружающий его свет.
+    .suffix = Мясник, Бугимен

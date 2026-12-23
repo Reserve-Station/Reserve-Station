@@ -16,7 +16,7 @@ ent-OrganVoxKidneys = { ent-OrganHumanKidneys }
 
 ent-OrganVoxTongueA = язык
     .desc = Мясная мышца, в основном используемая для крика.
-    .suffix = Вокс
+    .suffix = Вокс, A
 ent-OrganVoxTongueB = язык
     .desc = Мясная мышца, в основном используемая для крика.
-    .suffix = Вокс
+    .suffix = Вокс, B

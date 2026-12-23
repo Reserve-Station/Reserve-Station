@@ -2,7 +2,7 @@
 
 using System.Linq;
 using Content.Goobstation.Common.Medical;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Goobstation.Shared.Atmos.Events;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Managers;
@@ -45,6 +45,9 @@ public sealed partial class MoodSystem : EntitySystem
     [Dependency] private SharedJetpackSystem _jetpack = default!;
     [Dependency] private SharedRoleSystem _roleSystem = default!;
 
+    private const float SanityUpdateInterval = 1f;
+    private float _sanityUpdateTimer;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -78,13 +81,20 @@ public sealed partial class MoodSystem : EntitySystem
         if (!_config.GetCVar(CCVars.MoodEnabled))
             return;
 
+        _sanityUpdateTimer += frameTime;
+        if (_sanityUpdateTimer < SanityUpdateInterval)
+            return;
+
+        var elapsed = _sanityUpdateTimer;
+        _sanityUpdateTimer = 0f;
+
         var query = EntityQueryEnumerator<MoodComponent, MobStateComponent>();
         while (query.MoveNext(out var uid, out var mood, out var mobState))
         {
             if (mobState.CurrentState == MobState.Dead)
                 continue;
 
-            ProcessSanity(uid, mood, frameTime);
+            ProcessSanity(uid, mood, elapsed);
         }
     }
 

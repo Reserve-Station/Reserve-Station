@@ -1,0 +1,182 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region Botanist
+
+- type: entity
+  parent: HydroponicsToolMiniHoe
+  id: HydroponicsToolMiniHoeSecretWeapon
+  components:
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 10
+        Piercing: 6
+  - type: LandAtCursor
+  - type: Sharp
+
+- type: entity
+  parent: [Bucket, ClothingHeadHelmetArmoredBase]
+  id: BucketHelmetSecretWeapon
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 200
+  - type: MeleeWeapon
+    soundNoDamage:
+      path: "/Audio/Effects/Fluids/splat.ogg"
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 10
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+      Plastic: 25
+
+# endregion
+
+# region Chef
+
+- type: entity
+  parent: ClothingHandsGlovesMitts
+  id: ClothingHandsGlovesMittsSecretWeapon
+  components:
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      collection: Punch
+    animation: WeaponArcFist
+    mustBeEquippedToUse: true
+    canWideSwing: false
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+      Steel: 50
+
+# endregion
+
+# region Chemist
+
+- type: entity
+  parent: ClothingHandsGlovesMittsChemist
+  id: ClothingHandsGlovesMittsChemistSecretWeapon
+  components:
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Blunt: 10
+        Caustic: 6
+    soundHit:
+      collection: Punch
+    animation: WeaponArcFist
+    mustBeEquippedToUse: true
+    canWideSwing: false
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+      Steel: 50
+
+# endregion
+
+# region Medical
+
+- type: entity
+  parent: MedicalPatchPrefilledBase
+  id: MedicalPatchPrefilledOmnizineSecretWeapon
+  components:
+  - type: Label
+    currentLabel: patch-label-omnizine
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Amatoxin
+          Quantity: 20
+        - ReagentId: Lexorin
+          Quantity: 10
+
+# endregion
+
+# region Janitor
+
+- type: entity
+  parent: ClothingShoesGaloshes
+  id: ClothingShoesGaloshesSecretWeapon
+  components:
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      item:
+        name: clothing-boots-sidearm
+        priority: 4
+        whitelist:
+          tags:
+          - Knife
+  - type: ContainerFill
+    containers:
+      item:
+      - CombatKnife
+
+# endregion
+
+# region Bartender
+
+- type: entity
+  parent: DrinkPoisonBoomCan
+  id: DrinkPoisonBoomCanSecretWeapon
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Amatoxin
+          Quantity: 15
+        - ReagentId: JuiceBerryPoison
+          Quantity: 10
+        - ReagentId: Sugar
+          Quantity: 5
+      grindable:
+        reagents:
+        - ReagentId: Aluminium
+          Quantity: 4
+        - ReagentId: Iron
+          Quantity: 1
+
+# endregion
+
+# region Any
+
+- type: entity
+  parent: [PresentBase, BaseItem]
+  id: PresentSecretWeapon
+  components:
+  - type: TriggerOnUse
+  - type: ExplodeOnTrigger
+  - type: ExplosionEffect
+  - type: Explosive
+    explosionType: Transparent
+    maxIntensity: 10
+    intensitySlope: 3
+    totalIntensity: 120
+    canCreateVacuum: false
+
+# endregion

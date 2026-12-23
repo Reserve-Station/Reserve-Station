@@ -6,7 +6,7 @@ using Content.Shared.Chemistry.Events;
 using Content.Shared.Chemistry.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Forensics.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -197,9 +197,9 @@ public sealed partial class InjectorSystem : EntitySystem
     private bool TryMobsDoAfter(Entity<InjectorComponent> injector, EntityUid user, EntityUid target)
     {
         //Checks if target has blockInjection comp - fuck Chitinid, no more hypos for them - also Goob start
-        if (HasComp<BlockInjectionComponent>(target))
+        if (TryComp<BlockInjectionComponent>(target, out var block))
         {
-            _popup.PopupClient(Loc.GetString("injector-component-deny-user"), user, user);
+            _popup.PopupClient(Loc.GetString(block.DenyMessage), user, user);
             return false;
         }
         //Goob end
@@ -563,7 +563,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution) || solution.AvailableVolume == 0)
         {
-            _popup.PopupClient("injector-component-cannot-toggle-draw-message", user, user);
+            _popup.PopupClient(Loc.GetString("injector-component-cannot-toggle-draw-message"), user, user); // Reserve edit: Localization
             return false;
         }
 

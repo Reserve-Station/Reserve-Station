@@ -1,0 +1,114 @@
+<Document>
+# Фитнес и спорт
+Космос - не повод забрасывать спорт! На станции есть всё необходимое для тренировок, соревнований и просто активного отдыха. Главный по этой части - [color=#9fed58]боксёр[/color], но спортом может заняться любой член экипажа.
+
+[color=#a4885c]Обратите внимание:[/color] тренировки на станции - это прежде всего отыгрыш. Тренажёры не дают силы или выносливости, но хорошая компания и победа в турнире отлично поднимают настроение.
+
+# Боксёр
+Боксёр - спортсмен станции. Вы проводите поединки, тренируете желающих, устраиваете турниры и следите, чтобы на ринге всё было честно. С начала смены у вас есть [color=#ffd700]чемпионский пояс[/color] - защищайте свой титул! Боксёр подчиняется Главе Персонала.
+
+## Бокс
+Боксёрские перчатки почти не наносят обычного урона, зато сильно бьют по [color=#a4885c]выносливости[/color]: пропустив серию ударов, соперник падает без сил, но остаётся цел. Это идеальный способ выяснить отношения без визита в медотсек.
+<Box>
+<GuideEntityEmbed Entity="ClothingHandsGlovesBoxingRed"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesBoxingBlue"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingHandsGlovesBoxingGreen"/>
+<GuideEntityEmbed Entity="ClothingHandsGlovesBoxingYellow"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingBeltChampion"/>
+<GuideEntityEmbed Entity="BoxingBell"/>
+<GuideEntityEmbed Entity="CrateFunBoxing"/>
+</Box>
+
+Если на станции есть ринг или спортзал, их особую плитку можно снять ломом и переложить туда, где она нужнее. Позвоните в гонг перед началом раунда - так зрители поймут, что бой начался.
+<Box>
+<GuideEntityEmbed Entity="FloorTileItemBoxing"/>
+<GuideEntityEmbed Entity="FloorTileItemGym"/>
+</Box>
+
+Правила хорошего тона: дерутся только добровольцы, в перчатках и на ринге. Бой до первого падения, лежачего не бьют. Если хотите научиться настоящим боевым искусствам, загляните в раздел [textlink="Боевые искусства" link="MartialArts"].
+
+## Спортзал
+Тренажёры и боксёрские груши - отличное место для тренировки и общения. Груши бывают с разными «лицами» - выберите себе противника по вкусу.
+<Box>
+<GuideEntityEmbed Entity="FitnessWeightsBench1"/>
+<GuideEntityEmbed Entity="FitnessWeightLifter"/>
+<GuideEntityEmbed Entity="FitnessPunchingBag"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="FitnessPunchingBagBopClown"/>
+<GuideEntityEmbed Entity="FitnessPunchingBagCaptain"/>
+<GuideEntityEmbed Entity="FitnessPunchingBagSyndicate"/>
+<GuideEntityEmbed Entity="FitnessPunchingBagWizard"/>
+</Box>
+
+## Спортивное питание
+В торгомате [color=#9fed58]ПотоМАКС[/color] продаются протеиновые батончики, пакетики протеина, мини-пакеты молока и фитнес-шейкеры. Пакетик содержит 10 единиц протеина - разведите его 20 единицами воды или молока прямо в шейкере.
+<Box>
+<GuideEntityEmbed Entity="VendingMachineFitness"/>
+<GuideEntityEmbed Entity="FoodSnackProteinbar"/>
+<GuideEntityEmbed Entity="FoodCondimentPacketProtein"/>
+<GuideEntityEmbed Entity="DrinkMilkCartonMiniChocolate"/>
+</Box>
+<GuideReagentEmbed Reagent="Protein"/>
+
+Фитнес-шейкеры бывают разных цветов. Самые редкие можно найти в техтоннелях.
+<Box>
+<GuideEntityEmbed Entity="DrinkFitnessShakerBlack"/>
+<GuideEntityEmbed Entity="DrinkFitnessShakerRed"/>
+<GuideEntityEmbed Entity="DrinkFitnessShakerBlue"/>
+<GuideEntityEmbed Entity="DrinkFitnessShakerPink"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkFitnessShakerGold"/>
+<GuideEntityEmbed Entity="DrinkFitnessShakerNT"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="DrinkFitnessShakerSyndicate"/>
+<GuideEntityEmbed Entity="DrinkFitnessShakerLarge"/>
+</Box>
+
+# Спортивные игры
+## Мячи
+Мячи можно бросать, ловить и передавать - этого достаточно, чтобы устроить баскетбол, футбол или вышибалы. Договоритесь о правилах заранее!
+<Box>
+<GuideEntityEmbed Entity="Basketball"/>
+<GuideEntityEmbed Entity="Football"/>
+<GuideEntityEmbed Entity="BeachBall"/>
+<GuideEntityEmbed Entity="DiscoBeachBall"/>
+</Box>
+
+## Теннис
+Ударьте ракеткой по теннисному мячу - и он улетит в сторону удара. Найдите соперника, разметьте корт - и вперёд. Набор для тенниса удобно носить в специальной спортивной сумке.
+<Box>
+<GuideEntityEmbed Entity="BaseTennisRacket"/>
+<GuideEntityEmbed Entity="NTTennisRacket"/>
+<GuideEntityEmbed Entity="TennisBall"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ClothingBackpackDuffelTennisGame"/>
+</Box>
+
+## Бейсбол
+Бейсбольной битой можно отбивать мячи... но служба безопасности будет смотреть на вас косо, если вы начнёте отбивать что-то ещё.
+<Box>
+<GuideEntityEmbed Entity="BaseBallBat"/>
+</Box>
+
+## Дартс
+Повесьте мишень и бросайте в неё дротики - при попадании мишень показывает набранные очки. Отличная игра для бара!
+<Box>
+<GuideEntityEmbed Entity="TargetDarts"/>
+<GuideEntityEmbed Entity="BoxDarts"/>
+<GuideEntityEmbed Entity="Dart"/>
+<GuideEntityEmbed Entity="DartBlue"/>
+</Box>
+
+# Турниры и мероприятия
+Через [color=#9fed58]консоль сервисных событий[/color] можно официально объявить [bold]турнир[/bold] или [bold]занятие йогой[/bold] для всей станции. Боксёрский турнир, чемпионат по дартсу или футбольный матч между отделами - отличный способ сплотить экипаж. Позовите радиоведущего вести трансляцию, а бармена - угощать зрителей.
+
+[textlink="Игры и досуг" link="Games"] · [textlink="Боевые искусства" link="MartialArts"]
+</Document>

@@ -22,6 +22,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random; // Goob
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility; // Reserve edit: cmdlink protection
 
 namespace Content.Client.Popups
 {
@@ -141,7 +142,7 @@ namespace Content.Client.Popups
                     ? "#C62828"
                     : "#AEABC4";
 
-                var wrappedMessage = $"[font size={fontsize}][color={fontcolor}]{message}[/color][/font]";
+                var wrappedMessage = $"[font size={fontsize}][color={fontcolor}]{FormattedMessage.EscapeText(message)}[/color][/font]"; // Reserve edit: cmdlink protection
                 var chatMsg = new ChatMessage(ChatChannel.Emotes, message, wrappedMessage, GetNetEntity(EntityUid.Invalid), null);
                 _uiManager.GetUIController<ChatUIController>().ProcessChatMessage(chatMsg);
             }

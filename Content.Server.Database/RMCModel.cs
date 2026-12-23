@@ -63,7 +63,41 @@ public sealed class RMCPatronTier
     public int Priority { get; set; }
 
     public List<RMCPatron> Patrons { get; set; } = default!;
+    public List<RMCPatronTierAssignment> Assignments { get; set; } = [];  // Reserve edit: Maecenas System
 }
+
+// Reserve edit start: Maecenas System
+[Table("rmc_patron_tier_assignments")]
+public sealed class RMCPatronTierAssignment
+{
+    public Guid PlayerId { get; set; }
+
+    public RMCPatron Patron { get; set; } = default!;
+
+    public int TierId { get; set; }
+
+    public RMCPatronTier Tier { get; set; } = default!;
+}
+
+/// <summary>
+/// Personal ghost and OOC icon choices, saved for every player, patron or not.
+/// </summary>
+[Table("maecenas_personal")]
+public sealed class MaecenasPersonalSettings
+{
+    [Key]
+    public Guid PlayerId { get; set; }
+
+    public Player Player { get; set; } = default!;
+
+    public string? Ghost { get; set; }
+
+    /// <summary>
+    /// The selected OOC icon of a player without a patron row; patrons keep theirs in <see cref="RMCPatron.OocIcon"/>.
+    /// </summary>
+    public string? OocIcon { get; set; }
+}
+// Reserve edit end: Maecenas System
 
 [Table("rmc_patrons")]
 [Index(nameof(TierId))]
@@ -77,6 +111,7 @@ public sealed class RMCPatron
     public int TierId { get; set; }
 
     public RMCPatronTier Tier { get; set; } = default!;
+    public List<RMCPatronTierAssignment> TierAssignments { get; set; } = [];  // Reserve edit: Maecenas System
     public int? GhostColor { get; set; } = default!;
     // Goob start - ghost cosmetics: selected cosmetic prototype ids
     public string? GhostParticles { get; set; }

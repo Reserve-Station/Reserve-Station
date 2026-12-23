@@ -66,7 +66,7 @@ guide-entry-sop-searches = Обыски
 
 guide-entry-sop-cargotech = Грузчик
 guide-entry-sop-salvage = Утилизатор
-guide-entry-sop-shaft-miner = Шахтер
+guide-entry-sop-shaft-miner = Шахтёр
 
 # - Командование
 
@@ -99,7 +99,7 @@ guide-entry-virology = Вирусология
 
 guide-entry-sop-roboticist = Робототехник
 guide-entry-sop-robotocist = Робототехник
-guide-entry-sop-scientist = Ученый
+guide-entry-sop-scientist = Учёный
 guide-entry-xenobiology = Ксенобиология
 
 # - Безопасность

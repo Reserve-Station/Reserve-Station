@@ -1,0 +1,55 @@
+- type: decal
+  id: WoodTrimThinCornerNeRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_corner_ne
+
+- type: decal
+  id: WoodTrimThinCornerNwRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_corner_nw
+
+- type: decal
+  id: WoodTrimThinCornerSeRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_corner_se
+
+- type: decal
+  id: WoodTrimThinCornerSwRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_corner_sw
+
+- type: decal
+  id: WoodTrimThinLineERed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_line_e
+
+- type: decal
+  id: WoodTrimThinLineNRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_line_n
+
+- type: decal
+  id: WoodTrimThinLineSRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_line_s
+
+- type: decal
+  id: WoodTrimThinLineWRed
+  tags: ["station", "markings"]
+  sprite:
+    sprite: _Reserve/InteQ/Decals/wood_trim_red.rsi
+    state: thin_line_w

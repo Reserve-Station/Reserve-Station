@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseMagazineBoxInteQ
+  id: MagazineBoxRifle762InteQ
+  name: ammunition box (7.62mm rifle)
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeRifle762
+    whitelist:
+      tags:
+      - CartridgeRifle762
+  - type: Sprite
+    layers:
+      - state: icon
+      - state: 762

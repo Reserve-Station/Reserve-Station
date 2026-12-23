@@ -1,0 +1,23 @@
+- type: entity
+  parent: [ BaseMinorContraband, ClothingOuterCoatHoSTrench ]
+  id: ClothingOuterCoatInteQHonorableBattle
+  name: InteQ honorable battle coat
+  description: InteQ honorable armored coat is made of durable fabric, with gilded patterns.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_honorable_battle_coat.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_honorable_battle_coat.rsi
+  - type: ScannableForPoints # Goob
+    points: 1
+
+- type: entity
+  parent: [ BaseMinorContraband, ClothingOuterCoatAMG ]
+  id: ClothingOuterCoatInteQMedical
+  name: InteQ medical coat
+  description: The version of the medical coat, with elements of a bulletproof vest, but your heart is protected.
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_med_coat.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Coats/inteq_med_coat.rsi

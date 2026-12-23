@@ -531,6 +531,7 @@
   - HeadofSecurityJumpsuit
   - SecurityBackpack
   - SecurityMelee # Goobstation
+  - TrinketsSecurity # Omu Edit
   - SecurityBelt
   - HeadofSecurityOuterClothing
   - HeadofSecurityShoes # Goobstation edit
@@ -554,6 +555,7 @@
   - WardenJumpsuit
   - SecurityBackpack
   - SecurityMelee # Goobstation
+  - TrinketsSecurity # Omu Edit
   - SecurityNeck
   - SecurityBelt
   - WardenOuterClothing
@@ -574,9 +576,11 @@
   id: JobSecurityOfficer
   groups:
   - SecurityHead
+  - SecurityOfficerMask # Reserve edit: Security SWAT
   - SecurityJumpsuit
   - SecurityBackpack
   - SecurityMelee # Goobstation
+  - TrinketsSecurity # Omu Edit
   - SecurityOuterClothing
   - SecurityShoes
   - SecurityGloves #goob
@@ -758,6 +762,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - ZookeeperJobTrinkets  # Reserve edit: Better trinket loadout
   - Animals
   - GroupSpeciesBreathTool
   # Goobstation - EE Plasmeme Change.
@@ -813,6 +818,7 @@
   - Glasses
   - Survival
   - Trinkets
+  - BoxerJobTrinkets  # Reserve edit: Better trinket loadout
   - Animals
   - GroupSpeciesBreathTool
   # Goobstation - EE Plasmeme Change.

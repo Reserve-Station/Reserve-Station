@@ -4,6 +4,10 @@
   name: Urist McPlasma
   abstract: true
   components:
+  - type: Barotrauma # Goob
+    protectionSlots:
+    - head
+    - jumpsuit
   - type: ZombieImmune
   - type: Icon
     sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
@@ -66,6 +70,7 @@
     prototype: Plasmaman
     requiredLegs: 2
     gibSound: /Audio/Effects/bone_rattle.ogg
+  - type: PlasmamanBloodless # Reserve edit: Bloodless plasmaman wounds and surgery
   - type: Bloodstream
     bloodlossThreshold: 0
     bleedReductionAmount: 0
@@ -175,7 +180,16 @@
     thresholds:
       243: 0.8
   # - type: Fart  # Reserve edit - remove farts
-  #   gasToFart: Plasma
+  #   gas: Plasma
+  # Goobstation start.  Passive body glow: tinted with the body color and dimmed by worn clothing.
+  - type: PointLight
+    enabled: true
+    radius: 3
+    energy: 1.5
+  - type: BodyGlow
+    baseRadius: 3
+    baseEnergy: 1.5
+  # Goobstation end
 
 - type: entity
   parent: BaseSpeciesDummy

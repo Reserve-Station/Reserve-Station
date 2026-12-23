@@ -19,3 +19,5 @@ ent-RandomCorporateProgressObjective = { ent-BaseHelpProgressObjective }
 # GOOB SPECIFIC
 ent-CorporatePermaKillRandomTraitorObjective = { ent-BaseKillObjective }
     .desc = Делайте это, как вам нравится, до тех пор, пока цель больше не будет дышать.
+ent-CorporatePermaKillRandomPersonObjective = { ent-BaseKillObjective }
+    .desc = К концу смены цель должна быть мертва. Делайте это как угодно, только убедитесь, что она такой и останется.

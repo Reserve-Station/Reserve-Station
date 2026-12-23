@@ -16,6 +16,7 @@ entities:
   - uid: 72
     components:
     - type: MetaData
+      name: Исследовательский дрон ИИ  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

@@ -22,6 +22,7 @@
     - id: ClosetSkeleton
    # - id: DragonSpawn removed for low pop Too little sec
     - id: KingRatMigration
+    - id: InteQAgentInvasion # Reserve edit: InteQ
     - id: NinjaSpawn
     - id: ParadoxCloneSpawn
     #- id: RevenantSpawn

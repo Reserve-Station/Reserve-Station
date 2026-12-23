@@ -1,11 +1,15 @@
 ent-MobMothroachMustard = горчичная таракамоль
     .desc = Восхитительный результат пересечения мяса с соусом.
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobMothroachLeopard = леопардовая таракамоль
     .desc = Восхитительный результат множественных попыток скрещивания насекомых с хищниками.
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobMothroachCecropia = цекропиевая таракамоль
     .desc = Восхитительный результат множественных попыток скрещивания рода крапивы с тараканами.
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-MobMothroachLunar = лунная таракамоль
     .desc = Кто-то оставил моль под луной.
+    .suffix = { ent-SimpleMobBase.suffix }
 ent-FoodBurgerMustard = таракамольбургер
     .desc = Последняя лампа, которую она видела, была внутри микроволновки.
 ent-FoodBurgerleopard = { ent-FoodBurgerMustard }

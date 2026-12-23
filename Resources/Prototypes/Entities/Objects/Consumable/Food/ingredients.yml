@@ -732,6 +732,8 @@
   - type: SliceableFood
     count: 3
     slice: FoodButterSlice
+  - type: Extractable # Goob
+    grindableSolutionName: food
 
 - type: entity
   parent: FoodBakingBase
@@ -753,6 +755,8 @@
   - type: Tag
     tags:
     - Slice
+  - type: Extractable # Goob
+    grindableSolutionName: food
 
 - type: entity
   name: stick of cannabis butter
@@ -957,6 +961,12 @@
   - type: Tag
     tags:
     - Trash
+  # Reserve edit start: Orchid's Garden - Overcooking
+  - type: Construction
+    graph: FoodBurnt
+    node: burnt
+    deconstructionTarget: null
+  # Reserve edit end: Orchid's Garden - Overcooking
 
 - type: entity
   name: cocoa beans

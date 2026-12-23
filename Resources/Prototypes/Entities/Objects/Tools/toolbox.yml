@@ -190,7 +190,7 @@
   - type: Storage
     maxItemSize: Huge  # Reserve edit: Random maints
     grid:
-    - 0,0,7,3  # Reserve edit: Random maints
+    - 0,0,7,4  # Reserve edit: Random maints - FoolboxTable can roll up to 36 cells
     storageOpenSound: &SoundHorn
       collection: BikeHorn
       params:

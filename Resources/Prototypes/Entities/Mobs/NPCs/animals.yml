@@ -93,6 +93,10 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Critter
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
 
 - type: entity
   name: bee
@@ -179,6 +183,8 @@
       behaviors:
       - !type:GibBehavior
         recursive: false
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Insect
 
 - type: entity
   name: bee
@@ -300,6 +306,8 @@
   - type: NpcFactionMember
     factions:
     - Passive
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Critter
 
 - type: entity
   parent: MobChicken
@@ -478,6 +486,8 @@
     damage:
       types:
         Piercing: 0
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Insect
 
 - type: entity
   name: glockroach
@@ -775,6 +785,8 @@
   - type: NpcFactionMember
     factions:
     - Passive
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Critter
 
 - type: entity
   name: white duck #Quack
@@ -906,6 +918,8 @@
       - !type:GibBehavior
         recursive: false
   - type: ZombieImmune
+  - type: Body  # Reserve edit: Proper small animal organs
+    prototype: Insect
 
 - type: entity
   name: cow
@@ -991,9 +1005,6 @@
     guides:
     - Chef
     - FoodRecipes
-  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
-    growth: 0.05
-    maxGrowth: 1.25
 
 - type: entity
   name: crab
@@ -1008,6 +1019,7 @@
     - map: ["enum.DamageStateVisualLayers.Base", "movement"]
       state: crab
       sprite: Mobs/Animals/crab.rsi
+    scale: 0.8, 0.8  # Reserve edit: Hold more critters
   - type: SpriteMovement
     movementLayers:
       movement:
@@ -1069,6 +1081,10 @@
       task: RuminantCompound
   - type: Body
     prototype: AnimalHemocyanin
+  - type: Item  # Reserve edit: Hold more critters
+    size: Small
+    storedRotation: 135
+    storedOffset: -2, 0
 
 - type: entity
   name: goat
@@ -1590,8 +1606,17 @@
   parent: MobBaseAncestor
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
   - type: NameIdentifier
-    group: Monkey
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMonkey
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: Speech
     speechSounds: GoobMonkey # GoobStation
     speechVerb: Monkey
@@ -1635,8 +1660,17 @@
   description: New church of neo-darwinists actually believe that EVERY animal evolved from a monkey. Tastes like pork, and killing them is both fun and relaxing.
   suffix: syndicate base
   components:
+  # Reserve edit start: Cat, kobold & monkey names
   - type: NameIdentifier
-    group: Monkey
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMonkey
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-primate
   - type: Speech
@@ -1817,6 +1851,17 @@
   parent: MobBaseKobold
   description: Cousins to the sentient race of lizard people, kobolds blend in with their natural habitat and are as nasty as monkeys; ready to pull out your hair and stab you to death.
   components:
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: Clumsy
     gunShootFailDamage:
       types:
@@ -1834,6 +1879,17 @@
   parent: MobBaseKobold
   suffix: syndicate base
   components:
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesKobold
+    nameFormat: random-metadata-name-format-default
+  - type: Grammar
+    attributes:
+      proper: true
+  # Reserve edit end: Cat, kobold & monkey names
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -1868,6 +1924,8 @@
   id: MobGuidebookMonkey
   description: A hopefully helpful monkey whose only purpose in life is for you to click on. Does this count as having a monkey give you a tutorial?
   components:
+    - type: RandomMetadata  # Reserve edit: Cat, kobold & monkey names
+      nameSegments: null
     - type: GuidebookControlsTest
 
 - type: entity
@@ -2114,6 +2172,9 @@
   - type: ActionGrant
     actions:
     - ActionMouseCall
+    - ActionMouseSwarm
+  - type: MouseSwarm
+  - type: LimbGnawer
   - type: MobCallSource
     whitelist:
       tags:
@@ -2199,6 +2260,8 @@
   - type: Item
     size: Tiny
     heldPrefix: 1
+  - type: MouseSwarm # Goobstation
+    state: mouse-1
 
 - type: entity
   parent: MobMouse
@@ -2228,6 +2291,8 @@
   - type: Item
     size: Tiny
     heldPrefix: 2
+  - type: MouseSwarm # Goobstation
+    state: mouse-2
 
 - type: entity
   name: cancer mouse
@@ -2331,6 +2396,9 @@
   - type: Tag
     tags:
     - VimPilot
+  - type: Item  # Reserve edit: Hold more critters
+    size: Small
+    storedOffset: 0, -5
 
 
 - type: entity
@@ -2383,6 +2451,9 @@
       reagents:
       - ReagentId: Blood
         Quantity: 50
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
+    storedOffset: 0, -13
 
 - type: entity
   name: frog
@@ -2458,6 +2529,9 @@
   - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
     growth: 0.05
     maxGrowth: 1.25
+  - type: Item  # Reserve edit: Hold more critters
+    size: Tiny
+    storedOffset: 0, -10
 
 # Would be cool to have some functionality for the parrot to be able to sit on stuff
 - type: entity
@@ -2862,8 +2936,11 @@
     color: "#808080"
     activateSound: null
     deactivateSound: null
-  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
-    maxGrowth: 2
+  - type: CollectiveMind # Reserve
+    defaultChannel: Spidermind
+    respectAccents: true
+    channels:
+    - Spidermind
 
 - type: entity
   parent: MobSpiderBase
@@ -2925,6 +3002,8 @@
     damage:
       types:
         Piercing: 6
+  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
+    maxGrowth: 2
 
 - type: entity
   parent:
@@ -2948,6 +3027,14 @@
       spawned:
         - id: MaterialBananium1
           amount: 1
+    # Reserve edit start
+    # - type: SolutionRegeneration
+    #   solution: melee
+    #   generated:
+    #     reagents:
+    #     - ReagentId: CrapoToxin
+    #       Quantity: 1
+    # Reserve edit end
     - type: DamageStateVisuals
       states:
         Alive:
@@ -2993,6 +3080,8 @@
     - Universal # Should allow them to understand everything and speak it too. Might need to change this.
     understands:
     - Universal
+  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
+    maxGrowth: 2
 
 - type: entity
   name: possum
@@ -3472,6 +3561,7 @@
   - type: Grammar
     attributes:
       gender: epicene
+      proper: true  # Reserve edit: Cat, kobold & monkey names
   - type: MobPrice
     price: 200
   - type: Tag
@@ -3481,6 +3571,14 @@
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
     baseSprintSpeed: 4
+  # Reserve edit start: Cat, kobold & monkey names
+  - type: NameIdentifier
+    group: null
+  - type: RandomMetadata
+    nameSegments:
+    - NamesCat
+    nameFormat: random-metadata-name-format-default
+  # Reserve edit end: Cat, kobold & monkey names
 
 - type: entity
   name: calico cat

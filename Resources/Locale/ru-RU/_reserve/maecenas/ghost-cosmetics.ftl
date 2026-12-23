@@ -1,0 +1,21 @@
+ghost-cosmetic-holy-stars = Святые звёзды
+ghost-cosmetic-night-sky = Ночное небо
+
+maecenas-ghost-soul = Душа
+maecenas-ghost-pylon = Пилон
+maecenas-ghost-volt = Вольт
+maecenas-ghost-spook = Испуг
+maecenas-ghost-revenant = Ревенант
+maecenas-ghost-revenant-dark = Тёмный ревенант
+maecenas-ghost-luminous-entity = Светящаяся сущность
+maecenas-ghost-luminous-object = Светящийся объект
+maecenas-ghost-luminous-person = Светящаяся персона
+maecenas-ghost-scurret = Слизнекот
+maecenas-ghost-brullbar = Бабайка
+maecenas-ghost-lootbug = Жук-сборщик
+maecenas-ghost-ferret = Хорёк
+maecenas-ghost-pumpkin = Тыква
+maecenas-ghost-present = Подарок
+maecenas-ghost-easter-egg-1 = Пасхальное яйцо 1
+maecenas-ghost-easter-egg-2 = Пасхальное яйцо 2
+maecenas-ghost-easter-egg-3 = Пасхальное яйцо 3

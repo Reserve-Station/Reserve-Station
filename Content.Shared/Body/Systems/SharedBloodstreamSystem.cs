@@ -1,6 +1,7 @@
 using Content.Goobstation.Common.Bloodstream;
 using Content.Goobstation.Common.CCVar; // Goobstation
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
+using Content.Shared._Reserve.Medical; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared._Shitmed.Body;
 using Content.Shared._Shitmed.Damage;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness;
@@ -260,7 +261,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         // The incoming state from the server raises a DamageChangedEvent as well.
         // But the changes to the bloodstream have also been dirtied,
         // so we prevent applying them twice.
-        if (_timing.ApplyingState)
+        if (_timing.ApplyingState || HasComp<PlasmamanBloodlessComponent>(ent.Owner)) // Reserve edit: Bloodless plasmaman wounds and surgery
             return;
 
         if (args.DamageDelta is null || !args.DamageIncreased)
@@ -544,6 +545,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     public bool TryBleedOut(Entity<BloodstreamComponent?> ent, FixedPoint2 amount)
     {
         if (!Resolve(ent, ref ent.Comp, logMissing: false)
+            || HasComp<PlasmamanBloodlessComponent>(ent.Owner) // Reserve edit: Bloodless plasmaman wounds and surgery
             || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution)
             || amount <= 0)
         {
@@ -590,7 +592,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
     /// </summary>
     public bool TryModifyBleedAmount(Entity<BloodstreamComponent?> ent, float amount)
     {
-        if (!Resolve(ent, ref ent.Comp, logMissing: false))
+        if (!Resolve(ent, ref ent.Comp, logMissing: false) || HasComp<PlasmamanBloodlessComponent>(ent.Owner)) // Reserve edit: Bloodless plasmaman wounds and surgery
             return false;
 
         // Goobstation start

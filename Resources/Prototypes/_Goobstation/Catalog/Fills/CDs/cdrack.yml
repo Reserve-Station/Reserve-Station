@@ -22,7 +22,7 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:NestedSelector
-        tableId: RandomCDDisk
+        tableId: RandomCDDiskWithMusic
         rolls: !type:RangeNumberSelector
           range: 0, 2
 # Reserve: CD disks fix end

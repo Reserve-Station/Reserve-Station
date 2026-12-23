@@ -14,9 +14,9 @@ wraith-plaguerat-eat-finish = [P] ест [current_target]!
 
 wraith-plaguerat-bite-nothing = Тут нечему кусаться.
 wraith-plaguerat-bite-too-far = Это слишком далеко, чтобы укусить.
-wraith-plaguerat-bite-cant-bite = Вы определенно не сможете прокусить насквозь [P.loc].
+wraith-plaguerat-bite-cant-bite = Вы определённо не сможете прокусить насквозь [P.loc].
 wraith-plaguerat-bite-message = [holder.owner] кусает [MT]!
 
-wraith-plaguerat-spawn-den-new = Вы создаете крысиное логово.
+wraith-plaguerat-spawn-den-new = Вы создаёте крысиное логово.
 wraith-plaguerat-spawn-den-destroyed = У вас было старое крысиное логово, теперь оно разрушено.
-wraith-plaguerat-spawn-den-new-again = Вы создаете новое крысиное логово.
+wraith-plaguerat-spawn-den-new-again = Вы создаёте новое крысиное логово.

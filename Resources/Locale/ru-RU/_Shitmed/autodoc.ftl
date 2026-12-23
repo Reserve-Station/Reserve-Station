@@ -1,10 +1,10 @@
-autodoc-program-step-surgery = проводит операцию на { $part }: { $name }
+autodoc-program-step-surgery = провести операцию на { $part }: { $name }
 autodoc-program-step-grab-item = взять предмет: '{ $name }'
 autodoc-program-step-grab-any = взять любой: { $name }
-autodoc-item-organ = Огран
+autodoc-item-organ = Орган
 autodoc-item-part = Часть тела
-autodoc-program-step-store-item = сохранить предмет
-autodoc-program-step-set-label = установить метку: '{ $label }'
+autodoc-program-step-store-item = убрать предмет
+autodoc-program-step-set-label = нанести метку: '{ $label }'
 autodoc-program-step-wait = ожидать { $length } секунд
 autodoc-program-completed = ПРОГРАММА ЗАВЕРШЕНА
 autodoc-error = ОШИБКА: { $error }
@@ -13,39 +13,36 @@ autodoc-waiting = ОЖИДАНИЕ ПРОГРАММЫ
 autodoc-error-missing-patient = НЕ ОБНАРУЖЕН ПАЦИЕНТ
 autodoc-error-body-part = ЧАСТЬ ТЕЛА НЕ ОБНАРУЖЕНА
 autodoc-error-surgery-impossible = ВЫБРАННАЯ ОПЕРАЦИЯ НЕВОЗМОЖНА
-autodoc-error-item-unavailable = ТОВАР НЕДОСТУПЕН
+autodoc-error-item-unavailable = ПРЕДМЕТ НЕДОСТУПЕН
 autodoc-error-surgery-failed = ОПЕРАЦИЯ НЕ УДАЛАСЬ
-autodoc-error-hand-full = МАНИПУЛЯТОР ДЛЯ ПРЕДМЕТОВ ПОЛНЫЙ
-autodoc-error-storage-full = ПОЛНЫЕ ЛОТКИ
+autodoc-error-hand-full = МАНИПУЛЯТОР ЗАНЯТ
+autodoc-error-storage-full = ЛОТКИ ЗАПОЛНЕНЫ
 autodoc-error-patient-unsedated = ПАЦИЕНТУ ТРЕБУЕТСЯ СЕДАЦИЯ
-# These intentionally have russian alongside them for ostranauts-like aesthetic.
-# If you are a russian fork, these don't need translating :)
-# Если вы являетесь русскоязычным форком, то они не нуждаются в переводе :)
 autodoc-title = АВТОДОК MK.XIV
-autodoc-create-program = НОВОЕ РАСПИСАНИЕ
-autodoc-program-title = ТИТУЛ РАСПИСАНИЯ
-autodoc-program-title-placeholder = Расписание { $number }
-autodoc-abort-program = АБОРТ РАСПИСАНИЯ
-autodoc-view-program-title = ПРОСМОТРИ
-autodoc-safety-enabled = БЕЗОПАСНОСТЬ
-autodoc-safety-disabled = БЕЗОПАСНОСТЬ ВЫКЛЮЧЕНИЕ
-autodoc-remove-program = УДАЛИТЕ
-autodoc-add-step = ДОБАВЬ ШАГ
-autodoc-remove-step = УДАЛИ ШАГ
-autodoc-start-program = НАЧНИ РАСПИСАНИЕ
-autodoc-add-step-surgery = РАЗЫГРАЙ ОПЕРАЦИЮ
-autodoc-add-step-grab-item = ВОЗЬМИ ОБЪЕКТ
+autodoc-create-program = НОВАЯ ПРОГРАММА
+autodoc-program-title = НАЗВАНИЕ ПРОГРАММЫ
+autodoc-program-title-placeholder = Программа { $number }
+autodoc-abort-program = ПРЕРВАТЬ ПРОГРАММУ
+autodoc-view-program-title = ПРОСМОТР ПРОГРАММЫ
+autodoc-safety-enabled = БЕЗОПАСНОСТЬ ВКЛ
+autodoc-safety-disabled = БЕЗОПАСНОСТЬ ВЫКЛ
+autodoc-remove-program = УДАЛИТЬ ПРОГРАММУ
+autodoc-add-step = ДОБАВИТЬ ШАГ
+autodoc-remove-step = УДАЛИТЬ ШАГ
+autodoc-start-program = ЗАПУСТИТЬ ПРОГРАММУ
+autodoc-add-step-surgery = ПРОВЕСТИ ОПЕРАЦИЮ
+autodoc-add-step-grab-item = ВЗЯТЬ ПРЕДМЕТ
 # Chinese text translates approximately to "import program")
-autodoc-import-program = ПРОГРАММА ИМПОРТА 进口计划
+autodoc-import-program = ИМПОРТ ПРОГРАММЫ 进口计划
 # Chinese text translates approximately to "import program")
-autodoc-export-program = ЭКСПОРТНАЯ ПРОГРАММА 出口计划
+autodoc-export-program = ЭКСПОРТ ПРОГРАММЫ 出口计划
 autodoc-add-step-grab-item-prompt = Имя предмета
 autodoc-add-step-grab-item-placeholder = сердце дворфа
-autodoc-add-step-grab-organ = ВОЗЬМИ ОРГАН
-autodoc-add-step-grab-part = ВОЗЬМИ ЧАСТЬ ТЕЛА
-autodoc-add-step-store-item = МАГАЗИН ОБЪЕКТ
-autodoc-add-step-set-label = НАНЕСИТЕ ЯРЛЫК
-autodoc-add-step-set-label-prompt = ЯРЛЫК
+autodoc-add-step-grab-organ = ВЗЯТЬ ОРГАН
+autodoc-add-step-grab-part = ВЗЯТЬ ЧАСТЬ ТЕЛА
+autodoc-add-step-store-item = УБРАТЬ ПРЕДМЕТ
+autodoc-add-step-set-label = НАНЕСТИ МЕТКУ
+autodoc-add-step-set-label-prompt = Метка
 autodoc-add-step-wait = ЖДАТЬ
 autodoc-add-step-wait-prompt = Секунды ожидания
 autodoc-body-part-Other = Другое
@@ -54,9 +51,9 @@ autodoc-body-part-Chest = Грудь
 autodoc-body-part-Groin = Пах
 autodoc-body-part-Head = Голова
 autodoc-body-part-Arm = Рука
-autodoc-body-part-Hand = Рука
+autodoc-body-part-Hand = Кисть
 autodoc-body-part-Leg = Нога
-autodoc-body-part-Foot = Нога
+autodoc-body-part-Foot = Ступня
 autodoc-body-part-Tail = Хвост
 autodoc-body-symmetry-ignored = Любой
 autodoc-body-symmetry-None = Нет
@@ -68,7 +65,7 @@ autodoc-error-reality-breaking = РАЗРЫВ РЕАЛЬНОСТИ
 
 autodoc-error-step-invalid-Armor = КОНЕЧНОСТЬ ЗАБЛОКИРОВАНА ОДЕЖДОЙ
 
-autodoc-error-step-invalid-DoAfterFailed = НЕЛЬЗЯ ВЫПОЛНИТЬ ДО
+autodoc-error-step-invalid-DoAfterFailed = НЕ УДАЛОСЬ ВЫПОЛНИТЬ ДЕЙСТВИЕ
 
 autodoc-error-step-invalid-MissingPreviousSteps = ПРЕДЫДУЩИЕ ШАГИ НЕ ЗАВЕРШЕНЫ
 

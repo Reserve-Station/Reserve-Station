@@ -921,7 +921,8 @@
         - !type:ChemRemoveMoodlet  # Reserve edit: Mood System port
           moodPrototype: RomerolEffect
           conditions:
-          - !type:ReagentThresholdCondition
+          - !type:ReagentCondition
+            reagent: Ambuzol
             min: 10
 
 - type: reagent
@@ -1517,6 +1518,7 @@
             Heat: -0.2
             Shock: -0.2
             Cold: -0.2
+      - !type:ThrallHolyWater # Reserve edit: Update throttling
   reactiveEffects:
     Extinguish:
       methods: [ Touch ]

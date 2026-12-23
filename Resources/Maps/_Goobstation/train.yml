@@ -110585,7 +110585,7 @@ entities:
       pos: -0.5,-88.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 03: Kitchen, Hydroponic'
+      location: 'Вагон 03: Кухня, гидропоника'  # Reserve edit: Ghost warp menu
   - uid: 16887
     components:
     - type: Transform
@@ -110593,7 +110593,7 @@ entities:
       pos: 0.5,-144.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 05: Chapel, Library'
+      location: 'Вагон 05: Храм, библиотека'  # Reserve edit: Ghost warp menu
   - uid: 16888
     components:
     - type: Transform
@@ -110601,7 +110601,7 @@ entities:
       pos: 0.5,-35.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 01: Arrivals, Evacuation'
+      location: 'Вагон 01: Прибытие, эвакуация'  # Reserve edit: Ghost warp menu
   - uid: 16889
     components:
     - type: Transform
@@ -110609,7 +110609,7 @@ entities:
       pos: 0.5,-63.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 02: Bar'
+      location: 'Вагон 02: Бар'  # Reserve edit: Ghost warp menu
   - uid: 16891
     components:
     - type: Transform
@@ -110617,7 +110617,7 @@ entities:
       pos: 0.5,-116.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 04: HoP, Dormatories'
+      location: 'Вагон 04: ГП, жилой отсек'  # Reserve edit: Ghost warp menu
   - uid: 16892
     components:
     - type: Transform
@@ -110625,7 +110625,7 @@ entities:
       pos: 0.5,-171.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 06: Med'
+      location: 'Вагон 06: Медотсек'  # Reserve edit: Ghost warp menu
   - uid: 16893
     components:
     - type: Transform
@@ -110633,14 +110633,14 @@ entities:
       pos: 0.5,-225.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 08: Solar panels'
+      location: 'Вагон 08: Солнечные панели'  # Reserve edit: Ghost warp menu
   - uid: 16894
     components:
     - type: Transform
       pos: 0.5,-252.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 09: Engneering'
+      location: 'Вагон 09: Инженерный отдел'  # Reserve edit: Ghost warp menu
   - uid: 16895
     components:
     - type: Transform
@@ -110648,28 +110648,28 @@ entities:
       pos: 0.5,-279.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 10: Cargo'
+      location: 'Вагон 10: Карго'  # Reserve edit: Ghost warp menu
   - uid: 16896
     components:
     - type: Transform
       pos: 0.5,-308.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 11: RnD'
+      location: 'Вагон 11: Научный отдел'  # Reserve edit: Ghost warp menu
   - uid: 16897
     components:
     - type: Transform
       pos: 0.5,-338.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 12: Brig'
+      location: 'Вагон 12: Бриг'  # Reserve edit: Ghost warp menu
   - uid: 17667
     components:
     - type: Transform
       pos: 0.5,-363.5
       parent: 2
     - type: WarpPoint
-      location: 'Car 13: GenPop'
+      location: 'Вагон 13: Общая камера'  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 14369

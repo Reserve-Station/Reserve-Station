@@ -26,15 +26,14 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
      */
 
     public const float MasterVolumeMultiplier = 3f;
-    public const float MidiVolumeMultiplier = 0.25f;
+    public const float MidiVolumeMultiplier = 0.5f; // Reserve edit: Jukebox Volume
     public const float AmbienceMultiplier = 3f;
     public const float AmbientMusicMultiplier = 3f;
     public const float LobbyMultiplier = 3f;
     public const float InterfaceMultiplier = 2f;
     public const float VoiceChatMultiplier = 5f;
-    public const float BarkMultiplier = 1.5f; // Reserve edit
-    // public const float BarksMultiplier = 3f; // Goob Station - Barks // Reserve - use the other barks
     public const float AdminNotificationsMultiplier = 1f; // Goobstation - Admin Notifications
+    public const float BarksMultiplier = 3f; // Goob Station - Barks
 
     public override void Initialize()
     {

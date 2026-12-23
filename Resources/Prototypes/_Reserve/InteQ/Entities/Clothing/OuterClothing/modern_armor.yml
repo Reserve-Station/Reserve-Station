@@ -1,0 +1,13 @@
+- type: entity
+  parent: ClothingOuterArmorInteQDarkTemplar
+  id: ClothingOuterArmorInteQDarkTemplarAlt
+  name: brown crusader armor
+  suffix: InteQ
+  components:
+  - type: Sprite
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Armor/inteq_alt_dark_templar.rsi
+  - type: Clothing
+    sprite: _Reserve/InteQ/Clothing/OuterClothing/Armor/inteq_alt_dark_templar.rsi
+  - type: ToggleableClothing
+    clothingPrototypes: #Изменение Goobstation
+      head: ClothingHeadHelmetInteQDarkTemplarAlt

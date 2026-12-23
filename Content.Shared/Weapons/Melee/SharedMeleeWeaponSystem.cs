@@ -17,7 +17,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Events;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared._Lavaland.Weapons;
 using Content.Shared._Shitcode.Heretic.Components;
 using Content.Shared._Shitmed.Targeting;
@@ -658,7 +658,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         }
 
         // Goobstation start
-        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
+        var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm, meleeUid); // Reserve edit: Blood Cult
         RaiseLocalEvent(target.Value, beforeEvent);
         if (beforeEvent.Cancelled)
             return;
@@ -832,7 +832,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
                 continue;
 
             // Goobstation start
-            var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm);
+            var beforeEvent = new BeforeHarmfulActionEvent(user, HarmfulActionType.Harm, meleeUid); // Reserve edit: Blood Cult
             RaiseLocalEvent(entity, beforeEvent);
             if (beforeEvent.Cancelled)
                 continue;
@@ -1103,6 +1103,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem // Goob - p
         var comboEv = new ComboAttackPerformedEvent(user, target, meleeUid, ComboAttackType.Disarm);
         RaiseLocalEvent(user, comboEv);
         // Goobstation end
+
+        if (IsShoveBlocked(target, user)) // Goob
+            return true;
 
         PhysicalShove(user, target);
         Interaction.DoContactInteraction(user, target, null, true); // Goob

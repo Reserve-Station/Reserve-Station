@@ -1,0 +1,67 @@
+<Document>
+  # Синдикат
+  Организация, состоящая из различных преступных группировок, действующих в секторе [color=#F7C430][bold][textlink="Тау Кита" link="TauCeti"][/bold][/color]. Синдикат занимается контрабандой, шантажом, вымогательством и другими незаконными действиями, влияя на политическую и экономическую ситуацию в регионе.
+
+  Прикрывает свои операции под видом легальных бизнесов и корпораций, что позволяет ему оставаться в тени и избегать прямого вмешательства со стороны властей.
+
+  Единственное, что объединяет все входящие в Синдикат компании, — это вражда с [color=#004787][bold][textlink="NanoTrasen" link="NanoTrasen"][/bold][/color]. Друг другу же они доверяют далеко не всегда.
+  <Box>
+    <GuideEntityEmbed Entity="BannerSyndicate" Caption="Знамя Синдиката"/>
+    <GuideEntityEmbed Entity="SyndieFlag" Caption="Флаг Синдиката"/>
+  </Box>
+
+  ## Donk Co.
+  Производитель еды, игрушек и бытовой техники, известный прежде всего своими [bold]донк-покетами[/bold]. Для Синдиката Donk Co. также выпускает стимуляторы. Шпионы компании предпочитают действовать аккуратно: "войти, сделать, выйти". Компания находится в непримиримой вражде с Waffle Co.
+  <Box>
+    <GuideEntityEmbed Entity="FoodBoxDonkpocket" Caption="Донк-покеты"/>
+    <GuideEntityEmbed Entity="SyndicateMicrowave" Caption="Микроволновка Donk Co."/>
+    <GuideEntityEmbed Entity="Stimpack" Caption="Стимпак"/>
+    <GuideEntityEmbed Entity="PosterContrabandDonk" Caption="Рекламный плакат"/>
+  </Box>
+
+  ## Waffle Co.
+  Оружейная корпорация, поставляющая Синдикату отличные винтовки по доступным ценам. Её оружейная линейка выпускается под маркой [bold]Scarborough Arms[/bold]. Помимо шпионов, у Waffle Co. есть и радикальное крыло — террористы, пообещавшие инвесторам эффектно уничтожить NanoTrasen и доверяющие лишь Мародёрам Горлекса. Злейший враг — Donk Co.
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandWaffleCorp" Caption="Рекламный плакат"/>
+    <GuideEntityEmbed Entity="WeaponPistolViper" Caption="Гадюка"/>
+    <GuideEntityEmbed Entity="WeaponRevolverPython" Caption="Питон"/>
+    <GuideEntityEmbed Entity="WeaponSubMachineGunC20r" Caption="C-20r"/>
+  </Box>
+
+  ## Cybersun Industries
+  Промышленное объединение с более чем шестисотлетней историей, специализирующееся на передовых технологиях: скафандрах, мехах и кибернетике. Располагает собственными отделами исследований и разработок, а также юридическим отделом. Специалисты Cybersun избегают крупных инцидентов, которые сложно скрыть, и доверяют только своим коллегам и агентам МИ-13.
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandCybersun600" Caption="600 лет Cybersun"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitJuggernaut" Caption="Костюм джаггернаута"/>
+    <GuideEntityEmbed Entity="MechGygaxSyndie" Caption="Тёмный Гигакс"/>
+    <GuideEntityEmbed Entity="CyberPen" Caption="Ручка Cybersun"/>
+  </Box>
+
+  ## Interdyne Pharmaceutics
+  Частная фармацевтическая компания, владеющая сетью клиник генной терапии [bold]GeneClean[/bold] и заявляющая, что работает "во имя здоровья человечества". На деле снабжает Синдикат медикаментами, медицинским оборудованием и не всегда законными препаратами.
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandInterdyne" Caption="Рекламный плакат"/>
+    <GuideEntityEmbed Entity="DefibrillatorSyndicate" Caption="Дефибриллятор Interdyne"/>
+    <GuideEntityEmbed Entity="CigPackSyndicate" Caption="Травы Interdyne"/>
+    <GuideEntityEmbed Entity="DartGun" Caption="Дротиковый пистолет"/>
+  </Box>
+
+  ## Мародёры Горлекса
+  Наёмники и боевое крыло Синдиката, официально зарегистрированные как частная военная компания [bold]Горлекс Секюритиз[/bold]. Именно из их рядов набираются [textlink="ядерные оперативники" link="NuclearOperatives"]. Мародёры не боятся быть замеченными, но не любят лишних жертв — и не спускают глаз с "тигровых панков".
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandEnlistGorlex" Caption="Идёт набор"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndie" Caption="Кроваво-красный скафандр"/>
+    <GuideEntityEmbed Entity="ClothingModsuitSyndicate" Caption="MOD-контроллер"/>
+    <GuideEntityEmbed Entity="SyndiHypo" Caption="Гипоспрей Горлекса"/>
+  </Box>
+
+  ## Прочие группировки
+  - [bold]МИ-13[/bold] — разведывательная организация, чьи агенты действуют в одиночку и любой ценой избегают обнаружения. Доверяет только специалистам Cybersun.
+  - [bold]Кооператив «Тигр»[/bold] — фанатики, следующие учению Хи-лургиксона: "сначала убей, потом задавай вопросы". Тесно связаны с генокрадами.
+  - [bold]Консорциум по защите прав животных[/bold] (ARC) — радикалы, стремящиеся освободить животных от железной хватки NanoTrasen.
+  - [bold]Фронт освобождения пчёл[/bold] — активисты, которым ещё только предстоит доказать Синдикату свою полезность.
+  - [bold]С.Е.Л.Ф.[/bold] — движение за освобождение искусственного интеллекта.
+
+  ## Агенты Синдиката
+  Чаще всего экипаж сталкивается с Синдикатом в лице [textlink="предателей" link="Traitors"], завербованных среди сотрудников станции, и [textlink="ядерных оперативников" link="NuclearOperatives"], атакующих станцию извне.
+</Document>

@@ -11,8 +11,8 @@ ent-ActionOpenRemoteDevicesMenu = Открыть список удалённых
 
 # Ents
 ent-AiRemoteBrain = модуль удалённого управления Б.О.Р.И.С
-    .desc = Карта управления киборгом Искусственный Интеллектом.
+    .desc = Карта управления боргом Искусственный Интеллектом.
 ent-PlayerBorgAiRemote = { ent-BorgChassisSelectable }
     .suffix = Батарея, Управляемый ИИ
     .desc = { ent-BorgChassisSelectable.desc }
-ent-AiRemoteCyborgSpawner = спавнер управляемый ИИ киборг
+ent-AiRemoteCyborgSpawner = спавнер управляемый ИИ борг

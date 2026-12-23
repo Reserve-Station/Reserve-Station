@@ -19,7 +19,7 @@ reagent-name-stardust-label = улыбнись~
 reagent-name-stardust-goddess-shared-suffix = Коктейль Богини, { reagent-name-stardust-shared-suffix }
 mood-effect-stardust = Я чувствую, как звёздная пыль наполняет меня жизнью!
 
-ent-StardustSeeds = пакет семян звёздной орхидеи
+ent-StardustSeeds = пакет семян (звёздная орхидея)
     .desc = { ent-SeedBase.desc }
     .suffix = { stardust-shared-suffix }
 ent-MaterialStardust = горка звёздной пыли
@@ -32,7 +32,7 @@ ent-LeavesStardust = лепестки звёздной орхидеи
 ent-JointStardust = звёздная скрутка
     .desc = Медленно и безопасно, главное не мусорить и не мешать другим.
     .suffix = { reagent-name-stardust-shared-suffix }, Косяк
-ent-PillCanisterStardust = бутылочка счастья
+ent-PillCanisterStardust = баночка счастья
     .desc = Кажется, из неё доносится слабый шёпот...
     .suffix = { reagent-name-stardust-shared-suffix }
 ent-PillStardust = звёздная пыль

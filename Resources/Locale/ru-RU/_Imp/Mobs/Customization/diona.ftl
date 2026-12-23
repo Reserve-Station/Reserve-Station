@@ -1,6 +1,6 @@
 # Chest
 
-marking-DionaFirefly = Светлячки
+marking-DionaFirefly = Диона - грудь (светлячки)
 
 marking-DionaFirefly-firefly = Светлячки
 
@@ -8,37 +8,37 @@ marking-DionaFlowersBody-flowers1 = Лоза
 
 marking-DionaFlowersBody-flowers2 = Цветы
 
-marking-DionaLivingNymph = Живые нимфы
+marking-DionaLivingNymph = Диона - грудь (живые нимфы)
 
 marking-DionaLivingNymph-livingnymph = Живые нимфы
 
-marking-DionaMossChest = Моховая драпировка
+marking-DionaMossChest = Диона - грудь (моховая драпировка)
 
 marking-DionaMossChest-moss = Моховая драпировка
 
-marking-MycenaChest = Диона грибная (Мицена)
+marking-MycenaChest = Диона - грудь (грибная, мицена)
 
 marking-MycenaChest-mycena = Мицена
 
-marking-MycenaChestGlow = Диона грибная (Светящаяся Мицена)
+marking-MycenaChestGlow = Диона - грудь (грибная, светящаяся мицена)
 
 marking-MycenaChestGlow-mycena = Мицена
 
-marking-ShelfChest = Диона грибная (Пластинка)
+marking-ShelfChest = Диона - грудь (грибная, пластинка)
 
 marking-ShelfChest-shelf = Пластинка
 
-marking-Amanita = Диона грибная (Мухомор)
+marking-Amanita = Диона - голова (грибная, мухомор)
 
 marking-Amanita-amanita1 = Шляпка
 
 marking-Amanita-amanita2 = Пятна и пластинки
 
-marking-DionaBigFirefly = Большие светлячки
+marking-DionaBigFirefly = Диона - голова (большие светлячки)
 
 marking-DionaBigFirefly-bigfirefly = Большие светлячки
 
-marking-DionaPollenDust = Облако пыльцы
+marking-DionaPollenDust = Диона - голова (облако пыльцы)
 
 marking-DionaPollenDust-pollendust = Облако пыльцы
 
@@ -116,30 +116,30 @@ marking-DionaWildflowerHead-wildflower5 = Цветы 3
 
 marking-DionaWildflowerHead-wildflower6 = Цветы 4
 
-marking-JackHead = Диона грибная (Джек-фонарь)
+marking-JackHead = Диона - голова (грибная, джек-фонарь)
 
 marking-JackHead-jack = Тыква
 
-marking-MycenaHead = Диона грибная (Мицена)
+marking-MycenaHead = Диона - голова (грибная, мицена)
 
 marking-MycenaHead-mycena = Мицена
 
-marking-MycenaHeadGlow = Диона грибная (Светящаяся Мицена)
+marking-MycenaHeadGlow = Диона - голова (грибная, светящаяся мицена)
 
 marking-MycenaHeadGlow-mycena = Мицена
 
-marking-ShelfHead = Диона грибная (Пластинка)
+marking-ShelfHead = Диона - голова (грибная, пластинка)
 
 marking-ShelfHead-shelf = Пластинка
 
-marking-MycenaArm = Диона грибная (Мицена)
+marking-MycenaArm = Диона - левая рука (грибная, мицена)
 
 marking-MycenaArm-mycena = Мицена
 
-marking-MycenaArmGlow = Диона грибная (Светящаяся Мицена)
+marking-MycenaArmGlow = Диона - левая рука (грибная, светящаяся мицена)
 
 marking-MycenaArmGlow-mycena = Мицена
 
-marking-DionaMoonBloom = Лунный цветок
+marking-DionaMoonBloom = Диона - голова (лунный цветок)
 
 marking-DionaMoonBloom-dionamoonbloom = Лунный цветок

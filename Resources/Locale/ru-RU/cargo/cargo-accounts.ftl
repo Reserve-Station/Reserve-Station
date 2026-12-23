@@ -7,7 +7,7 @@ cargo-account-engineering-code = ИНЖ
 cargo-account-medical-name = Фонд Медицинского Обслуживания
 cargo-account-medical-code = МЕД
 
-cargo-account-science-name = Финансирование Межзвездных Разработок
+cargo-account-science-name = Финансирование Межзвёздных Разработок
 cargo-account-science-code = РНД
 
 cargo-account-security-name = Резервы Обороны Станции

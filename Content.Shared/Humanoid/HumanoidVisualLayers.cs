@@ -42,7 +42,12 @@ namespace Content.Shared.Humanoid
         StencilMask,
         Ensnare,
         Fire,
-
+        // Reserve edit start: Scav experiment
+        LowLArm,
+        LowRArm,
+        LowLHand,
+        LowRHand,
+        // Reserve edit end: Scav experiment
     }
 }
 

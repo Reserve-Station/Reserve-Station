@@ -8,7 +8,7 @@ alerts-changeling-biomass-desc =
 
 alerts-changeling-fleshmend-name = Исправление плоти
 alerts-changeling-fleshmend-desc =
-    Грубый урон быстро восстанавливается! Урон от ожогов и удушья восстанавливается в меньшем объеме. [color=red]Данный эффект не будет работать пока вы в огне или мертвы.[/color]
+    Грубый урон быстро восстанавливается! Урон от ожогов и удушья восстанавливается в меньшем объёме. [color=red]Данный эффект не будет работать пока вы в огне или мертвы.[/color]
 
 alerts-changeling-adrenaline-name = Запасы адреналина
 alerts-changeling-adrenaline-desc =

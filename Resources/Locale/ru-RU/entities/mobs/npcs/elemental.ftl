@@ -1,5 +1,5 @@
-ent-MobElementalBase = { "" }
-    .desc = { "" }
+ent-MobElementalBase = элементаль
+    .desc = Существо, состоящее из чистой стихии.
 ent-MobOreCrab = рудокраб
     .desc = { ent-MobElementalBase.desc }
 ent-MobQuartzCrab = { ent-MobOreCrab }
@@ -30,7 +30,7 @@ ent-MobSupermatterCrab = { ent-MobOreCrab }
 ent-ReagentSlime = химический слайм
     .desc = Состоит из жидкости, и хочет растворить вас в себе.
     .suffix = Вода
-ent-ReagentSlimeSpawner = спавнер химический слайм
+ent-ReagentSlimeSpawner = спавнер - случайный { ent-ReagentSlime }
     .desc = { ent-MarkerBase.desc }
 ent-ReagentSlimeBeer = { ent-ReagentSlime }
     .suffix = Пиво

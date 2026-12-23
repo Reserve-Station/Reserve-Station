@@ -1,80 +1,6 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-# region Dynamic, Clothing
-
-- type: latheRecipe
-  id: ClothingOuterApronBotanistAdvanced
-  result: ClothingOuterApronBotanistAdvanced
-  completetime: 2
-  materials:
-    Cloth: 500
-    Durathread: 100
-    Steel: 50
-
-- type: latheRecipe
-  parent: ClothingOuterApronBotanistAdvanced
-  id: ClothingOuterApronChemist
-  result: ClothingOuterApronChemist
-
-- type: latheRecipe
-  id: ClothingHandsGlovesBotanistAdvanced
-  result: ClothingHandsGlovesBotanistAdvanced
-  completetime: 2
-  materials:
-    Cloth: 200
-    Durathread: 100
-    Plastic: 50
-    Steel: 50
-
-- type: latheRecipe
-  parent: ClothingHandsGlovesBotanistAdvanced
-  id: ClothingHandsGlovesChemistAdvanced
-  result: ClothingHandsGlovesChemistAdvanced
-
-- type: latheRecipe
-  id: ClothingHandsGlovesMitts
-  result: ClothingHandsGlovesMitts
-  completetime: 2
-  materials:
-    Cloth: 250
-
-- type: latheRecipe
-  parent: ClothingHandsGlovesMitts
-  id: ClothingHandsGlovesMittsChemist
-  result: ClothingHandsGlovesMittsChemist
-
-- type: latheRecipe
-  id: ClothingMaskBreathBotanistAdvanced
-  result: ClothingMaskBreathBotanistAdvanced
-  completetime: 2
-  materials:
-    Glass: 50
-    Plastic: 100
-    Cloth: 100
-
-- type: latheRecipe
-  parent: ClothingMaskBreathBotanistAdvanced
-  id: ClothingMaskBreathChemist
-  result: ClothingMaskBreathChemist
-
-- type: latheRecipe
-  id: ClothingEyesGogglesBotanistAdvanced
-  result: ClothingEyesGogglesBotanistAdvanced
-  completetime: 2
-  materials:
-    Glass: 100
-    Plastic: 100
-    Cloth: 100
-
-- type: latheRecipe
-  id: ClothingHeadHatChefBluespace
-  result: ClothingHeadHatChefBluespace
-  completetime: 3
-  materials:
-    Cloth: 200
-    BSCrystal: 20
-
-# endregion
 
 # region Dynamic, Tools
 
@@ -158,5 +84,34 @@
   parent: BluespaceDrinkShakerAdvanced
   id: BluespaceDrinkKettleAdvanced
   result: BluespaceDrinkKettleAdvanced
+
+# endregion
+
+# region Static, Music
+
+- type: latheRecipePack
+  id: DiskCasesStatic
+  recipes:
+  - DiskCase
+
+- type: latheRecipe
+  id: DiskCase
+  result: DiskCase
+  completetime: 1
+  materials:
+    Plastic: 200
+
+# endregion
+
+# region Dynamic, Music
+
+- type: latheRecipe
+  id: BluespaceDiskCase
+  result: BluespaceDiskCase
+  completetime: 3
+  materials:
+    Plastic: 400
+    Plasma: 100
+    BSCrystal: 40
 
 # endregion

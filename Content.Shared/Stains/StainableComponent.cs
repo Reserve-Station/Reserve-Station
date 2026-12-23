@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Maths.FixedPoint; // Reserve - for FixedPoint2
+using Content.Shared.FixedPoint; // Reserve - for FixedPoint2
 using Content.Shared.Hands.Components;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization; // Gaby
@@ -19,6 +19,15 @@ public sealed partial class StainableComponent : Component
 
     [DataField]
     public FixedPoint2 StainVolume = 0.5f;
+
+    // Reserve edit start: fire-nerf
+    /// <summary>
+    /// Share of a burning stain that becomes fire stacks on the wearer.
+    /// Cloth is 1. Plated and sealed clothing uses less.
+    /// </summary>
+    [DataField]
+    public float FireScale = 1f;
+    // Reserve edit end: fire-nerf
 
     [DataField]
     public Dictionary<string, List<PrototypeLayerData>> ClothingVisuals = new();

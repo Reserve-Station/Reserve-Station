@@ -29,9 +29,11 @@ public partial class SharedBodySystem
 
     private void OnPartAppearanceStartup(EntityUid uid, BodyPartAppearanceComponent component, ComponentStartup args)
     {
+        // Reserve edit start: Scav experiment
         if (!TryComp(uid, out BodyPartComponent? part)
-            || part.ToHumanoidLayers() is not { } relevantLayer)
+            || (component.Type ?? part.ToHumanoidLayers()) is not { } relevantLayer)
             return;
+        // Reserve edit end: Scav experiment
 
         if (part.BaseLayerId != null)
         {
@@ -50,14 +52,16 @@ public partial class SharedBodySystem
 
         part.Species = bodyAppearance.Species;
 
-        if (customLayers.ContainsKey(component.Type))
+        // Reserve edit start: Scav experiment
+        if (customLayers.ContainsKey(relevantLayer))
         {
-            component.ID = customLayers[component.Type].Id;
-            component.Color = customLayers[component.Type].Color;
+            component.ID = customLayers[relevantLayer].Id;
+            component.Color = customLayers[relevantLayer].Color;
         }
-        else if (spriteLayers.ContainsKey(component.Type))
+        else if (spriteLayers.ContainsKey(relevantLayer))
         {
-            component.ID = spriteLayers[component.Type].ID;
+            component.ID = spriteLayers[relevantLayer].ID;
+        // Reserve edit end: Scav experiment
             component.Color = bodyAppearance.SkinColor;
         }
         else
@@ -145,8 +149,13 @@ public partial class SharedBodySystem
         if (!TryComp(args.Part, out partAppearance))
             partAppearance = EnsureComp<BodyPartAppearanceComponent>(args.Part);
 
-        if (partAppearance.ID != null)
-            _humanoid.SetBaseLayerId(uid, partAppearance.Type, partAppearance.ID, sync: true, bodyAppearance);
+        if (partAppearance.ID != null && partAppearance.Type is { } type) // Reserve edit: Scav experiment
+            _humanoid.SetBaseLayerId(uid, type, partAppearance.ID, sync: true, bodyAppearance); // Reserve edit: Scav experiment
+
+        // Reserve edit start: Scav experiment - a fresh extra limb gets the species' default markings
+        if (IsExtraLimb(args.Part, partAppearance) && partAppearance.Markings.Count == 0)
+            partAppearance.Markings = GetDefaultExtraLimbMarkings(partAppearance.Type!.Value, bodyAppearance);
+        // Reserve edit end: Scav experiment
 
         UpdateAppearance(uid, partAppearance);
     }
@@ -165,6 +174,21 @@ public partial class SharedBodySystem
         if (!TryComp<BodyPartAppearanceComponent>(args.Part, out partAppearance))
             partAppearance = EnsureComp<BodyPartAppearanceComponent>(args.Part);
 
+        // Reserve edit start: Scav experiment - extra limbs start before the markings load, so take what is drawn now
+        if (IsExtraLimb(args.Part, partAppearance) && partAppearance.Type is { } extraLayer)
+        {
+            partAppearance.Markings.Clear();
+            foreach (var layer in HumanoidVisualLayersExtension.Sublayers(extraLayer))
+            {
+                var category = MarkingCategoriesConversion.FromHumanoidVisualLayers(layer);
+                if (bodyAppearance.MarkingSet.Markings.TryGetValue(category, out var markingList))
+                    partAppearance.Markings[layer] = markingList.Select(m => new Marking(m.MarkingId, m.MarkingColors.ToList())).ToList();
+            }
+
+            Dirty(args.Part, partAppearance);
+        }
+        // Reserve edit end: Scav experiment
+
         RemoveAppearance(uid, partAppearance, args.Part);
     }
 
@@ -180,10 +204,15 @@ public partial class SharedBodySystem
             _humanoid.SetLayerVisibility((target, bodyAppearance), HumanoidVisualLayers.Eyes, true);
         }
 
-        if (component.Color != null)
-            _humanoid.SetBaseLayerColor(target, component.Type, component.Color, true, bodyAppearance);
+        // Reserve edit start: Scav experiment
+        if (component.Type is { } type)
+        {
+            if (component.Color != null)
+                _humanoid.SetBaseLayerColor(target, type, component.Color, true, bodyAppearance);
 
-        _humanoid.SetLayerVisibility((target, bodyAppearance), component.Type, true);
+            _humanoid.SetLayerVisibility((target, bodyAppearance), type, true);
+        }
+        // Reserve edit end: Scav experiment
 
         foreach (var (visualLayer, markingList) in component.Markings)
         {
@@ -202,13 +231,49 @@ public partial class SharedBodySystem
         if (!TryComp(entity, out HumanoidAppearanceComponent? bodyAppearance))
             return;
 
-        _humanoid.SetLayerVisibility(entity, component.Type, false);
+        if (component.Type is { } type) // Reserve edit: Scav experiment
+            _humanoid.SetLayerVisibility(entity, type, false);
         foreach (var (visualLayer, markingList) in component.Markings)
         {
             _humanoid.SetLayerVisibility((entity, bodyAppearance), visualLayer, false);
         }
         RemoveBodyMarkings(entity, component, bodyAppearance);
     }
+
+    // Reserve edit start: Scav experiment
+    /// <summary>
+    /// Whether the part is drawn on its own layer instead of the usual one for its type, like the lower arms of SCAV-2.
+    /// </summary>
+    public bool IsExtraLimb(EntityUid part, BodyPartAppearanceComponent? appearance = null, BodyPartComponent? partComp = null)
+    {
+        return Resolve(part, ref appearance, false)
+            && Resolve(part, ref partComp, false)
+            && appearance.Type is { } type
+            && type != partComp.ToHumanoidLayers();
+    }
+
+    private Dictionary<HumanoidVisualLayers, List<Marking>> GetDefaultExtraLimbMarkings(HumanoidVisualLayers layer, HumanoidAppearanceComponent bodyAppearance)
+    {
+        var result = new Dictionary<HumanoidVisualLayers, List<Marking>>();
+        var category = MarkingCategoriesConversion.FromHumanoidVisualLayers(layer);
+        var species = Prototypes.Index(bodyAppearance.Species);
+        if (!Prototypes.Index(species.MarkingPoints).Points.TryGetValue(category, out var points))
+            return result;
+
+        var markings = new List<Marking>();
+        foreach (var markingId in points.DefaultMarkings)
+        {
+            if (!_markingManager.Markings.TryGetValue(markingId, out var prototype))
+                continue;
+
+            var colors = MarkingColoring.GetMarkingLayerColors(prototype, bodyAppearance.SkinColor, bodyAppearance.EyeColor, bodyAppearance.MarkingSet);
+            markings.Add(new Marking(markingId, colors));
+        }
+
+        result[layer] = markings;
+        return result;
+    }
+    // Reserve edit end: Scav experiment
 
     protected abstract void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component);
 

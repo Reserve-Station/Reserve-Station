@@ -1,0 +1,153 @@
+<Document>
+# Зоотехник: уход за животными
+На станции живёт немало зверей: питомцы командования, домашний скот на кухне, обезьяны в генетике и случайные гости из техтоннелей. [color=#9fed58]Зоотехник[/color] отвечает за то, чтобы все они были сыты, здоровы, на своих местах и никого не покусали. Зоотехник подчиняется Главе Персонала и имеет доступ в сервисные помещения и техтоннели.
+
+## Язык животных
+Зоотехнику вживлён [color=#9fed58]имплант-переводчик[/color]: вы понимаете и можете говорить на языках животных - кошек, собак, мышей, обезьян, кобольдов, лис, кур, уток, коров, овец, кенгуру - а также на многих полузвериных языках гуманоидов. Используйте это: разумные животные (и не очень) расскажут вам много интересного.
+<Box>
+<GuideEntityEmbed Entity="PlushieLizardJobZookeeper" Caption="Зоотехник"/>
+</Box>
+
+# Обращение с животными
+- [bold]Переноска[/bold]: небольших животных удобно переносить в специальной переноске.
+- [bold]На руках[/bold]: самых маленьких - мышей, хомяков, крабов, ящериц, лягушек, слизняков и летучих мышей - можно просто взять в руки.
+- [bold]Перетаскивание[/bold]: крупных зверей можно тянуть за собой (Ctrl+клик).
+- [bold]Намордник[/bold]: кусаться он [color=#a4885c]не мешает[/color], но не даёт есть и заглушает голос - рык, лай и речь. Надеть его можно обезьянам, кобольдам и скарретам (корги, кошкам и другим питомцам он не подходит).
+- [bold]Поглаживание[/bold]: большинство животных можно погладить (клик пустой рукой), многие отреагируют на это.
+- [bold]Кормление[/bold]: некоторые животные (например, мыши и хомяки) голодают, если их не кормить. Дайте им подходящую еду.
+<Box>
+<GuideEntityEmbed Entity="PetCarrier"/>
+<GuideEntityEmbed Entity="ClothingMaskMuzzle"/>
+</Box>
+
+Опытные зоотехники могут взять в снаряжение [color=#9fed58]компактную переноску для животных[/color] - её, в отличие от обычной большой переноски, можно нести одной рукой. Самым заслуженным полагается [color=#ffd700]золотая переноска для животных[/color]. Также в снаряжении есть [bold]собачий свисток[/bold] - тихий и пронзительный (дрессировка - на ваш отыгрыш), [bold]бинокль[/bold], чтобы наблюдать за животными издалека, и [bold]намордник[/bold].
+<Box>
+<GuideEntityEmbed Entity="PetCarrierCompact"/>
+<GuideEntityEmbed Entity="PetCarrierGolden"/>
+<GuideEntityEmbed Entity="WhistleDog"/>
+<GuideEntityEmbed Entity="Binoculars"/>
+</Box>
+
+## Сумка для питомца
+[color=#9fed58]Сумка для питомца[/color] - маленький рюкзак, который могут носить [bold]обезьяны, кобольды, слизнекоты (скарреты) и умные корги[/bold] (людям и другим гуманоидам она не подходит). Наденьте её на питомца - и он сможет таскать за вас мелкие вещи, а разумный зверь получит собственный инвентарь.
+
+Сумку легко сделать самому через меню крафта (вкладка «Одежда»): понадобится любой [bold]рюкзак[/bold] и [bold]10 кабелей[/bold].
+<Box>
+<GuideEntityEmbed Entity="ClothingBagPet"/>
+<GuideEntityEmbed Entity="MobMonkey"/>
+<GuideEntityEmbed Entity="MobKobold"/>
+<GuideEntityEmbed Entity="MobScurret"/>
+</Box>
+
+## Продукты животноводства
+- [color=#9fed58]Корова[/color] и [color=#9fed58]коза[/color] дают молоко: Alt+клик по животному с ёмкостью в руке.
+- [color=#9fed58]Курица[/color] и [color=#9fed58]утка[/color] со временем сами несут яйца - собирайте их для кухни.
+- Мясо добывают разделкой туши ножом - но это работа для повара, а не для зоотехника. Берегите своих подопечных!
+<Box>
+<GuideEntityEmbed Entity="MobCow"/>
+<GuideEntityEmbed Entity="MobGoat"/>
+<GuideEntityEmbed Entity="MobChicken"/>
+<GuideEntityEmbed Entity="MobDuckMallard"/>
+</Box>
+
+## Свой питомец
+В снаряжении зоотехник может выбрать себе небольшого питомца. С опытом работы открываются новые: [bold]молитка[/bold], [bold]хомяк[/bold], [bold]краб[/bold], [bold]летучая мышь[/bold] и даже розовая [bold]мышь[/bold].
+<Box>
+<GuideEntityEmbed Entity="MobSnailMoth"/>
+<GuideEntityEmbed Entity="MobHamster"/>
+<GuideEntityEmbed Entity="MobCrab"/>
+<GuideEntityEmbed Entity="MobBat"/>
+<GuideEntityEmbed Entity="MobMousePink"/>
+</Box>
+
+Обезьяньи кубики превращаются в живых обезьян, если их намочить водой - пригодится, если генетикам или кухне нужны подопытные.
+<Box>
+<GuideEntityEmbed Entity="MonkeyCubeBox"/>
+<GuideEntityEmbed Entity="MonkeyCube"/>
+<GuideEntityEmbed Entity="MobMonkey"/>
+</Box>
+
+# Животные станции
+## Мирные
+Эти животные не нападают на людей. Большинство из них отлично подходит в качестве питомцев.
+<Box>
+<GuideEntityEmbed Entity="MobCorgi"/>
+<GuideEntityEmbed Entity="MobCat"/>
+<GuideEntityEmbed Entity="MobCatKitten"/>
+<GuideEntityEmbed Entity="MobHamster"/>
+<GuideEntityEmbed Entity="MobFerret"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MobPig"/>
+<GuideEntityEmbed Entity="MobPenguin"/>
+<GuideEntityEmbed Entity="MobGoose"/>
+<GuideEntityEmbed Entity="MobParrot"/>
+<GuideEntityEmbed Entity="MobPossum"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MobRaccoon"/>
+<GuideEntityEmbed Entity="MobSloth"/>
+<GuideEntityEmbed Entity="MobLizard"/>
+<GuideEntityEmbed Entity="MobCrab"/>
+<GuideEntityEmbed Entity="MobFrog"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MobSnake"/>
+<GuideEntityEmbed Entity="MobButterfly"/>
+<GuideEntityEmbed Entity="MobMothroach"/>
+</Box>
+
+## Дают сдачи
+Эти животные мирные, пока их не трогают, но [color=#a4885c]ответят на нападение[/color]. Не дразните их - особенно гориллу.
+<Box>
+<GuideEntityEmbed Entity="MobGoat"/>
+<GuideEntityEmbed Entity="MobGorilla"/>
+<GuideEntityEmbed Entity="MobKangaroo"/>
+<GuideEntityEmbed Entity="MobFox"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MobBee"/>
+<GuideEntityEmbed Entity="MobMouse"/>
+</Box>
+
+## Опасные
+Эти существа нападают сами. Не пытайтесь приручить их в одиночку - зовите службу безопасности.
+<Box>
+<GuideEntityEmbed Entity="MobBoxingKangaroo"/>
+<GuideEntityEmbed Entity="MobCarp"/>
+<GuideEntityEmbed Entity="MobBearSpace"/>
+<GuideEntityEmbed Entity="MobSpiderSpace"/>
+</Box>
+
+# Именитые питомцы
+У многих глав отделов есть любимые питомцы. Они - гордость станции и частая [color=#a4885c]цель воров[/color]. Знайте их в лицо, следите, чтобы они были сыты и не потерялись, а если питомец пропал - сообщите хозяину и службе безопасности.
+<Box>
+<GuideEntityEmbed Entity="MobCorgiIan"/>
+<GuideEntityEmbed Entity="MobCorgiLisa"/>
+<GuideEntityEmbed Entity="MobCatRuntime"/>
+<GuideEntityEmbed Entity="MobCatException"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="MobCatFloppa"/>
+<GuideEntityEmbed Entity="MobPossumMorty"/>
+<GuideEntityEmbed Entity="MobRaccoonMorticia"/>
+<GuideEntityEmbed Entity="MobHamsterHamlet"/>
+</Box>
+
+# Заказ животных
+Если на станции не хватает зверей, отдел снабжения может заказать их ящиками: корги, кошек, коров, коз, свиней, кур, уток, гусей, пингвинов, хомяков, змей, ящериц, кенгуру, пчёл, бабочек и даже гориллу. Позаботьтесь о вольере заранее!
+<Box>
+<GuideEntityEmbed Entity="CrateNPCCorgi"/>
+<GuideEntityEmbed Entity="CrateNPCCow"/>
+<GuideEntityEmbed Entity="CrateNPCChicken"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="CrateRodentCage"/>
+</Box>
+
+## Советы
+- Устройте зоопарк или контактную ферму - экипаж любит гладить животных.
+- Договоритесь с поваром: он получает молоко и яйца, вы - корм для подопечных.
+- Обезьяны и кобольды из кубиков могут понадобиться генетикам и медикам - согласуйте это с ними.
+- Всегда держите питомцев подальше от космоса, огня и голодных унатхов.
+</Document>

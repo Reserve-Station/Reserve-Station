@@ -152,3 +152,4 @@ gangwar-tipoff-nanochat-message = Не спрашивай, откуда я эт�
 
 quickhack-no-charges = Зарядов не осталось.
 quickhack-failed = Не удалось отправить сигнал.
+gang-invite-target-invalid = Этот человек не может вступить в банду!

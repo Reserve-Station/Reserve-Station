@@ -1,4 +1,5 @@
 using Content.Goobstation.Shared.Particles;
+using Content.Shared._Starlight.Trail; // Reserve edit: Ghost trails
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -28,4 +29,7 @@ public sealed partial class GhostCosmeticPrototype : IPrototype
 
     [DataField]
     public ProtoId<ParticleEffectPrototype>? ParticleEffect { get; private set; }
+
+    [DataField]
+    public TrailSettings? Trail { get; private set; } // Reserve edit: Ghost trails
 }

@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: MIT
 
-// using Content.Goobstation.Common.Barks; // Goob Station - Barks // Reserve edit - use the other barks
-using Content.Shared._White.Bark; // Reserve edit - use the other barks
 using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Inventory;
+using Content.Goobstation.Common.Barks;
 using Robust.Shared.Enums;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -36,14 +35,6 @@ public sealed partial class HumanoidAppearanceComponent : Component
     [DataField, AutoNetworkedField]
     public int Age = 18;
 
-    /* Reserve edit - use the other barks
-    [DataField] // Goob Station - Barks
-    public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
-    */
-
-    [DataField] // Reserve edit - use the other barks
-    public ProtoId<BarkVoicePrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Reserve edit - use the other barks
-
     /// <summary>
     ///     Any custom base layers this humanoid might have. See:
     ///     limb transplants (potentially), robotic arms, etc.
@@ -59,6 +50,9 @@ public sealed partial class HumanoidAppearanceComponent : Component
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public ProtoId<SpeciesPrototype> Species { get; set; }
+
+    [DataField, AutoNetworkedField]
+    public ProtoId<BarkPrototype> BarkVoice = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
 
     /// <summary>
     ///     The initial profile and base layers to apply to this humanoid.

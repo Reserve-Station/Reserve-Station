@@ -6,7 +6,7 @@ using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.Reagent;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Physics;
 using Content.Shared.Throwing;
 using Content.Shared.Chemistry.EntitySystems;
@@ -20,6 +20,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 using System.Numerics;
 using Content.Goobstation.Shared.Chemistry;
+using Content.Server.Stains;
 
 namespace Content.Server.Chemistry.EntitySystems
 {
@@ -33,6 +34,7 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private readonly ThrowingSystem _throwing = default!;
         [Dependency] private readonly ReactiveSystem _reactive = default!;
         [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+        [Dependency] private readonly StainableSystem _stainable = default!; // RW edit: fire-nerf
 
         public override void Initialize()
         {
@@ -52,6 +54,12 @@ namespace Content.Server.Chemistry.EntitySystems
             {
                 var solution = soln.Comp.Solution;
                 _reactive.DoEntityReaction(args.OtherEntity, solution, ReactionMethod.Touch);
+
+                // Reserve edit start: fire-nerf
+                // The cloud keeps its own solution for the tile. Clothing gets a copy, water included, so fuel stains dilute.
+                if (solution.Volume > FixedPoint2.Zero)
+                    _stainable.SoakWornClothing(args.OtherEntity, solution.Clone());
+                // Reserve edit end: fire-nerf
 
                 var ev = new VaporCheckEyeProtectionEvent(); // Goobstation - Start
                 RaiseLocalEvent(args.OtherEntity, ev);
@@ -91,7 +99,8 @@ namespace Content.Server.Chemistry.EntitySystems
                 _physics.SetLinearDamping(vapor, physics, 0f);
                 _physics.SetAngularDamping(vapor, physics, 0f);
 
-                _throwing.TryThrow(vapor, dir, speed, user: user);
+                _throwing.TryThrow(vapor, dir, speed, user: user,
+                    predicted: false); // Trauma
 
                 var distance = (target.Position - _transformSystem.GetWorldPosition(vaporXform)).Length();
                 var time = (distance / physics.LinearVelocity.Length());

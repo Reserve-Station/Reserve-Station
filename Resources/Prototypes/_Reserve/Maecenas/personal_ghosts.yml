@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: personalGhost
+  id: PersonalGhostCeterEye
+  name: personal-ghost-cetereye
+  ckey: [ Ceterai ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/ceterai.rsi
+    state: animated
+  scale: 0.6, 0.6
+
+- type: personalGhost
+  id: PersonalGhostCa4tuk
+  name: personal-ghost-ca4tuk
+  ckey: [ ca4tuk, AwareFoxy ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/ca4tuk-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostSvarshik
+  name: personal-ghost-svarshik
+  ckey: [ Svarshik ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/svarshik-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostAlreadyTaken
+  name: personal-ghost-already-taken
+  ckey: [ is_already_taken ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/already-taken-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostPZAKusik
+  name: personal-ghost-pzakusik
+  ckey: [ PZAKusik ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/pzakusik-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostThxMqninq
+  name: personal-ghost-thxmqninq
+  ckey: [ MagmaShow, ThxMqninq ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/thxmqninq-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostPerlovka
+  name: personal-ghost-perlovka
+  ckey: [ perlovka_is_my_name ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/perlovka_is_my_name.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostGooseInAHat
+  name: personal-ghost-goose-in-a-hat
+  ckey: [ Mr_Samuel ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/goose-in-a-hat-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostGlagol
+  name: personal-ghost-glagol
+  ckey: [ _elster_ ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/glagol-ghost.rsi
+    state: animated
+
+- type: personalGhost
+  id: PersonalGhostFelix163
+  name: personal-ghost-felix163
+  ckey: [ felix163 ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/felix163-ghost.rsi
+    state: animated
+
+# - type: personalGhost
+#   id: PersonalGhostCyou
+#   name: personal-ghost-cyou
+#   ckey: [ cyou ]
+#   sprite:
+#     sprite: _Reserve/Maecenas/Personal/Ghosts/cyou-ghost.rsi
+#     state: animated
+
+- type: personalGhost
+  id: PersonalGhostValentinos
+  name: personal-ghost-valentinos
+  ckey: [ Valentinos ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/valentinos-ghost.rsi
+    state: animated
+  scale: 0.4, 0.4
+
+- type: personalGhost
+  id: PersonalGhostLordich
+  name: personal-ghost-lordich
+  ckey: [ Lordich_ ]
+  sprite:
+    sprite: _Reserve/Maecenas/Personal/Ghosts/lordich-ghost.rsi
+    state: animated
+  scale: 0.6, 0.6

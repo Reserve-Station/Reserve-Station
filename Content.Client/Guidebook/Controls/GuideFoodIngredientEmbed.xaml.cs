@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Client._Reserve.Guidebook; // Reserve edit: Guidebook lazy loading
 using Content.Client.Guidebook;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Message;
@@ -80,7 +81,7 @@ public sealed partial class GuideFoodIngredientEmbed : PanelContainer, IDocument
 
         AnchorPrototype = entity;
 
-        IconContainer.AddChild(new GuideEntityEmbed(entity.ID, false, false, registerAsGuideAnchor: false));
+        IconContainer.AddChild(new GuidebookPrototypeIcon(entity.ID)); // Reserve edit: Guidebook lazy loading
         IngredientName.SetMarkup(entity.Name);
 
         if (string.IsNullOrWhiteSpace(entity.Description))

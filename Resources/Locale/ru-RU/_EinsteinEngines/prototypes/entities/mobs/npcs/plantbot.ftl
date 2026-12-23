@@ -1,7 +1,9 @@
 ent-MobPlantbot = растенибот
     .desc = Лучший друг ботаника!
-ent-SpawnMobPlantbot = спавнер растенибота
+    .suffix = Минибот, AI
+ent-SpawnMobPlantbot = спавнер - { ent-MobPlantbot }
     .desc = { ent-MarkerBase.desc }
+    .suffix = Минибот
 ent-SpawnMobPlantbotChance10 = { ent-SpawnMobPlantbot }
     .desc = { ent-SpawnMobPlantbot.desc }
-    .suffix = Шанс 10%
+    .suffix = Минибот, Шанс 10%

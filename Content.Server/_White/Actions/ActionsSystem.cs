@@ -4,7 +4,7 @@ using Content.Shared._White.Actions.Events;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Coordinates;
 using Content.Shared.DoAfter;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Robust.Server.Audio;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -140,7 +140,7 @@ public sealed class ActionsSystem : EntitySystem
         if (entProtoId == null || CheckTileBlocked(coordinates, collisionLayer, collisionMask))
             return false;
 
-        Spawn(entProtoId, coordinates);
+        SpawnAtPosition(entProtoId, coordinates);  // Reserve edit: Arachnageddon
 
         return true;
     }

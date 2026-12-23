@@ -1,0 +1,11 @@
+- type: entity
+  parent: SuitStorageBase
+  id: SuitStorageInteQSyndicateHardsuit
+  suffix: InteQ (Syndicate)
+  components:
+  - type: StorageFill
+    contents:
+        - id: NitrogenTankFilled
+        - id: OxygenTankFilled
+        - id: ClothingOuterHardsuitSyndicateInteQ
+        - id: ClothingMaskBreath

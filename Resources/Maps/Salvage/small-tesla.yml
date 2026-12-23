@@ -13,7 +13,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: grid
+      name: Обломок с теслой  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -2.359375,-0.625
 

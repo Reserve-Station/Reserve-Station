@@ -14,7 +14,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Crappy PR-148
+      name: Хлипкий PR-148  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -3.7901773,-19.785557
       parent: invalid

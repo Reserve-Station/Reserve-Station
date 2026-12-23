@@ -14,8 +14,8 @@
     - Moth
     - Reptilian
     - SlimePerson
-    # Goobstation
-    # - Felinid
+    # Reserve
+    - Felinid
     - Gingerbread
     - Harpy
     - Vox
@@ -82,13 +82,13 @@
   localizedText:
     ru-RU: "/ServerInfo/_Reserve/Guidebook/Mobs/SlimePerson.xml"
 
-# Goobstation
-#- type: guideEntry
-#  id: Felinid
-#  name: species-name-felinid
-#  text: "/ServerInfo/Guidebook/Mobs/Felinid.xml"
-#  localizedText:
-#    ru-RU: "/ServerInfo/_Reserve/Guidebook/Mobs/Felinid.xml"
+# Reserve edit - restored
+- type: guideEntry
+  id: Felinid
+  name: species-name-felinid
+  text: "/ServerInfo/Guidebook/Mobs/Felinid.xml"
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Mobs/Felinid.xml"
 
 - type: guideEntry
   id: Gingerbread

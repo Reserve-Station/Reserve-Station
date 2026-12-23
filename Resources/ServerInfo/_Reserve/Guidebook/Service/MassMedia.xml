@@ -1,0 +1,88 @@
+<Document>
+# СМИ: новости и радио
+Экипаж должен знать, что происходит на станции, - и хорошо бы, чтобы при этом ему было интересно. Этим занимаются [color=#9fed58]репортёр[/color] и [color=#9fed58]радиоведущий[/color]. Оба подчиняются Главе Персонала.
+
+# Репортёр
+Репортёр собирает новости, берёт интервью, пишет статьи и ведёт репортажи с места событий. Подробнее о правилах работы - в [textlink="СРП репортёра" link="ReporterSOP"], а о том, как красиво оформлять тексты, - в руководстве [textlink="Письмо и оформление" link="Writing"].
+
+## Снаряжение
+С начала смены у вас есть [color=#9fed58]диктофон[/color] с парой кассет и микрофон. Диктофон записывает всё, что говорят рядом, - идеально для интервью. Запись потом можно воспроизвести или передать кассету радиоведущему.
+<Box>
+<GuideEntityEmbed Entity="TapeRecorder"/>
+<GuideEntityEmbed Entity="CassetteTape"/>
+<GuideEntityEmbed Entity="MicrophoneInstrument"/>
+</Box>
+
+## Публикация новостей
+Статьи публикуются через [color=#9fed58]консоль управления новостями[/color] в вашей редакции. Опубликованные новости экипаж читает в своих КПК - через картридж новостей. Пишите честно и интересно: сплетни и клевета могут закончиться разговором с юристом или службой безопасности.
+<Box>
+<GuideEntityEmbed Entity="ComputerMassMedia"/>
+<GuideEntityEmbed Entity="SignNews" Caption=" "/>
+<GuideEntityEmbed Entity="NewsReaderCartridge"/>
+</Box>
+
+Для бумажных изданий новостей можно использовать [color=#9fed58]печать проверки фактов[/color] (она не проверяет факты - это делаете вы).
+<Box>
+<GuideEntityEmbed Entity="RubberStampReporter"/>
+</Box>
+
+## Телевидение
+Репортёр может вести прямые трансляции. [color=#9fed58]Нательная камера[/color] (её можно взять в снаряжении) и переносные развлекательные камеры передают изображение на телевизоры станции - экипаж сможет смотреть ваш репортаж в реальном времени. Камеры работают через развлекательный роутер.
+<Box>
+<GuideEntityEmbed Entity="SurveillanceWirelessCameraBodyEntertainment"/>
+<GuideEntityEmbed Entity="SurveillanceWirelessCameraMovableEntertainment"/>
+<GuideEntityEmbed Entity="SurveillanceCameraWirelessRouterEntertainment"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="ComputerTelevision"/>
+<GuideEntityEmbed Entity="WallmountTelevision"/>
+<GuideEntityEmbed Entity="HolopadServiceNewsroom"/>
+</Box>
+
+# Радиоведущий
+Радиоведущий ведёт [color=#9fed58]станционное радио[/color]: болтает в прямом эфире, берёт интервью у гостей студии, ставит музыку и зачитывает новости.
+<Box>
+<GuideEntityEmbed Entity="ClothingHeadsetAltRadioHost"/>
+<GuideEntityEmbed Entity="MicrophoneInstrument"/>
+</Box>
+
+## Как работает радиостанция
+- [bold]Сервер станционного радио[/bold] - это микрофон эфира. Всё, что говорят рядом с ним (без преград), транслируется на канал радиоэфира. Серверу нужно питание.
+- [bold]Станционные радиоприёмники[/bold] расставлены по станции и озвучивают эфир вслух всем, кто стоит рядом. Приёмник можно выключить.
+- [bold]Радиорубка[/bold] (rig) связывает студийную аппаратуру с сервером.
+- [bold]Проигрыватель пластинок[/bold] играет музыку с виниловых пластинок. Если проигрыватель связан мультитулом с радиорубкой, а радиорубка - с сервером, музыка зазвучит из всех приёмников станции.
+- [bold]Кассетная дека[/bold] воспроизводит кассеты - например, записанные репортёром интервью или заранее подготовленный подкаст.
+<Box>
+<GuideEntityEmbed Entity="StationRadioServer"/>
+<GuideEntityEmbed Entity="StationRadioRig"/>
+<GuideEntityEmbed Entity="StationRadioReceiver"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="VinylPlayer"/>
+<GuideEntityEmbed Entity="VinylDiskBanana"/>
+<GuideEntityEmbed Entity="TapeDeck"/>
+<GuideEntityEmbed Entity="CassetteTape"/>
+</Box>
+
+Если что-то сломали, оборудование можно пересобрать: платы приёмников печатаются в техфабе, а платы сервера и радиорубки - после соответствующего исследования.
+<GuideTechnologyEmbed Technology="RadioMusicCommunications"/>
+
+Опытные радиоведущие могут взять в снаряжение конверт для пластинок, а со временем - и золотой.
+<Box>
+<GuideEntityEmbed Entity="VinylSleeveBlack"/>
+<GuideEntityEmbed Entity="VinylSleeveGold"/>
+</Box>
+
+Ещё в снаряжении радиоведущего есть [bold]громкоговоритель[/bold] - с ним ваш голос услышат даже в самой шумной толпе, - и набор [bold]химсветов[/bold] для вечеринок.
+<Box>
+<GuideEntityEmbed Entity="Megaphone"/>
+<GuideEntityEmbed Entity="GlowstickPurple"/>
+<GuideEntityEmbed Entity="GlowstickBlue"/>
+<GuideEntityEmbed Entity="GlowstickYellow"/>
+</Box>
+
+# Работаем вместе
+Репортёр и радиоведущий - естественные союзники: репортёр добывает новости, радиоведущий выдаёт их в эфир. Приглашайте в студию музыкантов, клоунов, глав отделов и просто интересных людей. Во время тревоги помогайте командованию доносить важные объявления - но не сейте панику.
+
+[textlink="Радио и связь" link="Radio"] · [textlink="Артисты" link="Entertainment"]
+</Document>

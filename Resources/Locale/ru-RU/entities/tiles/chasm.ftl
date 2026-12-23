@@ -7,5 +7,5 @@ ent-FloorDesertChasm = { ent-FloorChasmEntity }
     .suffix = Пустыня
     .desc = { ent-FloorChasmEntity.desc }
 ent-FloorSnowChasm = { ent-FloorChasmEntity }
-    .suffix = Снег
+    .suffix = Зима, Снег
     .desc = { ent-FloorChasmEntity.desc }

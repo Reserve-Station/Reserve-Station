@@ -176,6 +176,7 @@ guide-entry-breakfast-recipes = Breakfast Foods
 guide-entry-moth-recipes = Moth Foods
 guide-entry-pasta-recipes = Pastas & Noodles
 guide-entry-dessert-recipes = Desserts & Pastries
+guide-entry-donut-recipes = Donuts
 guide-entry-soup-recipes = Soups & Stews
 guide-entry-pie-recipes = Pies & Tarts
 guide-entry-barsandcookies-recipes = Bars & Cookies

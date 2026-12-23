@@ -1,0 +1,10 @@
+names-ocg-leader-first-1 = Colonel
+names-ocg-leader-first-2 = Lieutenant Colonel
+names-ocg-leader-first-3 = Major
+names-ocg-leader-first-4 = Captain
+names-ocg-leader-first-5 = Lieutenant
+names-ocg-first-1 = Warrant Officer
+names-ocg-first-2 = Sergeant Major
+names-ocg-first-3 = Sergeant
+names-ocg-first-4 = Lance Corporal
+names-ocg-first-5 = Private

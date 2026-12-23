@@ -1,0 +1,10 @@
+marking-HumanHairCurly = Кудрявая
+marking-HumanHairGloomyMedium = Мрачная средняя чёлка
+marking-HumanHairHalfshaveSnout = Полубритая 2 (подстриженная)
+marking-HumanHairJessica = Джессика
+marking-HumanHairShorthair4 = Короткая 4
+marking-HumanHairSlimedropletAlt = Слайм (капля, альт.)
+marking-HumanHairSlimetendrilsAlt = Слайм (усики, альт.)
+marking-HumanHairSpicy = Пикантная
+marking-HumanHairTwintailFloor = Два хвостика (до пола)
+marking-HumanHairVeryshortovereye = Очень короткая (на глаз)

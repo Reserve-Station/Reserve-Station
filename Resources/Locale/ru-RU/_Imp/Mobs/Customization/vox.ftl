@@ -1,16 +1,16 @@
 # Chest
 
-marking-ScarsVoxClawTorso = Царапина от когтя
+marking-ScarsVoxClawTorso = Вокс - грудь (царапина от когтя)
 
 marking-ScarsVoxClawTorso-claw = Царапина от когтя
 
-marking-SpotsChest = Пятнистая грудь
+marking-SpotsChest = Вокс - грудь (пятнистая)
 
 marking-SpotsChest-spots1 = Пятна
 
 marking-SpotsChest-spots2 = Живот
 
-marking-VChest = V-образный
+marking-VChest = Вокс - грудь (V-образный)
 
 marking-VChest-v1 = Верх
 
@@ -18,67 +18,67 @@ marking-VChest-v2 = Средина
 
 marking-VChest-v3 = Низ
 
-marking-VoxBelly = Живот
+marking-VoxBelly = Вокс - живот
 
 marking-VoxBelly-belly = Живот
 
-marking-VoxChestPlumage = Оперение груди
+marking-VoxChestPlumage = Вокс - грудь (оперение)
 
 marking-VoxChestPlumage-plumage = Оперение груди
 
-marking-VoxScarIncision = Рубец (Разрез)
+marking-VoxScarIncision = Вокс - грудь (рубец, разрез)
 
-marking-VoxScarIncision-scarincision = Рубец (Разрез)
+marking-VoxScarIncision-scarincision = Рубец (разрез)
 
-marking-VoxScarMangled = Рубец (Израненный)
+marking-VoxScarMangled = Вокс - грудь (рубец, израненный)
 
-marking-VoxScarMangled-scarmangled = Рубец (Израненный)
+marking-VoxScarMangled-scarmangled = Рубец (израненный)
 
-marking-VoxScarSpinal = Рубец (Позвоночный)
+marking-VoxScarSpinal = Вокс - грудь (рубец, позвоночный)
 
-marking-VoxScarSpinal-scarspinal = Рубец (Позвоночный)
+marking-VoxScarSpinal-scarspinal = Рубец (позвоночный)
 
-marking-VoxTailSingleStripe = Одинарная полоса на хвосте
+marking-VoxTailSingleStripe = Вокс - хвост (одинарная полоса)
 
 marking-VoxTailSingleStripe-tailsinglestripe = Одинарная полоса на хвосте
 
-marking-VoxTailStripes = Полосы на хвосте
+marking-VoxTailStripes = Вокс - хвост (полосы)
 
 marking-VoxTailStripes-tailstripes = Полосы на хвосте
 
-marking-ScarsVoxBigslashLeftHead = Большой разрез (слева)
+marking-ScarsVoxBigslashLeftHead = Вокс - голова (большой разрез, слева)
 
 marking-ScarsVoxBigslashLeftHead-bigslashleft = Большой разрез (слева)
 
-marking-ScarsVoxBigslashRightHead = Большой разрез (справа)
+marking-ScarsVoxBigslashRightHead = Вокс - голова (большой разрез, справа)
 
 marking-ScarsVoxBigslashRightHead-roadrashright = Большой разрез (справа)
 
-marking-ScarsVoxRoadrashLeftHead = Ссадина (слева)
+marking-ScarsVoxRoadrashLeftHead = Вокс - голова (ссадина, слева)
 
 marking-ScarsVoxRoadrashLeftHead-roadrashleft = Ссадина (слева)
 
-marking-ScarsVoxRoadrashRightHead = Ссадина (справа)
+marking-ScarsVoxRoadrashRightHead = Вокс - голова (ссадина, справа)
 
 marking-ScarsVoxRoadrashRightHead-roadrashright = Ссадина (справа)
 
-marking-ScarsVoxSlashLeftHead = Рубец (слева)
+marking-ScarsVoxSlashLeftHead = Вокс - голова (рубец, слева)
 
 marking-ScarsVoxSlashLeftHead-slashleft = Рубец (слева)
 
-marking-ScarsVoxSlashRightHead = Рубец (справа)
+marking-ScarsVoxSlashRightHead = Вокс - голова (рубец, справа)
 
 marking-ScarsVoxSlashRightHead-slashright = Рубец (справа)
 
-marking-VoxCheeks = Щёки
+marking-VoxCheeks = Вокс - щёки
 
 marking-VoxCheeks-cheeks = Щёки
 
-marking-VoxEarhole = Барабанная перепонка
+marking-VoxEarhole = Вокс - уши (барабанная перепонка)
 
 marking-VoxEarhole-earhole = Барабанная перепонка
 
-marking-VoxHeadGradient = Градиент
+marking-VoxHeadGradient = Вокс - голова (градиент)
 
 marking-VoxHeadGradient-gradient1 = Перед
 
@@ -86,91 +86,91 @@ marking-VoxHeadGradient-gradient2 = Средина
 
 marking-VoxHeadGradient-gradient3 = Зад
 
-marking-VoxNeckband = Шейная повязка
+marking-VoxNeckband = Вокс - голова (шейная повязка)
 
 marking-VoxNeckband-neckband = Шейная повязка
 
-marking-VoxScarBlasted = Рубец (Обожжённый)
+marking-VoxScarBlasted = Вокс - голова (рубец, обожжённый)
 
-marking-VoxScarBlasted-scarheadblasted = Рубец (Обожжённый)
+marking-VoxScarBlasted-scarheadblasted = Рубец (обожжённый)
 
-marking-VoxBeakColor = Клюв с цветом
+marking-VoxBeakColor = Вокс - клюв (окрашиваемый)
 
 marking-VoxBeakColor-color = Клюв с цветом
 
-marking-VoxBeakSplit = Разделённый цвет клюва
+marking-VoxBeakSplit = Вокс - клюв (двухцветный)
 
 marking-VoxBeakSplit-split1 = Верх
 
 marking-VoxBeakSplit-split2 = Низ
 
-marking-VoxBeakTipped = Окантовка клюва
+marking-VoxBeakTipped = Вокс - клюв (с кончиком)
 
 marking-VoxBeakTipped-tipped = Окантовка клюва
 
-marking-VoxBeak = Стандартный клюв
+marking-VoxBeak = Вокс - клюв (острый)
 
-marking-SpotsArmR = Пятнистая правая рука
+marking-SpotsArmR = Вокс - правая рука (пятнистая)
 
 marking-SpotsArmR-spots = Пятнистая правая рука
 
-marking-VoxArmsStripesRHand = Полосы (правая рука)
+marking-VoxArmsStripesRHand = Вокс - правая рука (полосы)
 
 marking-VoxArmsStripesRHand-stripes = Полосы (правая рука)
 
-marking-VoxRArmScales = Чешуя руки правая
+marking-VoxRArmScales = Вокс - правая рука (чешуя)
 
-marking-SpotsArmL = Пятнистая левая рука
+marking-SpotsArmL = Вокс - левая рука (пятнистая)
 
 marking-SpotsArmL-spots = Пятнистая левая рука
 
-marking-VoxArmsStripesLHand = Полосы (левая рука)
+marking-VoxArmsStripesLHand = Вокс - левая рука (полосы)
 
 marking-VoxArmsStripesLHand-stripes = Полосы (левая рука)
 
-marking-VoxLArmScales = Чешуя руки левая
+marking-VoxLArmScales = Вокс - левая рука (чешуя)
 
-marking-FeatheredLegR = Опёртая правая нога
+marking-FeatheredLegR = Вокс - правая нога (оперённая)
 
 marking-FeatheredLegR-feathered = Опёртая правая нога
 
-marking-VoxLegGradientRLeg = Сплошной (правая нога)
+marking-VoxLegGradientRLeg = Вокс - правая нога (сплошной)
 
 marking-VoxLegGradientRLeg-gradient = Сплошной (правая нога)
 
-marking-VoxLegsStripesRLeg = Полосы (правая)
+marking-VoxLegsStripesRLeg = Вокс - правая нога (полосы)
 
 marking-VoxLegsStripesRLeg-stripes = Полосы (правая)
 
-marking-VoxRLegScales = Чешуя ноги правая
+marking-VoxRLegScales = Вокс - правая нога (чешуя)
 
-marking-FeatheredLegL = Опёртая левая нога
+marking-FeatheredLegL = Вокс - левая нога (оперённая)
 
 marking-FeatheredLegL-feathered = Опёртая левая нога
 
-marking-VoxLegGradientLLeg = Сплошной (левая нога)
+marking-VoxLegGradientLLeg = Вокс - левая нога (сплошной)
 
 marking-VoxLegGradientLLeg-gradient = Сплошной (левая нога)
 
-marking-VoxLegsStripesLLeg = Полосы (левая)
+marking-VoxLegsStripesLLeg = Вокс - левая нога (полосы)
 
 marking-VoxLegsStripesLLeg-stripes = Полосы (левая)
 
-marking-VoxLLegScales = Чешуя ноги левая
+marking-VoxLLegScales = Вокс - левая нога (чешуя)
 
-marking-VoxFootGradientLFoot = Сплошной (левая ступня)
+marking-VoxFootGradientLFoot = Вокс - левая стопа (сплошной)
 
-marking-VoxFootGradientLFoot-gradient = Сплошной (левая ступня)
+marking-VoxFootGradientLFoot-gradient = Сплошной (левая стопа)
 
-marking-VoxLFootScales = Чешуя стопы левая
+marking-VoxLFootScales = Вокс - левая стопа (чешуя)
 
-marking-VoxFootGradientRFoot = Сплошной (правая ступня)
+marking-VoxFootGradientRFoot = Вокс - правая стопа (сплошной)
 
-marking-VoxFootGradientRFoot-gradient = Сплошной (правая ступня)
+marking-VoxFootGradientRFoot-gradient = Сплошной (правая стопа)
 
-marking-VoxRFootScales = Чешуя стопы правая
+marking-VoxRFootScales = Вокс - правая стопа (чешуя)
 
-marking-VoxHandGradientLHand = Градиент (левая рука)
+marking-VoxHandGradientLHand = Вокс - левая рука (градиент)
 
 marking-VoxHandGradientLHand-gradient1 = Низ
 
@@ -178,13 +178,13 @@ marking-VoxHandGradientLHand-gradient2 = Средина
 
 marking-VoxHandGradientLHand-gradient3 = Верх
 
-marking-VoxLArmProsthetic = Протез (левая)
+marking-VoxLArmProsthetic = Вокс - левая рука (протез)
 
 marking-VoxLArmProsthetic-prosthetic = Протез (левая)
 
-marking-VoxLHandScales = Чешуя (левая)
+marking-VoxLHandScales = Вокс - левая кисть (чешуя)
 
-marking-VoxHandGradientRHand = Градиент (правая рука)
+marking-VoxHandGradientRHand = Вокс - правая рука (градиент)
 
 marking-VoxHandGradientRHand-gradient1 = Низ
 
@@ -192,53 +192,53 @@ marking-VoxHandGradientRHand-gradient2 = Средина
 
 marking-VoxHandGradientRHand-gradient3 = Верх
 
-marking-VoxRArmProsthetic = Протез (правая)
+marking-VoxRArmProsthetic = Вокс - правая рука (протез)
 
 marking-VoxRArmProsthetic-prosthetic = Протез (правая)
 
-marking-VoxRHandScales = Чешуя руки правая
+marking-VoxRHandScales = Вокс - правая кисть (чешуя)
 
 marking-BeardPadovana = Падована
 
 marking-BeardPadovana-padovana = Падована
 
-marking-LargeWattle = Кожистый нарост (Большой)
+marking-LargeWattle = Вокс - голова (серёжка, большая)
 
-marking-LargeWattle-largewattle = Кожистый нарост (Большой)
+marking-LargeWattle-largewattle = Кожистый нарост (большой)
 
-marking-SmallWattle = Кожистый нарост (Малый)
+marking-SmallWattle = Вокс - голова (серёжка, малая)
 
-marking-SmallWattle-smallwattle = Кожистый нарост (Малый)
+marking-SmallWattle-smallwattle = Кожистый нарост (малый)
 
 marking-HairPadovana = Падована
 
 marking-HairPadovana-padovana = Падована
 
-marking-HijabSimpleVox = Хиджаб (Простой)
+marking-HijabSimpleVox = Хиджаб (простой)
 
-marking-HijabSimpleVox-hijabsimple = Хиджаб (Простой)
+marking-HijabSimpleVox-hijabsimple = Хиджаб (простой)
 
-marking-HijabFashionableVox = Хиджаб (Модный)
+marking-HijabFashionableVox = Хиджаб (модный)
 
-marking-HijabFashionableVox-hijabchic = Хиджаб (Модный)
+marking-HijabFashionableVox-hijabchic = Хиджаб (модный)
 
-marking-LargeComb = Гребень (Большой)
+marking-LargeComb = Вокс - гребень (большой)
 
-marking-LargeComb-largecomb = Гребень (Большой)
+marking-LargeComb-largecomb = Гребень (большой)
 
-marking-TichelSimpleVox = Тичель (Простой)
+marking-TichelSimpleVox = Тихель (простой)
 
-marking-TichelSimpleVox-tichelsimple = Тичель (Простой)
+marking-TichelSimpleVox-tichelsimple = Тихель (простой)
 
-marking-TichelFashionableVox = Тичель (Модный)
+marking-TichelFashionableVox = Тихель (модный)
 
-marking-TichelFashionableVox-tichelfashionable = Тичель (Модный)
+marking-TichelFashionableVox-tichelfashionable = Тихель (модный)
 
 marking-VoxBald = Лысеющий
 
 marking-VoxBald-balding = Лысеющий
 
-marking-VoxEmover = Emover
+marking-VoxEmover = Эмовер
 
 marking-VoxEmover-hairemover = Emover
 
@@ -250,7 +250,7 @@ marking-VoxWindswept = Разметённый ветром
 
 marking-VoxWindswept-hairwindswept = Разметённый ветром
 
-marking-SideQuills = Щетинки
+marking-SideQuills = Вокс - голова (иглы по бокам)
 
 marking-SideQuills-quills1 = Верх и низ
 
@@ -258,7 +258,7 @@ marking-SideQuills-quills2 = Средний верх
 
 marking-SideQuills-quills3 = Средний низ
 
-marking-VoxStreamers = Ленты
+marking-VoxStreamers = Вокс - голова (ленты)
 
 marking-VoxStreamers-streamers1 = Щетинка
 
@@ -266,17 +266,17 @@ marking-VoxStreamers-streamers2 = Пламя
 
 marking-VoxStreamers-streamers3 = Глаз
 
-marking-FriendsOfAFeather = Перо друга
+marking-FriendsOfAFeather = Вокс - тело (перо друга)
 
 marking-FriendsOfAFeather-friendsfeather1 = Перо
 
 marking-FriendsOfAFeather-friendsfeather2 = Перо
 
-marking-SpotsTail = Пятнистый хвост
+marking-SpotsTail = Вокс - хвост (пятнистый)
 
-marking-SpotsTail-spots = Пятнистый хвост
+marking-SpotsTail-spots = Хвост (пятнистый)
 
-marking-TailBloom = Цветение
+marking-TailBloom = Вокс - хвост (цветение)
 
 marking-TailBloom-bloom1 = Цветок
 
@@ -284,11 +284,11 @@ marking-TailBloom-bloom2 = Цветок
 
 marking-TailBloom-bloom3 = Куст
 
-marking-VoxChains = Цепи
+marking-VoxChains = Вокс - тело (цепи)
 
 marking-VoxChains-chains = Цепи
 
-marking-VoxCocktail = Коктейль
+marking-VoxCocktail = Вокс - хвост (коктейль)
 
 marking-VoxCocktail-cocktail1 = Перья
 
@@ -298,58 +298,58 @@ marking-VoxCocktail-cocktail3 = Перья
 
 marking-VoxCocktail-cocktail4 = Хвост
 
-marking-VoxFootSpines = Шипы на ногах
+marking-VoxFootSpines = Вокс - тело (шипы на ногах)
 
 marking-VoxFootSpines-footspines = Шипы на ногах
 
-marking-VoxTailBack = Задний хвост
+marking-VoxTailBack = Вокс - хвост (задний)
 
 marking-VoxBackTail-colorable = Задний хвост
 
-marking-VoxTailBalled = Thrasher
+marking-VoxTailBalled = Вокс - хвост (молотилка)
 
 marking-VoxTailBalled-balled = Thrasher
 
-marking-VoxTailBell = Колокольчик
+marking-VoxTailBell = Вокс - хвост (колокольчик)
 
 marking-VoxTailBell-bell1 = Колокольчик
 
-marking-VoxTailBell-bell2 = Задний хвост
+marking-VoxTailBell-bell2 = Хвост (задний)
 
-marking-VoxTailLantern = Фонарь
+marking-VoxTailLantern = Вокс - хвост (фонарь)
 
 marking-VoxTailLantern-lantern = Фонарь
 
-marking-VoxTailNub = Пупок
+marking-VoxTailNub = Вокс - хвост (обрубок)
 
 marking-VoxTailNub-nub1 = Хвост
 
 marking-VoxTailNub-nub2 = Рубец
 
-marking-VoxTailRaptor = Хищник
+marking-VoxTailRaptor = Вокс - хвост (раптор)
 
 marking-VoxTailRaptor-raptor = Хвост
 
-marking-VoxTailShort1 = Короткий (Вниз)
+marking-VoxTailShort1 = Вокс - хвост (короткий, вниз)
 
 marking-VoxTailShort1-short = Хвост
 
-marking-VoxTailShort2 = Короткий (Вверх)
+marking-VoxTailShort2 = Вокс - хвост (короткий, вверх)
 
 marking-VoxTailShort2-short2 = Хвост
 
-marking-VoxTailSmallPlume = Малое перо
+marking-VoxTailSmallPlume = Вокс - хвост (маленький плюмаж)
 
 marking-VoxTailSmallPlume-smallplume = Малое перо
 
-marking-VoxTailSpines = Шипы на хвосте
+marking-VoxTailSpines = Вокс - хвост (шипы)
 
 marking-VoxTailSpines-spines = Шипы на хвосте
 
-marking-VoxTailSplit = Раздвоенный
+marking-VoxTailSplit = Вокс - хвост (раздвоенный)
 
 marking-VoxTailSplit-split = Раздвоенный
 
-marking-VoxSunAndMoon = Солнце и Луна
+marking-VoxSunAndMoon = Вокс - тело (Солнце и Луна)
 
 marking-VoxSunAndMoon-sunandmoon = Солнце и Луна

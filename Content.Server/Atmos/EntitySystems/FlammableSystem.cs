@@ -21,7 +21,7 @@ using Content.Shared.Throwing;
 using Content.Shared.Timing;
 using Content.Shared.Toggleable;
 using Content.Shared.Weapons.Melee.Events;
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands;
 using Content.Shared.Temperature.Components;
 using Robust.Server.Audio;
@@ -469,7 +469,10 @@ namespace Content.Server.Atmos.EntitySystems
                 if (curTime > flammable.ResistCompleteTime)
                 {
                     flammable.ResistCompleteTime = null;
-                    flammable.FireStacks -= flammable.FirestackFade * 10f; // EE Plasmamen Change
+                    // Reserve edit start: fire-nerf
+                    if (flammable.FirestackFade > 0f)
+                        flammable.FireStacks -= flammable.FirestackFade * 10f;
+                    // Reserve edit end: fire-nerf
                     UpdateAppearance(uid, flammable);
                 }
 

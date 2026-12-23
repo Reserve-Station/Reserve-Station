@@ -4,7 +4,7 @@ using Content.Shared.Body.Systems;
 using Robust.Shared.GameStates;
 
 // Shitmed Change
-using Content.Goobstation.Maths.FixedPoint;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Content.Shared._Shitmed.Medical.Surgery.Tools;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
@@ -101,7 +101,7 @@ public sealed partial class OrganComponent : Component, ISurgeryToolComponent //
     public string SlotId = string.Empty;
 
     [DataField]
-    public string ToolName { get; set; } = "An organ";
+    public string ToolName { get; set; } = "surgery-tool-name-organ"; // Reserve edit
 
     [DataField]
     public float Speed { get; set; } = 1f;

@@ -1,4 +1,4 @@
-ent-SpawnStraySupplyPod = спавнер капсулы с припасами карго
+ent-SpawnStraySupplyPod = спавнер - капсула с припасами карго
     .desc = { ent-MarkerBase.desc }
-ent-SpawnStraySupplyPodSyndicate = спавнер капсулы с припасами Синдиката
+ent-SpawnStraySupplyPodSyndicate = спавнер - капсула с припасами Синдиката
     .desc = { ent-MarkerBase.desc }

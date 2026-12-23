@@ -1,4 +1,4 @@
-ent-WeaponMechCombatPulseRifle = тяжёлое импульсное ружье ЕЗ-14 мк2
+ent-WeaponMechCombatPulseRifle = тяжёлое импульсное ружьё ЕЗ-14 мк2
     .desc = Стреляет мощным импульсным лазером.
     .suffix = Оружие Меха, Пистолет, Боевой, Импульсный
 ent-WeaponMechCombatImmolationGun = тяжёлая обжигающая лучевая пушка ЗФИ

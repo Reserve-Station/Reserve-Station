@@ -108,7 +108,7 @@
     availableModes:
     - FullAuto
     soundGunshot:
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_auto.ogg # Corvax-Guns
+      path: /Audio/_Reserve/Weapons/Guns/Gunshots/shotgun_auto.ogg # Corvax-Guns
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/empty.ogg
   - type: ItemSlots
@@ -193,7 +193,7 @@
   - type: Gun
     fireRate: 1.7 # Goobstation
     soundGunshot: # Corvax-Guns
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_metal.ogg
+      path: /Audio/_Reserve/Weapons/Guns/Gunshots/shotgun_metal.ogg
 
 
 - type: entity
@@ -220,7 +220,7 @@
   - type: Gun
     #fireRate: 1 # Goobstation
     soundGunshot: # Corvax-Guns
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_alt.ogg
+      path: /Audio/_Reserve/Weapons/Guns/Gunshots/shotgun_alt.ogg
   - type: GunSpreadModifier
     spread: 0.6
   - type: Tag
@@ -247,7 +247,7 @@
   - type: Gun
     fireRate: 3
     soundGunshot: # Corvax-Guns
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_sawed.ogg
+      path: /Audio/_Reserve/Weapons/Guns/Gunshots/shotgun_sawed.ogg
   - type: GunSpreadModifier
     spread: 1.4
   - type: BallisticAmmoProvider
@@ -289,7 +289,7 @@
   - type: Gun
     fireRate: 4
     soundGunshot: # Corvax-Guns
-      path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_pipe.ogg
+      path: /Audio/_Reserve/Weapons/Guns/Gunshots/shotgun_pipe.ogg
   - type: BallisticAmmoProvider
     capacity: 1
   - type: Construction

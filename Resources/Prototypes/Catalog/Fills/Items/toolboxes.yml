@@ -202,15 +202,7 @@
         weight: 1.25
       - id: RubberStampCaptain # ~1/100
         weight: 0.2
-    - !type:GroupSelector # Common clown consumables
-      rolls: 2
-      children:
-      - !type:NestedSelector
-        tableId: SlipTable
-      - id: TrashBananaPeel
-      - id: FoodBanana
-      - id: FoodPieBananaCream
-        weight: 0.75
+    # Reserve edit: Fun clothing goes before consumables, so that bulky items are placed while there is still room
     - !type:GroupSelector # Fun clothing
       prob: 0.75
       children:
@@ -242,6 +234,15 @@
         - id: ClothingHeadHatCatEars
         - id: ClothingHeadHatFancyCrown
         - id: ClothingHeadHatChameleon
+    - !type:GroupSelector # Common clown consumables
+      rolls: 2
+      children:
+      - !type:NestedSelector
+        tableId: SlipTable
+      - id: TrashBananaPeel
+      - id: FoodBanana
+      - id: FoodPieBananaCream
+        weight: 0.75
 
 - type: entityTable
   id: ClownOtherJobTable

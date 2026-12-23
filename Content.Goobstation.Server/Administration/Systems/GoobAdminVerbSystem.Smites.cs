@@ -31,7 +31,7 @@ public sealed partial class GoobAdminVerbSystem
                 ogun.Smite(args.Target, kill: true);
             },
             Impact = LogImpact.Extreme,
-            Message = Loc.GetString("admin-smite-thunderstrike-desc"),
+            Message = string.Join(": ", thunderstrike, Loc.GetString("admin-smite-thunderstrike-desc")),  // Reserve edit: Fix smites
         };
         args.Verbs.Add(thunder);
     }

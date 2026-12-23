@@ -1,5 +1,5 @@
 reagent-name-gin-and-sonic = джин и соник
-reagent-desc-gin-and-sonic = Зачем ежик отправился на Сатурн? Чтобы собрать его кольца!
+reagent-desc-gin-and-sonic = Зачем ёжик отправился на Сатурн? Чтобы собрать его кольца!
 reagent-name-golden-cat = золотой кот
 reagent-desc-golden-cat = Легенды говорят о золотом коте, который продал бургер за целое состояние. Имеет металлический запах.
 reagent-name-pineapple-blast = ананасовый взрыв

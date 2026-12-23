@@ -6,7 +6,7 @@ ent-MobHarpyDummy = манекен { ent-MobHarpyBase }
     .suffix = { species-name-harpy }
 
 ent-ActionHarpyPlayMidi = Играть MIDI
-    .desc = Пойте от души! Щелкните правой кнопкой мыши, чтобы установить инструмент.
+    .desc = Пойте от души! Щёлкните правой кнопкой мыши, чтобы установить инструмент.
 ent-ActionSyrinxChangeVoiceMask = Установить имя
     .desc = Изменить имя, которое слышат другие, на другое.
 ent-ActionToggleFlight = Летать

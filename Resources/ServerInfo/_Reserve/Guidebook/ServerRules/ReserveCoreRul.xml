@@ -23,7 +23,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - [textlink="3. Нарушение игровой атмосферы" link="RuleReserve3"]
   - [textlink="3.1. Победкаёбство" link="RuleReserve31"]
   - [textlink="3.2. Метагейм" link="RuleReserve32"]
-  <!-- - [textlink="3.3. Ограничения на проф. навыки" link="RuleReserve33"]  Не используется -->
   - [textlink="3.4. IC в ООС" link="RuleReserve34"]
   - [textlink="3.5. Мультиаккаунт" link="RuleReserve35"]
   - [textlink="3.6. Выход из роли" link="RuleReserve36"]
@@ -36,5 +35,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   - [textlink="8. Валидхант" link="RuleReserve8"]
   - [textlink="9. ЕРП" link="RuleReserve9"]
   - [textlink="10. Нечестная игра" link="RuleReserve10"]
-  - [textlink="Условия раскрытия антагонистов" link="ConditionsReserve"]
+  - [textlink="Условия раскрытия антагонистов" link="Conditions"]
 </Document>

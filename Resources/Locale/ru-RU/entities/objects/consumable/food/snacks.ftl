@@ -48,7 +48,8 @@ ent-FoodSnackMREBrownieOpen = брауни
     .desc = { ent-FoodSnackMREBrownie.desc }
     .suffix = ИРП
 ent-FoodSnackSwirlLollipop = радужный мега-леденец
-    .desc = Вкусный завитой кружок концентрированного сахара. Кто теперь самый большой ребенок на школьной площадке?
+    .desc = Вкусный завитой кружок концентрированного сахара. Кто теперь самый большой ребёнок на школьной площадке?
+
 ent-FoodPacketTrash = { ent-BaseItem }
     .desc = Это мусор.
 ent-FoodPacketBoritosTrash = пакетик от боритос

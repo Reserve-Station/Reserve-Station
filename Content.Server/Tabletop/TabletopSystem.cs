@@ -25,6 +25,7 @@ namespace Content.Server.Tabletop
     public sealed partial class TabletopSystem : SharedTabletopSystem
     {
         [Dependency] private readonly SharedMapSystem _map = default!;
+        [Dependency] private readonly MetaDataSystem _metaData = default!; // Reserve edit: Ghost warp menu
         [Dependency] private readonly EyeSystem _eye = default!;
         [Dependency] private readonly HandsSystem _hands = default!;
         [Dependency] private readonly ViewSubscriberSystem _viewSubscriberSystem = default!;
@@ -99,7 +100,7 @@ namespace Content.Server.Tabletop
             if (component.HologramsSpawned > component.MaximumHologramsAllowed)
             {
                 _chat.SendAdminAlert($"{EntityManager.ToPrettyString(args.User):user} is attempting to put more holograms than allowed in a gameboard.");
-                _popupSystem.PopupEntity("Nuh uh.", uid, args.User);
+                _popupSystem.PopupEntity(Loc.GetString("tabletop-too-many-holograms"), uid, args.User); // Reserve edit: Localization
                 return;
 
             }
@@ -167,7 +168,7 @@ namespace Content.Server.Tabletop
             OpenSessionFor(actor.PlayerSession, uid);
         }
 
-        private void OnGameShutdown(EntityUid uid, TabletopGameComponent component, ComponentShutdown args)
+        private void OnGameShutdown(EntityUid uid, TabletopGameComponent component, ref ComponentShutdown args)
         {
             CleanupSession(uid);
         }
@@ -183,7 +184,7 @@ namespace Content.Server.Tabletop
                 CloseSessionFor(args.Player, component.Tabletop);
         }
 
-        private void OnGamerShutdown(EntityUid uid, TabletopGamerComponent component, ComponentShutdown args)
+        private void OnGamerShutdown(EntityUid uid, TabletopGamerComponent component, ref ComponentShutdown args)
         {
             if (!TryComp(uid, out ActorComponent? actor))
                 return;

@@ -35,6 +35,12 @@
   - type: Clothing
     sprite: _Goobstation/Clothing/Neck/Misc/nopro.rsi
     quickEquip: true
+  - type: Tag # Reserve
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - SecurityBodycam
 
 - type: entity
   parent: ClothingNeckBase
