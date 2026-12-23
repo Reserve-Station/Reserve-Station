@@ -5,7 +5,7 @@ using Content.Shared.StatusEffectNew;
 
 namespace Content.Goobstation.Shared.Xenobiology;
 
-public sealed class StatusEffectEffectsApplySystem : EntitySystem
+public sealed partial class StatusEffectEffectsApplySystem : EntitySystem // Reserve edit: Trauma Xenobio
 {
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
 

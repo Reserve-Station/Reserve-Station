@@ -12,4 +12,7 @@ public sealed partial class PendingSlimeSpawnComponent : Component
 
     [DataField]
     public ProtoId<BreedPrototype> Breed = "GreyMutation";
+
+    // Container fills can move the marker after MapInit, before its queued deletion.
+    public EntityUid? SpawnedSlime; // Reserve edit: Trauma Xenobio
 }

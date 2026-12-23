@@ -3,6 +3,8 @@
 using Content.Goobstation.Shared.Xenobiology.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Random.Helpers;
+using Robust.Shared.Containers; // Reserve edit: Trauma Xenobio
+using Robust.Shared.Map; // Reserve edit: Trauma Xenobio
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -11,19 +13,50 @@ namespace Content.Goobstation.Shared.Xenobiology.Systems;
 // This handles slime breeding and mutation.
 public partial class XenobiologySystem
 {
+    [Dependency] private MobGrowthSystem _growth = default!; // Reserve edit: Trauma Xenobio
+
     private List<Entity<SlimeComponent>> _splitting = new();
 
     private void InitializeBreeding()
     {
         SubscribeLocalEvent<PendingSlimeSpawnComponent, MapInitEvent>(OnPendingSlimeMapInit);
+        SubscribeLocalEvent<PendingSlimeSpawnComponent, EntGotInsertedIntoContainerMessage>(OnPendingSlimeInserted); // Reserve edit: Trauma Xenobio
         SubscribeLocalEvent<SlimeComponent, MapInitEvent>(OnSlimeMapInit);
     }
 
     private void OnPendingSlimeMapInit(Entity<PendingSlimeSpawnComponent> ent, ref MapInitEvent args)
     {
-        // it sucks but it works and now y*ml warriors can add more slimes 500% faster
+        // Reserve edit start: Trauma Xenobio
+        // Spawn menu previews have no map. TrySpawnInContainer also starts in nullspace.
+        if (_net.IsServer && Transform(ent).MapID != MapId.Nullspace)
+            SpawnPendingSlime(ent);
+    }
+
+    private void OnPendingSlimeInserted(Entity<PendingSlimeSpawnComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (!_net.IsServer || Transform(ent).MapID == MapId.Nullspace)
+            return;
+
+        // EntityTableContainerFill inserts an already initialized marker.
+        if (ent.Comp.SpawnedSlime is { } slime)
+        {
+            if (!TerminatingOrDeleted(slime))
+                _container.Insert(slime, args.Container);
+            return;
+        }
+
+        if (LifeStage(ent) == EntityLifeStage.MapInitialized)
+            SpawnPendingSlime(ent);
+    }
+
+    private void SpawnPendingSlime(Entity<PendingSlimeSpawnComponent> ent)
+    {
+        QueueDel(ent);
         if (SpawnSlime(ent, ent.Comp.BasePrototype, ent.Comp.Breed) is not { } slime)
             return;
+
+        ent.Comp.SpawnedSlime = slime.Owner;
+        // Reserve edit end: Trauma Xenobio
 
         var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
 
@@ -131,9 +164,12 @@ public partial class XenobiologySystem
 
         _appearance.SetData(newEntityUid, XenoSlimeVisuals.Color, newSlime.SlimeColor);
         var breedName = Loc.GetString(newBreed.BreedName);
-        _meta.SetEntityName(newEntityUid, breedName);
+        // Reserve edit start: Trauma Xenobio
         if (TryComp<MobGrowthComponent>(newEntityUid, out var growth))
-            growth.BaseEntityName = breedName;
+            _growth.SetBaseName((newEntityUid, growth), breedName);
+        else if (_net.IsServer)
+            _meta.SetEntityName(newEntityUid, breedName);
+        // Reserve edit end: Trauma Xenobio
 
         return (newEntityUid, newSlime);
     }
