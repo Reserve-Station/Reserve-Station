@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// Reserve edit start: Trauma Xenobio
 using Content.Shared.EntityEffects;
 using Content.Shared.StatusEffectNew;
 
 namespace Content.Goobstation.Shared.Xenobiology;
 
-public sealed partial class StatusEffectEffectsApplySystem : EntitySystem // Reserve edit: Trauma Xenobio
+public sealed partial class StatusEffectEffectsApplySystem : EntitySystem
 {
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
 
@@ -34,3 +35,4 @@ public sealed partial class StatusEffectEffectsApplySystem : EntitySystem // Res
         _effects.ApplyEffects(args.Target, effectsOnRemoval);
     }
 }
+// Reserve edit end: Trauma Xenobio

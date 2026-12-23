@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Reserve edit start: Trauma Xenobio
 - type: entity
   parent: FoodInjectableBase
   id: Nutrislime
@@ -19,3 +20,4 @@
         reagents:
         - ReagentId: Nutrislime
           Quantity: 15
+# Reserve edit end: Trauma Xenobio

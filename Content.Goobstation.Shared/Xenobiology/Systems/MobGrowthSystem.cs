@@ -103,10 +103,10 @@ public sealed partial class MobGrowthSystem : EntitySystem
 
         _appearance.SetData(ent, GrowthStateVisuals.Sprite, sprite, appearance);
 
-        // Reserve edit start: Trauma Xenobio
-        UpdateName(ent, stageData);
+        UpdateName(ent, stageData); // Reserve edit: Trauma Xenobio
     }
 
+    // Reserve edit start: Trauma Xenobio
     public void SetBaseName(Entity<MobGrowthComponent> ent, string name)
     {
         ent.Comp.BaseEntityName = name;
@@ -123,8 +123,8 @@ public sealed partial class MobGrowthSystem : EntitySystem
             name = Loc.GetString("mob-growth-name", ("stage", Loc.GetString(stage.DisplayName)), ("name", name));
 
         _metaData.SetEntityName(ent, name);
-        // Reserve edit end: Trauma Xenobio
     }
+    // Reserve edit end: Trauma Xenobio
 
     #endregion
 }

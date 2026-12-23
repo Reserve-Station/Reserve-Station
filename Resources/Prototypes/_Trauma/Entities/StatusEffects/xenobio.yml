@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Reserve edit start: Trauma Xenobio
 # for delayed entity effects
 - type: entity
   abstract: true
@@ -32,10 +33,11 @@
     effectsOnRemoval:
     - !type:DoSmokeEffect
       duration: 10
-      spreadAmount: 75 # Reserve edit: Trauma Xenobio
+      spreadAmount: 75
       smokePrototype: AluminiumMetalFoam
     - !type:PlaySoundEffect
       sound:
         path: /Audio/Effects/extinguish.ogg
     - !type:Delete
       queued: true
+# Reserve edit end: Trauma Xenobio

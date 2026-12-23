@@ -160,11 +160,11 @@ public partial class XenobiologySystem
         // Reserve edit start: Trauma Xenobio
         if (_net.IsServer && _slimes.Count > 0)
             TransferReagents(ent, _slimes);
-        // Reserve edit end: Trauma Xenobio
 
         _containerSystem.EmptyContainer(ent.Comp.Stomach);
         _latch.Unlatch(ent);
         PredictedQueueDel(ent);
+        // Reserve edit end: Trauma Xenobio
     }
 
     // Reserve edit start: Trauma Xenobio
@@ -228,8 +228,8 @@ public partial class XenobiologySystem
             _appearance.SetData(newEntityUid, XenoSlimeVisuals.Shader, newSlime.Shader);
 
         _appearance.SetData(newEntityUid, XenoSlimeVisuals.Color, newSlime.SlimeColor);
-        var breedName = Loc.GetString(newBreed.BreedName);
         // Reserve edit start: Trauma Xenobio
+        var breedName = Loc.GetString(newBreed.BreedName);
         if (TryComp<MobGrowthComponent>(newEntityUid, out var growth))
             _growth.SetBaseName((newEntityUid, growth), breedName);
         else if (_net.IsServer)
