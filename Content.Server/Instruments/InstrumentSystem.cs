@@ -125,18 +125,14 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (instrument.Playing)
             return;
 
+        // The client starts playing locally right away, so a rejected start has to stop it.
         if (_timing.CurTime < instrument.NextStart)
         {
-            instrument.PendingStart = true;
+            RaiseNetworkEvent(new InstrumentStopMidiEvent(msg.Uid), args.SenderSession);
+            _popup.PopupEntity(Loc.GetString("instrument-component-start-cooldown-message"), uid, args.SenderSession, PopupType.SmallCaution);
             return;
         }
 
-        StartPlaying(uid, instrument);
-    }
-
-    private void StartPlaying(EntityUid uid, InstrumentComponent instrument)
-    {
-        instrument.PendingStart = false;
         instrument.NextStart = _timing.CurTime + MidiStartCooldown;
         // Reserve edit end
         instrument.Playing = true;
@@ -144,9 +140,10 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
     }
 
     // Reserve edit start: Instrument toggle spam fix
-    private Filter InstrumentFilter(EntityUid uid)
+    private Filter InstrumentFilter(EntityUid uid, ICommonSession? except = null)
     {
-        return TerminatingOrDeleted(uid) ? Filter.Broadcast() : Filter.Pvs(uid, entityManager: EntityManager);
+        var filter = TerminatingOrDeleted(uid) ? Filter.Broadcast() : Filter.Pvs(uid, entityManager: EntityManager);
+        return except == null ? filter : filter.RemovePlayer(except);
     }
     // Reserve edit end
 
@@ -160,7 +157,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
             return;
 
-        Clean(uid, instrument);
+        Clean(uid, instrument, args.SenderSession); // Reserve edit: Instrument toggle spam fix
     }
 
 
@@ -230,12 +227,13 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             if (!instrument.Playing)
             {
                 if (_timing.CurTime < instrument.NextStart)
+                {
+                    _popup.PopupEntity(Loc.GetString("instrument-component-start-cooldown-message"), uid, args.SenderSession, PopupType.SmallCaution);
                     return;
+                }
 
                 instrument.NextStart = _timing.CurTime + MidiStartCooldown;
             }
-
-            instrument.PendingStart = false;
             // Reserve edit end
             instrument.Master = master;
             instrument.FilteredChannels.SetAll(false);
@@ -261,12 +259,17 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
             return;
 
+        // Reserve edit start: Instrument toggle spam fix
+        if (msg.Channel < 0 || msg.Channel >= RobustMidiEvent.MaxChannels)
+            return;
+        // Reserve edit end
+
         if (msg.Channel == RobustMidiEvent.PercussionChannel && !instrument.AllowPercussion)
             return;
 
         instrument.FilteredChannels[msg.Channel] = msg.Value;
 
-        if (msg.Value)
+        if (msg.Value && instrument.Playing) // Reserve edit: Instrument toggle spam fix
         {
             // Prevent stuck notes when turning off a channel... Shrimple.
             RaiseNetworkEvent(new InstrumentMidiEventEvent(msg.Uid, new[] { RobustMidiEvent.AllNotesOff((byte) msg.Channel, 0) }), InstrumentFilter(uid)); // Reserve edit: Instrument toggle spam fix
@@ -348,7 +351,8 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         return list.ToArray();
     }
 
-    public void Clean(EntityUid uid, InstrumentComponent? instrument = null)
+    // Reserve edit: Instrument toggle spam fix, except skips a player who already stopped locally
+    public void Clean(EntityUid uid, InstrumentComponent? instrument = null, ICommonSession? except = null)
     {
         if (!Resolve(uid, ref instrument))
             return;
@@ -358,7 +362,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             var netUid = GetNetEntity(uid);
 
             // Reserve edit start: Instrument toggle spam fix
-            var filter = InstrumentFilter(uid);
+            var filter = InstrumentFilter(uid, except);
 
             // Reset puppet instruments too.
             RaiseNetworkEvent(new InstrumentMidiEventEvent(netUid, new[] { RobustMidiEvent.SystemReset(0) }), filter);
@@ -367,7 +371,6 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             // Reserve edit end
         }
 
-        instrument.PendingStart = false; // Reserve edit: Instrument toggle spam fix
         instrument.Playing = false;
         instrument.Master = null;
         instrument.FilteredChannels.SetAll(false);
@@ -511,11 +514,6 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 Clean(uid);
                 _bui.CloseUi(uid, InstrumentUiKey.Key);
             }
-
-            // Reserve edit start: Instrument toggle spam fix
-            if (instrument.PendingStart && !instrument.Playing && _timing.CurTime >= instrument.NextStart)
-                StartPlaying(uid, instrument);
-            // Reserve edit end
 
             instrument.Timer += frameTime;
             if (instrument.Timer < 1)

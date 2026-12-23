@@ -6,7 +6,7 @@ using ActivatableUIComponent = Content.Shared.UserInterface.ActivatableUICompone
 
 namespace Content.Server.Instruments;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause] // Reserve edit: Instrument toggle spam fix
 public sealed partial class InstrumentComponent : SharedInstrumentComponent
 {
     [Dependency] private readonly IEntityManager _entMan = default!;
@@ -21,12 +21,7 @@ public sealed partial class InstrumentComponent : SharedInstrumentComponent
     /// <summary>
     /// Starting to play makes every nearby client load a new synth, so starts are rate-limited.
     /// </summary>
-    [ViewVariables] public TimeSpan NextStart = TimeSpan.Zero;
-
-    /// <summary>
-    /// A start that came in during the cooldown, applied once it ends unless a stop comes first.
-    /// </summary>
-    [ViewVariables] public bool PendingStart;
+    [ViewVariables, AutoPausedField] public TimeSpan NextStart = TimeSpan.Zero;
     // Reserve edit end
 
     // TODO Instruments: Make this ECS
