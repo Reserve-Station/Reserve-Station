@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseMedicalMachineRecipeCategory ]
+  id: ChemiCompilerMachineCircuitboard
+  result: ChemiCompilerMachineCircuitboard
+  icon:
+    sprite: _Reserve/Structures/Machines/chemicompiler.rsi
+    state: chemicompiler_base

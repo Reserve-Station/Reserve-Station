@@ -96,6 +96,7 @@
   - ChemMasterMachineCircuitboard
   - CondenserMachineCircuitBoard
   - HotplateMachineCircuitboard
+  - ChemiCompilerMachineCircuitboard # Reserve edit: ChemiCompiler port
 
 ## Dynamic
 
