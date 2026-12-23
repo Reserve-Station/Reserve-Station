@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility; // Reserve edit: Holoparasite classes
 
 namespace Content.Server.Guardian
 {
@@ -30,10 +29,5 @@ namespace Content.Server.Guardian
         /// </summary>
         [DataField("delay")]
         public float InjectionDelay = 5f;
-
-        // Reserve edit start: Holoparasite classes
-        [DataField]
-        public Dictionary<EntProtoId, SpriteSpecifier> GuardianChoices = new();
-        // Reserve edit end: Holoparasite classes
     }
 }

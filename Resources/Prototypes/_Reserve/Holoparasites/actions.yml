@@ -1,38 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
+  id: ActionReserveHoloparasiteManifest
   parent: BaseMentalAction
+  components:
+  - type: Action
+    icon: Interface/Actions/manifest.png
+    useDelay: 2
+  - type: InstantAction
+    event: !type:ReserveGuardianManifestEvent
+
+- type: entity
   id: ActionReserveHoloparasiteAssassin
+  parent: BaseMentalAction
   components:
   - type: Action
     icon:
       sprite: _Reserve/Holoparasites/guardianselector.rsi
       state: assassin
-    checkCanInteract: false
-    checkConsciousness: false
   - type: InstantAction
-    event: !type:HoloparasitePowerActionEvent
+    event: !type:ReserveGuardianPhaseEvent
 
 - type: entity
-  parent: BaseMentalAction
   id: ActionReserveHoloparasiteCharger
+  parent: BaseMentalAction
   components:
   - type: Action
     icon:
       sprite: _Reserve/Holoparasites/guardianselector.rsi
       state: charger
     useDelay: 4
-    checkCanInteract: false
-    checkConsciousness: false
   - type: InstantAction
-    event: !type:HoloparasitePowerActionEvent
+    event: !type:ReserveGuardianDisarmEvent
 
 - type: entity
+  id: ActionReserveHoloparasitePermission
   parent: BaseMentalAction
-  id: ActionReserveHoloparasiteManifest
   components:
   - type: Action
-    icon: Interface/Actions/manifest.png
-    useDelay: 2
-    checkCanInteract: false
-    checkConsciousness: false
+    icon:
+      sprite: _Reserve/Holoparasites/manifest_permission.rsi
+      state: allowed
+    iconOn:
+      sprite: _Reserve/Holoparasites/manifest_permission.rsi
+      state: blocked
+    useDelay: 1
   - type: InstantAction
-    event: !type:HoloparasiteManifestActionEvent
+    event: !type:ReserveGuardianPermissionEvent

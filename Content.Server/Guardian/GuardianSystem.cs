@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Body.Systems;
+using Content.Server._Reserve.Holoparasites; // Reserve edit: Holoparasite classes
 using Content.Server.Popups;
 using Content.Shared._Goobstation.Wizard.Guardian;
 using Content.Shared.Actions;
@@ -40,16 +41,17 @@ namespace Content.Server.Guardian
         [Dependency] private readonly BodySystem _bodySystem = default!;
         [Dependency] private readonly SharedContainerSystem _container = default!;
         [Dependency] private readonly SharedTransformSystem _transform = default!;
+        [Dependency] private readonly GuardianClassSelectorSystem _guardianClasses = default!; // Reserve edit: Holoparasite classes
         [Dependency] private readonly NpcFactionSystem _faction = default!; // Goobstation
 
         public override void Initialize()
         {
             base.Initialize();
-            InitializeHoloparasites(); // Reserve edit: Holoparasite classes
             SubscribeLocalEvent<GuardianCreatorComponent, UseInHandEvent>(OnCreatorUse);
             SubscribeLocalEvent<GuardianCreatorComponent, AfterInteractEvent>(OnCreatorInteract);
             SubscribeLocalEvent<GuardianCreatorComponent, ExaminedEvent>(OnCreatorExamine);
             SubscribeLocalEvent<GuardianCreatorComponent, GuardianCreatorDoAfterEvent>(OnDoAfter);
+            SubscribeLocalEvent<GuardianCreatorComponent, GuardianClassChosenEvent>(OnClassChosen); // Reserve edit: Holoparasite classes
 
             SubscribeLocalEvent<GuardianComponent, ComponentShutdown>(OnGuardianShutdown);
             SubscribeLocalEvent<GuardianComponent, MoveEvent>(OnGuardianMove);
@@ -76,6 +78,8 @@ namespace Content.Server.Guardian
                 RemCompDeferred<GuardianSharedComponent>(uid);
 
             var host = component.Host;
+            if (host is { } linkedHost)
+                RaiseLocalEvent(uid, new GuardianUnlinkedFromHostEvent(linkedHost)); // Reserve edit: Holoparasite host permission
             component.Host = null;
 
             if (!TryComp(host, out GuardianHostComponent? hostComponent))
@@ -93,9 +97,9 @@ namespace Content.Server.Guardian
                 return;
 
             // Reserve edit start: Holoparasite classes
-            var canRecallHoloparasite = TryComp<GuardianComponent>(component.HostedGuardian, out var guardian)
-                && guardian.GuardianLoose && HasComp<HoloparasitePowerComponent>(component.HostedGuardian);
-            if (_container.IsEntityInContainer(uid) && !canRecallHoloparasite)
+            var recalling = HasComp<ReserveGuardianComponent>(component.HostedGuardian)
+                && TryComp<GuardianComponent>(component.HostedGuardian, out var link) && link.GuardianLoose;
+            if (_container.IsEntityInContainer(uid) && !recalling)
             // Reserve edit end: Holoparasite classes
             {
                 _popupSystem.PopupEntity(Loc.GetString("guardian-inside-container"), uid, uid);
@@ -144,6 +148,7 @@ namespace Content.Server.Guardian
             if (component.HostedGuardian is not {} guardian)
                 return;
 
+            RaiseLocalEvent(guardian, new GuardianUnlinkedFromHostEvent(uid)); // Reserve edit: Holoparasite host permission
             // Ensure held items are dropped before deleting guardian.
             if (HasComp<HandsComponent>(guardian))
                 _bodySystem.GibBody(component.HostedGuardian.Value);
@@ -204,7 +209,7 @@ namespace Content.Server.Guardian
             args.Handled = true;
             UseCreator(args.User, args.Target.Value, uid, component);
         }
-        private void UseCreator(EntityUid user, EntityUid target, EntityUid injector, GuardianCreatorComponent component, string? selectedGuardian = null) // Reserve edit: Holoparasite classes
+        private void UseCreator(EntityUid user, EntityUid target, EntityUid injector, GuardianCreatorComponent component, string? variant = null) // Reserve edit: Holoparasite classes
         {
             if (component.Used)
             {
@@ -229,17 +234,24 @@ namespace Content.Server.Guardian
             }
 
             // Reserve edit start: Holoparasite classes
-            if (component.GuardianChoices.Count != 0 && selectedGuardian == null)
-            {
-                OpenHoloparasiteSelector(user, target, injector, component);
+            if (variant == null && _guardianClasses.ShowIfConfigured(injector, user, target))
                 return;
-            }
 
-            _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, user, component.InjectionDelay,
-                new GuardianCreatorDoAfterEvent { SelectedGuardian = selectedGuardian }, injector, target: target, used: injector)
-                { BreakOnMove = true });
+            if (variant != null && !_guardianClasses.Contains(injector, variant))
+                return;
+
+            var injection = new GuardianCreatorDoAfterEvent { Variant = variant };
+            _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, user, component.InjectionDelay, injection, injector,
+                target: target, used: injector) { BreakOnMove = true });
             // Reserve edit end: Holoparasite classes
         }
+
+        // Reserve edit start: Holoparasite classes
+        private void OnClassChosen(EntityUid uid, GuardianCreatorComponent component, GuardianClassChosenEvent args)
+        {
+            UseCreator(args.User, args.Target, uid, component, args.Prototype);
+        }
+        // Reserve edit end: Holoparasite classes
 
         private void OnDoAfter(EntityUid uid, GuardianCreatorComponent component, GuardianCreatorDoAfterEvent args) // Reserve edit: Holoparasite classes
         {
@@ -249,13 +261,19 @@ namespace Content.Server.Guardian
             if (args.Cancelled || component.Deleted || component.Used || !_handsSystem.IsHolding(args.Args.User, uid, out _) || HasComp<GuardianHostComponent>(args.Args.Target))
                 return;
 
+            // Reserve edit start: Holoparasite classes
+            if (args.Variant != null
+                ? !_guardianClasses.Contains(uid, args.Variant)
+                : HasComp<GuardianClassSelectorComponent>(uid))
+                return;
+
+            var guardianPrototype = args.Variant ?? component.GuardianProto.Id;
+            // Reserve edit end: Holoparasite classes
+
             var hostXform = Transform(args.Args.Target.Value);
             var host = EnsureComp<GuardianHostComponent>(args.Args.Target.Value);
             // Use map position so it's not inadvertantly parented to the host + if it's in a container it spawns outside I guess.
-            // Reserve edit start: Holoparasite classes
-            var guardianProto = args.SelectedGuardian ?? component.GuardianProto.Id;
-            var guardian = Spawn(guardianProto, _transform.GetMapCoordinates(args.Args.Target.Value, xform: hostXform));
-            // Reserve edit end: Holoparasite classes
+            var guardian = Spawn(guardianPrototype, _transform.GetMapCoordinates(args.Args.Target.Value, xform: hostXform)); // Reserve edit: Holoparasite classes
 
             // Goobstation start
             _faction.IgnoreEntity(guardian, args.Args.Target.Value);
@@ -270,6 +288,7 @@ namespace Content.Server.Guardian
             if (TryComp<GuardianComponent>(guardian, out var guardianComp))
             {
                 guardianComp.Host = args.Args.Target.Value;
+                RaiseLocalEvent(guardian, new GuardianLinkedToHostEvent(args.Args.Target.Value)); // Reserve edit: Holoparasite host permission
                 _audio.PlayPvs(guardianComp.InjectSound, args.Args.Target.Value);
                 _popupSystem.PopupEntity(Loc.GetString("guardian-created"), args.Args.Target.Value, args.Args.Target.Value);
                 // Exhaust the activator
@@ -416,7 +435,7 @@ namespace Content.Server.Guardian
             DebugTools.Assert(hostComponent.GuardianContainer.Contains(guardian));
             _popupSystem.PopupEntity(Loc.GetString("guardian-entity-recall"), host);
             guardianComponent.GuardianLoose = false;
-            ResetHoloparasitePower(guardian); // Reserve edit: Holoparasite classes
+            RaiseLocalEvent(guardian, new GuardianReturnedToHostEvent()); // Reserve edit: Holoparasite classes
         }
     }
 }

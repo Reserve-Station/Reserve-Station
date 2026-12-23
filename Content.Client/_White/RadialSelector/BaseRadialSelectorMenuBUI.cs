@@ -49,7 +49,7 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
         {
             if (entry.Category != null)
             {
-                var button = CreateButton(entry.Category.Name, _spriteSystem.Frame0(entry.Category.Icon));
+                var button = CreateButton(LocalizeIfKey(entry.Category.Name), _spriteSystem.Frame0(entry.Category.Icon)); // Reserve edit: Resolve tooltip text only once
                 button.TargetLayer = container;
                 CreateMenu(entry.Category.Entries, menu, entry.Category.Name);
                 container.AddChild(button);
@@ -72,14 +72,22 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
 
     private string GetName(string proto)
     {
+        // Reserve edit start: Use the active language, without re-translating cached prototype names.
         if (ProtoManager.TryIndex(proto, out var prototype))
-            return prototype.Name;
+            return Loc.TryGetString(prototype.CustomLocalizationID ?? $"ent-{prototype.ID}", out var localized)
+                ? localized
+                : prototype.Name;
+        // Reserve edit end: Use the active language, without re-translating cached prototype names.
 
         if (ProtoManager.TryIndex(proto, out ConstructionPrototype? constructionPrototype))
-            return constructionPrototype.Name ?? proto;
+            return LocalizeIfKey(constructionPrototype.Name ?? proto); // Reserve edit: Resolve tooltip text only once
 
         return proto;
     }
+
+    // Reserve edit start: Resolve tooltip text only once
+    private static string LocalizeIfKey(string name) => Loc.TryGetString(name, out var text) ? text : name;
+    // Reserve edit end: Resolve tooltip text only once
 
     private List<Texture> GetTextures(RadialSelectorEntry entry)
     {
@@ -112,7 +120,7 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
     {
         var button = new RadialMenuButton
         {
-            ToolTip = Loc.GetString(name),
+            ToolTip = name, // Reserve edit: Names are already localized
             StyleClasses = { "RadialMenuButton" },
             SetSize = ItemSize
         };
@@ -134,7 +142,7 @@ public abstract class BasedRadialSelectorMenuBUI : BoundUserInterface
     {
         var button = new RadialMenuButton
         {
-            ToolTip = Loc.GetString(name),
+            ToolTip = name, // Reserve edit: Names are already localized
             StyleClasses = { "RadialMenuButton" },
             SetSize = ItemSize
         };

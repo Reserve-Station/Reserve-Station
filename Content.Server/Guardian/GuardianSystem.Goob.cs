@@ -1,3 +1,4 @@
+using Content.Server._Reserve.Holoparasites; // Reserve edit: Holoparasite host permission
 using Content.Shared._Goobstation.Wizard.Guardian;
 using Content.Shared.Polymorph;
 
@@ -62,6 +63,7 @@ public sealed partial class GuardianSystem
         ent.Comp.HostedGuardian = null;
         newHost.HostedGuardian = guardian;
         guardianComp.Host = args.NewEntity;
+        RaiseLocalEvent(guardian, new GuardianLinkedToHostEvent(args.NewEntity)); // Reserve edit: Holoparasite host permission
 
         if (TryComp<GuardianSharedComponent>(guardian, out var shared))
         {

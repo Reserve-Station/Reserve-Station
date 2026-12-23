@@ -1,15 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: entity
-  id: MobHoloparasiteGuardianStandard
-  parent: MobHoloparasiteGuardianCore
+  abstract: true
+  id: BaseReserveHoloparasite
+  parent: MobHoloparasiteShell
   components:
+  - type: ReserveGuardian
+  - type: ShowHealthBars
+    guardianHostOnly: true
+  - type: ShowHealthIcons
+    guardianHostOnly: true
+  - type: Puller
+    needsHands: false
   - type: RandomSprite
     available:
     - enum.DamageStateVisualLayers.Base:
         tech_base: ""
       enum.DamageStateVisualLayers.BaseUnshaded:
         tech_flare: ""
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian
+
+- type: entity
+  id: MobHoloparasiteGuardianStandard
+  parent: BaseReserveHoloparasite
+  components:
   - type: Sprite
-    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -17,27 +35,12 @@
       map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
       color: "#707070"
       shader: unshaded
-  - type: HoloparasitePower
-    kind: Classic
-  - type: Puller
-    needsHands: false
-  - type: ActionGrant
-    actions:
-    - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
 
 - type: entity
   id: MobHoloparasiteGuardianAssassin
-  parent: MobHoloparasiteGuardianCore
+  parent: BaseReserveHoloparasite
   components:
-  - type: RandomSprite
-    available:
-    - enum.DamageStateVisualLayers.Base:
-        tech_base: ""
-      enum.DamageStateVisualLayers.BaseUnshaded:
-        tech_flare: ""
   - type: Sprite
-    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -46,38 +49,21 @@
       color: "#9d0016"
       shader: unshaded
   - type: Guardian
-    damageShare: 1
     distanceAllowed: 10
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4
-    baseSprintSpeed: 5.5
+    damageShare: 1
   - type: MeleeWeapon
     attackRate: 2
     damage:
       types:
         Blunt: 14
         Structural: 14
-  - type: HoloparasitePower
-    kind: Assassin
-  - type: Puller
-    needsHands: false
-  - type: ActionGrant
-    actions:
-    - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+  - type: GuardianPhase
 
 - type: entity
   id: MobHoloparasiteGuardianCharger
-  parent: MobHoloparasiteGuardianCore
+  parent: BaseReserveHoloparasite
   components:
-  - type: RandomSprite
-    available:
-    - enum.DamageStateVisualLayers.Base:
-        tech_base: ""
-      enum.DamageStateVisualLayers.BaseUnshaded:
-        tech_flare: ""
   - type: Sprite
-    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -86,8 +72,8 @@
       color: "#54f3ff"
       shader: unshaded
   - type: Guardian
-    damageShare: 0.65
     distanceAllowed: 5
+    damageShare: 0.65
   - type: MovementSpeedModifier
     baseWalkSpeed: 6
     baseSprintSpeed: 7.5
@@ -97,27 +83,13 @@
       types:
         Blunt: 15
         Structural: 15
-  - type: HoloparasitePower
-    kind: Charger
-  - type: Puller
-    needsHands: false
-  - type: ActionGrant
-    actions:
-    - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+  - type: GuardianChargedStrike
 
 - type: entity
   id: MobHoloparasiteGuardianLightning
-  parent: MobHoloparasiteGuardianCore
+  parent: BaseReserveHoloparasite
   components:
-  - type: RandomSprite
-    available:
-    - enum.DamageStateVisualLayers.Base:
-        tech_base: ""
-      enum.DamageStateVisualLayers.BaseUnshaded:
-        tech_flare: ""
   - type: Sprite
-    sprite: Mobs/Aliens/Guardians/guardians.rsi
     layers:
     - state: tech_base
       map: ["enum.DamageStateVisualLayers.Base"]
@@ -126,11 +98,8 @@
       color: "#2000c8"
       shader: unshaded
   - type: Guardian
-    damageShare: 0.65
     distanceAllowed: 5
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4
-    baseSprintSpeed: 5.5
+    damageShare: 0.65
   - type: MeleeWeapon
     attackRate: 1.8
     damage:
@@ -138,11 +107,4 @@
         Blunt: 5
         Shock: 15
         Structural: 5
-  - type: HoloparasitePower
-    kind: Lightning
-  - type: Puller
-    needsHands: false
-  - type: ActionGrant
-    actions:
-    - ActionReserveHoloparasiteManifest
-    - ActionTelepathyGuardian
+  - type: GuardianDischarge

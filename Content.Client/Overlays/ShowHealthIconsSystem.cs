@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Atmos.Rotting;
+using Content.Shared._Goobstation.Wizard.Guardian;
+using Robust.Client.Player;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Overlays;
@@ -17,6 +19,8 @@ namespace Content.Client.Overlays;
 public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealthIconsComponent> // Goob - made partial
 {
     [Dependency] private readonly IPrototypeManager _prototypeMan = default!;
+    [Dependency] private readonly IPlayerManager _player = default!;
+    private bool _guardianHostOnly;
 
     [ViewVariables]
     public HashSet<string> DamageContainers = new();
@@ -36,8 +40,15 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         base.UpdateInternal(component);
 
         DamageContainers.Clear();
+        _guardianHostOnly = false;
         foreach (var comp in component.Components)
         {
+            if (comp.GuardianHostOnly)
+            {
+                _guardianHostOnly = true;
+                continue;
+            }
+
             foreach (var damageContainerId in comp.DamageContainers)
             {
                 DamageContainers.Add(damageContainerId);
@@ -50,6 +61,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         base.DeactivateInternal();
 
         DamageContainers.Clear();
+        _guardianHostOnly = false;
     }
 
     private void OnHandleState(Entity<ShowHealthIconsComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -62,17 +74,19 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         if (!IsActive)
             return;
 
-        var healthIcons = DecideHealthIcons(entity);
+        var host = _guardianHostOnly && TryComp<GuardianSharedComponent>(_player.LocalEntity, out var link) &&
+            link.Host == entity.Owner;
+        var healthIcons = DecideHealthIcons(entity, host);
 
         args.StatusIcons.AddRange(healthIcons);
     }
 
-    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(Entity<DamageableComponent> entity)
+    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(Entity<DamageableComponent> entity, bool host)
     {
         var damageableComponent = entity.Comp;
 
-        if (damageableComponent.DamageContainerID == null ||
-            !DamageContainers.Contains(damageableComponent.DamageContainerID))
+        if (!host && (damageableComponent.DamageContainerID == null ||
+            !DamageContainers.Contains(damageableComponent.DamageContainerID)))
         {
             return Array.Empty<HealthIconPrototype>();
         }
@@ -80,7 +94,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
         var result = new List<HealthIconPrototype>();
 
         // Here you could check health status, diseases, mind status, etc. and pick a good icon, or multiple depending on whatever.
-        if (damageableComponent?.DamageContainerID == "Biological")
+        if (host || damageableComponent.DamageContainerID == "Biological")
         {
             if (TryComp<MobStateComponent>(entity, out var state))
             {
