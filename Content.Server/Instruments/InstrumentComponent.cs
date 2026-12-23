@@ -17,6 +17,18 @@ public sealed partial class InstrumentComponent : SharedInstrumentComponent
     [ViewVariables] public int MidiEventCount = 0;
     [ViewVariables] public uint LastSequencerTick = 0;
 
+    // Reserve edit start: Instrument toggle spam fix
+    /// <summary>
+    /// Starting to play makes every nearby client load a new synth, so starts are rate-limited.
+    /// </summary>
+    [ViewVariables] public TimeSpan NextStart = TimeSpan.Zero;
+
+    /// <summary>
+    /// A start that came in during the cooldown, applied once it ends unless a stop comes first.
+    /// </summary>
+    [ViewVariables] public bool PendingStart;
+    // Reserve edit end
+
     // TODO Instruments: Make this ECS
     public EntityUid? InstrumentPlayer =>
         _entMan.GetComponentOrNull<ActivatableUIComponent>(Owner)?.CurrentSingleUser

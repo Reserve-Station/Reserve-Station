@@ -19,6 +19,7 @@ using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
 using Robust.Shared.GameStates;
+using Robust.Shared.Player; // Reserve edit: Instrument toggle spam fix
 using Robust.Shared.Timing;
 
 namespace Content.Server.Instruments;
@@ -120,9 +121,34 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (args.SenderSession.AttachedEntity != instrument.InstrumentPlayer)
             return;
 
+        // Reserve edit start: Instrument toggle spam fix
+        if (instrument.Playing)
+            return;
+
+        if (_timing.CurTime < instrument.NextStart)
+        {
+            instrument.PendingStart = true;
+            return;
+        }
+
+        StartPlaying(uid, instrument);
+    }
+
+    private void StartPlaying(EntityUid uid, InstrumentComponent instrument)
+    {
+        instrument.PendingStart = false;
+        instrument.NextStart = _timing.CurTime + MidiStartCooldown;
+        // Reserve edit end
         instrument.Playing = true;
         Dirty(uid, instrument);
     }
+
+    // Reserve edit start: Instrument toggle spam fix
+    private Filter InstrumentFilter(EntityUid uid)
+    {
+        return TerminatingOrDeleted(uid) ? Filter.Broadcast() : Filter.Pvs(uid, entityManager: EntityManager);
+    }
+    // Reserve edit end
 
     private void OnMidiStop(InstrumentStopMidiEvent msg, EntitySessionEventArgs args)
     {
@@ -200,6 +226,17 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             if (!TryComp<InstrumentComponent>(master, out var masterInstrument) || masterInstrument.Master != null)
                 return;
 
+            // Reserve edit start: Instrument toggle spam fix
+            if (!instrument.Playing)
+            {
+                if (_timing.CurTime < instrument.NextStart)
+                    return;
+
+                instrument.NextStart = _timing.CurTime + MidiStartCooldown;
+            }
+
+            instrument.PendingStart = false;
+            // Reserve edit end
             instrument.Master = master;
             instrument.FilteredChannels.SetAll(false);
             instrument.Playing = true;
@@ -232,7 +269,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (msg.Value)
         {
             // Prevent stuck notes when turning off a channel... Shrimple.
-            RaiseNetworkEvent(new InstrumentMidiEventEvent(msg.Uid, new[] { RobustMidiEvent.AllNotesOff((byte) msg.Channel, 0) }));
+            RaiseNetworkEvent(new InstrumentMidiEventEvent(msg.Uid, new[] { RobustMidiEvent.AllNotesOff((byte) msg.Channel, 0) }), InstrumentFilter(uid)); // Reserve edit: Instrument toggle spam fix
         }
 
         Dirty(uid, instrument);
@@ -320,12 +357,17 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         {
             var netUid = GetNetEntity(uid);
 
-            // Reset puppet instruments too.
-            RaiseNetworkEvent(new InstrumentMidiEventEvent(netUid, new[] { RobustMidiEvent.SystemReset(0) }));
+            // Reserve edit start: Instrument toggle spam fix
+            var filter = InstrumentFilter(uid);
 
-            RaiseNetworkEvent(new InstrumentStopMidiEvent(netUid));
+            // Reset puppet instruments too.
+            RaiseNetworkEvent(new InstrumentMidiEventEvent(netUid, new[] { RobustMidiEvent.SystemReset(0) }), filter);
+
+            RaiseNetworkEvent(new InstrumentStopMidiEvent(netUid), filter);
+            // Reserve edit end
         }
 
+        instrument.PendingStart = false; // Reserve edit: Instrument toggle spam fix
         instrument.Playing = false;
         instrument.Master = null;
         instrument.FilteredChannels.SetAll(false);
@@ -402,7 +444,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg);
+            RaiseNetworkEvent(msg, InstrumentFilter(uid)); // Reserve edit: Instrument toggle spam fix
         }
     }
 
@@ -469,6 +511,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 Clean(uid);
                 _bui.CloseUi(uid, InstrumentUiKey.Key);
             }
+
+            // Reserve edit start: Instrument toggle spam fix
+            if (instrument.PendingStart && !instrument.Playing && _timing.CurTime >= instrument.NextStart)
+                StartPlaying(uid, instrument);
+            // Reserve edit end
 
             instrument.Timer += frameTime;
             if (instrument.Timer < 1)
