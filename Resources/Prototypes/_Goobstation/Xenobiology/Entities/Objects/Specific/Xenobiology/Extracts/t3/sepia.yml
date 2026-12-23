@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: SepiaSlimeExtract
   parent: BaseSlimeExtract
@@ -18,9 +16,12 @@
       effects:
       - !type:NestedEffect
         proto: XenobioExtractReagent
-      - !type:AdjustReagent
-        reagent: Tilenol
-        amount: 15
+      - !type:RelaySolution
+        name: extract
+        effects:
+        - !type:AdjustReagent
+          reagent: Tilenol
+          amount: 100
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:
@@ -31,6 +32,7 @@
         frequency: 20
       - !type:SpawnEntity
         entity: XenoExtractChronofieldSpawner
+        number: 1
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:

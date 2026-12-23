@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Shared.Xenobiology.XenobiologyBountyConsole;
 
@@ -10,7 +10,7 @@ namespace Content.Goobstation.Shared.Xenobiology.XenobiologyBountyConsole;
 /// from an alien creature (Currently, Just slime extracts)
 /// that can be exchanged for research points.
 /// </summary>
-[Prototype]
+[Prototype, Serializable, NetSerializable]
 public sealed partial class XenobiologyBountyPrototype : IPrototype
 {
     /// <inheritdoc/>
@@ -33,33 +33,39 @@ public sealed partial class XenobiologyBountyPrototype : IPrototype
     /// A prefix appended to the beginning of a bounty's ID.
     /// </summary>
     [DataField]
-    public string IdPrefix = "NT";
+    public string IdPrefix = "XB";
+
+    /// <summary>
+    /// A group used for categorizing this bounty.
+    /// </summary>
+    [DataField]
+    public ProtoId<XenobioBountyGroupPrototype> Group = "XenobioBounty";
 }
 
-[DataDefinition]
-public partial record struct XenobiologyBountyItemEntry()
+[DataDefinition, Serializable, NetSerializable]
+public readonly partial record struct XenobiologyBountyItemEntry()
 {
     /// <summary>
     /// A whitelist for determining what items satisfy the entry.
     /// </summary>
     [DataField(required: true)]
-    public EntityWhitelist Whitelist = default!;
+    public EntityWhitelist Whitelist { get; init; } = default!;
 
     /// <summary>
     /// A blacklist that can be used to exclude items in the whitelist.
     /// </summary>
     [DataField]
-    public EntityWhitelist? Blacklist;
+    public EntityWhitelist? Blacklist { get; init; } = null;
 
     /// <summary>
     /// How much of the item must be present to satisfy the entry
     /// </summary>
     [DataField]
-    public int Amount = 1;
+    public int Amount { get; init; } = 1;
 
     /// <summary>
     /// A player-facing name for the item.
     /// </summary>
     [DataField]
-    public LocId Name;
+    public LocId Name { get; init; } = string.Empty;
 }

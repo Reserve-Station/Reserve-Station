@@ -13,6 +13,6 @@
       - !type:SatiateHunger
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Slime, Animal ]
+          type: [ XenobioSlime ] # Reserve edit: Trauma Xenobio
         factor: 15
   pricePerUnit: 20

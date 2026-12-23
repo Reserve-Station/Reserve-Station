@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: AdamantineSlimeExtract
   parent: BaseSlimeExtract
@@ -17,7 +15,7 @@
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractEvil # chud forgot to give this one a popup idc
+        proto: XenobioExtractEvil
       - !type:CreateGas
         gas: Healium
         moles: 55
@@ -28,6 +26,7 @@
         proto: XenobioExtractReaction
       - !type:SpawnEntity
         entity: XenobioAdamantineBar
+        number: 1
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:

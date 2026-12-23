@@ -17,8 +17,8 @@ public sealed partial class XenoVacuumTankComponent : Component
     /// <summary>
     /// The ID of the tank's container.
     /// </summary>
-    [ViewVariables]
-    public Container StorageTank = default!;
+    [ViewVariables(VVAccess.ReadOnly)]
+    public Container StorageTank = new();
 
     /// <summary>
     /// The maximum amount of entities in this tank at a time.
@@ -30,6 +30,6 @@ public sealed partial class XenoVacuumTankComponent : Component
     /// <summary>
     /// The EntityUid of the nozzle attached to this tank.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
     public EntityUid? LinkedNozzle;
 }

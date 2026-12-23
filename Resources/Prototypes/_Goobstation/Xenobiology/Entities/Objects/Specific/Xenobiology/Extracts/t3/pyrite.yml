@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: PyriteSlimeExtract
   parent: BaseSlimeExtract
@@ -32,7 +30,7 @@
       - !type:NestedEffect
         proto: XenobioExtractReaction
       - !type:DoSmokeEffect
-        duration: 5
+        duration: 10
         spreadAmount: 75
         smokePrototype: Smoke
       - !type:RelayNearby

@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: GoldSlimeExtract
   parent: BaseSlimeExtract
@@ -23,7 +21,7 @@
         frequency: 20
       - !type:SpawnEntity
         entity: RPassiveMobSpawner
-        number: 2
+        number: 5
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:
@@ -34,7 +32,7 @@
         frequency: 20
       - !type:SpawnEntity
         entity: RHostileMobSpawner
-        number: 2
+        number: 5
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:
@@ -45,7 +43,7 @@
         frequency: 20
       - !type:SpawnEntity
         entity: RNeutralMobSpawner
-        number: 2
+        number: 5
   - type: Tag
     tags:
     - XenobiologyGoldExtract

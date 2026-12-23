@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: OilSlimeExtract
   parent: BaseSlimeExtract
@@ -18,20 +16,25 @@
       effects:
       - !type:NestedEffect
         proto: XenobioExtractReagent
-      - !type:AdjustReagent
-        reagent: SpaceLube
-        amount: 15
+      - !type:RelaySolution
+        name: extract
+        effects:
+        - !type:AdjustReagent
+          reagent: SpaceLube
+          amount: 100
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractEvilBase # the status effect will delete it
+        proto: XenobioExtractEvilBase # Reserve edit: Trauma Xenobio
       - !type:Jitter
         time: 5
         frequency: 20
+      # Reserve edit start: Trauma Xenobio
       - !type:ModifyStatusEffect
         time: 5
         effectProto: XenobioExplodeStatusEffect
+      # Reserve edit end: Trauma Xenobio
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:
@@ -40,4 +43,3 @@
   - type: Tag
     tags:
     - XenobiologyOilExtract
-  # tastes like freedom

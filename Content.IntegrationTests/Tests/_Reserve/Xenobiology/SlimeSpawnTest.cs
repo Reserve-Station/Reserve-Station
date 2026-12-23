@@ -95,7 +95,7 @@ public sealed class SlimeSpawnTest
         {
             var baseName = loc.GetString("mob-growth-name",
                 ("stage", loc.GetString(stage)),
-                ("name", loc.GetString("slime-breed-purple")));
+                ("name", loc.GetString("xenobio-breed-purple")));
             var identifier = entities.GetComponent<NameIdentifierComponent>(slime).FullIdentifier;
             var expected = loc.GetString("name-identifier-format-append", ("baseName", baseName), ("identifier", identifier));
             Assert.That(entities.GetComponent<MetaDataComponent>(slime).EntityName, Is.EqualTo(expected));

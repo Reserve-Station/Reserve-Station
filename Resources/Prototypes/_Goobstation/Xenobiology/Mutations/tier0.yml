@@ -1,9 +1,8 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 # Literally the first base
 - type: breed
-  breedName: slime-breed-grey
+  parent: BaseMutation
   id: GreyMutation
+  breedName: xenobio-breed-grey # Reserve edit: localization-fix
   producedExtract: GreySlimeExtract
   components:
   - type: Slime
@@ -16,5 +15,3 @@
     - PurpleMutation
     - BlueMutation
     - MetalMutation
-
-# TODO add rainbow here for Smile

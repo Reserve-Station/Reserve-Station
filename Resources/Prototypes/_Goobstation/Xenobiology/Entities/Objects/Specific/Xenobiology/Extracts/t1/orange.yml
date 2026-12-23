@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: OrangeSlimeExtract
   parent: BaseSlimeExtract
@@ -37,16 +35,19 @@
           proto: Ignite5
       - !type:Flash
         maxRange: 7
-        rangePerUnit: 7
+        rangePerUnit: 1
         sound: /Audio/_Goobstation/Wizard/zapbang.ogg
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
         proto: XenobioExtractReagent
-      - !type:AdjustReagent
-        reagent: CapsaicinOil
-        amount: 15
+      - !type:RelaySolution
+        name: extract
+        effects:
+        - !type:AdjustReagent
+          reagent: CapsaicinOil
+          amount: 30
   - type: Tag
     tags:
     - XenobiologyOrangeExtract

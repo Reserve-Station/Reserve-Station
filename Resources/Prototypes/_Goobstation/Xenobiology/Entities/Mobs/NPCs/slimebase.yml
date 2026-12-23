@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   abstract: true
   parent: [ SimpleMobBase, MobCombat ]
@@ -8,7 +6,6 @@
   description: It looks so much like jelly. I wonder what it tastes like?
   components:
   - type: Appearance
-  - type: ZombieImmune # xenobio II way too op
   - type: Jiggle
     stiffness: 150
     damping: 4
@@ -19,17 +16,16 @@
     thresholds:
       Overfed: 150
       Okay: 75
-      Peckish: 25
+      Peckish: 25 #Baby Slimes will begin hunting here, Adult Slimes will target their tamers here.
       Starving: 10
       Dead: 0
     hungerThresholdDecayModifiers:
-      Overfed: 1
       Okay: 1.5
       Peckish: 0.4
       Starving: 0.2
       Dead: 0.1
-    baseDecayRate: 0.3
-    starvingSlowdownModifier: 0.5
+    baseDecayRate: 0.5
+    starvingSlowdownModifier: 0.5 # Make them able to move
   - type: Sprite
     noRot: true
     drawdepth: OverMobs
@@ -84,7 +80,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Slime
-        Quantity: 150
+        Quantity: 100
     smokeImmune: true  #No more 50000 slime extracts midshift
     bloodlossDamage:
       types:
@@ -118,10 +114,13 @@
         type: Local
         messages: [ "slime-hurt-by-water-popup" ]
         probability: 0.25
+  - type: Body
+    prototype: XenobioSlimes
+    requiredLegs: 1
   - type: MeleeWeapon
     damage:
-      types:
-        Heat: 5
+      groups:
+        Burn: 5
     animation: WeaponArcPunch
     soundHit: /Audio/Weapons/punch3.ogg
   - type: InteractionPopup
@@ -132,16 +131,30 @@
   - type: Speech
     speechVerb: Slime
     speechSounds: Slime
+  - type: CorpseEater
+    organWhitelist:
+      components:
+      - Edible
+    bodyPartWhitelist:
+      components:
+      - Edible
+    organBlacklist:
+      components:
+      - BadFood
+    bodyPartBlacklist:
+      components:
+      - BadFood
+    bodyPartComposition: Organic # I hope it works
   - type: TypingIndicator
     proto: slime
-  - type: LanguageKnowledge
+  - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - Bubblish
     understands:
     - Bubblish
   - type: NpcFactionMember
     factions:
-    - SimpleHostile
+    - XenobioSlime
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
@@ -149,6 +162,7 @@
   - type: ActionGrant
     actions:
     - ActionSlimeLatch
+    - ActionEatCorpse
   - type: HTN
     rootTask:
       task: XenoSlimeCompound
@@ -180,19 +194,36 @@
       baby:
         nextStage: adult
         sprite: _Goobstation/Xenobiology/Mobs/slimesBaby.rsi
-        displayName: mob-growth-display-baby
+        displayName: mob-growth-display-baby # Reserve edit: localization-fix
       adult:
         sprite: _Goobstation/Xenobiology/Mobs/slimesAdult.rsi
-        displayName: mob-growth-display-adult
+        displayName: mob-growth-display-adult # Reserve edit: localization-fix
+  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
+    growth: 0.05
+    maxGrowth: 1.5
 
 - type: entity
   parent: MobSlimeXenobioBaby
   id: MobSlimeXenobioAdult
   categories: [ HideSpawnMenu ]
+  name: slime
   suffix: Adult
+  description: It looks so much like jelly. I wonder what it tastes like?
   components:
   - type: MobGrowth
+    hungerRequired: 75
     currentStage: adult
+    stages:
+      baby:
+        nextStage: adult
+        sprite: _Goobstation/Xenobiology/Mobs/slimesBaby.rsi
+        displayName: mob-growth-display-baby # Reserve edit: localization-fix
+      adult:
+        sprite: _Goobstation/Xenobiology/Mobs/slimesAdult.rsi
+        displayName: mob-growth-display-adult # Reserve edit: localization-fix
+  - type: EatToGrow  # Reserve edit: Chonkers! - Goobstation Eat To Grow System
+    growth: 0.05
+    maxGrowth: 1.25
 
 - type: entity
   abstract: true

@@ -4,6 +4,7 @@ using Content.Goobstation.Shared.Xenobiology.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
+using Robust.Shared.Localization; // Reserve edit: localization-fix
 using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
@@ -12,7 +13,7 @@ namespace Content.Goobstation.Shared.Xenobiology.Systems;
 // This handles mob growth between development stages.
 public sealed partial class MobGrowthSystem : EntitySystem
 {
-    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private HungerSystem _hunger = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -28,7 +29,7 @@ public sealed partial class MobGrowthSystem : EntitySystem
 
     private void OnMobGrowthInit(Entity<MobGrowthComponent> ent, ref ComponentInit args)
     {
-        ent.Comp.NextGrowthTime = _timing.CurTime + ent.Comp.GrowthInterval;
+        ent.Comp.NextGrowthTime = _gameTiming.CurTime + ent.Comp.GrowthInterval;
         ent.Comp.BaseEntityName = Name(ent);
 
         if (!ent.Comp.Stages.ContainsKey(ent.Comp.CurrentStage))
@@ -45,22 +46,21 @@ public sealed partial class MobGrowthSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<MobGrowthComponent, HungerComponent>();
-        while (query.MoveNext(out var uid, out var growth, out var hunger))
+        while (query.MoveNext(out var uid, out var growth, out var hungerComp))
         {
-            if (now < growth.NextGrowthTime)
+            if (_gameTiming.CurTime < growth.NextGrowthTime)
                 continue;
 
-            growth.NextGrowthTime = now + growth.GrowthInterval;
+            growth.NextGrowthTime = _gameTiming.CurTime + growth.GrowthInterval;
 
             if (_mobState.IsDead(uid)
-                || _hunger.GetHunger(hunger) <= growth.HungerRequired
+                || _hunger.GetHunger(hungerComp) < growth.HungerRequired
                 || !growth.Stages.TryGetValue(growth.CurrentStage, out var currentData)
                 || string.IsNullOrEmpty(currentData.NextStage))
                 continue;
 
-            DoGrowth((uid, growth, hunger));
+            DoGrowth((uid, growth, hungerComp));
         }
     }
 

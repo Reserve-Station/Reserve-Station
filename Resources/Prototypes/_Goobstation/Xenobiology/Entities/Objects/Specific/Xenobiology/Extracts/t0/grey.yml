@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: GreySlimeExtract
   parent: BaseSlimeExtract
@@ -17,9 +15,12 @@
       effects:
       - !type:NestedEffect
         proto: XenobioExtractReagent
-      - !type:AdjustReagent
-        reagent: Epinephrine
-        amount: 15
+      - !type:RelaySolution
+        name: extract
+        effects:
+        - !type:AdjustReagent
+          reagent: Epinephrine
+          amount: 15
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:
@@ -37,7 +38,7 @@
       - !type:NestedEffect
         proto: XenobioExtractReaction
       - !type:SpawnEntity
-        entity: Nutrislime
+        entity: Nutrislime # Reserve edit: Trauma Xenobio
         number: 3
   - type: Tag
     tags:

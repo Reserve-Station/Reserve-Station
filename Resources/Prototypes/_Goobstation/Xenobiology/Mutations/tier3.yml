@@ -1,8 +1,7 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: breed
-  breedName: slime-breed-red
+  parent: BaseMutation
   id: RedMutation
+  breedName: xenobio-breed-red # Reserve edit: localization-fix
   producedExtract: RedSlimeExtract
   components:
   - type: Slime
@@ -15,8 +14,9 @@
     - OilMutation
 
 - type: breed
-  breedName: slime-breed-green
+  parent: BaseMutation
   id: GreenMutation
+  breedName: xenobio-breed-green # Reserve edit: localization-fix
   producedExtract: GreenSlimeExtract
   components:
   - type: Slime
@@ -29,8 +29,9 @@
     - BlackMutation
 
 - type: breed
-  breedName: slime-breed-pink
+  parent: BaseMutation
   id: PinkMutation
+  breedName: xenobio-breed-pink # Reserve edit: localization-fix
   producedExtract: PinkSlimeExtract
   components:
   - type: Slime
@@ -43,8 +44,9 @@
     - LightPinkMutation
 
 - type: breed
-  breedName: slime-breed-gold
+  parent: BaseMutation
   id: GoldMutation
+  breedName: xenobio-breed-gold # Reserve edit: localization-fix
   producedExtract: GoldSlimeExtract
   components:
   - type: Slime

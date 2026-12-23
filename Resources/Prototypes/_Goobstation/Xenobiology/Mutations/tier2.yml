@@ -1,8 +1,7 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: breed
-  breedName: slime-breed-yellow
+  parent: BaseMutation
   id: YellowMutation
+  breedName: xenobio-breed-yellow # Reserve edit: localization-fix
   producedExtract: YellowSlimeExtract
   components:
   - type: Slime
@@ -16,8 +15,9 @@
     - BluespaceMutation
 
 - type: breed
-  breedName: slime-breed-dark-purple
+  parent: BaseMutation
   id: DarkPurpleMutation
+  breedName: xenobio-breed-dark-purple # Reserve edit: localization-fix
   producedExtract: DarkPurpleSlimeExtract
   components:
   - type: Slime
@@ -31,8 +31,9 @@
     - SepiaMutation
 
 - type: breed
-  breedName: slime-breed-dark-blue
+  parent: BaseMutation
   id: DarkBlueMutation
+  breedName: xenobio-breed-dark-blue # Reserve edit: localization-fix
   producedExtract: DarkBlueSlimeExtract
   components:
   - type: Slime
@@ -46,8 +47,9 @@
     - CeruleanMutation
 
 - type: breed
-  breedName: slime-breed-silver
+  parent: BaseMutation
   id: SilverMutation
+  breedName: xenobio-breed-silver # Reserve edit: localization-fix
   producedExtract: SilverSlimeExtract
   components:
   - type: Slime
@@ -62,10 +64,10 @@
     - MetalMutation
     - PyriteMutation
 
-# These don't upgrade anymore so might consider it tier 2.5
 - type: breed
-  breedName: slime-breed-bluespace
+  parent: BaseMutation
   id: BluespaceMutation
+  breedName: xenobio-breed-bluespace # Reserve edit: localization-fix
   producedExtract: BluespaceSlimeExtract
   components:
   - type: Slime
@@ -79,8 +81,9 @@
     - BluespaceMutation
 
 - type: breed
-  breedName: slime-breed-sepia
+  parent: BaseMutation
   id: SepiaMutation
+  breedName: xenobio-breed-sepia # Reserve edit: localization-fix
   producedExtract: SepiaSlimeExtract
   components:
   - type: Slime
@@ -94,8 +97,9 @@
     - SepiaMutation
 
 - type: breed
-  breedName: slime-breed-cerulean
+  parent: BaseMutation
   id: CeruleanMutation
+  breedName: xenobio-breed-cerulean # Reserve edit: localization-fix
   producedExtract: CeruleanSlimeExtract
   components:
   - type: Slime
@@ -107,8 +111,9 @@
     - CeruleanMutation
 
 - type: breed
-  breedName: slime-breed-pyrite
+  parent: BaseMutation
   id: PyriteMutation
+  breedName: xenobio-breed-pyrite # Reserve edit: localization-fix
   producedExtract: PyriteSlimeExtract
   components:
   - type: Slime

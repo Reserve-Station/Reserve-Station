@@ -32,7 +32,7 @@
     effectsOnRemoval:
     - !type:DoSmokeEffect
       duration: 10
-      spreadAmount: 6
+      spreadAmount: 75 # Reserve edit: Trauma Xenobio
       smokePrototype: AluminiumMetalFoam
     - !type:PlaySoundEffect
       sound:

@@ -3,6 +3,7 @@
 using System.Linq;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
+using Robust.Shared.Utility;
 
 namespace Content.Goobstation.Shared.Xenobiology.Components;
 
@@ -15,8 +16,8 @@ public sealed partial class MobGrowthComponent : Component
     /// <summary>
     /// What hunger threshold must be reached to grow?
     /// </summary>
-    [DataField(required: true)]
-    public float HungerRequired;
+    [DataField(required: true), AutoNetworkedField]
+    public float HungerRequired = 100f;
 
     /// <summary>
     /// How much hunger does growing consume?

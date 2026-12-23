@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: SilverSlimeExtract
   parent: BaseSlimeExtract
@@ -17,13 +15,15 @@
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractEvilBase
+        proto: XenobioExtractEvilBase # Reserve edit: Trauma Xenobio
       - !type:Jitter
         time: 5
         frequency: 20
+      # Reserve edit start: Trauma Xenobio
       - !type:ModifyStatusEffect
         time: 5
         effectProto: XenobioMetalFoamStatusEffect
+      # Reserve edit end: Trauma Xenobio
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:

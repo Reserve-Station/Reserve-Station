@@ -1,11 +1,9 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Robust.Shared.GameStates;
 
-namespace Content.Goobstation.Shared.Xenobiology.Components;
+namespace Content.Goobstation.Shared.Components;
 
 /// <summary>
-/// Marker for mobs a xenovac can suck up besides slimes.
+/// Marker component for mobs that can be sucked up by a xenovac.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-public sealed partial class XenoVacTargetComponent : Component;
+public sealed partial class XenovacTargetComponent : Component;

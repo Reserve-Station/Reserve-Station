@@ -1,5 +1,3 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
-
 - type: entity
   id: YellowSlimeExtract
   parent: BaseSlimeExtract
@@ -24,6 +22,7 @@
         proto: XenobioExtractReaction
       - !type:SpawnEntity
         entity: XenobioVolatileOrgan
+        number: 1
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:

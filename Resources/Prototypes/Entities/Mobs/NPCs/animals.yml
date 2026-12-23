@@ -1575,7 +1575,7 @@
     - VimPilot
     - DoorBumpOpener
     - AnomalyHost
-    # - XenobioSlimeFavoriteFood # Goobstation # Reserve edit: Trauma Xenobio
+    - XenobioSlimeFavoriteFood # Goobstation
   - type: Reactive
     groups:
       Flammable: [ Touch ]
@@ -1598,7 +1598,7 @@
   - type: Crawler
   - type: StatusIcon
   - type: DiseaseCarrier # Goobstation
-  - type: XenoVacTarget # Reserve edit: Trauma Xenobio
+  - type: XenovacTarget # Goobstation - Xenobio
 
 - type: entity
   name: monkey

@@ -1,19 +1,22 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
-
 using Content.Goobstation.Shared.Xenobiology.Components;
-using Robust.Shared.Utility;
 using Content.Goobstation.Shared.Xenobiology.Components.Equipment;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 using System.Linq;
 using System.Text;
 
-namespace Content.Goobstation.Server.Xenobiology;
+namespace Content.Goobstation.Shared.Xenobiology.Systems;
+
 public sealed partial class SlimeScannerSystem : EntitySystem
 {
-    [Dependency] private ExamineSystemShared _examineSystem = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+
+    private StringBuilder _sb = new();
 
     public override void Initialize()
     {
@@ -48,23 +51,23 @@ public sealed partial class SlimeScannerSystem : EntitySystem
     private void TrySendTooltip(EntityUid player, EntityUid target, string message)
     {
         var markup = FormattedMessage.FromMarkupOrThrow(message);
-        _examineSystem.SendExamineTooltip(player, target, markup, false, true);
+        _examine.SendExamineTooltip(player, target, markup, false, true);
     }
 
     private string GenerateSlimeMarkup(Entity<SlimeComponent> ent)
     {
-        var mutationChance = MathF.Floor(ent.Comp.MutationChance * 100f);
+        var mutationChancePercent = MathF.Floor(ent.Comp.MutationChance * 100f);
 
         var sb = new StringBuilder();
 
-        sb.AppendLine(Loc.GetString("slime-scanner-examine-slime-description", ("color", ent.Comp.SlimeColor.ToHex()), ("name", Loc.GetString(ProtoMan.Index(ent.Comp.Breed).BreedName)))); // Reserve edit: localization-fix
+        sb.AppendLine(Loc.GetString("slime-scanner-examine-slime-description", ("color", ent.Comp.SlimeColor.ToHex()), ("name", Loc.GetString(_proto.Index(ent.Comp.Breed).BreedName)))); // Reserve edit: localization-fix
 
         // all this shit for a good looking examine text. imagine.
-        sb.Append($"{Loc.GetString("slime-scanner-examine-slime-mutations", ("chance", mutationChance))} ");
+        sb.Append($"{Loc.GetString("slime-scanner-examine-slime-mutations", ("chance", mutationChancePercent))} ");
         var mutations = ent.Comp.PotentialMutations.ToList();
         for (int i = 0; i < mutations.Count; i++)
         {
-            var info = ProtoMan.Index(mutations[i]);
+            var info = _proto.Index(mutations[i]);
 
             var color = "white";
             if (info.Components.TryGetComponent<SlimeComponent>(Factory, out var sc))
@@ -72,8 +75,10 @@ public sealed partial class SlimeScannerSystem : EntitySystem
 
             sb.Append($"[color={color}]{Loc.GetString(info.BreedName)}[/color]"); // Reserve edit: localization-fix
 
-            if (i == mutations.Count - 1) sb.AppendLine(".");
-            else sb.Append(", ");
+            if (i == mutations.Count - 1)
+                sb.AppendLine(".");
+            else
+                sb.Append(", ");
         }
 
         sb.AppendLine(Loc.GetString("slime-scanner-examine-slime-extracts", ("num", ent.Comp.ExtractsProduced)));
@@ -83,12 +88,12 @@ public sealed partial class SlimeScannerSystem : EntitySystem
 
     private string GenerateExtractMarkup(Entity<SlimeExtractComponent> ent)
     {
-        var sb = new StringBuilder();
+        _sb.Clear();
 
         if (!TryComp<ReactiveComponent>(ent, out var reactive) || reactive.Reactions == null)
         {
-            sb.AppendLine(Loc.GetString("slime-scanner-examine-extract-unreactive"));
-            return sb.ToString();
+            _sb.AppendLine(Loc.GetString("slime-scanner-examine-extract-unreactive"));
+            return _sb.ToString();
         }
 
         var reactions = reactive.Reactions;
@@ -102,23 +107,27 @@ public sealed partial class SlimeScannerSystem : EntitySystem
             for (int j = 0; j < reagents.Count; j++)
             {
                 var reagent = reagents[j];
-                if (!ProtoMan.TryIndex<ReagentPrototype>(reagent, out var rid))
+                if (!_proto.TryIndex<ReagentPrototype>(reagent, out var rid))
                     continue;
 
-                sb.Append($"[color={rid.SubstanceColor.ToHex()}]{rid.ID.ToLower()}[/color]");
+                _sb.Append($"[color={rid.SubstanceColor.ToHex()}]{rid.ID.ToLower()}[/color]");
 
                 if (reagents.Count <= 1)
                     continue;
 
                 // jic
-                if (i == reagents.Count - 1) sb.Append("; ");
-                else sb.Append(", ");
+                if (i == reagents.Count - 1)
+                    _sb.Append("; ");
+                else
+                    _sb.Append(", ");
             }
 
-            if (i == reactions.Count - 1) sb.AppendLine(".");
-            else sb.Append(", ");
+            if (i == reactions.Count - 1)
+                _sb.AppendLine(".");
+            else
+                _sb.Append(", ");
         }
 
-        return sb.ToString();
+        return _sb.ToString();
     }
 }
