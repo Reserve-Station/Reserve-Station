@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobHumanTerminator
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobHumanTerminator
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTerminatorEndoskeleton
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Reserve/Exterminator/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTerminatorEndoskeleton
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobHumanTerminatorHostile
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobHumanTerminatorHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTerminatorEndoskeletonHostile
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Reserve/Exterminator/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTerminatorEndoskeletonHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobHumanTerminatorFriendly
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobHumanTerminatorFriendly
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTerminatorEndoskeletonFriendly
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Reserve/Exterminator/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTerminatorEndoskeletonFriendly

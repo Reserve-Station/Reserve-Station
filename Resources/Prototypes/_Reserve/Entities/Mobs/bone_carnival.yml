@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -358,6 +358,24 @@
     rootTask:
       task: SimpleHumanoidHostileCompound
   - type: CombatMode
+  - type: GhostRole # Listed first among parents, so these override the mob's own config
+    prob: 0.05
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
+  id: MobSkeletonFriendly
+  abstract: true
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: NpcFactionMember
+    factions:
+    - PetsNT
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+  - type: CombatMode
 
 - type: entity
   parent: MobSkeletonPerson
@@ -367,12 +385,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonGladiatorGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonGladiatorBase
-  id: MobSkeletonGladiator
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-gladiator-name
     description: ghost-role-information-skeleton-gladiator-description
     rules: ghost-role-information-freeagent-rules
@@ -383,14 +397,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonGladiatorBase]
+  id: MobSkeletonGladiator
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonGladiatorBase]
   id: MobSkeletonGladiatorHostile
 
 - type: entity
-  id: MobSkeletonCossack
-  parent: MobSkeletonPerson
+  parent: MobSkeletonGladiatorBase
+  id: MobSkeletonGladiatorGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonCossackBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-cossack-name
     description: ghost-role-information-skeleton-cossack-description
     rules: ghost-role-information-freeagent-rules
@@ -404,10 +431,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonGetman
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonCossackBase]
+  id: MobSkeletonCossack
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonCossackBase]
+  id: MobSkeletonCossackHostile
+
+- type: entity
+  parent: MobSkeletonCossackBase
+  id: MobSkeletonCossackGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonGetmanBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-getman-name
     description: ghost-role-information-skeleton-getman-description
     rules: ghost-role-information-freeagent-rules
@@ -421,6 +465,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonGetmanBase]
+  id: MobSkeletonGetman
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonGetmanBase]
+  id: MobSkeletonGetmanHostile
+
+- type: entity
+  parent: MobSkeletonGetmanBase
+  id: MobSkeletonGetmanGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonCultistBase
   abstract: true
@@ -428,12 +487,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonCultistGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonCultistBase
-  id: MobSkeletonCultist
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-cultist-name
     description: ghost-role-information-skeleton-cultist-description
     rules: ghost-role-information-freeagent-rules
@@ -444,14 +499,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonCultistBase]
+  id: MobSkeletonCultist
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonCultistBase]
   id: MobSkeletonCultistHostile
 
 - type: entity
-  id: MobSkeletonGentleman
-  parent: MobSkeletonPerson
+  parent: MobSkeletonCultistBase
+  id: MobSkeletonCultistGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonGentlemanBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-gentleman-name
     description: ghost-role-information-skeleton-gentleman-description
     rules: ghost-role-information-freeagent-rules
@@ -465,10 +533,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonWeb
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonGentlemanBase]
+  id: MobSkeletonGentleman
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonGentlemanBase]
+  id: MobSkeletonGentlemanHostile
+
+- type: entity
+  parent: MobSkeletonGentlemanBase
+  id: MobSkeletonGentlemanGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonWebBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-web-name
     description: ghost-role-information-skeleton-web-description
     rules: ghost-role-information-freeagent-rules
@@ -482,10 +567,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonGhost
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonWebBase]
+  id: MobSkeletonWeb
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonWebBase]
+  id: MobSkeletonWebHostile
+
+- type: entity
+  parent: MobSkeletonWebBase
+  id: MobSkeletonWebGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonGhostBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-ghost-name
     description: ghost-role-information-skeleton-ghost-description
     rules: ghost-role-information-freeagent-rules
@@ -499,10 +601,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonWitch
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonGhostBase]
+  id: MobSkeletonGhost
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonGhostBase]
+  id: MobSkeletonGhostHostile
+
+- type: entity
+  parent: MobSkeletonGhostBase
+  id: MobSkeletonGhostGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonWitchBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-witch-name
     description: ghost-role-information-skeleton-witch-description
     rules: ghost-role-information-freeagent-rules
@@ -516,10 +635,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonRapper
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonWitchBase]
+  id: MobSkeletonWitch
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonWitchBase]
+  id: MobSkeletonWitchHostile
+
+- type: entity
+  parent: MobSkeletonWitchBase
+  id: MobSkeletonWitchGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonRapperBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-rapper-name
     description: ghost-role-information-skeleton-rapper-description
     rules: ghost-role-information-freeagent-rules
@@ -533,10 +669,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonWizard
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonRapperBase]
+  id: MobSkeletonRapper
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonRapperBase]
+  id: MobSkeletonRapperHostile
+
+- type: entity
+  parent: MobSkeletonRapperBase
+  id: MobSkeletonRapperGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonWizardBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-wizard-name
     description: ghost-role-information-skeleton-wizard-description
     rules: ghost-role-information-freeagent-rules
@@ -550,6 +703,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonWizardBase]
+  id: MobSkeletonWizard
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonWizardBase]
+  id: MobSkeletonWizardHostile
+
+- type: entity
+  parent: MobSkeletonWizardBase
+  id: MobSkeletonWizardGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonNinjaBase
   abstract: true
@@ -558,12 +726,8 @@
     prototypes: [BoneCarnivalSkeletonNinjaGear]
   - type: RandomHumanoidAppearance
   - type: SpaceNinja
-
-- type: entity
-  parent: MobSkeletonNinjaBase
-  id: MobSkeletonNinja
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-ninja-name
     description: ghost-role-information-skeleton-ninja-description
     rules: ghost-role-information-freeagent-rules
@@ -574,6 +738,10 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonNinjaBase]
+  id: MobSkeletonNinja
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonNinjaBase]
   id: MobSkeletonNinjaHostile
   components:
@@ -581,10 +749,19 @@
     prototypes: [BoneCarnivalSkeletonNinjaHostileGear]
 
 - type: entity
-  id: MobSkeletonFarEasternPirate
-  parent: MobSkeletonPerson
+  parent: MobSkeletonNinjaBase
+  id: MobSkeletonNinjaGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonFarEasternPirateBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-far-eastern-pirate-name
     description: ghost-role-information-skeleton-far-eastern-pirate-description
     rules: ghost-role-information-freeagent-rules
@@ -598,10 +775,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonPirateCaptain
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonFarEasternPirateBase]
+  id: MobSkeletonFarEasternPirate
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonFarEasternPirateBase]
+  id: MobSkeletonFarEasternPirateHostile
+
+- type: entity
+  parent: MobSkeletonFarEasternPirateBase
+  id: MobSkeletonFarEasternPirateGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonPirateCaptainBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-pirate-captain-name
     description: ghost-role-information-skeleton-pirate-captain-description
     rules: ghost-role-information-freeagent-rules
@@ -615,10 +809,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonNun
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonPirateCaptainBase]
+  id: MobSkeletonPirateCaptain
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonPirateCaptainBase]
+  id: MobSkeletonPirateCaptainHostile
+
+- type: entity
+  parent: MobSkeletonPirateCaptainBase
+  id: MobSkeletonPirateCaptainGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonNunBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-nun-name
     description: ghost-role-information-skeleton-nun-description
     rules: ghost-role-information-freeagent-rules
@@ -632,6 +843,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonNunBase]
+  id: MobSkeletonNun
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonNunBase]
+  id: MobSkeletonNunHostile
+
+- type: entity
+  parent: MobSkeletonNunBase
+  id: MobSkeletonNunGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonTemplarBase
   abstract: true
@@ -639,12 +865,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonTemplarGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonTemplarBase
-  id: MobSkeletonTemplar
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-templar-name
     description: ghost-role-information-skeleton-templar-description
     rules: ghost-role-information-freeagent-rules
@@ -655,8 +877,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonTemplarBase]
+  id: MobSkeletonTemplar
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonTemplarBase]
   id: MobSkeletonTemplarHostile
+
+- type: entity
+  parent: MobSkeletonTemplarBase
+  id: MobSkeletonTemplarGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -666,12 +899,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonKnightGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonKnightBase
-  id: MobSkeletonKnight
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-knight-name
     description: ghost-role-information-skeleton-knight-description
     rules: ghost-role-information-freeagent-rules
@@ -682,14 +911,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonKnightBase]
+  id: MobSkeletonKnight
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonKnightBase]
   id: MobSkeletonKnightHostile
 
 - type: entity
-  id: MobSkeletonWeh
-  parent: MobSkeletonPerson
+  parent: MobSkeletonKnightBase
+  id: MobSkeletonKnightGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonWehBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-weh-name
     description: ghost-role-information-skeleton-weh-description
     rules: ghost-role-information-freeagent-rules
@@ -703,6 +945,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonWehBase]
+  id: MobSkeletonWeh
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonWehBase]
+  id: MobSkeletonWehHostile
+
+- type: entity
+  parent: MobSkeletonWehBase
+  id: MobSkeletonWehGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonHelldiverBase
   abstract: true
@@ -710,12 +967,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonHelldiverGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonHelldiverBase
-  id: MobSkeletonHelldiver
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-helldiver-name
     description: ghost-role-information-skeleton-helldiver-description
     rules: ghost-role-information-freeagent-rules
@@ -726,8 +979,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonHelldiverBase]
+  id: MobSkeletonHelldiver
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonHelldiverBase]
   id: MobSkeletonHelldiverHostile
+
+- type: entity
+  parent: MobSkeletonHelldiverBase
+  id: MobSkeletonHelldiverGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -737,12 +1001,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonOuterCommanderGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonOuterCommanderBase
-  id: MobSkeletonOuterCommander
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-outer-commander-name
     description: ghost-role-information-skeleton-outer-commander-description
     rules: ghost-role-information-freeagent-rules
@@ -753,8 +1013,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonOuterCommanderBase]
+  id: MobSkeletonOuterCommander
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonOuterCommanderBase]
   id: MobSkeletonOuterCommanderHostile
+
+- type: entity
+  parent: MobSkeletonOuterCommanderBase
+  id: MobSkeletonOuterCommanderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -764,12 +1035,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonSnakeWarriorGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonSnakeWarriorBase
-  id: MobSkeletonSnakeWarrior
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-snake-warrior-name
     description: ghost-role-information-skeleton-snake-warrior-description
     rules: ghost-role-information-freeagent-rules
@@ -780,8 +1047,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonSnakeWarriorBase]
+  id: MobSkeletonSnakeWarrior
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonSnakeWarriorBase]
   id: MobSkeletonSnakeWarriorHostile
+
+- type: entity
+  parent: MobSkeletonSnakeWarriorBase
+  id: MobSkeletonSnakeWarriorGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -791,12 +1069,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonSanabiGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonSanabiBase
-  id: MobSkeletonSanabi
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-sanabi-name
     description: ghost-role-information-skeleton-sanabi-description
     rules: ghost-role-information-freeagent-rules
@@ -807,8 +1081,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonSanabiBase]
+  id: MobSkeletonSanabi
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonSanabiBase]
   id: MobSkeletonSanabiHostile
+
+- type: entity
+  parent: MobSkeletonSanabiBase
+  id: MobSkeletonSanabiGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -818,12 +1103,8 @@
   - type: Loadout
     prototypes: [HECUOperativeGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonHECUOperativeBase
-  id: MobSkeletonHECUOperative
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-hecu-operative-name
     description: ghost-role-information-skeleton-hecu-operative-description
     rules: ghost-role-information-freeagent-rules
@@ -834,14 +1115,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonHECUOperativeBase]
+  id: MobSkeletonHECUOperative
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonHECUOperativeBase]
   id: MobSkeletonHECUOperativeHostile
 
 - type: entity
-  id: MobSkeletonPumpkin
-  parent: MobSkeletonPerson
+  parent: MobSkeletonHECUOperativeBase
+  id: MobSkeletonHECUOperativeGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonPumpkinBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-pumpkin-name
     description: ghost-role-information-skeleton-pumpkin-description
     rules: ghost-role-information-freeagent-rules
@@ -855,10 +1149,27 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
-  id: MobSkeletonGhostRider
-  parent: MobSkeletonPerson
+  parent: [MobSkeletonFriendly, MobSkeletonPumpkinBase]
+  id: MobSkeletonPumpkin
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonPumpkinBase]
+  id: MobSkeletonPumpkinHostile
+
+- type: entity
+  parent: MobSkeletonPumpkinBase
+  id: MobSkeletonPumpkinGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonGhostRiderBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-ghost-rider-name
     description: ghost-role-information-skeleton-ghost-rider-description
     rules: ghost-role-information-freeagent-rules
@@ -872,6 +1183,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonGhostRiderBase]
+  id: MobSkeletonGhostRider
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonGhostRiderBase]
+  id: MobSkeletonGhostRiderHostile
+
+- type: entity
+  parent: MobSkeletonGhostRiderBase
+  id: MobSkeletonGhostRiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonAncientWarriorBase
   abstract: true
@@ -879,12 +1205,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonAncientWarriorGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonAncientWarriorBase
-  id: MobSkeletonAncientWarrior
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-ancient-warrior-name
     description: ghost-role-information-skeleton-ancient-warrior-description
     rules: ghost-role-information-freeagent-rules
@@ -895,14 +1217,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonAncientWarriorBase]
+  id: MobSkeletonAncientWarrior
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonAncientWarriorBase]
   id: MobSkeletonAncientWarriorHostile
 
 - type: entity
-  parent: MobSkeletonPerson
-  id: MobSkeletonNTSRA
+  parent: MobSkeletonAncientWarriorBase
+  id: MobSkeletonAncientWarriorGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonNTSRABase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-NTSRA-name
     description: ghost-role-information-skeleton-NTSRA-description
     rules: ghost-role-information-freeagent-rules
@@ -916,6 +1251,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonNTSRABase]
+  id: MobSkeletonNTSRA
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonNTSRABase]
+  id: MobSkeletonNTSRAHostile
+
+- type: entity
+  parent: MobSkeletonNTSRABase
+  id: MobSkeletonNTSRAGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonSkyrimGuardBase
   abstract: true
@@ -923,12 +1273,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonSkyrimGuardGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonSkyrimGuardBase
-  id: MobSkeletonSkyrimGuard
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-skyrim-guard-name
     description: ghost-role-information-skeleton-skyrim-guard-description
     rules: ghost-role-information-freeagent-rules
@@ -939,14 +1285,27 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonSkyrimGuardBase]
+  id: MobSkeletonSkyrimGuard
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonSkyrimGuardBase]
   id: MobSkeletonSkyrimGuardHostile
 
 - type: entity
-  parent: MobSkeletonPerson
-  id: MobSkeletonDekuHero
+  parent: MobSkeletonSkyrimGuardBase
+  id: MobSkeletonSkyrimGuardGhostRole
   components:
   - type: GhostRole
+    prob: 1
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: MobSkeletonDekuHeroBase
+  abstract: true
+  components:
+  - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-deku-hero-name
     description: ghost-role-information-skeleton-deku-hero-description
     rules: ghost-role-information-freeagent-rules
@@ -960,6 +1319,21 @@
   - type: RandomHumanoidAppearance
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonDekuHeroBase]
+  id: MobSkeletonDekuHero
+
+- type: entity
+  parent: [MobSkeletonHostile, MobSkeletonDekuHeroBase]
+  id: MobSkeletonDekuHeroHostile
+
+- type: entity
+  parent: MobSkeletonDekuHeroBase
+  id: MobSkeletonDekuHeroGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
+- type: entity
   parent: MobSkeletonPerson
   id: MobSkeletonCommandoBase
   abstract: true
@@ -967,12 +1341,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonCommandoGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonCommandoBase
-  id: MobSkeletonCommando
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-commando-name
     description: ghost-role-information-skeleton-commando-description
     rules: ghost-role-information-freeagent-rules
@@ -983,8 +1353,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonCommandoBase]
+  id: MobSkeletonCommando
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonCommandoBase]
   id: MobSkeletonCommandoHostile
+
+- type: entity
+  parent: MobSkeletonCommandoBase
+  id: MobSkeletonCommandoGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -994,12 +1375,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonEliteCombineGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonEliteCombineBase
-  id: MobSkeletonEliteCombine
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-elite-combine-name
     description: ghost-role-information-skeleton-elite-combine-description
     rules: ghost-role-information-freeagent-rules
@@ -1010,8 +1387,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonEliteCombineBase]
+  id: MobSkeletonEliteCombine
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonEliteCombineBase]
   id: MobSkeletonEliteCombineHostile
+
+- type: entity
+  parent: MobSkeletonEliteCombineBase
+  id: MobSkeletonEliteCombineGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -1021,12 +1409,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonDiverGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonDiverBase
-  id: MobSkeletonDiver
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-diver-name
     description: ghost-role-information-skeleton-diver-description
     rules: ghost-role-information-freeagent-rules
@@ -1037,11 +1421,22 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonDiverBase]
+  id: MobSkeletonDiver
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonDiverBase]
   id: MobSkeletonDiverHostile
   components:
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonDiverHuskGear]
+
+- type: entity
+  parent: MobSkeletonDiverBase
+  id: MobSkeletonDiverGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -1051,12 +1446,8 @@
   - type: Loadout
     prototypes: [BoneCarnivalSkeletonToadGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonToadBase
-  id: MobSkeletonToad
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-toad-name
     description: ghost-role-information-skeleton-toad-description
     rules: ghost-role-information-freeagent-rules
@@ -1067,8 +1458,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonToadBase]
+  id: MobSkeletonToad
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonToadBase]
   id: MobSkeletonToadHostile
+
+- type: entity
+  parent: MobSkeletonToadBase
+  id: MobSkeletonToadGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # region Skeleton Santa crew
 
@@ -1080,12 +1482,8 @@
   - type: Loadout
     prototypes: [SantaGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonSantaBase
-  id: MobSkeletonSanta
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-santa-name
     description: ghost-role-information-skeleton-santa-description
     rules: ghost-role-information-freeagent-rules
@@ -1096,8 +1494,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonSantaBase]
+  id: MobSkeletonSanta
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonSantaBase]
   id: MobSkeletonSantaHostile
+
+- type: entity
+  parent: MobSkeletonSantaBase
+  id: MobSkeletonSantaGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -1107,12 +1516,8 @@
   - type: Loadout
     prototypes: [WinterMenagerieElfGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonElfBase
-  id: MobSkeletonElf
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-elf-name
     description: ghost-role-information-skeleton-elf-description
     rules: ghost-role-information-freeagent-rules
@@ -1123,8 +1528,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonElfBase]
+  id: MobSkeletonElf
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonElfBase]
   id: MobSkeletonElfHostile
+
+- type: entity
+  parent: MobSkeletonElfBase
+  id: MobSkeletonElfGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobSkeletonPerson
@@ -1134,12 +1550,8 @@
   - type: Loadout
     prototypes: [WinterMenagerieSnowmanGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobSkeletonSnowmanBase
-  id: MobSkeletonSnowman
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-skeleton-snowman-name
     description: ghost-role-information-skeleton-snowman-description
     rules: ghost-role-information-freeagent-rules
@@ -1150,8 +1562,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobSkeletonSnowmanBase]
+  id: MobSkeletonSnowman
+
+- type: entity
   parent: [MobSkeletonHostile, MobSkeletonSnowmanBase]
   id: MobSkeletonSnowmanHostile
+
+- type: entity
+  parent: MobSkeletonSnowmanBase
+  id: MobSkeletonSnowmanGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Skeleton Santa crew
 
@@ -1187,6 +1610,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonGladiatorGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGladiatorGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonCossack
   components:
   - type: Sprite
@@ -1200,6 +1636,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonCossackHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCossackHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonCossackGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCossackGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonGetman
   components:
   - type: Sprite
@@ -1210,6 +1672,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonGetman
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGetmanHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGetmanHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGetmanGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGetmanGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1239,6 +1727,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonCultistGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCultistGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonGentleman
   components:
   - type: Sprite
@@ -1249,6 +1750,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonGentleman
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGentlemanHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGentlemanHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGentlemanGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGentlemanGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1265,6 +1792,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonWebHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWebHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWebGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWebGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonGhost
   components:
   - type: Sprite
@@ -1275,6 +1828,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonGhost
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGhostHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGhostHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGhostGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGhostGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1291,6 +1870,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonWitchHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWitchHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWitchGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWitchGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonRapper
   components:
   - type: Sprite
@@ -1304,6 +1909,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonRapperHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonRapperHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonRapperGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonRapperGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonWizard
   components:
   - type: Sprite
@@ -1314,6 +1945,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonWizard
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWizardHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWizardHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWizardGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWizardGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1343,6 +2000,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonNinjaGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonNinjaGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonFarEasternPirate
   components:
   - type: Sprite
@@ -1353,6 +2023,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonFarEasternPirate
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonFarEasternPirateHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonFarEasternPirateHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonFarEasternPirateGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonFarEasternPirateGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1369,6 +2065,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonPirateCaptainHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonPirateCaptainHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonPirateCaptainGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonPirateCaptainGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonNun
   components:
   - type: Sprite
@@ -1379,6 +2101,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonNun
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonNunHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonNunHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonNunGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonNunGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1408,6 +2156,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonTemplarGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonTemplarGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonKnight
   components:
   - type: Sprite
@@ -1434,6 +2195,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonKnightGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonKnightGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonWeh
   components:
   - type: Sprite
@@ -1444,6 +2218,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonWeh
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWehHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWehHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonWehGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonWehGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1473,6 +2273,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonHelldiverGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonHelldiverGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonOuterCommander
   components:
   - type: Sprite
@@ -1496,6 +2309,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonOuterCommanderHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonOuterCommanderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonOuterCommanderGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1525,6 +2351,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonSnakeWarriorGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonSnakeWarriorGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonSanabi
   components:
   - type: Sprite
@@ -1548,6 +2387,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonSanabiHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonSanabiGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonSanabiGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1577,6 +2429,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonHECUOperativeGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonHECUOperativeGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonPumpkin
   components:
   - type: Sprite
@@ -1590,6 +2455,32 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonPumpkinHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonPumpkinHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonPumpkinGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonPumpkinGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonGhostRider
   components:
   - type: Sprite
@@ -1600,6 +2491,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonGhostRider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGhostRiderHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGhostRiderHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonGhostRiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonGhostRiderGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1629,6 +2546,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonAncientWarriorGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonAncientWarriorGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonNTSRA
   components:
   - type: Sprite
@@ -1639,6 +2569,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonNTSRA
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonNTSRAHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonNTSRAHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonNTSRAGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonNTSRAGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1668,6 +2624,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonSkyrimGuardGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonSkyrimGuardGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonDekuHero
   components:
   - type: Sprite
@@ -1678,6 +2647,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonDekuHero
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonDekuHeroHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonDekuHeroHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonDekuHeroGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonDekuHeroGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1707,6 +2702,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonCommandoGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonCommandoGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonEliteCombine
   components:
   - type: Sprite
@@ -1730,6 +2738,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonEliteCombineHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonEliteCombineGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonEliteCombineGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1759,6 +2780,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonDiverGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonDiverGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonToad
   components:
   - type: Sprite
@@ -1782,6 +2816,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonToadHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonToadGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonToadGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -1811,6 +2858,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonSantaGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonSantaGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonElf
   components:
   - type: Sprite
@@ -1837,6 +2897,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSkeletonElfGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonElfGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobSkeletonSnowman
   components:
   - type: Sprite
@@ -1860,5 +2933,18 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSkeletonSnowmanHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobSkeletonSnowmanGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Skeleton/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSkeletonSnowmanGhostRole
 
 # endregion Spawners

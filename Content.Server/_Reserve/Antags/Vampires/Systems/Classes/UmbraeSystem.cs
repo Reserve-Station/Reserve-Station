@@ -60,6 +60,10 @@ public sealed class UmbraeSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedEyeSystem _eye = default!;
 
+    private const float CloakUpdateInterval = 0.25f;
+    private float _cloakUpdateTimer;
+    private readonly HashSet<Entity<HumanoidAppearanceComponent>> _cloakNearby = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -82,13 +86,22 @@ public sealed class UmbraeSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        _cloakUpdateTimer += frameTime;
+        if (_cloakUpdateTimer < CloakUpdateInterval)
+            return;
+
+        _cloakUpdateTimer = 0f;
+
         var query = EntityQueryEnumerator<UmbraeComponent, TransformComponent, StealthComponent>();
         while (query.MoveNext(out var uid, out var umbrae, out var xform, out var stealth))
         {
             if (!umbrae.CloakOfDarknessActive)
                 continue;
 
-            var visibility = GetCloakOfDarknessVisibility(uid, xform, umbrae);
+            var visibility = Math.Clamp(GetCloakOfDarknessVisibility(uid, xform, umbrae), stealth.MinVisibility, stealth.MaxVisibility);
+            if (MathHelper.CloseTo(_stealth.GetVisibility(uid, stealth), visibility, 0.01f))
+                continue;
+
             _stealth.SetVisibility(uid, visibility, stealth);
         }
     }
@@ -194,12 +207,14 @@ public sealed class UmbraeSystem : EntitySystem
         var center = _transform.GetWorldPosition(xform);
         var closest = range;
 
-        foreach (var ent in _lookup.GetEntitiesInRange(xform.Coordinates, range))
+        _cloakNearby.Clear();
+        _lookup.GetEntitiesInRange(xform.Coordinates, range, _cloakNearby);
+        foreach (var (ent, _) in _cloakNearby)
         {
             if (ent == uid)
                 continue;
 
-            if (!HasComp<HumanoidAppearanceComponent>(ent) || HasComp<VampireComponent>(ent))
+            if (HasComp<VampireComponent>(ent))
                 continue;
 
             if (TryComp<MobStateComponent>(ent, out var mob)

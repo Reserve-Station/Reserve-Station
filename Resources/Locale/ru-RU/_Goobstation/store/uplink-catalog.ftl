@@ -340,7 +340,7 @@ uplink-customboard-name = Настраиваемая плата законов �
 uplink-customboard-desc = Модифицированная плата законов ИИ, которая позволяет пользователю изменять законы по своему усмотрению. Поставляется с предустановленными законами Антимова.
 
 uplink-cddisksyndicate-name = CD-диск рекламы Синдиката
-uplink-cddisksyndicate-desc = 102.9 Syndicate radio.
+uplink-cddisksyndicate-desc = 102.9 Радио Синдиката
 
 uplink-cddisknumber-name = CD-диск номерной станции
 uplink-cddisknumber-desc = Вызовите угрозу, чтобы отвлечь внимание станции... удачи во всём этом.

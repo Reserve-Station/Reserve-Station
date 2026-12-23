@@ -21,6 +21,7 @@ entities:
   - uid: 179
     components:
     - type: MetaData
+      name: Мини-станция  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

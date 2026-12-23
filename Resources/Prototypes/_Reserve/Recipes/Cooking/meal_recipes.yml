@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Alt recipes for existing food
@@ -467,19 +469,6 @@
     FoodDoughFlat: 1
     FoodChiliPepper: 3
     FoodTomatoSlice: 4
-
-# Pies
-
-- type: microwaveMealRecipe
-  id: RecipeFoodPiePlump
-  name: plump pie recipe
-  result: FoodPiePlump
-  time: 15
-  group: Pie
-  solids:
-    FoodDoughPie: 1
-    FoodPlumpHelmet: 3
-    FoodPlateTin: 1
 
 # Breakfast
 

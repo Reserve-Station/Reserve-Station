@@ -342,9 +342,6 @@
       - id: WeaponShotgunBulldogLegallyDistinct #worse bulldog
       - id: WeaponEnergyShotgun
       - id: WeaponLeverChester
-      # Reserve edit start: Battle Royale enhanced
-      - id: WeaponShotgunHeavy
-      # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Extra rare (2%)
     - !type:GroupSelector
       weight: 2
@@ -352,6 +349,9 @@
       - id: WeaponHeadOfSecurityShotgun
       - id: WeaponShotgunBulldog
       - id: WeaponShotgunCombat
+      # Reserve edit start: Battle Royale enhanced
+      - id: WeaponShotgunHeavy
+      # Reserve edit end: Battle Royale enhanced
 
 - type: entityTable
   id: RoyaleShotgunAmmoTable
@@ -511,7 +511,6 @@
       - id: WeaponLaserCarbine
       - id: WeaponRifleAk
       # Reserve edit start: Battle Royale enhanced
-      - id: WeaponRifleEstoc
       - id: WeaponEnergyIonRifle
       # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Very Rare (10%)
@@ -526,6 +525,7 @@
       - id: WeaponHeadOfSecurityRifle
       # Reserve edit start: Battle Royale enhanced
       - id: WeaponRifleLecterXL8
+      - id: WeaponRifleEstoc
       # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
@@ -735,7 +735,6 @@
       # Reserve edit start: Battle Royale enhanced
       - id: WeaponLauncherChinaLake
       - id: WeaponLauncherRocketDisposableThermobaric
-      - id: WeaponLightMachineGunL6
       # Reserve edit end: Battle Royale enhanced
     # Tier 4 - Epic (5%)
     - !type:GroupSelector
@@ -753,6 +752,7 @@
         children:
         - id: WeaponLaserLMG
         - id: MilitaryPowerCellLMG
+      - id: WeaponLightMachineGunL6
       # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (1%)
     - !type:GroupSelector
@@ -990,7 +990,7 @@
       - id: InquisitorChainSword
       - id: RatvarianSpear
       - id: CarvingKnife
-      - id: ReverbScythe
+      # - id: ReverbScythe # Too OP: way too much damage for any tier
       - id: SwordCosmicCult
       - id: ScytheCosmicCult
       - id: SpearCosmicCult
@@ -1027,11 +1027,11 @@
       - id: Justice
       - id: BlueshieldMace
       - id: Terminus
-      - id: CutlassSabrePirateCaptainJollyRogerAlabaster
+      # - id: CutlassSabrePirateCaptainJollyRogerAlabaster # Too OP: 48 damage per second plus 60% reflect on everything
       - id: SingulothsHammer
       - id: WeaponAlmanacBlade
       - id: Spellblade
-      - id: HighFrequencyBlade
+      # - id: HighFrequencyBlade # Too OP: auto-attacks 8 times per second with tripled light hits, about 120 damage per second
       - id: EchoKatana
       # Reserve edit end: Battle Royale enhanced
     # Tier 5 - Fun (1%)
@@ -1045,7 +1045,7 @@
       - id: Mjollnir
       - id: SingularityHammer
       # Reserve edit start: Battle Royale enhanced
-      - id: Throngler
+      # - id: Throngler # Too OP: 10 attacks per second at 90 damage each
       - id: SupermatterHalberd
       - id: LavalandHierophantClub
       - id: RealBananiumSword

@@ -1,0 +1,172 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# region AI
+
+- type: entity
+  abstract: true
+  id: MobTerminatorAI
+  components:
+  - type: InputMover
+  - type: MobMover
+  - type: CombatMode
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+  - type: GhostRole
+    prob: 0
+    name: ghost-role-information-exterminator-name
+    description: ghost-role-information-exterminator-description
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  abstract: true
+  parent: MobTerminatorAI
+  id: MobTerminatorAIHostile
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+
+- type: entity
+  abstract: true
+  parent: MobTerminatorAI
+  id: MobTerminatorAIFriendly
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PetsNT
+
+# endregion AI
+
+# region Entities
+
+- type: entity
+  parent: [MobTerminatorAIHostile, MobHumanTerminator]
+  id: MobHumanTerminatorHostile
+  components:
+  - type: Body
+    prototype: TerminatorFleshHostile
+  - type: SSDIndicator
+    isSSD: false
+
+- type: entity
+  parent: [MobTerminatorAIHostile, MobTerminatorEndoskeleton]
+  id: MobTerminatorEndoskeletonHostile
+
+- type: entity
+  parent: [MobTerminatorAIFriendly, MobHumanTerminator]
+  id: MobHumanTerminatorFriendly
+  components:
+  - type: Body
+    prototype: TerminatorFleshFriendly
+  - type: SSDIndicator
+    isSSD: false
+
+- type: entity
+  parent: [MobTerminatorAIFriendly, MobTerminatorEndoskeleton]
+  id: MobTerminatorEndoskeletonFriendly
+
+# endregion Entities
+
+# region Bodies
+
+# Same as TerminatorFlesh, but the endoskeleton inside keeps the AI.
+- type: body
+  id: TerminatorFleshHostile
+  name: exterminator
+  root: chest
+  slots:
+    head:
+      part: HeadHuman
+      connections:
+      - chest
+      organs:
+        brain: MobTerminatorEndoskeletonHostile
+    chest:
+      part: ChestHuman
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head # Shitmed
+    groin:
+      part: GroinHuman
+      connections:
+      - right leg
+      - left leg
+    right arm:
+      part: RightArmHuman
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmHuman
+      connections:
+      - left hand
+    right hand:
+      part: RightHandHuman
+    left hand:
+      part: LeftHandHuman
+    right leg:
+      part: RightLegHuman
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegHuman
+      connections:
+      - left foot
+    right foot:
+      part: RightFootHuman
+    left foot:
+      part: LeftFootHuman
+
+- type: body
+  id: TerminatorFleshFriendly
+  name: exterminator
+  root: chest
+  slots:
+    head:
+      part: HeadHuman
+      connections:
+      - chest
+      organs:
+        brain: MobTerminatorEndoskeletonFriendly
+    chest:
+      part: ChestHuman
+      connections:
+      - groin
+      - right arm
+      - left arm
+      - head # Shitmed
+    groin:
+      part: GroinHuman
+      connections:
+      - right leg
+      - left leg
+    right arm:
+      part: RightArmHuman
+      connections:
+      - right hand
+    left arm:
+      part: LeftArmHuman
+      connections:
+      - left hand
+    right hand:
+      part: RightHandHuman
+    left hand:
+      part: LeftHandHuman
+    right leg:
+      part: RightLegHuman
+      connections:
+      - right foot
+    left leg:
+      part: LeftLegHuman
+      connections:
+      - left foot
+    right foot:
+      part: RightFootHuman
+    left foot:
+      part: LeftFootHuman
+
+# endregion Bodies

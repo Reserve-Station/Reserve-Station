@@ -188,8 +188,6 @@
       - id: LavalandEquipmentExplorerSuitReinforced1
       - id: ClothingOuterHardsuitERTEngineer
       - id: ClothingOuterHardsuitERTJanitor
-      - id: ClothingOuterHardsuitERTChaplain
-      - id: ClothingOuterHardsuitERTMedical
       - id: ClothingOuterOblivionEnforcer
       # Reserve edit end: Battle Royale enhanced
     # Tier 3 - Rare (20%) (good: 55-70% protection)
@@ -218,6 +216,8 @@
       - id: ClothingOuterArmoredJacketCentralCommand
       - id: ClothingOuterArmourInvisible
       - id: ClothingOuterHardsuitERTLeader
+      - id: ClothingOuterHardsuitERTChaplain
+      - id: ClothingOuterHardsuitERTMedical
       - id: ClothingOuterHardsuitSyndieCommander
       - id: LavalandEquipmentExplorerSuitReinforced2
       - id: ClothingOuterArmorMagusblue
@@ -230,27 +230,37 @@
       - id: ClothingOuterVestWeb
       - id: ClothingOuterVestWebDurathread
       - id: ClothingOuterVestWebMerc
-      - id: ClothingOuterArmorHeavy
-      - id: ClothingOuterArmorHeavyGreen
-      - id: ClothingOuterArmorHeavyRed
       - id: ClothingOuterHardsuitSyndie
       - id: ClothingOuterHardsuitMaxim
       - id: ClothingOuterArmorRaid
       - id: ClothingOuterHardsuitSyndieMedic
-      - id: ClothingOuterArmorHeretic
       # Reserve edit start: Battle Royale enhanced
       - id: ClothingOuterArmorHelldiver
       - id: ClothingOuterArmorPodWars
       - id: LavalandEquipmentAncientArmor
       - id: LavalandEquipmentExplorerSuitReinforced3
-      - id: ClothingOuterHardsuitJuggernaut
-      - id: ClothingOuterArmorHereticAsh
-      - id: ClothingOuterArmorHereticBlade
-      - id: ClothingOuterArmorHereticCosmos
-      - id: ClothingOuterArmorHereticFlesh
-      - id: ClothingOuterArmorHereticVoid
-      - id: ClothingOuterArmorCombineEliteAdmin
+      - !type:GroupSelector
+        children:
+        - id: ClothingOuterArmorHeretic
+        - id: ClothingOuterArmorHereticAsh
+        - id: ClothingOuterArmorHereticBlade
+        - id: ClothingOuterArmorHereticCosmos
+        - id: ClothingOuterArmorHereticFlesh
+        - id: ClothingOuterArmorHereticVoid
       # Reserve edit end: Battle Royale enhanced
+    # Reserve edit start: Battle Royale enhanced
+    # Tier 5 - Legendary (best: 80% protection to everything)
+    - !type:GroupSelector
+      weight: 0.5
+      children:
+      - id: ClothingOuterHardsuitJuggernaut
+      - !type:GroupSelector
+        children:
+        - id: ClothingOuterArmorHeavy
+        - id: ClothingOuterArmorHeavyGreen
+        - id: ClothingOuterArmorHeavyRed
+      # - id: ClothingOuterArmorCombineEliteAdmin # Too OP: 90% stun/knockdown/slowdown reduction on top of top-tier resists
+    # Reserve edit end: Battle Royale enhanced
 
 - type: entity
   id: RoyalArmorTableSpawner

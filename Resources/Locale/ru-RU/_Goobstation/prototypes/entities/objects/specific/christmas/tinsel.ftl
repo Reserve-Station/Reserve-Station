@@ -1,7 +1,7 @@
 ent-SpawnerChristmasTinselRandom = { ent-SpawnerChristmasTinselWhite }
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Случайная
-ent-SpawnerChristmasTinselWhite = спавнер рождественской мишуры
+ent-SpawnerChristmasTinselWhite = спавнер - рождественская мишура
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Белая
 ent-SpawnerChristmasTinselRed = { ent-SpawnerChristmasTinselWhite }

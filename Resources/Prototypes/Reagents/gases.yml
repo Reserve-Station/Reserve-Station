@@ -237,21 +237,7 @@
         damage:
           types:
             Heat: -0.8
-    Medicine: # EE Plasmeme
-      effects:
-      - !type:HealthChange
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Plasmaman ]
-        damage:
-          groups:
-            Brute: -2
-          types:
-            Heat: -0.66
-            Shock: -0.66
-            Caustic: -0.66
-            Asphyxiation: -0.66
-            Poison: -0.66
+    # Reserve edit: Plasmaman plasma digestion - healing is applied in the stomach.
   reactiveEffects:
     Flammable:
       methods: [ Touch ]

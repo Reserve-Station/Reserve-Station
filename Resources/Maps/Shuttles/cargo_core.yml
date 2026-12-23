@@ -16,7 +16,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: Cargo Shuttle
+      name: Грузовой шаттл  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -1.828125,2.078125
 
@@ -1087,7 +1087,7 @@ entities:
       pos: 1.5,-3.5
       parent: 2
     - type: WarpPoint
-      location: Cargo Shuttle
+      location: Грузовой шаттл  # Reserve edit: Ghost warp menu
 - proto: WindoorSecureCargoLocked
   entities:
   - uid: 58

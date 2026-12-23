@@ -2,6 +2,7 @@
 
 using Content.Server.Actions;
 using Content.Server.Animals.Components;
+using Content.Server._Reserve.Animals; // Reserve edit: Maintenance spiders
 using Content.Server.Popups;
 using Content.Shared.Actions.Events;
 using Content.Shared.Mobs.Systems;
@@ -29,6 +30,8 @@ public sealed partial class EggLayerSystem : EntitySystem // Goob - Made Partial
     [Dependency] private readonly PopupSystem _popup = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
 
+    private readonly List<Entity<EggLayerComponent>> _eligibleEggLayers = new(); // Reserve edit: Maintenance spiders
+
     public override void Initialize()
     {
         base.Initialize();
@@ -42,18 +45,19 @@ public sealed partial class EggLayerSystem : EntitySystem // Goob - Made Partial
     {
         base.Update(frameTime);
         var query = EntityQueryEnumerator<EggLayerComponent>();
-        var eligibleEggLayers = new List<Entity<EggLayerComponent>>(); // Goob - self-spawning
+        _eligibleEggLayers.Clear(); // Goob - self-spawning // Reserve edit: Maintenance spiders
         while (query.MoveNext(out var uid, out var eggLayer))
         {
+            // Reserve edit: Maintenance spiders - cheapest check first, so most layers skip the lookups below
+            if (_timing.CurTime < eggLayer.NextGrowth)
+                continue;
+
             // Goobstation - hard hunger requirement
             if (eggLayer.HungerRequired && !HasComp<HungerComponent>(uid))
                 continue;
 
             // Players should be using the action.
             if (HasComp<ActorComponent>(uid))
-                continue;
-
-            if (_timing.CurTime < eggLayer.NextGrowth)
                 continue;
 
             // Randomize next growth time for more organic egglaying.
@@ -64,10 +68,10 @@ public sealed partial class EggLayerSystem : EntitySystem // Goob - Made Partial
 
             // Hungerlevel check/modification is done in TryLayEgg()
             // so it's used for player controlled chickens as well.
-            eligibleEggLayers.Add((uid, eggLayer)); // Goob - self-spawning
+            _eligibleEggLayers.Add((uid, eggLayer)); // Goob - self-spawning // Reserve edit: Maintenance spiders
         }
         // Goob - self-spawning start
-        foreach (var ent in eligibleEggLayers)
+        foreach (var ent in _eligibleEggLayers) // Reserve edit: Maintenance spiders
         {
             TryLayEgg(ent.Owner, ent.Comp);
         }
@@ -93,6 +97,13 @@ public sealed partial class EggLayerSystem : EntitySystem // Goob - Made Partial
 
         if (_mobState.IsDead(uid))
             return false;
+
+        // Reserve edit start: Maintenance spiders
+        var attempt = new EggLayAttemptEvent();
+        RaiseLocalEvent(uid, ref attempt);
+        if (attempt.Cancelled)
+            return false;
+        // Reserve edit end: Maintenance spiders
 
         // Goobstation - hard hunger requirement
         if (egglayer.HungerRequired && !HasComp<HungerComponent>(uid))

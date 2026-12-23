@@ -165,6 +165,20 @@ public sealed partial class ActionComponent : Component
     [DataField, AutoNetworkedField]
     public bool RaiseOnUser;
 
+    // Reserve edit start: Blood Cult
+    /// <summary>
+    /// Dispatches the event to the action entity.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool RaiseOnAction;
+
+    /// <summary>
+    /// Dispatches the event to the performer's mind.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool RaiseOnMind;
+    // Reserve edit end: Blood Cult
+
     /// <summary>
     ///     Whether or not to automatically add this action to the action bar when it becomes available.
     /// </summary>
@@ -202,6 +216,10 @@ public sealed partial class ActionComponent : Component
     /// </summary>
     [DataField] 
     public bool Predicted = true;
+
+    // Reserve edit start: Blood Cult - keep item recall actions while dropped.
+    [DataField] public bool DetachedItemAction;
+    // Reserve edit end: Blood Cult
 }
 
 [DataRecord, Serializable, NetSerializable]

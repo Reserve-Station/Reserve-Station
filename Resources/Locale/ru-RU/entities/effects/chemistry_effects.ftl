@@ -25,3 +25,7 @@ ent-FoamedAluminiumMetal = вспененный алюминий
 
 ent-ReactionFlash = вспышка
     .desc = БЛЭМ!
+ent-TearGasSmoke = слезоточивый газ
+    .desc = { ent-BaseFoam.desc }
+ent-Resin = смола
+    .desc = { ent-BaseFoam.desc }

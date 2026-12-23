@@ -13,21 +13,6 @@ ent-SpawnMobBehonkerIce = спавнер - { ent-MobBehonkerIce }
     .desc = { ent-MarkerBase.desc }
     .suffix = Лёд
 
-## Nukie animals
-
-ent-SpawnMobNukieMouse = спавнер - { ent-MobNukieMouse }
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Синдикат
-ent-SpawnMobNukieSpider = спавнер - { ent-MobNukieSpider }
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Синдикат
-ent-SpawnMobNukieCarp = спавнер - { ent-MobNukieCarp }
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Синдикат
-ent-SpawnMobNukieBehonker = спавнер - { ent-MobNukieBehonker }
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Синдикат
-
 ## Drawn monsters
 
 ent-SpawnMobStickman = спавнер - { ent-MobStickman }
@@ -164,4 +149,4 @@ ent-SpawnMobMimic = спавнер - { ent-MobMimic }
 
 ent-SpawnMobBrimdemon = спавнер - { ent-LavalandMobBrimdemon }
     .desc = { ent-MarkerBase.desc }
-    .suffix = Лаваленд
+    .suffix = { ent-LavalandMobBrimdemon.suffix }

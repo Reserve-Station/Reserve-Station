@@ -1001,6 +1001,7 @@
   - Xylophone
   - Microphone
   - Synthesizer
+  - MusicianSuperSynthesizer  # Reserve edit: Musician super synthesizer
   - Kalimba
   - Woodblock
   - ElectricGuitar
@@ -1528,8 +1529,11 @@
   # Reserve edit start: Better trinket loadout
   - BookScientistsGuidebook
   - PlushieExperimentScientist
+  - PlushieAlbinoExperimentScientist
+  - PlushieOrangeExperimentScientist
   - VinylDiskWantYouGoneScientist
   - PlushieHolocarpScientist
+  - BoxBuildABuddyScavExperimentScientist
   # Reserve edit end: Better trinket loadout
 
 - type: loadoutGroup
@@ -2114,6 +2118,7 @@
   loadouts:
   - BookJobMassMedia
   - BookJobRadio
+  - DiskCaseFilledRadioHost
   - VinylDiskGreenRadioHost
   - GlowsticksRave
   - DrinkMugDJ
@@ -2121,6 +2126,7 @@
   - MegaphoneRadioHost
   - PlushieJvneRadioHost
   - DiscoBeachBallRadioHost
+  - BluespaceDiskCaseFilledRadioHost
 
 - type: loadoutGroup
   id: BoxerJobTrinkets

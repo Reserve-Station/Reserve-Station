@@ -31,6 +31,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Standing;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers; // Reserve edit: Scav experiment
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -62,6 +63,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private readonly ConsciousnessSystem _consciousness = default!;
     [Dependency] private readonly PainSystem _pain = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!; // Reserve edit: Scav experiment
     [Dependency] protected readonly StatusEffectsSystem Status = default!;
 
     private EntityQuery<BodyComponent> _bodyQuery;
@@ -346,6 +348,12 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnPartRemovedConditionValid(Entity<SurgeryPartRemovedConditionComponent> ent, ref SurgeryValidEvent args)
     {
+        // Reserve edit start: Scav experiment
+        if (GetFreePartSlot(args.Part, ent.Comp.Connection, false) != null
+            || GetFreePartSlot(args.Part, ent.Comp.Connection, true) != null)
+            return;
+        // Reserve edit end: Scav experiment
+
         if (!_body.CanAttachToSlot(args.Part, ent.Comp.Connection))
         {
             args.Cancelled = true;
@@ -359,6 +367,30 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         if (!results.Any(part => HasComp<BodyPartReattachedComponent>(part.Id)))
             args.Cancelled = true;
     }
+
+    // Reserve edit start: Scav experiment - extra limbs use slots like "left arm lower"
+    /// <summary>
+    /// Returns an empty child slot of the part: the one named <paramref name="slotId"/>,
+    /// or for <paramref name="extra"/> limbs one whose name starts with it.
+    /// </summary>
+    private string? GetFreePartSlot(EntityUid part, string slotId, bool extra)
+    {
+        if (!_partQuery.TryComp(part, out var partComp))
+            return null;
+
+        foreach (var slot in partComp.Children.Keys)
+        {
+            if (extra ? !slot.StartsWith(slotId + " ") : slot != slotId)
+                continue;
+
+            if (!_container.TryGetContainer(part, SharedBodySystem.GetPartSlotContainerId(slot), out var container)
+                || container.ContainedEntities.Count == 0)
+                return slot;
+        }
+
+        return null;
+    }
+    // Reserve edit end: Scav experiment
 
     private void OnPartPresentConditionValid(Entity<SurgeryPartPresentConditionComponent> ent, ref SurgeryValidEvent args)
     {

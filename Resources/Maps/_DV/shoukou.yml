@@ -35961,67 +35961,67 @@ entities:
       parent: 2
       pos: 0.5,5.5
     - type: NavMapBeacon
-      text: Dojo
+      text: Додзё  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Dojo
+      location: Додзё  # Reserve edit: Ghost warp menu
   - uid: 10910
     components:
     - type: Transform
       parent: 2
       pos: 24.5,-18.5
     - type: NavMapBeacon
-      text: Sec Lockers
+      text: Шкафчики СБ  # Reserve edit: Ghost warp menu
       color: '#DE3A3AFF'
     - type: WarpPoint
-      location: Sec Lockers
+      location: Шкафчики СБ  # Reserve edit: Ghost warp menu
   - uid: 10924
     components:
     - type: Transform
       parent: 2
       pos: 18.5,-18.5
     - type: NavMapBeacon
-      text: Sec Front
+      text: Приёмная СБ  # Reserve edit: Ghost warp menu
       color: '#DE3A3AFF'
     - type: WarpPoint
-      location: Sec Front
+      location: Приёмная СБ  # Reserve edit: Ghost warp menu
   - uid: 10926
     components:
     - type: Transform
       parent: 2
       pos: 19.5,-7.5
     - type: NavMapBeacon
-      text: Genpop
+      text: Общая камера  # Reserve edit: Ghost warp menu
       color: '#DE3A3AFF'
     - type: WarpPoint
-      location: Genpop
+      location: Общая камера  # Reserve edit: Ghost warp menu
   - uid: 10934
     components:
     - type: Transform
       parent: 2
       pos: 25.5,-8.5
     - type: NavMapBeacon
-      text: Genpop Processing
+      text: Оформление в общую камеру  # Reserve edit: Ghost warp menu
       color: '#DE3A3AFF'
     - type: WarpPoint
-      location: Genpop Processing
+      location: Оформление в общую камеру  # Reserve edit: Ghost warp menu
   - uid: 11288
     components:
     - type: Transform
       parent: 2
       pos: 18.5,4.5
     - type: NavMapBeacon
-      text: Gameroom
+      text: Игровая  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Gameroom
+      location: Игровая  # Reserve edit: Ghost warp menu
   - uid: 15004
     components:
     - type: Transform
       parent: 2
       pos: -8.5,-16.5
     - type: NavMapBeacon
-      text: Station Square
+      text: Площадь станции  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Station Square
+      location: Площадь станции  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAIPower
   entities:
   - uid: 10811
@@ -36091,18 +36091,18 @@ entities:
       parent: 2
       pos: -45.5,-30.5
     - type: NavMapBeacon
-      text: Atmos Lockers
+      text: Шкафчики атмосферного отсека  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Atmos Lockers
+      location: Шкафчики атмосферного отсека  # Reserve edit: Ghost warp menu
   - uid: 14850
     components:
     - type: Transform
       parent: 2
       pos: -54.5,-33.5
     - type: NavMapBeacon
-      text: Supermatter
+      text: Суперматерия  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Supermatter
+      location: Суперматерия  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconBar
   entities:
   - uid: 5042
@@ -36151,18 +36151,18 @@ entities:
       parent: 2
       pos: -9.5,-33.5
     - type: NavMapBeacon
-      text: Cargo
+      text: Карго  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Cargo
+      location: Карго  # Reserve edit: Ghost warp menu
   - uid: 10951
     components:
     - type: Transform
       parent: 2
       pos: -16.5,-33.5
     - type: NavMapBeacon
-      text: Cargo Storage
+      text: Склад карго  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Cargo Storage
+      location: Склад карго  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCargoReception
   entities:
   - uid: 10952
@@ -36171,9 +36171,9 @@ entities:
       parent: 2
       pos: -10.5,-25.5
     - type: NavMapBeacon
-      text: Cargo Front
+      text: Приёмная карго  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Cargo Front
+      location: Приёмная карго  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCentcommOffice
   entities:
   - uid: 10817
@@ -36201,9 +36201,9 @@ entities:
       parent: 2
       pos: -50.5,-17.5
     - type: NavMapBeacon
-      text: Chaplain
+      text: Священник  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Chaplain
+      location: Священник  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconChemistry
   entities:
   - uid: 5048
@@ -36226,27 +36226,27 @@ entities:
       parent: 2
       pos: 52.5,-34.5
     - type: NavMapBeacon
-      text: Conference Room
+      text: Конференц-зал  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Conference Room
+      location: Конференц-зал  # Reserve edit: Ghost warp menu
   - uid: 11289
     components:
     - type: Transform
       parent: 2
       pos: 51.5,-40.5
     - type: NavMapBeacon
-      text: Command Lounge
+      text: Комната отдыха командования  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Command Lounge
+      location: Комната отдыха командования  # Reserve edit: Ghost warp menu
   - uid: 11290
     components:
     - type: Transform
       parent: 2
       pos: 44.5,-28.5
     - type: NavMapBeacon
-      text: Bridge Front
+      text: Вход на мостик  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Bridge Front
+      location: Вход на мостик  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconCryonics
   entities:
   - uid: 10940
@@ -36302,18 +36302,18 @@ entities:
       parent: 2
       pos: -23.5,-26.5
     - type: NavMapBeacon
-      text: Engi Front
+      text: Приёмная инженерного отдела  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Engi Front
+      location: Приёмная инженерного отдела  # Reserve edit: Ghost warp menu
   - uid: 10963
     components:
     - type: Transform
       parent: 2
       pos: -30.5,-26.5
     - type: NavMapBeacon
-      text: Engi Lockers
+      text: Шкафчики инженеров  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Engi Lockers
+      location: Шкафчики инженеров  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEscapePodN
   entities:
   - uid: 5055
@@ -36385,27 +36385,27 @@ entities:
       parent: 2
       pos: 12.5,-37.5
     - type: NavMapBeacon
-      text: Med Lockers
+      text: Шкафчики медиков  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Med Lockers
+      location: Шкафчики медиков  # Reserve edit: Ghost warp menu
   - uid: 10941
     components:
     - type: Transform
       parent: 2
       pos: 19.5,-37.5
     - type: NavMapBeacon
-      text: Virology
+      text: Вирусология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Virology
+      location: Вирусология  # Reserve edit: Ghost warp menu
   - uid: 10950
     components:
     - type: Transform
       parent: 2
       pos: -0.5,-36.5
     - type: NavMapBeacon
-      text: Med Storage
+      text: Склад медотсека  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Med Storage
+      location: Склад медотсека  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconMedical
   entities:
   - uid: 5065
@@ -36470,9 +36470,9 @@ entities:
       parent: 2
       pos: 13.5,-48.5
     - type: NavMapBeacon
-      text: Mining Shuttle
+      text: Шахтёрский шаттл  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Mining Shuttle
+      location: Шахтёрский шаттл  # Reserve edit: Ghost warp menu
   - uid: 11709
     components:
     - type: Transform
@@ -36486,27 +36486,27 @@ entities:
       parent: 2
       pos: -27.5,-16.5
     - type: NavMapBeacon
-      text: Xenobio Lab
+      text: Ксенобиология  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Xenobio Lab
+      location: Ксенобиология  # Reserve edit: Ghost warp menu
   - uid: 11207
     components:
     - type: Transform
       parent: 2
       pos: -34.5,-18.5
     - type: NavMapBeacon
-      text: Sci Front
+      text: Приёмная научного отдела  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Sci Front
+      location: Приёмная научного отдела  # Reserve edit: Ghost warp menu
   - uid: 11208
     components:
     - type: Transform
       parent: 2
       pos: -34.5,-8.5
     - type: NavMapBeacon
-      text: Sci Lockers
+      text: Шкафчики учёных  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Sci Lockers
+      location: Шкафчики учёных  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconSecurity
   entities:
   - uid: 10834
@@ -36562,9 +36562,9 @@ entities:
       parent: 2
       pos: -33.5,-50.5
     - type: NavMapBeacon
-      text: Telecommunications & Anchor
+      text: Телекоммуникации и якорь  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Telecommunications & Anchor
+      location: Телекоммуникации и якорь  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconToolRoom
   entities:
   - uid: 11222
@@ -95180,18 +95180,18 @@ entities:
       parent: 2
       pos: -47.5,-5.5
     - type: NavMapBeacon
-      text: Dorms
+      text: Жилой отсек  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Dorms
+      location: Жилой отсек  # Reserve edit: Ghost warp menu
   - uid: 13433
     components:
     - type: Transform
       parent: 2
       pos: 1.5,5.5
     - type: NavMapBeacon
-      text: Dojo
+      text: Додзё  # Reserve edit: Ghost warp menu
     - type: WarpPoint
-      location: Dojo
+      location: Додзё  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 13442

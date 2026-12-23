@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Orange experiment items
+
+# region Cubes
+
+- type: entity
+  parent: MonkeyCube
+  id: OrangeExperimentCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobOrangeExperimentAI
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: OrangeExperimentCube
+  result: OrangeExperimentCube
+  completetime: 30
+  materials:
+    Biomass: 70
+    Plasma: 250
+
+# endregion Cubes
+
+# region Build-a-Buddy kit
+
+- type: entity
+  parent: BoxBuildABuddyHuman
+  id: BoxBuildABuddyOrangeExperiment
+  components:
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+  - type: Label
+    currentLabel: species-name-orange-experiment
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadOrangeExperiment
+        - id: ChestOrangeExperiment
+        - id: GroinOrangeExperiment
+        - id: LeftArmOrangeExperiment
+        - id: RightArmOrangeExperiment
+        - id: LeftHandOrangeExperiment
+        - id: RightHandOrangeExperiment
+        - id: LeftLegOrangeExperiment
+        - id: RightLegOrangeExperiment
+        - id: LeftFootOrangeExperiment
+        - id: RightFootOrangeExperiment
+        - id: LowLeftArmOrangeExperiment
+        - id: LowRightArmOrangeExperiment
+        - id: LowLeftHandOrangeExperiment
+        - id: LowRightHandOrangeExperiment
+  - type: Storage
+    grid:
+    - 0,0,7,3
+
+# endregion Build-a-Buddy kit
+
+# region Plushies
+
+- type: entity
+  parent: PlushieAlbinoExperiment
+  id: PlushieOrangeExperiment
+  components:
+  - type: Sprite
+    color: &orange_experiment_fur "#F4C48E"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        shader: shaded
+        color: *orange_experiment_fur
+      right:
+      - state: inhand-right
+        shader: shaded
+        color: *orange_experiment_fur
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: *orange_experiment_fur
+
+# endregion Plushies

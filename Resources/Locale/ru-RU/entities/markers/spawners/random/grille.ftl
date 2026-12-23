@@ -1,2 +1,2 @@
-ent-GrilleSpawner = спавнер случайная решётка
+ent-GrilleSpawner = спавнер - случайная решётка
     .desc = { ent-MarkerBase.desc }

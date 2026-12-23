@@ -23,10 +23,10 @@ ent-CrateNPCGoose = { ent-CrateLivestock } гусей
 ent-CrateNPCGorilla = { ent-CrateLivestock } с гориллой
     .desc = Ящик, содержащий одну гориллу.
 
-ent-CrateNPCMonkeyCube = ящик обезьяньих кубиков
-    .desc = Ящик, содержащий коробку обезьяньих кубиков.
-ent-CrateNPCKoboldCube = ящик кобольдовых кубиков
-    .desc = Ящик, содержащий коробку кобольдовых кубиков.
+ent-CrateNPCMonkeyCube = ящик кубиков обезьян
+    .desc = Ящик, содержащий коробку кубиков обезьян.
+ent-CrateNPCKoboldCube = ящик кубиков кобольдов
+    .desc = Ящик, содержащий коробку кубиков кобольдов.
 
 ent-CrateNPCMouse = { ent-CrateLivestock } мышей
     .desc = Ящик, содержащий пять мышей.

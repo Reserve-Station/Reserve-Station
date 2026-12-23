@@ -6,9 +6,12 @@ using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Chemistry.Reagent; // Reserve edit: Plasmaman plasma digestion
 using Content.Shared.FixedPoint;
+using Content.Shared.EntityEffects; // Reserve edit: Plasmaman plasma digestion
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
+using Robust.Shared.Network; // Reserve edit: Plasmaman plasma digestion
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Body.Systems
@@ -17,6 +20,11 @@ namespace Content.Shared.Body.Systems
     {
         [Dependency] private readonly IGameTiming _gameTiming = default!;
         [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+
+        // Reserve edit start: Plasmaman plasma digestion
+        [Dependency] private readonly SharedEntityEffectsSystem _effects = default!;
+        [Dependency] private readonly INetManager _net = default!;
+        // Reserve edit end: Plasmaman plasma digestion
 
         public const string DefaultSolutionName = "stomach";
 
@@ -78,6 +86,31 @@ namespace Content.Shared.Body.Systems
                             if (reagent.Quantity > delta.ReagentQuantity.Quantity)
                                 reagent = new(reagent.Reagent, delta.ReagentQuantity.Quantity);
 
+                            // Reserve edit start: Plasmaman plasma digestion
+                            if (stomach.DigestionEffectDose > FixedPoint2.Zero
+                                && stomach.DigestionEffects?.ContainsKey(reagent.Reagent.Prototype) == true)
+                            {
+                                var remainingDose = stomach.DigestionEffectDose;
+                                foreach (var transferred in transferSolution.Contents)
+                                {
+                                    if (transferred.Reagent.Prototype == reagent.Reagent.Prototype)
+                                        remainingDose -= transferred.Quantity;
+                                }
+
+                                if (remainingDose <= FixedPoint2.Zero)
+                                    continue;
+
+                                if (remainingDose < reagent.Quantity)
+                                {
+                                    var dose = new ReagentQuantity(reagent.Reagent, remainingDose);
+                                    stomachSolution.RemoveReagent(dose);
+                                    transferSolution.AddReagent(dose);
+                                    delta.ReagentQuantity = new(reagent.Reagent, reagent.Quantity - remainingDose);
+                                    continue;
+                                }
+                            }
+                            // Reserve edit end: Plasmaman plasma digestion
+
                             stomachSolution.RemoveReagent(reagent);
                             transferSolution.AddReagent(reagent);
                         }
@@ -108,6 +141,22 @@ namespace Content.Shared.Body.Systems
                 // Reserve end
 
                 _solutionContainerSystem.UpdateChemicals(stomach.Solution.Value);
+
+                // Reserve edit start: Plasmaman plasma digestion
+                if (stomach.DigestionEffects is { } digestionEffects)
+                {
+                    for (var i = transferSolution.Contents.Count - 1; i >= 0; i--)
+                    {
+                        var dose = transferSolution.Contents[i];
+                        if (!digestionEffects.TryGetValue(dose.Reagent.Prototype, out var effects))
+                            continue;
+
+                        transferSolution.RemoveReagent(dose);
+                        if (_net.IsServer)
+                            _effects.ApplyEffects(body, effects, dose.Quantity);
+                    }
+                }
+                // Reserve edit end: Plasmaman plasma digestion
 
                 // Transfer everything to the body solution!
                 _solutionContainerSystem.TryAddSolution(bodySolution.Value, transferSolution);

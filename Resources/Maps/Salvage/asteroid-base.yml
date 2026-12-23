@@ -21,6 +21,7 @@ entities:
   - uid: 407
     components:
     - type: MetaData
+      name: База на астероиде  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: MapGrid
       chunks:

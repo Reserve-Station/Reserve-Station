@@ -36,8 +36,6 @@ delivery-teleporter-empty = { CAPITALIZE($entity) } пуст.
 
 delivery-teleporter-empty-verb = Взять почту
 
-
-
 delivery-priority-examine = [color=orange]{ $type } с высоким приоритетом[/color]. У вас осталось [color=orange]{ $time }[/color], чтобы доставить это и получить бонус.
 
 delivery-priority-expired-examine = [color=orange]{ $type } с высоким приоритетом[/color]. Время истекло.

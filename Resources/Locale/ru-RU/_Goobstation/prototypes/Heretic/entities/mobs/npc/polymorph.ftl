@@ -10,3 +10,6 @@ ent-PolymorphAshJaunt = { ent-PolymorphShadowJauntAnimation }
 ent-MobHereticFleshAscend = мясная куча
     .desc = Непонятная путаница конечностей и глаз. Вы чувствуете, как оно смотрит вам в душу.
     .suffix = НЕ МАППИТЬ
+ent-VoidPrison = пустотная темница
+    .desc = Зияющая пустота поглощает их бренную оболочку.
+    .suffix = Эффект, Полиморф, Пустота

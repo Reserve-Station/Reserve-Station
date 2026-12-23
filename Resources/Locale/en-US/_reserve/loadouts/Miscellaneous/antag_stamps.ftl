@@ -47,6 +47,14 @@ ent-RingConspirator = signet ring
     .desc = A dark ring with a small gold gem. The engraving on the inside has been filed off, but the seal on its face still leaves a clear mark.
     .suffix = Loadout, Trinkets, Conspirator
 
+ent-RubberStampBloodCultist = chapel donations stamp
+    .desc = A rubber stamp for chapel donation receipts. Nobody remembers the chapel ever taking donations.
+    .suffix = Loadout, Trinkets, Blood Cultist
+stamp-component-stamped-name-blood-cultist = Gratefully Received
+ent-RingSignetBloodCultist = garnet signet ring
+    .desc = A dark silver ring with a deep red garnet. The face of the stone is cut like a seal.
+    .suffix = Loadout, Trinkets, Blood Cultist
+
 ent-BoxStampsEvilFilled = suspicious stamp box
     .desc = A small box of stamps and signet rings. None of them are registered anywhere.
     .suffix = Filled, Random, Antagonists

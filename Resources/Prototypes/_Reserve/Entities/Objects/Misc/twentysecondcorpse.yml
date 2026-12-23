@@ -1,0 +1,770 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: twentysecondcorpse
+
+# Music by twentysecondcorpse in form of CD disks.
+#
+# Includes:
+#
+# - 23 CD disks featuring each song of 7 releases, and 12 CD disks with unreleased songs.
+# - 2 bluespace CD cases splitting them by release date, signed for the owner.
+# - a deck box holding both cases, a personal item of lesbianscissors.
+# - 35 jukebox entries featuring each song.
+#
+# Disclaimer:
+#
+# - This is a personal item, so all dependent prototypes are not meant to be mapped (with exceptions).
+# - The songs are all rights reserved, used in Reserve Station with the author's permission.
+
+
+# region CD disks
+
+# HAPPY NEW CORPSE
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskHappyNewCorpse1HappyNewCorpse
+  components:
+  - type: Sprite
+    color: "#5a7ab0"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/HAPPY NEW CORPSE - HAPPY NEW CORPSE.ogg
+
+# SEVEN PROHIBITIONS
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions1LyingTongue
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - LYING TONGUE.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions2WanderingGaze
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - WANDERING GAZE.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions3RestlessHands
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - RESTLESS HANDS.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions4UnbridledHunger
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - UNBRIDLED HUNGER.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions5LewdFlesh
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - LEWD FLESH.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskSevenProhibitions6ScatteredMind
+  components:
+  - type: Sprite
+    color: "#7f9c86"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - SCATTERED MIND.ogg
+
+# FUME EFFIGY
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskFumeEffigy1Indifference
+  components:
+  - type: Sprite
+    color: "#e08a30"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/FUME EFFIGY - INDIFFERENCE.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskFumeEffigy2LeadsTo
+  components:
+  - type: Sprite
+    color: "#e08a30"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/FUME EFFIGY - LEADS TO.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskFumeEffigy3Death
+  components:
+  - type: Sprite
+    color: "#e08a30"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/FUME EFFIGY - DEATH.ogg
+
+# NOT REACHING SILENCE
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskNotReachingSilence1Where
+  components:
+  - type: Sprite
+    color: "#c83232"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - WHERE.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskNotReachingSilence2Is
+  components:
+  - type: Sprite
+    color: "#c83232"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - IS.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskNotReachingSilence3My
+  components:
+  - type: Sprite
+    color: "#c83232"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - MY.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskNotReachingSilence4Silence
+  components:
+  - type: Sprite
+    color: "#c83232"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - SILENCE.ogg
+
+# H8.exe
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskH8Exe1H8Exe
+  components:
+  - type: Sprite
+    color: "#d04060"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/H8.exe - H8.exe.ogg
+
+# TWO CORPSES ONE HAMMER
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwoCorpsesOneHammer1Dissolution
+  components:
+  - type: Sprite
+    color: "#a08080"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - DISSOLUTION.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwoCorpsesOneHammer2StupidPsycho
+  components:
+  - type: Sprite
+    color: "#a08080"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - STUPID PSYCHO.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwoCorpsesOneHammer3SmashYourHeadAgainstTheWall
+  components:
+  - type: Sprite
+    color: "#a08080"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - SMASH YOUR HEAD AGAINST THE WALL.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwoCorpsesOneHammer4CorpseValley
+  components:
+  - type: Sprite
+    color: "#a08080"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - CORPSE VALLEY.ogg
+
+# CORPSES CANNOT DIE
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskCorpsesCannotDie1CotardsDelusion
+  components:
+  - type: Sprite
+    color: "#c8ccc8"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - COTARD'S DELUSION.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskCorpsesCannotDie2Schizophrenia
+  components:
+  - type: Sprite
+    color: "#c8ccc8"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - SCHIZOPHRENIA.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskCorpsesCannotDie3Ptsd
+  components:
+  - type: Sprite
+    color: "#c8ccc8"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - PTSD.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskCorpsesCannotDie4Anhedonia
+  components:
+  - type: Sprite
+    color: "#c8ccc8"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - ANHEDONIA.ogg
+
+# Unreleased
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseNishtyak
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - NISHTYAK.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpsePizdecKakLenbPoshloVseNahui
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - pizdec kak lenb poshlo vse nahui.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseSukaYaChoZnau
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - SUKA YA CHO ZNAU.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseYaposhkasosihui
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - yaposhkasosihui))).ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject1
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 1.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject2
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 2.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject2Alt
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 2 (alt).ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject3
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 3.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject3Alt
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 3 (alt).ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject4
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 4.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject6
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 6.ogg
+
+- type: entity
+  parent: BaseCdDisk
+  id: CdDiskTwentysecondcorpseProject7
+  components:
+  - type: Sprite
+    color: "#606070"
+  - type: Vinyl
+    song:
+      path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 7.ogg
+
+# endregion CD disks
+
+# region Tables
+
+- type: entityTable
+  id: TwentysecondcorpseCDDisks1
+  table: !type:AllSelector
+    children:
+    - id: CdDiskHappyNewCorpse1HappyNewCorpse
+    - id: CdDiskSevenProhibitions1LyingTongue
+    - id: CdDiskSevenProhibitions2WanderingGaze
+    - id: CdDiskSevenProhibitions3RestlessHands
+    - id: CdDiskSevenProhibitions4UnbridledHunger
+    - id: CdDiskSevenProhibitions5LewdFlesh
+    - id: CdDiskSevenProhibitions6ScatteredMind
+    - id: CdDiskFumeEffigy1Indifference
+    - id: CdDiskFumeEffigy2LeadsTo
+    - id: CdDiskFumeEffigy3Death
+    - id: CdDiskNotReachingSilence1Where
+    - id: CdDiskNotReachingSilence2Is
+    - id: CdDiskNotReachingSilence3My
+    - id: CdDiskNotReachingSilence4Silence
+    - id: CdDiskH8Exe1H8Exe
+
+- type: entityTable
+  id: TwentysecondcorpseCDDisks2
+  table: !type:AllSelector
+    children:
+    - id: CdDiskTwoCorpsesOneHammer1Dissolution
+    - id: CdDiskTwoCorpsesOneHammer2StupidPsycho
+    - id: CdDiskTwoCorpsesOneHammer3SmashYourHeadAgainstTheWall
+    - id: CdDiskTwoCorpsesOneHammer4CorpseValley
+    - id: CdDiskCorpsesCannotDie1CotardsDelusion
+    - id: CdDiskCorpsesCannotDie2Schizophrenia
+    - id: CdDiskCorpsesCannotDie3Ptsd
+    - id: CdDiskCorpsesCannotDie4Anhedonia
+    - id: CdDiskTwentysecondcorpseNishtyak
+    - id: CdDiskTwentysecondcorpsePizdecKakLenbPoshloVseNahui
+    - id: CdDiskTwentysecondcorpseSukaYaChoZnau
+    - id: CdDiskTwentysecondcorpseYaposhkasosihui
+    - id: CdDiskTwentysecondcorpseProject1
+    - id: CdDiskTwentysecondcorpseProject2
+    - id: CdDiskTwentysecondcorpseProject2Alt
+    - id: CdDiskTwentysecondcorpseProject3
+    - id: CdDiskTwentysecondcorpseProject3Alt
+    - id: CdDiskTwentysecondcorpseProject4
+    - id: CdDiskTwentysecondcorpseProject6
+    - id: CdDiskTwentysecondcorpseProject7
+
+- type: entityTable
+  id: RandomCDDiskTwentysecondcorpse
+  table: !type:GroupSelector
+    children:
+    - id: CdDiskHappyNewCorpse1HappyNewCorpse
+    - id: CdDiskSevenProhibitions1LyingTongue
+    - id: CdDiskSevenProhibitions2WanderingGaze
+    - id: CdDiskSevenProhibitions3RestlessHands
+    - id: CdDiskSevenProhibitions4UnbridledHunger
+    - id: CdDiskSevenProhibitions5LewdFlesh
+    - id: CdDiskSevenProhibitions6ScatteredMind
+    - id: CdDiskFumeEffigy1Indifference
+    - id: CdDiskFumeEffigy2LeadsTo
+    - id: CdDiskFumeEffigy3Death
+    - id: CdDiskNotReachingSilence1Where
+    - id: CdDiskNotReachingSilence2Is
+    - id: CdDiskNotReachingSilence3My
+    - id: CdDiskNotReachingSilence4Silence
+    - id: CdDiskH8Exe1H8Exe
+    - id: CdDiskTwoCorpsesOneHammer1Dissolution
+    - id: CdDiskTwoCorpsesOneHammer2StupidPsycho
+    - id: CdDiskTwoCorpsesOneHammer3SmashYourHeadAgainstTheWall
+    - id: CdDiskTwoCorpsesOneHammer4CorpseValley
+    - id: CdDiskCorpsesCannotDie1CotardsDelusion
+    - id: CdDiskCorpsesCannotDie2Schizophrenia
+    - id: CdDiskCorpsesCannotDie3Ptsd
+    - id: CdDiskCorpsesCannotDie4Anhedonia
+    - id: CdDiskTwentysecondcorpseNishtyak
+    - id: CdDiskTwentysecondcorpsePizdecKakLenbPoshloVseNahui
+    - id: CdDiskTwentysecondcorpseSukaYaChoZnau
+    - id: CdDiskTwentysecondcorpseYaposhkasosihui
+    - id: CdDiskTwentysecondcorpseProject1
+    - id: CdDiskTwentysecondcorpseProject2
+    - id: CdDiskTwentysecondcorpseProject2Alt
+    - id: CdDiskTwentysecondcorpseProject3
+    - id: CdDiskTwentysecondcorpseProject3Alt
+    - id: CdDiskTwentysecondcorpseProject4
+    - id: CdDiskTwentysecondcorpseProject6
+    - id: CdDiskTwentysecondcorpseProject7
+
+# endregion Tables
+
+# region CD cases
+
+- type: entity
+  parent: BluespaceDiskCase
+  id: BluespaceDiskCaseTwentysecondcorpse1
+  components:
+  - type: PersonalizedItem
+    examineText: twentysecondcorpse-examine-owner
+  - type: Sprite
+    color: "#c83232"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: TwentysecondcorpseCDDisks1
+
+- type: entity
+  parent: BluespaceDiskCase
+  id: BluespaceDiskCaseTwentysecondcorpse2
+  components:
+  - type: PersonalizedItem
+    examineText: twentysecondcorpse-examine-owner
+  - type: Sprite
+    color: "#c8ccc8"
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: TwentysecondcorpseCDDisks2
+
+# endregion CD cases
+
+# region Box
+
+- type: entity
+  parent: [ BoxCardboard, BaseBagOpenClose ]
+  id: BoxTwentysecondcorpse
+  components:
+  - type: PersonalizedItem
+    examineText: twentysecondcorpse-examine-owner
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+  - type: Sprite
+    sprite: EstacaoPirata/Objects/Misc/cards.rsi
+    layers:
+    - state: black_box
+      map: [ "closeLayer" ]
+    - state: black_box_open
+      map: [ "openLayer" ]
+      visible: false
+    - state: black_box_full
+      map: [ "fullLayer" ]
+      visible: false
+  - type: ItemCounter
+    count:
+      tags:
+      - CDCase
+    composite: true
+    layerStates:
+    - fullLayer
+    - fullLayer
+  - type: Storage
+    grid:
+    - 0,0,1,0
+    whitelist:
+      tags:
+      - CDCase
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BluespaceDiskCaseTwentysecondcorpse1
+        - id: BluespaceDiskCaseTwentysecondcorpse2
+  - type: Appearance
+
+# endregion Box
+
+# region Jukebox
+
+# - type: jukebox  # Uncomment on Christmas
+#   id: twentysecondcorpse_happy_new_corpse
+#   name: "twentysecondcorpse - HAPPY NEW CORPSE"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/HAPPY NEW CORPSE - HAPPY NEW CORPSE.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_seven_prohibitions_1_lying_tongue
+#   name: "twentysecondcorpse - SEVEN PROHIBITIONS: LYING TONGUE"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - LYING TONGUE.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_seven_prohibitions_2_wandering_gaze
+#   name: "twentysecondcorpse - SEVEN PROHIBITIONS: WANDERING GAZE"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - WANDERING GAZE.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_seven_prohibitions_3_restless_hands
+  name: "twentysecondcorpse - SEVEN PROHIBITIONS: RESTLESS HANDS"
+  path:
+    path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - RESTLESS HANDS.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_seven_prohibitions_4_unbridled_hunger
+  name: "twentysecondcorpse - SEVEN PROHIBITIONS: UNBRIDLED HUNGER"
+  path:
+    path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - UNBRIDLED HUNGER.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_seven_prohibitions_5_lewd_flesh
+#   name: "twentysecondcorpse - SEVEN PROHIBITIONS: LEWD FLESH"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - LEWD FLESH.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_seven_prohibitions_6_scattered_mind
+#   name: "twentysecondcorpse - SEVEN PROHIBITIONS: SCATTERED MIND"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/SEVEN PROHIBITIONS - SCATTERED MIND.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_fume_effigy_1_indifference
+#   name: "twentysecondcorpse - FUME EFFIGY: INDIFFERENCE"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/FUME EFFIGY - INDIFFERENCE.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_fume_effigy_2_leads_to
+#   name: "twentysecondcorpse - FUME EFFIGY: LEADS TO"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/FUME EFFIGY - LEADS TO.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_fume_effigy_3_death
+  name: "twentysecondcorpse - FUME EFFIGY: DEATH"
+  path:
+    path: /Audio/_Reserve/Jukebox/FUME EFFIGY - DEATH.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_not_reaching_silence_1_where
+#   name: "twentysecondcorpse - NOT REACHING SILENCE: WHERE"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - WHERE.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_not_reaching_silence_2_is
+#   name: "twentysecondcorpse - NOT REACHING SILENCE: IS"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - IS.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_not_reaching_silence_3_my
+  name: "twentysecondcorpse - NOT REACHING SILENCE: MY"
+  path:
+    path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - MY.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_not_reaching_silence_4_silence
+  name: "twentysecondcorpse - NOT REACHING SILENCE: SILENCE?"
+  path:
+    path: /Audio/_Reserve/Jukebox/NOT REACHING SILENCE - SILENCE.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_h8_exe
+  name: "twentysecondcorpse - H8.exe"
+  path:
+    path: /Audio/_Reserve/Jukebox/H8.exe - H8.exe.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_two_corpses_one_hammer_1_dissolution
+#   name: "twentysecondcorpse - TWO CORPSES ONE HAMMER: DISSOLUTION"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - DISSOLUTION.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_two_corpses_one_hammer_2_stupid_psycho
+#   name: "twentysecondcorpse - TWO CORPSES ONE HAMMER: STUPID PSYCHO"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - STUPID PSYCHO.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_two_corpses_one_hammer_3_smash_your_head_against_the_wall
+#   name: "twentysecondcorpse - TWO CORPSES ONE HAMMER: SMASH YOUR HEAD AGAINST THE WALL"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - SMASH YOUR HEAD AGAINST THE WALL.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_two_corpses_one_hammer_4_corpse_valley
+#   name: "twentysecondcorpse - TWO CORPSES ONE HAMMER: CORPSE VALLEY"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/TWO CORPSES ONE HAMMER - CORPSE VALLEY.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_corpses_cannot_die_1_cotards_delusion
+  name: "twentysecondcorpse - CORPSES CANNOT DIE: COTARD'S DELUSION"
+  path:
+    path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - COTARD'S DELUSION.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_corpses_cannot_die_2_schizophrenia
+#   name: "twentysecondcorpse - CORPSES CANNOT DIE: SCHIZOPHRENIA"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - SCHIZOPHRENIA.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_corpses_cannot_die_3_ptsd
+#   name: "twentysecondcorpse - CORPSES CANNOT DIE: PTSD"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - PTSD.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_corpses_cannot_die_4_anhedonia
+#   name: "twentysecondcorpse - CORPSES CANNOT DIE: ANHEDONIA"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/CORPSES CANNOT DIE - ANHEDONIA.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_nishtyak
+#   name: "twentysecondcorpse - NISHTYAK"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - NISHTYAK.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_pizdec_kak_lenb_poshlo_vse_nahui
+  name: "twentysecondcorpse - pizdec kak lenb poshlo vse nahui"
+  path:
+    path: /Audio/_Reserve/Jukebox/twentysecondcorpse - pizdec kak lenb poshlo vse nahui.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_suka_ya_cho_znau
+  name: "twentysecondcorpse - SUKA YA CHO ZNAU"
+  path:
+    path: /Audio/_Reserve/Jukebox/twentysecondcorpse - SUKA YA CHO ZNAU.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_yaposhkasosihui
+#   name: "twentysecondcorpse - yaposhkasosihui)))"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - yaposhkasosihui))).ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_1
+#   name: "twentysecondcorpse - Project 1"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 1.ogg
+
+- type: jukebox
+  id: twentysecondcorpse_project_2
+  name: "twentysecondcorpse - Project 2"
+  path:
+    path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 2.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_2_alt
+#   name: "twentysecondcorpse - Project 2 (alt)"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 2 (alt).ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_3
+#   name: "twentysecondcorpse - Project 3"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 3.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_3_alt
+#   name: "twentysecondcorpse - Project 3 (alt)"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 3 (alt).ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_4
+#   name: "twentysecondcorpse - Project 4"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 4.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_6
+#   name: "twentysecondcorpse - Project 6"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 6.ogg
+
+# - type: jukebox
+#   id: twentysecondcorpse_project_7
+#   name: "twentysecondcorpse - Project 7"
+#   path:
+#     path: /Audio/_Reserve/Jukebox/twentysecondcorpse - Project 7.ogg
+
+# endregion Jukebox

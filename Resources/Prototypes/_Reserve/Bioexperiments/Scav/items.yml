@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Scav experiment items
+
+# region Cubes
+
+- type: entity
+  parent: MonkeyCube
+  id: ScavExperimentCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobScavExperimentAI
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: ScavExperimentCube
+  result: ScavExperimentCube
+  completetime: 30
+  materials:
+    Biomass: 50
+    Plasma: 250
+
+# endregion Cubes
+
+# region Build-a-Buddy kit
+
+- type: entity
+  parent: BoxBuildABuddyHuman
+  id: BoxBuildABuddyScavExperiment
+  components:
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+  - type: Label
+    currentLabel: species-name-scav-experiment
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HeadScavExperiment
+        - id: ChestScavExperiment
+        - id: GroinScavExperiment
+        - id: LeftArmScavExperiment
+        - id: RightArmScavExperiment
+        - id: LeftHandScavExperiment
+        - id: RightHandScavExperiment
+        - id: LeftLegScavExperiment
+        - id: RightLegScavExperiment
+        - id: LeftFootScavExperiment
+        - id: RightFootScavExperiment
+
+# endregion Build-a-Buddy kit

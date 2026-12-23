@@ -153,9 +153,16 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag, IGuid
     {
         base.Dispose(disposing);
 
+        DeleteEntity(); // Reserve edit: UI performance
+    }
+
+    // Reserve edit start: UI performance
+    public void DeleteEntity()
+    {
         if (Sprite is not null)
             _entityManager.DeleteEntity(Sprite);
     }
+    // Reserve edit end: UI performance
 
     public bool TryParseTag(Dictionary<string, string> args, [NotNullWhen(true)] out Control? control)
     {

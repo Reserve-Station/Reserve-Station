@@ -1,0 +1,64 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Edited by Ceterai on GitHub. Each state's source is in its _comment.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "revenant",
+            "directions": 4,
+            "_comment": "Based on the original revenant: https://github.com/tgstation/tgstation/blob/f80e7ba62d27c77cfeac709dd71033744d0015c4/icons/mob/mob.dmi"
+        },
+        {
+            "name": "revenant_dark",
+            "directions": 4,
+            "_comment": "Based on the original revenant: https://github.com/tgstation/tgstation/blob/f80e7ba62d27c77cfeac709dd71033744d0015c4/icons/mob/mob.dmi"
+        },
+        {
+            "name": "luminous_entity",
+            "directions": 4,
+            "_comment": "Based on luminous_entity by Nimfar11 (github): https://github.com/space-wizards/space-station-14/blob/3d1333280a803a6779ceedd04963893db821b2ed/Resources/Textures/Mobs/Elemental/living_light/luminous_entity.rsi"
+        },
+        {
+            "name": "luminous_object",
+            "directions": 4,
+            "delays": [
+                [
+                    0.4,
+                    0.4
+                ],
+                [
+                    0.4,
+                    0.4
+                ],
+                [
+                    0.4,
+                    0.4
+                ],
+                [
+                    0.4,
+                    0.4
+                ]
+            ],
+            "_comment": "Based on luminous_object by Nimfar11 (github): https://github.com/space-wizards/space-station-14/blob/3d1333280a803a6779ceedd04963893db821b2ed/Resources/Textures/Mobs/Elemental/living_light/luminous_object.rsi"
+        },
+        {
+            "name": "luminous_person",
+            "directions": 4,
+            "_comment": "Based on luminous_person by Nimfar11 (github): https://github.com/space-wizards/space-station-14/blob/3d1333280a803a6779ceedd04963893db821b2ed/Resources/Textures/Mobs/Elemental/living_light/luminous_person.rsi"
+        },
+        {
+            "name": "brullbar",
+            "directions": 4,
+            "_comment": "Based on the brullbar from Goonstation 13: https://github.com/Goob-Station/Goob-Station/blob/2b2270719e71e993814aa1715c0382e52ac6ffb9/Resources/Textures/_Goobstation/Mobs/Animals/brullbar.rsi"
+        },
+        {
+            "name": "lootbug",
+            "directions": 4,
+            "_comment": "Based on the lootbug by Yglop: https://github.com/Goob-Station/Goob-Station/blob/587a2d82946c3aea06483bb9624f10319a6c6038/Resources/Textures/_Goobstation/Mobs/Animals/lootbug.rsi"
+        }
+    ]
+}

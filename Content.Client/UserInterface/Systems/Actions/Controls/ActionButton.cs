@@ -264,7 +264,8 @@ public sealed class ActionButton : Control, IEntityControl
             _smallActionIcon.Texture = null;
             _smallActionIcon.Visible = false;
         }
-        else if (action.EntityIcon != null && action.ItemIconStyle == ItemActionIconStyle.BigItem)
+        else if (action.EntityIcon is { } entityIcon && _entities.HasComponent<SpriteComponent>(entityIcon) // Reserve edit: Fix action sprites
+                 && action.ItemIconStyle == ItemActionIconStyle.BigItem)
         {
             _smallActionIcon.Texture = texture;
             _smallActionIcon.Modulate = action.IconColor;

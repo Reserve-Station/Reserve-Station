@@ -44,7 +44,7 @@ supermatter-console-window-label-moles-bar = { $moles } молей
 
 supermatter-console-window-label-temperature = Температура:
 
-supermatter-console-window-label-temperature-limit = Temperature Limit:
+supermatter-console-window-label-temperature-limit = Предел температуры:
 
 supermatter-console-window-label-temperature-bar = { $temperature } К
 

@@ -7,6 +7,7 @@ using Content.Shared.Popups;
 using Content.Shared.Radio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
+using Robust.Shared.Network; // Reserve edit: Network input validation
 using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.Blob;
@@ -14,6 +15,7 @@ namespace Content.Goobstation.Shared.Blob;
 public abstract partial class SharedBlobMobSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private INetManager _net = default!; // Reserve edit: Network input validation
     // [Dependency] private SharedAudioSystem _audioSystem = default!; // Reserve edit: Fix warnings
     private EntityQuery<BlobTileComponent> _tileQuery;
     private EntityQuery<BlobMobComponent> _mobQuery;
@@ -39,6 +41,9 @@ public abstract partial class SharedBlobMobSystem : EntitySystem
 
     private void OnPulse(BlobMobGetPulseEvent ev)
     {
+        if (_net.IsServer) // Reserve edit: Network input validation
+            return;
+
         if (!TryGetEntity(ev.BlobEntity, out var blobEntity))
             return;
 

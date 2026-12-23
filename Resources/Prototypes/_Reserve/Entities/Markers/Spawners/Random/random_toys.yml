@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Special objects and toys tables for random spawners
@@ -32,7 +34,7 @@
       tableId: RandomVinylSleeve
       weight: 2.0
     - !type:NestedSelector
-      tableId: RandomCDDisk
+      tableId: RandomCDDiskWithMusic
       weight: 1.0
     - id: DiskCaseFilled
       weight: 1.0

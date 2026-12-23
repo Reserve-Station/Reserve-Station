@@ -18,6 +18,7 @@ entities:
   - uid: 222
     components:
     - type: MetaData
+      name: Хранилище  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

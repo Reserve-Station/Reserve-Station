@@ -24,7 +24,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
-      name: NT Evac Cluster
+      name: Эвакуационный шаттл NT Кластер  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -4.3957214,6.3308363
 

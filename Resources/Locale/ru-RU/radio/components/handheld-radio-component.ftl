@@ -12,3 +12,4 @@ handheld-radio-button-text-mic = Мик.
 handheld-radio-button-text-speaker = Днмк.
 handheld-radio-flavor-text-left = ХэндиКоммс, 1000-3000 kHz
 # Nuclear-14-End
+handheld-radio-component-channel-examine = Канал: [color={ $color }]{ $channel }[/color]

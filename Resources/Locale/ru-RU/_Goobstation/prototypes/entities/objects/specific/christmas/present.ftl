@@ -1,4 +1,4 @@
-ent-SpawnerChristmasPresent100 = спавнер рождественских подарков
+ent-SpawnerChristmasPresent100 = спавнер - рождественский подарок
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, 100% безумных
 ent-SpawnerChristmasPresent50 = { ent-SpawnerChristmasPresent100 }

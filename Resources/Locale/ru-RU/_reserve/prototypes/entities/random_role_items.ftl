@@ -47,13 +47,13 @@ ent-RandomZookeeperTool = { ent-RandomInstruments }
     .suffix = Зоотехник
     .desc = { ent-MarkerBase.desc }
 
-ent-GeneratorBasic15kWChance = спавнер генератора
+ent-GeneratorBasic15kWChance = спавнер - { ent-GeneratorBasic15kW }
     .suffix = 15кВт, 50% шанс спавна
     .desc = { ent-MarkerBase.desc }
-ent-SolarPanelChance = спавнер солнечной панели
+ent-SolarPanelChance = спавнер - солнечная панель
     .suffix = 10% шанс что сломана
     .desc = { ent-MarkerBase.desc }
-ent-RandomCanister = спавнер канистры
+ent-RandomCanister = спавнер - случайная канистра
     .desc = { ent-MarkerBase.desc }
 
 ent-LockerFreezerFilledRandom = { ent-LockerFreezer }

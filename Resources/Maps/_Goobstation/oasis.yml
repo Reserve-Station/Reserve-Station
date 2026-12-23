@@ -8042,7 +8042,7 @@ entities:
   - uid: 22618
     components:
     - type: MetaData
-      name: Perma Exile
+      name: Ссылка пермабрига  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: 1
       pos: 200.72997,-26.775223

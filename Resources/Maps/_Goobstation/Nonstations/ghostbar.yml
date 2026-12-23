@@ -38,7 +38,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Map Entity
+      name: Бар призраков  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: Map
       mapPaused: True
@@ -15735,7 +15735,7 @@ entities:
   - uid: 4
     components:
     - type: MetaData
-      name: grid
+      name: Бар призраков  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: -4.276839,-7.193907
       parent: 1
@@ -43085,7 +43085,7 @@ entities:
       pos: 19.5,9.5
       parent: 4
     - type: WarpPoint
-      location: Ghost Bar
+      location: Бар призраков  # Reserve edit: Ghost warp menu
 - proto: WaterTankHighCapacity
   entities:
   - uid: 1535

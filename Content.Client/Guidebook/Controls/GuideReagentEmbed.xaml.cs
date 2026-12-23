@@ -2,6 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Text; // Reserve edit: Guidebook lazy loading
 using Content.Client.Chemistry.EntitySystems;
 using Content.Client.Guidebook;
 using Content.Client.Guidebook.Richtext;
@@ -40,6 +41,13 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
     public IPrototype? RepresentedPrototype { get; private set; }
     public IPrototype? AnchorPrototype => RepresentedPrototype; // Reserve edit: guide-book #320
 
+    // Reserve edit start: Guidebook lazy loading
+    private static readonly List<ProtoId<MixingCategoryPrototype>> DefaultMixingCategories = new() { "DummyMix" };
+
+    private List<ReactionPrototype> _reactions = new();
+    private string? _sectionSearchText;
+    // Reserve edit end: Guidebook lazy loading
+
     public GuideReagentEmbed()
     {
         RobustXamlLoader.Load(this);
@@ -61,7 +69,8 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
 
     public bool CheckMatchesSearch(string query)
     {
-        return this.ChildrenContainText(query);
+        return this.ChildrenContainText(query)
+            || GetSectionSearchText().Contains(query, StringComparison.OrdinalIgnoreCase); // Reserve edit: Guidebook lazy loading
     }
 
     public void SetHiddenState(bool state, string query)
@@ -117,12 +126,16 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
             .ThenBy(p => p.Products.Count)
             .ToList();
 
+        _reactions = reactions; // Reserve edit: Guidebook lazy loading
         if (reactions.Any())
         {
-            foreach (var reactionPrototype in reactions)
+            BuildOnExpand(RecipesDescriptionContainer, () => // Reserve edit: Guidebook lazy loading
             {
-                RecipesDescriptionContainer.AddChild(new GuideReagentReaction(reactionPrototype, _prototype, _systemManager));
-            }
+                foreach (var reactionPrototype in reactions)
+                {
+                    RecipesDescriptionContainer.AddChild(new GuideReagentReaction(reactionPrototype, _prototype, _systemManager));
+                }
+            });
         }
         else
         {
@@ -135,35 +148,38 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
             guideEntryRegistry.GuideEntries != null &&
             guideEntryRegistry.GuideEntries.Values.Any(pair => pair.EffectDescriptions.Any()))
         {
-            EffectsDescriptionContainer.Children.Clear();
-            foreach (var (group, effect) in guideEntryRegistry.GuideEntries)
+            BuildOnExpand(EffectsDescriptionContainer, () => // Reserve edit: Guidebook lazy loading
             {
-                if (!effect.EffectDescriptions.Any())
-                    continue;
-
-                var groupLabel = new RichTextLabel();
-                groupLabel.SetMarkup(Loc.GetString("guidebook-reagent-effects-metabolism-group-rate",
-                    ("group", _prototype.Index<MetabolismGroupPrototype>(group).LocalizedName), ("rate", effect.MetabolismRate)));
-                var descriptionLabel = new RichTextLabel
+                EffectsDescriptionContainer.Children.Clear();
+                foreach (var (group, effect) in guideEntryRegistry.GuideEntries)
                 {
-                    Margin = new Thickness(25, 0, 10, 0)
-                };
+                    if (!effect.EffectDescriptions.Any())
+                        continue;
 
-                var descMsg = new FormattedMessage();
-                var descriptionsCount = effect.EffectDescriptions.Length;
-                var i = 0;
-                foreach (var effectString in effect.EffectDescriptions)
-                {
-                    descMsg.AddMarkupOrThrow(effectString);
-                    i++;
-                    if (i < descriptionsCount)
-                        descMsg.PushNewline();
+                    var groupLabel = new RichTextLabel();
+                    groupLabel.SetMarkup(Loc.GetString("guidebook-reagent-effects-metabolism-group-rate",
+                        ("group", _prototype.Index<MetabolismGroupPrototype>(group).LocalizedName), ("rate", effect.MetabolismRate)));
+                    var descriptionLabel = new RichTextLabel
+                    {
+                        Margin = new Thickness(25, 0, 10, 0)
+                    };
+
+                    var descMsg = new FormattedMessage();
+                    var descriptionsCount = effect.EffectDescriptions.Length;
+                    var i = 0;
+                    foreach (var effectString in effect.EffectDescriptions)
+                    {
+                        descMsg.AddMarkupOrThrow(effectString);
+                        i++;
+                        if (i < descriptionsCount)
+                            descMsg.PushNewline();
+                    }
+                    descriptionLabel.SetMessage(descMsg);
+
+                    EffectsDescriptionContainer.AddChild(groupLabel);
+                    EffectsDescriptionContainer.AddChild(descriptionLabel);
                 }
-                descriptionLabel.SetMessage(descMsg);
-
-                EffectsDescriptionContainer.AddChild(groupLabel);
-                EffectsDescriptionContainer.AddChild(descriptionLabel);
-            }
+            });
         }
         else
         {
@@ -176,27 +192,30 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
             guideEntryRegistryPlant.PlantMetabolisms != null &&
             guideEntryRegistryPlant.PlantMetabolisms.Count > 0)
         {
-            PlantMetabolismsDescriptionContainer.Children.Clear();
-            var metabolismLabel = new RichTextLabel();
-            metabolismLabel.SetMarkup(Loc.GetString("guidebook-reagent-plant-metabolisms-rate"));
-            var descriptionLabel = new RichTextLabel
+            BuildOnExpand(PlantMetabolismsDescriptionContainer, () => // Reserve edit: Guidebook lazy loading
             {
-                Margin = new Thickness(25, 0, 10, 0)
-            };
-            var descMsg = new FormattedMessage();
-            var descriptionsCount = guideEntryRegistryPlant.PlantMetabolisms.Count;
-            var i = 0;
-            foreach (var effectString in guideEntryRegistryPlant.PlantMetabolisms)
-            {
-                descMsg.AddMarkupOrThrow(effectString);
-                i++;
-                if (i < descriptionsCount)
-                    descMsg.PushNewline();
-            }
-            descriptionLabel.SetMessage(descMsg);
+                PlantMetabolismsDescriptionContainer.Children.Clear();
+                var metabolismLabel = new RichTextLabel();
+                metabolismLabel.SetMarkup(Loc.GetString("guidebook-reagent-plant-metabolisms-rate"));
+                var descriptionLabel = new RichTextLabel
+                {
+                    Margin = new Thickness(25, 0, 10, 0)
+                };
+                var descMsg = new FormattedMessage();
+                var descriptionsCount = guideEntryRegistryPlant.PlantMetabolisms.Count;
+                var i = 0;
+                foreach (var effectString in guideEntryRegistryPlant.PlantMetabolisms)
+                {
+                    descMsg.AddMarkupOrThrow(effectString);
+                    i++;
+                    if (i < descriptionsCount)
+                        descMsg.PushNewline();
+                }
+                descriptionLabel.SetMessage(descMsg);
 
-            PlantMetabolismsDescriptionContainer.AddChild(metabolismLabel);
-            PlantMetabolismsDescriptionContainer.AddChild(descriptionLabel);
+                PlantMetabolismsDescriptionContainer.AddChild(metabolismLabel);
+                PlantMetabolismsDescriptionContainer.AddChild(descriptionLabel);
+            });
         }
         else
         {
@@ -243,35 +262,152 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
         }
         SourcesContainer.Visible = true;
 
-        var orderedSources = sources
-            .OrderBy(o => o.OutputCount)
-            .ThenBy(o => o.IdentifierString);
-        foreach (var source in orderedSources)
+        BuildOnExpand(SourcesDescriptionContainer, () => // Reserve edit: Guidebook lazy loading
         {
-            if (source is ReagentEntitySourceData entitySourceData)
+            var orderedSources = sources
+                .OrderBy(o => o.OutputCount)
+                .ThenBy(o => o.IdentifierString);
+            foreach (var source in orderedSources)
             {
-                SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
-                    entitySourceData.SourceEntProto,
-                    entitySourceData.Solution,
-                    entitySourceData.MixingType,
-                    _prototype,
-                    _systemManager));
+                if (source is ReagentEntitySourceData entitySourceData)
+                {
+                    SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
+                        entitySourceData.SourceEntProto,
+                        entitySourceData.Solution,
+                        entitySourceData.MixingType,
+                        _prototype,
+                        _systemManager));
+                }
+                else if (source is ReagentReactionSourceData reactionSourceData)
+                {
+                    SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
+                        reactionSourceData.ReactionPrototype,
+                        _prototype,
+                        _systemManager));
+                }
+                else if (source is ReagentGasSourceData gasSourceData)
+                {
+                    SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
+                        gasSourceData.GasPrototype,
+                        gasSourceData.MixingType,
+                        _prototype,
+                        _systemManager));
+                }
             }
-            else if (source is ReagentReactionSourceData reactionSourceData)
+        });
+    }
+
+    // Reserve edit start: Guidebook lazy loading
+    /// <summary>
+    /// Fills a collapsed section the first time it's shown, since most sections on big pages are never opened.
+    /// </summary>
+    private void BuildOnExpand(Control container, Action build)
+    {
+        var body = container.Parent!;
+        if (body.Visible)
+        {
+            build();
+            return;
+        }
+
+        void OnVisibilityChanged(Control control)
+        {
+            if (!control.Visible)
+                return;
+
+            body.OnVisibilityChanged -= OnVisibilityChanged;
+            build();
+
+            if (this.TryGetParentHandler<IGuidebookCrossReferenceNavigator>(out var navigator))
+                navigator.ActivateCrossReferences(container);
+        }
+
+        body.OnVisibilityChanged += OnVisibilityChanged;
+    }
+
+    /// <summary>
+    /// Text of the collapsed sections, so search finds a reagent by its recipes and effects before they're built.
+    /// </summary>
+    private string GetSectionSearchText()
+    {
+        if (_sectionSearchText != null)
+            return _sectionSearchText;
+
+        if (RepresentedPrototype is not ReagentPrototype reagent)
+            return _sectionSearchText = string.Empty;
+
+        var text = new StringBuilder();
+        foreach (var reaction in _reactions)
+            AppendReactionText(text, reaction);
+
+        foreach (var source in _chemistryGuideData.GetReagentSources(reagent.ID))
+        {
+            switch (source)
             {
-                SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
-                    reactionSourceData.ReactionPrototype,
-                    _prototype,
-                    _systemManager));
-            }
-            else if (source is ReagentGasSourceData gasSourceData)
-            {
-                SourcesDescriptionContainer.AddChild(new GuideReagentReaction(
-                    gasSourceData.GasPrototype,
-                    gasSourceData.MixingType,
-                    _prototype,
-                    _systemManager));
+                case ReagentEntitySourceData entitySource:
+                    text.AppendLine(entitySource.SourceEntProto.Name);
+                    foreach (var quantity in entitySource.Solution.Contents)
+                        AppendReagentName(text, quantity.Reagent.Prototype);
+                    AppendMixingVerbs(text, entitySource.MixingType);
+                    break;
+                case ReagentReactionSourceData reactionSource:
+                    AppendReactionText(text, reactionSource.ReactionPrototype);
+                    break;
+                case ReagentGasSourceData gasSource:
+                    text.AppendLine(Loc.GetString(gasSource.GasPrototype.Name));
+                    AppendMixingVerbs(text, gasSource.MixingType);
+                    break;
             }
         }
+
+        if (_chemistryGuideData.ReagentGuideRegistry.TryGetValue(reagent.ID, out var registry))
+        {
+            if (registry.GuideEntries != null)
+            {
+                foreach (var (group, effect) in registry.GuideEntries)
+                {
+                    if (_prototype.TryIndex<MetabolismGroupPrototype>(group, out var groupProto))
+                        text.AppendLine(groupProto.LocalizedName);
+
+                    foreach (var description in effect.EffectDescriptions)
+                        text.AppendLine(FormattedMessage.FromMarkupPermissive(description).ToString());
+                }
+            }
+
+            if (registry.PlantMetabolisms != null)
+            {
+                foreach (var description in registry.PlantMetabolisms)
+                    text.AppendLine(FormattedMessage.FromMarkupPermissive(description).ToString());
+            }
+        }
+
+        return _sectionSearchText = text.ToString();
     }
+
+    private void AppendReactionText(StringBuilder text, ReactionPrototype reaction)
+    {
+        foreach (var reactant in reaction.Reactants.Keys)
+            AppendReagentName(text, reactant);
+
+        foreach (var product in reaction.Products.Keys)
+            AppendReagentName(text, product);
+
+        AppendMixingVerbs(text, reaction.MixingCategories ?? DefaultMixingCategories);
+    }
+
+    private void AppendMixingVerbs(StringBuilder text, IEnumerable<ProtoId<MixingCategoryPrototype>> categories)
+    {
+        foreach (var category in categories)
+        {
+            if (_prototype.TryIndex(category, out var categoryProto))
+                text.AppendLine(Loc.GetString(categoryProto.VerbText));
+        }
+    }
+
+    private void AppendReagentName(StringBuilder text, string reagentId)
+    {
+        if (_prototype.TryIndex<ReagentPrototype>(reagentId, out var reagent))
+            text.AppendLine(reagent.LocalizedName);
+    }
+    // Reserve edit end: Guidebook lazy loading
 }

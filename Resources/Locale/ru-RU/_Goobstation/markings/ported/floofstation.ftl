@@ -236,6 +236,7 @@ marking-HorseTailLong = Хвост (длинный лошадиный)
 marking-HorseTailLong-horsetaillong = Хвост
 marking-HumanFacialHairBristle = Борода (щетина)
 marking-HumanFacialHairChin2 = Борода (шкиперская 2)
+marking-HumanFacialHairHandlebar = Усы (руль 1)
 marking-HumanFacialHairSuperLong = Борода (сверхдлинная)
 marking-HumanFacialHairThick = Борода (густая)
 marking-HumanFacialHairViking = Борода (викинг)

@@ -51,6 +51,9 @@ public sealed class SpeciesBUiTest
 
             foreach (var species in proto.EnumeratePrototypes<SpeciesPrototype>())
             {
+                if (species.ID == "Terminator") // Reserve edit: The endoskeleton uses its species only for appearance.
+                    continue;
+
                 var ent = proto.Index(species.Prototype);
                 Assert.That(ent.TryGetComponent<UserInterfaceComponent>(out var bUi, factoryComp), Is.True);
                 Assert.That(bUi, Is.Not.Null);

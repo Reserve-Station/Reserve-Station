@@ -35,3 +35,5 @@ ent-ClothingHeadHatHelmetInquisitor = фуражка инквизитора
     .desc = Величественная позолоченная фуражка. Олицетворение наказания, которое постигнет еретиков!
 ent-ClothingHeadHatHelmetBrass = латунный шлем
     .desc = Латунный шлем, как в старые добрые времена.
+ent-ClothingHeadHatHoodSchemaMonk = капюшон монашеского облачения
+    .desc = Удобный капюшон монашеского облачения.

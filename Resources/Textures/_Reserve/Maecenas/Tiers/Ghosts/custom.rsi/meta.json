@@ -1,0 +1,43 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-4.0",
+    "copyright": "Made by Ceterai on GitHub for Reserve Station.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "heart",
+            "directions": 4
+        },
+        {
+            "name": "pylon",
+            "directions": 4
+        },
+        {
+            "name": "volt",
+            "directions": 4
+        },
+        {
+            "name": "pumpkin",
+            "directions": 4
+        },
+        {
+            "name": "present",
+            "directions": 4
+        },
+        {
+            "name": "egg",
+            "directions": 4
+        },
+        {
+            "name": "egg_present",
+            "directions": 4
+        },
+        {
+            "name": "egg_present_2",
+            "directions": 4
+        }
+    ]
+}

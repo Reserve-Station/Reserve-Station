@@ -18,6 +18,8 @@ namespace Content.Client._Shitcode.Wizard.Teleport
 
         public event Action<NetEntity, string>? WarpClicked;
 
+        public bool CloseOnSelection { get; set; } = true; // Reserve edit: Blood Cult group teleport
+
         public WizardTeleportTargetWindow()
         {
             RobustXamlLoader.Load(this);
@@ -60,7 +62,8 @@ namespace Content.Client._Shitcode.Wizard.Teleport
                 currentButtonRef.OnPressed += _ =>
                 {
                     WarpClicked?.Invoke(warpTarget, name);
-                    Close();
+                    if (CloseOnSelection) // Reserve edit: Blood Cult group teleport
+                        Close();
                 };
                 currentButtonRef.Visible = ButtonIsVisible(currentButtonRef);
 

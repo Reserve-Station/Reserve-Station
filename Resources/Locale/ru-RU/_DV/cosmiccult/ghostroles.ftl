@@ -24,3 +24,31 @@ rogue-ascended-role-greeting =
     Всему придёт конец, как и всему на свете. Было бы величайшей добротой донести эту чистейшую истину до как можно большего числа людей.
 objective-condition-maligninfection-title = Развратите { $count } умов.
 objective-condition-maligninfection-description = Ваше прикосновение может развратить умы. Пробудите чистейшую истину в { $count } людях на борту станции.
+ghost-role-information-colossus-name = Энтропийный колосс
+ghost-role-information-colossus-description = Призовите энтропийное изваяние, чтобы продлить своё существование и ускорить конец всего сущего! У вас есть 15 минут, иначе ваши энергии угаснут.
+ghost-role-information-colossus-rules = Вы [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color] вместе со всеми космическими культистами, которые могут быть на станции.
+terror-colossus = Внимание, экипаж: похоже, кто-то на вашей станции привлёк внимание огромной зловещей аномалии.
+ghost-role-colossus-charactermenu = Вы должны приблизить конец всего сущего. Сейте невиданный хаос среди всех, кто перед вами.
+ghost-role-colossus-objective = Призовите энтропийное изваяние и выстойте до конца всего сущего.
+ghost-role-colossus-briefing =
+    Вы энтропийный колосс!
+    Ваши цели указаны в меню персонажа.
+    Подробнее о вашей роли читайте в руководстве.
+ghost-role-colossus-death = Колосс рушится, его свет угасает.
+ghost-role-colossus-hibernate = Колосс начинает впитывать энергию!
+ghost-role-colossus-effigy-error-grid = Неподходящее место! Изваяние нужно призывать на твёрдой поверхности.
+ghost-role-colossus-effigy-error-location = Неподходящее место! Изваяние нужно призвать рядом с локацией { $LOCATION }.
+ghost-role-colossus-effigy-error-intersection = Слишком тесно! Изваянию нужна свободная область 3x1.
+ghost-role-colossus-effigy-error-space = Слишком близко к космосу! Изваяние должно быть хотя бы в { $DISTANCE } м от него.
+objective-condition-effigy-no-target = Призовите изваяние где пожелаете.
+objective-condition-effigy = Призовите изваяние рядом с локацией "{ $location }".
+ghost-role-mindsink-installed = С его поверхности доносится шёпот!
+ghost-role-mindsink-off = Он бездействует.
+ghost-role-mindsink-still-searching = Он черпает из ноосферы...
+ghost-role-mindsink-searching = Он начал черпать из ноосферы...
+ghost-role-mindsink-role-name = Зловещий разумоприёмник
+ghost-role-mindsink-role-description = Служите экипажу станции, несмотря на своё необычное происхождение.
+ghost-role-mindsink-wipe-device-verb-text = Стереть разум
+ghost-role-mindsink-wiped-device = Разум угас.
+ghost-role-mindsink-stop-searching-verb-text = Прекратить поиск
+ghost-role-mindsink-stopped-searching = Ноосферный резонанс остановлен.

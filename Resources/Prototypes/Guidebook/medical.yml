@@ -50,6 +50,7 @@
   - Botanicals
   - AdvancedBrute
   - PlasticProduction
+  - ChemiCompiler # Reserve edit: ChemiCompiler port
 
 - type: guideEntry
   id: Medicine

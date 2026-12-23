@@ -3,10 +3,10 @@ xenomorphs-acid-already-corroding = { $target } уже разъедается к
 xenomorphs-acid-apply = применена разъедающая кислота к { $target }.
 xenomorphs-acid-not-enough-plasma = У вас недостаточно плазмы!
 
-queen-roar-start = You begin to prepare a mighty roar!
-queen-roar-start-others = The queen begins to prepare a mighty roar!
-queen-roar-complete = A terrifying roar errupts from the queen!
-queen-roar-victim = A deafening roar fills your ears, stunning you in place!
+queen-roar-start = Вы начинаете готовить могучий рёв!
+queen-roar-start-others = Королева начинает готовить могучий рёв!
+queen-roar-complete = Королева издаёт ужасающий рёв!
+queen-roar-victim = Оглушительный рёв заполняет ваши уши, сковывая вас на месте!
 
-neurotoxin-gland-activated = You strain your gland.
-neurotoxin-gland-deactivated = You relax your gland.
+neurotoxin-gland-activated = Вы напрягаете железу.
+neurotoxin-gland-deactivated = Вы расслабляете железу.

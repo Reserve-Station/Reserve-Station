@@ -1,12 +1,12 @@
+// SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+//
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Content.Goobstation.Common.Patrons;
-using Content.Shared.Preferences.Loadouts;
-using Content.Shared.Preferences.Loadouts.Effects;
-using Content.Shared.Roles;
+using Content.Shared._Reserve.Maecenas;
 using NetCord;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -66,51 +66,16 @@ public sealed partial class DiscordProfileCog
     }
 
     /// <summary>
-    /// Appends the player's personal (ckey-restricted) loadout items, if they have any.
+    /// Appends the player's personal (ckey-restricted) items, OOC icons, ghosts and job titles, if they have any.
     /// </summary>
     private void AppendPersonal(StringBuilder output, string ckey)
     {
-        var items = _prototypes.EnumeratePrototypes<LoadoutPrototype>()
-            .Where(loadout => loadout.Effects.OfType<CkeyRequirementLoadoutEffect>().Any(effect => MatchesCkey(effect.Ckey, ckey)))
-            .SelectMany(GetLoadoutItems)
-            .Distinct()
-            .Select(id => _prototypes.TryIndex<EntityPrototype>(id, out var entity) ? entity.Name : id)
-            .Distinct()
-            .ToList();
-
-        if (items.Count == 0)
+        var lines = MaecenasPersonal.GetPersonalLines(_prototypes, ckey);
+        if (lines.Count == 0)
             return;
 
         output.AppendLine($"### {Loc.GetString("discord-profile-personal")}");
-        output.AppendLine(Loc.GetString("discord-profile-items", ("items", string.Join(", ", items))));
-    }
-
-    private IEnumerable<string> GetLoadoutItems(LoadoutPrototype loadout)
-    {
-        var sources = new List<IEquipmentLoadout> { loadout };
-        if (loadout.StartingGear is { } gearId && _prototypes.TryIndex(gearId, out var gear))
-            sources.Add(gear);
-
-        foreach (var source in sources)
-        {
-            foreach (var item in source.Equipment.Values)
-                yield return item.Id;
-            foreach (var item in source.Storage.Values.SelectMany(items => items))
-                yield return item.Id;
-            foreach (var item in source.Inhand)
-                yield return item.Id;
-        }
-    }
-
-    /// <summary>
-    /// Matches a ckey the same way <see cref="CkeyRequirementLoadoutEffect"/> does.
-    /// </summary>
-    private static bool MatchesCkey(IEnumerable<string> ckeys, string ckey)
-    {
-        var name = ckey.ToLowerInvariant();
-        if (name.StartsWith("localhost@"))
-            name = name[10..];
-
-        return ckeys.Any(test => test.ToLowerInvariant() == name);
+        foreach (var line in lines)
+            output.AppendLine(line);
     }
 }

@@ -60,11 +60,12 @@ namespace Content.Shared.Weapons.Melee.Events
     }
 
     // Goobstation start
-    public sealed class BeforeHarmfulActionEvent(EntityUid user, HarmfulActionType type) : CancellableEntityEventArgs
+    public sealed class BeforeHarmfulActionEvent(EntityUid user, HarmfulActionType type, EntityUid? used = null) : CancellableEntityEventArgs // Reserve edit: Blood Cult
     {
         public EntityUid User { get; } = user;
 
         public HarmfulActionType Type { get; } = type;
+        public EntityUid? Used { get; } = used; // Reserve edit: Blood Cult
     }
 
     public enum HarmfulActionType : byte

@@ -18,6 +18,7 @@ entities:
   - uid: 162
     components:
     - type: MetaData
+      name: Безмолвный оркестр  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.5,0.5
 

@@ -13210,7 +13210,7 @@ entities:
       pos: 12.5,1.5
       parent: 1
     - type: WarpPoint
-      location: lavaland
+      location: Лаваленд  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 2065

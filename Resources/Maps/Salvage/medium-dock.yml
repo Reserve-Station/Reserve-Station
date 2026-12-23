@@ -15,6 +15,7 @@ entities:
   - uid: 50
     components:
     - type: MetaData
+      name: Обломок дока  # Reserve edit: Ghost warp menu
     - type: Transform
 
     - type: MapGrid

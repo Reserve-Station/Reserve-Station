@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # CentComm
 
 - type: oocIcon
@@ -551,3 +555,21 @@
     sprite: /Textures/_Reserve/Interface/Misc/ooc_icons.rsi
     state: WLModerator
   tier: Staff
+
+# Personal
+
+- type: oocIcon
+  id: OocIconCeterEye
+  name: ooc-icon-cetereye
+  icon:
+    sprite: /Textures/_Reserve/Maecenas/Personal/OOCIcons/ceterai.rsi
+    state: cetereye
+  ckey: [ Ceterai ]
+
+- type: oocIcon
+  id: OocIconStardust
+  name: ooc-icon-stardust
+  icon:
+    sprite: /Textures/_Reserve/Maecenas/Personal/OOCIcons/ceterai.rsi
+    state: stardust
+  ckey: [ Ceterai ]

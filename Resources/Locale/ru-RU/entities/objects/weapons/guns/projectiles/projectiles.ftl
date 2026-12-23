@@ -109,3 +109,15 @@ ent-BulletLaserWindowPiercingMagnum = пролетающий окна заряд
 
 ent-EnergyCrossbowBolt = энергозаряд
     .desc = Будет больно.
+ent-BulletTaserSuper = заряд шокера
+    .desc = Если вы это видите, вас, скорее всего, уже оглушили.
+ent-WatcherBoltIcewing = заряд ледяного наблюдателя
+    .desc = { ent-BaseBullet.desc }
+ent-BasiliskRay = луч василиска
+    .desc = { ent-BaseBullet.desc }
+ent-BulletSingularityBusterRocket = ракета разрушителя сингулярности
+    .desc = { ent-BulletRocket.desc }
+ent-BulletGrenadeCleanade = очищающая граната
+    .desc = { ent-BaseBulletTrigger.desc }
+ent-BulletHivebot = пуля ульебота
+    .desc = { ent-BaseBullet.desc }

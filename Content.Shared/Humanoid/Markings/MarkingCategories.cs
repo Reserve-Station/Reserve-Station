@@ -32,7 +32,13 @@ namespace Content.Shared.Humanoid.Markings
         Groin, // Shitmed Change
         Wings, // For IPC wings porting from SimpleStation
         Tail,
-        Overlay
+        Overlay,
+        // Reserve edit start: Scav experiment
+        LowerLeftArm,
+        LowerRightArm,
+        LowerLeftHand,
+        LowerRightHand,
+        // Reserve edit end: Scav experiment
     }
 
     public static class MarkingCategoriesConversion
@@ -63,6 +69,12 @@ namespace Content.Shared.Humanoid.Markings
                 HumanoidVisualLayers.RFoot => MarkingCategories.RightFoot, // Goobstation
                 HumanoidVisualLayers.Wings => MarkingCategories.Wings, // Goobstation
                 HumanoidVisualLayers.Tail => MarkingCategories.Tail,
+                // Reserve edit start: Scav experiment
+                HumanoidVisualLayers.LowLArm => MarkingCategories.LowerLeftArm,
+                HumanoidVisualLayers.LowRArm => MarkingCategories.LowerRightArm,
+                HumanoidVisualLayers.LowLHand => MarkingCategories.LowerLeftHand,
+                HumanoidVisualLayers.LowRHand => MarkingCategories.LowerRightHand,
+                // Reserve edit end: Scav experiment
                 _ => MarkingCategories.Overlay
             };
         }

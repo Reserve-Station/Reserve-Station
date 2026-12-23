@@ -116,7 +116,7 @@
     - GhostOnlyWarp
   - type: WarpPoint
     follow: true
-    location: nuclear bomb
+    location: Ядерная боеголовка  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

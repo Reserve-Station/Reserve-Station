@@ -1,0 +1,164 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Bioexperiments
+#
+# Experimental xenobiology shared by all lab-made species.
+
+# region Biocubes
+
+- type: entity
+  parent: RehydratableAnimalCube
+  id: ScurretCube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobScurret
+  - type: GuideHelp
+    guides:
+    - ExperimentalXenobiology
+
+- type: latheRecipe
+  id: ScurretCube
+  result: ScurretCube
+  completetime: 30
+  materials:
+    Biomass: 40
+    Plasma: 250
+
+- type: latheRecipe
+  id: SlimeCube
+  result: SlimeCube
+  completetime: 30
+  materials:
+    Biomass: 16
+
+- type: latheRecipePack
+  id: BasicCubesStatic
+  recipes:
+  - MonkeyCube
+  - KoboldCube
+
+- type: latheRecipePack
+  id: LivestockCubes
+  recipes:
+  - CowCube
+  - GoatCube
+  - MothroachCube
+  - MouseCube
+  - CockroachCube
+
+- type: latheRecipePack
+  id: ExperimentCubes
+  recipes:
+  - ScavExperimentCube
+  - SlimeCube
+  - AlbinoExperimentCube
+  - OrangeExperimentCube
+  - ScurretCube
+
+# endregion Biocubes
+
+# region Research
+
+- type: technology
+  id: ExperimentalXenobiology
+  name: research-technology-experimental-xenobiology
+  icon:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: full
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - BiofabricatorMachineCircuitboard
+  - ScavExperimentCube
+  position: -2,-2
+  technologyPrerequisites:
+  - AlternativeResearch
+
+- type: technology
+  id: AdvancedBioexperiments
+  name: research-technology-advanced-bioexperiments
+  icon:
+    sprite: _Reserve/Bioexperiments/Albino/Mobs/Species/AlbinoExperiment/parts.rsi
+    state: full
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - SlimeCube
+  - ScurretCube
+  - AlbinoExperimentCube
+  - OrangeExperimentCube
+  position: -2,-3
+  technologyPrerequisites:
+  - ExperimentalXenobiology
+
+- type: technology
+  id: PrecisionBioexperiments
+  name: research-technology-precision-bioexperiments
+  icon:
+    sprite: _EinsteinEngines/Mobs/Species/Shadowkin/parts.rsi
+    state: full
+  discipline: Experimental
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+  - HumanCube
+  - DionaCube
+  - GingerbreadCube
+  - MothCube
+  - DwarfCube
+  - HarpyCube
+  - RodentiaCube
+  - ReptilianCube
+  - VulpkaninCube
+  - SlimePersonCube
+  - TajaranCube
+  - VoxCube
+  - YowieCube
+  - ShadowkinCube
+  - ChitinidCube
+  - FeroxiCube
+  position: -1,-3
+  technologyPrerequisites:
+  - AdvancedBioexperiments
+
+# endregion Research
+
+# region Build-a-Buddy kits
+
+- type: entity
+  parent: CrateScienceSecure
+  id: CrateScienceBuildABuddy
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: BoxBuildABuddyScavExperiment
+        - id: BoxBuildABuddyAlbinoExperiment
+        - id: BoxBuildABuddyOrangeExperiment
+
+- type: cargoProduct
+  id: ScienceBuildABuddy
+  icon:
+    sprite: _Reserve/Bioexperiments/Scav/Mobs/Species/ScavExperiment/parts.rsi
+    state: full
+  product: CrateScienceBuildABuddy
+  cost: 4500
+  category: cargoproduct-category-name-science
+  group: market
+
+# endregion Build-a-Buddy kits
+
+# region Guidebook
+
+- type: guideEntry
+  id: ExperimentalXenobiology
+  name: guide-entry-experimental-xenobiology
+  text: "/ServerInfo/_Reserve/Guidebook/Science/ExperimentalXenobiology.xml"
+
+# endregion Guidebook

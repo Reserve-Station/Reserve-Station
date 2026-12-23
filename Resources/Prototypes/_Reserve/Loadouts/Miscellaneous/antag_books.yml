@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # In-universe items that open the matching antag guidebook page when used.
@@ -844,6 +846,56 @@
 
 # endregion
 
+# region Blood Cultist
+
+- type: entity
+  parent: BaseAntagGuidebook
+  id: BookAntagBloodCultCalligraphy
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2a1a1a"
+    - state: decor_spine
+      color: "#7a0a0a"
+    - state: icon_text2
+      color: "#b01818"
+  - type: GuideHelp
+    guides:
+    - BloodCultRunes
+
+- type: loadout
+  id: BookAntagBloodCultCalligraphy
+  storage:
+    back:
+    - BookAntagBloodCultCalligraphy
+  groupBy: "guidebooks"
+
+- type: entity
+  parent: BaseAntagGuideItem
+  id: PamphletGuideBloodCultist
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: pamphlet
+    color: "#c05050"
+  - type: Tag
+    tags:
+    - Document
+  - type: GuideHelp
+    guides:
+    - BloodCult
+
+- type: loadout
+  id: PamphletGuideBloodCultist
+  storage:
+    back:
+    - PamphletGuideBloodCultist
+  groupBy: "guidebooks"
+
+# endregion
+
 # region Shadowling
 
 - type: entity
@@ -1022,6 +1074,8 @@
     - id: ScrollGuideVampire
     - id: BookAntagCosmicStargazing
     - id: BookAntagCosmicMonuments
+    - id: BookAntagBloodCultCalligraphy
+    - id: PamphletGuideBloodCultist
     - id: BookAntagShadowlingLight
     - id: PamphletGuideShadowling
     - id: BookAntagConspiratorSocieties

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: technology
@@ -15,6 +17,7 @@
   - ClothingHandsGlovesBotanistAdvanced
   - ClothingMaskBreathBotanistAdvanced
   - ClothingEyesGogglesBotanistAdvanced
+  - ClothingBeltBotanistAdvanced
   position: -2,8
   technologyPrerequisites:
   - Hydroponics
@@ -107,7 +110,7 @@
   id: Cooking
   name: research-technology-basic-cooking
   icon:
-    sprite: _Reserve/Clothing/Hands/Gloves/mitts.rsi
+    sprite: _Reserve/Objects/Specific/Cooking/Advanced/Clothing/Hands/Gloves/mitts.rsi
     state: icon
   discipline: CivilianServices
   tier: 1
@@ -139,7 +142,7 @@
   id: BluespaceCooking
   name: research-technology-bluespace-cooking
   icon:
-    sprite: _Reserve/Clothing/Head/Hats/chefhat.rsi
+    sprite: _Reserve/Objects/Specific/Cooking/Advanced/Clothing/Head/Hats/chefhat.rsi
     state: icon
   discipline: CivilianServices
   tier: 3

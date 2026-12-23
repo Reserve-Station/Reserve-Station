@@ -65981,10 +65981,10 @@ entities:
       bodyType: Static
       angularDamping: 0
     - type: NavMapBeacon
-      text: PTL
+      text: ЛПЭ  # Reserve edit: Ghost warp menu
       color: '#EFB34193'
     - type: WarpPoint
-      location: PTL
+      location: ЛПЭ  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconVault
   entities:
   - uid: 22409

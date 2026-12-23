@@ -3,6 +3,7 @@
   parent: ClothingHandsButcherable
   id: ClothingHandsGlovesEnviroglovesBase
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Bloodless plasmaman wounds and surgery
   - type: Armor
     modifiers:
       coefficients:

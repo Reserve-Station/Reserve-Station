@@ -105,6 +105,13 @@
   - FatExtractorMachineCircuitboard
   - BiofabricatorMachineCircuitboard
   - BiomassReclaimerMachineCircuitboard
+  # Reserve edit start: Scav experiment
+  - CowCube
+  - GoatCube
+  - MothroachCube
+  - MouseCube
+  - CockroachCube
+  # Reserve edit end: Scav experiment
   # Goobstation R&D Console rework start
   position: 1,8  # Reserve edit: Orchid's Barmania - Service Heaven
   technologyPrerequisites:

@@ -63,6 +63,26 @@
   name: plasmaman stomach
   description: Why do plasmamen have stomachs if they don't need to eat?
   components:
+  # Reserve edit start: Plasmaman plasma digestion
+  - type: Stomach
+    specialDigestible:
+      tags:
+      - SheetPlasma
+    isSpecialDigestibleExclusive: false
+    digestionEffectDose: 0.5
+    digestionEffects:
+      Plasma:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+          types:
+            Heat: -0.66
+            Shock: -0.66
+            Caustic: -0.66
+            Asphyxiation: -0.66
+            Poison: -0.66
+  # Reserve edit end: Plasmaman plasma digestion
   - type: Metabolizer
     metabolizerTypes: [ Plasmaman ]
   - type: SolutionContainerManager

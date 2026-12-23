@@ -1,0 +1,32 @@
+- files: ["club.ogg"]
+  license: "CC-BY-SA-4.0"
+  copyright: "Taken from The Battle for Wesnoth"
+  source: "https://github.com/wesnoth/wesnoth/blob/646bf24b63a7e85133b8affa72c1ca25f9707d8f/data/core/sounds/club.ogg"
+
+# Byte-identical upstream assets. Licenses follow the listed source repositories' asset license notices.
+# Import and conversion credits are not claims of original authorship.
+
+- files: ["magic.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "/tg/station contributors; introduced by Cheridan (original sound creator not specified)"
+  source: "https://github.com/BeeStation/BeeStation-Hornet/blob/b02b93ce2ab891164511a973493cdf951b4120f7/sound/effects/magic.ogg"
+
+- files: ["enter_blood.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "/tg/station contributors; introduced by KorPhaeron, mono conversion by Rob Bailey (original sound creator not specified)"
+  source: "https://github.com/BeeStation/BeeStation-Hornet/blob/7e569eb99797fa89a22100a758e09bdff5733099/sound/magic/enter_blood.ogg"
+
+- files: ["wraith_phase.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "FuryMcFlurry (sound credit in /tg/station commit bea7bf92970e24bf9195e98ae55c8021f4e72060); mono conversion by Rob Bailey"
+  source: "https://github.com/BeeStation/BeeStation-Hornet/blob/7e569eb99797fa89a22100a758e09bdff5733099/sound/effects/curse4.ogg"
+
+- files: ["blood.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "/tg/station contributors; ported to Yogstation by Theos (original sound creator not specified)"
+  source: "https://github.com/yogstation13/Yogstation/blob/26191754f1cdf75c5a0706012ad9ce7d0d7d276a/sound/effects/wounds/blood3.ogg"
+
+- files: ["butcher.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Citadel-Station-13 contributors; imported by timothyteakettle (original sound creator not specified)"
+  source: "https://github.com/Citadel-Station-13/Citadel-Station-13/blob/master/sound/effects/butcher.ogg"

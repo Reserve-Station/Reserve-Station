@@ -88,3 +88,5 @@ ent-BorgChassisServiceRover = борг-официант "ровер"
 
 ent-BorgChassisSEC = борг СБ
     .desc = Синтет службы безопасности, созданный для обеспечения соблюдения космического законодательства.
+ent-BorgChassisGenericClaptrap = киборг-стюард
+    .desc = { ent-BorgChassisGeneric.desc }

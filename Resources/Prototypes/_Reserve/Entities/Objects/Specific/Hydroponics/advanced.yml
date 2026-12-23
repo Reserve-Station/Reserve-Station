@@ -1,0 +1,498 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Title: Advanced Botanist Gear
+#
+# Protective botanist clothing against thorns, spills and caustic plants.
+# Clothing, a PDA, a ghost role, lathe recipes and the advanced hydroponics crate.
+
+# region Clothing
+
+- type: entity
+  parent: [ClothingEyesBase, BaseCivilianContraband]
+  id: ClothingEyesGogglesBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: &botanical_goggles_sprite _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Eyes/Goggles/botanical.rsi
+  - type: Clothing
+    sprite: *botanical_goggles_sprite
+    equipSound:
+      path: /Audio/_Goobstation/Items/handling/generic_equip2.ogg
+      params:
+        volume: -4
+  - type: Armor
+    modifiers:
+      coefficients:
+        Piercing: 0.85
+        Slash: 0.95
+        Caustic: 0.95
+
+- type: entity
+  parent: [ClothingMaskBreath, BaseCivilianContraband]
+  id: ClothingMaskBreathBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: &botanical_mask_sprite _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Mask/botanical.rsi
+  - type: Clothing
+    sprite: *botanical_mask_sprite
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Slash: 0.90
+        Piercing: 0.85
+
+- type: entity
+  parent: [ClothingOuterApronBotanist, BaseCivilianContraband]
+  id: ClothingOuterApronBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: &botanical_apron_sprite _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/OuterClothing/Aprons/botanical.rsi
+  - type: Clothing
+    sprite: *botanical_apron_sprite
+  - type: Storage
+    grid:
+    - 0,0,3,1  # 8 slots instead of default 6
+  - type: Armor
+    modifiers:
+      coefficients:
+        Piercing: 0.90
+        Slash: 0.85
+        Caustic: 0.90
+
+- type: entity
+  parent: ClothingOuterApronBotanistAdvanced
+  id: ClothingOuterApronBotanistAdvancedFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: PlantBGoneSpray
+    - id: WeedSpray
+    - id: PestSpray
+    - id: SeedEmUpSpray
+
+- type: entity
+  parent: [ClothingHandsGlovesEnviroglovesLeather, BaseCivilianContraband]
+  id: ClothingHandsGlovesBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: &botanical_gloves_sprite Clothing/Hands/Gloves/Color/color.rsi
+    layers:
+    - state: icon
+      color: &botanical_color "#ffb431"
+  - type: Item
+    sprite: *botanical_gloves_sprite
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: *botanical_color
+      right:
+      - state: inhand-right
+        color: *botanical_color
+  - type: Clothing
+    sprite: *botanical_gloves_sprite
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND
+        color: *botanical_color
+  - type: Fiber
+    fiberMaterial: fibers-nitrile
+    fiberColor: fibers-orange
+  - type: FingerprintMask
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Heat: 10
+        Caustic: 5
+  - type: Armor
+    modifiers:
+      coefficients:
+        Caustic: 0.95
+        Slash: 0.8
+        Piercing: 0.85
+
+- type: entity
+  parent: [ClothingBeltStorageBase, BaseCivilianContraband]
+  id: ClothingBeltBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: &botanical_belt_sprite _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Belt/botanical.rsi
+  - type: Clothing
+    sprite: *botanical_belt_sprite
+  - type: Storage
+    maxItemSize: Large
+    defaultStorageOrientation: Vertical
+    grid:
+    - 0,0,2,1
+    - 4,0,6,1
+    - 8,0,10,1
+    whitelist:
+      tags:
+      - PlantAnalyzer
+      - PlantSampleTaker
+      - BotanyShovel
+      - BotanyHoe
+      - BotanyHatchet
+      - PlantBGone
+      - Spray
+      - Bottle
+      - Syringe
+      - CigPack
+      - Dropper
+      - Flashlight
+      - Lighter
+      - Towel
+      - Taser
+      - SecBeltEquip
+      - Radio
+      - Sidearm
+      - MagazinePistol
+      - MagazineMagnum
+      - CombatKnife
+      - Truncheon
+      - BolaEnergy
+      - EnergySpeedloader
+      - MilitaryPowerCell
+      - EnergyMagAmmo
+      - HandGrenade
+      components:
+      - Seed
+      - Smokable
+      - HandLabeler
+      - BotanySwab
+      - Matchbox
+      - Stunbaton
+      - FlashOnTrigger
+      - SmokeOnTrigger
+      - Flash
+      - Handcuff
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+      - DoorRemote
+      - Whistle
+      - BalloonPopper
+      - ScatteringGrenade
+      - MeleeWeapon
+      - GasAnalyzer
+  - type: ItemMapper
+    mapLayers:
+      hatchet:
+        whitelist:
+          tags:
+          - BotanyHatchet
+      hydro:
+        whitelist:
+          tags:
+          - PlantAnalyzer
+      hoe:
+        whitelist:
+          tags:
+          - BotanyHoe
+      secateurs:
+        whitelist:
+          tags:
+          - BotanyShovel
+      plantbgone:
+        whitelist:
+          tags:
+          - PlantBGone
+      bottle:
+        whitelist:
+          tags:
+          - Bottle
+      flashbang:
+        whitelist:
+          components:
+          - FlashOnTrigger
+      stunbaton:
+        whitelist:
+          components:
+          - Stunbaton
+      tear_gas_grenade:
+        whitelist:
+          components:
+          - SmokeOnTrigger
+    sprite: Clothing/Belt/belt_overlay.rsi
+  - type: Appearance
+
+- type: entity
+  parent: ClothingBeltBotanistAdvanced
+  id: ClothingBeltBotanistAdvancedFilled
+  components:
+  - type: Item
+    size: Large
+  - type: StorageFill
+    contents:
+    - id: HydroponicsToolMiniHoe
+    - id: HydroponicsToolSpade
+    - id: HydroponicsToolClippers
+    - id: ChemistryBottleRobustHarvest
+    - id: ChemistryBottleEZNutrient
+
+- type: entity
+  parent: [ClothingBackpackDuffel, BaseCivilianContraband]
+  id: ClothingBackpackDuffelBotanistAdvanced
+  components:
+  - type: Sprite
+    sprite: Clothing/Back/Duffels/engineering.rsi
+    state: icon
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,11,3
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Piercing: 0.95
+
+- type: entity
+  parent: ClothingBackpackDuffelBotanistAdvanced
+  id: ClothingBackpackDuffelBotanistAdvancedFilled
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingUniformJumpsuitHydroponicsAdvanced
+    - id: ClothingEyesGogglesBotanistAdvanced
+    - id: ClothingMaskBreathBotanistAdvanced
+    - id: ClothingOuterApronBotanistAdvancedFilled
+    - id: ClothingHandsGlovesBotanistAdvanced
+    - id: ClothingBeltBotanistAdvancedFilled
+    - id: BotanistAdvancedPDA
+    - id: WateringCanExperimental
+    - id: HydroponicsToolHatchet
+    - id: HydroponicsToolScythe
+    - id: PlantAnalyzer
+    - id: PlantBagOfHolding
+    - id: PlantBGoneSpray
+    - id: WeedSpray
+    - id: PestSpray
+    - id: SeedEmUpSpray
+    - id: TowelColorBotanistAdvanced
+    - id: Dropper
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase, BaseCivilianContraband]
+  id: ClothingUniformJumpsuitHydroponicsAdvanced
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/Engineering/engineering.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Caustic: 0.90
+        Slash: 0.95
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+
+- type: entity
+  parent: ClothingUniformJumpsuitHydroponicsAdvanced
+  id: ClothingUniformJumpskirtHydroponicsAdvanced
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpskirt/Engineering/engineering.rsi
+
+# endregion Clothing
+
+# region Devices
+
+- type: entity
+  parent: [BaseCivilianContraband, BotanistPDA]
+  id: BotanistAdvancedPDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-cargo
+  - type: PdaBorderColor
+    borderColor: "#ffb431"
+  - type: Icon
+    state: pda-cargo
+
+# endregion Devices
+
+# region Ghost Role
+
+- type: startingGear
+  id: BotanistAdvancedGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponicsAdvanced
+    head: ClothingHeadHatBeretSeniorBotanist
+    back: ClothingBackpackDuffelBotanistAdvanced
+    shoes: ClothingShoesColorBrown
+    eyes: ClothingEyesGogglesBotanistAdvanced
+    mask: ClothingMaskBreathBotanistAdvanced
+    gloves: ClothingHandsGlovesBotanistAdvanced
+    outerClothing: ClothingOuterApronBotanistAdvancedFilled
+    belt: ClothingBeltBotanistAdvancedFilled
+    id: BotanistAdvancedPDA
+    ears: ClothingHeadsetService
+    pocket1: PlantAnalyzer
+  storage:
+    back:
+    - WateringCanExperimental
+    - HydroponicsToolHatchet
+    - HydroponicsToolScythe
+    - TowelColorBotanistAdvanced
+    - PlantBagOfHolding
+    - Beaker
+    - Dropper
+
+- type: startingGear
+  parent: BotanistAdvancedGear
+  id: BotanistAdvancedGearSkirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtHydroponicsAdvanced
+
+- type: entity
+  id: RandomHumanoidSpawnerBotanistAdvanced
+  components:
+  - type: Sprite
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+    - sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/Engineering/engineering.rsi
+      state: equipped-INNERCLOTHING
+    - sprite: Clothing/Shoes/color.rsi
+      state: equipped-FEET
+      color: "#723A02"
+    - sprite: Clothing/Hands/Gloves/Color/color.rsi
+      state: equipped-HAND
+      color: *botanical_color
+    - sprite: _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/OuterClothing/Aprons/botanical.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Belt/botanical.rsi
+      state: equipped-BELT
+    - sprite: _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Mask/botanical.rsi
+      state: equipped-MASK
+    - sprite: _Reserve/Objects/Specific/Hydroponics/Advanced/Clothing/Eyes/Goggles/botanical.rsi
+      state: equipped-EYES
+    - sprite: _Goobstation/Clothing/Head/Hats/beret_botany.rsi
+      state: equipped-HELMET
+  - type: RandomHumanoidSpawner
+    settings: BotanistAdvanced
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBotanistAdvanced
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _Goobstation/Clothing/Head/Hats/beret_botany.rsi
+      state: icon
+  - type: ConditionalSpawner
+    prototypes:
+    - RandomHumanoidSpawnerBotanistAdvanced
+
+- type: randomHumanoidSettings
+  parent: EventHumanoid
+  id: BotanistAdvanced
+  speciesBlacklist:
+  - Monkey
+  - Kobold
+  - Abductor
+  - Plasmaman # No envirosuit in the gear
+  components:
+  - type: GhostRole
+    name: ghost-role-information-botanist-advanced-name
+    description: ghost-role-information-botanist-advanced-description
+    rules: ghost-role-information-nonantagonist-rules
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+  - type: Loadout
+    prototypes: [ BotanistAdvancedGear, BotanistAdvancedGearSkirt ]
+    roleLoadout: [ RoleSurvivalStandard ]
+
+# endregion Ghost Role
+
+# region Recipes
+
+- type: latheRecipe
+  id: ClothingEyesGogglesBotanistAdvanced
+  result: ClothingEyesGogglesBotanistAdvanced
+  completetime: 2
+  materials:
+    Glass: 100
+    Plastic: 100
+    Cloth: 100
+
+- type: latheRecipe
+  id: ClothingMaskBreathBotanistAdvanced
+  result: ClothingMaskBreathBotanistAdvanced
+  completetime: 2
+  materials:
+    Glass: 50
+    Plastic: 100
+    Cloth: 100
+
+- type: latheRecipe
+  id: ClothingOuterApronBotanistAdvanced
+  result: ClothingOuterApronBotanistAdvanced
+  completetime: 2
+  materials:
+    Cloth: 500
+    Durathread: 100
+    Steel: 50
+
+- type: latheRecipe
+  id: ClothingHandsGlovesBotanistAdvanced
+  result: ClothingHandsGlovesBotanistAdvanced
+  completetime: 2
+  materials:
+    Cloth: 200
+    Durathread: 100
+    Plastic: 50
+    Steel: 50
+
+- type: latheRecipe
+  id: ClothingBeltBotanistAdvanced
+  result: ClothingBeltBotanistAdvanced
+  completetime: 5
+  materials:
+    Steel: 150
+    Plastic: 300
+    Cloth: 300
+
+# endregion Recipes
+
+# region Cargo
+
+- type: entity
+  id: CrateHydroponicsToolsAdvanced
+  parent: CrateHydroSecure
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingEyesGogglesBotanistAdvanced
+    - id: ClothingMaskBreathBotanistAdvanced
+    - id: ClothingOuterApronBotanistAdvanced
+    - id: ClothingHandsGlovesBotanistAdvanced
+    - id: ClothingBeltBotanistAdvancedFilled
+    - id: WateringCanExperimental
+    - id: HydroponicsToolHatchet
+    - id: HydroponicsToolScythe
+    - id: PlantAnalyzer
+    - id: PlantBGoneSpray
+    - id: WeedSpray
+    - id: PestSpray
+    - id: SeedEmUpSpray
+    - id: ChemistryBottleEZNutrient
+
+- type: cargoProduct
+  id: HydroponicsToolsAdvanced
+  icon:
+    sprite: _Reserve/Objects/Specific/Hydroponics/watering_can_experimental.rsi
+    state: icon
+  product: CrateHydroponicsToolsAdvanced
+  cost: 5000
+  category: cargoproduct-category-name-hydroponics
+  group: market
+
+# endregion Cargo

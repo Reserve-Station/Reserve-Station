@@ -1,9 +1,10 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
+using Content.Shared._Reserve.Medical; // Reserve edit: Bloodless plasmaman wounds and surgery
 using Content.Shared.Body.Part;
 using Content.Server.Popups;
 using Content.Shared.Bed.Sleep;
@@ -132,6 +133,17 @@ public sealed class SurgerySystem : SharedSurgerySystem
     {
         if (!TryComp<BodyPartComponent>(part, out var partComp))
             return;
+
+        // Reserve edit start: Bloodless plasmaman wounds and surgery
+        // Surgery bypasses damage modifiers.
+        if (HasComp<PlasmamanBloodlessComponent>(body)
+            && damage.DamageDict.TryGetValue("Bloodloss", out var bloodloss)
+            && bloodloss > 0)
+        {
+            damage = new DamageSpecifier(damage);
+            damage.DamageDict.Remove("Bloodloss");
+        }
+        // Reserve edit end: Bloodless plasmaman wounds and surgery
 
         _suppressedBleeds.Clear();
         foreach (var wound in _wounds.GetWoundableWounds(part))

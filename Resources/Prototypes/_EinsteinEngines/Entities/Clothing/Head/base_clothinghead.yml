@@ -4,6 +4,7 @@
   id: ClothingHeadEnvirohelmBase
   name: base envirosuit helmet
   components:
+  - type: SurgeryAccessibleClothing # Reserve edit: Bloodless plasmaman wounds and surgery
   - type: Sprite
     layers:
     - state: icon

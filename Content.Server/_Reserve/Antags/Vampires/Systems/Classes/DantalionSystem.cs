@@ -36,7 +36,6 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Chemistry.EntitySystems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Reserve.Antags.Vampires.Systems;
@@ -73,7 +72,6 @@ public sealed class DantalionSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -97,31 +95,6 @@ public sealed class DantalionSystem : EntitySystem
 
         SubscribeLocalEvent<DantalionComponent, BeforeDamageChangedEvent>(OnDantalionDamage);
         SubscribeLocalEvent<VampireThrallComponent, BeforeDamageChangedEvent>(OnThrallDamage);
-    }
-
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        // Check holy water consumption for all thralls
-        var query = EntityQueryEnumerator<VampireThrallComponent>();
-        while (query.MoveNext(out var uid, out var thrall))
-        {
-            if (!Exists(uid))
-                continue;
-
-            var holywater = _solution.GetTotalPrototypeQuantity(uid, thrall.HolyWaterReagentId);
-            if (holywater <= FixedPoint2.Zero)
-                continue;
-
-            thrall.HolyWaterConsumed += holywater;
-
-            if (thrall.HolyWaterConsumed >= thrall.HolyWaterToBreakFree)
-            {
-                _popup.PopupEntity(Loc.GetString("vampire-thrall-holy-water-freed"), uid, uid, PopupType.Medium);
-                RemComp<VampireThrallComponent>(uid);
-            }
-        }
     }
 
     private void OnBloodDrank(EntityUid uid, DantalionComponent dantalion, ref VampireBloodDrankEvent args)

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Tables
@@ -74,6 +76,8 @@
     - id: ClothingEyesGogglesBotanistAdvanced
     - id: ClothingMaskBandBotany
     - id: ClothingMaskBreathBotanistAdvanced
+    - id: ClothingBeltBotanistAdvanced
+      weight: 0.6
     - id: ClothingHeadBandBotany
     - id: ClothingHeadHatTrucker
       weight: 0.5

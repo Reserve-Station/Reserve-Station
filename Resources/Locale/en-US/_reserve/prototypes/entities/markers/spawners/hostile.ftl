@@ -13,21 +13,6 @@ ent-SpawnMobBehonkerIce = behonker spawner
     .desc = { ent-MarkerBase.desc }
     .suffix = Ice
 
-## Nukie animals
-
-ent-SpawnMobNukieMouse = nuclear operative mouse spawner
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Syndicate
-ent-SpawnMobNukieSpider = nuclear operative tarantula spawner
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Syndicate
-ent-SpawnMobNukieCarp = nuclear operative carp spawner
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Syndicate
-ent-SpawnMobNukieBehonker = nuclear operative behonker spawner
-    .desc = { ent-MarkerBase.desc }
-    .suffix = Syndicate
-
 ## Drawn monsters
 
 ent-SpawnMobStickman = { ent-MobStickman } spawner

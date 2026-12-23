@@ -109,25 +109,18 @@
         # Reserve edit start: Orchid's Barmania - Service Heaven
         - proto: BluespaceBucket
           prob: 0.15
-          cost: 2
         - proto: WateringCanExperimental
           prob: 0.15
-          cost: 2
         - proto: BluespaceDrinkShakerAdvanced
           prob: 0.1
-          cost: 2
         - proto: BluespaceDrinkKettleAdvanced
           prob: 0.1
-          cost: 2
         - proto: BluespaceWateringCanExperimental
           prob: 0.1
-          cost: 2
         - proto: TrashBagOfHolding
           prob: 0.15
-          cost: 2
         - proto: ClothingHeadHatChefBluespace
           prob: 0.05
-          cost: 2
         # Reserve edit end: Orchid's Barmania - Service Heaven
 
 # Mob loot table

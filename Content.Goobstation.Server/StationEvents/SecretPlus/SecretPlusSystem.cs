@@ -245,6 +245,13 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
 
         var weights = weightList.Weights.ToDictionary();
         var primaryWeights = primaryWeightList.Weights.ToDictionary();
+        // Reserve edit start: Blood Cult
+        // A rejected lone rule would otherwise prevent the scheduler from choosing another mode.
+        if (_prototypeManager.TryIndex<EntityPrototype>("BloodCult", out var cultProto)
+            && cultProto.TryGetComponent<GameRuleComponent>(out var cultRule, _factory)
+            && cultRule.MinPlayers > Math.Min(count, _ticker.ReadyPlayerCount()))
+            primaryWeights.Remove("BloodCult");
+        // Reserve edit end: Blood Cult
         int maxIters = 50, i = 0; // in case something dumb is tried
         var origChaos = scheduler.Comp.ChaosScore;
         while (scheduler.Comp.ChaosScore < 0 && i < maxIters)
@@ -326,7 +333,7 @@ public sealed partial class SecretPlusSystem : GameRuleSystem<SecretPlusComponen
         scheduler.Comp.ChaosScore += GetChaosScore(ruleUid, players)!.Value;
 
         // if we hijack playercount, also hijack how many antags we pick
-        if (players != null && TryComp<AntagSelectionComponent>(ruleUid, out var selection))
+        if (players != null && rule != "BloodCult" && TryComp<AntagSelectionComponent>(ruleUid, out var selection)) // Reserve edit: Blood Cult
         {
             // i love C#
             for (var i = 0; i < selection.Definitions.Count; i++)

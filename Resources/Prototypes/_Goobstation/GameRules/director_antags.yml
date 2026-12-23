@@ -11,6 +11,7 @@
     Revolutionary: 4
     Zombie: 4
     CosmicCult: 3
+    BloodCult: 3 # Reserve edit: Blood Cult
     Shadowling: 5
     BlobGameMode: 10
     Wizard: 8
@@ -19,6 +20,7 @@
     Xenoborgs: 2
     SleeperAgents: 2
     ParadoxCloneSpawn: 2
+    TerminatorSpawn: 2 # Reserve edit: Exterminator
     LoneAbductorSpawn: 2
     DuoAbductorSpawn: 2
     NinjaSpawn: 4
@@ -103,6 +105,10 @@
     weight: 3
   - id: CosmicCult
     weight: 3
+  # Reserve edit start: Blood Cult
+  - id: BloodCult
+    weight: 3
+  # Reserve edit end: Blood Cult
   - id: Shadowling
     weight: 1
     max: 1
@@ -143,6 +149,10 @@
     weight: 1
   - id: MimeAssassinMidround
     weight: 1
+  # Reserve edit start: Exterminator
+  - id: TerminatorSpawn
+    weight: 1
+  # Reserve edit end: Exterminator
   - id: TunnelClownMidround
     weight: 0.5
 

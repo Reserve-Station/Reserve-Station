@@ -14,3 +14,7 @@ ent-ChestAnimal = грудная клетка животного
     .desc = { ent-PartAnimalBase.desc }
 ent-GroinAnimal = пах животного
     .desc = { ent-PartAnimalBase.desc }
+ent-LeftHandSmartCorgi = лапа корги
+    .desc = { ent-PartAnimalBase.desc }
+ent-RightHandSmartCorgi = лапа корги
+    .desc = { ent-PartAnimalBase.desc }

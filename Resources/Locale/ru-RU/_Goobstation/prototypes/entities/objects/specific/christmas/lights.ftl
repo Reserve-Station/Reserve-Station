@@ -1,13 +1,13 @@
-ent-SpawnerChristmasLightsRandom = спавнер рождественских гирлянд
+ent-SpawnerChristmasLightsRandom = спавнер - рождественская гирлянда
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Случайные
-ent-SpawnerChristmasLightsWhite = спавнер рождественских гирлянд
+ent-SpawnerChristmasLightsWhite = спавнер - рождественская гирлянда
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Белые
-ent-SpawnerChristmasLightsRed = спавнер рождественских гирлянд
+ent-SpawnerChristmasLightsRed = спавнер - рождественская гирлянда
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Красные
-ent-SpawnerChristmasLightsBlue = спавнер рождественских гирлянд
+ent-SpawnerChristmasLightsBlue = спавнер - рождественская гирлянда
     .desc = { ent-MarkerBase.desc }
     .suffix = Рождество, Голубые
 ent-ChristmasLightsWhite1 = рождественские гирлянды

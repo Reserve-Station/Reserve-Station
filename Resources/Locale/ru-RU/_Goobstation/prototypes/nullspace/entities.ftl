@@ -1,0 +1,9 @@
+ent-MobNullspacePlayer = выживший
+    .desc = Кто-то, затерянный в нуль-пространстве.
+    .suffix = Карманное измерение
+ent-MobNullspaceClown = клоун
+    .desc = Гасит свет, под которым проходит.
+    .suffix = Карманное измерение
+ent-NullspaceWall = стена
+    .desc = { ent-WallSolid.desc }
+    .suffix = Карманное измерение

@@ -59,6 +59,7 @@ namespace Content.Server.Database
         public DbSet<RMCPatronTier> RMCPatronTiers { get; set; } = default!;
         public DbSet<RMCPatron> RMCPatrons { get; set; } = default!;
         public DbSet<RMCPatronTierAssignment> RMCPatronTierAssignments { get; set; } = default!;  // Reserve edit: Maecenas System
+        public DbSet<MaecenasPersonalSettings> MaecenasPersonalSettings { get; set; } = default!;  // Reserve edit: Maecenas System
         public DbSet<RMCLinkingCodes> RMCLinkingCodes { get; set; } = default!;
         public DbSet<RMCLinkedAccountLogs> RMCLinkedAccountLogs { get; set; } = default!;
         public DbSet<RMCPatronLobbyMessage> RMCPatronLobbyMessages { get; set; } = default!;
@@ -366,6 +367,15 @@ namespace Content.Server.Database
                 .HasForeignKey<RMCPatron>(p => p.PlayerId)
                 .HasPrincipalKey<Player>(p => p.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // Reserve edit start: Maecenas System
+            modelBuilder.Entity<MaecenasPersonalSettings>()
+                .HasOne(p => p.Player)
+                .WithOne()
+                .HasForeignKey<MaecenasPersonalSettings>(p => p.PlayerId)
+                .HasPrincipalKey<Player>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            // Reserve edit end: Maecenas System
 
             modelBuilder.Entity<RMCPatron>()
                 .HasOne(p => p.Tier)

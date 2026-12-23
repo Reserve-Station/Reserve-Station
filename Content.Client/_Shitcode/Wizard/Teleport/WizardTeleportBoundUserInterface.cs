@@ -34,6 +34,8 @@ public sealed class WizardTeleportBoundUserInterface : BoundUserInterface
             return;
 
         _action = teleportState.Action;
+        if (_menu != null)
+            _menu.CloseOnSelection = teleportState.CloseOnSelection; // Reserve edit: Blood Cult group teleport
         _menu?.UpdateWarps(teleportState.Warps);
         _menu?.Populate();
     }

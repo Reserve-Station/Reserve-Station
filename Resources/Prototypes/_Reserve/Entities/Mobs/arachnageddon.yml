@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -138,6 +138,18 @@
       - !type:GibBehavior
         gibContents: Skip
         recursive: false
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-small-spider-name
+    description: ghost-role-information-small-spider-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent:
@@ -148,6 +160,19 @@
   - type: HTN
     rootTask:
       task: SimpleHostileCompound
+  - type: GhostRole
+    prob: 0.05
+    name: ghost-role-information-small-spider-name
+    description: ghost-role-information-small-spider-description
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
+  parent: MobSmallSpider
+  id: MobSmallSpiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Small spider
 
@@ -189,12 +214,38 @@
     webPrototype: SpiderWebBlood
   - type: EatToGrow # Disables growth, which would reset the scale
     maxGrowth: 1
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-bloodmother-name
+    description: ghost-role-information-bloodmother-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent:
   - MobSpiderAngryBase
   - MobBloodmotherSpider
   id: MobBloodmotherSpiderAngry
+  components:
+  - type: GhostRole
+    prob: 0.05
+    name: ghost-role-information-bloodmother-name
+    description: ghost-role-information-bloodmother-description
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
+  parent: MobBloodmotherSpider
+  id: MobBloodmotherSpiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Bloodmother
 
@@ -228,12 +279,38 @@
         Piercing: 8
   - type: EatToGrow
     maxGrowth: 1
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-brutemother-name
+    description: ghost-role-information-brutemother-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent:
   - MobSpiderAngryBase
   - MobBrutemotherSpider
   id: MobBrutemotherSpiderAngry
+  components:
+  - type: GhostRole
+    prob: 0.05
+    name: ghost-role-information-brutemother-name
+    description: ghost-role-information-brutemother-description
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
+  parent: MobBrutemotherSpider
+  id: MobBrutemotherSpiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Brutemother
 
@@ -321,12 +398,38 @@
       - Item
       tags:
       - Wall
+  - type: GhostRole
+    prob: 0
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-xenorantula-name
+    description: ghost-role-information-xenorantula-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgent
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
 
 - type: entity
   parent:
   - MobSpiderAngryBase
   - MobXenorantulaSpider
   id: MobXenorantulaSpiderAngry
+  components:
+  - type: GhostRole
+    prob: 0.05
+    name: ghost-role-information-xenorantula-name
+    description: ghost-role-information-xenorantula-description
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+
+- type: entity
+  parent: MobXenorantulaSpider
+  id: MobXenorantulaSpiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Xenorantula
 
@@ -392,6 +495,25 @@
   - type: Fauna
   - type: EatToGrow # Disables growth, which would reset the scale
     maxGrowth: 1
+  - type: GhostRole
+    prob: 0.05
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-chamelespider-name
+    description: ghost-role-information-chamelespider-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: MobChamelespider
+  id: MobChamelespiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Chamelespider
 
@@ -534,6 +656,7 @@
       tags:
       - Wall
   - type: GhostRole
+    prob: 0
     allowMovement: true
     allowSpeech: true
     makeSentient: true
@@ -560,6 +683,13 @@
             max: 6
   - type: StaticPrice
     price: 1000
+
+- type: entity
+  parent: MobBlackDeathSpider
+  id: MobBlackDeathSpiderGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: BaseAction
@@ -595,6 +725,16 @@
   - WebShield
 
 - type: entity
+  parent: MobSkeletonHostile
+  id: MobArachnidHostile
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+    - Xeno # Spiders don't fight each other
+
+- type: entity
   parent: MobArachnidRandom
   id: MobArachnidWebBase
   abstract: true
@@ -602,12 +742,8 @@
   - type: Loadout
     prototypes: [ArachnidWebGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobArachnidWebBase
-  id: MobArachnidWeb
-  components:
   - type: GhostRole
+    prob: 0
     makeSentient: true
     name: ghost-role-information-arachnageddon-arachnid-name
     description: ghost-role-information-arachnageddon-arachnid-description
@@ -619,19 +755,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
-  parent: MobArachnidWebBase
+  parent: [MobSkeletonFriendly, MobArachnidWebBase]
+  id: MobArachnidWeb
+
+- type: entity
+  parent: [MobArachnidHostile, MobArachnidWebBase]
   id: MobArachnidWebHostile
+
+- type: entity
+  parent: MobArachnidWebBase
+  id: MobArachnidWebGhostRole
   components:
-  - type: InputMover
-  - type: MobMover
-  - type: NpcFactionMember
-    factions:
-    - SimpleHostile
-    - Xeno # Spiders don't fight each other
-  - type: HTN
-    rootTask:
-      task: SimpleHumanoidHostileCompound
-  - type: CombatMode
+  - type: GhostRole
+    prob: 1
 
 - type: startingGear
   id: ArachnidRichGear
@@ -644,9 +780,11 @@
 
 - type: entity
   parent: MobArachnidRandom
-  id: MobArachnidRich
+  id: MobArachnidRichBase
+  abstract: true
   components:
   - type: GhostRole
+    prob: 0
     makeSentient: true
     name: ghost-role-information-arachnageddon-arachnid-rich-name
     description: ghost-role-information-arachnageddon-arachnid-rich-description
@@ -659,6 +797,21 @@
   - type: Loadout
     prototypes: [ArachnidRichGear]
   - type: RandomHumanoidAppearance
+
+- type: entity
+  parent: [MobSkeletonFriendly, MobArachnidRichBase]
+  id: MobArachnidRich
+
+- type: entity
+  parent: [MobArachnidHostile, MobArachnidRichBase]
+  id: MobArachnidRichHostile
+
+- type: entity
+  parent: MobArachnidRichBase
+  id: MobArachnidRichGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: startingGear
   id: ArachnidAncientGear
@@ -680,12 +833,8 @@
   - type: Loadout
     prototypes: [ArachnidAncientGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobArachnidAncientBase
-  id: MobArachnidAncient
-  components:
   - type: GhostRole
+    prob: 0
     makeSentient: true
     name: ghost-role-information-arachnageddon-arachnid-ancient-name
     description: ghost-role-information-arachnageddon-arachnid-ancient-description
@@ -697,19 +846,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
-  parent: MobArachnidAncientBase
+  parent: [MobSkeletonFriendly, MobArachnidAncientBase]
+  id: MobArachnidAncient
+
+- type: entity
+  parent: [MobArachnidHostile, MobArachnidAncientBase]
   id: MobArachnidAncientHostile
+
+- type: entity
+  parent: MobArachnidAncientBase
+  id: MobArachnidAncientGhostRole
   components:
-  - type: InputMover
-  - type: MobMover
-  - type: NpcFactionMember
-    factions:
-    - SimpleHostile
-    - Xeno # Spiders don't fight each other
-  - type: HTN
-    rootTask:
-      task: SimpleHumanoidHostileCompound
-  - type: CombatMode
+  - type: GhostRole
+    prob: 1
 
 # endregion Arachnids
 
@@ -747,6 +896,21 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobSmallSpiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#cca865"
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSmallSpiderGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobBloodmotherSpider
   components:
   - type: Sprite
@@ -772,6 +936,20 @@
   - type: ConditionalSpawner
     prototypes:
     - MobBloodmotherSpiderAngry
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBloodmotherSpiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a83232"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBloodmotherSpiderGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -803,6 +981,20 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobBrutemotherSpiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2b2f8"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBrutemotherSpiderGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobXenorantulaSpider
   components:
   - type: Sprite
@@ -831,6 +1023,20 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobXenorantulaSpiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#a2f8b2"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobXenorantulaSpiderGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobChamelespider
   components:
   - type: Sprite
@@ -846,6 +1052,21 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobChamelespiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#686048"
+      scale: 0.9, 1.1
+  - type: ConditionalSpawner
+    prototypes:
+    - MobChamelespiderGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobBlackDeathSpider
   components:
   - type: Sprite
@@ -857,6 +1078,20 @@
   - type: ConditionalSpawner
     prototypes:
     - MobBlackDeathSpider
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobBlackDeathSpiderGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: tarantula
+      sprite: Mobs/Animals/spider.rsi
+      color: "#888888"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobBlackDeathSpiderGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -926,6 +1161,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobArachnidWebGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidWebGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobArachnidRich
   components:
   - type: Sprite
@@ -936,6 +1184,32 @@
   - type: ConditionalSpawner
     prototypes:
     - MobArachnidRich
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidRichHostile
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidRichHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidRichGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidRichGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -962,5 +1236,18 @@
   - type: ConditionalSpawner
     prototypes:
     - MobArachnidAncientHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobArachnidAncientGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Arachnid/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobArachnidAncientGhostRole
 
 # endregion Spawners

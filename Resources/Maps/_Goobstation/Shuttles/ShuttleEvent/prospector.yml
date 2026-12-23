@@ -17,7 +17,7 @@ entities:
   - uid: 201
     components:
     - type: MetaData
-      name: Prospector
+      name: Старатель  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 0.13793182,0.67738855
       parent: invalid

@@ -1,0 +1,221 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  parent: BaseBloodContraband
+  id: BaseCultBlood
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
+  - type: Fixtures
+    fixtures:
+      rune:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: Physics
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: CultRuneDrawing # runes can be erased with a bible/dagger regardless of being finished
+
+- type: entity
+  abstract: true
+  parent: BaseCultBlood
+  id: BaseCultRune
+  components:
+  - type: CultRune
+  - type: BloodCultExamine
+  - type: UseDelay
+    delay: 5
+  # Spraying runes with holy water erases them, too cheese to have it for unfinished
+  - type: Reactive
+    reactions:
+    - reagents: [ Holywater ]
+      methods: [ Touch ]
+      effects:
+      - !type:Delete
+
+# Unfinished
+
+- type: entity
+  parent: BaseCultBlood
+  id: CultRuneUnfinishedRegular
+  components:
+  - type: Sprite
+    state: unfinished
+
+- type: entity
+  parent: BaseCultBlood
+  id: CultRuneUnfinishedLarge
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
+    state: unfinished
+
+# Finished runes
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneOffering
+  components:
+  - type: Sprite
+    state: offering
+  - type: CultRune
+    invokePhrase: "Mah'weyh pleggh at e'ntrath!"
+  - type: CultRuneOffering
+  - type: BloodCultExamine
+    text: cult-examine-offering
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneEmpower
+  components:
+  - type: Sprite
+    state: strength
+  - type: CultRune
+    invokePhrase: "Qu'laris ver'don, thal'sorin mik'thar!"
+  - type: CultRuneEmpower
+  - type: BloodCultExamine
+    text: cult-examine-empower
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneTeleport
+  components:
+  - type: Sprite
+    state: teleport
+  - type: CultRune
+    invokePhrase: "Sas'so c'arta forbici!"
+  - type: CultRuneTeleport
+  - type: UserInterface
+    interfaces:
+      enum.WizardTeleportUiKey.Key:
+        type: WizardTeleportBoundUserInterface
+      enum.NameSelectorUiKey.Key:
+        type: NameSelectorBUI
+  - type: BloodCultExamine
+    text: cult-examine-teleport
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneRevive
+  components:
+  - type: Sprite
+    state: revive
+  - type: CultRune
+    invokePhrase: "Pasnar val'keriam usinar. Savrae ines amutan. Yam'toth remium il'tarat!"
+  - type: CultRuneRevive
+  - type: BloodCultExamine
+    text: cult-examine-revive
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneBarrier
+  components:
+  - type: Sprite
+    state: barrier
+  - type: CultRune
+    invokePhrase: "Khari'd! Eske'te tannin!"
+    runeActivationRange: 1.5
+    activationDamage:
+      types:
+        Slash: 5
+  - type: CultEffectRune
+    effects:
+    - !type:SpawnAnchored
+      entity: BloodCultBarrier
+    - !type:Delete # single use rune for obvious reasons (it gets blocked by the barrier)
+  - type: BloodCultExamine
+    text: cult-examine-barrier
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneSummoning
+  components:
+  - type: Sprite
+    state: summon
+  - type: CultRune
+    requiredInvokers: 2
+    invokePhrase: "N'ath reth sh'yro eth d'rekkathnor!"
+  - type: CultRuneSummon
+  - type: UserInterface
+    interfaces:
+      enum.WizardTeleportUiKey.Key:
+        type: WizardTeleportBoundUserInterface
+  - type: BloodCultExamine
+    text: cult-examine-summoning
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneBloodBoil
+  components:
+  - type: Sprite
+    state: blood_boil
+  - type: CultRune
+    invokePhrase: "N'Dedo ol'btoh!"
+    requiredInvokers: 3
+    activationDamage:
+      types:
+        Slash: 35
+  - type: CultRuneBloodBoil
+    effects:
+    - !type:Flammable
+      multiplier: 1
+    - !type:Ignite
+  - type: BloodCultExamine
+    text: cult-examine-blood-boil
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneApocalypse
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
+    layers:
+    - state: apocalypse
+      map: [ "enum.ApocalypseRuneVisuals.Layer" ]
+  - type: CultRune
+    requiredInvokers: 3
+    invokePhrase: "Ta'gh fara'qha fel d'amar det!"
+    activationDamage:
+      types:
+        Slash: 35
+  - type: CultRuneApocalypse
+  - type: GenericVisualizer
+    visuals:
+      enum.ApocalypseRuneVisuals.Used:
+        enum.ApocalypseRuneVisuals.Layer:
+          True: { color: "#696969" }
+          False: { color: "#ffffff" }
+  - type: BloodCultExamine
+    text: cult-examine-apocalypse
+
+- type: entity
+  parent: BaseCultRune
+  id: CultRuneDimensionalRending
+  components:
+  - type: Sprite
+    sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
+    layers:
+    - state: rending
+      map: [ "enum.RendingRuneVisuals.Layer" ]
+  - type: CultRune
+    requiredInvokers: 7
+    invokeChatType: Speak
+    invokePhrase: "TOK-LYR RQA-NAP G'OLT-ULOFT!!!"
+  - type: CultRuneRending
+  - type: GenericVisualizer
+    visuals:
+      enum.RendingRuneVisuals.Active:
+        enum.RendingRuneVisuals.Layer:
+          True: { state: "rending_animated" }
+          False: { state: "rending"}
+  - type: BloodCultExamine
+    text: cult-examine-dimensional-rending

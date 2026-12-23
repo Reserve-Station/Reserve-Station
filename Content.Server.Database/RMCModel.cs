@@ -78,6 +78,25 @@ public sealed class RMCPatronTierAssignment
 
     public RMCPatronTier Tier { get; set; } = default!;
 }
+
+/// <summary>
+/// Personal ghost and OOC icon choices, saved for every player, patron or not.
+/// </summary>
+[Table("maecenas_personal")]
+public sealed class MaecenasPersonalSettings
+{
+    [Key]
+    public Guid PlayerId { get; set; }
+
+    public Player Player { get; set; } = default!;
+
+    public string? Ghost { get; set; }
+
+    /// <summary>
+    /// The selected OOC icon of a player without a patron row; patrons keep theirs in <see cref="RMCPatron.OocIcon"/>.
+    /// </summary>
+    public string? OocIcon { get; set; }
+}
 // Reserve edit end: Maecenas System
 
 [Table("rmc_patrons")]

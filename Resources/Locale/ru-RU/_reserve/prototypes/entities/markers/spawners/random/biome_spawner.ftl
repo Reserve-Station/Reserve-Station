@@ -1,4 +1,4 @@
-ent-BaseBiomeSpawner = спавнер биома
+ent-BaseBiomeSpawner = спавнер - биом
     .desc = Спавнит в выбранном тайле декорации определённого биома.
 ent-BiomeSpawnerCaves = { ent-BaseBiomeSpawner }
     .suffix = Пещеры

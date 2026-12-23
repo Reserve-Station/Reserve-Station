@@ -3,8 +3,6 @@
 - type: entity
   parent: ActionCritSuccumb
   id: ActionCritRageQuit
-  name: Рейдж Квит
-  description: Выкрикни своё последнее оскорбление и сдайся в ярости!
   components:
   - type: Action
     icon:

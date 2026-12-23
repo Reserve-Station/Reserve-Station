@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Reserve.Maecenas; // Reserve edit: Maecenas System
 using Content.Shared.CCVar;
 using Content.Shared.Preferences;
 using Robust.Shared.Configuration;
@@ -55,6 +56,23 @@ public sealed partial class JobAlternateTitlePrototype : IPrototype
 
     [DataField]
     public HashSet<JobRequirement>? Requirements;
+
+    // Reserve edit start: Maecenas System
+    /// <summary>
+    /// Ckeys this title is personal to. A personal title isn't listed in a job's alternate titles,
+    /// it's offered to these ckeys for every job in <see cref="Jobs"/>.
+    /// </summary>
+    [DataField]
+    public List<string> Ckey = new();
+
+    /// <summary>
+    /// Jobs a personal title can be picked for. Empty means every job.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<JobPrototype>> Jobs = new();
+
+    public bool IsPersonal => Ckey.Count > 0;
+    // Reserve edit end: Maecenas System
 }
 
 /// <summary>
@@ -71,6 +89,23 @@ public readonly record struct AlternateJobTitle(ProtoId<JobAlternateTitlePrototy
 
 public static class JobAlternateTitleExtensions
 {
+    // Reserve edit start: Maecenas System
+    /// <summary>
+    /// Whether the title can be picked for this job: one of the job's alternate titles,
+    /// or a personal title allowed for it and, if <paramref name="ckey"/> is given, belonging to that ckey.
+    /// </summary>
+    public static bool CanUseAlternateTitle(this JobPrototype job, JobAlternateTitlePrototype title, string? ckey = null)
+    {
+        if (job.AlternateTitles.Contains(title.ID))
+            return true;
+
+        if (!title.IsPersonal || title.Jobs.Count > 0 && !title.Jobs.Contains(job.ID))
+            return false;
+
+        return ckey == null || MaecenasPersonal.MatchesCkey(title.Ckey, ckey);
+    }
+    // Reserve edit end: Maecenas System
+
     /// <summary>
     /// Gets the alternate title the profile selected for this job,
     /// or null if none is selected, it doesn't belong to the job, or alternate titles are disabled.
@@ -86,8 +121,8 @@ public static class JobAlternateTitleExtensions
 
         if (!profile.JobAlternateTitles.TryGetValue(job, out var altTitleId)
             || !prototypes.TryIndex(job, out var jobProto)
-            || !jobProto.AlternateTitles.Contains(altTitleId)
-            || !prototypes.HasIndex(altTitleId))
+            || !prototypes.TryIndex(altTitleId, out var altTitle) // Reserve edit: Maecenas System
+            || !jobProto.CanUseAlternateTitle(altTitle)) // Reserve edit: Maecenas System
             return null;
 
         return new AlternateJobTitle(altTitleId, profile.Gender);
@@ -123,6 +158,15 @@ public static class JobAlternateTitleExtensions
             if (prototypes.TryIndex(altTitleId, out var altTitle) && altTitle.AllLocalizedNames().Contains(title))
                 return true;
         }
+
+        // Reserve edit start: Maecenas System
+        // Personal titles for every job can't tell which job it is, so only ones listing jobs count.
+        foreach (var personal in prototypes.EnumeratePrototypes<JobAlternateTitlePrototype>())
+        {
+            if (personal.IsPersonal && personal.Jobs.Contains(job.ID) && personal.AllLocalizedNames().Contains(title))
+                return true;
+        }
+        // Reserve edit end: Maecenas System
 
         return false;
     }

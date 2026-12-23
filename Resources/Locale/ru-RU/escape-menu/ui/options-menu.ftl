@@ -108,6 +108,9 @@ ui-options-hud-layout = Тип HUD:
 
 ## Controls menu
 
+ui-options-hold-to-attack-melee = Удерживать для атаки (ближний бой)
+ui-options-hold-to-attack-ranged = Удерживать для атаки (дальний бой)
+
 ui-options-binds-reset-all = Сбросить ВСЕ привязки
 ui-options-binds-explanation = ЛКМ — изменить кнопку, ПКМ — убрать кнопку
 ui-options-unbound = Пусто
@@ -293,11 +296,11 @@ ui-options-function-text-cut = Вырезать
 ui-options-function-text-paste = Вставить
 ui-options-function-text-history-prev = Предыдущее с истории
 ui-options-function-text-history-next = Следующее с истории
-ui-options-function-text-release-focus = Release focus
+ui-options-function-text-release-focus = Снять фокус
 ui-options-function-text-scroll-to-bottom = Пролистать вниз
-ui-options-function-text-tab-complete = Tab completion
-ui-options-function-text-complete-next = Complete next
-ui-options-function-text-complete-prev = Complete previous
+ui-options-function-text-tab-complete = Автодополнение по Tab
+ui-options-function-text-complete-next = Следующее дополнение
+ui-options-function-text-complete-prev = Предыдущее дополнение
 ui-options-net-interp-ratio = Сетевое сглаживание
 ui-options-net-predict = Предугадывание на стороне клиента
 ui-options-net-interp-ratio-tooltip =

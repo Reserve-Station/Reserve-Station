@@ -1,0 +1,14 @@
+ent-AnnihilateAllJanitorsObjectiveFluff = { ent-BaseObjective }
+    .desc = Истребите всех уборщиков и их синтетическую родню, ни одна швабра не устоит.
+ent-SpareCrewObjectiveFluff = { ent-BaseObjective }
+    .desc = Позвольте некоторым выжить... лишь чтобы дольше страдать.
+ent-HuntTheBraveObjectiveFluff = { ent-BaseObjective }
+    .desc = Найдите и накажите тех, кто настолько глуп, чтобы выступить против вас.
+ent-HuntTheCowardsObjectiveFluff = { ent-BaseObjective }
+    .desc = Выследите тех, кто бежит, страх лишь продлевает их агонию.
+ent-ShowCrewPowerObjectiveFluff = { ent-BaseObjective }
+    .desc = Пусть они воочию увидят вашу ужасную мощь.
+ent-DriveInsaneObjectiveFluff = { ent-BaseObjective }
+    .desc = Шепчите, пока они не сломаются, безумие ваш дар.
+ent-SpreadBloodObjectiveFluff = { ent-BaseObjective }
+    .desc = Окрасьте всё в красный, не оставьте ни одной чистой плитки.

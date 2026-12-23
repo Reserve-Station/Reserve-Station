@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: patronTier
   id: Staff
   databaseId: 0
@@ -210,6 +214,30 @@
   name: maecenas-tier-event-halloween-2026
   discordRole: 1561567627032264734
   priority: 102
+  icon: OocIconMC
+  showOnCredits: true
+  ghostCosmetics: true
+  oocIconTiers:
+  - EventWinner
+
+- type: patronTier
+  id: EventChristmas2026
+  databaseId: 103
+  name: maecenas-tier-event-christmas-2026
+  discordRole: 1583127112515068094
+  priority: 103
+  icon: OocIconMC
+  showOnCredits: true
+  ghostCosmetics: true
+  oocIconTiers:
+  - EventWinner
+
+- type: patronTier
+  id: EventEaster2027
+  databaseId: 104
+  name: maecenas-tier-event-easter-2027
+  discordRole: 1371382208983601212
+  priority: 104
   icon: OocIconMC
   showOnCredits: true
   ghostCosmetics: true

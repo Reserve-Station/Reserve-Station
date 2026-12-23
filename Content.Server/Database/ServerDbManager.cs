@@ -345,6 +345,10 @@ namespace Content.Server.Database
 
         Task SetOocIcon(Guid player, string? icon);
 
+        Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel); // Reserve edit: Maecenas System
+
+        Task SetPersonalGhost(Guid player, string? ghost); // Reserve edit: Maecenas System
+
         Task SyncPatronTiers(List<RMCPatronTier> tiers);
 
         Task<bool> SetPatron(Guid player, int? tierId);
@@ -1143,6 +1147,20 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SetOocIcon(player, icon));
         }
+
+        // Reserve edit start: Maecenas System
+        public Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetMaecenasPersonal(player, cancel));
+        }
+
+        public Task SetPersonalGhost(Guid player, string? ghost)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetPersonalGhost(player, ghost));
+        }
+        // Reserve edit end: Maecenas System
 
         public Task SyncPatronTiers(List<RMCPatronTier> tiers)
         {

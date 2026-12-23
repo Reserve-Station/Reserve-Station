@@ -10,3 +10,6 @@ ent-ProjectileCosmicRazor = астральный разряд
 ent-BulletImpactEffectCosmic = эффект попадания астрального снаряда
     .desc = Больно, наверное.
     .suffix = Космический культ
+ent-ProjectileCosmic = зловещий снаряд
+    .desc = Ай.
+    .suffix = Космический культ

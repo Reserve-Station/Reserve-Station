@@ -73,7 +73,7 @@
     - GhostOnlyWarp
   - type: WarpPoint
     follow: true
-    location: singularity
+    location: Сингулярность  # Reserve edit: Ghost warp menu
     blacklist:
       tags:
       - GhostOnlyWarp

@@ -279,6 +279,7 @@
     - ChemistryStatic
     - TapeRecorderStatic
     - CondimentStatic
+    - DiskCasesStatic  # Reserve edit: Bluespace CD cases
     dynamicPacks:
     - Janitor
     - Instruments

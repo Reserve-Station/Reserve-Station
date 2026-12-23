@@ -22,7 +22,7 @@ entities:
   - uid: 818
     components:
     - type: MetaData
-      name: NT-EM Terminal
+      name: NT-EM Терминал  # Reserve edit: Ghost warp menu
     - type: Transform
     - type: MapGrid
       chunks:
@@ -9535,7 +9535,7 @@ entities:
       pos: -0.5,1.5
       parent: 818
     - type: WarpPoint
-      location: Terminal
+      location: Терминал  # Reserve edit: Ghost warp menu
     - type: Godmode
 - proto: Windoor
   entities:

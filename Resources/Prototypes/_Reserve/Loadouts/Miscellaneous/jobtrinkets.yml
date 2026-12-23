@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # region Base
 
 # Not parented to RubberStampBase on purpose: its StealTarget would give thieves free stamps for their objective.
@@ -2129,6 +2133,33 @@
   storage:
     back:
     - PlushieExperiment
+  groupBy: "plushies"
+
+- type: loadout
+  id: PlushieAlbinoExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 10h
+  storage:
+    back:
+    - PlushieAlbinoExperiment
+  groupBy: "plushies"
+
+- type: loadout
+  id: PlushieOrangeExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 10h
+  storage:
+    back:
+    - PlushieOrangeExperiment
+  groupBy: "plushies"
 
 - type: loadout
   id: VinylDiskWantYouGoneScientist
@@ -2153,6 +2184,18 @@
   storage:
     back:
     - PlushieHolocarp
+
+- type: loadout
+  id: BoxBuildABuddyScavExperimentScientist
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobScientist
+      time: 100h
+  storage:
+    back:
+    - BoxBuildABuddyScavExperiment
 
 # endregion Scientist
 
@@ -2330,6 +2373,12 @@
 # region Radio Host
 
 - type: loadout
+  id: DiskCaseFilledRadioHost
+  storage:
+    back:
+    - DiskCaseFilled
+
+- type: loadout
   id: VinylDiskGreenRadioHost
   storage:
     back:
@@ -2479,6 +2528,18 @@
   storage:
     back:
     - DiscoBeachBall
+
+- type: loadout
+  id: BluespaceDiskCaseFilledRadioHost
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobRadioHost
+      time: 45h
+  storage:
+    back:
+    - BluespaceDiskCaseFilled
 
 # endregion Radio Host
 

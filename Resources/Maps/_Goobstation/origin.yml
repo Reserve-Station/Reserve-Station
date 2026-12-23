@@ -206049,7 +206049,7 @@ entities:
       pos: 49.5,-42.5
       parent: 2
     - type: WarpPoint
-      location: science reception
+      location: Приёмная научного отдела  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 2032

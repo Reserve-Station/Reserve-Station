@@ -1,4 +1,6 @@
-ent-SpawnMechRipley = спавнер Рипли АВП
+ent-SpawnMechRipley = спавнер - { ent-MechRipleyBattery }
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMechHonker = спавнер Х.О.Н.К.
+    .suffix = { ent-MechRipleyBattery.suffix }
+ent-SpawnMechHonker = спавнер - { ent-MechHonkerBattery }
     .desc = { ent-MarkerBase.desc }
+    .suffix = { ent-MechHonkerBattery.suffix }

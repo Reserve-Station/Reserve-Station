@@ -27,6 +27,11 @@ public interface IGuidebookCrossReference
 public interface IGuidebookCrossReferenceNavigator
 {
     void NavigateToCrossReferenceTarget(IGuidebookCrossReference reference);
+
+    /// <summary>
+    /// Activates cross-references in controls that were added after the page was built.
+    /// </summary>
+    void ActivateCrossReferences(Control root);
 }
 
 public sealed class GuidebookCrossReferenceIndex
@@ -39,8 +44,13 @@ public sealed class GuidebookCrossReferenceIndex
     {
         _entryAnchors.Clear();
 
+        ActivateReferences(pageRoot);
+    }
+
+    public void ActivateReferences(Control root)
+    {
         var pendingReferences = new List<IGuidebookCrossReference>();
-        ScanControlTree(pageRoot, pendingReferences);
+        ScanControlTree(root, pendingReferences);
 
         var reachable = new HashSet<IPrototype>(_entryAnchors.Keys);
         foreach (var reference in pendingReferences)

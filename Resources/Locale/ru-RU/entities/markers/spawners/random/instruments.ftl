@@ -1,3 +1,3 @@
-ent-RandomInstruments = спавнер случайный инструмент
+ent-RandomInstruments = спавнер - случайный инструмент
     .suffix = Музыкант
     .desc = { ent-MarkerBase.desc }

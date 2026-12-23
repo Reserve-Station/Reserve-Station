@@ -11,5 +11,6 @@ public sealed record SharedRMCPatronFull(
     string? OocIcon, // Goob - ooc icon selection
     SharedRMCLobbyMessage? LobbyMessage,
     SharedRMCRoundEndShoutouts? RoundEndShoutout,
-    List<SharedRMCPatronTier> Tiers  // Reserve edit: Maecenas System
+    List<SharedRMCPatronTier> Tiers,  // Reserve edit: Maecenas System
+    string? PersonalGhost = null  // Reserve edit: Maecenas System
 );

@@ -1,0 +1,5 @@
+- type: collectiveMind
+  id: Spidermind
+  name: collective-mind-spider
+  keycode: 'i'
+  color: "#8C8C8C"

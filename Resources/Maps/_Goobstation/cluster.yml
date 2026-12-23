@@ -82697,10 +82697,10 @@ entities:
       pos: 1.5,10.5
       parent: 2
     - type: WarpPoint
-      location: bar
+      location: Бар  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#9DED58FF'
-      text: Service
+      text: Сервисные помещения  # Reserve edit: Ghost warp menu
   - uid: 12565
     components:
     - type: Transform
@@ -82708,10 +82708,10 @@ entities:
       pos: -1.5,29.5
       parent: 2
     - type: WarpPoint
-      location: bridge
+      location: Мостик  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#FFFF00FF'
-      text: Command
+      text: Командование  # Reserve edit: Ghost warp menu
   - uid: 12566
     components:
     - type: Transform
@@ -82719,7 +82719,7 @@ entities:
       pos: -6.5,52.5
       parent: 2
     - type: WarpPoint
-      location: ai sat
+      location: ИИ Спутник  # Reserve edit: Ghost warp menu
   - uid: 12567
     components:
     - type: Transform
@@ -82727,10 +82727,10 @@ entities:
       pos: -17.5,10.5
       parent: 2
     - type: WarpPoint
-      location: med
+      location: Медотсек  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#52B4E9FF'
-      text: Medical
+      text: Медицинский отдел  # Reserve edit: Ghost warp menu
   - uid: 12568
     components:
     - type: Transform
@@ -82738,10 +82738,10 @@ entities:
       pos: -16.5,-3.5
       parent: 2
     - type: WarpPoint
-      location: sci
+      location: Научный отдел  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#D381C9FF'
-      text: Science
+      text: Научный отдел  # Reserve edit: Ghost warp menu
   - uid: 12569
     components:
     - type: Transform
@@ -82749,10 +82749,10 @@ entities:
       pos: 20.5,-6.5
       parent: 2
     - type: WarpPoint
-      location: engi
+      location: Инженерный отдел  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#ED8B41FF'
-      text: Engineering
+      text: Инженерный отдел  # Reserve edit: Ghost warp menu
   - uid: 12570
     components:
     - type: Transform
@@ -82760,7 +82760,7 @@ entities:
       pos: 37.5,-10.5
       parent: 2
     - type: WarpPoint
-      location: atmos
+      location: Атмосферный отсек  # Reserve edit: Ghost warp menu
   - uid: 12571
     components:
     - type: Transform
@@ -82768,7 +82768,7 @@ entities:
       pos: 27.5,34.5
       parent: 2
     - type: WarpPoint
-      location: abandoned evac dock
+      location: Заброшенный эвакуационный док  # Reserve edit: Ghost warp menu
   - uid: 12572
     components:
     - type: Transform
@@ -82776,10 +82776,10 @@ entities:
       pos: 21.5,13.5
       parent: 2
     - type: WarpPoint
-      location: Security
+      location: Служба безопасности  # Reserve edit: Ghost warp menu
     - type: NavMapBeacon
       color: '#DE3A3AFF'
-      text: Security
+      text: Служба безопасности  # Reserve edit: Ghost warp menu
   - uid: 12573
     components:
     - type: Transform
@@ -82787,7 +82787,7 @@ entities:
       pos: 42.5,31.5
       parent: 2
     - type: WarpPoint
-      location: courthouse
+      location: Зал суда  # Reserve edit: Ghost warp menu
   - uid: 12574
     components:
     - type: Transform
@@ -82795,7 +82795,7 @@ entities:
       pos: 45.5,10.5
       parent: 2
     - type: WarpPoint
-      location: arrivals
+      location: Зал прибытия  # Reserve edit: Ghost warp menu
   - uid: 12575
     components:
     - type: Transform
@@ -82803,7 +82803,7 @@ entities:
       pos: -40.5,8.5
       parent: 2
     - type: WarpPoint
-      location: evac
+      location: Зал эвакуации  # Reserve edit: Ghost warp menu
 - proto: WarpPointBombing
   entities:
   - uid: 12576
@@ -82813,28 +82813,28 @@ entities:
       pos: -1.5,45.5
       parent: 2
     - type: WarpPoint
-      location: AI power generators
+      location: ИИ Энергопитание  # Reserve edit: Ghost warp menu
   - uid: 12577
     components:
     - type: Transform
       pos: -1.5,30.5
       parent: 2
     - type: WarpPoint
-      location: Command Bridge
+      location: Мостик  # Reserve edit: Ghost warp menu
   - uid: 12578
     components:
     - type: Transform
       pos: 24.5,-14.5
       parent: 2
     - type: WarpPoint
-      location: Engineering SMES room
+      location: 'Инженерный: СМЭС'  # Reserve edit: Ghost warp menu
   - uid: 12579
     components:
     - type: Transform
       pos: -10.5,-1.5
       parent: 2
     - type: WarpPoint
-      location: Science Front Desk
+      location: Приёмная научного отдела  # Reserve edit: Ghost warp menu
   - uid: 12580
     components:
     - type: Transform
@@ -82842,14 +82842,14 @@ entities:
       pos: 34.5,11.5
       parent: 2
     - type: WarpPoint
-      location: Armory
+      location: Оружейная  # Reserve edit: Ghost warp menu
   - uid: 12581
     components:
     - type: Transform
       pos: -11.5,-29.5
       parent: 2
     - type: WarpPoint
-      location: Clowns room
+      location: Комната клоуна  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 12582

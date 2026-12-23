@@ -8,4 +8,4 @@ ent-BaseMobXenomorphAdult = { ent-BaseMobXenomorph }
 
 ent-BaseMobXenomorphDungeon = { ent-SimpleSpaceMobBase }
     .desc = { ent-SimpleSpaceMobBase.desc }
-    .suffix = { roles-antag-xenomorph-name }, Подземелья
+    .suffix = { roles-antag-xenomorph-name }, Злой, AI, Подземелье

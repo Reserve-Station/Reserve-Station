@@ -13,7 +13,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: Honkomother
+      name: Хонкоматерь  # Reserve edit: Ghost warp menu
     - type: Transform
       pos: 1.212189,-1.7551664
       parent: invalid

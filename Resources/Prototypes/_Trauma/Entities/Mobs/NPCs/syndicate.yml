@@ -221,6 +221,20 @@
     transferAmount: 1
   - type: Damageable
     damageModifierSet: NukieSpider
+  # Reserve edit start: Better spawners
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-nukie-carp-name
+    description: ghost-role-information-nukie-carp-description
+    rules: ghost-role-information-syndicate-mob-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+  # Reserve edit end: Better spawners
 
 - type: entity
   parent: BaseMobBehonker
@@ -272,3 +286,11 @@
   - type: BatteryAmmoProvider
     proto: XrayLaser # TODO: add real Xray projectile once shit isn't broken
     fireCost: 62.5
+  # Reserve edit start: Better spawners
+  - type: GhostRole
+    name: ghost-role-information-syndicate-behonker-name
+    description: ghost-role-information-nukie-behonker-description
+    rules: ghost-role-information-syndicate-mob-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  # Reserve edit end: Better spawners

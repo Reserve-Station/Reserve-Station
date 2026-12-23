@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: Made by Ceterai on GitHub.
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
@@ -79,12 +79,8 @@
   - type: Loadout
     prototypes: [WinterMenagerieElfGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobGingerbreadElfBase
-  id: MobGingerbreadElf
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-gingerbread-elf-name
     description: ghost-role-information-gingerbread-elf-description
     rules: ghost-role-information-freeagent-rules
@@ -95,8 +91,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobGingerbreadElfBase]
+  id: MobGingerbreadElf
+
+- type: entity
   parent: [MobSkeletonHostile, MobGingerbreadElfBase]
   id: MobGingerbreadElfHostile
+
+- type: entity
+  parent: MobGingerbreadElfBase
+  id: MobGingerbreadElfGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 - type: entity
   parent: MobGingerbread
@@ -106,12 +113,8 @@
   - type: Loadout
     prototypes: [WinterMenagerieBakerGear]
   - type: RandomHumanoidAppearance
-
-- type: entity
-  parent: MobGingerbreadBakerBase
-  id: MobGingerbreadBaker
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-gingerbread-baker-name
     description: ghost-role-information-gingerbread-baker-description
     rules: ghost-role-information-freeagent-rules
@@ -122,8 +125,19 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobGingerbreadBakerBase]
+  id: MobGingerbreadBaker
+
+- type: entity
   parent: [MobSkeletonHostile, MobGingerbreadBakerBase]
   id: MobGingerbreadBakerHostile
+
+- type: entity
+  parent: MobGingerbreadBakerBase
+  id: MobGingerbreadBakerGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Gingerbread gang
 
@@ -137,6 +151,7 @@
     scale: 1.5, 1.5
     color: "#6b5656"
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-krampus-name
     description: ghost-role-information-krampus-description
@@ -174,6 +189,13 @@
     - id: PresentRandomCoal
       amount: 2
 
+- type: entity
+  parent: MobKrampus
+  id: MobKrampusGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
 # endregion Krampus
 
 # region Christmas ninja
@@ -187,12 +209,8 @@
     prototypes: [WinterMenagerieNinjaGear]
   - type: RandomHumanoidAppearance
   - type: SpaceNinja
-
-- type: entity
-  parent: MobChristmasNinjaBase
-  id: MobChristmasNinja
-  components:
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-christmas-ninja-name
     description: ghost-role-information-christmas-ninja-description
     rules: ghost-role-information-freeagent-rules
@@ -203,11 +221,22 @@
   - type: GhostTakeoverAvailable
 
 - type: entity
+  parent: [MobSkeletonFriendly, MobChristmasNinjaBase]
+  id: MobChristmasNinja
+
+- type: entity
   parent: [MobSkeletonHostile, MobChristmasNinjaBase]
   id: MobChristmasNinjaHostile
   components:
   - type: Loadout
     prototypes: [WinterMenagerieNinjaHostileGear]
+
+- type: entity
+  parent: MobChristmasNinjaBase
+  id: MobChristmasNinjaGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Christmas ninja
 
@@ -273,6 +302,25 @@
   - type: Tag
     tags:
     - DoorBumpOpener
+  - type: GhostRole
+    prob: 0.05
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-present-mimic-name
+    description: ghost-role-information-present-mimic-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: MobPresentMimic
+  id: MobPresentMimicGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Present mimic
 
@@ -346,6 +394,25 @@
   - type: Tag
     tags:
     - DoorBumpOpener
+  - type: GhostRole
+    prob: 0.05
+    makeSentient: true
+    allowMovement: true
+    name: ghost-role-information-fir-tree-mimic-name
+    description: ghost-role-information-fir-tree-mimic-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  parent: MobDecoratedFirTreeMimic
+  id: MobDecoratedFirTreeMimicGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Fir tree mimic
 
@@ -384,6 +451,7 @@
   id: MobFlyingPresent
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-present-name
     description: ghost-role-information-flying-present-description
@@ -398,6 +466,7 @@
   id: MobFlyingPresentHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-present-hostile-name
     description: ghost-role-information-flying-present-hostile-description
@@ -413,6 +482,13 @@
     rootTask:
       task: SimpleHostileCompound
   - type: CombatMode
+
+- type: entity
+  parent: MobFlyingPresent
+  id: MobFlyingPresentGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # The throwing star picks up its festive sprite on its own during FestiveSeason.
 - type: entity
@@ -446,6 +522,7 @@
   id: MobFlyingThrowingStar
   components:
   - type: GhostRole
+    prob: 0
     allowMovement: true
     name: ghost-role-information-flying-throwing-star-name
     description: ghost-role-information-flying-throwing-star-description
@@ -460,6 +537,7 @@
   id: MobFlyingThrowingStarHostile
   components:
   - type: GhostRole
+    prob: 0.05
     allowMovement: true
     name: ghost-role-information-flying-throwing-star-hostile-name
     description: ghost-role-information-flying-throwing-star-hostile-description
@@ -475,6 +553,13 @@
     rootTask:
       task: SimpleHostileCompound
   - type: CombatMode
+
+- type: entity
+  parent: MobFlyingThrowingStar
+  id: MobFlyingThrowingStarGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
 
 # endregion Flying presents and stars
 
@@ -510,6 +595,7 @@
   - type: Item
     size: Normal
   - type: GhostRole
+    prob: 0
     name: ghost-role-information-orchi-dea-festive-plushie-name
     description: ghost-role-information-orchi-dea-festive-plushie-description
     rules: ghost-role-information-nonantagonist-rules
@@ -566,6 +652,13 @@
     - Payload
     - ClothMade
 
+- type: entity
+  parent: MobPlushieCeteraiOrchiDeaFestive
+  id: MobPlushieCeteraiOrchiDeaFestiveGhostRole
+  components:
+  - type: GhostRole
+    prob: 1
+
 # endregion Festive Orchi Dea Plushie
 
 # region Spawners
@@ -598,6 +691,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobGingerbreadElfGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGingerbreadElfGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobGingerbreadBaker
   components:
   - type: Sprite
@@ -624,6 +730,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobGingerbreadBakerGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGingerbreadBakerGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobKrampus
   components:
   - type: Sprite
@@ -635,6 +754,20 @@
   - type: ConditionalSpawner
     prototypes:
     - MobKrampus
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobKrampusGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: goat
+      sprite: Mobs/Animals/goat.rsi
+      color: "#6b5656"
+  - type: ConditionalSpawner
+    prototypes:
+    - MobKrampusGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -664,6 +797,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobChristmasNinjaGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: full
+      sprite: Mobs/Species/Human/parts.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobChristmasNinjaGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobPresentMimic
   components:
   - type: Sprite
@@ -674,6 +820,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobPresentMimic
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPresentMimicGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: present
+      sprite: Objects/Decoration/present.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPresentMimicGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -691,6 +850,23 @@
   - type: ConditionalSpawner
     prototypes:
     - MobDecoratedFirTreeMimic
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobDecoratedFirTreeMimicGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: base
+      sprite: Structures/Decoration/decorated_fir_tree.rsi
+      scale: 0.5, 0.5
+    - state: balls
+      sprite: Structures/Decoration/decorated_fir_tree.rsi
+      scale: 0.5, 0.5
+  - type: ConditionalSpawner
+    prototypes:
+    - MobDecoratedFirTreeMimicGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -720,6 +896,19 @@
 
 - type: entity
   parent: MarkerBase
+  id: SpawnMobFlyingPresentGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: present
+      sprite: Objects/Decoration/present.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingPresentGhostRole
+
+- type: entity
+  parent: MarkerBase
   id: SpawnMobFlyingThrowingStar
   components:
   - type: Sprite
@@ -743,6 +932,19 @@
   - type: ConditionalSpawner
     prototypes:
     - MobFlyingThrowingStarHostile
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobFlyingThrowingStarGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: Objects/Weapons/Throwable/throwing_star.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobFlyingThrowingStarGhostRole
 
 - type: entity
   parent: MarkerBase
@@ -782,5 +984,18 @@
   - type: ConditionalSpawner
     prototypes:
     - MobPlushieCeteraiOrchiDeaFestive
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPlushieCeteraiOrchiDeaFestiveGhostRole
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: icon
+      sprite: _Reserve/Objects/Fun/Plushies/orchi.rsi
+  - type: ConditionalSpawner
+    prototypes:
+    - MobPlushieCeteraiOrchiDeaFestiveGhostRole
 
 # endregion Spawners

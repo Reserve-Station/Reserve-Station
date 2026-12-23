@@ -40,6 +40,7 @@ entities:
   - uid: 2
     components:
     - type: MetaData
+      name: Станция диджея  # Reserve edit: Ghost warp menu
     - type: Transform
       parent: invalid
     - type: MapGrid

@@ -26,6 +26,7 @@
     - id: SnakeSpawn
     - id: SpiderClownSpawn
     - id: SpiderSpawn
+    - id: BorerSpawn # Reserve edit: Cortical borer
     - id: VentClog
     - id: TidemindDevelop # Goobstation - Tidemind
     - id: MothroachSpawn # DeltaV
@@ -33,6 +34,7 @@
     - id: MalignRiftSpawn # DeltaV
     - id: FloorGoblinMidRound # Goobstation
     - id: ClownGoblinMigration # Goobstation - New Midrounds
+    - id: MaintenanceSpiderSpawn # Reserve
     - !type:NestedSelector # Goobstation
       tableId: FestiveEventTable
 
@@ -55,6 +57,7 @@
     - id: ColossusSpawn # DeltaV
     - id: NinjaSpawn
     - id: ParadoxCloneSpawn
+    - id: TerminatorSpawn # Reserve edit: Exterminator
     #- id: RevenantSpawn  # GoobStation - removed till rework
     - id: RevenantMidround # Reserve edit: Revenant, replaces the disabled RevenantSpawn
     - id: SleeperAgents
@@ -634,7 +637,7 @@
       #   weight: 1.0
       # - id: MobFlyingPresentHostile
       #   weight: 0.5
-      # - id: MobKrampus
+      # - id: MobKrampusGhostRole
       #   weight: 0.5
       # - id: MobGingerbreadElfHostile
       #   weight: 0.35
@@ -702,7 +705,7 @@
       #   weight: 1.0
       # - id: MobFlyingPresentHostile
       #   weight: 0.5
-      # - id: MobKrampus
+      # - id: MobKrampusGhostRole
       #   weight: 0.5
       # - id: MobGingerbreadElfHostile
       #   weight: 0.35

@@ -30060,14 +30060,14 @@ entities:
       pos: -39.5,5.5
       parent: 2
     - type: NavMapBeacon
-      text: evac
+      text: Зал эвакуации  # Reserve edit: Ghost warp menu
   - uid: 4823
     components:
     - type: Transform
       pos: 44.5,-24.5
       parent: 2
     - type: NavMapBeacon
-      text: observatory
+      text: Обсерватория  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconAME
   entities:
   - uid: 4824
@@ -30221,7 +30221,7 @@ entities:
       pos: 57.5,10.5
       parent: 2
     - type: NavMapBeacon
-      text: Tesla Storage
+      text: Склад теслы  # Reserve edit: Ghost warp menu
 - proto: DefaultStationBeaconEscapePod
   entities:
   - uid: 4846
@@ -75288,7 +75288,7 @@ entities:
       pos: 9.5,-26.5
       parent: 2
     - type: WarpPoint
-      location: library
+      location: Библиотека  # Reserve edit: Ghost warp menu
 - proto: WarpPointBombing
   entities:
   - uid: 11793
@@ -75297,98 +75297,98 @@ entities:
       pos: -36.5,14.5
       parent: 2
     - type: WarpPoint
-      location: chapel
+      location: Храм  # Reserve edit: Ghost warp menu
   - uid: 11794
     components:
     - type: Transform
       pos: 8.5,19.5
       parent: 2
     - type: WarpPoint
-      location: hop's office
+      location: Кабинет ГП  # Reserve edit: Ghost warp menu
   - uid: 11795
     components:
     - type: Transform
       pos: 9.5,-9.5
       parent: 2
     - type: WarpPoint
-      location: medbay
+      location: Медотсек  # Reserve edit: Ghost warp menu
   - uid: 11796
     components:
     - type: Transform
       pos: 16.5,-0.5
       parent: 2
     - type: WarpPoint
-      location: chemistry
+      location: Хим. лаборатория  # Reserve edit: Ghost warp menu
   - uid: 11797
     components:
     - type: Transform
       pos: 13.5,-15.5
       parent: 2
     - type: WarpPoint
-      location: morgue
+      location: Морг  # Reserve edit: Ghost warp menu
   - uid: 11798
     components:
     - type: Transform
       pos: -12.5,19.5
       parent: 2
     - type: WarpPoint
-      location: armory
+      location: Оружейная  # Reserve edit: Ghost warp menu
   - uid: 11799
     components:
     - type: Transform
       pos: -9.5,-20.5
       parent: 2
     - type: WarpPoint
-      location: science
+      location: Научный отдел  # Reserve edit: Ghost warp menu
   - uid: 11800
     components:
     - type: Transform
       pos: 8.5,25.5
       parent: 2
     - type: WarpPoint
-      location: captain's quarters
+      location: Каюта капитана  # Reserve edit: Ghost warp menu
   - uid: 11801
     components:
     - type: Transform
       pos: 3.5,30.5
       parent: 2
     - type: WarpPoint
-      location: bridge
+      location: Мостик  # Reserve edit: Ghost warp menu
   - uid: 11802
     components:
     - type: Transform
       pos: -1.5,17.5
       parent: 2
     - type: WarpPoint
-      location: vault
+      location: Хранилище  # Reserve edit: Ghost warp menu
   - uid: 11803
     components:
     - type: Transform
       pos: 8.5,9.5
       parent: 2
     - type: WarpPoint
-      location: eva room
+      location: Хранилище EVA  # Reserve edit: Ghost warp menu
   - uid: 11804
     components:
     - type: Transform
       pos: 58.5,2.5
       parent: 2
     - type: WarpPoint
-      location: particle accelerator
+      location: Ускоритель частиц  # Reserve edit: Ghost warp menu
   - uid: 11805
     components:
     - type: Transform
       pos: 34.5,14.5
       parent: 2
     - type: WarpPoint
-      location: atmospherics
+      location: Атмосферный отсек  # Reserve edit: Ghost warp menu
   - uid: 11807
     components:
     - type: Transform
       pos: 50.5,-5.5
       parent: 2
     - type: WarpPoint
-      location: telecomms
+      location: Телекоммуникации  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 11808

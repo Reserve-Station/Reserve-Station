@@ -54,6 +54,7 @@
     proto: slime
   - type: Jiggle # Goobstation
   - type: SlimeRegrowth # Goobstation
+    parts: [ Arm, Hand, Leg, Foot, Head ] # Reserve edit: Slimeperson head regrowth
     damage:
       types:
         Blunt: 35

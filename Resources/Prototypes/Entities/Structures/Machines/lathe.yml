@@ -446,10 +446,18 @@
   - type: Lathe
     idleState: icon
     runningState: building
+    # Reserve edit start: Scav experiment - most cubes are researched
+    # staticPacks:
+    # - FriendlyCubesStatic
+    # # Goobstation Packs
+    # - HumanoidCubesStatic
     staticPacks:
-    - FriendlyCubesStatic
-    # Goobstation Packs
+    - BasicCubesStatic
+    dynamicPacks:
+    - LivestockCubes
     - HumanoidCubesStatic
+    - ExperimentCubes
+    # Reserve edit end: Scav experiment
   - type: EmagLatheRecipes
     emagStaticPacks:
     - HostileCubesStatic

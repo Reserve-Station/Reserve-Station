@@ -89,6 +89,12 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
     }
     // Reserve edit end: guide-book #320
 
+    // Reserve edit: Guidebook lazy loading
+    public void ActivateCrossReferences(Control root)
+    {
+        _crossReferences.ActivateReferences(root);
+    }
+
     private void OnSelectionChanged(TreeItem? item)
     {
         if (item != null && item.Metadata is GuideEntry entry)
@@ -117,12 +123,28 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
         Placeholder.Visible = true;
         EntryContainer.Visible = false;
         SearchContainer.Visible = false;
-        EntryContainer.RemoveAllChildren();
+        ClearPage(); // Reserve edit: UI performance
         // Reserve edit start: guide-book #320
         _crossReferences.Clear();
         _currentGuideEntry = null;
         // Reserve edit end: guide-book #320
     }
+
+    // Reserve edit start: UI performance
+    /// <summary>
+    /// Removing controls doesn't dispose them, so entities spawned by the page have to be deleted explicitly.
+    /// Not done on tree exit, because the page is kept while the window is closed.
+    /// </summary>
+    private void ClearPage()
+    {
+        foreach (var embed in EntryContainer.GetControlOfType<GuideEntityEmbed>())
+        {
+            embed.DeleteEntity();
+        }
+
+        EntryContainer.RemoveAllChildren();
+    }
+    // Reserve edit end: UI performance
 
     // Reserve edit start: guide-book #320, #323
     public void SaveCurrentPageState()
@@ -146,7 +168,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
             : GuidebookPageStateStorage.States.GetValueOrDefault(entry.Id, GuidebookPageStateStorage.Empty);
         Placeholder.Visible = false;
         EntryContainer.Visible = true;
-        EntryContainer.RemoveAllChildren();
+        ClearPage(); // Reserve edit: UI performance
         // using var file = _resourceManager.ContentFileReadText(entry.Text); // Reserve localized guidebook begin
         // Get localized path
         var textPath = entry.GetLocalizedTextPath(_localization.GetCurrentCultureName());

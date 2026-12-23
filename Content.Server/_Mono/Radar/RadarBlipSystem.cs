@@ -22,6 +22,13 @@ public sealed partial class RadarBlipSystem : EntitySystem
         if (!TryComp<RadarConsoleComponent>(radarUid, out var radar))
             return;
 
+        // Reserve edit start: Network input validation
+        if (args.SenderSession.AttachedEntity is not { } actor
+            || !TryComp<UserInterfaceUserComponent>(actor, out var uiUser)
+            || !uiUser.OpenInterfaces.ContainsKey(radarUid.Value))
+            return;
+        // Reserve edit end
+
         var blips = AssembleBlipsReport((EntityUid)radarUid, radar);
         var hitscans = AssembleHitscanReport((EntityUid)radarUid, radar);
 

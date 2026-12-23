@@ -3,6 +3,9 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Client.Examine;
+using Content.Goobstation.Shared._Reserve.Items; // Reserve edit: Blood Cult
+using Content.Shared.Hands.EntitySystems; // Reserve edit: Blood Cult
+using Content.Shared.Whitelist; // Reserve edit: Blood Cult
 using Content.Client.Gameplay;
 using Content.Client.Popups;
 using Content.Shared.CCVar;
@@ -36,6 +39,20 @@ namespace Content.Client.Verbs
         [Dependency] private readonly SharedContainerSystem _containers = default!;
         [Dependency] private readonly IConfigurationManager _cfg = default!;
         [Dependency] private readonly EntityLookupSystem _lookup = default!;
+
+        // Reserve edit start: Blood Cult
+        [Dependency] private readonly SharedHandsSystem _cultHands = default!;
+        [Dependency] private readonly EntityWhitelistSystem _cultWhitelist = default!;
+
+        public bool CultBlocksContextMenu(EntityUid user, NetEntity target) => TryGetEntity(target, out var local) && local is { } uid && CultBlocksContextMenu(user, uid);
+
+        public bool CultBlocksContextMenu(EntityUid user, EntityUid target)
+        {
+            return _cultHands.TryGetActiveItem(user, out var item)
+                && TryComp<BlockContextMenuComponent>(item, out var block)
+                && _cultWhitelist.CheckBoth(target, block.Blacklist, block.Whitelist);
+        }
+        // Reserve edit end: Blood Cult
 
         private float _lookupSize;
 
@@ -146,6 +163,10 @@ namespace Content.Client.Verbs
                         entities.RemoveSwap(i);
                 }
             }
+
+            // Reserve edit start: Blood Cult
+            entities.RemoveAll(target => CultBlocksContextMenu(player, target));
+            // Reserve edit end: Blood Cult
 
             if ((visibility & MenuVisibility.Invisible) != 0)
                 return entities.Count != 0;

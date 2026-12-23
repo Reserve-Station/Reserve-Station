@@ -178709,21 +178709,21 @@ entities:
       parent: 2
       pos: -49.5,18.5
     - type: WarpPoint
-      location: port bow
+      location: Носовая часть (левый борт)  # Reserve edit: Ghost warp menu
   - uid: 27213
     components:
     - type: Transform
       parent: 2
       pos: 67.5,11.5
     - type: WarpPoint
-      location: starboard bow
+      location: Носовая часть (правый борт)  # Reserve edit: Ghost warp menu
   - uid: 27214
     components:
     - type: Transform
       parent: 2
       pos: 76.5,-62.5
     - type: WarpPoint
-      location: starboard quarter
+      location: Кормовая часть (правый борт)  # Reserve edit: Ghost warp menu
 - proto: WaterCooler
   entities:
   - uid: 27215

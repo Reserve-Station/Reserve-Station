@@ -142,6 +142,7 @@ chat-speech-verb-wawa-3 = обьявляет
 chat-speech-verb-wawa-4 = размышляет
 
 chat-manager-send-ooc-patron-wrap-message-no-icon = OOC: [bold][color={ $patronColor }]{ $playerName }[/color]:[/bold] { $message }
+chat-manager-send-ooc-personal-wrap-message = OOC: [icon src="{ $tierIcon }"/] [bold]{ $playerName }:[/bold] { $message }
 
 chat-speech-verb-name-goat = Коза
 chat-speech-verb-goat-1 = блеет

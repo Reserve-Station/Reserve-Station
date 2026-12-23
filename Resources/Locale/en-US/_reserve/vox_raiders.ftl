@@ -13,6 +13,7 @@ roles-antag-vox-raiders-operative-objective = Steal all of the target items.
 vox-raiders-success = The vox raiders [color=green]succeeded[/color] at their objectives.
 vox-raiders-fail = The vox raiders [color=red]failed[/color] their objectives.
 vox-raiders-objectives = Objectives:
+vox-raiders-map-name = Vox hideout
 ent-VoxRaiders = Vox Raiders
     .desc = { ent-BaseGameRule.desc }
 

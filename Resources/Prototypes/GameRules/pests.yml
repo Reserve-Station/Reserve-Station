@@ -49,6 +49,8 @@
         weight: 0.02
       - id: SpawnMobScurret  # Reserve edit: Super Scurret - let scurrets spawn from infestation
         weight: 0.01
+      - id: SpawnMobScavExperiment  # Reserve edit: Scav experiment
+        weight: 0.01
       - id: SpawnMobBatAny  # Reserve edit: Halloween on Reserve
         weight: 0.01
       - id: SpawnMobBatAnyAngry  # Reserve edit: Halloween on Reserve
@@ -100,6 +102,8 @@
       - id: MobLootbug # Goobstation
         weight: 0.08
       - id: SpawnMobScurret  # Reserve edit: Super Scurret - let scurrets spawn from infestation
+        weight: 0.01
+      - id: SpawnMobScavExperiment  # Reserve edit: Scav experiment
         weight: 0.01
       # Reserve edit start: Halloween on Reserve
       - id: SpawnMobBatAny

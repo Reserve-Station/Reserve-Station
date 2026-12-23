@@ -128,6 +128,7 @@
   parent: MarkerBase
   components:
   - type: SpawnPoint
+    spawn_type: Job
   - type: Sprite
     sprite: Markers/jobs.rsi
     layers:

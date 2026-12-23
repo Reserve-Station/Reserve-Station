@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # region Behonkers
@@ -59,63 +61,6 @@
     - MobBehonkerIce
 
 # endregion Behonkers
-
-# region Nukie animals
-
-- type: entity
-  parent: MarkerBase
-  id: SpawnMobNukieMouse
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - state: icon
-      sprite: _Trauma/Mobs/Animals/Syndicate/nukiemouse.rsi
-  - type: ConditionalSpawner
-    prototypes:
-    - MobNukieMouse
-
-- type: entity
-  parent: MarkerBase
-  id: SpawnMobNukieSpider
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - state: icon
-      sprite: _Trauma/Mobs/Animals/Syndicate/nukiespider.rsi
-  - type: ConditionalSpawner
-    prototypes:
-    - MobNukieSpider
-
-- type: entity
-  parent: MarkerBase
-  id: SpawnMobNukieCarp
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - state: icon
-      sprite: _Trauma/Mobs/Animals/Syndicate/nukiecarp.rsi
-  - type: ConditionalSpawner
-    prototypes:
-    - MobNukieCarp
-
-- type: entity
-  parent: MarkerBase
-  id: SpawnMobNukieBehonker
-  components:
-  - type: Sprite
-    layers:
-    - state: green
-    - state: alive
-      sprite: _Trauma/Mobs/Monsters/Demons/syndie_behonker.rsi
-      scale: 0.5, 0.5
-  - type: ConditionalSpawner
-    prototypes:
-    - MobNukieBehonker
-
-# endregion Nukie animals
 
 # region Drawn monsters
 
