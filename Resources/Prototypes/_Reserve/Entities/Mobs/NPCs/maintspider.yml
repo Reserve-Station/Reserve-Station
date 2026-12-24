@@ -142,3 +142,4 @@
     components:
     - type: TimedDespawn
     - type: SpawnOnDespawn
+      prototype: MobMaintSpider

@@ -44,6 +44,36 @@
             "console": "internalConsole",
             "stopAtEntry": false
         },
+        {
+            "name": "Client - DebugOpt",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build - DebugOpt",
+            "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
+            "args": [],
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        // No preload client configurations: faster startup, but textures load lazily (hitches, more draw batches)
+        {
+            "name": "Client - (No preload)",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
+            "args": ["--cvar", "res.rsipreloadingenabled=false", "--cvar", "res.texturepreloadingenabled=false", "--cvar", "res.spritepreloadingenabled=false"],
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": "Client - DebugOpt - (No preload)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build - DebugOpt",
+            "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
+            "args": ["--cvar", "res.rsipreloadingenabled=false", "--cvar", "res.texturepreloadingenabled=false", "--cvar", "res.spritepreloadingenabled=false"],
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
         // Compatibility renderer client configurations
         {
             "name": "Client - (Compatibility renderer)",
@@ -119,6 +149,16 @@
             },
         },
         {
+            "name": "Server - DebugOpt",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build - DebugOpt",
+            "program": "${workspaceFolder}/bin/Content.Server/Content.Server.dll",
+            "args": [""],
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        },
+        {
             "name": "Server - Tools",
             "type": "coreclr",
             "request": "launch",
@@ -154,6 +194,30 @@
                 "Client"
             ],
             "preLaunchTask": "build"
+        },
+        {
+            "name": "Server/Client - DebugOpt",
+            "configurations": [
+                "Server - DebugOpt",
+                "Client - DebugOpt"
+            ],
+            "preLaunchTask": "build - DebugOpt"
+        },
+        {
+            "name": "Server/Client - (No preload)",
+            "configurations": [
+                "Server",
+                "Client - (No preload)"
+            ],
+            "preLaunchTask": "build"
+        },
+        {
+            "name": "Server/Client - DebugOpt - (No preload)",
+            "configurations": [
+                "Server - DebugOpt",
+                "Client - DebugOpt - (No preload)"
+            ],
+            "preLaunchTask": "build - DebugOpt"
         },
         {
             "name": "Server/Client - Tools",

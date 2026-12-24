@@ -6,7 +6,7 @@ using ActivatableUIComponent = Content.Shared.UserInterface.ActivatableUICompone
 
 namespace Content.Server.Instruments;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause] // Reserve edit: Instrument toggle spam fix
 public sealed partial class InstrumentComponent : SharedInstrumentComponent
 {
     [Dependency] private readonly IEntityManager _entMan = default!;
@@ -16,6 +16,18 @@ public sealed partial class InstrumentComponent : SharedInstrumentComponent
     [ViewVariables] public int LaggedBatches = 0;
     [ViewVariables] public int MidiEventCount = 0;
     [ViewVariables] public uint LastSequencerTick = 0;
+
+    // Reserve edit start: Instrument toggle spam fix
+    /// <summary>
+    /// Starting to play makes every nearby client load a new synth, so starts are rate-limited.
+    /// </summary>
+    [ViewVariables, AutoPausedField] public TimeSpan NextStart = TimeSpan.Zero;
+
+    /// <summary>
+    /// Who received the last batch of notes, so held notes can be silenced for those who left.
+    /// </summary>
+    public Filter? Listeners;
+    // Reserve edit end
 
     // TODO Instruments: Make this ECS
     public EntityUid? InstrumentPlayer =>
