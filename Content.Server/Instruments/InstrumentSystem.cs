@@ -18,6 +18,7 @@ using Robust.Shared.Audio.Midi;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
 using Robust.Shared.Console;
+using Robust.Shared.Enums; // Reserve edit: Instrument toggle spam fix
 using Robust.Shared.GameStates;
 using Robust.Shared.Player; // Reserve edit: Instrument toggle spam fix
 using Robust.Shared.Timing;
@@ -142,8 +143,34 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
     // Reserve edit start: Instrument toggle spam fix
     private Filter InstrumentFilter(EntityUid uid, ICommonSession? except = null)
     {
-        var filter = TerminatingOrDeleted(uid) ? Filter.Broadcast() : Filter.Pvs(uid, entityManager: EntityManager);
+        // PVS filters ignore remote eyes, like the station AI's, so those players are always included.
+        var filter = TerminatingOrDeleted(uid)
+            ? Filter.Broadcast()
+            : Filter.Pvs(uid, entityManager: EntityManager)
+                .AddWhereAttachedEntity(e => TryComp(e, out EyeComponent? eye) && eye.Target != null);
         return except == null ? filter : filter.RemovePlayer(except);
+    }
+
+    /// <summary>
+    /// Silences held notes for players who went out of range, since they won't receive the note-offs.
+    /// </summary>
+    private void UpdateListeners(EntityUid uid, InstrumentComponent instrument, Filter current)
+    {
+        var left = instrument.Listeners?
+            .RemovePlayers(current.Recipients)
+            .RemoveWhere(session => session.Status != SessionStatus.InGame);
+        instrument.Listeners = current;
+
+        if (left is not { Count: > 0 })
+            return;
+
+        var events = new RobustMidiEvent[RobustMidiEvent.MaxChannels];
+        for (var i = 0; i < events.Length; i++)
+        {
+            events[i] = RobustMidiEvent.AllNotesOff((byte) i, instrument.LastSequencerTick);
+        }
+
+        RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), events), left, recordReplay: false);
     }
     // Reserve edit end
 
@@ -367,10 +394,16 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             // Reset puppet instruments too.
             RaiseNetworkEvent(new InstrumentMidiEventEvent(netUid, new[] { RobustMidiEvent.SystemReset(0) }), filter);
 
-            RaiseNetworkEvent(new InstrumentStopMidiEvent(netUid), filter);
+            // Players out of range may still have a synth, so the stop goes to everyone.
+            var stopFilter = Filter.Broadcast();
+            if (except != null)
+                stopFilter.RemovePlayer(except);
+
+            RaiseNetworkEvent(new InstrumentStopMidiEvent(netUid), stopFilter);
             // Reserve edit end
         }
 
+        instrument.Listeners = null; // Reserve edit: Instrument toggle spam fix
         instrument.Playing = false;
         instrument.Master = null;
         instrument.FilteredChannels.SetAll(false);
@@ -447,7 +480,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg, InstrumentFilter(uid)); // Reserve edit: Instrument toggle spam fix
+            // Reserve edit start: Instrument toggle spam fix
+            var filter = InstrumentFilter(uid);
+            UpdateListeners(uid, instrument, filter);
+            RaiseNetworkEvent(msg, filter);
+            // Reserve edit end
         }
     }
 

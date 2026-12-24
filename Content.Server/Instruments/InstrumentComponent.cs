@@ -22,6 +22,11 @@ public sealed partial class InstrumentComponent : SharedInstrumentComponent
     /// Starting to play makes every nearby client load a new synth, so starts are rate-limited.
     /// </summary>
     [ViewVariables, AutoPausedField] public TimeSpan NextStart = TimeSpan.Zero;
+
+    /// <summary>
+    /// Who received the last batch of notes, so held notes can be silenced for those who left.
+    /// </summary>
+    public Filter? Listeners;
     // Reserve edit end
 
     // TODO Instruments: Make this ECS
