@@ -38,7 +38,7 @@
       - !type:NestedEffect
         proto: XenobioExtractReaction
       - !type:SpawnEntity
-        entity: MonkeyCube
+        entity: Nutrislime # Reserve edit: Trauma Xenobio
         number: 3
   - type: Tag
     tags:

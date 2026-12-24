@@ -15,16 +15,15 @@
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractEvil
+        proto: XenobioExtractEvilBase # Reserve edit: Trauma Xenobio
       - !type:Jitter
         time: 5
         frequency: 20
-      - !type:DoSmokeEffect
-        duration: 10
-        spreadAmount: 75
-        smokePrototype: AluminiumMetalFoam
-      - !type:PlaySoundEffect
-        sound: /Audio/Effects/extinguish.ogg
+      # Reserve edit start: Trauma Xenobio
+      - !type:ModifyStatusEffect
+        time: 5
+        effectProto: XenobioMetalFoamStatusEffect
+      # Reserve edit end: Trauma Xenobio
     - reagents: [ Plasma ]
       methods: [ Touch, Injection ]
       effects:

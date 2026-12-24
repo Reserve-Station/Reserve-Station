@@ -103,19 +103,28 @@ public sealed partial class MobGrowthSystem : EntitySystem
 
         _appearance.SetData(ent, GrowthStateVisuals.Sprite, sprite, appearance);
 
-        if (_net.IsServer)
-        {
-            // Reserve edit start: localization-fix
-            var stageName = string.IsNullOrEmpty(stageData.DisplayName)
-                ? string.Empty
-                : Loc.GetString(stageData.DisplayName);
-
-            _metaData.SetEntityName(ent, string.IsNullOrEmpty(stageName)
-                ? ent.Comp.BaseEntityName
-                : $"{stageName} {ent.Comp.BaseEntityName}");
-            // Reserve edit end: localization-fix
-        }
+        UpdateName(ent, stageData); // Reserve edit: Trauma Xenobio
     }
+
+    // Reserve edit start: Trauma Xenobio
+    public void SetBaseName(Entity<MobGrowthComponent> ent, string name)
+    {
+        ent.Comp.BaseEntityName = name;
+        UpdateName(ent, ent.Comp.Stages[ent.Comp.CurrentStage]);
+    }
+
+    private void UpdateName(Entity<MobGrowthComponent> ent, GrowthStageData stage)
+    {
+        if (!_net.IsServer)
+            return;
+
+        var name = ent.Comp.BaseEntityName;
+        if (!string.IsNullOrEmpty(stage.DisplayName))
+            name = Loc.GetString("mob-growth-name", ("stage", Loc.GetString(stage.DisplayName)), ("name", name));
+
+        _metaData.SetEntityName(ent, name);
+    }
+    // Reserve edit end: Trauma Xenobio
 
     #endregion
 }

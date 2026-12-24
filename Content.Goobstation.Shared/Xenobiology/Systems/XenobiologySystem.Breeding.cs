@@ -11,6 +11,8 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Random.Helpers;
+using Robust.Shared.Containers; // Reserve edit: Trauma Xenobio
+using Robust.Shared.Map; // Reserve edit: Trauma Xenobio
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using System.Security.Cryptography;
@@ -25,6 +27,8 @@ public partial class XenobiologySystem
     [Dependency] private SlimeLatchSystem _latch = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
+    [Dependency] private MobGrowthSystem _growth = default!; // Reserve edit: Trauma Xenobio
+
     private List<EntityUid> _slimes = new();
     private EntityQuery<BloodstreamComponent> _bloodQuery;
     private List<Entity<SlimeComponent, MobGrowthComponent, HungerComponent>> _splitting = new();
@@ -32,6 +36,7 @@ public partial class XenobiologySystem
     private void SubscribeBreeding()
     {
         SubscribeLocalEvent<PendingSlimeSpawnComponent, MapInitEvent>(OnPendingSlimeMapInit);
+        SubscribeLocalEvent<PendingSlimeSpawnComponent, EntGotInsertedIntoContainerMessage>(OnPendingSlimeInserted); // Reserve edit: Trauma Xenobio
         SubscribeLocalEvent<SlimeComponent, MapInitEvent>(OnSlimeMapInit);
 
         _bloodQuery = GetEntityQuery<BloodstreamComponent>();
@@ -39,8 +44,37 @@ public partial class XenobiologySystem
 
     private void OnPendingSlimeMapInit(Entity<PendingSlimeSpawnComponent> ent, ref MapInitEvent args)
     {
+        // Reserve edit start: Trauma Xenobio
+        // Spawn menu previews have no map. TrySpawnInContainer also starts in nullspace.
+        if (_net.IsServer && Transform(ent).MapID != MapId.Nullspace)
+            SpawnPendingSlime(ent);
+    }
+
+    private void OnPendingSlimeInserted(Entity<PendingSlimeSpawnComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        if (!_net.IsServer || Transform(ent).MapID == MapId.Nullspace)
+            return;
+
+        // EntityTableContainerFill inserts an already initialized marker.
+        if (ent.Comp.SpawnedSlime is { } slime)
+        {
+            if (!TerminatingOrDeleted(slime))
+                _containerSystem.Insert(slime, args.Container);
+            return;
+        }
+
+        if (LifeStage(ent) == EntityLifeStage.MapInitialized)
+            SpawnPendingSlime(ent);
+    }
+
+    private void SpawnPendingSlime(Entity<PendingSlimeSpawnComponent> ent)
+    {
+        QueueDel(ent);
         if (SpawnSlime(ent, ent.Comp.BasePrototype, ent.Comp.Breed) is not { } slime)
             return;
+
+        ent.Comp.SpawnedSlime = slime.Owner;
+        // Reserve edit end: Trauma Xenobio
 
         var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
 
@@ -65,7 +99,6 @@ public partial class XenobiologySystem
     private void UpdateMitosis()
     {
         _splitting.Clear();
-        _slimes.Clear();
         var query = EntityQueryEnumerator<SlimeComponent, MobGrowthComponent, HungerComponent>();
         while (query.MoveNext(out var uid, out var slime, out var growthComp, out var hungerComp))
         {
@@ -103,6 +136,7 @@ public partial class XenobiologySystem
         if (_net.IsServer) // no local entity for PlayPredicted and i dont trust this israelgpt slop anyway
             _audio.PlayPvs(ent.Comp.MitosisSound, ent);
 
+        _slimes.Clear(); // Reserve edit: Trauma Xenobio - each parent has its own litter
         for (var i = 0; i < offspringCount; i++)
         {
             var selectedBreed = ent.Comp.Breed;
@@ -118,53 +152,62 @@ public partial class XenobiologySystem
                 sl.Comp.MaxOffspring = ent.Comp.MaxOffspring;
                 sl.Comp.ExtractsProduced = ent.Comp.ExtractsProduced;
                 sl.Comp.Whitelist = ent.Comp.Whitelist;
+                _slimes.Add(sl.Owner); // Reserve edit: Trauma Xenobio
                 Dirty(sl);
             }
         }
 
-
-        // transfer chem bloodstream and stomach chemicals to children evenly
-        var slimeScale = 1 / (float) _slimes.Count;
-        var parentStomachList = _body.GetBodyOrganEntityComps<StomachComponent>(ent.Owner);
-        var parentStomachSolutionTransfer = new Solution();
-        foreach (var stomach in parentStomachList)
-        {
-            if (_solutionContainer.ResolveSolution(stomach.Owner, StomachSystem.DefaultSolutionName, ref stomach.Comp1.Solution, out var sol))
-            {
-                parentStomachSolutionTransfer.AddSolution(sol, _proto);
-                sol.RemoveAllSolution();
-            }
-        }
-        parentStomachSolutionTransfer.ScaleSolution(slimeScale);
-
-        var parentChemSolutionTransfer = new Solution();
-        if (_bloodQuery.TryComp(ent, out var parentBloodstream)
-            && _solutionContainer.ResolveSolution(ent.Owner, parentBloodstream.BloodSolutionName, ref parentBloodstream.BloodSolution, out var parentChem))
-        {
-            parentChemSolutionTransfer.AddSolution(parentChem, _proto);
-            parentChem.RemoveAllSolution();
-        }
-        parentChemSolutionTransfer.ScaleSolution(slimeScale);
-
-        foreach (var s in _slimes)
-        {
-            if (_bloodQuery.TryComp(s, out var childBloodstream)
-                && _solutionContainer.ResolveSolution(s, childBloodstream.BloodSolutionName, ref childBloodstream.BloodSolution, out var childChem))
-                childChem.AddSolution(parentChemSolutionTransfer, _proto);
-
-            var childStomachList = _body.GetBodyOrganEntityComps<StomachComponent>(s);
-            foreach (var stomach in childStomachList)
-            {
-                _stomach.TryTransferSolution(stomach.Owner, parentStomachSolutionTransfer, stomach);
-            }
-        }
+        // Reserve edit start: Trauma Xenobio
+        if (_net.IsServer && _slimes.Count > 0)
+            TransferReagents(ent, _slimes);
 
         _containerSystem.EmptyContainer(ent.Comp.Stomach);
         _latch.Unlatch(ent);
         PredictedQueueDel(ent);
+        // Reserve edit end: Trauma Xenobio
     }
 
-    // <summary>
+    // Reserve edit start: Trauma Xenobio
+    private void TransferReagents(EntityUid parent, List<EntityUid> offspring)
+    {
+        var food = new Solution();
+        foreach (var stomach in _body.GetBodyOrganEntityComps<StomachComponent>(parent))
+        {
+            if (_solutionContainer.ResolveSolution(stomach.Owner, StomachSystem.DefaultSolutionName, ref stomach.Comp1.Solution, out var contents))
+                food.AddSolution(contents, _proto);
+        }
+
+        var chemicals = new Solution();
+        if (_bloodQuery.TryComp(parent, out var blood)
+            && _solutionContainer.ResolveSolution(parent, blood.BloodSolutionName, ref blood.BloodSolution, out var solution))
+        {
+            // Each child already has its own blood. Only share the dissolved reagents.
+            chemicals = solution.Clone();
+            foreach (var reagent in blood.BloodReferenceSolution)
+                chemicals.RemoveReagent(reagent.Reagent, chemicals.Volume, ignoreReagentData: true);
+        }
+
+        for (var i = 0; i < offspring.Count; i++)
+        {
+            var child = offspring[i];
+            var remaining = offspring.Count - i;
+            if (chemicals.Volume > 0 && _bloodQuery.TryComp(child, out var childBlood)
+                && _solutionContainer.ResolveSolution(child, childBlood.BloodSolutionName, ref childBlood.BloodSolution))
+                _solutionContainer.AddSolution(childBlood.BloodSolution.Value, chemicals.SplitSolution(chemicals.Volume / remaining));
+
+            if (food.Volume <= 0)
+                continue;
+
+            foreach (var stomach in _body.GetBodyOrganEntityComps<StomachComponent>(child))
+            {
+                _stomach.TryTransferSolution(stomach.Owner, food.SplitSolution(food.Volume / remaining), stomach);
+                break;
+            }
+        }
+    }
+    // Reserve edit end: Trauma Xenobio
+
+    /// <summary>
     ///     Spawns a slime with a given mutation
     /// </summary>
     /// <param name="parent">The original entity.</param>
@@ -185,7 +228,13 @@ public partial class XenobiologySystem
             _appearance.SetData(newEntityUid, XenoSlimeVisuals.Shader, newSlime.Shader);
 
         _appearance.SetData(newEntityUid, XenoSlimeVisuals.Color, newSlime.SlimeColor);
-        _meta.SetEntityName(newEntityUid, Loc.GetString(newBreed.BreedName)); // Reserve edit: localization-fix
+        // Reserve edit start: Trauma Xenobio
+        var breedName = Loc.GetString(newBreed.BreedName);
+        if (TryComp<MobGrowthComponent>(newEntityUid, out var growth))
+            _growth.SetBaseName((newEntityUid, growth), breedName);
+        else if (_net.IsServer)
+            _meta.SetEntityName(newEntityUid, breedName);
+        // Reserve edit end: Trauma Xenobio
 
         return (newEntityUid, newSlime);
     }

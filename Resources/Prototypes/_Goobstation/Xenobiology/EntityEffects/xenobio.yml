@@ -9,13 +9,23 @@
     sound: /Audio/Effects/Chemistry/bubbles.ogg
 
 - type: entityEffect
-  id: XenobioExtractEvil
+  id: XenobioExtractEvilBase # Reserve edit: Trauma Xenobio
   effects:
   - !type:NestedEffect
     proto: XenobioExtractBase
   - !type:PopupMessage
     type: Pvs
     messages: [ "xeno-extract-reaction-evil" ]
+
+# Reserve edit start: Trauma Xenobio
+- type: entityEffect
+  id: XenobioExtractEvil
+  effects:
+  - !type:NestedEffect
+    proto: XenobioExtractEvilBase
+  - !type:Delete
+    queued: true
+# Reserve edit end: Trauma Xenobio
 
 - type: entityEffect
   id: XenobioExtractFail
@@ -25,6 +35,10 @@
   - !type:PopupMessage
     type: Pvs
     messages: [ "xeno-extract-reaction-fail" ]
+  # Reserve edit start: Trauma Xenobio
+  - !type:Delete
+    queued: true
+  # Reserve edit end: Trauma Xenobio
 
 - type: entityEffect
   id: XenobioExtractReaction
@@ -34,6 +48,10 @@
   - !type:PopupMessage
     type: Pvs
     messages: [ "xeno-extract-reaction" ]
+  # Reserve edit start: Trauma Xenobio
+  - !type:Delete
+    queued: true
+  # Reserve edit end: Trauma Xenobio
 
 - type: entityEffect
   id: XenobioExtractReagent

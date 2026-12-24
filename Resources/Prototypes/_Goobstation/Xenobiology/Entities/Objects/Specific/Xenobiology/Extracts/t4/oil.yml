@@ -26,15 +26,15 @@
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractEvil
+        proto: XenobioExtractEvilBase # Reserve edit: Trauma Xenobio
       - !type:Jitter
         time: 5
         frequency: 20
-      - !type:Explosion
-        explosionType: FireBomb # bomboclat
-        maxIntensity: 1050
-        intensitySlope: 4
-        intensityPerUnit: 70
+      # Reserve edit start: Trauma Xenobio
+      - !type:ModifyStatusEffect
+        time: 5
+        effectProto: XenobioExplodeStatusEffect
+      # Reserve edit end: Trauma Xenobio
     - reagents: [ Blood ]
       methods: [ Touch, Injection ]
       effects:

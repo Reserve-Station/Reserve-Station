@@ -2,7 +2,7 @@ xenobio-reagent-slime-toxin-name = Slime toxin
 xenobio-reagent-slime-toxin-desc = The toxin that slime introduces into victim’s blood during the hunt, maintains the victim in a critical state even with zero blood volume. It also has hallucinogenic and sedative effects.
 
 xenobio-reagent-jelly-purple-name = Slime steroid
-xenobio-reagent-jelly-purple-desc = This is a potent chemical mix that will cause a slime to produce one more extract when processed, for a maximum of four extra. The steroid only works on live slimes.
+xenobio-reagent-jelly-purple-desc = Increases extract yield by one, up to eight extracts per slime. Only works on living slimes.
 
 xenobio-reagent-jelly-blue-name = Slime stabilizer
 xenobio-reagent-jelly-blue-desc = Reduces a slime's mutation chance by 25 percent, and carries through across generations.
@@ -11,7 +11,7 @@ xenobio-reagent-jelly-darkblue-name = Slime chilling jelly
 xenobio-reagent-jelly-darkblue-desc = This jelly makes any consumer fireproof for a decent amount of time. Be a firebug without looking like one! Miners can make good use of this, as it will make them ash storm-proof.
 
 xenobio-reagent-jelly-cerulean-name = Slime Boost
-xenobio-reagent-jelly-cerulean-desc = When ingested by a slime it will produce more offspring on mitosis. Do not confuse with "Broly Boost".
+xenobio-reagent-jelly-cerulean-desc = Increases the number of offspring a slime can produce during mitosis, up to six. Do not confuse with "Broly Boost".
 
 xenobio-reagent-jelly-red-name = Slime destabilizer
 xenobio-reagent-jelly-red-desc = The opposite of a slime stabilizer. Increases a slime's mutation chance by 25 percent, and carries through across generations.

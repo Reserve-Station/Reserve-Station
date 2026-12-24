@@ -13,8 +13,12 @@ public sealed partial class ModifySlimeComponentSystem : EntityEffectSystem<Slim
         var slime = entity.Comp;
         var effect = args.Effect;
 
-        slime.ExtractsProduced += effect.ExtractBonus ?? 0;
-        slime.MaxOffspring += effect.OffspringBonus ?? 0;
+        // Reserve edit start: Trauma Xenobio
+        if (effect.ExtractBonus is { } extracts)
+            slime.ExtractsProduced = Math.Min(slime.ExtractsProduced + extracts, effect.ExtractLimit);
+        if (effect.OffspringBonus is { } offspring)
+            slime.MaxOffspring = Math.Min(slime.MaxOffspring + offspring, effect.OffspringLimit);
+        // Reserve edit end: Trauma Xenobio
 
         if (effect.ChanceModifier is { } chanceMod)
             slime.MutationChance = Math.Clamp(slime.MutationChance + chanceMod, 0f, 1f);
@@ -36,6 +40,14 @@ public sealed partial class ModifySlimeComponent : EntityEffectBase<ModifySlimeC
     /// </summary>
     [DataField]
     public int? OffspringBonus;
+
+    // Reserve edit start: Trauma Xenobio
+    [DataField]
+    public int ExtractLimit = 8;
+
+    [DataField]
+    public int OffspringLimit = 6;
+    // Reserve edit end: Trauma Xenobio
 
     /// <summary>
     /// How much will we increase/decrease the mutation chance?

@@ -14,7 +14,7 @@
       methods: [ Touch, Injection ]
       effects:
       - !type:NestedEffect
-        proto: XenobioExtractReagent
+        proto: XenobioExtractReaction # Reserve edit: Trauma Xenobio
       - !type:DoSmokeEffect
         duration: 15
         spreadAmount: 50

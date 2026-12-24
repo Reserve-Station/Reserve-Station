@@ -1,10 +1,10 @@
 slime-action-latch-success = {$slime} хватается за {$target}!
 
-slime-latch-attempt = {$slime} пытается захватиться за {$ent}!
+slime-latch-attempt = {$slime} пытается зацепиться за {$ent}!
 
-slime-latch-fail-target-dead = Вы не хотите сьесть {$ent}, оно мертво!
+slime-latch-fail-target-dead = Нельзя прицепиться к мёртвой цели ({$ent}).
 
-slime-latch-fail-max-entities = Вы не можете сьесть {$ent}, вы уже полны!
+slime-latch-fail-max-entities = В желудке нет места для новой цели ({$ent}).
 
 slime-eat-corpse-success = {THE($eater)} пытается оторвать что-то от {THE($target)}!
 
@@ -20,7 +20,7 @@ slime-interaction-tame = Кажется, теперь вы ему нравите
 
 slime-interaction-tame-fail = Похоже, вы его не интересуете.
 
-mob-growth-display-baby = малыш
+mob-growth-display-baby = маленький
 mob-growth-display-adult = взрослый
 
 slime-latch-fail-already-latched = Вы не можете прицепиться к {$ent}, к нему уже прицепился кто-то другой!
