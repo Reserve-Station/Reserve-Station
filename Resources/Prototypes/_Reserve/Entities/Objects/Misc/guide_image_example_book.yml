@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Made by echonyte/echotry on GitHub for Reserve Station.
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: BookGuideImageExample
+  parent: BaseGuidebook
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_base
+      color: "#2b6cb0"
+    - state: decor_wingette
+      color: "#1a365d"
+    - state: icon_text
+      color: gold
+  - type: GuideHelp
+    guides:
+    - GuideImageExample

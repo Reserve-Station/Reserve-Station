@@ -1,0 +1,12 @@
+<!--
+SPDX-FileCopyrightText: Made by echonyte/echotry on GitHub for Reserve Station.
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalAlignment="Center"
+              Margin="4 8">
+    <TextureRect Name="ImageView" Access="Public" HorizontalAlignment="Center"/>
+    <Label Name="Caption" Access="Public" HorizontalAlignment="Center" Visible="False"/>
+</BoxContainer>

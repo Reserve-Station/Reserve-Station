@@ -452,6 +452,15 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IG
         {
             var item = Tree.Items.FirstOrDefault(x => x.Metadata is GuideEntry entry && entry.Id == selected);
             Tree.SetSelectedIndex(item?.Index);
+
+            // Reserve edit start: Guidebook - hidden entries
+            if (item == null && _entries.TryGetValue(selected.Value, out var hiddenEntry))
+            {
+                _currentGuideEntry = hiddenEntry;
+                ShowGuide(hiddenEntry);
+                ReturnContainer.Visible = hiddenEntry.RuleEntry;
+            }
+            // Reserve edit end: Guidebook - hidden entries
         }
     }
 
