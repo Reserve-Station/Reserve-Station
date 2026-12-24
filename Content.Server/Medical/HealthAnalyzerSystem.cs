@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Medical.Components;
+using Content.Goobstation.Shared._Reserve.CorticalBorer.Components; // Reserve edit: Cortical borer
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
@@ -251,6 +252,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     {
         if (!TryGetEntity(args.Owner, out var owner))
             return;
+        if (TryComp<CorticalBorerComponent>(healthAnalyzer.Owner, out var borer) && borer.Host != owner)
+            return; // Reserve edit: Restrict the borer's analyzer to its own host.
 
         healthAnalyzer.Comp.CurrentMode = HealthAnalyzerMode.Body; // If you press a part ye get redirected bozo.
         if (args.BodyPart == null)
@@ -274,6 +277,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     {
         if (!TryGetEntity(args.Owner, out var owner))
             return;
+        if (TryComp<CorticalBorerComponent>(healthAnalyzer.Owner, out var borer) && borer.Host != owner)
+            return; // Reserve edit: Restrict the borer's analyzer to its own host.
 
         healthAnalyzer.Comp.CurrentMode = args.Mode; // If you press a part ye get redirected bozo.
         BeginAnalyzingEntity(healthAnalyzer, owner.Value);

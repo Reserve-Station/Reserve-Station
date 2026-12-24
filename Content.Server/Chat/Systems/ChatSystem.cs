@@ -281,6 +281,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (language.SpeechOverride.ChatTypeOverride is { } chatTypeOverride)
             desiredType = chatTypeOverride;
 
+        // Reserve edit start: Cortical borer - directed speech to its host.
+        if (TrySendCorticalBorerDirect(source, message, range, nameOverride, language, desiredType, hideLog))
+            return;
+        // Reserve edit end: Cortical borer
+
         // This message may have a radio prefix, and should then be whispered to the resolved radio channel
         if (checkRadioPrefix)
         {
@@ -804,6 +809,7 @@ public sealed partial class ChatSystem : SharedChatSystem
                     $"Whisper from {source}, original: {originalMessage}, transformed: {message}.");
             }
     }
+
 
     protected override void SendEntityEmote(
         EntityUid source,

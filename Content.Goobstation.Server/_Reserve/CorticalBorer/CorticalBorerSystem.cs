@@ -1,0 +1,439 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Goobstation.Shared._Reserve.CorticalBorer;
+using Content.Goobstation.Shared._Reserve.CorticalBorer.Components;
+using Content.Server.Body.Systems;
+using Content.Server.Damage.Systems;
+using Content.Server.Chat.Managers;
+using Content.Server.Chat.Systems;
+using Content.Server.DoAfter;
+using Content.Server.Ghost.Roles;
+using Content.Server.Ghost.Roles.Components;
+using Content.Server.Medical;
+using Content.Server.Medical.Components;
+using Content.Server.Mind;
+using Content.Shared._Starlight.CollectiveMind;
+using Content.Shared.Administration.Logs;
+using Content.Shared.Alert;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
+using Content.Shared.Chat;
+using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Database;
+using Content.Shared.Inventory;
+using Content.Shared.MedicalScanner;
+using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Nutrition.Components;
+using Content.Shared.Popups;
+using Content.Shared.Species.Components;
+using Robust.Server.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+
+namespace Content.Goobstation.Server._Reserve.CorticalBorer;
+
+public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
+{
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private BloodstreamSystem _blood = default!;
+    [Dependency] private ReactiveSystem _reactive = default!;
+    [Dependency] private HealthAnalyzerSystem _analyzer = default!;
+    [Dependency] private DoAfterSystem _doAfter = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ISharedAdminLogManager _admin = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private GhostRoleSystem _ghost  = default!;
+    [Dependency] private CollectiveMindUpdateSystem _collective = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeAbilities();
+
+        SubscribeLocalEvent<CorticalBorerComponent, MapInitEvent>(OnMapInit);
+
+        SubscribeLocalEvent<CorticalBorerComponent, CorticalBorerDispenserInjectMessage>(OnInjectReagentMessage);
+        SubscribeLocalEvent<CorticalBorerComponent, CorticalBorerDispenserSetInjectAmountMessage>(OnSetInjectAmountMessage);
+
+        SubscribeLocalEvent<InventoryComponent, InfestHostAttempt>(OnInfestHostAttempt);
+        SubscribeLocalEvent<CorticalBorerComponent, CheckTargetedSpeechEvent>(OnSpeakEvent);
+
+        SubscribeLocalEvent<CorticalBorerComponent, MindRemovedMessage>(OnMindRemoved);
+        SubscribeLocalEvent<CorticalBorerComponent, EntityTerminatingEvent>(OnBorerTerminating, before: new[] { typeof(MindSystem) });
+        SubscribeLocalEvent<CorticalBorerInfestedComponent, EntityTerminatingEvent>(OnHostTerminating, before: new[] { typeof(MindSystem) });
+    }
+
+    private void OnMapInit(Entity<CorticalBorerComponent> ent, ref MapInitEvent args)
+    {
+        Alerts.ShowAlert(ent.Owner, ent.Comp.ChemicalAlert);
+        UpdateUiState(ent);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var borerQuery = EntityQueryEnumerator<CorticalBorerComponent>();
+        while (borerQuery.MoveNext(out var uid, out var comp))
+        {
+            if (_timing.CurTime < comp.UpdateTimer)
+                continue;
+
+            comp.UpdateTimer = _timing.CurTime + comp.UpdateCooldown;
+
+            if (comp.Host.HasValue)
+                UpdateChems((uid, comp), comp.ChemicalGenerationRate);
+        }
+
+        var infestedQuery = EntityQueryEnumerator<CorticalBorerInfestedComponent>();
+        while (infestedQuery.MoveNext(out var uid, out var comp))
+        {
+            if (_timing.CurTime >= comp.ControlTimeEnd)
+                EndControl((uid, comp));
+        }
+    }
+
+    private void OnSpeakEvent(Entity<CorticalBorerComponent> ent, ref CheckTargetedSpeechEvent args)
+    {
+        args.ChatTypeIgnore.Add(InGameICChatType.CollectiveMind);
+
+        if (!ent.Comp.Host.HasValue)
+            return;
+
+        args.Targets.Add(ent);
+        args.Targets.Add(ent.Comp.Host.Value);
+    }
+
+    public void OnInfestHostAttempt(Entity<InventoryComponent> entity, ref InfestHostAttempt args)
+    {
+        if (!_inventory.TryGetSlotEntity(entity.Owner, "head", out var headUid) ||
+            !TryComp(headUid, out IngestionBlockerComponent? blocker) ||
+            !blocker.Enabled)
+            return;
+
+        args.Blocker = headUid;
+        args.Cancel();
+    }
+
+    /// <summary>
+    /// Attempts to inject the Borer's host with chems
+    /// </summary>
+    public bool TryInjectHost(Entity<CorticalBorerComponent> ent,
+        CorticalBorerChemicalPrototype chemicalPrototype,
+        int chemAmount)
+    {
+        var (uid, comp) = ent;
+
+        // Need a host to inject something
+        if (!comp.Host.HasValue)
+        {
+            Popup.PopupEntity(Loc.GetString("cortical-borer-no-host"), uid, uid, PopupType.Medium);
+            return false;
+        }
+
+        // Sugar block from injecting stuff
+        if (!CanUseAbility(ent, comp.Host.Value))
+            return false;
+
+        // A dispense is atomic: validate the full cost and allowed dose on the server.
+        if (!AllowedDose(chemAmount) || chemicalPrototype.Cost <= 0)
+            return false;
+        var totalCost = chemicalPrototype.Cost * (long) chemAmount;
+        if (totalCost > comp.ChemicalPointCap)
+        {
+            Popup.PopupEntity(Loc.GetString("cortical-borer-not-enough-chem-storage"), uid, uid, PopupType.Medium);
+            return false;
+        }
+
+        // Make sure you have enough chems
+        if (totalCost > comp.ChemicalPoints)
+        {
+            Popup.PopupEntity(Loc.GetString("cortical-borer-not-enough-chem"), uid, uid, PopupType.Medium);
+            return false;
+        }
+
+        // no injecting things that don't have blood silly
+        if (!TryComp<BloodstreamComponent>(comp.Host, out var bloodstream))
+            return false;
+
+        var solution = new Solution();
+        solution.AddReagent(chemicalPrototype.Reagent, chemAmount);
+
+        // add the chemicals to the bloodstream of the host
+        if (!_blood.TryAddToBloodstream((comp.Host.Value, bloodstream), solution))
+            return false;
+
+        var actor = comp.ControlingHost ? comp.Host.Value : uid;
+        _admin.Add(LogType.ForceFeed, LogImpact.Medium,
+            $"{ToPrettyString(actor):user} injected {ToPrettyString(comp.Host.Value):target} with {chemAmount}u of {chemicalPrototype.Reagent} as borer {ToPrettyString(uid):borer}");
+        UpdateChems(ent, -(int) totalCost);
+        _reactive.DoEntityReaction(comp.Host.Value, solution, ReactionMethod.Injection);
+        return true;
+    }
+
+    private static bool AllowedDose(int amount) => amount is 1 or 5 or 10 or 15 or 20 or 25 or 30 or 50 or 100;
+
+    private static bool IsController(Entity<CorticalBorerComponent> ent, EntityUid actor) =>
+        ent.Comp.Host.HasValue && (ent.Comp.ControlingHost ? ent.Comp.Host == actor : ent.Owner == actor);
+
+    private void OnInjectReagentMessage(Entity<CorticalBorerComponent> ent, ref CorticalBorerDispenserInjectMessage message)
+    {
+        if (!IsController(ent, message.Actor))
+            return;
+        CorticalBorerChemicalPrototype? chemProto = null;
+        foreach (var chem in _proto.EnumeratePrototypes<CorticalBorerChemicalPrototype>())
+        {
+            if (!chem.Reagent.Equals(message.ChemProtoId))
+                continue;
+
+            chemProto = chem;
+            break;
+        }
+
+        if (chemProto != null)
+            TryInjectHost(ent, chemProto, ent.Comp.InjectAmount);
+
+        UpdateUiState(ent);
+    }
+
+    private void OnSetInjectAmountMessage(Entity<CorticalBorerComponent> ent, ref CorticalBorerDispenserSetInjectAmountMessage message)
+    {
+        if (!IsController(ent, message.Actor) || !AllowedDose(message.CorticalBorerDispenserDispenseAmount))
+            return;
+        ent.Comp.InjectAmount = message.CorticalBorerDispenserDispenseAmount;
+        UpdateUiState(ent);
+    }
+
+    public bool TryToggleCheckBlood(Entity<CorticalBorerComponent> ent, EntityUid? user = null)
+    {
+        if (!TryComp<UserInterfaceComponent>(ent, out var uic))
+            return false;
+
+        if (!TryComp<HealthAnalyzerComponent>(ent, out var health))
+            return false;
+
+        var actor = user ?? ent.Owner;
+        if (!IsController(ent, actor))
+            return false;
+
+        // If open - close
+        if (UI.IsUiOpen((ent, uic), HealthAnalyzerUiKey.Key, actor))
+        {
+            UI.CloseUi((ent, uic), HealthAnalyzerUiKey.Key, actor);
+            if (health.ScannedEntity.HasValue)
+                _analyzer.StopAnalyzingEntity((ent, health), health.ScannedEntity.Value);
+            return true;
+        }
+
+        if (!ent.Comp.Host.HasValue || !TryComp<BloodstreamComponent>(ent.Comp.Host.Value, out _))
+            return false;
+
+        UI.OpenUi((ent, uic), HealthAnalyzerUiKey.Key, actor);
+        _analyzer.BeginAnalyzingEntity((ent, health), ent.Comp.Host.Value);
+
+        return true;
+    }
+
+    public void TakeControlHost(Entity<CorticalBorerComponent> ent, CorticalBorerInfestedComponent infestedComp)
+    {
+        var (worm, comp) = ent;
+
+        if (comp.Host is not { } host)
+            return;
+
+        // make sure they aren't dead, would throw the worm into a ghost mode and just kill em
+        if (TryComp<MobStateComponent>(host, out var mobState) &&
+            mobState.CurrentState == MobState.Dead)
+            return;
+
+        if (TryComp<MindContainerComponent>(host, out var mindContainer) &&
+            mindContainer.HasMind ||
+            HasComp<GhostRoleComponent>(host))
+            infestedComp.ControlTimeEnd = _timing.CurTime + comp.ControlDuration;
+
+        if (!_mind.TryGetMind(worm, out var wormMind, out _))
+            return;
+        infestedComp.BorerMindId = wormMind;
+
+        if (_mind.TryGetMind(host, out var controledMind, out _))
+        {
+            infestedComp.OriginalMindId = controledMind; // set this var here just in case somehow the mind changes from when the infestation started
+
+            // fish head...
+            var dummy = Spawn("FoodMeatFish", MapCoordinates.Nullspace);
+            Container.Insert(dummy, infestedComp.ControlContainer);
+
+            _mind.TransferTo(controledMind, dummy);
+
+            Popup.PopupEntity(Loc.GetString("cortical-borer-lost-control"), dummy, dummy, PopupType.LargeCaution);
+        }
+        else
+        {
+            infestedComp.OriginalMindId = null;
+        }
+
+        if (TryComp<UserInterfaceComponent>(worm, out var wormUi))
+        {
+            UI.CloseUi((worm, wormUi), CorticalBorerDispenserUiKey.Key);
+            UI.CloseUi((worm, wormUi), HealthAnalyzerUiKey.Key);
+        }
+        comp.ControlingHost = true;
+        _mind.TransferTo(wormMind, host);
+
+        if (TryComp<GhostRoleComponent>(worm, out var ghostRole))
+            _ghost.UnregisterGhostRole((worm, ghostRole)); // prevent players from taking the worm role once mind isn't in the worm
+
+        // add the end control and vomit egg action
+        if (Actions.AddAction(host, ent.Comp.EndControlAction) is {} actionEnd)
+            infestedComp.RemoveAbilities.Add(actionEnd);
+        if (Actions.AddAction(host, "ActionCorticalBorerChemMenu") is {} chemAction)
+            infestedComp.RemoveAbilities.Add(chemAction);
+        if (Actions.AddAction(host, "ActionCheckBlood") is {} scanAction)
+            infestedComp.RemoveAbilities.Add(scanAction);
+        if (comp.CanReproduce &&
+            infestedComp.ControlTimeEnd != null) // you can't lay eggs with something you can control forever
+        {
+            if (Actions.AddAction(host, ent.Comp.LayEggAction) is {} actionLay)
+                infestedComp.RemoveAbilities.Add(actionLay);
+        }
+
+        if (TryComp<ReformComponent>(host, out var reformComp) && reformComp.ActionEntity.HasValue)
+        {
+            infestedComp.RemovedReformAction = reformComp.ActionEntity.Value;
+
+            Actions.RemoveAction(host, reformComp.ActionEntity.Value);
+        }
+
+        // add collective mind if we don't have it already
+        var channel = ent.Comp.HivemindChannel;
+        var collectiveComp = EnsureComp<CollectiveMindComponent>(host);
+        infestedComp.HadHivemind = collectiveComp.Channels.Contains(channel);
+        infestedComp.OldDefault = collectiveComp.DefaultChannel;
+        collectiveComp.Channels.Add(channel);
+        collectiveComp.DefaultChannel = channel;
+        _collective.UpdateCollectiveMind(host, collectiveComp);
+        Dirty(host, collectiveComp);
+
+        var str = $"{ToPrettyString(worm)} has taken control over {ToPrettyString(host)}";
+
+        Log.Info(str);
+        _admin.Add(LogType.Mind, LogImpact.High, $"{ToPrettyString(worm)} has taken control over {ToPrettyString(host)}");
+        _chat.SendAdminAlert(str);
+    }
+
+    public void EndControl(Entity<CorticalBorerInfestedComponent> host)
+    {
+        var (infested, infestedComp) = host;
+
+        if (!TryComp<CorticalBorerComponent>(infestedComp.Borer, out var borerComp))
+            return;
+
+        if (!borerComp.ControlingHost)
+            return;
+
+        borerComp.ControlingHost = false;
+        if (TryComp<HealthAnalyzerComponent>(infestedComp.Borer, out var health) && health.ScannedEntity is { } patient)
+            _analyzer.StopAnalyzingEntity((infestedComp.Borer.Owner, health), patient);
+        if (TryComp<UserInterfaceComponent>(infestedComp.Borer, out var wormUi))
+        {
+            UI.CloseUi((infestedComp.Borer.Owner, wormUi), CorticalBorerDispenserUiKey.Key);
+            UI.CloseUi((infestedComp.Borer.Owner, wormUi), HealthAnalyzerUiKey.Key);
+        }
+
+        // remove all the actions set to remove
+        foreach (var ability in infestedComp.RemoveAbilities)
+        {
+            Actions.RemoveAction(infested, ability);
+        }
+        infestedComp.RemoveAbilities = new(); // clear out the list
+
+        if (infestedComp.RemovedReformAction.HasValue && TryComp<ReformComponent>(host, out var reformComp))
+        {
+            var restoredAction = Actions.AddAction(host, reformComp.ActionPrototype);
+
+            if (restoredAction != null)
+            {
+                reformComp.ActionEntity = restoredAction.Value;
+            }
+
+            infestedComp.RemovedReformAction = null;
+        }
+
+        if (TryComp<GhostRoleComponent>(infestedComp.Borer, out var ghostRole))
+            _ghost.RegisterGhostRole((infestedComp.Borer, ghostRole)); // re-enable the ghost role after you return to the body
+
+        // Return everyone to their own bodies
+        if (!TerminatingOrDeleted(infestedComp.BorerMindId))
+            _mind.TransferTo(infestedComp.BorerMindId, infestedComp.Borer);
+        if (!TerminatingOrDeleted(infestedComp.OriginalMindId) && infestedComp.OriginalMindId.HasValue)
+            _mind.TransferTo(infestedComp.OriginalMindId.Value, infested);
+
+        if (TryComp<CollectiveMindComponent>(host, out var collectiveComp))
+        {
+            if (!infestedComp.HadHivemind)
+                collectiveComp.Channels.Remove(borerComp.HivemindChannel);
+            collectiveComp.DefaultChannel = infestedComp.OldDefault;
+            _collective.UpdateCollectiveMind(infested, collectiveComp);
+            Dirty(infested, collectiveComp);
+        }
+
+        infestedComp.ControlTimeEnd = null;
+        Container.CleanContainer(infestedComp.ControlContainer);
+    }
+
+    public override bool TryEjectBorer(Entity<CorticalBorerComponent> ent)
+    {
+        if (ent.Comp.Host is not { } host)
+            return false;
+        if (ent.Comp.ControlingHost && TryComp<CorticalBorerInfestedComponent>(host, out var infestation))
+            EndControl((host, infestation));
+        if (TryComp<HealthAnalyzerComponent>(ent, out var health) && health.ScannedEntity is { } patient)
+            _analyzer.StopAnalyzingEntity((ent.Owner, health), patient);
+        return base.TryEjectBorer(ent);
+    }
+
+    private void OnBorerTerminating(Entity<CorticalBorerComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (ent.Comp.Host is not { } host || TerminatingOrDeleted(host))
+            return;
+        if (TryComp<CorticalBorerInfestedComponent>(host, out var infestation))
+        {
+            if (ent.Comp.ControlingHost)
+                EndControl((host, infestation));
+            RemCompDeferred<CorticalBorerInfestedComponent>(host);
+        }
+        ent.Comp.Host = null;
+    }
+
+    private void OnHostTerminating(Entity<CorticalBorerInfestedComponent> ent, ref EntityTerminatingEvent args)
+    {
+        var borer = ent.Comp.Borer;
+        if (TerminatingOrDeleted(borer.Owner) || !TryComp<CorticalBorerComponent>(borer.Owner, out _))
+            return;
+        if (borer.Comp.ControlingHost)
+            EndControl(ent);
+
+        // During map or grid shutdown the container cannot reparent its contents safely.
+        var transform = Transform(ent.Owner);
+        if (transform.GridUid is { } grid && TerminatingOrDeleted(grid) ||
+            transform.MapUid is { } map && TerminatingOrDeleted(map))
+            return;
+
+        TryEjectBorer(borer);
+    }
+
+    private void OnMindRemoved(Entity<CorticalBorerComponent> ent, ref MindRemovedMessage args)
+    {
+        if (!ent.Comp.ControlingHost)
+            TryEjectBorer(ent); // No storing them in hosts if you don't have a soul
+    }
+}
