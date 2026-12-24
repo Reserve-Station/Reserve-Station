@@ -4,47 +4,55 @@
   root: chest
   slots:
     head:
-      part: HeadHuman
+      part: HeadTerminatorFlesh
       connections:
       - chest
       organs:
-        brain: MobTerminatorEndoskeleton
+        brain: OrganTerminatorFleshBrain
+        eyes: OrganTerminatorFleshEyes
     chest:
-      part: ChestHuman
+      part: ChestTerminatorFlesh
+      organs:
+        heart: OrganTerminatorFleshHeart
+        lungs: OrganTerminatorFleshLungs
       connections:
       - groin
       - right arm
       - left arm
       - head # Shitmed
     groin:
-      part: GroinHuman
+      part: GroinTerminatorFlesh
+      organs:
+        stomach: OrganTerminatorFleshStomach
+        liver: OrganTerminatorFleshLiver
+        kidneys: OrganTerminatorFleshKidneys
       connections:
       - right leg
       - left leg
     right arm:
-      part: RightArmHuman
+      part: RightArmTerminatorFlesh
       connections:
       - right hand
     left arm:
-      part: LeftArmHuman
+      part: LeftArmTerminatorFlesh
       connections:
       - left hand
     right hand:
-      part: RightHandHuman
+      part: RightHandTerminatorFlesh
     left hand:
-      part: LeftHandHuman
+      part: LeftHandTerminatorFlesh
     right leg:
-      part: RightLegHuman
+      part: RightLegTerminatorFlesh
       connections:
       - right foot
     left leg:
-      part: LeftLegHuman
+      part: LeftLegTerminatorFlesh
       connections:
       - left foot
     right foot:
-      part: RightFootHuman
+      part: RightFootTerminatorFlesh
     left foot:
-      part: LeftFootHuman
+      part: LeftFootTerminatorFlesh
 - type: body
   id: TerminatorEndoskeleton
   name: terminator endoskeleton
@@ -54,6 +62,8 @@
       part: HeadTerminator
       connections:
       - chest
+      organs:
+        brain: OrganTerminatorProcessor
     chest:
       part: TorsoTerminator
       connections:

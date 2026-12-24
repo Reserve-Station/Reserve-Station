@@ -13,11 +13,6 @@
   # uses random name generator dont worry
   components:
   - type: ExterminatorFlesh
-  # reduced barotrauma damage
-  - type: Barotrauma
-    damage:
-      types:
-        Blunt: 0.1
   # 4x stamina, faster recovery
   - type: Stamina
     decay: 6
@@ -46,10 +41,6 @@
     damage:
       types:
         Heat: 6.0
-  # slightly wider thresholds
-  - type: TemperatureDamage
-    heatDamageThreshold: 390
-    coldDamageThreshold: 240
   # take terminator flesh damage
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
@@ -63,10 +54,10 @@
     bloodlossHealDamage:
       types:
         Bloodloss: 0
-  # only organ is an endoskeleton, which is transferred when flesh dies
+  # The endoskeleton is transferred when the flesh dies; the other organs simulate human anatomy.
   - type: Body
     prototype: TerminatorFlesh
-    bodyType: Simple
+    bodyType: Complex
   # endoskeleton transformation when either you would get burned to crit or killed by any damage
   # you will become an endoskeleton as your last chance to kill the target
   - type: Destructible
@@ -98,7 +89,7 @@
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 10
+        Blunt: 25
         Structural: 10
   - type: RandomHumanoidAppearance
   - type: Tag
@@ -119,6 +110,7 @@
   # you are now valid
   components:
   - type: ExterminatorEndoskeleton
+  - type: Targeting
   - type: HumanoidAppearance
     species: Terminator
   - type: MovementSpeedModifier
@@ -153,8 +145,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      # gibbed at 200 so cant go crit
-      200: Dead
+      # Destroyed at 300, without entering critical state.
+      300: Dead
     stateAlertDict:
       Alive: BorgHealth
       Dead: BorgDead
@@ -169,11 +161,7 @@
     allowSelfRepair: false
   - type: Body
     prototype: TerminatorEndoskeleton
-    bodyType: Simple
-  # lets it sit in the terminator flesh's brain slot
-  - type: Organ
-    indestructible: true
-  - type: Brain
+    bodyType: Complex
   - type: TypingIndicator
     proto: robot # beep boop borp
   - type: Speech
@@ -185,17 +173,11 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 200
+        damage: 300
       behaviors:
       - !type:PlaySoundBehavior
         # endoSKELETON
         sound: /Audio/Effects/bone_rattle.ogg
-      # a keepsake or a gift for cargo
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          HeadTerminator:
-            min: 1
-            max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   # for fire spreading around, the endoskeleton cannot burn
@@ -209,7 +191,7 @@
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 15
+        Blunt: 30
         Structural: 5
   - type: Puller
     needsHands: false

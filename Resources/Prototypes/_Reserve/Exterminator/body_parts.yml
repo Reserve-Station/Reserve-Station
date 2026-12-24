@@ -21,6 +21,10 @@
   parent: [PartTerminator, BaseChestInorganic]
   id: TorsoTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: torso_m
   - type: Icon
@@ -32,6 +36,25 @@
   parent: [PartTerminator, BaseHead]
   id: HeadTerminator
   components:
+  - type: ExterminatorSkull
+  - type: MindContainer
+  - type: MindExaminable
+    state: Catatonic
+  - type: Input
+    context: human
+  - type: InputMover
+  - type: BlockMovement
+  - type: Examiner
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: TypingIndicator
+    proto: robot
+  - type: LanguageSpeaker
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: skull_icon
     scale: 0.6, 0.6
@@ -53,6 +76,10 @@
   parent: [PartTerminator, BaseLeftArm]
   id: LeftArmTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: l_arm
   - type: Icon
@@ -65,6 +92,10 @@
   parent: [PartTerminator, BaseRightArm]
   id: RightArmTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: r_arm
   - type: Icon
@@ -77,6 +108,10 @@
   parent: [PartTerminator, BaseLeftHand]
   id: LeftHandTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: l_hand
   - type: Icon
@@ -89,6 +124,10 @@
   parent: [PartTerminator, BaseRightHand]
   id: RightHandTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: r_hand
   - type: Icon
@@ -101,6 +140,10 @@
   parent: [PartTerminator, BaseLeftLeg]
   id: LeftLegTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: l_leg
   - type: Icon
@@ -114,6 +157,10 @@
   parent: [PartTerminator, BaseRightLeg]
   id: RightLegTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: r_leg
   - type: Icon
@@ -127,6 +174,10 @@
   parent: [PartTerminator, BaseLeftFoot]
   id: LeftFootTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: l_foot
   - type: Icon
@@ -139,6 +190,10 @@
   parent: [PartTerminator, BaseRightFoot]
   id: RightFootTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: r_foot
   - type: Icon
@@ -151,7 +206,132 @@
   parent: [PartTerminator, BaseGroinInorganic]
   id: GroinTerminator
   components:
+  - type: Woundable
+    damageContainer: Inorganic
+    canBleed: false
+    healAbility: 0
   - type: Sprite
     state: torso_m
   - type: Icon
     state: torso_m
+
+- type: entity
+  parent: HeadHuman
+  id: HeadTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: ChestHuman
+  id: ChestTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: GroinHuman
+  id: GroinTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: RightArmHuman
+  id: RightArmTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: LeftArmHuman
+  id: LeftArmTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: RightHandHuman
+  id: RightHandTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: LeftHandHuman
+  id: LeftHandTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: RightLegHuman
+  id: RightLegTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: LeftLegHuman
+  id: LeftLegTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: RightFootHuman
+  id: RightFootTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0
+
+- type: entity
+  parent: LeftFootHuman
+  id: LeftFootTerminatorFlesh
+  components:
+  - type: Damageable
+    damageContainer: ExterminatorFleshDamage
+    damageModifierSet: ExterminatorFlesh
+  - type: Woundable
+    damageContainer: ExterminatorFleshDamage
+    healAbility: 0

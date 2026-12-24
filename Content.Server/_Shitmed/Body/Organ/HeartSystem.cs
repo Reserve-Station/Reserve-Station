@@ -34,7 +34,8 @@ public sealed class HeartSystem : EntitySystem
         if (TerminatingOrDeleted(uid) || TerminatingOrDeleted(args.Body))
             return;
 
-        if (_bodySystem.TryGetBodyOrganEntityComps<BrainComponent>(args.Body, out var _))
+        // Reserve edit: Exterminator
+        if (_bodySystem.TryGetBodyOrganEntityComps<BrainComponent>(args.Body, out var _) || !HasComp<DebrainedComponent>(args.Body))
             RemComp<DelayedDeathComponent>(args.Body);
     }
     // Shitmed-End

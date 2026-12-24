@@ -17,6 +17,7 @@
   - type: Healing
     damageContainers:
     - Biological
+    - ExterminatorFleshDamage # Reserve edit: normal medicine for exterminator shell
     damage:
       types:
         Bloodloss: -0.5

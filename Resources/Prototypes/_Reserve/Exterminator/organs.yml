@@ -1,0 +1,88 @@
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshEyes
+  components:
+  - type: Organ
+    slotId: eyes
+  - type: Sprite
+    layers:
+    - state: eyeball-l
+    - state: eyeball-r
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshHeart
+  components:
+  - type: Organ
+    slotId: heart
+  - type: Sprite
+    state: heart-on
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshLungs
+  components:
+  - type: Organ
+    slotId: lungs
+  - type: Sprite
+    layers:
+    - state: lung-l
+    - state: lung-r
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshStomach
+  components:
+  - type: Organ
+    slotId: stomach
+  - type: Sprite
+    state: stomach
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshLiver
+  components:
+  - type: Organ
+    slotId: liver
+  - type: Sprite
+    state: liver
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshKidneys
+  components:
+  - type: Organ
+    slotId: kidneys
+  - type: Sprite
+    layers:
+    - state: kidney-l
+    - state: kidney-r
+
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: OrganTerminatorFleshBrain
+  components:
+  - type: Organ
+    slotId: brain
+  - type: Sprite
+    state: brain
+
+# Sealed into the skull. Not a Brain, so surgery can't remove or replace it.
+- type: entity
+  parent: BaseItem
+  id: OrganTerminatorProcessor
+  name: neural processor
+  description: A chip that lets the skull run a living body.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  - type: Organ
+    slotId: brain
+    indestructible: true
+    removable: false
+  - type: NerveSystem
+  - type: ConsciousnessRequired
+    identifier: "nerveSystem"
