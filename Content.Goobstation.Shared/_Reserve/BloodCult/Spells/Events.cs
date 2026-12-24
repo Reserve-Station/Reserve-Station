@@ -11,6 +11,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
 using Content.Goobstation.Shared._Reserve.BloodCult.BloodRites;
+using Content.Goobstation.Shared._Reserve.BloodCult.Runes;
 
 namespace Content.Goobstation.Shared._Reserve.BloodCult.Spells;
 
@@ -34,6 +35,15 @@ public sealed partial class BloodCultSummonAuraEvent : InstantActionEvent
 {
     [DataField(required: true)]
     public EntProtoId Aura;
+}
+
+/// <summary>
+/// Places a finished rune under the performer. Only handled if the rune was placed.
+/// </summary>
+public sealed partial class BloodCultSummonRuneEvent : InstantActionEvent
+{
+    [DataField(required: true)]
+    public ProtoId<BloodRunePrototype> Rune;
 }
 
 public sealed partial class SummonEquipmentEvent : InstantActionEvent

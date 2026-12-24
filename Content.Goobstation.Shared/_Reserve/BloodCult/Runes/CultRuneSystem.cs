@@ -204,15 +204,44 @@ public sealed partial class CultRuneSystem : EntitySystem
 
         if (!_cult.IsCultist(user) || _cult.GetRule(user)?.Owner != _cult.GetRule(ent)?.Owner
             || args.Used is not { } dagger || !_hands.IsHolding(user, dagger) || !HasComp<RuneDrawerComponent>(dagger)
-            || Transform(ent).GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid)
-            || HasOverlappingRune((gridUid, grid), _map.GetTileRef((gridUid, grid), pos), rune.Size, ent)
-            || !CanOccupyRuneFootprint((gridUid, grid), _map.GetTileRef((gridUid, grid), pos), rune, user)
-            || TrySpawnRune(user, pos, rune) == null)
+            || Transform(ent).GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
+            return;
+
+        var tile = _map.GetTileRef((gridUid, grid), pos);
+        if (HasOverlappingRune((gridUid, grid), tile, rune.Size, ent))
+        {
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-other-runes"), user, user);
+            return;
+        }
+
+        if (!CanOccupyRuneFootprint((gridUid, grid), tile, rune, user) || TrySpawnRune(user, pos, rune) == null)
             return;
 
         _audio.PlayPredicted(ent.Comp.EndDrawingSound, user, user);
 
         Del(ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSummonRune(BloodCultSummonRuneEvent args)
+    {
+        if (args.Handled || !ProtoMan.Resolve(args.Rune, out var rune))
+            return;
+
+        var user = args.Performer;
+        var xform = Transform(user);
+        var pos = xform.Coordinates.SnapToGrid(EntityManager);
+        if (xform.GridUid is { } gridUid && _gridQuery.TryComp(gridUid, out var grid)
+            && HasOverlappingRune((gridUid, grid), _map.GetTileRef((gridUid, grid), pos), rune.Size))
+        {
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-rune-other-runes"), user, user);
+            return;
+        }
+
+        // Leaving the event unhandled keeps the action off cooldown.
+        args.Handled = TrySpawnRune(user, pos, rune) != null;
     }
 
     public EntityUid? TrySpawnRune(EntityUid user, EntityCoordinates pos, [ForbidLiteral] ProtoId<BloodRunePrototype> id)

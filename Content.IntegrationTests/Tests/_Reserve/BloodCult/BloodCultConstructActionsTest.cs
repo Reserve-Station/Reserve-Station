@@ -21,6 +21,7 @@ using Content.Goobstation.Shared._Reserve.BloodCult.Runes;
 using Content.Server._Reserve.BloodCult.Gamerule;
 using Content.Shared.Actions;
 using Content.Shared.Mind;
+using Content.Shared.Standing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -79,6 +80,44 @@ public sealed class BloodCultConstructActionsTest
             Assert.That(actions.TryPerformAction(construct, request), Is.False);
         });
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task BlockedConstructRuneDoesNotSpendCooldown()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true, InLobby = true });
+        var server = pair.Server;
+        var em = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var minds = server.System<SharedMindSystem>();
+        var actions = server.System<SharedActionsSystem>();
+        var maps = server.System<SharedMapSystem>();
+        await server.WaitAssertion(() =>
+        {
+            for (var x = -4; x <= 4; x++)
+                for (var y = -4; y <= 4; y++)
+                    maps.SetTile(map.Grid.Owner, map.Grid.Comp, new Vector2i(x, y), map.Tile.Tile);
+            var rule = em.SpawnEntity("BloodCult", MapCoordinates.Nullspace);
+            var construct = em.SpawnEntity("ConstructJuggernaut", map.GridCoords);
+            minds.TransferTo(minds.GetOrCreateMind(pair.Player!.UserId), construct);
+            Assert.That(server.System<BloodCultRuleSystem>().Convert(rule, construct, construct: true), Is.True);
+            var action = actions.GetActions(construct).Single(a => em.GetComponent<MetaDataComponent>(a.Owner).EntityPrototype?.ID == "ActionJuggernautSummonBarrierRune");
+            actions.ClearCooldown(action.Owner);
+            var large = em.SpawnEntity("CultRuneUnfinishedLarge", map.GridCoords.Offset(new Vector2(1, 0)));
+            var request = new RequestPerformActionEvent(em.GetNetEntity(action.Owner));
+
+            actions.TryPerformAction(construct, request);
+            Assert.That(Barriers(), Is.Zero);
+            Assert.That(actions.IsCooldownActive(action.Comp), Is.False);
+
+            em.DeleteEntity(large);
+            actions.TryPerformAction(construct, request);
+            Assert.That(Barriers(), Is.EqualTo(1));
+            Assert.That(actions.IsCooldownActive(action.Comp), Is.True);
+        });
+        await pair.CleanReturnAsync();
+
+        int Barriers() => em.EntityQuery<MetaDataComponent>().Count(x => x.EntityPrototype?.ID == "CultRuneBarrier");
     }
 
     [Test]
@@ -184,6 +223,29 @@ public sealed class BloodCultItemsAuditTest
             var shot = guns.AttemptShoot(user, (gun, em.GetComponent<GunComponent>(gun)), map.GridCoords.Offset(new Vector2(3, 0)));
             Assert.That(shot, Is.EqualTo(shouldShoot), "CultItem must reject a non-cultist shooter without changing ordinary guns.");
             Assert.That(ammo.Count, Is.EqualTo(before - (shouldShoot ? 1 : 0)));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task BloodBoltBarrageStaysInHandWhenStunned()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var em = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var hands = server.System<SharedHandsSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var user = em.SpawnEntity("MobHuman", map.GridCoords);
+            var barrage = em.SpawnEntity("BloodBoltBarrage", map.GridCoords);
+            var crowbar = em.SpawnEntity("Crowbar", map.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(user, barrage), Is.True);
+            Assert.That(hands.TryPickupAnyHand(user, crowbar), Is.True);
+            var ev = new DropHandItemsEvent();
+            em.EventBus.RaiseLocalEvent(user, ref ev);
+            Assert.That(hands.IsHolding(user, crowbar), Is.False);
+            Assert.That(hands.IsHolding(user, barrage), Is.True);
         });
         await pair.CleanReturnAsync();
     }
