@@ -380,7 +380,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         foreach (var slot in partComp.Children.Keys)
         {
-            if (extra ? !slot.StartsWith(slotId + " ") : slot != slotId)
+            if (extra ? !IsExtraSlotOf(slot, slotId) : slot != slotId)
                 continue;
 
             if (!_container.TryGetContainer(part, SharedBodySystem.GetPartSlotContainerId(slot), out var container)
@@ -389,6 +389,17 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="slot"/> is "<paramref name="slotId"/> something", without building the prefix string.
+    /// The surgery UI refresh runs this for every limb slot of every open window each second.
+    /// </summary>
+    private static bool IsExtraSlotOf(string slot, string slotId)
+    {
+        return slot.Length > slotId.Length
+            && slot[slotId.Length] == ' '
+            && slot.StartsWith(slotId, StringComparison.Ordinal);
     }
     // Reserve edit end: Scav experiment
 

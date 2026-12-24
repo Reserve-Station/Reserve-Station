@@ -118,6 +118,11 @@ public sealed partial class SleepingSystem : EntitySystem
     /// </summary>
     private void OnSleepStateChanged(Entity<MobStateComponent> ent, ref SleepStateChangedEvent args)
     {
+        // Reserve edit start
+        if (_gameTiming.ApplyingState)
+            return;
+        // Reserve edit end
+
         if (args.FellAsleep)
         {
             // Just in case we're not using the sleeping status

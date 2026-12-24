@@ -267,10 +267,29 @@ public sealed partial class ChemiCompilerComponent : Component
     public TimeSpan SoundCooldown = TimeSpan.FromSeconds(1);
 
     /// <summary>
+    /// Built once, since heating looks a reservoir up every tick.
+    /// </summary>
+    private string[]? _slotIds;
+
+    /// <summary>
     /// Gets the item slot id for a 1-based reservoir number.
     /// </summary>
     public string SlotId(int reservoir)
-        => $"{SlotPrefix}{reservoir}";
+    {
+        if (reservoir < 1 || reservoir > Reservoirs)
+            return $"{SlotPrefix}{reservoir}";
+
+        if (_slotIds == null)
+        {
+            _slotIds = new string[Reservoirs];
+            for (var i = 0; i < Reservoirs; i++)
+            {
+                _slotIds[i] = $"{SlotPrefix}{i + 1}";
+            }
+        }
+
+        return _slotIds[reservoir - 1];
+    }
 
     /// <summary>
     /// Gets the patch a target register value prints, if it points at a patch generator at all.
