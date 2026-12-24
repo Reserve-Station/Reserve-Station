@@ -269,9 +269,11 @@ namespace Content.Server._Reserve.BattleRoyale.Rules
 
             _sawmill.Info($"Battle Royale rule started: {ToPrettyString(uid)}");
 
+            // Timers outlive the rule, so without this check they would end the next round.
             Timer.Spawn(TimeSpan.FromSeconds(5), () =>
             {
-                CheckLastManStanding(uid, component);
+                if (HasComp<ActiveGameRuleComponent>(uid))
+                    CheckLastManStanding(uid, component);
             });
 
             Timer.Spawn(TimeSpan.FromMinutes(2), () =>
@@ -425,7 +427,7 @@ namespace Content.Server._Reserve.BattleRoyale.Rules
                         }
                         Timer.Spawn(component.RoundEndDelay, () =>
                         {
-                            if (GameTicker.RunLevel == GameRunLevel.InRound)
+                            if (GameTicker.RunLevel == GameRunLevel.InRound && HasComp<ActiveGameRuleComponent>(uid))
                                 _roundEnd.EndRound();
                         });
                     }
