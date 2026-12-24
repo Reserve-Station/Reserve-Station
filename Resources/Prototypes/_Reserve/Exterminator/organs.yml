@@ -67,3 +67,22 @@
     slotId: brain
   - type: Sprite
     state: brain
+
+# Sealed into the skull. Not a Brain, so surgery can't remove or replace it.
+- type: entity
+  parent: BaseItem
+  id: OrganTerminatorProcessor
+  name: neural processor
+  description: A chip that lets the skull run a living body.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cpuboard
+  - type: Organ
+    slotId: brain
+    indestructible: true
+    removable: false
+  - type: NerveSystem
+  - type: ConsciousnessRequired
+    identifier: "nerveSystem"

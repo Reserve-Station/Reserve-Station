@@ -34,3 +34,5 @@ ent-OrganTerminatorFleshKidneys = { ent-OrganHumanKidneys }
     .desc = { ent-OrganHumanKidneys.desc }
 ent-OrganTerminatorFleshBrain = { ent-OrganHumanBrain }
     .desc = { ent-OrganHumanBrain.desc }
+ent-OrganTerminatorProcessor = нейропроцессор
+    .desc = Чип, который позволяет черепу управлять живым телом.

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Content.Goobstation.Common.Body;
 using Content.Server.Body.Components;
 using Content.Server.Atmos.Components;
 using Content.Shared.Chemistry.Reaction;
@@ -20,6 +21,7 @@ using Content.Shared.Mind.Components;
 using Content.Server._Reserve.Mood;
 using Content.Shared._Reserve.Mood;
 using Robust.Shared.Containers;
+using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared.Nutrition.Components;
 
@@ -156,8 +158,16 @@ public sealed class ExterminatorSystem : EntitySystem
 
     private void OnSkullAttached(Entity<ExterminatorSkullComponent> ent, ref BodyPartAddedEvent args)
     {
-        if (args.Part.Comp.Body is not { } body || TerminatingOrDeleted(body) ||
-            HasComp<ActorComponent>(body) || ent.Comp.SavedMind is not { } saved ||
+        if (args.Part.Comp.Body is not { } body || TerminatingOrDeleted(body))
+            return;
+
+        // The skull works as a brain, so the body is no longer debrained.
+        var ev = new BeforeBrainAddedEvent();
+        RaiseLocalEvent(body, ref ev);
+        if (!ev.Blocked)
+            RemComp<DebrainedComponent>(body);
+
+        if (HasComp<ActorComponent>(body) || ent.Comp.SavedMind is not { } saved ||
             !_minds.TryGetMind(ent.Owner, out var mindId, out var mind) || mindId != saved ||
             _minds.TryGetMind(body, out _, out _))
             return;
@@ -167,13 +177,30 @@ public sealed class ExterminatorSystem : EntitySystem
 
     private void OnSkullDetached(Entity<ExterminatorSkullComponent> ent, ref BodyPartRemovedEvent args)
     {
-        if (TerminatingOrDeleted(ent.Owner) || args.Part.Comp.Body is not { } oldBody ||
+        if (args.Part.Comp.Body is not { } oldBody)
+            return;
+
+        DebrainBody(oldBody);
+
+        if (TerminatingOrDeleted(ent.Owner) ||
             ent.Comp.SavedMind is not { } saved ||
             !_minds.TryGetMind(oldBody, out var mindId, out var mind) || mindId != saved ||
             _minds.TryGetMind(ent.Owner, out _, out _))
             return;
 
         _minds.TransferTo(mindId, ent.Owner, mind: mind);
+    }
+
+    private void DebrainBody(EntityUid body)
+    {
+        if (TerminatingOrDeleted(body) || HasComp<ExterminatorEndoskeletonComponent>(body) ||
+            _body.TryGetBodyOrganEntityComps<BrainComponent>(body, out _))
+            return;
+
+        var ev = new BeforeBrainRemovedEvent();
+        RaiseLocalEvent(body, ref ev);
+        if (!ev.Blocked)
+            EnsureComp<DebrainedComponent>(body);
     }
 
     private void RemoveNeeds(EntityUid uid)

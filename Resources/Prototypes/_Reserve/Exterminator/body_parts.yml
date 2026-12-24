@@ -50,9 +50,6 @@
     speechSounds: Pai
   - type: TypingIndicator
     proto: robot
-  - type: MobState
-    allowedStates:
-    - Alive
   - type: LanguageSpeaker
   - type: Woundable
     damageContainer: Inorganic

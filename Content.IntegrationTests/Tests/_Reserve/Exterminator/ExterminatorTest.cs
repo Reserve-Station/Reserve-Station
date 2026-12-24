@@ -10,6 +10,11 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Organ;
 using Content.Shared._Shitmed.Body;
+using Content.Shared._Shitmed.Body.Organ;
+using Content.Server._Shitmed.DelayedDeath;
+using Content.Server.Cargo.Systems;
+using Content.Shared.Administration.Systems;
+using Content.Shared.Mobs.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared.Weapons.Melee;
@@ -174,6 +179,88 @@ public sealed class ExterminatorTest
         });
         await pair.CleanReturnAsync();
     }
+    [Test]
+    public async Task TransplantedSkullWorksAsBrain()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var body = server.System<SharedBodySystem>();
+        var minds = server.System<SharedMindSystem>();
+        var damage = server.System<DamageableSystem>();
+        var states = server.System<MobStateSystem>();
+        var blocker = server.System<ActionBlockerSystem>();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var map = await pair.CreateTestMap();
+        EntityUid endo = default;
+        EntityUid skull = default;
+        EntityUid human = default;
+        EntityUid neck = default;
+        Entity<MindComponent> mind = default;
+        await server.WaitAssertion(() =>
+        {
+            endo = entities.SpawnEntity("MobTerminatorEndoskeleton", map.GridCoords);
+            skull = body.GetBodyChildrenOfType(endo, BodyPartType.Head).Single().Id;
+            mind = minds.CreateMind(null, "Exterminator");
+            minds.TransferTo(mind.Owner, endo);
+            Assert.That(minds.IsCharacterDeadIc(mind.Comp), Is.False);
+            var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
+            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(300)), true,
+                targetPart: TargetBodyPart.Chest, canMiss: false);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(skull));
+            // Otherwise the shutdown objective can't be completed and cargo can't sell the skull.
+            Assert.That(entities.HasComponent<MobStateComponent>(skull), Is.False);
+            Assert.That(minds.IsCharacterDeadIc(mind.Comp), Is.True);
+            Assert.That(server.System<PricingSystem>().GetPrice(skull), Is.GreaterThanOrEqualTo(2000));
+
+            human = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var head = body.GetBodyChildrenOfType(human, BodyPartType.Head).Single().Id;
+            Assert.That(body.TryGetParentBodyPart(head, out var parent, out _), Is.True);
+            neck = parent!.Value;
+            Assert.That(body.TryDetachPart(head), Is.True);
+            Assert.That(entities.HasComponent<DebrainedComponent>(human), Is.True);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(body.AttachPart(neck, "head", skull), Is.True);
+            Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(human));
+            Assert.That(entities.HasComponent<DebrainedComponent>(human), Is.False);
+            Assert.That(entities.HasComponent<DelayedDeathComponent>(human), Is.False);
+            Assert.That(entities.GetComponent<ConsciousnessComponent>(human).ForceDead, Is.False);
+            server.System<RejuvenateSystem>().PerformRejuvenate(human);
+        });
+        await pair.RunSeconds(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(body.GetBodyChildrenOfType(human, BodyPartType.Head).Single().Id, Is.EqualTo(skull));
+            Assert.That(states.IsAlive(human), Is.True);
+            Assert.That(blocker.CanSpeak(human), Is.True);
+
+            var brain = entities.SpawnEntity("OrganHumanBrain", map.GridCoords);
+            var other = minds.CreateMind(null, "Other brain");
+            minds.TransferTo(other.Owner, brain);
+            Assert.That(body.InsertOrgan(skull, brain, "brain"), Is.False);
+            Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(human));
+
+            var heart = body.GetBodyOrganEntityComps<HeartComponent>(human).Single().Owner;
+            var chest = body.GetBodyChildrenOfType(human, BodyPartType.Chest).Single().Id;
+            Assert.That(body.RemoveOrgan(heart), Is.True);
+            Assert.That(entities.HasComponent<DelayedDeathComponent>(human), Is.True);
+            Assert.That(body.InsertOrgan(chest, heart, "heart"), Is.True);
+            Assert.That(entities.HasComponent<DelayedDeathComponent>(human), Is.False);
+
+            Assert.That(body.TryDetachPart(skull), Is.True);
+            Assert.That(entities.HasComponent<DebrainedComponent>(human), Is.True);
+            Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(skull));
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task HiddenEndoskeletonAndChemicalImmunityAfterOrganLoss()
     {
