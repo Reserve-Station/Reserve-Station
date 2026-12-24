@@ -163,6 +163,14 @@ public sealed class ExterminatorTest
             Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(human));
             Assert.That(body.TryDetachPart(skull), Is.True);
             Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(skull));
+            var occupant = minds.CreateMind(null, "Other occupant");
+            minds.TransferTo(occupant.Owner, human);
+            Assert.That(body.AttachPart(neck!.Value, "head", skull), Is.True);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(skull));
+            Assert.That(occupant.Comp.OwnedEntity, Is.EqualTo(human));
+            Assert.That(body.TryDetachPart(skull), Is.True);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(skull));
+            Assert.That(occupant.Comp.OwnedEntity, Is.EqualTo(human));
         });
         await pair.CleanReturnAsync();
     }

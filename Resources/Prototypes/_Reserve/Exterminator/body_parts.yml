@@ -39,6 +39,7 @@
   - type: ExterminatorSkull
   - type: MindContainer
   - type: MindExaminable
+    state: Catatonic
   - type: Input
     context: human
   - type: InputMover

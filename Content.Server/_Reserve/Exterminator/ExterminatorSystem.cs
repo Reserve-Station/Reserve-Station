@@ -196,7 +196,8 @@ public sealed class ExterminatorSystem : EntitySystem
         ApplyBorgLanguages(uid);
 
         // Handles bodies that already have parts when they are initialized.
-        if (_body.TryGetRootPart(uid, out var root))
+        if (TryComp<BodyComponent>(uid, out var body) &&
+            _body.TryGetRootPart(uid, out var root, body))
             EnsureCore(component, root.Value.Owner);
 
         // AI-controlled exterminators would otherwise be examined as catatonic.
