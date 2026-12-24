@@ -15,4 +15,4 @@
         - !type:MetabolizerTypeCondition
           type: [ XenobioSlime ]
         factor: 15
-  pricePerUnit: 20
+  pricePerUnit: 5

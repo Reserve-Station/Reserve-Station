@@ -1,4 +1,4 @@
-xeno-vacuum-examined = Существ в резервуаре — [color=yellow]{$n}[/color].
+xeno-vacuum-examined = Существ в резервуаре - [color=yellow]{$n}[/color].
 xeno-vacuum-clear-popup = Вы выбрасываете {$ent}!
 xeno-vacuum-suction-succeed-popup = Вы всасываете {$ent}!
 
