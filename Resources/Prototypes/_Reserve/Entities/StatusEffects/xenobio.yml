@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Reserve edit start: Trauma Xenobio
 # for delayed entity effects
 - type: entity
   abstract: true
@@ -40,4 +39,3 @@
         path: /Audio/Effects/extinguish.ogg
     - !type:Delete
       queued: true
-# Reserve edit end: Trauma Xenobio

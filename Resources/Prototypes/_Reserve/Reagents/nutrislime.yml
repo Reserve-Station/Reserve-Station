@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Reserve edit start: Trauma Xenobio
 - type: reagent
   parent: Nutriment
   id: Nutrislime
@@ -17,4 +16,3 @@
           type: [ XenobioSlime ]
         factor: 15
   pricePerUnit: 20
-# Reserve edit end: Trauma Xenobio

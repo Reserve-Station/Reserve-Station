@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Reserve edit start: Trauma Xenobio
 using Robust.Shared.GameStates;
 using Content.Shared.EntityEffects;
 
-namespace Content.Goobstation.Shared.Xenobiology;
+namespace Content.Shared._Reserve.StatusEffects;
 
 /// <summary>
 /// Applies entity effects when this status effect is applied or removed.
@@ -25,4 +24,3 @@ public sealed partial class StatusEffectEffectsApplyComponent : Component
     [DataField]
     public EntityEffect[]? EffectsOnRemoval;
 }
-// Reserve edit end: Trauma Xenobio

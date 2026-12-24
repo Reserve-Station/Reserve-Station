@@ -34,6 +34,3 @@ xenobio-reagent-genderfluid-desc = Меняет пол человека, кот�
 xenobio-reagent-slime-toxin-desc = Токсин, который слайм впрыскивает в кровь жертвы во время охоты. Поддерживает жертву в критическом состоянии даже при нулевом объёме крови. Также обладает галлюциногенным и седативным эффектами.
 
 xenobio-reagent-slime-toxin-name = токсин слайма
-
-xenobio-reagent-nutrislime-name = нутрислайм
-xenobio-reagent-nutrislime-desc = Сильно концентрированная еда, сделанная специально для слаймов.

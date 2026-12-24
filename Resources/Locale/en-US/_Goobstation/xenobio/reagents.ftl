@@ -33,6 +33,3 @@ xenobio-reagent-toxin-advanced-desc = Turns any humanoid that ingests enough of 
 
 xenobio-reagent-genderfluid-name = Gender fluid
 xenobio-reagent-genderfluid-desc = Swaps genders of the person ingesting it. If this existed 100 years ago, humankind would probably have achieved world peace.
-
-xenobio-reagent-nutrislime-name = nutrislime
-xenobio-reagent-nutrislime-desc = Highly condensed superfood, specifically designed for slimes to eat.

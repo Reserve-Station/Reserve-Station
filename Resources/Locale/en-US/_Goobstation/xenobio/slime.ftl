@@ -20,9 +20,5 @@ slime-interaction-tame = It seems to like you now!
 
 slime-interaction-tame-fail = It seems to be not interested in you.
 
-mob-growth-name = { $stage } { $name }
 mob-growth-display-baby = baby
 mob-growth-display-adult = adult
-
-ent-Nutrislime = nutrislime
-    .desc = Perfect for feeding slimes, one clump should be enough for a baby slime to grow up and replicate.

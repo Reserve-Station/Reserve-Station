@@ -20,12 +20,8 @@ slime-interaction-tame = Кажется, теперь вы ему нравите
 
 slime-interaction-tame-fail = Похоже, вы его не интересуете.
 
-mob-growth-name = { $stage } { $name }
 mob-growth-display-baby = маленький
 mob-growth-display-adult = взрослый
 
 slime-latch-fail-already-latched = Вы не можете прицепиться к {$ent}, к нему уже прицепился кто-то другой!
 slime-eat-corpse-fail = Мы не можем съесть { $target }!
-
-ent-Nutrislime = нутрислайм
-    .desc = Идеальная еда для слаймов. Одного комка хватает, чтобы детёныш вырос и разделился.
