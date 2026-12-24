@@ -205,8 +205,10 @@ public abstract class SharedInternalsSystem : EntitySystem
 
     public void DisconnectTank(Entity<InternalsComponent> ent, bool forced = false)
     {
+        // Reserve edit start
         if (TryComp(ent.Comp.GasTankEntity, out GasTankComponent? tank))
-            _gasTank.DisconnectFromInternals((ent.Comp.GasTankEntity.Value, tank), forced: forced);
+            _gasTank.DisconnectFromInternals((ent.Comp.GasTankEntity.Value, tank), forced: true);
+        // Reserve edit end
 
         ent.Comp.GasTankEntity = null;
         Dirty(ent);
@@ -219,7 +221,7 @@ public abstract class SharedInternalsSystem : EntitySystem
             return false;
 
         if (TryComp(ent.Comp.GasTankEntity, out GasTankComponent? tank))
-            _gasTank.DisconnectFromInternals((ent.Comp.GasTankEntity.Value, tank));
+            _gasTank.DisconnectFromInternals((ent.Comp.GasTankEntity.Value, tank), forced: true); // Reserve edit: Fix gas tank user after deletion
 
         ent.Comp.GasTankEntity = tankEntity;
         Dirty(ent);
