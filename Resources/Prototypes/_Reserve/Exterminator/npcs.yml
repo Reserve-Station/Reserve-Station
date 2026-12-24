@@ -46,8 +46,8 @@
   parent: [MobTerminatorAIHostile, MobHumanTerminator]
   id: MobHumanTerminatorHostile
   components:
-  - type: Body
-    prototype: TerminatorFleshHostile
+  - type: ExterminatorFlesh
+    endoskeleton: MobTerminatorEndoskeletonHostile
   - type: SSDIndicator
     isSSD: false
 
@@ -59,8 +59,8 @@
   parent: [MobTerminatorAIFriendly, MobHumanTerminator]
   id: MobHumanTerminatorFriendly
   components:
-  - type: Body
-    prototype: TerminatorFleshFriendly
+  - type: ExterminatorFlesh
+    endoskeleton: MobTerminatorEndoskeletonFriendly
   - type: SSDIndicator
     isSSD: false
 
@@ -69,104 +69,3 @@
   id: MobTerminatorEndoskeletonFriendly
 
 # endregion Entities
-
-# region Bodies
-
-# Same as TerminatorFlesh, but the endoskeleton inside keeps the AI.
-- type: body
-  id: TerminatorFleshHostile
-  name: exterminator
-  root: chest
-  slots:
-    head:
-      part: HeadHuman
-      connections:
-      - chest
-      organs:
-        brain: MobTerminatorEndoskeletonHostile
-    chest:
-      part: ChestHuman
-      connections:
-      - groin
-      - right arm
-      - left arm
-      - head # Shitmed
-    groin:
-      part: GroinHuman
-      connections:
-      - right leg
-      - left leg
-    right arm:
-      part: RightArmHuman
-      connections:
-      - right hand
-    left arm:
-      part: LeftArmHuman
-      connections:
-      - left hand
-    right hand:
-      part: RightHandHuman
-    left hand:
-      part: LeftHandHuman
-    right leg:
-      part: RightLegHuman
-      connections:
-      - right foot
-    left leg:
-      part: LeftLegHuman
-      connections:
-      - left foot
-    right foot:
-      part: RightFootHuman
-    left foot:
-      part: LeftFootHuman
-
-- type: body
-  id: TerminatorFleshFriendly
-  name: exterminator
-  root: chest
-  slots:
-    head:
-      part: HeadHuman
-      connections:
-      - chest
-      organs:
-        brain: MobTerminatorEndoskeletonFriendly
-    chest:
-      part: ChestHuman
-      connections:
-      - groin
-      - right arm
-      - left arm
-      - head # Shitmed
-    groin:
-      part: GroinHuman
-      connections:
-      - right leg
-      - left leg
-    right arm:
-      part: RightArmHuman
-      connections:
-      - right hand
-    left arm:
-      part: LeftArmHuman
-      connections:
-      - left hand
-    right hand:
-      part: RightHandHuman
-    left hand:
-      part: LeftHandHuman
-    right leg:
-      part: RightLegHuman
-      connections:
-      - right foot
-    left leg:
-      part: LeftLegHuman
-      connections:
-      - left foot
-    right foot:
-      part: RightFootHuman
-    left foot:
-      part: LeftFootHuman
-
-# endregion Bodies

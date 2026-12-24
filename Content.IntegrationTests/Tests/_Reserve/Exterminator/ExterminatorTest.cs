@@ -5,8 +5,29 @@ using Content.Shared._Trauma.Throwing;
 using Content.Shared.Throwing;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Part;
+using Content.Shared.Body.Organ;
+using Content.Shared._Shitmed.Body;
+using Content.Shared._Shitmed.Targeting;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared.Weapons.Melee;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Nutrition.Components;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry;
+using Content.Shared.Chemistry.Reaction;
+using Content.Shared.Temperature.Components;
 using Content.Server._Reserve.Exterminator;
 using Content.Server.Body.Components;
+using Content.Server.Atmos.Components;
+using Content.Server._EinsteinEngines.Language;
+using Content.Shared.Speech;
+using Content.Shared.ActionBlocker;
+using Content.Server._Reserve.Mood;
+using Content.Shared._Reserve.Mood;
+using Robust.Shared.Containers;
 using Content.Server.Antag.Components;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
@@ -33,6 +54,221 @@ namespace Content.IntegrationTests.Tests._Reserve.Exterminator;
 [TestFixture]
 public sealed class ExterminatorTest
 {
+    [TestCase("MobHumanTerminator", 25)]
+    [TestCase("MobTerminatorEndoskeleton", 30)]
+    [TestCase("MobHumanTerminatorHostile", 25)]
+    [TestCase("MobHumanTerminatorFriendly", 25)]
+    [TestCase("MobTerminatorEndoskeletonHostile", 30)]
+    [TestCase("MobTerminatorEndoskeletonFriendly", 30)]
+    public async Task BodyPartsTakeLocalizedDamage(string prototype, int punchDamage)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var body = server.System<SharedBodySystem>();
+        var damage = server.System<DamageableSystem>();
+        var protos = server.ResolveDependency<IPrototypeManager>();
+        await server.WaitAssertion(() =>
+        {
+            var mob = entities.SpawnEntity(prototype, map.GridCoords);
+            Assert.That(entities.GetComponent<MeleeWeaponComponent>(mob).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(punchDamage)));
+            Assert.That(entities.GetComponent<BodyComponent>(mob).BodyType, Is.EqualTo(BodyType.Complex));
+            Assert.That(body.GetBodyChildren(mob).Count(), Is.EqualTo(11));
+            Assert.That(entities.HasComponent<HungerComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<RespiratorComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<BarotraumaComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<MetabolizerComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<ReactiveComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<TemperatureDamageComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<ThirstComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<MoodComponent>(mob), Is.False);
+            Assert.That(entities.HasComponent<NetMoodComponent>(mob), Is.False);
+            var languages = server.System<LanguageSystem>();
+            Assert.That(languages.GetSpokenLanguages(mob).Select(l => l.Id), Does.Contain("RobotTalk"));
+            Assert.That(languages.GetSpokenLanguages(mob).Count, Is.EqualTo(18));
+            Assert.That(languages.GetUnderstoodLanguages(mob).Select(l => l.Id), Does.Contain("Sign"));
+            var arm = body.GetBodyChildrenOfType(mob, BodyPartType.Arm, symmetry: BodyPartSymmetry.Left).Single().Id;
+            var chest = body.GetBodyChildrenOfType(mob, BodyPartType.Chest).Single().Id;
+            Assert.That(entities.HasComponent<WoundableComponent>(arm), Is.True);
+            var blunt = protos.Index<DamageTypePrototype>("Blunt");
+            damage.TryChangeDamage(mob, new DamageSpecifier(blunt, FixedPoint2.New(20)), true,
+                targetPart: TargetBodyPart.LeftArm, canMiss: false);
+            Assert.That(entities.GetComponent<DamageableComponent>(arm).TotalDamage, Is.EqualTo(FixedPoint2.New(20)));
+            Assert.That(entities.GetComponent<DamageableComponent>(chest).TotalDamage, Is.EqualTo(FixedPoint2.Zero));
+            Assert.That(entities.GetComponent<DamageableComponent>(mob).TotalDamage, Is.EqualTo(FixedPoint2.New(20)));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task EndoskeletonLeavesSpeakingSkullAndTransplantableLimbs()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var body = server.System<SharedBodySystem>();
+        var minds = server.System<SharedMindSystem>();
+        var damage = server.System<DamageableSystem>();
+        var languages = server.System<LanguageSystem>();
+        var blocker = server.System<ActionBlockerSystem>();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var map = await pair.CreateTestMap();
+        EntityUid endo = default;
+        EntityUid skull = default;
+        EntityUid mindId = default;
+        EntityUid[] limbs = [];
+        await server.WaitAssertion(() =>
+        {
+            endo = entities.SpawnEntity("MobTerminatorEndoskeleton", map.GridCoords);
+            skull = body.GetBodyChildrenOfType(endo, BodyPartType.Head).Single().Id;
+            limbs = body.GetBodyChildren(endo).Where(p => p.Component.PartType is BodyPartType.Arm or BodyPartType.Leg).Select(p => p.Id).ToArray();
+            var mind = minds.CreateMind(null, "Exterminator");
+            mindId = mind.Owner;
+            minds.TransferTo(mind.Owner, endo);
+            var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
+            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(300)), true,
+                targetPart: TargetBodyPart.Chest, canMiss: false);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.EntityExists(endo), Is.False);
+            Assert.That(entities.EntityExists(skull), Is.True);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(skull));
+            Assert.That(entities.GetComponent<SpeechComponent>(skull).Enabled, Is.True);
+            Assert.That(blocker.CanSpeak(skull), Is.True);
+            Assert.That(languages.GetSpokenLanguages(skull).Count, Is.EqualTo(18));
+            var salvaged = limbs.Where(entities.EntityExists).ToArray();
+            Assert.That(salvaged.Length, Is.EqualTo(2));
+            var limb = salvaged[0];
+            var part = entities.GetComponent<BodyPartComponent>(limb);
+            Assert.That(part.Body, Is.Null);
+            var human = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var oldPart = body.GetBodyChildrenOfType(human, part.PartType, symmetry: part.Symmetry).Single().Id;
+            Assert.That(body.TryGetParentBodyPart(oldPart, out var parent, out _), Is.True);
+            var slot = $"{part.Symmetry.ToString().ToLowerInvariant()} {part.PartType.ToString().ToLowerInvariant()}";
+            Assert.That(body.TryDetachPart(oldPart), Is.True);
+            Assert.That(body.AttachPart(parent!.Value, slot, limb), Is.True);
+            var target = body.GetTargetBodyPart((limb, part));
+            var slash = prototypes.Index<DamageTypePrototype>("Slash");
+            var before = entities.GetComponent<DamageableComponent>(limb).TotalDamage;
+            damage.TryChangeDamage(human, new DamageSpecifier(slash, FixedPoint2.New(30)),
+                targetPart: target, canMiss: false);
+            Assert.That(entities.GetComponent<DamageableComponent>(limb).TotalDamage, Is.EqualTo(before));
+            var oldHead = body.GetBodyChildrenOfType(human, BodyPartType.Head).Single().Id;
+            Assert.That(body.TryGetParentBodyPart(oldHead, out var neck, out _), Is.True);
+            Assert.That(body.TryDetachPart(oldHead), Is.True);
+            Assert.That(body.AttachPart(neck!.Value, "head", skull), Is.True);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(human));
+            Assert.That(body.TryDetachPart(skull), Is.True);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(skull));
+        });
+        await pair.CleanReturnAsync();
+    }
+    [Test]
+    public async Task HiddenEndoskeletonAndChemicalImmunityAfterOrganLoss()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var body = server.System<SharedBodySystem>();
+        var damage = server.System<DamageableSystem>();
+        var blood = server.System<SharedBloodstreamSystem>();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var hands = server.System<SharedHandsSystem>();
+        var containers = server.System<SharedContainerSystem>();
+        var minds = server.System<SharedMindSystem>();
+        EntityUid flesh = default;
+        FixedPoint2 beforeTopical = default;
+        await server.WaitAssertion(() =>
+        {
+            flesh = entities.SpawnEntity("MobHumanTerminator", map.GridCoords);
+            var organs = body.GetBodyOrgans(flesh).ToArray();
+            Assert.That(organs.Length, Is.EqualTo(7));
+            Assert.That(organs.Any(o => entities.HasComponent<ExterminatorEndoskeletonComponent>(o.Id)), Is.False);
+            var chest = body.GetBodyChildrenOfType(flesh, BodyPartType.Chest).Single().Id;
+            Assert.That(containers.TryGetContainer(chest, ExterminatorFleshComponent.CoreContainerId, out var coreSlot), Is.True);
+            var core = coreSlot!.ContainedEntities.Single();
+            Assert.That(entities.HasComponent<ExterminatorEndoskeletonComponent>(core), Is.True);
+            Assert.That(entities.HasComponent<OrganComponent>(core), Is.False);
+            Assert.That(entities.HasComponent<MetabolizerComponent>(flesh), Is.False);
+            var mind = minds.CreateMind(null, "Exterminator");
+            minds.TransferTo(mind.Owner, flesh);
+            foreach (var organ in organs)
+                Assert.That(body.TryRemoveOrgan(organ.Id), Is.True);
+            Assert.That(body.GetBodyOrgans(flesh).Any(), Is.False);
+            Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(flesh));
+            Assert.That(coreSlot.ContainedEntities.Single(), Is.EqualTo(core));
+            Assert.That(entities.GetComponent<DamageableComponent>(flesh).TotalDamage, Is.EqualTo(FixedPoint2.Zero));
+            var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
+            damage.TryChangeDamage(flesh, new DamageSpecifier(blunt, FixedPoint2.New(20)), true,
+                targetPart: TargetBodyPart.Chest, canMiss: false);
+            var med = new Solution();
+            med.AddReagent("Bicaridine", FixedPoint2.New(10));
+            med.AddReagent("SulfuricAcid", FixedPoint2.New(10));
+            med.AddReagent("Lexorin", FixedPoint2.New(10));
+            server.System<ReactiveSystem>().DoEntityReaction(flesh, med, ReactionMethod.Touch);
+            var heart = entities.SpawnEntity("OrganHumanHeart", map.GridCoords);
+            Assert.That(body.InsertOrgan(chest, heart, "heart"), Is.True);
+            Assert.That(entities.HasComponent<MetabolizerComponent>(heart), Is.True);
+            Assert.That(blood.TryAddToBloodstream(flesh, med), Is.True);
+        });
+        await pair.RunTicksSync(240);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.GetComponent<DamageableComponent>(flesh).TotalDamage, Is.EqualTo(FixedPoint2.New(20)));
+            var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
+            damage.TryChangeDamage(flesh, new DamageSpecifier(blunt, FixedPoint2.New(10)), true,
+                targetPart: TargetBodyPart.Chest, canMiss: false);
+            var pack = entities.SpawnEntity("Brutepack", map.GridCoords);
+            Assert.That(hands.TryPickupAnyHand(flesh, pack), Is.True);
+            beforeTopical = entities.GetComponent<DamageableComponent>(flesh).TotalDamage;
+            var use = new UseInHandEvent(flesh);
+            entities.EventBus.RaiseLocalEvent(pack, use);
+            Assert.That(use.Handled, Is.True);
+        });
+        await pair.RunTicksSync(600);
+        await server.WaitAssertion(() => Assert.That(entities.GetComponent<DamageableComponent>(flesh).TotalDamage, Is.LessThan(beforeTopical)));
+        await pair.CleanReturnAsync();
+    }
+    [TestCase("MobHumanTerminator")]
+    [TestCase("MobHumanTerminatorHostile")]
+    [TestCase("MobHumanTerminatorFriendly")]
+    public async Task LosingTheShellHeadRevealsTheSameEndoskeleton(string prototype)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var body = server.System<SharedBodySystem>();
+        var minds = server.System<SharedMindSystem>();
+        var containers = server.System<SharedContainerSystem>();
+        var map = await pair.CreateTestMap();
+        EntityUid flesh = default;
+        EntityUid core = default;
+        EntityUid mindId = default;
+        await server.WaitAssertion(() =>
+        {
+            flesh = entities.SpawnEntity(prototype, map.GridCoords);
+            var head = body.GetBodyChildrenOfType(flesh, BodyPartType.Head).Single().Id;
+            var chest = body.GetBodyChildrenOfType(flesh, BodyPartType.Chest).Single().Id;
+            Assert.That(containers.TryGetContainer(chest, ExterminatorFleshComponent.CoreContainerId, out var slot), Is.True);
+            core = slot!.ContainedEntities.Single();
+            var mind = minds.CreateMind(null, "Exterminator");
+            mindId = mind.Owner;
+            minds.TransferTo(mind.Owner, flesh);
+            Assert.That(body.TryDetachPart(head), Is.True);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.EntityExists(flesh), Is.False);
+            Assert.That(entities.GetComponent<MindComponent>(mindId).OwnedEntity, Is.EqualTo(core));
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task BloodLossDoesNotHarmFlesh()
     {
@@ -141,12 +377,12 @@ public sealed class ExterminatorTest
             Assert.That(states.IsAlive(flesh), Is.True);
 
             var type = prototypes.Index<DamageTypePrototype>(damageType);
-            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(threshold - hit)), ignoreResistances);
+            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(threshold - hit)), ignoreResistances, targetPart: TargetBodyPart.Chest, canMiss: false);
             if (!ignoreResistances)
                 Assert.That(entities.GetComponent<DamageableComponent>(flesh).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(199)));
             Assert.That(states.IsAlive(flesh), Is.True);
             Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(flesh));
-            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(hit)), ignoreResistances);
+            damage.TryChangeDamage(flesh, new DamageSpecifier(type, FixedPoint2.New(hit)), ignoreResistances, targetPart: TargetBodyPart.Chest, canMiss: false);
         });
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
@@ -168,12 +404,12 @@ public sealed class ExterminatorTest
             Assert.That(entities.HasComponent<HandsComponent>(endo), Is.False);
             Assert.That(mind.Objectives, Has.Count.EqualTo(2));
             var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
-            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(200)), ignoreResistances);
+            damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(300)), ignoreResistances, targetPart: TargetBodyPart.Chest, canMiss: false);
             if (!ignoreResistances)
             {
-                Assert.That(entities.GetComponent<DamageableComponent>(endo).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(195)));
+                Assert.That(entities.GetComponent<DamageableComponent>(endo).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(295)));
                 Assert.That(states.IsDead(endo), Is.False);
-                damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(10)));
+                damage.TryChangeDamage(endo, new DamageSpecifier(blunt, FixedPoint2.New(10)), targetPart: TargetBodyPart.Chest, canMiss: false);
             }
         });
         await pair.RunTicksSync(5);

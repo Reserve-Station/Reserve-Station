@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Server.Body.Components;
+using Content.Server._Reserve.Exterminator;
 using Content.Shared.Bed.Sleep; // Shitmed Change
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
@@ -104,6 +105,11 @@ public sealed class MetabolizerSystem : SharedMetabolizerSystem
     private void TryMetabolize(Entity<MetabolizerComponent, OrganComponent?, SolutionContainerManagerComponent?> ent)
     {
         _organQuery.Resolve(ent, ref ent.Comp2, logMissing: false);
+
+        // Reserve: Transplanted biological organs cannot metabolize reagents in an exterminator.
+        var bodyOwner = ent.Comp2?.Body ?? ent.Owner;
+        if (HasComp<ExterminatorFleshComponent>(bodyOwner) || HasComp<ExterminatorEndoskeletonComponent>(bodyOwner))
+            return;
 
         // First step is get the solution we actually care about
         var solutionName = ent.Comp1.SolutionName;

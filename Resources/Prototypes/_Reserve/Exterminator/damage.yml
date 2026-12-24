@@ -21,7 +21,8 @@
     # zap
     Shock: 1.5
     Cold: 0.25
-    Caustic: 0.25
+    Caustic: 0.0
+    Asphyxiation: 0.0
     # doesnt have organs to poison
     Poison: 0.0
     Cellular: 0.0
