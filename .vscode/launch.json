@@ -212,6 +212,14 @@
             "preLaunchTask": "build"
         },
         {
+            "name": "Server/Client - DebugOpt - (No preload)",
+            "configurations": [
+                "Server - DebugOpt",
+                "Client - DebugOpt - (No preload)"
+            ],
+            "preLaunchTask": "build - DebugOpt"
+        },
+        {
             "name": "Server/Client - Tools",
             "configurations": [
                 "Server - Tools",
