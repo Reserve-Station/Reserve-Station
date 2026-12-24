@@ -49,6 +49,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ISharedAdminLogManager _admin = default!;
     [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private GhostRoleSystem _ghost  = default!;
     [Dependency] private CollectiveMindUpdateSystem _collective = default!;
@@ -270,6 +271,7 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
 
             // fish head...
             var dummy = Spawn("FoodMeatFish", MapCoordinates.Nullspace);
+            _metaData.SetEntityName(dummy, Name(host)); // shown in LOOC
             Container.Insert(dummy, infestedComp.ControlContainer);
 
             _mind.TransferTo(controledMind, dummy);
@@ -374,7 +376,8 @@ public sealed partial class CorticalBorerSystem : SharedCorticalBorerSystem
         // Return everyone to their own bodies
         if (!TerminatingOrDeleted(infestedComp.BorerMindId))
             _mind.TransferTo(infestedComp.BorerMindId, infestedComp.Borer);
-        if (!TerminatingOrDeleted(infestedComp.OriginalMindId) && infestedComp.OriginalMindId.HasValue)
+        // If the host is being deleted, its player is ghosted together with the dummy below.
+        if (!TerminatingOrDeleted(infested) && !TerminatingOrDeleted(infestedComp.OriginalMindId) && infestedComp.OriginalMindId.HasValue)
             _mind.TransferTo(infestedComp.OriginalMindId.Value, infested);
 
         if (TryComp<CollectiveMindComponent>(host, out var collectiveComp))

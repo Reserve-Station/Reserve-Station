@@ -4,10 +4,12 @@ using System.Linq;
 using Content.Goobstation.Server._Reserve.CorticalBorer;
 using Content.Goobstation.Shared._Reserve.CorticalBorer;
 using Content.Goobstation.Shared._Reserve.CorticalBorer.Components;
+using Content.Server.Ghost;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.Actions;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Ghost;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.MedicalScanner;
 using Content.Shared.Mind;
@@ -106,6 +108,64 @@ public sealed class CorticalBorerTest
             Assert.That(ui.IsUiOpen(worm, HealthAnalyzerUiKey.Key, host), Is.False);
         });
         await pair.RunTicksSync(3);
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task LeavingControlledHostFreesBothBodies(bool deleteHost)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true, DummyTicker = false });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var ents = server.EntMan;
+        var minds = server.System<SharedMindSystem>();
+        var system = server.System<CorticalBorerSystem>();
+        var hostSession = (await server.AddDummySessions(1)).Single();
+        await pair.RunTicksSync(5);
+        EntityUid worm = default, host = default;
+        Entity<MindComponent> wormMind = default, hostMind = default;
+        await server.WaitAssertion(() =>
+        {
+            worm = ents.SpawnEntity("MobCorticalBorer", map.GridCoords);
+            host = ents.SpawnEntity("MobHuman", map.GridCoords);
+            wormMind = minds.CreateMind(pair.Player!.UserId, "Borer");
+            hostMind = minds.CreateMind(hostSession.UserId, "Host");
+            minds.TransferTo(wormMind.Owner, worm);
+            minds.TransferTo(hostMind.Owner, host);
+            Assert.That(ents.GetComponent<GhostRoleComponent>(worm).Taken, Is.True);
+            var borer = new Entity<CorticalBorerComponent>(worm, ents.GetComponent<CorticalBorerComponent>(worm));
+            system.InfestTarget(borer, host);
+            system.TakeControlHost(borer, ents.GetComponent<CorticalBorerInfestedComponent>(host));
+            Assert.That(pair.Player.AttachedEntity, Is.EqualTo(host));
+            Assert.That(ents.GetComponent<MetaDataComponent>(hostSession.AttachedEntity!.Value).EntityName,
+                Is.EqualTo(ents.GetComponent<MetaDataComponent>(host).EntityName));
+
+            if (deleteHost)
+                ents.DeleteEntity(host);
+            else
+                Assert.That(server.System<GhostSystem>().OnGhostAttempt(wormMind.Owner, false), Is.True);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            var borer = ents.GetComponent<CorticalBorerComponent>(worm);
+            Assert.That(borer.ControlingHost, Is.False);
+            Assert.That(borer.Host, Is.Null);
+            if (deleteHost)
+            {
+                Assert.That(wormMind.Comp.OwnedEntity, Is.EqualTo(worm));
+                Assert.That(pair.Player!.AttachedEntity, Is.EqualTo(worm));
+                Assert.That(ents.HasComponent<GhostComponent>(hostSession.AttachedEntity), Is.True);
+                return;
+            }
+
+            Assert.That(ents.HasComponent<GhostComponent>(pair.Player!.AttachedEntity), Is.True);
+            Assert.That(hostMind.Comp.OwnedEntity, Is.EqualTo(host));
+            Assert.That(hostSession.AttachedEntity, Is.EqualTo(host));
+            Assert.That(minds.TryGetMind(worm, out _, out _), Is.False);
+            Assert.That(ents.GetComponent<GhostRoleComponent>(worm).Taken, Is.False);
+        });
         await pair.CleanReturnAsync();
     }
 

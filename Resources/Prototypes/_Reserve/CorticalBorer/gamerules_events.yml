@@ -13,10 +13,11 @@
     minimumPlayers: 12
     earliestStart: 20
     reoccurrenceDelay: 35
+    chaos: { Hostile: 20, Medical: 15 }
     eventType: HostilesSpawn
   - type: GameRule
     chaosScore: 100
   - type: RandomMultipleSpawnRule
     prototype: SpawnPointGhostCorticalBorer
     minAmount: 1
-    maxAmount: 2
+    maxAmount: 3 # exclusive

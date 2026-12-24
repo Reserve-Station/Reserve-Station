@@ -17,6 +17,8 @@ public sealed partial class CorticalBorerInfestedSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private CorticalBorerSystem _borer = default!;
 
+    private readonly List<EntityUid> _abandonedHosts = new();
+
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -26,6 +28,21 @@ public sealed partial class CorticalBorerInfestedSystem : EntitySystem
         SubscribeLocalEvent<CorticalBorerInfestedComponent, BodyPartRemovedEvent>(OnBodyPartRemoved);
         SubscribeLocalEvent<CorticalBorerInfestedComponent, MobStateChangedEvent>(OnStateChange);
         SubscribeLocalEvent<CorticalBorerInfestedComponent, MindRemovedMessage>(OnMindRemoved);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        foreach (var host in _abandonedHosts)
+        {
+            if (!TryComp<CorticalBorerInfestedComponent>(host, out var infested) || TerminatingOrDeleted(host))
+                continue;
+
+            _borer.EndControl((host, infested));
+            _borer.TryEjectBorer(infested.Borer);
+        }
+        _abandonedHosts.Clear();
     }
 
     private void OnInit(Entity<CorticalBorerInfestedComponent> infested, ref MapInitEvent args)
@@ -77,10 +94,13 @@ public sealed partial class CorticalBorerInfestedSystem : EntitySystem
 
     private void OnMindRemoved(Entity<CorticalBorerInfestedComponent> infected, ref MindRemovedMessage args)
     {
-        if (!infected.Comp.Borer.Comp.ControlingHost)
+        // Host deletion is handled by CorticalBorerSystem, which returns the borer's mind to the worm.
+        if (!infected.Comp.Borer.Comp.ControlingHost || TerminatingOrDeleted(infected))
             return;
 
-        _borer.EndControl(infected);
-        _borer.TryEjectBorer(infected.Comp.Borer);
+        // The borer's player left for good, so their mind must not be pulled back into the worm.
+        infected.Comp.BorerMindId = EntityUid.Invalid;
+        // The leaving player is still attached to the host here, so the host can't get its mind back until the transfer is over.
+        _abandonedHosts.Add(infected);
     }
 }
