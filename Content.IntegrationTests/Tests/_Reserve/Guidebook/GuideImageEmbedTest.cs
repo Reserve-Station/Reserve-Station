@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests._Reserve.Guidebook;
 [TestOf(typeof(GuideImageEmbed))]
 public sealed class GuideImageEmbedTest
 {
-    private const string TestGifPath = "/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif";
+    private const string TestGifPath = "/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif";
     [Test]
     public async Task ParsePngImageWithCaptionAndScale()
     {

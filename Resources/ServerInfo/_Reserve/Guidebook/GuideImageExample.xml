@@ -7,53 +7,53 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 [color=#00FFFF]GuideImageEmbed[/color]
 
 ## Оригинальный размер и Scale (PNG)
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (оригинал, без параметров)" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (Scale=0.6567)" Scale="0.6567" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (Scale=2)" Scale="2" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (оригинал, без параметров)" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (Scale=0.6567)" Scale="0.6567" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (Scale=2)" Scale="2" />
 
 ## Оригинальный размер и Scale (GIF)
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (оригинал, без параметров)" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (Scale=0.5)" Scale="0.5" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (Scale=1.5)" Scale="1.5" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (оригинал, без параметров)" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (Scale=0.5)" Scale="0.5" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (Scale=1.5)" Scale="1.5" />
 
 ## Width / Height (PNG)
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (Width=240)" Width="240" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (Height=96)" Height="96" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG (Width=220 Height=100)" Width="220" Height="100" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (Width=240)" Width="240" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (Height=96)" Height="96" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG (Width=220 Height=100)" Width="220" Height="100" />
 
 ## Width / Height (GIF)
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (Width=320)" Width="320" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (Height=120)" Height="120" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF (Width=220 Height=100)" Width="220" Height="100" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (Width=320)" Width="320" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (Height=120)" Height="120" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF (Width=220 Height=100)" Width="220" Height="100" />
 
 ## Выравнивание (HorizontalAlignment)
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Left" Width="128" HorizontalAlignment="Left" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Center" Width="128" HorizontalAlignment="Center" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Right" Width="128" HorizontalAlignment="Right" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Stretch" Width="128" HorizontalAlignment="Stretch" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Left" Width="128" HorizontalAlignment="Left" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Center" Width="128" HorizontalAlignment="Center" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Right" Width="128" HorizontalAlignment="Right" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Stretch" Width="128" HorizontalAlignment="Stretch" />
 
 ## Отступы (Margin: 1, 2 и 4 значения) и без подписи
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="Margin=16" Width="96" Margin="16" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Width="96" Margin="16 24" />
-<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Margin=8 24 4 12" Width="96" Margin="8 24 4 12" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="Margin=16" Width="96" Margin="16" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Width="96" Margin="16 24" />
+<GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Margin=8 24 4 12" Width="96" Margin="8 24 4 12" />
 
 ## В ряд (Box)
 <Box Orientation="Horizontal" HorizontalAlignment="Center">
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="PNG" Width="128" />
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="GIF" Width="128" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="PNG" Width="128" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="GIF" Width="128" />
 </Box>
 
 ## Изображение рядом с текстом
 <Box Orientation="Horizontal" HorizontalAlignment="Left">
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Width="96" Margin="0 0 12 0" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Width="96" Margin="0 0 12 0" />
   Пример текста рядом с картинкой внутри горизонтального Box.
 </Box>
 
 ## Сетка (Table)
 <Table Columns="2">
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Ячейка 1 (PNG)" Width="96" />
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="Ячейка 2 (GIF)" Width="96" />
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_animation.gif" Caption="Ячейка 3 (GIF)" Width="96" />
-  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/example_image.png" Caption="Ячейка 4 (PNG)" Width="96" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Ячейка 1 (PNG)" Width="96" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="Ячейка 2 (GIF)" Width="96" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/sentry_drone.gif" Caption="Ячейка 3 (GIF)" Width="96" />
+  <GuideImageEmbed Path="/Textures/_Reserve/Guidebook/TestGuidebook/shield_drone.png" Caption="Ячейка 4 (PNG)" Width="96" />
 </Table>
 </Document>

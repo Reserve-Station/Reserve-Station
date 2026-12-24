@@ -1,6 +1,13 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- files: ["example_image.png", "example_animation.gif"]
-  license: "CC0-1.0"
-  copyright: "Public domain."
-  source: "https://github.com/Reserve-Station/Reserve-Station"
+- files: ["shield_drone.png"]
+  license: "Custom"
+  copyright: "Made by Ceterai. All rights reserved. Used in Reserve Station with the author's permission."
+  source: "https://ceterai.github.io/MyEnternia/Wiki/Shieldrone/"
+
+- files: ["sentry_drone.gif"]
+  license: "Custom"
+  copyright: "Made by Ceterai. All rights reserved. Used in Reserve Station with the author's permission."
+  source: "https://ceterai.github.io/MyEnternia/Wiki/SentryDrone/"
