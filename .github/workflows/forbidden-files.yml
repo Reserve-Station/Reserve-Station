@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: Made by Ceterai on GitHub for Reserve Station.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: "CI: Forbidden Files"
+
+# pull_request_target runs our copy of this file, so a PR can't edit the check out.
+# It has to stay read-only and must never check out or run code from the PR.
+on:
+  pull_request_target:
+    types: [ opened, reopened, synchronize ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  forbidden-files:
+    name: Forbidden Files
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check for executables, archives and stray scripts
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        shopt -s nocasematch
+
+        binaries='\.(dll|exe|so|dylib|msi|msix|scr|com|pif|cpl|sys|lnk|jar|nupkg|zip|7z|rar|tar|gz|tgz|bz2|xz|iso|cab)(\.[0-9]+)*[. ]*$'
+        scripts='\.(bat|cmd|ps1|psm1|vbs|vbe|wsf|hta|reg)[. ]*$'
+
+        # Only file names are fetched, not their contents. The PR files API stops at 3000 files, upstream merges have more.
+        merge_base=$(gh api "repos/$REPO/compare/$BASE_SHA...$HEAD_SHA" --jq .merge_base_commit.sha)
+        git init -q .
+        git fetch -q --depth=1 --filter=blob:none "$GITHUB_SERVER_URL/$REPO" "$merge_base" "$HEAD_SHA"
+        git diff-tree -r -z --no-renames --name-status --diff-filter=AMT "$merge_base" "$HEAD_SHA" > "$RUNNER_TEMP/changed"
+
+        failed=0
+        while IFS= read -r -d '' status && IFS= read -r -d '' path; do
+          if [[ "$path" =~ $binaries ]]; then
+            printf '::error::Executable or archive: %q\n' "$path"
+            failed=1
+          elif [[ "$status" == A && "$path" =~ $scripts && ! "$path" =~ ^(Scripts|Tools)/ ]]; then
+            printf '::error::New script outside Scripts/ and Tools/: %q\n' "$path"
+            failed=1
+          fi
+        done < "$RUNNER_TEMP/changed"
+
+        if [[ $failed == 1 ]]; then
+          echo "These files can run code on the computers of anyone who opens them. Remove them, or ask a maintainer if they are needed."
+          exit 1
+        fi
+        echo "No forbidden files found."

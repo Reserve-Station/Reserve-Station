@@ -23,7 +23,7 @@ jobs:
 
     - name: Pull engine updates
       id: engine
-      uses: space-wizards/submodule-dependency@v0.1.5
+      uses: space-wizards/submodule-dependency@548a726da00ca348ce9e1ea9f026da8f528caa71 # v0.1.5
 
     - name: Check for CRLF
       if: ${{ !cancelled() && steps.engine.outcome == 'success' && github.event_name == 'pull_request' && github.event.pull_request.draft == false }}
@@ -31,7 +31,7 @@ jobs:
 
     - name: Validate map files
       if: ${{ !cancelled() && steps.engine.outcome == 'success' && github.event.pull_request.draft == false }}
-      uses: PaulRitter/yaml-schema-validator@v1
+      uses: PaulRitter/yaml-schema-validator@3d153666aa5d5cd6af5fd030c364aec8d8bfd7f4 # v1
       with:
         schema: RobustToolbox/Schemas/mapfile.yml
         path_pattern: .*Resources/Maps/.*
@@ -40,7 +40,7 @@ jobs:
 
     - name: Validate RGAs
       if: ${{ !cancelled() && steps.engine.outcome == 'success' && github.event.pull_request.draft == false }}
-      uses: PaulRitter/yaml-schema-validator@v1
+      uses: PaulRitter/yaml-schema-validator@3d153666aa5d5cd6af5fd030c364aec8d8bfd7f4 # v1
       with:
         schema: .github/Schemas/rga.yml
         path_pattern: .*attributions.ya?ml$
