@@ -19,12 +19,6 @@ public sealed partial class ShowHealthBarsComponent : Component
     public bool WorksInHands;
 
     /// <summary>
-    /// Allows a guardian to see its linked host instead of every nearby mob.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool GuardianHostOnly;
-
-    /// <summary>
     /// Displays health bars of the damage containers.
     /// </summary>
     [DataField, AutoNetworkedField] // Shitmed Change

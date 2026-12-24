@@ -18,12 +18,6 @@ public sealed partial class ShowHealthIconsComponent : Component
     public bool WorksInHands;
 
     /// <summary>
-    /// Allows a guardian to see its linked host instead of every nearby mob.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool GuardianHostOnly;
-
-    /// <summary>
     /// Displays health status icons of the damage containers.
     /// </summary>
     [DataField]

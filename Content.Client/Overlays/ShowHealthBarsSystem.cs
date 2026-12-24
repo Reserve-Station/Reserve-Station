@@ -4,7 +4,6 @@ using Content.Shared.Hands; // Goobstation
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Overlays;
@@ -16,7 +15,6 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
 {
     [Dependency] private readonly IOverlayManager _overlayMan = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
 
     private EntityHealthBarOverlay _overlay = default!;
 
@@ -28,7 +26,7 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
 
         SubscribeLocalEvent<ShowHealthBarsComponent, AfterAutoHandleStateEvent>(OnHandleState);
 
-        _overlay = new(EntityManager, _prototype, _player);
+        _overlay = new(EntityManager, _prototype);
     }
 
     private void OnHandleState(Entity<ShowHealthBarsComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -41,18 +39,10 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
         base.UpdateInternal(component);
 
         _overlay.DamageContainers.Clear();
-        _overlay.GuardianHostOnly = false;
         _overlay.StatusIcon = null;
 
         foreach (var comp in component.Components)
         {
-            if (comp.GuardianHostOnly)
-            {
-                _overlay.GuardianHostOnly = true;
-                _overlay.StatusIcon = comp.HealthStatusIcon;
-                continue;
-            }
-
             foreach (var damageContainerId in comp.DamageContainers)
             {
                 _overlay.DamageContainers.Add(damageContainerId);
@@ -72,7 +62,6 @@ public sealed class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealthBarsComp
         base.DeactivateInternal();
 
         _overlay.DamageContainers.Clear();
-        _overlay.GuardianHostOnly = false;
         _overlayMan.RemoveOverlay(_overlay);
     }
 

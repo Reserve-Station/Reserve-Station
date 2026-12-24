@@ -6,10 +6,6 @@
   parent: MobHoloparasiteShell
   components:
   - type: ReserveGuardian
-  - type: ShowHealthBars
-    guardianHostOnly: true
-  - type: ShowHealthIcons
-    guardianHostOnly: true
   - type: Puller
     needsHands: false
   - type: RandomSprite

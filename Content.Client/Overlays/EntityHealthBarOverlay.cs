@@ -3,8 +3,6 @@
 using System.Numerics;
 using Content.Client.StatusIcon;
 using Content.Client.UserInterface.Systems;
-using Content.Shared._Goobstation.Wizard.Guardian;
-using Robust.Client.Player;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components; // Shitmed Change
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
@@ -29,7 +27,6 @@ public sealed class EntityHealthBarOverlay : Overlay
 {
     private readonly IEntityManager _entManager;
     private readonly IPrototypeManager _prototype;
-    private readonly IPlayerManager _player;
 
     private readonly SharedTransformSystem _transform;
     private readonly MobStateSystem _mobStateSystem;
@@ -41,29 +38,18 @@ public sealed class EntityHealthBarOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
     public HashSet<string> DamageContainers = new();
-    public bool GuardianHostOnly;
     public ProtoId<HealthIconPrototype>? StatusIcon;
 
-    public EntityHealthBarOverlay(IEntityManager entManager, IPrototypeManager prototype, IPlayerManager player)
+    public EntityHealthBarOverlay(IEntityManager entManager, IPrototypeManager prototype)
     {
         _entManager = entManager;
         _prototype = prototype;
-        _player = player;
         _transform = _entManager.System<SharedTransformSystem>();
         _mobStateSystem = _entManager.System<MobStateSystem>();
         _mobThresholdSystem = _entManager.System<MobThresholdSystem>();
         _statusIconSystem = _entManager.System<StatusIconSystem>();
         _spriteSystem = _entManager.System<SpriteSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
-    }
-
-    public bool ShouldShow(EntityUid target, DamageableComponent damage)
-    {
-        if (GuardianHostOnly && _entManager.TryGetComponent<GuardianSharedComponent>(_player.LocalEntity, out var link) &&
-            link.Host == target)
-            return true;
-
-        return damage.DamageContainerID != null && DamageContainers.Contains(damage.DamageContainerID);
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -92,7 +78,7 @@ public sealed class EntityHealthBarOverlay : Overlay
                 xform.MapID != args.MapId)
                 continue;
 
-            if (!ShouldShow(uid, damageableComponent))
+            if (damageableComponent.DamageContainerID == null || !DamageContainers.Contains(damageableComponent.DamageContainerID))
                 continue;
 
             // we use the status icon component bounds if specified otherwise use sprite

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+﻿// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using System.Text;
@@ -12,7 +12,6 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.PartStatus.Events;
 using Content.Shared.Body.Part;
-using Content.Shared.Body.Components;
 using Content.Shared.Chat;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Player;
@@ -77,8 +76,7 @@ public sealed class PartStatusSystem : EntitySystem
 
         if (_mobStateSystem.IsIncapacitated(entity) ||
             !TryComp<ActorComponent>(entity, out var actor) ||
-            !TryComp<BodyComponent>(entity, out var body) ||
-            !_bodySystem.TryGetRootPart(entity, out var rootPart, body))
+            !_bodySystem.TryGetRootPart(entity, out var rootPart))
             return;
 
         var partStatusSet = CollectPartStatuses(rootPart.Value);

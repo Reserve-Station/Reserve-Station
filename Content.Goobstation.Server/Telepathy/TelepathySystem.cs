@@ -42,7 +42,7 @@ public sealed partial class TelepathySystem : SharedTelepathySystem
             || !_actorQuery.TryComp(target, out ActorComponent? actorTarget))
             return;
 
-        _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString(telepathy.DialogueTitle), Loc.GetString("telepathic-whisper-message"), (string message) => // Reserve edit: Localize message field
+        _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString(telepathy.DialogueTitle), "Message", (string message) =>
         {
             // Reserve edit start - colored whisper: flavor and message on one line in the target's chat, no popup.
             // Popups can be mirrored into chat, which would show the message a second time in red.
