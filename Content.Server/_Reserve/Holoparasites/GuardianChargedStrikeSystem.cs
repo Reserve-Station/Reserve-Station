@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Server.Guardian;
 using Content.Shared._Reserve.Holoparasites;
 using Content.Shared.Actions;
+using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
@@ -53,7 +54,7 @@ public sealed class GuardianChargedStrikeSystem : EntitySystem
 
         foreach (var victim in args.HitEntities)
         {
-            if (victim == link.Host || TerminatingOrDeleted(victim))
+            if (victim == link.Host || TerminatingOrDeleted(victim) || !HasComp<HandsComponent>(victim))
                 continue;
 
             ent.Comp.Charged = false;

@@ -53,7 +53,7 @@ namespace Content.Client.ContextMenu.UI
             MenuPanel.MaxHeight = MaxItemsBeforeScroll * (ContextMenuElement.ElementHeight + 2 * ContextMenuElement.ElementMargin) + styleSize.Y;
 
             UserInterfaceManager.ModalRoot.AddChild(this);
-            MenuBody.OnChildRemoved += OnBodyChildRemoved; // Reserve edit: Context menu disposal
+            MenuBody.OnChildRemoved += ctrl => _uiController.OnRemoveElement(this, ctrl);
             MenuBody.VSeparationOverride = 0;
             MenuBody.HSeparationOverride = 0;
 
@@ -72,24 +72,11 @@ namespace Content.Client.ContextMenu.UI
             };
         }
 
-        // Reserve edit start: Context menu disposal
-        private void OnBodyChildRemoved(Robust.Client.UserInterface.Control control)
-        {
-            _uiController.OnRemoveElement(this, control);
-        }
-
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                // Close the modal before its children are disposed. The hide callback clears MenuBody.
-                Close();
-                MenuBody.OnChildRemoved -= OnBodyChildRemoved;
-                ParentElement = null;
-            }
-
+            MenuBody.OnChildRemoved -= ctrl => _uiController.OnRemoveElement(this, ctrl);
+            ParentElement = null;
             base.Dispose(disposing);
         }
-        // Reserve edit end: Context menu disposal
     }
 }

@@ -103,7 +103,11 @@ public sealed class ReserveGuardianSystem : EntitySystem
 
         // A host can recall a guardian anywhere, but cannot release it into a container.
         if (!link.GuardianLoose && _containers.IsEntityInContainer(host))
+        {
+            _popup.PopupEntity(Loc.GetString("guardian-inside-container"), ent.Owner, ent.Owner);
+            args.Handled = true;
             return;
+        }
 
         _guardians.ToggleGuardian(host, hosting);
         args.Handled = true;

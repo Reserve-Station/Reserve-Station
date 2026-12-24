@@ -4,6 +4,7 @@ using Content.Server.Guardian;
 using Content.Shared._Reserve.Holoparasites;
 using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Stealth;
@@ -108,13 +109,13 @@ public sealed class GuardianPhaseSystem : EntitySystem
 
         foreach (var victim in args.HitEntities)
         {
-            if (victim == guardian.Host || TerminatingOrDeleted(victim))
+            if (victim == guardian.Host || TerminatingOrDeleted(victim) || !HasComp<MobStateComponent>(victim))
                 continue;
 
-            // Only the first successful strike uses the ambush bonus.
-            Finish(ent);
+            // Only a successful strike against a mob spends the ambush bonus.
             _damage.ChangeDamage(victim, args.BaseDamage * ent.Comp.StrikeMultiplier,
                 ignoreResistances: true, origin: ent.Owner);
+            RecallAndFinish(ent, guardian);
             break;
         }
     }

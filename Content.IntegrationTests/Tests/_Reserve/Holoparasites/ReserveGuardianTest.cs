@@ -94,7 +94,9 @@ public sealed class ReserveGuardianTest
             Assert.That(containers.Insert(host, slot), Is.True);
             entities.EventBus.RaiseLocalEvent(host, new GuardianToggleActionEvent(), true);
             Assert.That(bond.GuardianContainer.Contains(spirit), Is.True);
-            entities.EventBus.RaiseLocalEvent(spirit, new ReserveGuardianManifestEvent(), true);
+            var blockedManifest = new ReserveGuardianManifestEvent();
+            entities.EventBus.RaiseLocalEvent(spirit, blockedManifest, true);
+            Assert.That(blockedManifest.Handled, Is.True);
             Assert.That(link.GuardianLoose, Is.False);
             entities.EventBus.RaiseLocalEvent(host, new GuardianToggleActionEvent(), true);
             Assert.That(link.GuardianLoose, Is.False);
@@ -243,8 +245,51 @@ public sealed class ReserveGuardianTest
             combat.SetInCombatMode(spirit, true);
             Assert.That(weapons.AttemptLightAttack(spirit, spirit, entities.GetComponent<MeleeWeaponComponent>(spirit), victim), Is.True);
             Assert.That(entities.GetComponent<GuardianPhaseComponent>(spirit).Deadline, Is.Null);
+            Assert.That(entities.GetComponent<GuardianHostComponent>(host).GuardianContainer.Contains(spirit), Is.True);
             Assert.That(entities.GetComponent<DamageableComponent>(victim).Damage.DamageDict["Blunt"].Float(),
                 Is.EqualTo(56f));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task PhaseIgnoresStructuresAndRecallsAfterAmbushInsideWall()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var containers = server.System<SharedContainerSystem>();
+        var transform = server.System<SharedTransformSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var host = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var spirit = entities.SpawnEntity("MobHoloparasiteGuardianAssassin", map.GridCoords);
+            var wall = entities.SpawnEntity("WallSolid", map.GridCoords.Offset(new Vector2(2f, 0f)));
+            var victim = entities.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(2f, 1f)));
+            Link(entities, containers, host, spirit);
+            entities.EventBus.RaiseLocalEvent(spirit, new ReserveGuardianPhaseEvent(), true);
+            entities.EventBus.RaiseLocalEvent(spirit, new ReserveGuardianManifestEvent(), true);
+            transform.SetCoordinates(spirit, entities.GetComponent<TransformComponent>(wall).Coordinates);
+            var phase = entities.GetComponent<GuardianPhaseComponent>(spirit);
+            var link = entities.GetComponent<GuardianComponent>(spirit);
+            var damage = entities.GetComponent<MeleeWeaponComponent>(spirit).Damage;
+            var wallDamage = entities.GetComponent<DamageableComponent>(wall).TotalDamage;
+            entities.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid> { wall }, spirit, spirit,
+                damage, null, map.GridCoords), true);
+            Assert.That(phase.Deadline, Is.Not.Null);
+            Assert.That(link.GuardianLoose, Is.True);
+            Assert.That(entities.GetComponent<DamageableComponent>(wall).TotalDamage, Is.EqualTo(wallDamage));
+
+            entities.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid> { victim }, spirit, spirit,
+                damage, null, map.GridCoords), true);
+            Assert.That(phase.Deadline, Is.Null);
+            Assert.That(phase.CollisionSnapshot, Is.Empty);
+            Assert.That(link.GuardianLoose, Is.False);
+            Assert.That(link.DistanceAllowed, Is.EqualTo(10f));
+            Assert.That(entities.GetComponent<GuardianHostComponent>(host).GuardianContainer.Contains(spirit), Is.True);
+            Assert.That(entities.GetComponent<DamageableComponent>(victim).Damage.DamageDict["Blunt"].Float(),
+                Is.EqualTo(42f));
         });
         await pair.CleanReturnAsync();
     }
@@ -272,6 +317,10 @@ public sealed class ReserveGuardianTest
             Assert.That(charge.Charged, Is.True);
 
             entities.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid>(), spirit, spirit,
+                new DamageSpecifier(), null, map.GridCoords), true);
+            Assert.That(charge.Charged, Is.True);
+            var wall = entities.SpawnEntity("WallSolid", map.GridCoords.Offset(new Vector2(2f, 0f)));
+            entities.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid> { wall }, spirit, spirit,
                 new DamageSpecifier(), null, map.GridCoords), true);
             Assert.That(charge.Charged, Is.True);
             entities.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid> { victim }, spirit, spirit,

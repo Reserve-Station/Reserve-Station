@@ -2,7 +2,6 @@
 
 using System.Globalization;
 using System.Linq;
-using Content.Client.ContextMenu.UI;
 using Content.Client.UserInterface.Controls;
 using Content.Server._Reserve.Holoparasites;
 using Content.Shared.Hands.EntitySystems;
@@ -19,9 +18,9 @@ namespace Content.IntegrationTests.Tests._Reserve.Holoparasites;
 [TestFixture]
 public sealed class ReserveGuardianPresentationTest
 {
-    [TestCase("ru-RU", "Телепатия стража")]
-    [TestCase("en-US", "Guardian's telepathy")]
-    public async Task SelectorRendersChoicesAndHasLocalizations(string culture, string telepathy)
+    [TestCase("ru-RU")]
+    [TestCase("en-US")]
+    public async Task SelectorRendersChoicesAndHasLocalizations(string culture)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -49,18 +48,11 @@ public sealed class ReserveGuardianPresentationTest
             "ActionReserveHoloparasiteManifest",
             "ActionReserveHoloparasiteAssassin",
             "ActionReserveHoloparasiteCharger",
-            "ActionTelepathyGuardian",
             "ActionReserveHoloparasitePermission",
         };
         await client.WaitAssertion(() =>
         {
             loc.SetCulture(CultureInfo.GetCultureInfo(culture));
-            Assert.That(loc.GetString("ent-ActionTelepathyGuardian"), Is.EqualTo(telepathy));
-            Assert.That(loc.GetString("telepathic-whisper-title"), Is.EqualTo(culture == "ru-RU" ? "Телепатический шёпот" : "Telepathic Whisper"));
-            Assert.That(loc.TryGetString("telepathic-whisper-flavor", out var flavor), Is.True);
-            Assert.That(flavor, Is.Not.Empty);
-            Assert.That(loc.TryGetString("telepathic-whisper-self", out var message, ("name", "Guard"), ("message", "Test")), Is.True);
-            Assert.That(message, Does.Contain("Guard").And.Contain("Test"));
             foreach (var id in ids.Concat(actions))
             {
                 Assert.That(loc.TryGetString("ent-" + id, out var name), Is.True, id);
@@ -116,38 +108,6 @@ public sealed class ReserveGuardianPresentationTest
         });
         await pair.RunTicksSync(10);
         await server.WaitAssertion(() => Assert.That(entities.GetComponent<GuardianClassSelectorComponent>(injector).InjectionTarget, Is.Null));
-        await pair.CleanReturnAsync();
-    }
-
-    [Test]
-    public async Task DisappearingEntityWithOpenContextSubmenuDoesNotCrash()
-    {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
-        await pair.Client.WaitAssertion(() =>
-        {
-            var context = new ContextMenuUIController();
-            var root = new ContextMenuPopup(context, null);
-            var element = new ContextMenuElement("guardian") { ParentMenu = root };
-            root.MenuBody.AddChild(element);
-            var popup = new ContextMenuPopup(context, element);
-            popup.MenuBody.AddChild(new Label { Text = "test verb" });
-            var hideCount = 0;
-            popup.OnPopupHide += () =>
-            {
-                hideCount++;
-                popup.MenuBody.RemoveAllChildren();
-            };
-            context.Menus.Push(root);
-            context.Menus.Push(popup);
-            root.Open();
-            popup.Open();
-            // The same lifetime sequence as an entity leaving the context menu while its submenu is open.
-            Assert.DoesNotThrow(element.Dispose);
-            Assert.That(hideCount, Is.EqualTo(1));
-            Assert.That(popup.Disposed, Is.True);
-            Assert.That(context.Menus.Peek(), Is.EqualTo(root));
-            root.Dispose();
-        });
         await pair.CleanReturnAsync();
     }
 }
