@@ -45,7 +45,6 @@ public sealed partial class CultRuneSystem : EntitySystem
     [Dependency] private BloodCultExamineSystem _cultExamine = default!;
     [Dependency] private BloodCultSpellsSystem _cultSpells = default!;
     [Dependency] private DamageableSystem _damage = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -54,7 +53,6 @@ public sealed partial class CultRuneSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedStationSystem _station = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
 
@@ -78,6 +76,7 @@ public sealed partial class CultRuneSystem : EntitySystem
         var uid = PredictedSpawnAtPosition(rune.Unfinished, pos);
         var comp = Comp<CultRuneDrawingComponent>(uid);
         comp.Rune = args.Rune;
+        comp.FootprintSize = rune.Size;
         comp.TimeRemaining = timeToDraw;
         Dirty(uid, comp);
 
@@ -206,6 +205,7 @@ public sealed partial class CultRuneSystem : EntitySystem
         if (!_cult.IsCultist(user) || _cult.GetRule(user)?.Owner != _cult.GetRule(ent)?.Owner
             || args.Used is not { } dagger || !_hands.IsHolding(user, dagger) || !HasComp<RuneDrawerComponent>(dagger)
             || Transform(ent).GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid)
+            || HasOverlappingRune((gridUid, grid), _map.GetTileRef((gridUid, grid), pos), rune.Size, ent)
             || !CanOccupyRuneFootprint((gridUid, grid), _map.GetTileRef((gridUid, grid), pos), rune, user)
             || TrySpawnRune(user, pos, rune) == null)
             return;
@@ -232,6 +232,9 @@ public sealed partial class CultRuneSystem : EntitySystem
 
         var uid = PredictedSpawnAtPosition(rune.Prototype, pos);
 
+        var drawing = Comp<CultRuneDrawingComponent>(uid);
+        drawing.FootprintSize = rune.Size;
+        Dirty(uid, drawing);
         _cult.SetCultRule(uid, rule);
         // Consume exactly the selected available area before notifying rune listeners.
         if (areaId is { } selected)
@@ -380,11 +383,8 @@ public sealed partial class CultRuneSystem : EntitySystem
             return false;
         }
 
-        // can't spam runes ontop of eachother
-        var coords = _transform.GetMapCoordinates((uid, xform));
-        var map = coords.MapId;
-        var box = Box2.CenteredAround(coords.Position, new(rune.Size));
-        if (_lookup.AnyComponentsIntersecting(typeof(CultRuneDrawingComponent), map, box))
+        // Large runes occupy tiles outside their interaction fixture.
+        if (HasOverlappingRune(gridEnt, tile, rune.Size))
         {
             if (_net.IsServer)
                 _popup.PopupEntity(Loc.GetString("cult-rune-other-runes"), uid, uid);
@@ -431,6 +431,24 @@ public sealed partial class CultRuneSystem : EntitySystem
         }
 
         return true;
+    }
+
+    private bool HasOverlappingRune(Entity<MapGridComponent> grid, TileRef center, int size, EntityUid? ignore = null)
+    {
+        var query = EntityQueryEnumerator<CultRuneDrawingComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var drawing, out var transform))
+        {
+            if (uid == ignore || TerminatingOrDeleted(uid) || transform.GridUid != grid.Owner)
+                continue;
+
+            var otherCenter = _map.GetTileRef(grid, transform.Coordinates).GridIndices;
+            var distance = otherCenter - center.GridIndices;
+            var combinedRadius = size / 2 + drawing.FootprintSize / 2;
+            if (Math.Abs(distance.X) <= combinedRadius && Math.Abs(distance.Y) <= combinedRadius)
+                return true;
+        }
+
+        return false;
     }
 
     private bool CanOccupyRuneFootprint(Entity<MapGridComponent> grid, TileRef center, BloodRunePrototype rune, EntityUid user)

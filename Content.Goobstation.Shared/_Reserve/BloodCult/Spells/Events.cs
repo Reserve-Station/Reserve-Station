@@ -30,6 +30,12 @@ public sealed partial class BloodCultShacklesEvent : EntityTargetActionEvent
 
 public sealed partial class BloodCultTwistedConstructionEvent : EntityTargetActionEvent;
 
+public sealed partial class BloodCultSummonAuraEvent : InstantActionEvent
+{
+    [DataField(required: true)]
+    public EntProtoId Aura;
+}
+
 public sealed partial class SummonEquipmentEvent : InstantActionEvent
 {
     [DataField(required: true)]

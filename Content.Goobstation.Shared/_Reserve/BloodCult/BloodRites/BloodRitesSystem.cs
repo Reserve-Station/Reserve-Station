@@ -31,6 +31,7 @@ using Content.Shared.Timing;
 using Content.Goobstation.Shared._Reserve.BloodCult.Spells;
 using Content.Goobstation.Shared._Reserve.BloodCult.UI;
 using Content.Goobstation.Shared._Reserve.BloodCult.TouchSpells;
+using Content.Shared._Goobstation.Wizard.ArcaneBarrage;
 using Robust.Shared.Timing;
 using Content.Goobstation.Common.Physics;
 using Robust.Shared.Audio.Systems;
@@ -263,7 +264,8 @@ public sealed partial class BloodRitesSystem : EntitySystem
     {
         var id = args.SelectedProto;
         if (TerminatingOrDeleted(rites) || rites.Comp.Extracting || !CanUseRites(rites, args.Actor)
-            || !rites.Comp.Crafts.TryGetValue(id, out var cost) || rites.Comp.StoredBlood < cost)
+            || !rites.Comp.Crafts.TryGetValue(id, out var cost) || rites.Comp.StoredBlood < cost
+            || !_hands.IsHolding(args.Actor, rites, out var hand))
             return; // malf client
 
         rites.Comp.StoredBlood -= cost; // incase multiple messages in the same tick ?!
@@ -275,7 +277,14 @@ public sealed partial class BloodRitesSystem : EntitySystem
 
         var user = args.Actor;
         var item = PredictedSpawnNextToOrDrop(args.SelectedProto, user);
-        _hands.TryPickup(user, item);
+        // The menu can remain open when a different hand becomes active. Replace the aura in its own hand.
+        if (!_hands.TryPickup(user, item, hand, checkActionBlocker: false)
+            && HasComp<DeleteOnDropAttemptComponent>(item))
+        {
+            // Magical hand-bound products must not become loose, transferable items.
+            Del(item);
+            return;
+        }
 
         var ev = new BloodRitesItemCreatedEvent(cost, remaining);
         RaiseLocalEvent(item, ref ev);

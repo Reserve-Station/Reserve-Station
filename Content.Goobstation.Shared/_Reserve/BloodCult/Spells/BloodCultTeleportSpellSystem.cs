@@ -25,7 +25,7 @@ public sealed partial class BloodCultTeleportSpellSystem : EntitySystem
     [Dependency] private BloodCultSystem _cult = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private CultRuneTeleportSystem _runeTeleport = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private BloodCultSpellsSystem _spells = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -85,7 +85,7 @@ public sealed partial class BloodCultTeleportSpellSystem : EntitySystem
         var coords = Transform(rune).Coordinates;
         if (!_teleport.Teleport(target, coords, ent.Comp.TeleportInSound, ent.Comp.TeleportOutSound, user: args.User))
             return;
-        _actions.RemoveAction(ent.Owner);
+        _spells.ConsumePreparedSpell(ent.Owner);
         args.Handled = true;
     }
 

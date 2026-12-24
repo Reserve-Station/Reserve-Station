@@ -55,6 +55,8 @@
   parent: BaseCultBlood
   id: CultRuneUnfinishedLarge
   components:
+  - type: CultRuneDrawing
+    footprintSize: 3
   - type: Sprite
     sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
     state: unfinished
@@ -176,6 +178,8 @@
   parent: BaseCultRune
   id: CultRuneApocalypse
   components:
+  - type: CultRuneDrawing
+    footprintSize: 3
   - type: Sprite
     sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
     layers:
@@ -201,6 +205,8 @@
   parent: BaseCultRune
   id: CultRuneDimensionalRending
   components:
+  - type: CultRuneDrawing
+    footprintSize: 3
   - type: Sprite
     sprite: _Reserve/BloodCult/Entities/Runes/large.rsi
     layers:

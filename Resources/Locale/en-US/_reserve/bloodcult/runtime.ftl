@@ -23,6 +23,7 @@ cult-rending-cancelled = Cancelled the invocation!
 cult-spell-cannot-speak = You can't speak the incantation!
 cult-spell-holy-water = Your blood magic falters as holy water scours your body!
 cult-spell-no-blood = You have no blood to channel the spell through!
+cult-spell-no-free-hand = You need a free hand to summon an aura!
 cult-spell-forgotten = You forget your current spell.
 cult-spell-limit = You need to remove another spell first!
 cult-spell-prepare-start = You begin to carve unnatural symbols into your flesh!
