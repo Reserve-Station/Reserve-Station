@@ -253,3 +253,6 @@ ent-MindRolePurifiedConstruct = роль очищенного конструкт
 
 ent-BloodCultFallbackRitualArea = запасная ритуальная зона
     .desc = Позволяет провести ритуал в любом месте станции, если ритуальных мест не хватило.
+
+ent-WallCultConstructed = { ent-WallCult }
+    .desc = { ent-WallCult.desc }

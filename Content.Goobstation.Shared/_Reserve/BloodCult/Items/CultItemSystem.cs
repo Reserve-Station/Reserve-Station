@@ -7,12 +7,15 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Robust.Shared.Serialization;
 using Content.Shared.Ghost;
+using Content.Shared._Goobstation.Wizard.ArcaneBarrage;
+using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared._Reserve.Blocking;
 using Content.Shared.Throwing;
 using Content.Goobstation.Shared.Illusion;
@@ -30,6 +33,29 @@ public sealed partial class CultItemSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
     [Dependency] private EntityQuery<IllusionComponent> _illusionQuery = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        _hands.OnPlayerRemoveHand += OnHandRemoved;
+    }
+
+    public override void Shutdown()
+    {
+        _hands.OnPlayerRemoveHand -= OnHandRemoved;
+        base.Shutdown();
+    }
+
+    private void OnHandRemoved(Entity<HandsComponent> holder, string hand)
+    {
+        // Removing the hand can bypass the normal unequip event for an unremovable item.
+        if (!_net.IsServer || _hands.GetHeldItem(holder.AsNullable(), hand) is not { } item
+            || !HasComp<CultItemComponent>(item) || !HasComp<DeleteOnDropAttemptComponent>(item)
+            || TerminatingOrDeleted(item))
+            return;
+
+        Del(item);
+    }
 
     [SubscribeLocalEvent]
     private void OnActivate(EntityUid uid, CultItemComponent component, ActivateInWorldEvent args)
@@ -70,6 +96,16 @@ public sealed partial class CultItemSystem : EntitySystem
             return;
 
         args.Cancelled = true;
+        KnockdownAndDropItem(item, args.User, "cult-item-component-attack-fail");
+    }
+
+    [SubscribeLocalEvent]
+    private void OnShootAttempt(Entity<CultItemComponent> item, ref ShotAttemptedEvent args)
+    {
+        if (args.Cancelled || CanUse(item, args.User))
+            return;
+
+        args.Cancel();
         KnockdownAndDropItem(item, args.User, "cult-item-component-attack-fail");
     }
 

@@ -10,7 +10,9 @@ using Content.Goobstation.Common.Religion;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
+using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
+using Content.Shared.Charges.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared.Cuffs;
 using Content.Shared.Damage;
@@ -43,6 +45,8 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private SharedChargesSystem _charges = default!;
     [Dependency] private SharedCuffableSystem _cuffable = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -114,7 +118,7 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         _ui.CloseUi(ent.Owner, CultSpellsUiKey.Key);
         foreach (var spell in ent.Comp.ActiveSpells.ToArray())
         {
-            _actions.RemoveAction(spell);
+            ConsumePreparedSpell(spell);
         }
     }
 
@@ -126,6 +130,19 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
 
         if (ent.Comp.ActiveSpells.Remove(args.Action))
             Dirty(ent);
+    }
+
+    [SubscribeLocalEvent(after: [typeof(SharedChargesSystem)])]
+    private void OnSpellPerformed(Entity<CultSpellComponent> ent, ref ActionPerformedEvent args)
+    {
+        if (_charges.GetCurrentCharges(ent.Owner) <= 0)
+            ConsumePreparedSpell(ent.Owner);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSpellTerminating(Entity<CultSpellComponent> ent, ref EntityTerminatingEvent args)
+    {
+        UntrackPreparedSpell(ent.Owner);
     }
 
     [SubscribeLocalEvent]
@@ -152,6 +169,7 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
             limit += empowered.ExtraSpells;
         }
 
+        PruneInactiveSpells(ent);
         var id = ent.Comp.AvailableActions[i];
         var count = ent.Comp.ActiveSpells.Count;
         if (count >= limit)
@@ -160,7 +178,7 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
             {
                 if (_net.IsServer)
                     _popup.PopupEntity(Loc.GetString("cult-spell-forgotten"), user, user);
-                _actions.RemoveAction(user, action);
+                ConsumePreparedSpell(action);
                 return;
             }
 
@@ -196,6 +214,7 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
         if (TryComp<BloodCultEmpoweredComponent>(user, out var empower))
             limit += empower.ExtraSpells;
 
+        PruneInactiveSpells(ent);
         if (!CanPrepare(ent, user) || !ent.Comp.AvailableActions.Contains(args.ActionProtoId)
             || ent.Comp.ActiveSpells.Count >= limit)
             return;
@@ -220,7 +239,7 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
 
         if (_net.IsServer)
             _popup.PopupEntity(Loc.GetString("cult-spell-prepared", ("name", Name(action))), user, user, PopupType.Medium);
-        _actions.SetTemporary(action, true); // can't be temp in the prototype or AddAction will queue del it :D
+        // The container is the mind. Temporary actions would be deleted when detached from a body during mind transfer.
         ent.Comp.ActiveSpells.Add(action);
         args.Handled = true;
         Dirty(ent);
@@ -250,6 +269,31 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnSummonAura(BloodCultSummonAuraEvent ev)
+    {
+        if (ev.Handled)
+            return;
+
+        var user = ev.Performer;
+        if (!_hands.TryGetEmptyHand(user, out var hand))
+        {
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("cult-spell-no-free-hand"), user, user, PopupType.MediumCaution);
+            return;
+        }
+
+        var aura = PredictedSpawnAtPosition(ev.Aura, Transform(user).Coordinates);
+        if (!_hands.TryPickup(user, aura, hand, checkActionBlocker: false))
+        {
+            Del(aura);
+            return;
+        }
+
+        // Only a successful pickup consumes a charge and starts the action cooldown.
+        ev.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
     private void OnSummonEquipment(SummonEquipmentEvent ev)
     {
         if (ev.Handled)
@@ -274,6 +318,32 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
     private bool CanPrepare(Entity<BloodCultSpellsComponent> ent, EntityUid user)
         => _mind.GetMind(user) == ent.Owner && _cult.IsCultist(user)
             && _blocker.CanConsciouslyPerformAction(user) && !HasComp<BloodCultDeconvertComponent>(user);
+
+    public void ConsumePreparedSpell(EntityUid action)
+    {
+        if (TerminatingOrDeleted(action))
+            return;
+
+        UntrackPreparedSpell(action);
+        _actionContainer.RemoveAction(action);
+        QueueDel(action);
+    }
+
+    private void UntrackPreparedSpell(EntityUid action)
+    {
+        if (!TryComp<ActionComponent>(action, out var actionComp) || actionComp.Container is not { } mind
+            || !TryComp<BloodCultSpellsComponent>(mind, out var spells) || !spells.ActiveSpells.Remove(action))
+            return;
+
+        Dirty(mind, spells);
+    }
+
+    private void PruneInactiveSpells(Entity<BloodCultSpellsComponent> ent)
+    {
+        if (ent.Comp.ActiveSpells.RemoveWhere(action => TerminatingOrDeleted(action)
+            || !TryComp<ActionComponent>(action, out var comp) || comp.Container != ent.Owner) > 0)
+            Dirty(ent);
+    }
 
     private EntityUid? GetActiveSpell(Entity<BloodCultSpellsComponent> ent, string id)
     {

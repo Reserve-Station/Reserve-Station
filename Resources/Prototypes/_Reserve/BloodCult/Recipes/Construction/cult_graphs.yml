@@ -113,4 +113,4 @@
         amount: 1
         doAfter: 2
   - node: wall
-    entity: WallCult
+    entity: WallCultConstructed

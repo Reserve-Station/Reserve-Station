@@ -26,9 +26,8 @@
     icon:
       sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
       state: revive
-  - type: EffectAction
-    effects:
-    - !type:SpawnCultRune
+  - type: InstantAction
+    event: !type:BloodCultSummonRuneEvent
       rune: CultRuneRevive
 
 - type: entity
@@ -160,9 +159,8 @@
     icon:
       sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
       state: teleport
-  - type: EffectAction
-    effects:
-    - !type:SpawnCultRune
+  - type: InstantAction
+    event: !type:BloodCultSummonRuneEvent
       rune: CultRuneTeleport
 
 # juggernaut
@@ -179,9 +177,8 @@
     icon:
       sprite: _Reserve/BloodCult/Entities/Runes/regular.rsi
       state: barrier
-  - type: EffectAction
-    effects:
-    - !type:SpawnCultRune
+  - type: InstantAction
+    event: !type:BloodCultSummonRuneEvent
       rune: CultRuneBarrier
 
 - type: entity

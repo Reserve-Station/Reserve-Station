@@ -30,3 +30,11 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+
+- type: entity
+  parent: WallCult
+  id: WallCultConstructed
+  components:
+  - type: Construction
+    graph: CultGirder
+    node: wall

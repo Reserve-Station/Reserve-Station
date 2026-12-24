@@ -26,6 +26,12 @@ public sealed partial class CultRuneDrawingComponent : Component
     public ProtoId<BloodRunePrototype>? Rune;
 
     /// <summary>
+    /// Width of the rune's square tile footprint, including its non-physical edges.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int FootprintSize = 1;
+
+    /// <summary>
     /// How much longer the rune will take to draw.
     /// </summary>
     [DataField, AutoNetworkedField]

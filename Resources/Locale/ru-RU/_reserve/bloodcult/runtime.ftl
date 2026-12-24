@@ -23,6 +23,7 @@ cult-rending-cancelled = Призыв отменён!
 cult-spell-cannot-speak = Вы не можете произнести заклинание!
 cult-spell-holy-water = Святая вода в вашем теле лишает вас магии крови!
 cult-spell-no-blood = У вас нет крови для сотворения заклинания!
+cult-spell-no-free-hand = Для призыва ауры нужна свободная рука!
 cult-spell-forgotten = Вы забываете текущее заклинание.
 cult-spell-limit = Сначала откажитесь от другого заклинания!
 cult-spell-prepare-start = Вы начинаете вырезать нечестивые знаки на своей плоти!

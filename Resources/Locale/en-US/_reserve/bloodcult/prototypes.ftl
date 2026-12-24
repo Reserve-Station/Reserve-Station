@@ -259,3 +259,6 @@ ent-WhetstoneCult = eldritch whetstone
 
 ent-WraithJaunt = jaunt
     .desc = A wraith slipping through the veil.
+
+ent-WallCultConstructed = { ent-WallCult }
+    .desc = { ent-WallCult.desc }

@@ -27,7 +27,6 @@
     requiresSpeech: true
   - type: SpeakOnAction
     chatType: Whisper
-  - type: SelfRemovingAction
 
 - type: entity
   parent: BaseActionBloodCult
@@ -57,11 +56,8 @@
       sprite: _Reserve/BloodCult/actions.rsi
       state: stun
   - type: InstantAction
-    event: !type:EffectInstantActionEvent
-  - type: EffectAction
-    effects:
-    - !type:SpawnHeldItems
-      items: [ StunningAura ]
+    event: !type:BloodCultSummonAuraEvent
+      aura: StunningAura
 
 - type: entity
   parent: BaseBloodCultSpell
@@ -204,10 +200,7 @@
       state: blood_rites
     useDelay: 3
   - type: InstantAction
-    event: !type:EffectInstantActionEvent
-  - type: EffectAction
-    effects:
-    - !type:SpawnHeldItems
-      items: [ BloodRitesAura ]
+    event: !type:BloodCultSummonAuraEvent
+      aura: BloodRitesAura
   - type: LimitedCharges
     maxCharges: 5
