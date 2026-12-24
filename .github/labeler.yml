@@ -28,3 +28,22 @@
 - changed-files:
   # Equiv to any-glob-to-all as long as this has one matcher. If ALL changed files are not C# files, then apply label.
   - all-globs-to-all-files: "!**/*.cs"
+
+# Files that can run code on CI or on developers' computers
+"Изменения: Сборка и CI":
+- changed-files:
+  - any-glob-to-any-file:
+    - '.github/**'
+    - '.gitmodules'
+    - '.config/**'
+    - '**/*.csproj'
+    - '**/*.props'
+    - '**/*.targets'
+    - '**/*.sln*'
+    - '**/global.json'
+    - '**/[Nn]u[Gg]et.config'
+    - 'BuildChecker/**'
+    - 'Content.Packaging/**'
+    - 'Scripts/**'
+    - 'Tools/**'
+    - 'RUN_THIS.py'
