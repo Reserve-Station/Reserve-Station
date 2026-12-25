@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  abstract: true
+  id: BaseReserveHoloparasite
+  parent: MobHoloparasiteShell
+  components:
+  - type: ReserveGuardian
+  - type: Puller
+    needsHands: false
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        tech_base: ""
+      enum.DamageStateVisualLayers.BaseUnshaded:
+        tech_flare: ""
+  - type: ActionGrant
+    actions:
+    - ActionReserveHoloparasiteManifest
+    - ActionTelepathyGuardian
+
+- type: entity
+  id: MobHoloparasiteGuardianStandard
+  parent: BaseReserveHoloparasite
+  components:
+  - type: Sprite
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#707070"
+      shader: unshaded
+
+- type: entity
+  id: MobHoloparasiteGuardianAssassin
+  parent: BaseReserveHoloparasite
+  components:
+  - type: Sprite
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#9d0016"
+      shader: unshaded
+  - type: Guardian
+    distanceAllowed: 10
+    damageShare: 1
+  - type: MeleeWeapon
+    attackRate: 2
+    damage:
+      types:
+        Blunt: 14
+        Structural: 14
+  - type: GuardianPhase
+
+- type: entity
+  id: MobHoloparasiteGuardianCharger
+  parent: BaseReserveHoloparasite
+  components:
+  - type: Sprite
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#54f3ff"
+      shader: unshaded
+  - type: Guardian
+    distanceAllowed: 5
+    damageShare: 0.65
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 6
+    baseSprintSpeed: 7.5
+  - type: MeleeWeapon
+    attackRate: 2.5
+    damage:
+      types:
+        Blunt: 15
+        Structural: 15
+  - type: GuardianChargedStrike
+
+- type: entity
+  id: MobHoloparasiteGuardianLightning
+  parent: BaseReserveHoloparasite
+  components:
+  - type: Sprite
+    layers:
+    - state: tech_base
+      map: ["enum.DamageStateVisualLayers.Base"]
+    - state: tech_flare
+      map: ["enum.DamageStateVisualLayers.BaseUnshaded"]
+      color: "#2000c8"
+      shader: unshaded
+  - type: Guardian
+    distanceAllowed: 5
+    damageShare: 0.65
+  - type: MeleeWeapon
+    attackRate: 1.8
+    damage:
+      types:
+        Blunt: 5
+        Shock: 15
+        Structural: 5
+  - type: GuardianDischarge

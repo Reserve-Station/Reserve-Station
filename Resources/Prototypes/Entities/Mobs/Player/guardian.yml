@@ -3,7 +3,7 @@
 - type: entity
   abstract: true
   name: GuardianBase
-  id: MobGuardianBase
+  id: MobGuardianShell # Reserve edit: Holoparasite classes
   description: guardian
   save: false
   components:
@@ -113,18 +113,26 @@
         - CannotSuicide
     # <Goobstation>
     - type: MovementIgnoreGravity
+    - type: Targeting
+    # </Goobstation>
+
+# Reserve edit start: Holoparasite classes
+- type: entity
+  abstract: true
+  id: MobGuardianBase
+  parent: MobGuardianShell
+  components:
     - type: ActionGrant
       actions:
         - ActionSelfToggleGuardian
         - ActionTelepathyGuardian
-    - type: Targeting
-    # </Goobstation>
 
-# From the uplink injector
 - type: entity
+  abstract: true
   name: Holoparasite
-  id: MobHoloparasiteGuardian
-  parent: MobGuardianBase
+  id: MobHoloparasiteShell
+  parent: MobGuardianShell
+# Reserve edit end: Holoparasite classes
   description: A mesmerising whirl of hard-light patterns weaves a marvelous, yet oddly familiar visage. It stands proud, tuning into its owner's life to sustain itself.
   components:
     - type: GhostRole
@@ -155,6 +163,18 @@
     - type: HTN
       rootTask:
         task: SimpleHumanoidHostileCompound
+
+# Reserve edit start: Holoparasite classes
+# Keep existing guardian prototypes available for old content.
+- type: entity
+  id: MobHoloparasiteGuardian
+  parent: MobHoloparasiteShell
+  components:
+    - type: ActionGrant
+      actions:
+        - ActionSelfToggleGuardian
+        - ActionTelepathyGuardian
+# Reserve edit end: Holoparasite classes
 
 # From Wizard deck of cards
 - type: entity

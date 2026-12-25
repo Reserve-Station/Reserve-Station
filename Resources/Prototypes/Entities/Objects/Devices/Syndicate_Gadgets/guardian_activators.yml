@@ -1,20 +1,50 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Reserve edit start: Holoparasite classes
 - type: entity
-  name: holoparasite injector
-  id: HoloparasiteInjector
+  abstract: true
+  id: BaseGuardianInjector
   parent: [BaseItem, BaseSyndicateContraband]
-  description: A complex artwork of handheld machinery allowing the user to host a holoparasite guardian.
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/hypospray.rsi
     state: combat_hypo
+
+- type: entity
+  name: holoparasite injector
+  id: HoloparasiteInjector
+  parent: BaseGuardianInjector
+  description: A complex artwork of handheld machinery allowing the user to host a holoparasite guardian.
+  components:
   - type: GuardianCreator
     guardianProto: MobHoloparasiteGuardian
+  - type: GuardianClassSelector
+    options:
+    - prototype: MobHoloparasiteGuardianStandard
+      icon:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: standard
+    - prototype: MobHoloparasiteGuardianAssassin
+      icon:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: assassin
+    - prototype: MobHoloparasiteGuardianCharger
+      icon:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: charger
+    - prototype: MobHoloparasiteGuardianLightning
+      icon:
+        sprite: _Reserve/Holoparasites/guardianselector.rsi
+        state: lightning
+  - type: UserInterface
+    interfaces:
+      enum.RadialSelectorUiKey.Key:
+        type: AttachedRadialSelectorMenuBUI
+# Reserve edit end: Holoparasite classes
 
 - type: entity
   name: holoclown injector
-  parent: HoloparasiteInjector
+  parent: BaseGuardianInjector # Reserve edit: Holoparasite classes
   id: HoloClownInjector
   description: A complex artwork of handheld machinery allowing the user to host a holoclown guardian.
   components:

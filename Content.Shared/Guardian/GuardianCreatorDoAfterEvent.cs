@@ -8,4 +8,5 @@ namespace Content.Shared.Guardian;
 [Serializable, NetSerializable]
 public sealed partial class GuardianCreatorDoAfterEvent : SimpleDoAfterEvent
 {
+    public string? Variant; // Reserve edit: Holoparasite classes
 }
