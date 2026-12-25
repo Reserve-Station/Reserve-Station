@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Collections.Generic;
 using System.Numerics;
 using Content.Server.Atmos.Components;
 using Content.Server.Guardian;
 using Content.Shared.CombatMode;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
+using Content.Shared.Standing;
+using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._Reserve.Holoparasites;
@@ -13,6 +18,56 @@ namespace Content.IntegrationTests.Tests._Reserve.Holoparasites;
 [TestFixture]
 public sealed class ReserveGuardianLightningTargetTest
 {
+    [Test]
+    public async Task RepeatedLightningDoesNotLockTargetOrHitHost()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var ents = server.EntMan;
+        EntityUid host = default, spirit = default, target = default;
+        await server.WaitAssertion(() =>
+        {
+            spirit = ents.SpawnEntity("MobHoloparasiteGuardianLightning", map.GridCoords);
+            host = ents.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(.4f, 0f)));
+            target = ents.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(.75f, 0f)));
+            ents.EnsureComponent<PressureImmunityComponent>(host);
+            ents.EnsureComponent<PressureImmunityComponent>(target);
+            var link = ents.GetComponent<GuardianComponent>(spirit);
+            link.Host = host;
+            link.GuardianLoose = true;
+        });
+
+        var wasStunned = false;
+        var stoodUp = false;
+        // 9 hits at the guardian's attack rate fit into one stun cooldown.
+        for (var hit = 0; hit < 9; hit++)
+        {
+            await server.WaitPost(() => ents.EventBus.RaiseLocalEvent(spirit, new MeleeHitEvent(new List<EntityUid> { target },
+                spirit, spirit, new DamageSpecifier(), null, map.GridCoords)));
+            await pair.RunSeconds(1f / 1.8f);
+            await server.WaitAssertion(() =>
+            {
+                wasStunned |= ents.HasComponent<StunnedComponent>(target);
+                stoodUp = ents.GetComponent<StandingStateComponent>(target).Standing && !ents.HasComponent<StunnedComponent>(target);
+                Assert.That(ents.HasComponent<StunnedComponent>(host), Is.False);
+                Assert.That(ents.HasComponent<StunnedComponent>(spirit), Is.False);
+            });
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(wasStunned, Is.True);
+            Assert.That(stoodUp, Is.True, "The target must be able to stand up while being hit.");
+            Assert.That(Shock(target), Is.GreaterThan(30f), "Bolts without a stun must still deal damage.");
+            Assert.That(Shock(host), Is.Zero);
+        });
+        await pair.CleanReturnAsync();
+
+        float Shock(EntityUid uid)
+            => ents.GetComponent<DamageableComponent>(uid).Damage.DamageDict.TryGetValue("Shock", out var shock) ? shock.Float() : 0f;
+    }
+
     [TestCase("MobSynth", true)]
     [TestCase("MobIPC", true)]
     [TestCase("WallSolid", false)]
