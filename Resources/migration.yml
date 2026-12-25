@@ -1307,157 +1307,157 @@ ShelfWallFreezerDark: ShelfWallFreezerDarkFilledRandom
 # StatueVenusBlue: RandomStatueReaper
 # Bucket: RandomPumpkinBucket
 
-# # 2026-12-12 Reserve Station edit: Christmas on Reserve  # Uncomment on Christmas
-# Poweredlight: PoweredlightFestive
-# PoweredSmallLight: PoweredSmallLightFestive
-# PottedPlant0: RandomFestiveDecorSpawner
-# PottedPlant1: RandomFestiveDecorSpawner
-# PottedPlant2: RandomFestiveDecorSpawner
-# PottedPlant3: RandomFestiveDecorSpawner
-# PottedPlant4: RandomFestiveDecorSpawner
-# PottedPlant5: RandomFestiveDecorSpawner
-# PottedPlant6: RandomFestiveDecorSpawner
-# PottedPlant7: RandomFestiveDecorSpawner
-# PottedPlant8: RandomFestiveDecorSpawner
-# PottedPlant10: RandomFestiveDecorSpawner
-# PottedPlant11: RandomFestiveDecorSpawner
-# PottedPlant12: RandomFestiveDecorSpawner
-# PottedPlant13: RandomFestiveDecorSpawner
-# PottedPlant14: RandomFestiveDecorSpawner
-# PottedPlant15: RandomFestiveDecorSpawner
-# PottedPlant16: RandomFestiveDecorSpawner
-# PottedPlant17: RandomFestiveDecorSpawner
-# PottedPlant18: RandomFestiveDecorSpawner
-# PottedPlant19: RandomFestiveDecorSpawner
-# PottedPlant20: RandomFestiveDecorSpawner
-# PottedPlant21: RandomFestiveDecorSpawner
-# PottedPlant22: RandomFestiveDecorSpawner
-# PottedPlant23: RandomFestiveDecorSpawner
-# PottedPlant24: RandomFestiveDecorSpawner
-# PottedPlant26: RandomFestiveDecorSpawner
-# PottedPlant27: RandomFestiveDecorSpawner
-# PottedPlant28: RandomFestiveDecorSpawner
-# PottedPlant29: RandomFestiveDecorSpawner
-# PottedPlant30: RandomFestiveDecorSpawner
-# PottedPlantRandom: RandomFestiveDecorSpawner
-# PottedPlantRandomPlastic: RandomFestiveDecorSpawner
-# FoodCartHot: RandomFestiveDecorSpawner
-# FoodCartCold: RandomFestiveDecorSpawner
-# CandyBowl: RandomFestiveTableDecorSpawner
-# CandyBowlFilledLollypopsMystery: RandomFestiveTableDecorSpawner
-# PlushieSpawner50: RandomFestiveTableDecorSpawner
-# RandomDrinkCan: RandomFestiveTableDecorSpawner
-# RandomDrinkBottle: RandomFestiveTableDecorSpawner
-# RandomDrinkGlass: RandomFestiveTableDecorSpawner
-# RandomDrinkCarton: RandomFestiveTableDecorSpawner
-# RandomDrinkSoda: RandomFestiveTableDecorSpawner
-# RandomDrinkJuice: RandomFestiveTableDecorSpawner
-# RandomDrinkCup: RandomFestiveTableDecorSpawner
-# RandomFoodBakedSingle: RandomFestiveTableDecorSpawner
-# RandomFoodBakedWhole: RandomFestiveTableDecorSpawner
-# RandomFoodMeal: RandomFestiveTableDecorSpawner
-# RandomFoodSingle: RandomFestiveTableDecorSpawner
-# RandomFoodBreakfast: RandomFestiveTableDecorSpawner
-# WaterCooler: RandomCocoaCooler
-# FloraTree: FloraTreeSnow
-# FloraTreeConifer: FloraTreeChristmas01
-# CarpetOrange: CarpetGreen
-# CurtainsOrange: CurtainsGreen
-# CurtainsOrangeOpen: CurtainsGreenOpen
-# TableFancyOrange: TableFancyGreen
-# CarpetBlack: Carpet
-# CurtainsBlack: CurtainsRed
-# CurtainsBlackOpen: CurtainsRedOpen
-# TableFancyBlack: TableFancyRed
+# 2026-12-12 Reserve Station edit: Christmas on Reserve
+Poweredlight: PoweredlightFestive
+PoweredSmallLight: PoweredSmallLightFestive
+PottedPlant0: RandomFestiveDecorSpawner
+PottedPlant1: RandomFestiveDecorSpawner
+PottedPlant2: RandomFestiveDecorSpawner
+PottedPlant3: RandomFestiveDecorSpawner
+PottedPlant4: RandomFestiveDecorSpawner
+PottedPlant5: RandomFestiveDecorSpawner
+PottedPlant6: RandomFestiveDecorSpawner
+PottedPlant7: RandomFestiveDecorSpawner
+PottedPlant8: RandomFestiveDecorSpawner
+PottedPlant10: RandomFestiveDecorSpawner
+PottedPlant11: RandomFestiveDecorSpawner
+PottedPlant12: RandomFestiveDecorSpawner
+PottedPlant13: RandomFestiveDecorSpawner
+PottedPlant14: RandomFestiveDecorSpawner
+PottedPlant15: RandomFestiveDecorSpawner
+PottedPlant16: RandomFestiveDecorSpawner
+PottedPlant17: RandomFestiveDecorSpawner
+PottedPlant18: RandomFestiveDecorSpawner
+PottedPlant19: RandomFestiveDecorSpawner
+PottedPlant20: RandomFestiveDecorSpawner
+PottedPlant21: RandomFestiveDecorSpawner
+PottedPlant22: RandomFestiveDecorSpawner
+PottedPlant23: RandomFestiveDecorSpawner
+PottedPlant24: RandomFestiveDecorSpawner
+PottedPlant26: RandomFestiveDecorSpawner
+PottedPlant27: RandomFestiveDecorSpawner
+PottedPlant28: RandomFestiveDecorSpawner
+PottedPlant29: RandomFestiveDecorSpawner
+PottedPlant30: RandomFestiveDecorSpawner
+PottedPlantRandom: RandomFestiveDecorSpawner
+PottedPlantRandomPlastic: RandomFestiveDecorSpawner
+FoodCartHot: RandomFestiveDecorSpawner
+FoodCartCold: RandomFestiveDecorSpawner
+CandyBowl: RandomFestiveTableDecorSpawner
+CandyBowlFilledLollypopsMystery: RandomFestiveTableDecorSpawner
+PlushieSpawner50: RandomFestiveTableDecorSpawner
+RandomDrinkCan: RandomFestiveTableDecorSpawner
+RandomDrinkBottle: RandomFestiveTableDecorSpawner
+RandomDrinkGlass: RandomFestiveTableDecorSpawner
+RandomDrinkCarton: RandomFestiveTableDecorSpawner
+RandomDrinkSoda: RandomFestiveTableDecorSpawner
+RandomDrinkJuice: RandomFestiveTableDecorSpawner
+RandomDrinkCup: RandomFestiveTableDecorSpawner
+RandomFoodBakedSingle: RandomFestiveTableDecorSpawner
+RandomFoodBakedWhole: RandomFestiveTableDecorSpawner
+RandomFoodMeal: RandomFestiveTableDecorSpawner
+RandomFoodSingle: RandomFestiveTableDecorSpawner
+RandomFoodBreakfast: RandomFestiveTableDecorSpawner
+WaterCooler: RandomCocoaCooler
+FloraTree: FloraTreeSnow
+FloraTreeConifer: FloraTreeChristmas01
+CarpetOrange: CarpetGreen
+CurtainsOrange: CurtainsGreen
+CurtainsOrangeOpen: CurtainsGreenOpen
+TableFancyOrange: TableFancyGreen
+CarpetBlack: Carpet
+CurtainsBlack: CurtainsRed
+CurtainsBlackOpen: CurtainsRedOpen
+TableFancyBlack: TableFancyRed
 # VendingMachineClothing: RandomVendingClothingFestive
-# RandomPosterAny: RandomPosterFestive
-# RandomPosterLegit: RandomPosterFestive
-# RandomPosterContraband: RandomPosterFestive
-# PosterContrabandFreeTonto: RandomPosterFestive
-# PosterContrabandMissingGloves: RandomPosterFestive
-# PosterContrabandHackingGuide: RandomPosterFestive
-# PosterContrabandRIPBadger: RandomPosterFestive
-# PosterContrabandAmbrosiaVulgaris: RandomPosterFestive
-# PosterContrabandDonutCorp: RandomPosterFestive
-# PosterContrabandEAT: RandomPosterFestive
-# PosterContrabandBorgFancy: RandomPosterFestive
-# PosterContrabandBorgFancyv2: RandomPosterFestive
-# PosterContrabandKosmicheskayaStantsiya: RandomPosterFestive
-# PosterContrabandRebelsUnite: RandomPosterFestive
-# PosterContrabandC20r: RandomPosterFestive
-# PosterContrabandHaveaPuff: RandomPosterFestive
-# PosterContrabandRevolver: RandomPosterFestive
-# PosterContrabandDDayPromo: RandomPosterFestive
-# PosterContrabandSyndicatePistol: RandomPosterFestive
-# PosterContrabandEnergySwords: RandomPosterFestive
-# PosterContrabandRedRum: RandomPosterFestive
-# PosterContrabandCC64KAd: RandomPosterFestive
-# PosterContrabandPunchShit: RandomPosterFestive
-# PosterContrabandTheGriffin: RandomPosterFestive
-# PosterContrabandRobustSoftdrinks: RandomPosterFestive
-# PosterContrabandShamblersJuice: RandomPosterFestive
-# PosterContrabandPwrGame: RandomPosterFestive
-# PosterContrabandSunkist: RandomPosterFestive
-# PosterContrabandSpaceCola: RandomPosterFestive
-# PosterContrabandSpaceUp: RandomPosterFestive
-# PosterContrabandBeachStarYamamoto: RandomPosterFestive
-# PosterContrabandHighEffectEngineering: RandomPosterFestive
-# PosterContrabandNuclearDeviceInformational: RandomPosterFestive
-# PosterContrabandMoth: RandomPosterFestive
-# PosterContrabandCybersun600: RandomPosterFestive
-# PosterContrabandDonk: RandomPosterFestive
-# PosterContrabandWaffleCorp: RandomPosterFestive
-# PosterContrabandGoobRedFOSS: RandomPosterFestive
-# PosterLegitBuild: RandomPosterFestive
-# PosterLegitBlessThisSpess: RandomPosterFestive
-# PosterLegitUeNo: RandomPosterFestive
-# PosterLegitGetYourLEGS: RandomPosterFestive
-# PosterLegitIonRifle: RandomPosterFestive
-# PosterLegitFoamForceAd: RandomPosterFestive
-# PosterLegitCohibaRobustoAd: RandomPosterFestive
-# PosterLegit50thAnniversaryVintageReprint: RandomPosterFestive
-# PosterLegitFruitBowl: RandomPosterFestive
-# PosterLegitPDAAd: RandomPosterFestive
-# PosterLegitEnlist: RandomPosterFestive
-# PosterLegitNanomichiAd: RandomPosterFestive
-# PosterLegit12Gauge: RandomPosterFestive
-# PosterLegitHighClassMartini: RandomPosterFestive
-# PosterLegitTheOwl: RandomPosterFestive
-# PosterLegitNoERP: RandomPosterFestive
-# PosterLegitCarbonDioxide: RandomPosterFestive
-# PosterLegitDickGumshue: RandomPosterFestive
-# PosterLegitThereIsNoGasGiant: RandomPosterFestive
-# PosterLegitJustAWeekAway: RandomPosterFestive
-# PosterLegitSecWatch: RandomPosterFestive
-# PosterLegitVacation: RandomPosterFestive
-# PosterLegitRenault: RandomPosterFestive
-# PosterLegitNTTGC: RandomPosterFestive
-# PosterLegitSafetyMothDelam: RandomPosterFestive
-# PosterLegitSafetyMothEpi: RandomPosterFestive
-# PosterLegitSafetyMothPiping: RandomPosterFestive
-# PosterLegitSafetyMothMeth: RandomPosterFestive
-# PosterLegitSafetyMothHardhat: RandomPosterFestive
-# PosterLegitSafetyMothSSD: RandomPosterFestive
-# PosterLegitGoobWorkHard: RandomPosterFestive
-# PosterLegitGoobMakeshift: RandomPosterFestive
-# PosterLegitGoobCan: RandomPosterFestive
-# PosterLegitGoobFaded: RandomPosterFestive
-# PosterLegitGoobCandle: RandomPosterFestive
-# PosterLegitGoobSuperMatter: RandomPosterFestive
-# PosterLegitGoobWatching: RandomPosterFestive
-# PosterLegitGoobSpaceAsshole: RandomPosterFestive
-# PosterLegitGoobSmokeBreak: RandomPosterFestive
-# PosterLegitGoobCoolS: RandomPosterFestive
-# PosterLegitGoobBigBrotherAI: RandomPosterFestive
-# PosterLegitGoobDurkPlush: RandomPosterFestive
-# PosterLegitGoobWelderBomb: RandomPosterFestive
-# PosterLegitGoobLokoAdvertisement: RandomPosterFestive
-# PosterLegitGoobLouieVote: RandomPosterFestive
-# PosterLegitGoobSlowDownClown: RandomPosterFestive
-# PosterLegitGoobNTRAdvert: RandomPosterFestive
-# PosterLegitOppenhopper: RandomPosterFestive
-# PosterLegitTyrone: RandomPosterFestive
-# PosterLegitHelio: RandomPosterFestive
+RandomPosterAny: RandomPosterFestive
+RandomPosterLegit: RandomPosterFestive
+RandomPosterContraband: RandomPosterFestive
+PosterContrabandFreeTonto: RandomPosterFestive
+PosterContrabandMissingGloves: RandomPosterFestive
+PosterContrabandHackingGuide: RandomPosterFestive
+PosterContrabandRIPBadger: RandomPosterFestive
+PosterContrabandAmbrosiaVulgaris: RandomPosterFestive
+PosterContrabandDonutCorp: RandomPosterFestive
+PosterContrabandEAT: RandomPosterFestive
+PosterContrabandBorgFancy: RandomPosterFestive
+PosterContrabandBorgFancyv2: RandomPosterFestive
+PosterContrabandKosmicheskayaStantsiya: RandomPosterFestive
+PosterContrabandRebelsUnite: RandomPosterFestive
+PosterContrabandC20r: RandomPosterFestive
+PosterContrabandHaveaPuff: RandomPosterFestive
+PosterContrabandRevolver: RandomPosterFestive
+PosterContrabandDDayPromo: RandomPosterFestive
+PosterContrabandSyndicatePistol: RandomPosterFestive
+PosterContrabandEnergySwords: RandomPosterFestive
+PosterContrabandRedRum: RandomPosterFestive
+PosterContrabandCC64KAd: RandomPosterFestive
+PosterContrabandPunchShit: RandomPosterFestive
+PosterContrabandTheGriffin: RandomPosterFestive
+PosterContrabandRobustSoftdrinks: RandomPosterFestive
+PosterContrabandShamblersJuice: RandomPosterFestive
+PosterContrabandPwrGame: RandomPosterFestive
+PosterContrabandSunkist: RandomPosterFestive
+PosterContrabandSpaceCola: RandomPosterFestive
+PosterContrabandSpaceUp: RandomPosterFestive
+PosterContrabandBeachStarYamamoto: RandomPosterFestive
+PosterContrabandHighEffectEngineering: RandomPosterFestive
+PosterContrabandNuclearDeviceInformational: RandomPosterFestive
+PosterContrabandMoth: RandomPosterFestive
+PosterContrabandCybersun600: RandomPosterFestive
+PosterContrabandDonk: RandomPosterFestive
+PosterContrabandWaffleCorp: RandomPosterFestive
+PosterContrabandGoobRedFOSS: RandomPosterFestive
+PosterLegitBuild: RandomPosterFestive
+PosterLegitBlessThisSpess: RandomPosterFestive
+PosterLegitUeNo: RandomPosterFestive
+PosterLegitGetYourLEGS: RandomPosterFestive
+PosterLegitIonRifle: RandomPosterFestive
+PosterLegitFoamForceAd: RandomPosterFestive
+PosterLegitCohibaRobustoAd: RandomPosterFestive
+PosterLegit50thAnniversaryVintageReprint: RandomPosterFestive
+PosterLegitFruitBowl: RandomPosterFestive
+PosterLegitPDAAd: RandomPosterFestive
+PosterLegitEnlist: RandomPosterFestive
+PosterLegitNanomichiAd: RandomPosterFestive
+PosterLegit12Gauge: RandomPosterFestive
+PosterLegitHighClassMartini: RandomPosterFestive
+PosterLegitTheOwl: RandomPosterFestive
+PosterLegitNoERP: RandomPosterFestive
+PosterLegitCarbonDioxide: RandomPosterFestive
+PosterLegitDickGumshue: RandomPosterFestive
+PosterLegitThereIsNoGasGiant: RandomPosterFestive
+PosterLegitJustAWeekAway: RandomPosterFestive
+PosterLegitSecWatch: RandomPosterFestive
+PosterLegitVacation: RandomPosterFestive
+PosterLegitRenault: RandomPosterFestive
+PosterLegitNTTGC: RandomPosterFestive
+PosterLegitSafetyMothDelam: RandomPosterFestive
+PosterLegitSafetyMothEpi: RandomPosterFestive
+PosterLegitSafetyMothPiping: RandomPosterFestive
+PosterLegitSafetyMothMeth: RandomPosterFestive
+PosterLegitSafetyMothHardhat: RandomPosterFestive
+PosterLegitSafetyMothSSD: RandomPosterFestive
+PosterLegitGoobWorkHard: RandomPosterFestive
+PosterLegitGoobMakeshift: RandomPosterFestive
+PosterLegitGoobCan: RandomPosterFestive
+PosterLegitGoobFaded: RandomPosterFestive
+PosterLegitGoobCandle: RandomPosterFestive
+PosterLegitGoobSuperMatter: RandomPosterFestive
+PosterLegitGoobWatching: RandomPosterFestive
+PosterLegitGoobSpaceAsshole: RandomPosterFestive
+PosterLegitGoobSmokeBreak: RandomPosterFestive
+PosterLegitGoobCoolS: RandomPosterFestive
+PosterLegitGoobBigBrotherAI: RandomPosterFestive
+PosterLegitGoobDurkPlush: RandomPosterFestive
+PosterLegitGoobWelderBomb: RandomPosterFestive
+PosterLegitGoobLokoAdvertisement: RandomPosterFestive
+PosterLegitGoobLouieVote: RandomPosterFestive
+PosterLegitGoobSlowDownClown: RandomPosterFestive
+PosterLegitGoobNTRAdvert: RandomPosterFestive
+PosterLegitOppenhopper: RandomPosterFestive
+PosterLegitTyrone: RandomPosterFestive
+PosterLegitHelio: RandomPosterFestive
 
 # 2026-10-31 Goob - MODsuit refactor
 UndeterminedVoidsuitParamedic: ClothingOuterHardsuitVoidParamed

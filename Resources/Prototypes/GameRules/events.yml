@@ -632,18 +632,18 @@
     table: !type:GroupSelector # DeltaV: EntityTable instead of spawn entries
       children:
       - id: XenobioSlimeBabySpawner # goob edit - nuke wizden slimes in favor of xenobio
-      # # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-      # - id: MobPresentMimic
-      #   weight: 1.0
-      # - id: MobFlyingPresentHostile
-      #   weight: 0.5
-      # - id: MobKrampusGhostRole
-      #   weight: 0.5
-      # - id: MobGingerbreadElfHostile
-      #   weight: 0.35
-      # - id: MobWhiteWolf
-      #   weight: 0.35
-      # # Reserve edit end: Christmas on Reserve
+      # Reserve edit start: Christmas on Reserve
+      - id: MobPresentMimic
+        weight: 1.0
+      - id: MobFlyingPresentHostile
+        weight: 0.5
+      - id: MobKrampusGhostRole
+        weight: 0.5
+      - id: MobGingerbreadElfHostile
+        weight: 0.35
+      - id: MobWhiteWolf
+        weight: 0.35
+      # Reserve edit end: Christmas on Reserve
 
 - type: entity
   id: SnakeSpawn
@@ -700,18 +700,18 @@
         weight: 0.2
       - id: MobXenorantulaSpiderAngry
         weight: 0.2
-      # # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-      # - id: MobPresentMimic
-      #   weight: 1.0
-      # - id: MobFlyingPresentHostile
-      #   weight: 0.5
-      # - id: MobKrampusGhostRole
-      #   weight: 0.5
-      # - id: MobGingerbreadElfHostile
-      #   weight: 0.35
-      # - id: MobWhiteWolf
-      #   weight: 0.35
-      # # Reserve edit end: Christmas on Reserve
+      # Reserve edit start: Christmas on Reserve
+      - id: MobPresentMimic
+        weight: 1.0
+      - id: MobFlyingPresentHostile
+        weight: 0.5
+      - id: MobKrampusGhostRole
+        weight: 0.5
+      - id: MobGingerbreadElfHostile
+        weight: 0.35
+      - id: MobWhiteWolf
+        weight: 0.35
+      # Reserve edit end: Christmas on Reserve
 
 - type: entity
   id: SpiderClownSpawn

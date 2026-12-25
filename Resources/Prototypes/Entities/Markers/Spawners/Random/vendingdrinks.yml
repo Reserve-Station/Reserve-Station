@@ -42,12 +42,12 @@
       # - RandomVendingMachineHalloween
       # - RandomVendingMachineHalloween
       # Reserve edit end: Halloween on Reserve
-      # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-      # - VendingMachineCoffee
-      # - VendingMachineCoffee
-      # - VendingMachineCoffee
-      # - VendingMachineSoups
-      # - VendingMachineSoups
-      # - VendingMachineSoups
+      # Reserve edit start: Christmas on Reserve
+      - VendingMachineCoffee
+      - VendingMachineCoffee
+      - VendingMachineCoffee
+      - VendingMachineSoups
+      - VendingMachineSoups
+      - VendingMachineSoups
       # Reserve edit end: Christmas on Reserve
     chance: 1

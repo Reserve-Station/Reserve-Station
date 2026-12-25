@@ -42,14 +42,14 @@
   price: 1000
   adminNote: gs-balanceui-remark-token-admin-abuse
 
-# Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-# - type: tokenListing
-#   id: PresentToken
-#   name: gs-balanceui-shop-buy-token-present
-#   label: gs-balanceui-shop-token-present
-#   description: gs-balanceui-shop-buy-token-present-desc
-#   price: 200
-#   adminNote: gs-balanceui-remark-token-present
+# Reserve edit start: Christmas on Reserve
+- type: tokenListing
+  id: PresentToken
+  name: gs-balanceui-shop-buy-token-present
+  label: gs-balanceui-shop-token-present
+  description: gs-balanceui-shop-buy-token-present-desc
+  price: 200
+  adminNote: gs-balanceui-remark-token-present
 # Reserve edit end: Christmas on Reserve
 
 # Reserve token fix begin

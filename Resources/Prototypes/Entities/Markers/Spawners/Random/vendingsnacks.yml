@@ -41,9 +41,9 @@
       # - RandomVendingMachineHalloween
       # - RandomVendingMachineHalloween
       # Reserve edit end: Halloween on Reserve
-      # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-      # - VendingMachineSolsnack
-      # - VendingMachineSolsnack
-      # - VendingMachineSolsnack
+      # Reserve edit start: Christmas on Reserve
+      - VendingMachineSolsnack
+      - VendingMachineSolsnack
+      - VendingMachineSolsnack
       # Reserve edit end: Christmas on Reserve
     chance: 1

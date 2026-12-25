@@ -41,10 +41,10 @@
     - id: VendingMachineIceCream  # Reserve
     - id: VendingMachineJellyDonuts  # Reserve
     # Reserve: Orchid's Barmania - Vendichaos end
-    # - id: VendingMachineCoffee # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
-    #   weight: 2.0
-    # - id: VendingMachineSoups # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
-    #   weight: 2.0
+    - id: VendingMachineCoffee # Reserve edit: Christmas on Reserve
+      weight: 2.0
+    - id: VendingMachineSoups # Reserve edit: Christmas on Reserve
+      weight: 2.0
     # - id: RandomVendingMachineHalloween # Reserve edit: Halloween on Reserve  # Uncomment on Halloween
     #   weight: 6.0
 # Reserve edit end: Random maints

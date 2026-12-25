@@ -357,13 +357,13 @@
   table: !type:GroupSelector
     children:
     - id: PresentRandom
-      weight: 10
+      weight: 5
     - id: PresentRandomCash
       weight: 1
     - id: PresentRandomCoal
-      weight: 0.5
+      weight: 5
     - id: PlushiePresent
-      weight: 0.1
+      weight: 5
 
 - type: entity
   parent: MarkerBase
@@ -389,11 +389,11 @@
   table: !type:GroupSelector
     children:
     - id: FloraTreeChristmas01
-      weight: 0.3
+      weight: 0.07
     - id: DecoratedFirTree
-      weight: 0.2
+      weight: 0.07
     - id: MobDecoratedFirTreeMimic
-      weight: 0.03
+      weight: 0.01
     - !type:NestedSelector
       tableId: RandomFestivePresent
       rolls: 2, 3

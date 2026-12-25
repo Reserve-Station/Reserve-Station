@@ -52,8 +52,8 @@
         weight: 0.3
       - id: PaperScrapRainbow
         weight: 0.1
-      # - id: PresentTrash  # Reserve edit: Christmas on Reserve  # Uncomment on Christmas
-      #   weight: 2
+      - id: PresentTrash  # Reserve edit: Christmas on Reserve
+        weight: 2
       # Cartridges
       - id: CartridgePistolSpent
       - id: LightBulbBroken

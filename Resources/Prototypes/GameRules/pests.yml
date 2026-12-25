@@ -59,12 +59,12 @@
       #   weight: 2.5
       # - id: SpawnMobBatAnyAngry  # Reserve edit: Halloween on Reserve  # Uncomment on Halloween
       #   weight: 1.0
-      # # Reserve edit start: Christmas on Reserve  # Uncomment on Christmas
-      # - id: MobPenguin
-      #   weight: 1.0
-      # - id: MobPenguinEmperor
-      #   weight: 0.2
-      # # Reserve edit end: Christmas on Reserve
+      # Reserve edit start: Christmas on Reserve
+      - id: MobPenguin
+        weight: 1.0
+      - id: MobPenguinEmperor
+        weight: 0.2
+      # Reserve edit end: Christmas on Reserve
 # Events always spawn a critter regardless of Probability https://github.com/space-wizards/space-station-14/issues/28480 I added the Rat King to their own event with a player cap.
 
 - type: entity

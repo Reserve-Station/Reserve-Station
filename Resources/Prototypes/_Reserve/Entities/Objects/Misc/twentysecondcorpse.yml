@@ -557,11 +557,11 @@
 
 # region Jukebox
 
-# - type: jukebox  # Uncomment on Christmas
-#   id: twentysecondcorpse_happy_new_corpse
-#   name: "twentysecondcorpse - HAPPY NEW CORPSE"
-#   path:
-#     path: /Audio/_Reserve/Jukebox/HAPPY NEW CORPSE - HAPPY NEW CORPSE.ogg
+- type: jukebox
+  id: twentysecondcorpse_happy_new_corpse
+  name: "twentysecondcorpse - HAPPY NEW CORPSE"
+  path:
+    path: /Audio/_Reserve/Jukebox/HAPPY NEW CORPSE - HAPPY NEW CORPSE.ogg
 
 # - type: jukebox
 #   id: twentysecondcorpse_seven_prohibitions_1_lying_tongue
