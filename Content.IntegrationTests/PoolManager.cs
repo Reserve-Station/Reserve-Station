@@ -74,7 +74,11 @@ public static partial class PoolManager
         PoolSettings? settings = null,
         ITestContextLike? testContext = null)
     {
-        return await Instance.GetPair(settings, testContext);
+        // Reserve edit start: Fix flaky tests
+        var pair = await Instance.GetPair(settings, testContext);
+        pair.SetBorrower(testContext == null ? TestContext.CurrentContext.Test.ID : null);
+        return pair;
+        // Reserve edit end
     }
 
     public static void Startup(params Assembly[] extra)

@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Server.Atmos.Components;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Stunnable;
 using Robust.Shared.GameObjects;
@@ -27,6 +28,7 @@ public sealed class WakeUpStateTest
         await server.WaitAssertion(() =>
         {
             human = server.EntMan.SpawnEntity("MobHuman", map.MapCoords);
+            server.EntMan.RemoveComponent<BarotraumaComponent>(human);
             Assert.That(sleeping.TrySleeping(human), Is.True);
         });
         await pair.RunTicksSync(5);

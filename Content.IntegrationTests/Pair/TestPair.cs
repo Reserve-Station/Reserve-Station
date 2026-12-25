@@ -21,7 +21,7 @@ namespace Content.IntegrationTests.Pair;
 /// <summary>
 /// This object wraps a pooled server+client pair.
 /// </summary>
-public sealed partial class TestPair : RobustIntegrationTest.TestPair
+public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDisposable // Reserve edit: Fix flaky tests
 {
     private List<NetUserId> _modifiedProfiles = new();
 

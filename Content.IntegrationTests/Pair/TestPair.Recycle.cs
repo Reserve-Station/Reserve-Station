@@ -10,6 +10,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Preferences;
+using JetBrains.Annotations; // Reserve edit: Fix flaky tests
 using Robust.Shared.Player;
 
 namespace Content.IntegrationTests.Pair;
@@ -17,6 +18,29 @@ namespace Content.IntegrationTests.Pair;
 // This partial class contains logic related to recycling & disposing test pairs.
 public sealed partial class TestPair
 {
+    // Reserve edit start: Fix flaky tests
+    private const string Returned = "";
+
+    private volatile string? _borrower;
+
+    internal void SetBorrower(string? testId) => _borrower = testId;
+
+    [HandlesResourceDisposal]
+    public new async ValueTask CleanReturnAsync()
+    {
+        _borrower = Returned;
+        await base.CleanReturnAsync();
+    }
+
+    public new async ValueTask DisposeAsync()
+    {
+        if (_borrower is { } borrower && borrower != TestContext.CurrentContext.Test.ID)
+            return;
+
+        await base.DisposeAsync();
+    }
+    // Reserve edit end
+
     protected override async Task Cleanup()
     {
         await base.Cleanup();

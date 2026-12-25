@@ -2018,7 +2018,7 @@
   - type: UserInterface
     interfaces:
       enum.RadialSelectorUiKey.Key:
-        type: RadialSelectorMenuBUI
+        type: AttachedRadialSelectorMenuBUI # Reserve edit: Fix stamper module menu
 
 - type: entity
   parent: BaseModsuitModuleDevice
