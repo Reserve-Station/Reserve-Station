@@ -3,4 +3,7 @@
 - type: guideEntry
   id: CorticalBorer
   name: guide-entry-cortical-borer
-  text: "/ServerInfo/_Reserve/Guidebook/Antagonist/CorticalBorer.xml"
+  text: "/ServerInfo/_Reserve/Guidebook/CorticalBorer.xml"
+  priority: 1
+  localizedText:
+    ru-RU: "/ServerInfo/_Reserve/Guidebook/Antagonist/CorticalBorer.xml"

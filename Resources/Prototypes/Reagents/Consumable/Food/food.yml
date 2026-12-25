@@ -102,6 +102,10 @@
           reagent: Nutriment
           min: 0.1
         factor: 1
+      - !type:ModifyStatusEffect # Reserve edit: Cortical borer protection
+        effectProto: CorticalBorerProtection
+        type: Add
+        time: 3
       - !type:ChemAddMoodlet  # Reserve edit: Mood System port
         moodPrototype: SweetenerEffect
   plantMetabolism:

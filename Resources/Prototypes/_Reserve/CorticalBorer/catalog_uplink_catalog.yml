@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: listing
+  id: UplinkCorticalBorerEgg
+  name: uplink-cortical-borer-egg-name
+  description: uplink-cortical-borer-egg-desc
+  icon: { sprite: /Textures/Objects/Consumable/Food/egg.rsi, state: icon }
+  productEntity: CorticalBorerEgg
+  cost:
+    Telecrystal: 8
+  categories:
+  - UplinkAllies
+  conditions:
+    - !type:StoreWhitelistCondition
+      blacklist:
+        tags:
+          - NukeOpsUplink
+          - ContravendUplink
+
+- type: listing # Cost for NukeOps
+  id: NukeOpsUplinkCorticalBorerEgg
+  name: uplink-cortical-borer-egg-name
+  description: uplink-cortical-borer-egg-desc
+  icon: { sprite: /Textures/Objects/Consumable/Food/egg.rsi, state: icon }
+  productEntity: CorticalBorerEgg
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkAllies
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - NukeOpsUplink

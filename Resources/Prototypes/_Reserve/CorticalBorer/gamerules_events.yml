@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseGameRule
+  id: BorerSpawn
+  components:
+  - type: StationEvent
+    startAnnouncement: station-event-vent-creatures-start-announcement
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+    weight: 7
+    duration: 1
+    minimumPlayers: 12
+    earliestStart: 20
+    reoccurrenceDelay: 35
+    chaos: { Hostile: 20, Medical: 15 }
+    eventType: HostilesSpawn
+  - type: GameRule
+    chaosScore: 100
+  - type: RandomMultipleSpawnRule
+    prototype: SpawnPointGhostCorticalBorer
+    minAmount: 1
+    maxAmount: 3 # exclusive
