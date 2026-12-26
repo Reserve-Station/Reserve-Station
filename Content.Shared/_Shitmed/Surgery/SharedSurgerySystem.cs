@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Shared._Reserve.Medical; // Reserve edit: Surgery fixes
 using Content.Goobstation.Common._Reserve.CorticalBorer; // Reserve edit: Cortical borer
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Systems;
@@ -153,8 +154,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             return;
 
         if (args.Event.Target is not { } target
-            || !IsSurgeryValid(ent, target, args.Event.Surgery, args.Event.Step, args.Event.User, out var surgery, out var part, out var _)
-            || IsStepComplete(ent, part, args.Event.Step, surgery))
+            || !IsSurgeryValid(ent, target, args.Event.Surgery, args.Event.Step, args.Event.User, out _, out _, out _)) // Reserve edit: Surgery fixes
             args.Cancel();
     }
 
@@ -171,20 +171,42 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
 
         var tool = _hands.GetActiveItemOrSelf(args.User);
-        if (args.Handled
-            || args.Target is not { } target
+        // Reserve edit start: Surgery fixes
+        if (args.Handled)
+            return;
+
+        if (args.Target is not { } target
             || !IsSurgeryValid(ent, target, args.Surgery, args.Step, args.User, out var surgery, out var part, out var step)
             || !PreviousStepsComplete(ent, part, surgery, args.Step, args.User)
             || !CanPerformStep(args.User, ent, part, step, tool, false))
         {
             Log.Warning($"{ToPrettyString(args.User)} tried to start invalid surgery.");
+            args.Repeat = false;
+            var failed = new SurgeryStepFailedEvent(args.User, ent, args.Surgery, args.Step);
+            RaiseLocalEvent(args.User, ref failed);
+            RefreshUI(ent);
             return;
         }
 
         var complete = IsStepComplete(ent, part, args.Step, surgery);
-        args.Repeat = HasComp<SurgeryRepeatableStepComponent>(step) && !complete;
+        // A second surgeon can finish the same step before this action completes.
+        if (complete)
+        {
+            args.Repeat = false;
+            var skipped = new SurgeryStepSkippedEvent(args.User, ent, args.Surgery, args.Step);
+            RaiseLocalEvent(args.User, ref skipped);
+            RefreshUI(ent);
+            return;
+        }
+
         var ev = new SurgeryStepEvent(args.User, ent, part, tool, surgery, step, complete);
         RaiseLocalEvent(step, ref ev);
+        // Automation must receive the result of the completed action, not the pre-treatment state.
+        var repeatable = HasComp<SurgeryRepeatableStepComponent>(step);
+        if (repeatable)
+            ev.Complete |= IsStepComplete(ent, part, args.Step, surgery);
+        args.Repeat = repeatable && !ev.Complete;
+        // Reserve edit end: Surgery fixes
         RaiseLocalEvent(args.User, ref ev);
 
         // consume the tool if it's something like using LV cable as stitches
@@ -201,28 +223,44 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
     private void OnCloseIncisionValid(Entity<SurgeryCloseIncisionConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (!HasComp<IncisionOpenComponent>(args.Part) ||
-            !HasComp<BleedersClampedComponent>(args.Part) ||
-            !HasComp<SkinRetractedComponent>(args.Part) ||
-            !HasComp<BodyPartReattachedComponent>(args.Part) ||
-            !HasComp<InternalBleedersClampedComponent>(args.Part))
+        // Reserve edit start: Surgery fixes
+        // Only offer the cleanup procedure if one of its actual steps is incomplete.
+        if (TryComp<SurgeryComponent>(ent, out var surgery))
         {
-            args.Cancelled = true;
+            foreach (var step in surgery.Steps)
+            {
+                if (!IsStepComplete(args.Body, args.Part, step, ent))
+                    return;
+            }
         }
+        args.Cancelled = true;
+        // Reserve edit end: Surgery fixes
     }
 
     private void OnWoundedValid(Entity<SurgeryWoundedConditionComponent> ent, ref SurgeryValidEvent args)
     {
-        if (!TryComp(args.Part, out WoundableComponent? partWoundable))
+        if (!HasComp<WoundableComponent>(args.Part)) // Reserve edit: Surgery fixes
         {
             args.Cancelled = true;
             return;
         }
 
-        if (_wounds.GetWoundableSeverityPoint(args.Part, partWoundable, ent.Comp.DamageGroup, healable: true) <= 0
-            && !HasComp<IncisionOpenComponent>(args.Part))
+    // Reserve edit start: Surgery fixes
+        if (!HasTreatableWounds(args.Part, ent.Comp.DamageGroup)
+            && !(HasComp<IncisionOpenComponent>(args.Part)
+                && TryComp<SurgeryTendingProgressComponent>(args.Part, out var progress)
+                && progress.DamageGroup == ent.Comp.DamageGroup.Id))
             args.Cancelled = true;
     }
+
+    // Only offer or repeat tissue treatment if it can still reduce a wound.
+    private bool HasTreatableWounds(EntityUid part, string damageGroup)
+        => _wounds.GetWoundableWounds(part).Any(wound =>
+            wound.Comp.DamageGroup == damageGroup
+            && !wound.Comp.IsScar
+            && _wounds.CanHealWound(wound, out var floor, wound.Comp)
+            && wound.Comp.WoundSeverityPoint > floor);
+    // Reserve edit end: Surgery fixes
 
     private void OnBodyComponentConditionValid(Entity<SurgeryBodyComponentConditionComponent> ent, ref SurgeryValidEvent args)
     {
@@ -419,9 +457,42 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         // not inverted = cancel if no trauma present
         // inverted = cancel if trauma present
-        if (_trauma.HasWoundableTrauma(args.Part, ent.Comp.TraumaType) == ent.Comp.Inverted)
+    // Reserve edit start: Surgery fixes
+        var present = HasTreatmentTarget(args.Part, ent.Comp.TraumaType);
+        if (present == ent.Comp.Inverted)
             args.Cancelled = true;
     }
+
+    // Availability and completion must agree even after an organ transplant.
+    private bool HasTreatmentTarget(EntityUid part, ProtoId<Traumas.TraumaTypePrototype> type)
+        => type == TraumaSystem.OrganDamage
+            ? HasDamagedOrgans(part)
+            : type == TraumaSystem.BoneDamage
+                ? HasDamagedBone(part)
+                : _trauma.HasWoundableTrauma(part, type);
+
+    // Check the organ's actual networked integrity, not the donor's wound.
+    private bool HasDamagedOrgans(EntityUid part)
+        => _body.GetPartOrgans(part).Any(organ => IsOrdinaryOrganDamage(part, organ.Id, organ.Component));
+
+    private bool IsOrdinaryOrganDamage(EntityUid part, EntityUid organId, OrganComponent organ)
+    {
+        if (organ.OrganIntegrity >= organ.IntegrityCap)
+            return false;
+
+        // Organ death requires its own operation when the corresponding trauma exists.
+        return !TryComp<OrganDeathTraumaComponent>(organId, out var death)
+            || !_trauma.TryGetWoundableTrauma(part, out var traumas, death.Trauma)
+            || !traumas.Any(trauma => trauma.Comp.TraumaTarget == organId);
+    }
+
+    // Bone treatment must depend on actual bone integrity.
+    private bool HasDamagedBone(EntityUid part)
+        => TryComp<WoundableComponent>(part, out var woundable)
+           && woundable.Bone.ContainedEntities.Any(bone =>
+               TryComp<BoneComponent>(bone, out var component)
+               && component.BoneIntegrity < component.IntegrityCap);
+    // Reserve edit end: Surgery fixes
 
     private void OnTraumaTreatableConditionValid(Entity<SurgeryTraumaTreatableConditionComponent> ent, ref SurgeryValidEvent args)
     {
@@ -457,7 +528,10 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
         else
         {
-            if (!bleeding)
+            // Reserve edit start: Surgery fixes
+            // Keep the operation available until the clamped tissue is stitched.
+            if (!bleeding && !HasComp<BleedersClampedComponent>(args.Part))
+            // Reserve edit end: Surgery fixes
                 args.Cancelled = true;
         }
     }
@@ -491,6 +565,12 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             && !_bodyQuery.HasComp(targetPart))
             return false;
 
+        // Reserve edit start: Surgery fixes
+        // A pending operation cannot follow a detached or transplanted limb.
+        if (targetPart != body && (!TryComp<BodyPartComponent>(targetPart, out var selectedPart)
+            || selectedPart.Body != body))
+            return false;
+        // Reserve edit end: Surgery fixes
 
         var ev = new SurgeryValidEvent(body, targetPart);
         if (_timing.IsFirstTimePredicted)

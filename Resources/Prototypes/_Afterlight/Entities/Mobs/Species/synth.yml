@@ -125,6 +125,20 @@
       targetBloodLevel: 1
       bloodRefreshAmount: 0.3
       hungerCostPerUnit: 0.5
+  # Reserve edit start: Surgery fixes
+  # Surgical replacement with standard power cells.
+  - type: SurgicalBatterySlot
+  - type: PowerCellSlot
+    cellSlotId: surgical_battery
+    fitsInCharger: false
+    showChargeInExamine: false
+  - type: ItemSlots
+    slots:
+      surgical_battery:
+        locked: true
+        insertOnInteract: false
+        startingItem: OrganSynthPowerCell
+  # Reserve edit end: Surgery fixes
   - type: SynthBattery
     drawRate: 0.4
     nutrimentChargeMultiplier: 2.4
@@ -158,3 +172,4 @@
     - AnomalyHost
     - SiliconEmotes
     - Synth
+    - IPCDrinkBlacklist # Reserve edit: Surgery fixes

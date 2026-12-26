@@ -6,6 +6,7 @@ using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared.Body.Part;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Serialization;
+using Robust.Shared.Prototypes; // Reserve edit: Surgery fixes
 using Content.Shared.Chemistry.Components;
 namespace Content.Shared._Shitmed.Medical.HealthAnalyzer;
 
@@ -81,6 +82,7 @@ public sealed class HealthAnalyzerBodyMessage : HealthAnalyzerBaseMessage
 public sealed class HealthAnalyzerOrgansMessage : HealthAnalyzerBaseMessage
 {
     public readonly Dictionary<NetEntity, OrganTraumaData> Organs;
+    public readonly SurgicalBatteryDiagnostic? SurgicalBattery; // Reserve edit: Surgery fixes
 
     public HealthAnalyzerOrgansMessage(
         NetEntity? targetEntity,
@@ -90,12 +92,20 @@ public sealed class HealthAnalyzerOrgansMessage : HealthAnalyzerBaseMessage
         Dictionary<TargetBodyPart, bool> bleeding,
         FixedPoint2 vitalDamage, // Goobstation
         Dictionary<TargetBodyPart, WoundableSeverity>? body,
-        Dictionary<NetEntity, OrganTraumaData> organs)
+// Reserve edit start: Surgery fixes
+        Dictionary<NetEntity, OrganTraumaData> organs,
+        SurgicalBatteryDiagnostic? surgicalBattery = null)
         : base(targetEntity, temperature, bloodLevel, scanMode, HealthAnalyzerMode.Organs, body, bleeding, vitalDamage) // Goobstation
     {
         Organs = organs;
+        SurgicalBattery = surgicalBattery;
     }
 }
+
+// Not every power cell is an organ; its electrical charge is not its physical condition.
+[Serializable, NetSerializable]
+public readonly record struct SurgicalBatteryDiagnostic(NetEntity? Cell, EntProtoId? Prototype, FixedPoint2 ConditionPercent);
+// Reserve edit end: Surgery fixes
 
 // Chemicals Mode message
 [Serializable, NetSerializable]
@@ -177,16 +187,32 @@ public struct OrganTraumaData
     public FixedPoint2 IntegrityCap;
     public OrganSeverity Severity;
     public List<(string Name, FixedPoint2 Value)> Modifiers;
+    // Reserve edit start: Surgery fixes
+    // The organ may not have reached the client's visibility range yet.
+    public EntProtoId? Prototype;
+    public string Name;
+    public bool Rotting;
+    // Reserve edit end: Surgery fixes
 
     public OrganTraumaData(FixedPoint2 integrity,
         FixedPoint2 integrityCap,
         OrganSeverity severity,
-        List<(string Name, FixedPoint2 Value)> modifiers)
+        // Reserve edit start: Surgery fixes
+        List<(string Name, FixedPoint2 Value)> modifiers,
+        EntProtoId? prototype,
+        string name,
+        bool rotting)
+        // Reserve edit end: Surgery fixes
     {
         Integrity = integrity;
         IntegrityCap = integrityCap;
         Severity = severity;
         Modifiers = modifiers;
+        // Reserve edit start: Surgery fixes
+        Prototype = prototype;
+        Name = name;
+        Rotting = rotting;
+        // Reserve edit end: Surgery fixes
     }
 }
 

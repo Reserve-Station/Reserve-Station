@@ -146,7 +146,10 @@ public partial class ConsciousnessSystem
             || !TryComp<ConsciousnessComponent>(args.Body, out var consciousness))
             return;
 
-        if (consciousness.RequiredConsciousnessParts.TryGetValue(component.Identifier, out var value) && value.Item1 != null && value.Item1 != uid)
+        // Reserve edit start: Surgery fixes
+        // A previously removed organ is not a duplicate.
+        if (consciousness.RequiredConsciousnessParts.TryGetValue(component.Identifier, out var value) && value.Item1 != null && value.Item1 != uid && !value.Item3)
+        // Reserve edit end: Surgery fixes
             Log.Warning($"ConsciousnessRequirementPart with duplicate Identifier {component.Identifier}:{uid} added to a body:" +
                              $" {args.Body} this will result in unexpected behaviour! Old {component.Identifier} wielder: {value.Item1}");
 
@@ -169,6 +172,15 @@ public partial class ConsciousnessSystem
             Log.Warning($"ConsciousnessRequirementPart with identifier {component.Identifier}:{uid} not found on body:{args.OldBody}");
             return;
         }
+
+        // Reserve edit start: Surgery fixes
+        // Do not keep using the detached organ as the body's nerve system.
+        if (value.Item1 != uid)
+            return;
+
+        if (component.Identifier == NerveSystemIdentifier && consciousness.NerveSystem.Owner == uid)
+            consciousness.NerveSystem = default;
+        // Reserve edit end: Surgery fixes
 
         consciousness.RequiredConsciousnessParts[component.Identifier] = (uid, value.Item2, true);
         CheckRequiredParts(args.OldBody, consciousness);

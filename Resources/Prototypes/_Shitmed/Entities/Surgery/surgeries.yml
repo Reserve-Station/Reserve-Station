@@ -104,6 +104,7 @@
     - SurgeryStepCloseBones
     - SurgeryStepSealBones
     - SurgeryStepCloseIncision
+  - type: SurgeryCloseIncisionCondition # Reserve edit: Surgery fixes
   - type: SurgeryPartCondition
     parts:  # Everything but the head and chest
     - Head

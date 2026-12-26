@@ -107,7 +107,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
             which just so happens to occur right as we're checking for step completion, so we end up with the UI
             not updating at all until you change tools or reopen the window. I love shitcode.
         */
-        _ui.ServerSendUiMessage(body, SurgeryUIKey.Key, new SurgeryBuiRefreshMessage());
+        _ui.ServerSendUiMessage(body, SurgeryUIKey.Key, new SurgeryBuiRefreshMessage(_gameTiming.CurTick)); // Reserve edit: Surgery fixes
     }
 
     private static bool ChoicesEqual(Dictionary<NetEntity, List<EntProtoId>> a, Dictionary<NetEntity, List<EntProtoId>> b)
@@ -131,7 +131,7 @@ public sealed class SurgerySystem : SharedSurgerySystem
         EntityUid part,
         bool affectAll = false)
     {
-        if (!TryComp<BodyPartComponent>(part, out var partComp))
+        if (!TryComp<BodyPartComponent>(part, out var partComp) || (part != body && partComp.Body != body)) // Reserve edit: Surgery fixes
             return;
 
         // Reserve edit start: Bloodless plasmaman wounds and surgery
@@ -161,7 +161,10 @@ public sealed class SurgerySystem : SharedSurgerySystem
             true,
             origin: user,
             partMultiplier: partMultiplier,
-            targetPart: affectAll ? TargetBodyPart.All : _body.GetTargetBodyPart(partComp));
+            // Reserve edit start: Surgery fixes
+            targetPart: affectAll ? TargetBodyPart.All : _body.GetTargetBodyPart(partComp),
+            exactPart: !affectAll && part != body ? part : null);
+            // Reserve edit end: Surgery fixes
 
         foreach (var (wound, bleeds) in _suppressedBleeds)
         {

@@ -15,6 +15,10 @@ using Content.Shared.MedicalScanner;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
+// Reserve edit start: Surgery fixes
+using Content.Shared._Reserve.Medical;
+using Content.Shared.Body.Organ;
+// Reserve edit end: Surgery fixes
 using Content.Shared.Temperature.Components;
 using Content.Shared.Traits.Assorted;
 using Robust.Server.GameObjects;
@@ -373,7 +377,10 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                     bleeding,
                     vitalDamage, // Goobstation
                     bodyStatus,
-                    organs
+                    // Reserve edit start: Surgery fixes
+                    organs,
+                    FetchSurgicalBatteryData(target)
+                    // Reserve edit end: Surgery fixes
                 ));
                 break;
 
@@ -478,16 +485,45 @@ public sealed class HealthAnalyzerSystem : EntitySystem
 
         foreach (var (organId, organComp) in _bodySystem.GetBodyOrgans(target))
         {
+            var metadata = MetaData(organId); // Reserve edit: Surgery fixes
             organs.Add(GetNetEntity(organId), new OrganTraumaData(organComp.OrganIntegrity,
                 organComp.IntegrityCap,
                 organComp.OrganSeverity,
                 organComp.IntegrityModifiers
                     .Select(x => (x.Key.Item1, x.Value))
-                    .ToList()));
+                // Reserve edit start: Surgery fixes
+                    .ToList(),
+                metadata.EntityPrototype is { } prototype ? new Robust.Shared.Prototypes.EntProtoId(prototype.ID) : (Robust.Shared.Prototypes.EntProtoId?) null,
+                metadata.EntityName,
+                HasComp<Content.Shared.Atmos.Rotting.RottingComponent>(organId)));
+                // Reserve edit end: Surgery fixes
         }
 
         return organs;
     }
+
+    // Reserve edit start: Surgery fixes
+    // The surgical power cell is stored in a slot, so report its physical condition separately.
+    public SurgicalBatteryDiagnostic? FetchSurgicalBatteryData(EntityUid target)
+    {
+        if (!HasComp<SurgicalBatterySlotComponent>(target))
+            return null;
+
+        if (!_cell.TryGetBatteryFromSlot(target, out var battery))
+            return new SurgicalBatteryDiagnostic(null, null, FixedPoint2.Zero);
+
+        var cell = battery.Value.Owner;
+        var condition = FixedPoint2.New(100);
+        if (TryComp<OrganComponent>(cell, out var organ) && organ.IntegrityCap > 0)
+            condition = organ.OrganIntegrity / organ.IntegrityCap * 100;
+
+        Robust.Shared.Prototypes.EntProtoId? prototype = null;
+        if (MetaData(cell).EntityPrototype is { } cellPrototype)
+            prototype = new Robust.Shared.Prototypes.EntProtoId(cellPrototype.ID);
+
+        return new SurgicalBatteryDiagnostic(GetNetEntity(cell), prototype, condition);
+    }
+    // Reserve edit end: Surgery fixes
 
     private Dictionary<NetEntity, Solution> FetchChemicalData(EntityUid target)
     {

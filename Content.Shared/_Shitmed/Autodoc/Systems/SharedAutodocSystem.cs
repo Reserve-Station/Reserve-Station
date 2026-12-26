@@ -3,6 +3,7 @@
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared._Shitmed.Autodoc.Components;
 using Content.Shared._Shitmed.Medical.Surgery;
+using Content.Shared._Shitmed.Medical.Surgery.Conditions; // Reserve edit: Surgery fixes
 using Content.Shared._Shitmed.Medical.Surgery.Steps;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Bed.Sleep;
@@ -56,6 +57,7 @@ public abstract class SharedAutodocSystem : EntitySystem
         });
 
         SubscribeLocalEvent<ActiveAutodocComponent, SurgeryStepEvent>(OnSurgeryStep);
+        SubscribeLocalEvent<ActiveAutodocComponent, SurgeryStepSkippedEvent>(OnSurgeryStepSkipped); // Reserve edit: Surgery fixes
         SubscribeLocalEvent<ActiveAutodocComponent, SurgeryStepFailedEvent>(OnSurgeryStepFailed);
         SubscribeLocalEvent<ActiveAutodocComponent, ComponentShutdown>(OnActiveShutdown);
     }
@@ -157,6 +159,14 @@ public abstract class SharedAutodocSystem : EntitySystem
 
         ent.Comp.Waiting = repeatable;
     }
+
+    // Reserve edit start: Surgery fixes
+    private void OnSurgeryStepSkipped(Entity<ActiveAutodocComponent> ent, ref SurgeryStepSkippedEvent args)
+    {
+        if (ent.Comp.CurrentSurgery is { } current && current.Item1 == args.Body)
+            ent.Comp.Waiting = false;
+    }
+    // Reserve edit end: Surgery fixes
 
     private void OnSurgeryStepFailed(Entity<ActiveAutodocComponent> ent, ref SurgeryStepFailedEvent args)
     {
@@ -308,10 +318,12 @@ public abstract class SharedAutodocSystem : EntitySystem
         return null;
     }
 
+    // Reserve edit start: Surgery fixes
     /// <summary>
     /// Starts doing a surgery, throwing if it fails.
-    /// Returns true if there is no next step, i.e. the surgery is done.
+    /// Returns true if the next step started, or false if no applicable steps remain.
     /// </summary>
+    // Reserve edit end: Surgery fixes
     public bool StartSurgeryOrThrow(Entity<AutodocComponent> ent, EntityUid patient, EntityUid part, EntProtoId surgery)
     {
         if (ent.Comp.RequireSleeping && IsAwake(patient))
@@ -320,7 +332,12 @@ public abstract class SharedAutodocSystem : EntitySystem
         if (_surgery.GetSingleton(surgery) is not {} singleton)
             throw new AutodocError("reality-breaking");
 
-        if (_surgery.GetNextStep(patient, part, singleton, ent) is not {} pair)
+        // Reserve edit start: Surgery fixes
+        // Once a successful procedure no longer applies, advance rather than reopening it.
+        var valid = new SurgeryValidEvent(patient, part);
+        RaiseLocalEvent(singleton, ref valid);
+        if (valid.Cancelled || _surgery.GetNextStep(patient, part, singleton, ent) is not {} pair)
+        // Reserve edit end: Surgery fixes
             return false;
 
         var nextSurgery = pair.Item1;

@@ -2,7 +2,6 @@
 
 using Content.Shared.Input;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared._Shitmed.Targeting.Events;
 using Robust.Client.Player;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
@@ -25,7 +24,10 @@ public sealed class TargetingSystem : SharedTargetingSystem
         SubscribeLocalEvent<TargetingComponent, LocalPlayerDetachedEvent>(HandlePlayerDetached);
         SubscribeLocalEvent<TargetingComponent, ComponentStartup>(OnTargetingStartup);
         SubscribeLocalEvent<TargetingComponent, ComponentShutdown>(OnTargetingShutdown);
-        SubscribeNetworkEvent<TargetIntegrityChangeEvent>(OnTargetIntegrityChange);
+        // Reserve edit start: Surgery fixes
+        // The replicated state is applied before updating the doll.
+        SubscribeLocalEvent<TargetingComponent, AfterAutoHandleStateEvent>(OnTargetIntegrityChange);
+        // Reserve edit end: Surgery fixes
 
         CommandBinds.Builder
         .Bind(ContentKeyFunctions.TargetHead,
@@ -83,15 +85,12 @@ public sealed class TargetingSystem : SharedTargetingSystem
         PartStatusShutdown?.Invoke();
     }
 
-    private void OnTargetIntegrityChange(TargetIntegrityChangeEvent args)
+    // Reserve edit start: Surgery fixes
+    private void OnTargetIntegrityChange(Entity<TargetingComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        if (!TryGetEntity(args.Uid, out var uid)
-            || !_playerManager.LocalEntity.Equals(uid)
-            || !TryComp(uid, out TargetingComponent? component)
-            || !args.RefreshUi)
-            return;
-
-        PartStatusUpdate?.Invoke(component);
+        if (_playerManager.LocalEntity == ent.Owner)
+            PartStatusUpdate?.Invoke(ent.Comp);
+    // Reserve edit end: Surgery fixes
     }
 
     private void HandleTargetChange(ICommonSession? session, TargetBodyPart target)

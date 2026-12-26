@@ -20,7 +20,7 @@
       organs:
         heart: OrganSynthHeart
         lungs: OrganSynthLungs
-        battery: OrganSynthPowerCell
+        # Reserve edit: Surgery fixes - Power is supplied by the cell slot.
     groin:
       part: GroinSynth
       connections:

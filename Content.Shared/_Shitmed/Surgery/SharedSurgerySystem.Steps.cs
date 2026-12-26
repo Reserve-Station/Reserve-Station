@@ -77,7 +77,10 @@ public abstract partial class SharedSurgerySystem
         SubSurgery<SurgeryTraumaTreatmentStepComponent>(OnTraumaTreatmentStep, OnTraumaTreatmentCheck);
         SubSurgery<SurgeryTraumaExtractStepComponent>(OnExtractTraumaStep, OnExtractTraumaCheck);
         SubSurgery<SurgeryBleedsTreatmentStepComponent>(OnBleedsTreatmentStep, OnBleedsTreatmentCheck);
-        SubSurgery<SurgeryStepPainInflicterComponent>(OnPainInflicterStep, OnPainInflicterCheck);
+        // Reserve edit start: Surgery fixes
+        // Surgical pain is temporary and must not determine step completion.
+        SubscribeLocalEvent<SurgeryStepPainInflicterComponent, SurgeryStepEvent>(OnPainInflicterStep);
+        // Reserve edit end: Surgery fixes
         Subs.BuiEvents<SurgeryTargetComponent>(SurgeryUIKey.Key, subs =>
         {
             subs.Event<SurgeryStepChosenBuiMsg>(OnSurgeryTargetStepChosen);
@@ -97,11 +100,37 @@ public abstract partial class SharedSurgerySystem
         if (!TryToolAudio(ent, args))
             return;
 
+        // Reserve edit start: Surgery fixes
+        var hadIncision = HasComp<IncisionOpenComponent>(args.Part);
         ApplyComponentChanges(args, ent.Comp);
+        UpdateTendingProgress(args, hadIncision);
+        // Reserve edit end: Surgery fixes
         HandleOrganModifications(args, ent.Comp);
 
         HandleSanitization(args);
     }
+
+    // Reserve edit start: Surgery fixes
+    // Generic incisions must not expose empty tissue treatment procedures.
+    private void UpdateTendingProgress(SurgeryStepEvent args, bool hadIncision)
+    {
+        if (!HasComp<IncisionOpenComponent>(args.Part))
+        {
+            RemComp<SurgeryTendingProgressComponent>(args.Part);
+            return;
+        }
+
+        if (!hadIncision)
+            RemComp<SurgeryTendingProgressComponent>(args.Part);
+
+        if (!TryComp<SurgeryWoundedConditionComponent>(args.Surgery, out var condition))
+            return;
+
+        var progress = EnsureComp<SurgeryTendingProgressComponent>(args.Part);
+        progress.DamageGroup = condition.DamageGroup.Id;
+        Dirty(args.Part, progress);
+    }
+    // Reserve edit end: Surgery fixes
 
     private void ApplyComponentChanges(SurgeryStepEvent args, SurgeryStepComponent comp)
     {
@@ -196,10 +225,7 @@ public abstract partial class SharedSurgerySystem
 
     private void OnTendWoundsStep(Entity<SurgeryTendWoundsEffectComponent> ent, ref SurgeryStepEvent args)
     {
-        if (_wounds.GetWoundableSeverityPoint(
-                args.Part,
-                damageGroup: ent.Comp.MainGroup,
-                healable: true) <= 0)
+        if (!HasTreatableWounds(args.Part, ent.Comp.MainGroup)) // Reserve edit: Surgery fixes
             return;
 
         // Right now the bonus is based off the body's total damage, maybe we could make it based off each part in the future.
@@ -223,7 +249,7 @@ public abstract partial class SharedSurgerySystem
 
     private void OnTendWoundsCheck(Entity<SurgeryTendWoundsEffectComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
-        if (_wounds.HasDamageOfGroup(args.Part, ent.Comp.MainGroup))
+        if (HasTreatableWounds(args.Part, ent.Comp.MainGroup)) // Reserve edit: Surgery fixes
             args.Cancelled = true;
     }
 
@@ -538,32 +564,29 @@ public abstract partial class SharedSurgerySystem
 
         if (traumaType == TraumaSystem.OrganDamage)
         {
-            foreach (var organ in _body.GetBodyOrgans(args.Body))
+            // Reserve edit start: Surgery fixes
+            // Heal organs in the operated part, including transplants.
+            foreach (var organ in _body.GetPartOrgans(args.Part))
             {
-                foreach (var modifier in organ.Component.IntegrityModifiers)
+                if (organ.Component.Body != args.Body || !IsOrdinaryOrganDamage(args.Part, organ.Id, organ.Component))
+                    continue;
+
+                foreach (var modifier in organ.Component.IntegrityModifiers.ToArray())
                 {
-                    var delta = healAmount - modifier.Value;
-                    if (delta > 0)
-                    {
-                        healAmount -= modifier.Value;
-                        _trauma.TryRemoveOrganDamageModifier(
-                            organ.Id,
-                            modifier.Key.Item2,
-                            modifier.Key.Item1,
-                            organ.Component);
-                    }
-                    else
-                    {
-                        _trauma.TryChangeOrganDamageModifier(
-                            organ.Id,
-                            -healAmount,
-                            modifier.Key.Item2,
-                            modifier.Key.Item1,
-                            organ.Component);
-                        break;
-                    }
+                    if (healAmount <= 0)
+                        return;
+                    if (modifier.Value <= 0)
+                        continue;
+
+                    var amount = FixedPoint2.Min(healAmount, modifier.Value);
+                    var healed = amount == modifier.Value
+                        ? _trauma.TryRemoveOrganDamageModifier(organ.Id, modifier.Key.Item2, modifier.Key.Item1, organ.Component)
+                        : _trauma.TryChangeOrganDamageModifier(organ.Id, -amount, modifier.Key.Item2, modifier.Key.Item1, organ.Component);
+                    if (healed)
+                        healAmount -= amount;
                 }
             }
+            // Reserve edit end: Surgery fixes
         }
         else if (traumaType == TraumaSystem.BoneDamage)
         {
@@ -599,7 +622,7 @@ public abstract partial class SharedSurgerySystem
 
     private void OnTraumaTreatmentCheck(Entity<SurgeryTraumaTreatmentStepComponent> ent, ref SurgeryStepCompleteCheckEvent args)
     {
-        if (_trauma.HasWoundableTrauma(args.Part, ent.Comp.TraumaType))
+        if (HasTreatmentTarget(args.Part, ent.Comp.TraumaType)) // Reserve edit: Surgery fixes
             args.Cancelled = true;
     }
 
@@ -690,16 +713,6 @@ public abstract partial class SharedSurgerySystem
                 ent.Comp.PainDuration);
         }
     }
-
-    private void OnPainInflicterCheck(Entity<SurgeryStepPainInflicterComponent> ent, ref SurgeryStepCompleteCheckEvent args)
-    {
-        if (!_consciousness.TryGetNerveSystem(args.Body, out var nerveSys))
-            return;
-
-        if (!_pain.TryGetPainModifier(nerveSys.Value.Owner, args.Part, "SurgeryPain", out _, nerveSys))
-            args.Cancelled = true;
-    }
-
 
     private void OnSurgeryTargetStepChosen(Entity<SurgeryTargetComponent> ent, ref SurgeryStepChosenBuiMsg args)
     {

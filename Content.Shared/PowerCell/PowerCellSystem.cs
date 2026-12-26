@@ -115,6 +115,11 @@ public sealed partial class PowerCellSystem : EntitySystem
 
     private void OnCellSlotExamined(Entity<PowerCellSlotComponent> ent, ref ExaminedEvent args)
     {
+        // Reserve edit start: Surgery fixes - Hide internal cell charge.
+        if (!ent.Comp.ShowChargeInExamine)
+            return;
+        // Reserve edit end: Surgery fixes
+
         if (TryGetBatteryFromSlot(ent.AsNullable(), out var battery))
             OnBatteryExamined(battery.Value, ref args);
         else

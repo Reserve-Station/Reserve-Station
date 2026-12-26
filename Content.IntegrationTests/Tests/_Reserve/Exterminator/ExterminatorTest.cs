@@ -17,6 +17,11 @@ using Content.Shared.Administration.Systems;
 using Content.Shared.Mobs.Components;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Traumas.Systems;
+using Content.Shared.Fluids.Components;
+using Content.Client._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Nutrition.Components;
@@ -79,7 +84,13 @@ public sealed class ExterminatorTest
             var mob = entities.SpawnEntity(prototype, map.GridCoords);
             Assert.That(entities.GetComponent<MeleeWeaponComponent>(mob).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(punchDamage)));
             Assert.That(entities.GetComponent<BodyComponent>(mob).BodyType, Is.EqualTo(BodyType.Complex));
-            Assert.That(body.GetBodyChildren(mob).Count(), Is.EqualTo(11));
+            var parts = body.GetBodyChildren(mob).ToArray();
+            Assert.That(parts, Has.Length.EqualTo(11));
+            foreach (var part in parts)
+            {
+                Assert.That(entities.HasComponent<BonelessComponent>(part.Id), Is.True);
+                Assert.That(entities.GetComponent<WoundableComponent>(part.Id).Bone.ContainedEntities, Is.Empty);
+            }
             Assert.That(entities.HasComponent<HungerComponent>(mob), Is.False);
             Assert.That(entities.HasComponent<RespiratorComponent>(mob), Is.False);
             Assert.That(entities.HasComponent<BarotraumaComponent>(mob), Is.False);
@@ -102,6 +113,88 @@ public sealed class ExterminatorTest
             Assert.That(entities.GetComponent<DamageableComponent>(arm).TotalDamage, Is.EqualTo(FixedPoint2.New(20)));
             Assert.That(entities.GetComponent<DamageableComponent>(chest).TotalDamage, Is.EqualTo(FixedPoint2.Zero));
             Assert.That(entities.GetComponent<DamageableComponent>(mob).TotalDamage, Is.EqualTo(FixedPoint2.New(20)));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase("MobTerminatorEndoskeleton")]
+    [TestCase("MobTerminatorEndoskeletonHostile")]
+    [TestCase("MobTerminatorEndoskeletonFriendly")]
+    public async Task EndoskeletonHasNoOrganicBleedingOrFractures(string prototype)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var body = server.System<SharedBodySystem>();
+        var damage = server.System<DamageableSystem>();
+        var trauma = server.System<TraumaSystem>();
+        var wounds = server.System<WoundSystem>();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var map = await pair.CreateTestMap();
+        EntityUid mob = default;
+        EntityUid arm = default;
+        var initialPuddles = 0;
+        await server.WaitAssertion(() =>
+        {
+            mob = entities.SpawnAttachedTo(prototype, map.GridCoords);
+            Assert.That(entities.HasComponent<BloodstreamComponent>(mob), Is.False);
+            foreach (var part in body.GetBodyChildren(mob))
+                Assert.That(entities.GetComponent<WoundableComponent>(part.Id).CanBleed, Is.False);
+
+            arm = body.GetBodyChildrenOfType(mob, BodyPartType.Arm, symmetry: BodyPartSymmetry.Left).Single().Id;
+            initialPuddles = CountPuddles();
+            ProtoId<DamageTypePrototype> slashId = "Slash";
+            var slash = prototypes.Index(slashId);
+            damage.TryChangeDamage(mob, new DamageSpecifier(slash, 20), true,
+                targetPart: TargetBodyPart.LeftArm, canMiss: false);
+            Assert.That(entities.GetComponent<DamageableComponent>(arm).TotalDamage, Is.GreaterThan(FixedPoint2.Zero));
+            Assert.That(wounds.TryInduceWound(arm, "Slash", 12, out _), Is.True);
+            var woundable = entities.GetComponent<WoundableComponent>(arm);
+            trauma.TryInflictTrauma((arm, woundable), TraumaSystem.BoneDamage, 30);
+            Assert.That(woundable.Bone.ContainedEntities, Is.Empty);
+            Assert.That(trauma.HasWoundableTrauma(arm, TraumaSystem.BoneDamage), Is.False);
+            Assert.That(wounds.GetWoundableWoundsWithComp<BleedInflicterComponent>(arm).Any(w => w.Comp2.IsBleeding), Is.False);
+        });
+        await pair.RunTicksSync(75);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(CountPuddles(), Is.EqualTo(initialPuddles));
+            Assert.That(entities.HasComponent<BloodstreamComponent>(mob), Is.False);
+            Assert.That(wounds.GetWoundableWoundsWithComp<BleedInflicterComponent>(arm).Any(w => w.Comp2.IsBleeding), Is.False);
+        });
+        await pair.CleanReturnAsync();
+
+        int CountPuddles()
+        {
+            var count = 0;
+            var query = entities.EntityQueryEnumerator<PuddleComponent>();
+            while (query.MoveNext(out _, out _))
+                count++;
+            return count;
+        }
+    }
+
+    [Test]
+    public async Task EndoskeletonHasMechanicalWoundVisuals()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var client = pair.Client;
+        var prototypes = client.ResolveDependency<IPrototypeManager>();
+        await client.WaitAssertion(() =>
+        {
+            string[] parts =
+            [
+                "TorsoTerminator", "HeadTerminator", "GroinTerminator",
+                "LeftArmTerminator", "RightArmTerminator", "LeftHandTerminator", "RightHandTerminator",
+                "LeftLegTerminator", "RightLegTerminator", "LeftFootTerminator", "RightFootTerminator",
+            ];
+            foreach (var id in parts)
+            {
+                var prototype = prototypes.Index<EntityPrototype>(id);
+                Assert.That(prototype.TryComp(out WoundableVisualsComponent? visuals, client.ResolveDependency<IComponentFactory>()), Is.True, id);
+                Assert.That(visuals!.BleedingOverlay, Is.Null, id);
+                Assert.That(visuals.DamageOverlayGroups!["Brute"].Color, Is.EqualTo("#DD8822"), id);
+            }
         });
         await pair.CleanReturnAsync();
     }
@@ -494,6 +587,13 @@ public sealed class ExterminatorTest
             while (predicted.MoveNext(out _, out var predictedItem))
                 Assert.That(predictedItem.Thrower, Is.Not.EqualTo(flesh));
             Assert.That(entities.HasComponent<ExterminatorEndoskeletonComponent>(endo), Is.True);
+            Assert.That(entities.HasComponent<BloodstreamComponent>(endo), Is.False);
+            foreach (var part in server.System<SharedBodySystem>().GetBodyChildren(endo))
+            {
+                var woundable = entities.GetComponent<WoundableComponent>(part.Id);
+                Assert.That(woundable.CanBleed, Is.False);
+                Assert.That(woundable.Bone.ContainedEntities, Is.Empty);
+            }
             Assert.That(states.IsAlive(endo), Is.True);
             Assert.That(entities.HasComponent<ConsciousnessComponent>(endo), Is.False);
             Assert.That(entities.HasComponent<HandsComponent>(endo), Is.False);

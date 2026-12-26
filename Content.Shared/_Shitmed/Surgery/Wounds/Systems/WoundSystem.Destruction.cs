@@ -2,8 +2,6 @@ using Content.Shared.FixedPoint;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
-using Content.Shared._Shitmed.Targeting;
-using Content.Shared._Shitmed.Targeting.Events;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Humanoid;
@@ -50,14 +48,7 @@ public sealed partial class WoundSystem
             // if wounds amount somehow changes it triggers an enumeration error. owch
             woundableComp.WoundableSeverity = WoundableSeverity.Severed;
 
-            if (TryComp<TargetingComponent>(body, out var targeting))
-            {
-                targeting.BodyStatus = GetWoundableStatesOnBodyPainFeels(body);
-                Dirty(body, targeting);
-
-                if (_net.IsServer)
-                    RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(body)), body);
-            }
+            RefreshBodyStatus(body); // Reserve edit: Surgery fixes
 
             _audio.PlayPvs(woundableComp.WoundableDestroyedSound, body);
             UpdateWoundableAppearance(woundableEntity);
@@ -199,14 +190,7 @@ public sealed partial class WoundSystem
         var bodyPartId = container.ID;
         woundableComp.WoundableSeverity = WoundableSeverity.Severed;
 
-        if (TryComp<TargetingComponent>(body, out var targeting))
-        {
-            targeting.BodyStatus = GetWoundableStatesOnBodyPainFeels(body);
-            Dirty(body, targeting);
-
-            if (_net.IsServer)
-                RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(body)), body);
-        }
+        RefreshBodyStatus(body); // Reserve edit: Surgery fixes
 
         var childBodyPart = Comp<BodyPartComponent>(woundableEntity);
         if (TryComp<InventoryComponent>(bodyPart.Body, out var inventory)

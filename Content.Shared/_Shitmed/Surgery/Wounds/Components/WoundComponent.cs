@@ -18,6 +18,15 @@ public sealed partial class WoundComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid HoldingWoundable;
 
+    // Reserve edit start: Surgery fixes
+    [DataField("holdingWoundable")]
+    private EntityUid? SavedHoldingWoundable
+    {
+        get => HoldingWoundable == EntityUid.Invalid ? null : HoldingWoundable;
+        set => HoldingWoundable = value ?? EntityUid.Invalid;
+    }
+    // Reserve edit end: Surgery fixes
+
     /// <summary>
     /// The damage this wound applies to it's woundable
     /// </summary>
@@ -27,7 +36,7 @@ public sealed partial class WoundComponent : Component
     /// Actually, severity of the wound. The more the worse.
     /// Directly depends on <see cref="WoundSeverity"/>
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
+    [DataField, ViewVariables(VVAccess.ReadWrite)] // Reserve edit: Surgery fixes
     public FixedPoint2 WoundSeverityPoint;
 
     /// <summary>

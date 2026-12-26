@@ -73,7 +73,7 @@ public sealed class PartStatusUIController : UIController, IOnStateEntered<Gamep
     public void UpdatePartStatusControl(TargetingComponent component)
     {
         if (PartStatusControl != null && _targetingComponent != null)
-            PartStatusControl.SetTextures(_targetingComponent.BodyStatus);
+            PartStatusControl.SetTextures(component.BodyStatus); // Reserve edit: Surgery fixes
     }
 
     public Texture GetTexture(SpriteSpecifier specifier)

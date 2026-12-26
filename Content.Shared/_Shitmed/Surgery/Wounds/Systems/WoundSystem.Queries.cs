@@ -219,23 +219,38 @@ public sealed partial class WoundSystem
         return false;
     }
 
+    // Reserve edit start: Surgery fixes
+    // Extra limbs share a doll icon; a healthy limb must not conceal a wounded one.
+    private static void RecordBodyPartSeverity(Dictionary<TargetBodyPart, WoundableSeverity> status,
+        TargetBodyPart part, WoundableSeverity severity)
+    {
+        if (!status.TryGetValue(part, out var previous) || severity > previous)
+            status[part] = severity;
+    }
+    // Reserve edit end: Surgery fixes
+
     public Dictionary<TargetBodyPart, WoundableSeverity> GetWoundableStatesOnBody(EntityUid body)
     {
         var result = new Dictionary<TargetBodyPart, WoundableSeverity>();
 
-        foreach (var part in SharedTargetingSystem.GetValidParts())
-            result[part] = WoundableSeverity.Severed;
-
+        // Reserve edit start: Surgery fixes
         foreach (var (id, bodyPart) in _body.GetBodyChildren(body))
         {
             var target = _body.GetTargetBodyPart(bodyPart);
+            if (target == TargetBodyPart.Chest && bodyPart.PartType != BodyPartType.Chest)
+                continue;
+        // Reserve edit end: Surgery fixes
 
             if (!TryComp<WoundableComponent>(id, out var woundable))
                 continue;
 
-            result[target] = woundable.WoundableSeverity;
+        // Reserve edit start: Surgery fixes
+            RecordBodyPartSeverity(result, target, woundable.WoundableSeverity);
         }
 
+        foreach (var part in SharedTargetingSystem.GetValidParts())
+            result.TryAdd(part, WoundableSeverity.Severed);
+        // Reserve edit end: Surgery fixes
         return result;
     }
 
@@ -243,12 +258,13 @@ public sealed partial class WoundSystem
     {
         var result = new Dictionary<TargetBodyPart, WoundableSeverity>();
 
-        foreach (var part in SharedTargetingSystem.GetValidParts())
-            result[part] = WoundableSeverity.Severed;
-
+        // Reserve edit start: Surgery fixes
         foreach (var (id, bodyPart) in _body.GetBodyChildren(body))
         {
             var target = _body.GetTargetBodyPart(bodyPart);
+            if (target == TargetBodyPart.Chest && bodyPart.PartType != BodyPartType.Chest)
+                continue;
+        // Reserve edit end: Surgery fixes
 
             if (!TryComp<WoundableComponent>(id, out var woundable)
                 || !TryComp<DamageableComponent>(id, out var damageable))
@@ -279,56 +295,84 @@ public sealed partial class WoundSystem
                 break;
             }
 
-            result[target] = nearestSeverity;
+    // Reserve edit start: Surgery fixes
+            RecordBodyPartSeverity(result, target, nearestSeverity);
         }
 
+        foreach (var part in SharedTargetingSystem.GetValidParts())
+            result.TryAdd(part, WoundableSeverity.Severed);
         return result;
     }
+
+    // The body status is authoritative and is replicated with the targeting component.
+    public void RefreshBodyStatus(EntityUid body)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(body) || !TryComp<TargetingComponent>(body, out var targeting))
+            return;
+
+        var status = _mobState.IsDead(body)
+            ? SharedTargetingSystem.GetValidParts().ToDictionary(part => part, _ => WoundableSeverity.Severed)
+            : GetWoundableStatesOnBodyPainFeels(body);
+        if (targeting.BodyStatus.Count == status.Count && status.All(entry => targeting.BodyStatus.TryGetValue(entry.Key, out var previous) && previous == entry.Value))
+            return;
+
+        targeting.BodyStatus = status;
+        Dirty(body, targeting);
+    }
+    // Reserve edit end: Surgery fixes
 
     public Dictionary<TargetBodyPart, WoundableSeverity> GetWoundableStatesOnBodyPainFeels(EntityUid body)
     {
         var result = new Dictionary<TargetBodyPart, WoundableSeverity>();
 
-        foreach (var part in SharedTargetingSystem.GetValidParts())
-        {
-            result[part] = WoundableSeverity.Severed;
-        }
-
+        // Reserve edit start: Surgery fixes
         foreach (var (id, bodyPart) in _body.GetBodyChildren(body))
         {
             var target = _body.GetTargetBodyPart(bodyPart);
-
-            if (!TryComp<WoundableComponent>(id, out var woundable) || !TryComp<NerveComponent>(id, out var nerve))
+            if (target == TargetBodyPart.Chest && bodyPart.PartType != BodyPartType.Chest)
                 continue;
 
-            var damageFeeling = woundable.WoundableIntegrity * nerve.PainFeels;
-
-            woundable.SortedThresholds ??= [.. woundable.Thresholds.OrderByDescending(kv => kv.Value)];
-            var nearestSeverity = woundable.WoundableSeverity;
-            foreach (var (severity, value) in woundable.SortedThresholds)
+            if (!TryComp<WoundableComponent>(id, out var woundable))
             {
-                if (damageFeeling <= 0)
-                {
-                    nearestSeverity = WoundableSeverity.Mangled;
-                    break;
-                }
-
-                if (damageFeeling >= woundable.IntegrityCap)
-                {
-                    nearestSeverity = WoundableSeverity.Healthy;
-                    break;
-                }
-
-                if (damageFeeling < value)
-                    continue;
-
-                nearestSeverity = severity;
-                break;
+                RecordBodyPartSeverity(result, target, WoundableSeverity.Healthy);
+                continue;
             }
 
-            result[target] = nearestSeverity;
+            // Sensitivity scales damage, not the remaining integrity.
+            // Parts without nerves still have a physical condition.
+            var integrity = woundable.WoundableIntegrity;
+            if (woundable.WoundableSeverity == WoundableSeverity.Severed)
+            {
+                RecordBodyPartSeverity(result, target, WoundableSeverity.Severed);
+                continue;
+            }
+
+            if (TryComp<NerveComponent>(id, out var nerve) && integrity > 0)
+            {
+                var damage = FixedPoint2.Max(0, woundable.IntegrityCap - integrity);
+                integrity = woundable.IntegrityCap - damage * FixedPoint2.Max(0, nerve.PainFeels);
+            }
+
+            var nearestSeverity = WoundableSeverity.Mangled;
+            if (integrity >= woundable.IntegrityCap)
+                nearestSeverity = WoundableSeverity.Healthy;
+            else if (integrity > 0)
+            {
+                woundable.SortedThresholds ??= [.. woundable.Thresholds.OrderByDescending(kv => kv.Value)];
+                foreach (var (severity, value) in woundable.SortedThresholds)
+                {
+                    if (integrity < value)
+                        continue;
+                    nearestSeverity = severity;
+                    break;
+                }
+            }
+            RecordBodyPartSeverity(result, target, nearestSeverity);
         }
 
+        foreach (var part in SharedTargetingSystem.GetValidParts())
+            result.TryAdd(part, WoundableSeverity.Severed);
+        // Reserve edit end: Surgery fixes
         return result;
     }
 

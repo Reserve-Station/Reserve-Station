@@ -2,7 +2,10 @@
 
 using Content.Goobstation.Common.Weapons.Ranged;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
-using Content.Shared._Shitmed.Medical.Surgery.Wounds;
+// Reserve edit start: Surgery fixes
+using Content.Shared.Body.Part;
+using Content.Shared.Body.Components;
+// Reserve edit end: Surgery fixes
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Targeting.Events;
@@ -18,6 +21,12 @@ public sealed class TargetingSystem : SharedTargetingSystem
         base.Initialize();
         SubscribeNetworkEvent<TargetChangeEvent>(OnTargetChange);
         SubscribeLocalEvent<TargetingComponent, MobStateChangedEvent>(OnMobStateChange);
+        // Reserve edit start: Surgery fixes
+        SubscribeLocalEvent<TargetingComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<TargetingComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<TargetingComponent, BodyPartAddedEvent>(OnPartAdded);
+        SubscribeLocalEvent<TargetingComponent, BodyPartRemovedEvent>(OnPartRemoved);
+        // Reserve edit end: Surgery fixes
     }
 
     private void OnTargetChange(TargetChangeEvent message, EntitySessionEventArgs args)
@@ -34,29 +43,30 @@ public sealed class TargetingSystem : SharedTargetingSystem
         // Reserve edit end
     }
 
+    // Reserve edit start: Surgery fixes
+    // Recalculate after anatomy changes and revival, not only after wound changes.
+    private void OnStartup(Entity<TargetingComponent> ent, ref ComponentStartup args)
+        => RefreshIfBodyPresent(ent);
+
+    private void OnMapInit(Entity<TargetingComponent> ent, ref MapInitEvent args)
+        => RefreshIfBodyPresent(ent);
+
+    private void RefreshIfBodyPresent(EntityUid bodyEntity)
+    {
+        if (TryComp<BodyComponent>(bodyEntity, out var body) && body.RootContainer?.ContainedEntity != null)
+            _woundSystem.RefreshBodyStatus(bodyEntity);
+    }
+
+    private void OnPartAdded(Entity<TargetingComponent> ent, ref BodyPartAddedEvent args)
+        => _woundSystem.RefreshBodyStatus(ent);
+
+    private void OnPartRemoved(Entity<TargetingComponent> ent, ref BodyPartRemovedEvent args)
+        => _woundSystem.RefreshBodyStatus(ent);
+
     private void OnMobStateChange(EntityUid uid, TargetingComponent component, MobStateChangedEvent args)
     {
-        // Revival is handled by the server, so we're keeping all of this here.
-        var changed = false;
-
-        if (args.NewMobState == MobState.Dead)
-        {
-            foreach (var part in GetValidParts())
-            {
-                component.BodyStatus[part] = WoundableSeverity.Severed;
-                changed = true;
-            }
-        }
-        else if (args is { OldMobState: MobState.Dead, NewMobState: MobState.Alive or MobState.SoftCritical or MobState.HardCritical }) // Reserve edit: Soft Crit port
-        {
-            component.BodyStatus = _woundSystem.GetWoundableStatesOnBodyPainFeels(uid);
-            changed = true;
-        }
-
-        if (!changed)
-            return;
-
-        Dirty(uid, component);
-        RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(uid)), uid);
+        if (args.NewMobState == MobState.Dead || args.OldMobState == MobState.Dead)
+            _woundSystem.RefreshBodyStatus(uid);
+    // Reserve edit end: Surgery fixes
     }
 }

@@ -255,10 +255,26 @@ public sealed partial class DamageableSystem
         float partMultiplier,
         bool ignoreBlockers = false,
         SplitDamageBehavior splitDamageBehavior = SplitDamageBehavior.Split,
-        bool canMiss = true)
+        // Reserve edit start: Surgery fixes
+        bool canMiss = true,
+        EntityUid? exactPart = null)
+        // Reserve edit end: Surgery fixes
     {
         DamageSpecifier? totalAppliedDamage = null;
         var adjustedDamage = damage * partMultiplier;
+
+        // Reserve edit start: Surgery fixes
+        // Surgery must apply local damage and healing to the selected entity, not a random equivalent limb.
+        if (exactPart is { } selected)
+        {
+            if (!_bodyPartQuery.TryComp(selected, out var selectedPart) || selectedPart.Body != body.Owner
+                || !_damageableQuery.TryComp(selected, out var selectedDamage))
+                return null;
+
+            return ChangeDamage((selected, selectedDamage), adjustedDamage, ignoreResistances,
+                interruptsDoAfters, origin, ignoreBlockers: ignoreBlockers);
+        }
+        // Reserve edit end: Surgery fixes
 
         if (IsMultipleSelected(targetPart))
         {
@@ -394,7 +410,10 @@ public sealed partial class DamageableSystem
         TargetBodyPart? targetPart = null,
         bool ignoreBlockers = false,
         SplitDamageBehavior splitDamage = SplitDamageBehavior.Split,
-        bool canMiss = true
+        // Reserve edit start: Surgery fixes
+        bool canMiss = true,
+        EntityUid? exactPart = null
+        // Reserve edit end: Surgery fixes
     )
     {
         var vitalDamage = new DamageSpecifier(damage.ArmorPenetration, damage.PartDamageVariation, damage.WoundSeverityMultipliers);
@@ -438,7 +457,10 @@ public sealed partial class DamageableSystem
                     partMultiplier,
                     ignoreBlockers,
                     splitDamage,
-                    canMiss
+                    // Reserve edit start: Surgery fixes
+                    canMiss,
+                    exactPart
+                    // Reserve edit end: Surgery fixes
                 );
 
             appliedVitalDamage = vitalDamage.Empty

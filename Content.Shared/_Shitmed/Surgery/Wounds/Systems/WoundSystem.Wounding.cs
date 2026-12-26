@@ -24,7 +24,11 @@ public sealed partial class WoundSystem
     private void InitWounding()
     {
         SubscribeLocalEvent<WoundableComponent, ComponentInit>(OnWoundableInit);
+        // Reserve edit start: Surgery fixes
+        SubscribeLocalEvent<WoundableComponent, ComponentStartup>(OnWoundableStartup);
         SubscribeLocalEvent<WoundableComponent, MapInitEvent>(OnWoundableMapInit);
+        SubscribeLocalEvent<WoundableComponent, BodyPartAddedEvent>(OnWoundablePartAdded);
+        // Reserve edit end: Surgery fixes
         SubscribeLocalEvent<WoundableComponent, EntInsertedIntoContainerMessage>(OnWoundableInserted);
         SubscribeLocalEvent<WoundableComponent, EntRemovedFromContainerMessage>(OnWoundableRemoved);
         SubscribeLocalEvent<WoundComponent, EntGotInsertedIntoContainerMessage>(OnWoundInserted);
@@ -49,6 +53,31 @@ public sealed partial class WoundSystem
         comp.Bone = _container.EnsureContainer<Container>(uid, BoneContainerId);
         comp.SortedThresholds = comp.Thresholds.OrderByDescending(kv => kv.Value).ToArray();
     }
+
+    // Reserve edit start: Surgery fixes
+    // Loaded containers do not replay insertion events. Restore the woundable tree without applying wounds twice.
+    private void OnWoundableStartup(Entity<WoundableComponent> ent, ref ComponentStartup args)
+    {
+        if (_net.IsClient || !_container.TryGetContainingContainer(ent.Owner, out var container)
+            || !TryComp<WoundableComponent>(container.Owner, out var parent)
+            || ent.Comp.ParentWoundable == container.Owner && parent.ChildWoundables.Contains(ent.Owner))
+            return;
+
+        parent.ChildWoundables.Add(ent.Owner);
+        ent.Comp.ParentWoundable = container.Owner;
+        ent.Comp.RootWoundable = parent.RootWoundable;
+        FixWoundableRoots(ent.Owner, ent.Comp);
+        Dirty(container.Owner, parent);
+        Dirty(ent.Owner, ent.Comp);
+    }
+
+    // Reattached parts must regain their physical severity before healing.
+    private void OnWoundablePartAdded(Entity<WoundableComponent> ent, ref BodyPartAddedEvent args)
+    {
+        if (ent.Comp.WoundableSeverity == WoundableSeverity.Severed)
+            CheckWoundableSeverityThresholds(ent, ent.Comp);
+    }
+    // Reserve edit end: Surgery fixes
 
     private void OnWoundableMapInit(EntityUid uid, WoundableComponent comp, MapInitEvent args)
     {
