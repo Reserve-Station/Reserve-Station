@@ -4,6 +4,10 @@ using Content.Shared._Shitmed.Medical.Surgery.Pain;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Traumas.Components;
 using Content.Shared.Body.Organ;
+// Reserve edit start: Surgery fixes
+using Content.Shared.Body.Events;
+using Content.Shared.Body.Systems;
+// Reserve edit end: Surgery fixes
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.Popups;
@@ -24,10 +28,27 @@ public partial class TraumaSystem
     {
         SubscribeLocalEvent<WoundableComponent, OrganIntegrityChangedEventOnWoundable>(OnOrganIntegrityOnWoundableChanged);
         SubscribeLocalEvent<OrganComponent, OrganIntegrityChangedEvent>(OnOrganIntegrityChanged);
+        // Reserve edit start: Surgery fixes
+        SubscribeLocalEvent<OrganComponent, ComponentStartup>(OnOrganStartup);
         SubscribeLocalEvent<WoundableComponent, OrganDamageSeverityChangedOnWoundable>(OnOrganSeverityChanged);
+        // Organ death follows the organ during transplantation.
+        SubscribeLocalEvent<OrganDeathTraumaComponent, OrganRemovedFromBodyEvent>(OnDeathOrganRemoved, before: [typeof(BrainSystem)]);
+        SubscribeLocalEvent<OrganDeathTraumaComponent, OrganAddedToBodyEvent>(OnDeathOrganAdded, after: [typeof(BrainSystem)]);
+        // Reserve edit end: Surgery fixes
     }
 
     #region Event handling
+
+    // Reserve edit start: Surgery fixes
+    // Preserve existing damage in legacy map entities without serialized modifiers.
+    private void OnOrganStartup(Entity<OrganComponent> ent, ref ComponentStartup args)
+    {
+        if (_net.IsClient || ent.Comp.IntegrityModifiers.Count != 0 || ent.Comp.OrganIntegrity >= ent.Comp.IntegrityCap)
+            return;
+
+        ent.Comp.IntegrityModifiers[("PersistedDamage", ent.Owner)] = ent.Comp.IntegrityCap - ent.Comp.OrganIntegrity;
+    }
+    // Reserve edit end: Surgery fixes
 
     private void OnOrganIntegrityOnWoundableChanged(Entity<WoundableComponent> bodyPart, ref OrganIntegrityChangedEventOnWoundable args)
     {
@@ -140,6 +161,33 @@ public partial class TraumaSystem
         if (_net.IsServer)
             QueueDel(args.Organ);
     }
+
+    // Reserve edit start: Surgery fixes
+    // Transfer organ death trauma instead of retaining a reference to the donor.
+    private void OnDeathOrganRemoved(Entity<OrganDeathTraumaComponent> ent, ref OrganRemovedFromBodyEvent args)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(args.OldBody) || TerminatingOrDeleted(args.OldPart)
+            || !TryGetWoundableTrauma(args.OldPart, out var traumas, ent.Comp.Trauma))
+            return;
+
+        foreach (var trauma in traumas)
+        {
+            if (trauma.Comp.TraumaTarget == ent.Owner)
+                RemoveTrauma(trauma);
+        }
+    }
+
+    private void OnDeathOrganAdded(Entity<OrganDeathTraumaComponent> ent, ref OrganAddedToBodyEvent args)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(args.Body) || TerminatingOrDeleted(args.Part)
+            || !TryComp<OrganComponent>(ent, out var organ) || organ.OrganSeverity != OrganSeverity.Destroyed
+            || !TryComp<WoundableComponent>(args.Part, out var woundable)
+            || HasOrganTrauma(args.Part, ent.Owner, ent.Comp.Trauma))
+            return;
+
+        TryInflictOrganTrauma((args.Part, woundable), ent.Owner, ent.Comp.Trauma, organ.IntegrityCap);
+    }
+    // Reserve edit end: Surgery fixes
 
     private bool HasOrganTrauma(EntityUid woundable, EntityUid organ, ProtoId<TraumaTypePrototype> traumaType)
     {

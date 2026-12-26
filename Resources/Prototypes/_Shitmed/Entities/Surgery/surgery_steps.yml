@@ -516,6 +516,7 @@
     - type: Cautery
     remove:
     - type: IncisionOpen
+    - type: SkinRetracted # Reserve edit: Surgery fixes
     duration: 2
   - type: Sprite
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
@@ -540,6 +541,15 @@
     - type: Stitches
     remove:
     - type: IncisionOpen
+    # Reserve edit start: Surgery fixes
+    # Reset surgical state once the stump is closed.
+    - type: SkinRetracted
+    - type: BodyPartSawed
+    - type: BonesOpen
+    - type: BonesSawed
+    - type: BleedersClamped
+    - type: InternalBleedersClamped
+    # Reserve edit end: Surgery fixes
     duration: 8
   - type: Sprite
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/stitches.rsi

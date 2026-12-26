@@ -25,5 +25,13 @@ public sealed partial class PowerCellSlotComponent : Component
     [DataField, AutoNetworkedField]
     public bool FitsInCharger = true;
 
+    // Reserve edit start: Surgery fixes - Optional charge examination.
+    /// <summary>
+    /// Whether examination reveals the current charge or lack of a cell.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ShowChargeInExamine = true;
+    // Reserve edit end: Surgery fixes
+
 }
 

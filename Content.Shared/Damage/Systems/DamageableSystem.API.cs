@@ -83,13 +83,18 @@ public sealed partial class DamageableSystem
         TargetBodyPart? targetPart = null, // Woundmed
         bool ignoreBlockers = false, // Woundmed
         SplitDamageBehavior splitDamage = SplitDamageBehavior.Split, // Woundmed
-        bool canMiss = true // Woundmed
+        // Reserve edit start: Surgery fixes
+        bool canMiss = true, // Woundmed
+        EntityUid? exactPart = null
+        // Reserve edit end: Surgery fixes
     )
     {
         //! Empty just checks if the DamageSpecifier is _literally_ empty, as in, is internal dictionary of damage types is empty.
         // If you deal 0.0 of some damage type, Empty will be false!
         return TryChangeDamage(ent, damage, out _, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers,
-            canBeCancelled, partMultiplier, targetPart, ignoreBlockers, splitDamage, canMiss); // Woundmed
+            // Reserve edit start: Surgery fixes
+            canBeCancelled, partMultiplier, targetPart, ignoreBlockers, splitDamage, canMiss, exactPart); // Woundmed
+            // Reserve edit end: Surgery fixes
     }
 
     /// <summary>
@@ -117,13 +122,18 @@ public sealed partial class DamageableSystem
         TargetBodyPart? targetPart = null, // Woundmed
         bool ignoreBlockers = false, // Woundmed
         SplitDamageBehavior splitDamage = SplitDamageBehavior.Split, // Woundmed
-        bool canMiss = true // Woundmed
+        // Reserve edit start: Surgery fixes
+        bool canMiss = true, // Woundmed
+        EntityUid? exactPart = null
+        // Reserve edit end: Surgery fixes
     )
     {
         //! Empty just checks if the DamageSpecifier is _literally_ empty, as in, is internal dictionary of damage types is empty.
         // If you deal 0.0 of some damage type, Empty will be false!
         newDamage = ChangeDamage(ent, damage, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers,
-            canBeCancelled, partMultiplier, targetPart, ignoreBlockers, splitDamage, canMiss); // Woundmed
+            // Reserve edit start: Surgery fixes
+            canBeCancelled, partMultiplier, targetPart, ignoreBlockers, splitDamage, canMiss, exactPart); // Woundmed
+            // Reserve edit end: Surgery fixes
         return !newDamage.Empty;
     }
 
@@ -153,7 +163,10 @@ public sealed partial class DamageableSystem
         TargetBodyPart? targetPart = null, // Woundmed
         bool ignoreBlockers = false, // Woundmed
         SplitDamageBehavior splitDamage = SplitDamageBehavior.Split, // Woundmed
-        bool canMiss = true // Woundmed
+        // Reserve edit start: Surgery fixes
+        bool canMiss = true, // Woundmed
+        EntityUid? exactPart = null
+        // Reserve edit end: Surgery fixes
     )
     {
         var damageDone = new DamageSpecifier(damage.ArmorPenetration,
@@ -179,6 +192,13 @@ public sealed partial class DamageableSystem
         if (_bodyQuery.TryComp(ent, out var bodyComp)
             && bodyComp.BodyType == BodyType.Complex)
         {
+            // Reserve edit start: Surgery fixes
+            // A specific anatomical target must still belong to this body.
+            if (exactPart is { } selected && (!_bodyPartQuery.TryComp(selected, out var selectedPart)
+                || selectedPart.Body != ent.Owner || !_damageableQuery.HasComp(selected) || TerminatingOrDeleted(selected)))
+                return damageDone;
+            // Reserve edit end: Surgery fixes
+
             return ApplyDamageComplex(
                 (ent, bodyComp),
                 damage,
@@ -190,7 +210,10 @@ public sealed partial class DamageableSystem
                 targetPart,
                 ignoreBlockers,
                 splitDamage,
-                canMiss
+                // Reserve edit start: Surgery fixes
+                canMiss,
+                exactPart
+                // Reserve edit end: Surgery fixes
             );
         }
         // </Woundmed>

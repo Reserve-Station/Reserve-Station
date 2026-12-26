@@ -43,22 +43,20 @@
         type: SurgeryBui
       enum.RadarConsoleUiKey.Key: #goob - contractor
         type: RadarConsoleBoundUserInterface
-  # Goobstation Start - Energycrit
-  # - type: PowerCellSlot
-  #   cellSlotId: cell_slot
-  #   fitsInCharger: true
-  # - type: ItemSlots
-  #   slots:
-  #     cell_slot:
-  #       locked: true
-  #       name: power-cell-slot-component-slot-name-default
-  #       startingItem: PowerCellMedium
-  # - type: BatterySlotRequiresLock
-  #   itemSlot: cell_slot
-  - type: Battery # Power cell slot replaced with high capacity battery
-    maxCharge: 1080
-    startingCharge: 1080
-  # Goobstation End - Energycrit
+  # Reserve edit start: Surgery fixes
+  # Replace the built-in battery with a surgically accessible power cell.
+  - type: SurgicalBatterySlot
+  - type: PowerCellSlot
+    cellSlotId: surgical_battery
+    fitsInCharger: false
+    showChargeInExamine: false
+  - type: ItemSlots
+    slots:
+      surgical_battery:
+        locked: true
+        insertOnInteract: false
+        startingItem: PowerCellHigh
+  # Reserve edit end: Surgery fixes
   - type: EncryptionHolderRequiresLock
   #- Goobstation - Energycrit
   #- type: SiliconEmitSoundOnDrained

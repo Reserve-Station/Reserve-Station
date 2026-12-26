@@ -23,7 +23,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Linq;
 using Content.Goobstation.Common.Flash;
-using Content.Shared.Mobs.Components; // Goobstation
 using Content.Shared.Movement.Systems;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Clothing.Components;
@@ -298,8 +297,7 @@ public abstract class SharedFlashSystem : EntitySystem
 
     private void OnExamine(Entity<FlashImmunityComponent> ent, ref ExaminedEvent args)
     {
-        if (ent.Comp.ShowInExamine
-            || HasComp<MobStateComponent>(args.Examined)) // Goobstation - dont add exmained value to mobs whit flash protection
+        if (ent.Comp.ShowInExamine) // Reserve edit: Surgery fixes - Respect hidden protection.
             args.PushMarkup(Loc.GetString("flash-protection"));
     }
 }

@@ -1,0 +1,9 @@
+ent-SurgeryRemoveSynthPowerCell = Remove power cell
+    .desc = Remove the power cell from a synth or IPC.
+ent-SurgeryInsertSynthPowerCell = Insert power cell
+    .desc = Install a compatible power cell in a synth or IPC.
+surgery-battery-incompatible = You need a compatible power cell.
+ent-SurgeryStepRemoveSurgicalPowerCell = Remove power cell
+ent-SurgeryStepInsertSurgicalPowerCell = Insert power cell
+health-analyzer-surgical-battery = Power cell
+condition-surgical-battery-missing = • Power cell missing.

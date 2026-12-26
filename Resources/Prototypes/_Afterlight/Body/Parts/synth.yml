@@ -47,8 +47,7 @@
         id: heart
       lungs:
         id: lungs
-      battery:
-        id: battery
+        # Reserve edit: Surgery fixes - Power is supplied by the cell slot.
   - type: Extractable
     juiceSolution:
       reagents:

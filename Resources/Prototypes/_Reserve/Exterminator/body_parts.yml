@@ -14,6 +14,17 @@
     species: Terminator
     partComposition: Inorganic
   - type: Gibbable
+  - type: Boneless
+    bonePenalty: 1
+  - type: WoundableVisuals
+    thresholds: [ 10, 20, 30, 50, 70, 100 ]
+    damageOverlayGroups:
+      Brute:
+        sprite: _Shitmed/Mobs/Effects/brute_damage.rsi
+        color: "#DD8822"
+      Burn:
+        sprite: _Shitmed/Mobs/Effects/burn_damage.rsi
+    bleedingOverlay: null
   - type: StaticPrice
     price: 200
 
@@ -219,6 +230,8 @@
   parent: HeadHuman
   id: HeadTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -230,6 +243,8 @@
   parent: ChestHuman
   id: ChestTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -241,6 +256,8 @@
   parent: GroinHuman
   id: GroinTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -252,6 +269,8 @@
   parent: RightArmHuman
   id: RightArmTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -263,6 +282,8 @@
   parent: LeftArmHuman
   id: LeftArmTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -274,6 +295,8 @@
   parent: RightHandHuman
   id: RightHandTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -285,6 +308,8 @@
   parent: LeftHandHuman
   id: LeftHandTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -296,6 +321,8 @@
   parent: RightLegHuman
   id: RightLegTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -307,6 +334,8 @@
   parent: LeftLegHuman
   id: LeftLegTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -318,6 +347,8 @@
   parent: RightFootHuman
   id: RightFootTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh
@@ -329,6 +360,8 @@
   parent: LeftFootHuman
   id: LeftFootTerminatorFlesh
   components:
+  - type: Boneless
+    bonePenalty: 1
   - type: Damageable
     damageContainer: ExterminatorFleshDamage
     damageModifierSet: ExterminatorFlesh

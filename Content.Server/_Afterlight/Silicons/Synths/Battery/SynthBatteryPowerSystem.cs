@@ -6,6 +6,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.PowerCell; // Reserve edit: Surgery fixes
 using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Timing;
@@ -26,6 +27,10 @@ public sealed partial class SynthBatteryPowerSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<SynthPowerCellComponent, ChargeChangedEvent>(OnCellChargeChanged);
+        // Reserve edit start: Surgery fixes
+        SubscribeLocalEvent<SynthBatteryComponent, ChargeChangedEvent>(OnSlotChargeChanged);
+        SubscribeLocalEvent<SynthBatteryComponent, PowerCellChangedEvent>(OnSlotChanged);
+        // Reserve edit end: Surgery fixes
         SubscribeLocalEvent<SynthBatteryComponent, EmpPulseEvent>(OnEmpPulse);
     }
 
@@ -120,6 +125,27 @@ public sealed partial class SynthBatteryPowerSystem : EntitySystem
         SetUnpowered(synth, args.CurrentCharge <= 0f);
         _alerts.UpdateBatteryAlert(synth);
     }
+
+    // Reserve edit start: Surgery fixes
+    private void OnSlotChargeChanged(Entity<SynthBatteryComponent> ent, ref ChargeChangedEvent args)
+    {
+        if (TryComp<MobStateComponent>(ent, out var mobState) && mobState.CurrentState == MobState.Dead)
+            return;
+
+        // A carried cell can relay the same event. Only the installed cell supplies power.
+        SetUnpowered(ent, !_synthBattery.TryGetBattery(ent.Owner, out var battery)
+            || _battery.GetCharge(battery.Value.AsNullable()) <= 0f);
+        _alerts.UpdateBatteryAlert(ent);
+    }
+
+    private void OnSlotChanged(Entity<SynthBatteryComponent> ent, ref PowerCellChangedEvent args)
+    {
+        if (TryComp<MobStateComponent>(ent, out var mobState) && mobState.CurrentState == MobState.Dead)
+            return;
+
+        UpdatePower(ent, 0f);
+    }
+    // Reserve edit end: Surgery fixes
 
     private void OnEmpPulse(Entity<SynthBatteryComponent> ent, ref EmpPulseEvent args)
     {
