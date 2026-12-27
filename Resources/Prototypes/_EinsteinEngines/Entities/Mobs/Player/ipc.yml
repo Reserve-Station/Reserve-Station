@@ -48,7 +48,7 @@
   - type: SurgicalBatterySlot
   - type: PowerCellSlot
     cellSlotId: surgical_battery
-    fitsInCharger: false
+    fitsInCharger: true
     showChargeInExamine: false
   - type: ItemSlots
     slots:

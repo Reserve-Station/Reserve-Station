@@ -82,7 +82,9 @@ public sealed class ExterminatorTest
         await server.WaitAssertion(() =>
         {
             var mob = entities.SpawnEntity(prototype, map.GridCoords);
-            Assert.That(entities.GetComponent<MeleeWeaponComponent>(mob).Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(punchDamage)));
+            var melee = entities.GetComponent<MeleeWeaponComponent>(mob);
+            Assert.That(melee.Damage.DamageDict["Blunt"], Is.EqualTo(FixedPoint2.New(punchDamage)));
+            Assert.That(melee.AttackRate, Is.EqualTo(punchDamage == 30 ? 0.8f : 1f));
             Assert.That(entities.GetComponent<BodyComponent>(mob).BodyType, Is.EqualTo(BodyType.Complex));
             var parts = body.GetBodyChildren(mob).ToArray();
             Assert.That(parts, Has.Length.EqualTo(11));
