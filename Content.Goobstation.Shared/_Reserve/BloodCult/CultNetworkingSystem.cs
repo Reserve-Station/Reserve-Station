@@ -18,28 +18,33 @@ public sealed partial class CultNetworkingSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnCultistGetStateAttempt(Entity<BloodCultistComponent> ent, ref ComponentGetStateAttemptEvent args)
     {
-        Handle(ref args);
+        Handle(ent.Owner, ref args);
     }
 
     [SubscribeLocalEvent]
     private void OnMemberGetStateAttempt(Entity<BloodCultMemberComponent> ent, ref ComponentGetStateAttemptEvent args)
     {
-        Handle(ref args);
+        Handle(ent.Owner, ref args);
     }
 
     [SubscribeLocalEvent]
     private void OnLeaderGetStateAttempt(Entity<BloodCultLeaderComponent> ent, ref ComponentGetStateAttemptEvent args)
     {
-        Handle(ref args);
+        Handle(ent.Owner, ref args);
     }
 
-    // TODO: if someone makes a multi cult gamemode, pass the ent and only network it between the same cult rule as this entity
-    private void Handle(ref ComponentGetStateAttemptEvent args)
+    private void Handle(EntityUid member, ref ComponentGetStateAttemptEvent args)
     {
-        // dont troll replays "networking"
-        if (args.Player?.AttachedEntity is not { } mob)
+        // Replays have no player session.
+        if (args.Player == null)
             return;
 
-        args.Cancelled = !_cult.IsCultist(mob);
+        args.Cancelled |= args.Player.AttachedEntity is not { } mob ||
+                          !TryComp<BloodCultMemberComponent>(mob, out var viewer) ||
+                          _cult.GetRole(mob)?.Comp.Rule is not { } rule ||
+                          viewer.Rule != rule ||
+                          !HasComp<Gamerule.BloodCultRuleComponent>(rule) ||
+                          !TryComp<BloodCultMemberComponent>(member, out var membership) ||
+                          membership.Rule != rule;
     }
 }

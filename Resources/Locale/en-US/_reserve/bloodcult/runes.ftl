@@ -18,3 +18,7 @@ cult-rune-not-authorized = Only conscious members of this cult can invoke the ru
 cult-blood-boil-rune-no-targets = There are no living enemies in range of the rune.
 blood-cult-summon-cuffed = You can't summon a cultist in handcuffs.
 blood-cult-summon-blocked = The rune couldn't summon this cultist.
+
+cult-teleport-name-title = Name the teleport rune
+cult-teleport-name-placeholder = Enter the rune's name
+cult-teleport-name-accept = Confirm

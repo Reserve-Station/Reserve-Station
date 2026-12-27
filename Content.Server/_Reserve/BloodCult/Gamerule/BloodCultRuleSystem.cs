@@ -74,8 +74,6 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
-    [Dependency] private EntityQuery<BloodCultistComponent> _cultistQuery = default!;
-    [Dependency] private EntityQuery<BloodCultLeaderComponent> _leaderQuery = default!;
     [Dependency] private EntityQuery<BloodCultRuleComponent> _query = default!;
     [Dependency] private EntityQuery<BloodCultTargetComponent> _targetQuery = default!;
     [Dependency] private EntityQuery<ConstructComponent> _constructQuery = default!;
@@ -232,24 +230,6 @@ public sealed partial class BloodCultRuleSystem : GameRuleSystem<BloodCultRuleCo
         }
 
         ReassignConvertedTarget(mob);
-
-        // W pvs
-        var query = EntityQueryEnumerator<BloodCultMemberComponent>();
-        foreach (var ent in query)
-        {
-            if (ent.Comp.Rule != rule.Owner)
-                continue;
-
-            Dirty(ent);
-
-            if (!_cultistQuery.TryComp(ent, out var cultist))
-                continue;
-
-            Dirty(ent, cultist);
-
-            if (_leaderQuery.TryComp(ent, out var leader))
-                Dirty(ent, leader);
-        }
     }
 
     [SubscribeLocalEvent]

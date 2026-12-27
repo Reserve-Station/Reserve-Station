@@ -95,6 +95,13 @@ public sealed class BloodCultRuneClientTest : InteractionTest
         {
             Assert.That(CUiSys.TryGetOpenUi<NameSelectorBUI>(CTarget!.Value, NameSelectorUiKey.Key, out _), Is.True);
         });
+        foreach (var invalid in new[] { "   ", "A\nB", new string('x', 65) })
+        {
+            await SelectFromMenu(NameSelectorUiKey.Key, new NameSelectedMessage(invalid), Target!.Value, close: false);
+            await Server.WaitAssertion(() =>
+                Assert.That(SEntMan.GetComponent<CultRuneTeleportComponent>(STarget!.Value).Name, Is.Empty));
+        }
+
         await SelectFromMenu(NameSelectorUiKey.Key, new NameSelectedMessage(" Sanctuary "), Target!.Value);
         await Server.WaitAssertion(() =>
         {

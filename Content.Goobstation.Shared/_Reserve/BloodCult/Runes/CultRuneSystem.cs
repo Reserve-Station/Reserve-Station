@@ -66,7 +66,11 @@ public sealed partial class CultRuneSystem : EntitySystem
 
         var timeToDraw = rune.DrawTime;
         if (TryComp(user, out BloodCultEmpoweredComponent? empowered))
+        {
             timeToDraw -= empowered.RuneTimeDiscount;
+            if (timeToDraw < TimeSpan.FromSeconds(1))
+                timeToDraw = TimeSpan.FromSeconds(1);
+        }
         // if you want to modify this any more, make an event
 
         DealDamage(user, rune.DrawDamage); // damage upfront so you can't spam them everywhere

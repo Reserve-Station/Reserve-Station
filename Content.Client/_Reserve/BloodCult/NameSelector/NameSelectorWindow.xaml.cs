@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Numerics;
+using Content.Goobstation.Shared._Reserve.BloodCult.UI;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -21,6 +21,12 @@ public sealed partial class NameSelectorWindow : FancyWindow
     {
         RobustXamlLoader.Load(this);
 
-        AcceptButton.OnPressed += _ => OnSelected?.Invoke(NameEdit.Text);
+        AcceptButton.Disabled = true;
+        NameEdit.OnTextChanged += _ => AcceptButton.Disabled = !NameSelectedMessage.IsValidName(NameEdit.Text);
+        AcceptButton.OnPressed += _ =>
+        {
+            if (NameSelectedMessage.IsValidName(NameEdit.Text))
+                OnSelected?.Invoke(NameEdit.Text.Trim());
+        };
     }
 }

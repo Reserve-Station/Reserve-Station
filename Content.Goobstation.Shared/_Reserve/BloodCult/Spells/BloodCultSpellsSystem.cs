@@ -99,10 +99,22 @@ public sealed partial class BloodCultSpellsSystem : EntitySystem
             return;
         }
 
-        if (ent.Comp.BypassProtection || args.Input.EntityTarget is not { } netTarget)
+        if (args.Input.EntityTarget is not { } netTarget)
             return;
 
         var target = GetEntity(netTarget);
+
+        // SharedActionsSystem can return without marking an invalid entity target as rejected.
+        if (TryComp<EntityTargetActionComponent>(ent, out var targetAction) &&
+            targetAction.Event is BloodCultTwistedConstructionEvent &&
+            !_actions.ValidateEntityTarget(args.User, target, (ent.Owner, targetAction)))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        if (ent.Comp.BypassProtection)
+            return;
 
         var ev = new BeforeCastTouchSpellEvent(target);
         RaiseLocalEvent(target, ev, true);

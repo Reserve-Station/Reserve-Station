@@ -15,3 +15,7 @@ cult-rune-not-authorized = Призвать руну может только н�
 cult-blood-boil-rune-no-targets = Рядом с руной нет живых противников.
 blood-cult-summon-cuffed = Культиста в наручниках не призвать.
 blood-cult-summon-blocked = Руна не смогла призвать этого культиста.
+
+cult-teleport-name-title = Название руны телепортации
+cult-teleport-name-placeholder = Введите название руны
+cult-teleport-name-accept = Подтвердить
