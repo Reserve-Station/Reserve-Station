@@ -7,6 +7,11 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
+// Reserve edit start: Surgery fixes
+using Robust.Client.GameStates;
+using Robust.Client.Timing;
+using Robust.Shared.Timing;
+// Reserve edit end: Surgery fixes
 using Robust.Client.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -18,6 +23,11 @@ public sealed class SurgeryBui : BoundUserInterface
 {
     [Dependency] private readonly IEntityManager _entities = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
+    // Reserve edit start: Surgery fixes
+    [Dependency] private readonly IClientGameStateManager _gameState = default!;
+    [Dependency] private readonly IClientGameTiming _timing = default!;
+    private GameTick? _pendingRefreshTick;
+    // Reserve edit end: Surgery fixes
 
     private readonly SurgerySystem _system;
     [ViewVariables]
@@ -30,12 +40,44 @@ public sealed class SurgeryBui : BoundUserInterface
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        if (_window is null
-            || message is not SurgeryBuiRefreshMessage)
+    // Reserve edit start: Surgery fixes
+        if (_window is null || message is not SurgeryBuiRefreshMessage refresh)
             return;
 
+        if (_pendingRefreshTick is { } queued && queued > refresh.Tick)
+            return;
+
+        if (!_timing.ApplyingState && _timing.LastRealTick >= refresh.Tick)
+        {
+            ClearPendingRefresh();
+            RefreshUI();
+            return;
+        }
+
+        if (_pendingRefreshTick == null)
+            _gameState.GameStateApplied += OnGameStateApplied;
+
+        _pendingRefreshTick = refresh.Tick;
+    }
+
+    private void OnGameStateApplied(GameStateAppliedArgs args)
+    {
+        if (_pendingRefreshTick is not { } tick || args.AppliedState.ToSequence < tick)
+            return;
+
+        ClearPendingRefresh();
         RefreshUI();
     }
+
+    private void ClearPendingRefresh()
+    {
+        if (_pendingRefreshTick == null)
+            return;
+
+        _pendingRefreshTick = null;
+        _gameState.GameStateApplied -= OnGameStateApplied;
+    }
+    // Reserve edit end: Surgery fixes
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
@@ -49,7 +91,12 @@ public sealed class SurgeryBui : BoundUserInterface
     {
         base.Dispose(disposing);
         if (disposing)
+        // Reserve edit start: Surgery fixes
+        {
+            ClearPendingRefresh();
             _window?.Dispose();
+        }
+        // Reserve edit end: Surgery fixes
     }
 
     private void Update(SurgeryBuiState state)

@@ -68,6 +68,31 @@ public sealed partial class OrganComponent : Component, ISurgeryToolComponent //
     /// </summary>
     public Dictionary<(string, EntityUid), FixedPoint2> IntegrityModifiers = new();
 
+    // Reserve edit start: Surgery fixes
+    // Store modifiers as a sequence because YAML does not support tuple dictionary keys.
+    [DataField("integrityModifiers")]
+    private List<SavedOrganDamageModifier> SavedIntegrityModifiers
+    {
+        get
+        {
+            var modifiers = new List<SavedOrganDamageModifier>(IntegrityModifiers.Count);
+            foreach (var ((identifier, owner), damage) in IntegrityModifiers)
+                modifiers.Add(new SavedOrganDamageModifier(identifier, owner, damage));
+            return modifiers;
+        }
+        set
+        {
+            IntegrityModifiers.Clear();
+            foreach (var modifier in value)
+            {
+                var key = (modifier.Identifier, modifier.EffectOwner);
+                IntegrityModifiers.TryGetValue(key, out var previous);
+                IntegrityModifiers[key] = previous + modifier.Damage;
+            }
+        }
+    }
+    // Reserve edit end: Surgery fixes
+
     /// <summary>
     ///     The name's self-explanatory, thresholds. for states. of integrity. of this god fucking damn organ.
     /// </summary>
@@ -144,3 +169,8 @@ public sealed partial class OrganComponent : Component, ISurgeryToolComponent //
     public bool Removable = true;
     // Shitmed Change End
 }
+
+// Reserve edit start: Surgery fixes
+[DataRecord]
+public readonly partial record struct SavedOrganDamageModifier(string Identifier, EntityUid EffectOwner, FixedPoint2 Damage);
+// Reserve edit end: Surgery fixes

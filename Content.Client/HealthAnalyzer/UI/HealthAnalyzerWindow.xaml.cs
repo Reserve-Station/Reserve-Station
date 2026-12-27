@@ -29,7 +29,6 @@ using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Medical.HealthAnalyzer;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
-using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body.Part;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
@@ -347,15 +346,24 @@ namespace Content.Client.HealthAnalyzer.UI
             GroupsContainer.RemoveAllChildren();
             foreach (var (organ, data) in msg.Organs)
             {
-                var organEnt = _entityManager.GetEntity(organ);
-
-                if (!TryGetEntityName(organEnt, out var organName)
-                    || data.IntegrityCap == 0) // avoid division by zero
+                // Reserve edit start: Surgery fixes
+                if (data.IntegrityCap <= 0) // avoid division by zero
                     continue;
+
+                // A new organ can be scanned before its entity is replicated.
+                EntityUid? organEnt = null;
+                string organName;
+                if (_entityManager.TryGetEntity(organ, out var localOrgan) && TryGetEntityName(localOrgan.Value, out organName))
+                    organEnt = localOrgan.Value;
+                else if (data.Prototype is { } prototype && _prototypes.TryIndex(prototype, out EntityPrototype? proto))
+                    organName = proto.Name;
+                else
+                    organName = data.Name;
 
                 DrawOrganDiagnostics(organEnt, organName, data.Integrity / data.IntegrityCap * 100);
 
-                if (_entityManager.HasComponent<RottingComponent>(organEnt))
+                if (data.Rotting)
+                // Reserve edit end: Surgery fixes
                 {
                     ConditionsListContainer.AddChild(new RichTextLabel
                     {
@@ -373,6 +381,12 @@ namespace Content.Client.HealthAnalyzer.UI
                     Margin = new Thickness(0, 4),
                 });
             }
+
+            // Reserve edit start: Surgery fixes
+            // Surgical power cells may not be organ entities.
+            if (msg.SurgicalBattery is { } battery)
+                DrawSurgicalBatteryDiagnostics(battery);
+            // Reserve edit end: Surgery fixes
 
             if (ConditionsListContainer.ChildCount == 0)
             {
@@ -489,7 +503,7 @@ namespace Content.Client.HealthAnalyzer.UI
             }
         }
 
-        private void DrawOrganDiagnostics(EntityUid ent, string name, FixedPoint2 damage)
+        private void DrawOrganDiagnostics(EntityUid? ent, string name, FixedPoint2 damage) // Reserve edit: Surgery fixes
         {
             TextInfo textInfo = new CultureInfo("en-US", false).TextInfo;
             var groupTitleText = $"{Loc.GetString(
@@ -504,10 +518,45 @@ namespace Content.Client.HealthAnalyzer.UI
                 Orientation = BoxContainer.LayoutOrientation.Vertical,
             };
 
-            groupContainer.AddChild(CreateDiagnosticGroupTitle(groupTitleText, ent));
+            // Reserve edit start: Surgery fixes
+            if (ent is { } uid)
+                groupContainer.AddChild(CreateDiagnosticGroupTitle(groupTitleText, uid));
+            else
+                groupContainer.AddChild(CreateDiagnosticItemLabel(groupTitleText));
+            // Reserve edit end: Surgery fixes
 
             GroupsContainer.AddChild(groupContainer);
         }
+
+        // Reserve edit start: Surgery fixes
+        private void DrawSurgicalBatteryDiagnostics(SurgicalBatteryDiagnostic data)
+        {
+            if (data.Cell == null)
+            {
+                ConditionsListContainer.AddChild(new RichTextLabel
+                {
+                    Text = Loc.GetString("condition-surgical-battery-missing"),
+                    Margin = new Thickness(0, 4),
+                });
+                return;
+            }
+
+            string name;
+            if (_entityManager.TryGetEntity(data.Cell.Value, out var cell) && TryGetEntityName(cell.Value, out name))
+            {
+                DrawOrganDiagnostics(cell.Value, name, data.ConditionPercent);
+                return;
+            }
+
+            // Contained items are not always in the client's visibility range.
+            if (data.Prototype is { } prototype && _prototypes.TryIndex(prototype, out EntityPrototype? proto))
+                name = proto.Name;
+            else
+                name = Loc.GetString("health-analyzer-surgical-battery");
+
+            DrawOrganDiagnostics(null, name, data.ConditionPercent);
+        }
+        // Reserve edit end: Surgery fixes
 
         private void DrawSolutionDiagnostics(Dictionary<NetEntity, Solution> solutions)
         {

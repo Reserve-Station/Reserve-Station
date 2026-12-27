@@ -1,7 +1,5 @@
 using System.Linq;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Components;
-using Content.Shared._Shitmed.Targeting;
-using Content.Shared._Shitmed.Targeting.Events;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Damage;
@@ -292,14 +290,7 @@ public sealed partial class WoundSystem
             || bodyPart.Body == null)
             return;
 
-        if (!TryComp<TargetingComponent>(bodyPart.Body.Value, out var targeting))
-            return;
-
-        targeting.BodyStatus = GetWoundableStatesOnBodyPainFeels(bodyPart.Body.Value);
-        Dirty(bodyPart.Body.Value, targeting);
-
-        if (_net.IsServer)
-            RaiseNetworkEvent(new TargetIntegrityChangeEvent(GetNetEntity(bodyPart.Body.Value)), bodyPart.Body.Value);
+        RefreshBodyStatus(bodyPart.Body.Value); // Reserve edit: Surgery fixes
 
         UpdateWoundableAppearance(woundable);
     }
@@ -347,5 +338,10 @@ public sealed partial class WoundSystem
         }
         component.WoundableIntegrity = newIntegrity;
         Dirty(uid, component);
+        // Reserve edit start: Surgery fixes
+        // Perceived severity can change even if the physical severity tier has not.
+        if (bodyPart?.Body is { } updatedBody)
+            RefreshBodyStatus(updatedBody);
+        // Reserve edit end: Surgery fixes
     }
 }

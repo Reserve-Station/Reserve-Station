@@ -3,12 +3,17 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Systems;
 using Content.Shared.Power.Components;
+// Reserve edit start: Surgery fixes
+using Content.Shared.PowerCell;
+using Content.Shared._Reserve.Medical;
+// Reserve edit end: Surgery fixes
 
 namespace Content.Shared._Afterlight.Silicons.Synths.Battery;
 
 public sealed partial class SynthBatterySystem : EntitySystem
 {
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!; // Reserve edit: Surgery fixes
 
     public bool TryGetBattery(Entity<BodyComponent?> ent, [NotNullWhen(true)] out Entity<BatteryComponent>? battery)
     {
@@ -16,6 +21,11 @@ public sealed partial class SynthBatterySystem : EntitySystem
 
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
+
+        // Reserve edit start: Surgery fixes
+        if (HasComp<SynthBatteryComponent>(ent) && HasComp<SurgicalBatterySlotComponent>(ent))
+            return _powerCell.TryGetBatteryFromSlot(ent.Owner, out battery);
+        // Reserve edit end: Surgery fixes
 
         foreach (var cell in _body.GetBodyOrganEntityComps<SynthPowerCellComponent>(ent))
         {
