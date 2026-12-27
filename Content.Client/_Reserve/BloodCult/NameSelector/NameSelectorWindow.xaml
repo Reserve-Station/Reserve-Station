@@ -4,9 +4,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <controls:FancyWindow xmlns="https://spacestation14.io"
 		xmlns:controls="using:Content.Client.UserInterface.Controls"
-		Title="{Loc 'name-selector-title'}">
+		Title="{Loc 'cult-teleport-name-title'}">
 	<BoxContainer Orientation="Vertical" Align="Center">
-		<LineEdit Name="NameEdit" HorizontalExpand="True"/>
-        <Button Name="AcceptButton" Text="{Loc 'name-selector-accept-button'}"/>
+		<LineEdit Name="NameEdit" HorizontalExpand="True" PlaceHolder="{Loc 'cult-teleport-name-placeholder'}"/>
+        <Button Name="AcceptButton" Text="{Loc 'cult-teleport-name-accept'}"/>
 	</BoxContainer>
 </controls:FancyWindow>

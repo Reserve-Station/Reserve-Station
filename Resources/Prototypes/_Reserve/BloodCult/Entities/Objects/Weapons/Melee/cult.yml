@@ -218,10 +218,6 @@
     targetWhitelist:
       components:
       - MobState
-  - type: BlockContextMenu
-    whitelist:
-      components:
-      - MobState
   - type: TouchSpellEffects
     conditions:
     - !type:WhitelistCondition
@@ -287,6 +283,8 @@
   name: ritual dagger
   description: A strange dagger used by sinister groups for rituals and sacrifices.
   components:
+  - type: MeleeWeapon
+    attackRate: 1.0
   - type: EmbeddableProjectile
     sound: /Audio/Weapons/bladeslice.ogg
     offset: -0.15,0.0

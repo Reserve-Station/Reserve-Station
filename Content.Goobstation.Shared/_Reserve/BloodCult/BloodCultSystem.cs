@@ -28,6 +28,9 @@ public abstract partial class BloodCultSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedPvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private EntityQuery<BloodCultistComponent> _cultistQuery = default!;
+    [Dependency] private EntityQuery<BloodCultLeaderComponent> _leaderQuery = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
     [Dependency] private EntityQuery<BloodCultMemberComponent> _query = default!;
     [Dependency] private EntityQuery<BloodCultRuleComponent> _ruleQuery = default!;
@@ -47,6 +50,27 @@ public abstract partial class BloodCultSystem : EntitySystem
         }
 
         _pvsOverride.AddSessionOverride(ent.Comp.Rule, args.Player);
+        if (_net.IsServer)
+            RefreshCultNetworkVisibility(ent.Comp.Rule);
+    }
+
+    private void RefreshCultNetworkVisibility(EntityUid rule)
+    {
+        // Resend session-specific states that were filtered before joining this cult.
+        var query = EntityQueryEnumerator<BloodCultMemberComponent>();
+        foreach (var ent in query)
+        {
+            if (ent.Comp.Rule != rule)
+                continue;
+
+            Dirty(ent);
+
+            if (_cultistQuery.TryComp(ent, out var cultist))
+                Dirty(ent, cultist);
+
+            if (_leaderQuery.TryComp(ent, out var leader))
+                Dirty(ent, leader);
+        }
     }
 
     [SubscribeLocalEvent]
@@ -222,6 +246,8 @@ public abstract partial class BloodCultSystem : EntitySystem
         {
             role.Comp.Rule = rule;
             Dirty(role);
+            if (_net.IsServer)
+                RefreshCultNetworkVisibility(rule);
         }
 
         var ev = new CultAssignedEvent((rule, ruleComp));

@@ -60,6 +60,9 @@ public sealed partial class ClientBloodCultSystem : BloodCultSystem
     [SubscribeLocalEvent]
     private void OnGetStatusIcons(Entity<BloodCultMemberComponent> ent, ref GetStatusIconsEvent args)
     {
+        if (!TryComp<BloodCultMemberComponent>(_player.LocalEntity, out var viewer) || viewer.Rule != ent.Comp.Rule)
+            return;
+
         var id = HasComp<BloodCultLeaderComponent>(ent)
             ? LeaderIcon
             : CultistIcon;

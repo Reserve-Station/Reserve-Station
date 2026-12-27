@@ -38,7 +38,7 @@ ent-ActionBloodCultTeleport = Teleport
     .desc = Empowers your hand to teleport yourself or another cultist to a teleport rune on contact.
 
 ent-ActionBloodCultTwistedConstruction = Twisted Construction
-    .desc = Empowers your hand to corrupt certain metallic objects.
+    .desc = Transmutes plasteel into runed metal, and certain objects and cyborgs into cult counterparts.
 
 ent-ActionBloodSpearRecall = Bloody Bond
     .desc = Recalls your blood spear back to your hand.

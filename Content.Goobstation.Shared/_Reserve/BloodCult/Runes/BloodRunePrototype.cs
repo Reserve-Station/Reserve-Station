@@ -36,7 +36,7 @@ public sealed partial class BloodRunePrototype : IPrototype
     /// How long it takes to draw the rune.
     /// </summary>
     [DataField]
-    public TimeSpan DrawTime = TimeSpan.FromSeconds(4);
+    public TimeSpan DrawTime = TimeSpan.FromSeconds(3);
 
     /// <summary>
     /// How many tiles wide the rune is.
@@ -53,7 +53,7 @@ public sealed partial class BloodRunePrototype : IPrototype
     {
         DamageDict = new()
         {
-            ["Slash"] = 15,
+            ["Slash"] = 10,
         }
     };
 

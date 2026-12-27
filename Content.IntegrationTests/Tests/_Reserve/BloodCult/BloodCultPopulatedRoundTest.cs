@@ -219,6 +219,10 @@ public sealed class BloodCultPopulatedRoundTest
             Assert.That(rules.Convert(rival, pair.Player!.AttachedEntity!.Value), Is.True);
             Assert.That(rivalState.WinCondition, Is.EqualTo(CultWinCondition.Draw),
                 "A living recruit can also bring a midround cult back into contention");
+
+            ticker.EndRound();
+            Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
+            Assert.That(state.WinCondition, Is.EqualTo(CultWinCondition.Win));
         });
         await server.WaitPost(() => ticker.SetGamePreset((GamePresetPrototype?) null));
         await pair.CleanReturnAsync();

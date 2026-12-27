@@ -35,7 +35,7 @@ public sealed partial class CultRuneTeleportSystem : EntitySystem
         if (!CanUseRune(rune, args.Actor))
             return;
         var name = args.Name.Trim();
-        if (string.IsNullOrEmpty(name) || name.Length > 64 || name == rune.Comp.Name)
+        if (!NameSelectedMessage.IsValidName(args.Name) || name == rune.Comp.Name)
             return;
 
         rune.Comp.Name = name;
