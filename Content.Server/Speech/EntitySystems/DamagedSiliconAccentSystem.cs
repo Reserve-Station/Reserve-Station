@@ -7,6 +7,10 @@ using Content.Shared.PowerCell;
 using Content.Shared.Damage.Components;
 using Content.Shared.Speech;
 using Robust.Shared.Random;
+// Reserve edit start: IPC assembly and reboot
+using Content.Shared._Reserve.Mobs;
+using Robust.Shared.Timing;
+// Reserve edit end: IPC assembly and reboot
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -16,6 +20,7 @@ public sealed class DamagedSiliconAccentSystem : EntitySystem
     [Dependency] private readonly SharedBatterySystem _battery = default!;
     [Dependency] private readonly PowerCellSystem _powerCell = default!;
     [Dependency] private readonly DestructibleSystem _destructibleSystem = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // Reserve edit: IPC assembly and reboot
 
     public override void Initialize()
     {
@@ -58,7 +63,11 @@ public sealed class DamagedSiliconAccentSystem : EntitySystem
                 damage = damageable.TotalDamage;
             }
             // Corrupt due to damage (drop, repeat, replace with symbols)
-            args.Message = CorruptDamage(args.Message, damage, ent);
+            // Reserve edit start: IPC assembly and reboot
+            var rebootFault = TryComp<IpcSelfRestartComponent>(uid, out var reboot)
+                && reboot.SpeechFaultUntil > _timing.CurTime;
+            args.Message = CorruptDamage(args.Message, damage, ent, rebootFault);
+            // Reserve edit end: IPC assembly and reboot
         }
     }
 
@@ -112,7 +121,7 @@ public sealed class DamagedSiliconAccentSystem : EntitySystem
         return outMsg.ToString();
     }
 
-    private string CorruptDamage(string message, FixedPoint2 totalDamage, Entity<DamagedSiliconAccentComponent> ent)
+    private string CorruptDamage(string message, FixedPoint2 totalDamage, Entity<DamagedSiliconAccentComponent> ent, bool rebootFault = false) // Reserve edit: IPC assembly and reboot
     {
         var outMsg = new StringBuilder();
 
@@ -128,7 +137,7 @@ public sealed class DamagedSiliconAccentSystem : EntitySystem
 
         // Linear interpolation of character damage probability
         var damagePercent = Math.Clamp((float)totalDamage / (float)damageAtMaxCorruption, 0, 1);
-        var chanceToCorruptLetter = damagePercent * ent.Comp.MaxDamageCorruption;
+        var chanceToCorruptLetter = (rebootFault ? 1f : damagePercent) * ent.Comp.MaxDamageCorruption; // Reserve edit: IPC assembly and reboot
         foreach (var letter in message)
         {
             if (_random.Prob(chanceToCorruptLetter)) // Corrupt!

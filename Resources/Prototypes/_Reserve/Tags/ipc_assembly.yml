@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: Tag
+  id: IPCAssemblyChestIPC
+
+- type: Tag
+  id: IPCAssemblyGroinIPC
+
+- type: Tag
+  id: IPCAssemblyHeadIPC
+
+- type: Tag
+  id: IPCAssemblyLeftArmIPC
+
+- type: Tag
+  id: IPCAssemblyRightArmIPC
+
+- type: Tag
+  id: IPCAssemblyLeftHandIPC
+
+- type: Tag
+  id: IPCAssemblyRightHandIPC
+
+- type: Tag
+  id: IPCAssemblyLeftLegIPC
+
+- type: Tag
+  id: IPCAssemblyRightLegIPC
+
+- type: Tag
+  id: IPCAssemblyLeftFootIPC
+
+- type: Tag
+  id: IPCAssemblyRightFootIPC
+
+- type: Tag
+  id: IPCAssemblyOrganIPCEyes
+
+- type: Tag
+  id: IPCAssemblyOrganIPCPump

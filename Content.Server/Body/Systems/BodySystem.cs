@@ -4,6 +4,10 @@ using System.Numerics;
 using Content.Server.Ghost;
 using Content.Server.Humanoid;
 using Content.Shared._Shitmed.Body.Part;
+// Reserve edit start: IPC brain recovery
+using Content.Shared._Reserve.Mobs;
+using Content.Shared.Silicons.Borgs.Components;
+// Reserve edit end: IPC brain recovery
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Part;
@@ -135,9 +139,27 @@ public sealed partial class BodySystem : SharedBodySystem // Shitmed change: mad
         if (xform.MapUid is null)
             return new HashSet<EntityUid>();
 
+        // Reserve edit start: IPC brain recovery
+        // Remember the installed brain before gibbing detaches the torso and its organs.
+        EntityUid? ipcBrain = null;
+        if (HasComp<IpcSelfRestartComponent>(bodyId) &&
+            TryGetBodyOrganEntityComps<BorgBrainComponent>(bodyId, out var brains))
+            ipcBrain = brains.First().Owner;
+        // Reserve edit end: IPC brain recovery
+
         var gibs = base.GibBody(bodyId, gibOrgans, body, launchGibs: launchGibs, splatDirection: splatDirection,
             splatModifier: splatModifier, splatCone: splatCone, gib: gib, contents: contents,
             allowedContainers: allowedContainers, excludedContainers: excludedContainers); // Shitmed Change
+
+        // Reserve edit start: IPC brain recovery
+        // Gibbing may detach the body first and bypass the normal organ-removal mind transfer.
+        // Transfer only to the actual surviving installed brain, not other brains among the debris.
+        if (ipcBrain is { } recoveredBrain && gibs.Contains(recoveredBrain) &&
+            !TerminatingOrDeleted(recoveredBrain) && !EntityManager.IsQueuedForDeletion(recoveredBrain) &&
+            _mindSystem.TryGetMind(bodyId, out var mindId, out var mind) &&
+            !_mindSystem.TryGetMind(recoveredBrain, out _, out _))
+            _mindSystem.TransferTo(mindId, recoveredBrain, mind: mind);
+        // Reserve edit end: IPC brain recovery
 
         var ev = new BeingGibbedEvent(gibs);
         RaiseLocalEvent(bodyId, ref ev);

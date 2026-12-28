@@ -2,8 +2,11 @@
 
 using Content.Goobstation.Common.Body;
 using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared._Reserve.Mobs; // Reserve edit: IPC assembly and reboot
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Events;
+using Content.Shared.Body.Organ; // Reserve edit: IPC assembly and reboot
+using Content.Shared.Silicons.Borgs.Components; // Reserve edit: IPC assembly and reboot
 using Content.Shared.Ghost;
 using Content.Shared.Holopad;
 using Content.Shared.Mind;
@@ -25,6 +28,7 @@ namespace Content.Shared.Body.Systems
         // Shitmed Change Start
             SubscribeLocalEvent<BrainComponent, OrganRemovedFromBodyEvent>(HandleRemoval);
             SubscribeLocalEvent<BrainComponent, PointAttemptEvent>(OnPointAttempt);
+            SubscribeLocalEvent<BrainComponent, MindAddedMessage>(OnIpcBrainMindAdded); // Reserve edit: IPC assembly and reboot
         }
 
         private void HandleRemoval(EntityUid uid, BrainComponent brain, ref OrganRemovedFromBodyEvent args)
@@ -66,13 +70,31 @@ namespace Content.Shared.Body.Systems
 
             // goob end
 
-            if (!CheckOtherBrains(args.Body))
+            // Reserve edit: IPC assembly and reboot - the newly inserted IPC brain is not another brain.
+            if (!CheckOtherBrains(args.Body, HasComp<IpcSelfRestartComponent>(args.Body) ? uid : null))
             {
                 RemComp<DebrainedComponent>(args.Body);
                 HandleMind(args.Body, uid, brain);
             }
         }
 
+
+        // Reserve edit start: IPC assembly and reboot
+        // A ghost may accept the role after the positronic brain has already been installed.
+        private void OnIpcBrainMindAdded(Entity<BrainComponent> brain, ref MindAddedMessage args)
+        {
+            if (!HasComp<BorgBrainComponent>(brain)
+                || !TryComp<OrganComponent>(brain, out var organ)
+                || organ.Body is not { } body
+                || !HasComp<IpcSelfRestartComponent>(body)
+                || _mindSystem.TryGetMind(body, out _, out _)
+                || CheckOtherBrains(body, brain.Owner))
+                return;
+
+            RemComp<DebrainedComponent>(body);
+            HandleMind(body, brain.Owner, brain.Comp);
+        }
+        // Reserve edit end: IPC assembly and reboot
 
         private void HandleMind(EntityUid newEntity, EntityUid oldEntity, BrainComponent? brain = null)
         {
@@ -93,7 +115,7 @@ namespace Content.Shared.Body.Systems
                 brain.Active = true;
         }
 
-        private bool CheckOtherBrains(EntityUid entity)
+        private bool CheckOtherBrains(EntityUid entity, EntityUid? excludedBrain = null) // Reserve edit: IPC assembly and reboot
         {
             var hasOtherBrains = false;
             if (TryComp<BodyComponent>(entity, out var body))
@@ -104,7 +126,7 @@ namespace Content.Shared.Body.Systems
                 {
                     foreach (var (organ, _) in _bodySystem.GetBodyOrgans(entity, body))
                     {
-                        if (TryComp<BrainComponent>(organ, out var brain) && brain.Active)
+                        if (organ != excludedBrain && TryComp<BrainComponent>(organ, out var brain) && brain.Active) // Reserve edit: IPC assembly and reboot
                         {
                             hasOtherBrains = true;
                             break;

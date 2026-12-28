@@ -13,6 +13,8 @@
   - type: Damageable
     damageContainer: SiliconRadiation
     damageModifierSet: IPC
+  - type: Woundable # Reserve edit: IPC assembly and reboot
+    canBleed: false
   - type: WoundableVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     damageOverlayGroups:
@@ -31,6 +33,9 @@
   id: ChestIPC
   name: "ipc chest"
   components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyChestIPC
   - type: BodyPart
     organs:
       posbrain:
@@ -42,6 +47,10 @@
   parent: [ PartIPCBase, BaseGroinInorganic ]
   id: GroinIPC
   name: "ipc groin"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyGroinIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseHead ]
@@ -62,43 +71,76 @@
   - type: Tag
     tags:
       - Head
+      - IPCAssemblyHeadIPC # Reserve edit: IPC assembly and reboot
 
 - type: entity
   parent: [ PartIPCBase, BaseLeftArm ]
   id: LeftArmIPC
   name: "left ipc arm"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyLeftArmIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseRightArm ]
   id: RightArmIPC
   name: "right ipc arm"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyRightArmIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseLeftHand ]
   id: LeftHandIPC
   name: "left ipc hand"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyLeftHandIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseRightHand ]
   id: RightHandIPC
   name: "right ipc hand"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyRightHandIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseLeftLeg ]
   id: LeftLegIPC
   name: "left ipc leg"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyLeftLegIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseRightLeg ]
   id: RightLegIPC
   name: "right ipc leg"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyRightLegIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseLeftFoot ]
   id: LeftFootIPC
   name: "left ipc foot"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyLeftFootIPC
 
 - type: entity
   parent: [ PartIPCBase, BaseRightFoot ]
   id: RightFootIPC
   name: "right ipc foot"
+  components:
+  - type: Tag # Reserve edit: IPC assembly and reboot
+    tags:
+    - IPCAssemblyRightFootIPC

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipe
+  parent: BaseRoboticsRecipe
+  id: IPCAssemblyFrame
+  result: IPCAssemblyFrame
+  materials:
+    Steel: 500

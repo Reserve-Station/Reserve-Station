@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Server.Chat.Systems;
+using Content.Server._Reserve.IPC; // Reserve edit: IPC assembly and reboot
+using Content.Shared._Reserve.Mobs; // Reserve edit: IPC assembly and reboot
 using Content.Shared.Mobs;
 using Content.Shared.Speech.Muting;
 
@@ -20,6 +22,13 @@ public sealed class DeathgaspSystem: EntitySystem
 
     private void OnMobStateChanged(EntityUid uid, DeathgaspComponent component, MobStateChangedEvent args)
     {
+        // Reserve edit start: IPC assembly and reboot
+        // Unactivated chassis are assembled in the dead state; a restart is not a death either.
+        if (HasComp<IpcSelfRestartComponent>(uid) &&
+            (args.NewMobState != MobState.Dead || HasComp<IPCAssembledBodyComponent>(uid)))
+            return;
+        // Reserve edit end: IPC assembly and reboot
+
         // don't deathgasp if they arent going straight from crit to dead
         if (component.NeedsCritical // Goobstation
             // Reserve edit start: Soft Crit port

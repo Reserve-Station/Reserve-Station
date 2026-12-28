@@ -23,6 +23,12 @@ using Content.Shared.Mind;
 using Content.Server.Ghost;
 using Robust.Shared.Player;
 using Content.Shared.Damage.Components;
+// Reserve edit start: IPC assembly and reboot
+using Content.Shared._Reserve.Mobs;
+using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
+// Reserve edit end: IPC assembly and reboot
 
 namespace Content.Server._EinsteinEngines.Silicon.DeadStartupButton;
 
@@ -43,6 +49,7 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
     [Dependency] private readonly EuiManager _euiManager = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] private readonly SharedBodySystem _body = default!; // Reserve edit: IPC assembly and reboot
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -63,26 +70,38 @@ public sealed class DeadStartupButtonSystem : SharedDeadStartupButtonSystem
             || !TryComp<DamageableComponent>(uid, out var damageable))
             return;
 
-        // Check if entity have critical state
-        if (_mobThreshold.TryGetThresholdForState(uid, MobState.SoftCritical, out var criticalThreshold, mobThresholdsComponent) // Reserve edit: Soft Crit port
-            && damageable.TotalDamage < criticalThreshold)
+        // Reserve edit start: IPC assembly and reboot
+        if (CanRestart(uid))
         {
             _mobState.ChangeMobState(uid, MobState.Alive, mobStateComponent);
             return;
         }
-
-        // Check if entity have dead state
-        if (_mobThreshold.TryGetThresholdForState(uid, MobState.Dead, out var deadThreshold, mobThresholdsComponent)
-            && damageable.TotalDamage < deadThreshold)
-        {
-            _mobState.ChangeMobState(uid, MobState.Alive, mobStateComponent);
-            return;
-        }
+        // Reserve edit end: IPC assembly and reboot
 
         _audio.PlayPvs(comp.BuzzSound, uid, AudioHelpers.WithVariation(0.05f, _robustRandom));
         _popup.PopupEntity(Loc.GetString("dead-startup-system-reboot-failed", ("target", MetaData(uid).EntityName)), uid);
         Spawn("EffectSparks", Transform(uid).Coordinates);
     }
+
+    // Reserve edit start: IPC assembly and reboot
+    // Use the same health gate for both external and internal restart.
+    public bool CanRestart(EntityUid uid)
+    {
+        if (!_mobState.IsDead(uid)
+            || !TryComp<MobThresholdsComponent>(uid, out var thresholds)
+            || !TryComp<DamageableComponent>(uid, out var damageable))
+            return false;
+
+        if (HasComp<IpcSelfRestartComponent>(uid)
+            && (HasComp<DebrainedComponent>(uid) || !_body.TryGetBodyOrganEntityComps<BrainComponent>(uid, out _)))
+            return false;
+
+        return (_mobThreshold.TryGetThresholdForState(uid, MobState.SoftCritical, out var criticalThreshold, thresholds)
+                && damageable.TotalDamage < criticalThreshold)
+            || (_mobThreshold.TryGetThresholdForState(uid, MobState.Dead, out var deadThreshold, thresholds)
+                && damageable.TotalDamage < deadThreshold);
+    }
+    // Reserve edit end: IPC assembly and reboot
 
     private void OnElectrocuted(EntityUid uid, DeadStartupButtonComponent comp, ElectrocutedEvent args)
     {

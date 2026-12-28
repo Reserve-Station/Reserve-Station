@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionIpcSelfRestart
+  name: Emergency restart
+  description: Send an electronic impulse through your body, forcibly restarting its systems if possible. Consumes battery charge.
+  components:
+  - type: Action
+    predicted: false
+    icon:
+      sprite: _Reserve/Interface/Actions/ipc_restart.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:IpcSelfRestartEvent
+
+- type: entity
+  parent: StatusEffectSlowdown
+  id: IpcRestartRecoverySlowdown
+  name: emergency restart recovery

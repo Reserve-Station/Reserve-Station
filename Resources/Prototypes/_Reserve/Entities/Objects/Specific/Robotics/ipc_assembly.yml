@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  id: IPCAssemblyFrame
+  name: IPC assembly frame
+  description: A frame for assembling an integrated positronic chassis.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 100
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Sprite
+    noRot: true
+    drawdepth: Items
+    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
+    state: robo_suit
+  - type: Appearance
+  - type: ItemMapper
+    sprite: _EinsteinEngines/Mobs/Species/IPC/parts.rsi
+    containerWhitelist: [part-container]
+    mapLayers:
+      chest_m:
+        whitelist:
+          tags:
+          - IPCAssemblyChestIPC
+      groin_m:
+        whitelist:
+          tags:
+          - IPCAssemblyGroinIPC
+      head_m:
+        whitelist:
+          tags:
+          - IPCAssemblyHeadIPC
+      l_arm:
+        whitelist:
+          tags:
+          - IPCAssemblyLeftArmIPC
+      r_arm:
+        whitelist:
+          tags:
+          - IPCAssemblyRightArmIPC
+      l_hand:
+        whitelist:
+          tags:
+          - IPCAssemblyLeftHandIPC
+      r_hand:
+        whitelist:
+          tags:
+          - IPCAssemblyRightHandIPC
+      l_leg:
+        whitelist:
+          tags:
+          - IPCAssemblyLeftLegIPC
+      r_leg:
+        whitelist:
+          tags:
+          - IPCAssemblyRightLegIPC
+      l_foot:
+        whitelist:
+          tags:
+          - IPCAssemblyLeftFootIPC
+      r_foot:
+        whitelist:
+          tags:
+          - IPCAssemblyRightFootIPC
+  - type: ContainerContainer
+    containers:
+      part-container: !type:Container
+  - type: PartAssembly
+    parts:
+      ipc:
+      - IPCAssemblyChestIPC
+      - IPCAssemblyGroinIPC
+      - IPCAssemblyHeadIPC
+      - IPCAssemblyLeftArmIPC
+      - IPCAssemblyRightArmIPC
+      - IPCAssemblyLeftHandIPC
+      - IPCAssemblyRightHandIPC
+      - IPCAssemblyLeftLegIPC
+      - IPCAssemblyRightLegIPC
+      - IPCAssemblyLeftFootIPC
+      - IPCAssemblyRightFootIPC
+      - IPCAssemblyOrganIPCEyes
+      - IPCAssemblyOrganIPCPump
+  - type: IPCAssemblyFrame
+  - type: Construction
+    graph: IPCAssembly
+    node: start
+    defaultTarget: body
+    containers:
+    - part-container
+  - type: Pullable
+
+- type: entity
+  id: MobIPCAssembled
+  parent: MobIPC
+  name: unactivated IPC
+  description: An assembled positronic chassis awaiting activation.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Body
+    prototype: null
+    requiredLegs: 2
+  - type: SurgeryTarget
+  - type: Debrained
+  - type: IPCAssembledBody
+  - type: PowerCellSlot
+    cellSlotId: surgical_battery
+    fitsInCharger: true
+  - type: ItemSlots
+    slots:
+      surgical_battery:
+        locked: true
+        insertOnInteract: false
+        startingItem: null
+  - type: Construction
+    graph: IPCAssembly
+    node: body
+    containers:
+    - part-container

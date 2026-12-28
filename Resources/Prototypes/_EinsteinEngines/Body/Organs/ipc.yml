@@ -36,6 +36,7 @@
     tags:
     - Organ
     - Eyes
+    - IPCAssemblyOrganIPCEyes # Reserve edit: IPC assembly and reboot
 
 - type: entity
   id: OrganIPCTongue
@@ -72,10 +73,12 @@
   - type: Organ
     slotId: pump
   - type: Heart
+  - type: IpcCoolantPump # Reserve edit: IPC coolant circulation
   - type: Tag
     tags:
     - Organ
     - Heart
+    - IPCAssemblyOrganIPCPump # Reserve edit: IPC assembly and reboot
   # The heart 'metabolizes' medicines and poisons that aren't filtered out by other organs.
   # This is done because these chemicals need to have some effect even if they aren't being filtered out of your body.
   # You're technically 'immune to poison' without a heart, but.. uhh, you'll have bigger problems on your hands.

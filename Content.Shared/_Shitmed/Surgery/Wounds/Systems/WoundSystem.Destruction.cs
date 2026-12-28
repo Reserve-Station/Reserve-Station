@@ -76,7 +76,9 @@ public sealed partial class WoundSystem
                     15f,
                     (bodyPart.PartType, bodyPart.Symmetry));
 
-                ApplyWoundBleeding(woundInduced.Value.Owner);
+                // Reserve edit: IPC assembly and reboot - respect bloodless body parts when destroying a limb.
+                if (Comp<WoundableComponent>(parentWoundableEntity).CanBleed)
+                    ApplyWoundBleeding(woundInduced.Value.Owner);
             }
 
             Dirty(woundableEntity, woundableComp);
