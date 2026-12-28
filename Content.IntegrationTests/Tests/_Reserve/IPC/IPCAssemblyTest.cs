@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.Body.Systems;
+using Content.Server._EinsteinEngines.Silicon.Charge;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server._Reserve.IPC;
@@ -12,6 +13,7 @@ using Content.Shared.Actions;
 using Content.Shared.Construction.Components;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Power.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.GameObjects;
 
@@ -123,6 +125,27 @@ public sealed class IPCAssemblyTest : InteractionTest
             Assert.That(name, Does.Contain("-"));
             Assert.That(minds.TryGetMind(ipc, out _, out var occupant), Is.True);
             Assert.That(occupant!.CharacterName, Is.EqualTo(name));
+        });
+    }
+
+    [Test]
+    public async Task DirectlySpawnedChassisHasAnatomyWithoutBrainOrBattery()
+    {
+        await SpawnTarget("MobIPCAssembled");
+        var ipc = STarget!.Value;
+        var body = Server.System<BodySystem>();
+        var states = Server.System<MobStateSystem>();
+        var silicon = Server.System<SiliconChargeSystem>();
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(states.IsDead(ipc), Is.True);
+            Assert.That(body.TryGetRootPart(ipc, out _), Is.True);
+            Assert.That(body.GetBodyChildren(ipc).Count(), Is.EqualTo(11));
+            Assert.That(body.GetBodyOrgans(ipc).Count(), Is.EqualTo(2));
+            Assert.That(body.TryGetBodyOrganEntityComps<BorgBrainComponent>((ipc, null), out _), Is.False);
+            Assert.That(SEntMan.HasComponent<BatteryComponent>(ipc), Is.False);
+            Assert.That(silicon.TryGetSiliconBattery(ipc, out _, out _), Is.False);
         });
     }
 

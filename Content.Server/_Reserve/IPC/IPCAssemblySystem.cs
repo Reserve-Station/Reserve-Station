@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using System.Numerics;
 using Content.Server.Body.Systems;
 using Content.Server.Construction;
 using Content.Server.Ghost.Roles;
@@ -14,10 +15,12 @@ using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Power.Components;
 using Content.Shared.Silicons.Borgs.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 
 namespace Content.Server._Reserve.IPC;
 
@@ -80,8 +83,31 @@ public sealed class IPCAssemblySystem : EntitySystem
 
     private void OnMapInit(Entity<IPCAssembledBodyComponent> ent, ref MapInitEvent args)
     {
-        _mobState.ChangeMobState(ent, MobState.Dead);
+        if (!TryComp<MobStateComponent>(ent, out var mobState) || !HasComp<BodyComponent>(ent))
+            return;
+
+        _mobState.ChangeMobState(ent, MobState.Dead, mobState);
         RemComp<BatteryComponent>(ent);
+
+        // Construction transfers its contents before initialization; let that path use the real parts.
+        if (_body.TryGetRootPart(ent, out _) ||
+            (_containers.TryGetContainer(ent, PartsContainer, out var container) && container.ContainedEntities.Count > 0))
+            return;
+
+        // A directly spawned chassis must also have valid anatomy, but no free brain or battery.
+        var coordinates = new EntityCoordinates(ent, Vector2.Zero);
+        var parts = new Dictionary<string, EntityUid>
+        {
+            ["ChestIPC"] = Spawn("ChestIPC", coordinates),
+            ["OrganIPCEyes"] = Spawn("OrganIPCEyes", coordinates),
+            ["OrganIPCPump"] = Spawn("OrganIPCPump", coordinates),
+        };
+
+        foreach (var connection in Connections)
+            parts.Add(connection.Part, Spawn(connection.Part, coordinates));
+
+        AssembleBody(ent, parts);
+        _mobState.ChangeMobState(ent, MobState.Dead, mobState);
     }
 
     private void OnConstructionFinished(Entity<IPCAssembledBodyComponent> ent, ref AfterConstructionChangeEntityEvent args)
@@ -97,7 +123,15 @@ public sealed class IPCAssemblySystem : EntitySystem
                 parts.TryAdd(proto.ID, item);
         }
 
-        // Move the actual parts and organs into the normal body slots, preserving their condition.
+        if (AssembleBody(ent, parts) && !_frames.InstallBattery(ent, container))
+            Log.Error("Failed to install IPC assembly battery.");
+        ReleaseRemaining(container);
+        _mobState.ChangeMobState(ent, MobState.Dead);
+    }
+
+    private bool AssembleBody(EntityUid ent, Dictionary<string, EntityUid> parts)
+    {
+        // Use the provided parts and organs, preserving their condition.
         if (!parts.TryGetValue("ChestIPC", out var chest) ||
             !parts.TryGetValue("HeadIPC", out var head) ||
             !parts.TryGetValue("OrganIPCEyes", out var eyes) ||
@@ -106,8 +140,7 @@ public sealed class IPCAssemblySystem : EntitySystem
             !_body.AttachPartToRoot(ent, chest))
         {
             Log.Error("IPC assembly finished without all required body parts.");
-            ReleaseRemaining(container);
-            return;
+            return false;
         }
 
         foreach (var (parent, slot, part) in Connections)
@@ -122,10 +155,7 @@ public sealed class IPCAssemblySystem : EntitySystem
             Log.Error("Failed to install IPC assembly organs.");
 
         _body.TryCreateOrganSlot(chest, BrainSlot, out _);
-        if (!_frames.InstallBattery(ent, container))
-            Log.Error("Failed to install IPC assembly battery.");
-        ReleaseRemaining(container);
-        _mobState.ChangeMobState(ent, MobState.Dead);
+        return true;
     }
 
     private void ReleaseRemaining(BaseContainer container)
