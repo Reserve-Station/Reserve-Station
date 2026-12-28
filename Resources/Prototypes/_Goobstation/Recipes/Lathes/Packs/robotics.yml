@@ -3,6 +3,8 @@
 - type: latheRecipePack
   id: IPCPartsStatic
   recipes:
+  - IPCAssemblyFrame # Reserve edit: IPC assembly and reboot
+  - ChestIPC # Reserve edit: IPC assembly and reboot
   - GroinIPC
   - LeftArmIPC
   - RightArmIPC

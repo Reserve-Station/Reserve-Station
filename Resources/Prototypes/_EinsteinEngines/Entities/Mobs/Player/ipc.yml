@@ -140,6 +140,8 @@
   - type: ActiveRadio
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
+  - type: IpcSelfRestart # Reserve edit: IPC assembly and reboot
+  - type: IpcCooling # Reserve edit: IPC coolant circulation
   - type: DeadStartupButton
     sound:
       path: /Audio/_EinsteinEngines/Effects/Silicon/startup.ogg

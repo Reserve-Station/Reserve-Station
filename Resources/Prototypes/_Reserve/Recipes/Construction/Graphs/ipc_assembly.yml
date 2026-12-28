@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: constructionGraph
+  id: IPCAssembly
+  start: start
+  graph:
+  - node: start
+    entity: IPCAssemblyFrame
+    edges:
+    - to: body
+      steps:
+      - assemblyId: ipc
+        guideString: ipc-assembly-parts-progress-hint
+      - material: Cable
+        amount: 5
+        doAfter: 2
+      - component: PowerCell
+        name: construction-graph-component-power-cell
+        store: part-container
+        icon:
+          sprite: Objects/Power/power_cells.rsi
+          state: small
+      - tool: Screwing
+        doAfter: 2
+  - node: body
+    entity: MobIPCAssembled
